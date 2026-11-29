@@ -1,0 +1,59 @@
+\section{Fully smooth relations and square tests for the degree-1229 cofactor}
+\label{sec:1229-snfs-prime-ideal-rows}
+For the cofactor $C$ of Section~\ref{sec:1229-cofactor-snfs}, a higher-degree
+special number field sieve search found $470$ relations with both norms
+$2\,000\,000$-smooth. Another $1105$ relations
+have exactly one larger prime of multiplicity one, below $2^{44}$.
+These partial relations use $506$ large-prime labels, giving $599$
+independent cancellations modulo two. In each individual number field
+we determined every combination giving a square. The $794$ independent
+square dependencies all yield trivial gcds with $C$.
+
+For $8\le d\le70$ use $K_d=\mathbb Q(\theta)$, $\theta^d=2$, and
+specialize $\theta\mapsto 2^{d^{-1}\bmod1229}\pmod C$. There are
+rows in each of these $63$ fields. Take $1\le j<d$ coprime to $d$ and
+$dt\equiv j\pmod{1229}$ with $|t|\le185$. For coprime $a,b$,
+$0<|a|,b\le70$, the quotient $h=(a-b\theta^j)/(a-b2^t)$
+specializes to $1$. Its algebraic numerator norm is
+$a^d-2^jb^d$. Clearing the rational denominator uses only powers of two.
+For example $(d,j,t,a,b)=(16,3,77,-33,23)$ has seven distinct
+rational primes, the largest $259717$, and nine distinct algebraic
+norm primes, the largest $490577$. A large algebraic prime label
+records the rational prime $p$ and the residue $z$ of $\theta$.
+For $ej\equiv1\pmod d$ one has
+\[
+                    z\equiv(a/b)^e2^{(1-ej)/d}\pmod p .
+\]
+Indeed $z^j=a/b$ and
+$z^d=2$, and $p\nmid 2db$ makes the corresponding degree-one
+prime ideal unique. For a fixed $j$ and one side, two distinct
+primitive rows with the same large label must satisfy
+$p\mid ab'-a'b$. This precludes such a cancellation in any box with
+$|a|,b\le1000$. At $d=31$, the rows $(j,a,b)=(9,1,2)$ and
+$(11,-2,1)$ cancel the rational prime $22366891$ since their rational
+numerators have odd parts $2^{78}-1$ and $2^{39}+1$.
+
+To check the square assertion, work in one $K_d$ at a time. Extract
+powers of two from $a,b$, replace them by powers of $T^d$, and
+factor the resulting Laurent binomial over $\mathbb Q$ in $T$.
+Keep $T$, the sign, the odd rational primes and the positive-leading
+primitive integral polynomial factors, tracking their scalar contents.
+Every parity dependency on these factors gives an explicit square
+root on setting $T=\theta$ and halving the exponents.
+Conversely, at every prime $\ell\le457$ with $\ell\nmid2d$,
+each $z^d=2\bmod\ell$ gives an unramified degree-one reduction.
+At the reductions where every numerator and denominator is a unit,
+the Legendre symbols of the rows give necessary linear conditions for
+a square. In each field their nullity equals the number of independent
+explicit square roots. This proves completeness, including unit
+obstructions. Specializing the roots yields $\pm1\bmod C$ in every
+case. Even powers of the original rows specialize to squares with
+root $1$. The conclusion applies to all integral recombinations
+within each tested field.
+
+\begin{sloppypar}
+The $1575$ rows are in
+\path{data/degree-1229-snfs-prime-ideal-rows.tsv.gz}.
+Run \path{scripts/check_1229_snfs_prime_ideal_rows.py} with
+\texttt{python-flint} to verify the rows and both kernels.
+\end{sloppypar}

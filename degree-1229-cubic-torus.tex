@@ -1,0 +1,94 @@
+\clearpage
+\section{A two-base order bound for cubic torus factors of the cofactor}
+\label{sec:1229-cubic-torus}
+
+Let $C$ be the unresolved cofactor of $2^{1229}-1$ and write
+$F(t)=t^2+t+1$. For either $m=7$ or $m=9$, take any prime
+$p\mid C$ with $p\not\equiv\pm1\pmod m$. For the explicit exponent
+$E$ below, let $D=F(p)/\gcd(F(p),E)$. Then
+\[
+ \varphi(D)\ \ge\ 1\,288\,496\,087\,046 > 2^{40}.
+\]
+Such a prime exists for each $m$, since $C\equiv3\pmod7$ and
+$C\equiv7\pmod9$. The two primes selected by these conditions may
+coincide. For $p\le 2^{73}$ the integer $D$ is precisely
+\[
+ \prod_{\substack{\ell^a\parallel F(p),\ \ell>2^{22}\\
+       \operatorname{ord}_\ell(2)/\gcd(\operatorname{ord}_\ell(2),6)>512}}
+       \ell^a .
+\]
+Thus $F(p)$ has either a prime factor beyond
+$1\,288\,496\,087\,046$ in the displayed class, or at least two
+prime factors in that class counted with multiplicity.
+
+Choose $u=\zeta_7+\zeta_7^{-1}$ or $u=-(\zeta_9+\zeta_9^{-1})$,
+respectively. Their polynomials are $X^3+X^2-2X-1$ and $X^3-3X-1$.
+For the indicated primes $p$, Frobenius permutes all three roots
+cyclically, since the quotient of $(\mathbb Z/m\mathbb Z)^\times$
+by signs has order three. Their product is one, hence
+$u^{F(p)}=1$ in $\mathbb F_{p^3}$. This uses the cyclotomic
+factorization method of
+\href{https://doi.org/10.1090/S0025-5718-1989-0947467-1}{Bach and Shallit}.
+Put
+\[
+ E=3\!\prod_{\substack{\ell\le2^{22}\text{ prime}\\\ell\equiv1\ (3)}}
+ \ell^{\lfloor\log_\ell H_\ell\rfloor}\!
+ \left(\underset{1\le j\le512}{\mathop{\rm lcm}}(2^{6j}-1)\right)^6,
+ \qquad H_\ell=
+ \begin{cases}F(C)&\ell\le100000,\\ F(2^{73})&\ell>100000.\end{cases}
+\]
+Any prime divisor of $F(p)$ other than $3$ is $1\pmod3$, and $3$
+occurs at most once. If $p\le2^{73}$ a prime $\ell>2^{22}$ occurs
+at most six times. These facts give the stated product formula.
+For arbitrary $p\mid C$, $D$ still has no prime factor at most $100000$.
+
+Set $y=u^E$ and $d=\operatorname{ord}(y)$, so $d\mid D$.
+Use the integer-coefficient trace sequence
+$T(n)=\operatorname{Tr}(y^n)+\operatorname{Tr}(y^{-n})$,
+computed in the cubic quotient over $\mathbb Z/C$. Modulo an inert
+$p$, $T(n)$ is invariant under $n\mapsto -n$ and $n\mapsto pn$.
+Write $U=655360$, $V=327680$. The exact products
+\[
+ \prod_{j=1}^V(T(3^j)-T(1)),\qquad
+ \prod_{i=1}^U\ \prod_{j=0}^{2V}
+              (T(3^j)-T(2^i3^V))
+\]
+are units modulo $C$ for each conductor. If
+$2^i3^k\equiv\pm p^h\pmod d$ with $1\le i\le U$ and $|k|\le V$,
+the factor at $(i,V-k)$ vanishes modulo $p$. The first product
+excludes the vertical axis $i=0$, $0<|k|\le V$. The products
+also exclude $d=1$. Now $\gcd(d,6)=1$, $p^3\equiv1\pmod d$ and
+$\gcd(p-1,F(p))\mid3$, so $\langle -1,p\rangle$ has order six.
+In $(\mathbb Z/d\mathbb Z)^\times/\langle-1,p\rangle$ the
+$(U+1)(V+1)$ classes $2^i3^j$, $0\le i\le U$, $0\le j\le V$,
+are distinct. This proves the bound since $\varphi(d)\mid\varphi(D)$.
+A further unit product $\prod_{j=1}^{2^{24}}(T(2^j)-T(1))$
+shows that the order of $2$ in this quotient exceeds $2^{24}$.
+For prime $d$ this quotient order equals
+$\operatorname{ord}_d(2)/\gcd(6,\operatorname{ord}_d(2))$.
+
+The wheel stage compares $T(b)$ for $1\le b\le h$,
+$\gcd(b,510510)=1$, with $T(2hj)$ for $0\le j<2^{18}$,
+where $h=1021020$. These products are also units modulo $C$.
+Rounding to the nearest allowed center covers each possible order
+$d\le535307512740$ since $d$ is coprime to the wheel.
+When $d$ is prime, none of the differences $(2hj)^6-b^6$
+can be divisible by $d$, since $\langle-1,p\rangle$ then exhausts
+the sixth roots of unity.
+Finally the cross-conductor product comparing $T_7(a)$ with $T_9(b)$
+for $1\le a,b\le131072$ is a unit. At any prime inert in both fields,
+this excludes $y_7^a=y_9^b$ for every choice of conjugates and all
+nonzero signed $a,b$ in that range.
+
+The calculation recovered $36871$ at stage one on each augmented
+modulus. For conductor nine, $F(46703)=2181216913$ is prime and
+the wheel recovered $46703$ along with $36871$. A separate control
+uses the order-$751$ projections of both units at $p=36871$.
+The equality $2^3 3^2=72\equiv p\pmod{751}$ forces the mixed grid
+to recover $36871$ while the corresponding short ternary axis is a unit.
+The cofactor tests returned no divisor of $C$.
+\path{scripts/check_1229_cubic_torus.py} checks the saved residues,
+bounds and controls from \path{data/degree-1229-cubic-torus.json}.
+The option \texttt{--replay all} recomputes the 31,006,390-bit powers
+and every product. The optional GMP backend is
+\path{scripts/check_1229_cubic_torus.cpp}.
