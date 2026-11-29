@@ -6,6 +6,15 @@ Updated 29 November 2026. Every positive degree through 1,228 has a verified pri
 
 For a direct test of the Seroussi root with taps $(2,6,15)$, the numerator and denominator can be assigned to different agents. Compute the two cofactor logarithms $a,d$ in the full-rank model. The root is primitive exactly when $\gcd(a-d,C)=1$. The verifier reconstructs the monic numerator and denominator with `--show-places`. With the native backend and `--second`, it replays two complete rounds on each side. The alternative complement target $Y$ also has an explicit signed equation in 2,058 binary factors of degree 320, with its product verified in the original field. [Direct root equation](degree-1229-height-two-dyadic-root.tex) · [Root verifier](scripts/check_1229_height_two_dyadic_root.py) · [Complement equation](degree-1229-height-two-seroussi-complement.tex)
 
+For example, these commands replay the denominator. Replacing `denominator` with `numerator` selects the other place. Leave off `--backend` and `--second` to export a place without compiling C++.
+
+```sh
+mkdir -p .lake/1229-handoff
+c++ -O3 -std=c++17 scripts/check_1229_height_two_place_halves.cpp -lntl -o .lake/1229-handoff/place-halves
+uv run --no-project --with python-flint==0.9.0 python scripts/check_1229_height_two_dyadic_root.py \
+  --side denominator --show-places --backend .lake/1229-handoff/place-halves --second
+```
+
 To work on the root with taps $(3,9,768)$, regenerate the signed degree-16 factors locally. The export has four decimal columns giving the quaternary degree, the two binary masks for $A+\omega B$, and the exponent. The degree-160 rows split into factors of degree 16 over the field of $4^{10}$ elements. The degree-144 rows do the same over the field of $4^9$ elements. Either set can be processed independently. These commands require NTL and GMP.
 
 ```sh

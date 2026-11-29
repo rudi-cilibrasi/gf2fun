@@ -41,7 +41,7 @@ def rational_pair(field, target, parameter):
     return b+parameter*high[0], d+parameter*high[1]
 
 
-def check(backend, show_places, second):
+def check(backend, show_places, second, side="both"):
     with gzip.open(DATA/"degree-1229-height-two-models.json.gz", "rt") as stream:
         field_data, = [r for r in json.load(stream)["models"] if (r["u"], r["v"]) == (6, 246)]
     base = fq_default_ctx(modulus=binary_polynomial(0x409, fmpz_mod_poly_ctx(2)), var="z")
@@ -57,7 +57,9 @@ def check(backend, show_places, second):
     a, d = numerator.monic(), denominator.monic()
     require(bits(unit) == 816 and (unit*a) % field == (target*d) % field,
             "full sparse-root identity failed")
-    for parent, degree, line in ((a, 1024, 8), (d, 256, 1)):
+    for name, parent, degree, line in (("numerator", a, 1024, 8), ("denominator", d, 256, 1)):
+        if side not in ("both", name):
+            continue
         require(parent.degree() == degree and parent.is_irreducible(), "incorrect dyadic place")
         packed = sum(bits(c) << (10*i) for i, c in enumerate(parent))
         if show_places:
@@ -94,7 +96,9 @@ if __name__ == "__main__":
     parser.add_argument("--backend", type=Path)
     parser.add_argument("--show-places", action="store_true")
     parser.add_argument("--second", action="store_true", help="replay both rounds with the native backend")
+    parser.add_argument("--side", choices=("both", "numerator", "denominator"), default="both",
+                        help="select the place to export or descend")
     args = parser.parse_args()
     if args.second and not args.backend:
         parser.error("--second requires --backend")
-    check(args.backend.resolve() if args.backend else None, args.show_places, args.second)
+    check(args.backend.resolve() if args.backend else None, args.show_places, args.second, args.side)
