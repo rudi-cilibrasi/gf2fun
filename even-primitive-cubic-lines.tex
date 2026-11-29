@@ -1,0 +1,160 @@
+\clearpage
+\section{Primitive trace-zero cubics in even binary degrees}
+\label{sec:even-primitive-cubic-lines}
+Let $H=\mathbb F_q$, $q=2^n$, $L=\mathbb F_{q^3}$,
+$M=q-1$, $N=q^2+q+1$ and $G=MN$. Write $\theta(m)=\varphi(m)/m$.
+
+\begin{theorem}
+Every prescribed $a\in H^*$ occurs in a primitive cubic $X^3+aX+b$
+over $H$ if and only if $n\ne2$.
+\end{theorem}
+
+\begin{proof}
+Section~\ref{sec:primitive-cubic-trace-lines} gives the odd degrees.
+For even $n$, write $h(y)$ for the subtrace on the plane
+$\operatorname{Tr}_{L/H}(y)=0$. Its zeros on the projective line
+are exactly the two eigendirections with eigenvalues the primitive
+cube roots of unity in $H$. Indeed the action of $q$-Frobenius
+on this plane has eigenvalues the roots of $T^2+T+1$, each with
+eigenspace of dimension one (the quotient of any two eigenvectors
+of the same eigenvalue belongs to $H$). A zero of $h$ satisfies
+$y^3\in H$ and hence is an eigenvector, and conversely the conjugates
+of either eigenvector have subtrace zero. Choose a basis $e,f$ with
+$h(e)\ne0$, and use $y=ue+f$ and $y=e$ at infinity.
+
+The remaining $q-1$ projective lines are in bijection with trace-zero
+elements of subtrace $a^2$ by $z=a y^2/h(y)$. Indeed square and scalar
+multiplication preserve trace zero, squaring permutes the lines and
+the subtrace of a scalar multiple changes by its square. The square
+root of $z$ thus has subtrace $a$ and the same order.
+For a nonprincipal character $\chi$ of $L^*$ let $S(\chi)$ sum
+$\chi(z)$ on these lines. Up to its scalar at infinity the summand
+is an even Dirichlet character evaluated at the linear polynomial
+$U+u$. Its component at the cubic place of $f/e$ is $\chi^2$,
+and at each of the two zeros of $h(ue+f)$ the component is
+$(\chi|_{H^*})^{-1}$. The product is trivial on base scalars.
+If $\chi|_{H^*}\ne1$, all three components are nonprincipal:
+the conductor has degree five and the complete sum is at most
+$3\sqrt q$ in absolute value. Here the infinity term cancels
+the trivial factor of the even Dirichlet $L$-function as in
+Section~\ref{sec:primitive-cubic-trace-lines}. If $\chi|_{H^*}=1$
+the conductor has degree three; deleting the two excluded points
+from its complete sum gives $|S(\chi)|\le\sqrt q+2$.
+Thus for a character of order $m>1$ use the error
+$E(m)=\sqrt q+2$ if $m\mid N$, and $3\sqrt q$ otherwise.
+
+The primitive indicator has principal coefficient $\theta(G)$ and
+total nonprincipal Fourier mass $\theta(G)(2^{\omega(G)}-1)$.
+Consequently $q-1>3\sqrt q(2^{\omega(G)}-1)$ suffices.
+For $n\ge448$ this follows from $\omega(G)<53+3n/8$, by counting
+the odd primes below $256$ and charging at least eight bits for
+every larger prime. For smaller even $n$, trial division through
+$2^{16}$ and the remaining bit budget leave only
+$2,4,6,8,10,12,14,16,20,24$.
+On those degrees use the exact noncube indicator and subtract its
+product with each prime-index failure indicator for $p\ne3$.
+Writing $\Delta=1-\sum_{3\ne p\mid G}1/p>0$ on the listed degrees,
+Fourier expansion gives the sufficient condition
+\[
+ \Delta(q-1-E(3))>
+ \sum_{3\ne p\mid G}(1-1/p)\bigl(E(p)+E(3p)\bigr),
+\]
+where the sums are over primes. Indeed after division by $\theta(3)$
+the two order-$3$ characters together have absolute mass one
+in the noncube indicator; each prime-$p$ failure has nonprincipal
+mass $1-1/p$. This proves existence for the last six listed degrees.
+
+For $n=2,4,6,8$, enumeration gives respectively the ranges
+$[0,0]$, $[3,4]$, $[6,12]$, and $[33,48]$ for the number of primitive cubics as
+$a$ varies through $H^*$. For reproduction, retain the lines whose
+image generates $L^*/H^*$, and record the base-field logarithms $t$
+of the norms of $y^2/h(y)$. For every scalar of logarithm $j$, count
+the retained entries satisfying $\gcd(t+3j,M)=1$ and divide by three.
+For an element $g^i$ with $g$ primitive, the quotient and norm tests
+are exactly $\gcd(i,N)=\gcd(i,M)=1$, even when these moduli overlap.
+The exceptional absence of a trace-zero primitive cubic over
+$\mathbb F_4$ also appears in
+\href{https://doi.org/10.1016/j.ffa.2012.09.008}{Cohen's theorem
+on prescribed trace and primitive norm}.
+\end{proof}
+
+\begin{theorem}
+Let $n$ be even and choose $\gamma\in H^*$ of exact order
+$3^{v_3(M)}$. For any fixed $s\ge1$ and distinct
+$c_1,\ldots,c_s\in H$, put $B_s$ equal to the number of $b\in H$
+for which every $b+c_i$ is primitive in $H$ and every
+\[
+               X^3+X+\gamma(b+c_i)^3
+\]
+is primitive over $H$. Then
+\[
+ \left|\frac{B_s}{q}-\left(\frac{\theta(G)}3\right)^s\right|
+ \le \left(\frac{\theta(G)}3\right)^s
+       (3s+3)6^s\,2^{s\omega(G)}q^{-1/2}.
+\]
+If one offset is zero, then for all sufficiently large even $n$ more
+than $2^{0.5438n}$ distinct primitive binary minimal polynomials within
+$0.219245n$ coefficient changes of any given monic constant-one
+degree-$n$ template have a root $b$ counted here. For the template $X^n+1$
+the same bounds hold with polynomial weight in place of distance. With $\gamma=1$ for
+odd $n$, Section~\ref{sec:simultaneous-primitive-cubic-translates}
+therefore gives these conclusions in all sufficiently large binary degrees.
+\end{theorem}
+
+\begin{proof}
+Write $F(u)=\operatorname{Norm}_{L/H}(ue+f)$ and $h(u)=h(ue+f)$.
+On the smooth projective cubic $E_\gamma:k^3=F(u)/\gamma$ use
+$w=k^2/h(u)$. Over the algebraic closure, scaling $k$ by a cube root
+of $\gamma$ identifies this with the untwisted cover up to scaling
+the value $w$. Its Galois group is $S_3$: the conjugates
+$z_i=(ue^{q^i}+f^{q^i})^2/h(u)$ solve $Z^3+Z+\gamma^2 w^3$,
+and $z_0/z_1$ recovers $u^2$ by an invertible projectivity.
+The splitting extension consequently contains $u$ and $k$ by
+separability ($h$ has distinct roots and $dw\ne0$). As in
+Section~\ref{sec:simultaneous-primitive-cubic-translates}, the only
+branch value is $0$, with three points of different exponent four.
+The six points above infinity are unramified, since $w$ has simple
+poles at the three points above each of the two zeros of $h$.
+For rational $b'\ne0$ the fibre at $w=(b')^2$ consists on rational
+points of the three conjugate roots of the stated irreducible cubic,
+or is empty if it is reducible. Indeed a rational projective line
+gives the normalized root $x$ with $x^2=y^2/h(y)$; conversely a
+root of an irreducible trace-zero cubic over $H$ gives its line
+and $k$ is uniquely recovered by squaring. For $y=e$ at infinity
+the same equations use $F=\operatorname{Norm}(e)$ and $h=h(e)$.
+
+On these fibres $\operatorname{Norm}(x)=\gamma(b')^3$.
+If $b'$ is primitive, the norm is primitive: at $3$ the twist
+has unit logarithm, and at every other prime dividing $M$ multiplication
+by three preserves units and $\gamma$ has trivial projection.
+Since $3\parallel N$ and $\gcd(M,N/3)=1$, the remaining condition
+on $x$ is generation of the quotient of $L^*/H^*$ of order $N/3$.
+Its class may be tested on $y$, as $x$ differs from $y$ by a scalar.
+Conversely these two generation tests on $b'$ and on $[y]$ characterize
+exactly the rational points to be counted. Their joint principal
+coefficient is $\theta(M)\theta(N/3)=\theta(G)$.
+
+Take the normalized product of the covers $w_i=v+c_i^2$.
+Their geometric branch loci are disjoint, so its degree is $D=6^s$,
+and $2g-2=(2s-2)D$. At each of the three points above the branch
+value of a given factor, any nonprincipal character at the cubic place
+of $F$ from the quotient of order $N/3$ remains nonprincipal when
+pulled back with ramification index three. A base character on $w_i$
+has local ramification exponent two there, preserving its odd order.
+The two possible local character orders are coprime. Other factors
+are unramified at these points, giving the same geometric
+nontriviality and trace estimates as in
+Section~\ref{sec:simultaneous-primitive-cubic-translates}.
+After removing the branch fibres and infinity the tame error is at
+most $(5s/2+2)D\sqrt q$ per character, including the principal
+point-count error. A coefficient character of depth $d$ in $v$
+adds Swan conductor at most $dD$, and if nonprincipal stays wild
+at the $D$ simple poles of $v$. Each successful $b$ accounts for
+exactly $3^s$ rational tuples, and each binary minimal polynomial
+accounts for at most $3^sn$. The primitive-character expansion gives
+the displayed estimate. The squared Walsh weight and binomial tails
+in the preceding section now apply, using truncation
+$4\sqrt{(s+2)n\log n}$ for fixed $s$, with the same entropy exponents.
+The normalized projective lines, twist equations and three-to-one
+fibres are checked in \path{scripts/check_even_primitive_cubic_lines.py}.
+\end{proof}
