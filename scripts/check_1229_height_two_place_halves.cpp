@@ -106,10 +106,11 @@ struct PlaceHalving {
         return packed;
     }
 
-    void descend(const GF2E& root, long degree, int levels, long search_limit) const {
+    void descend(const GF2E& root, long degree, int levels, long search_limit,
+                 const FixedFieldImages* images = nullptr) const {
         QuadraticTarget target(root, 5*degree, numerator, denominator);
         Matrix matrix;
-        const long index = find_pencil(target, 0, search_limit, true, matrix);
+        const long index = find_pencil(target, 0, search_limit, true, matrix, images);
         GF2EX residual;
         if (!index || !target.split_residual(matrix, residual) || deg(residual) > 1 ||
             frobenius(root, 10*degree) != root || root == target.conjugate)
@@ -118,6 +119,38 @@ struct PlaceHalving {
         const bool infinity = IsZero(c) || frobenius(a, 10)*c == a*frobenius(c, 10);
         std::cout << "line " << degree << " " << index << " " << 1025-infinity
                   << " " << deg(residual) << '\n';
+        if (levels < 0) {
+            // The parent and its four matrix coefficients determine the whole
+            // source. Check exact degrees without expanding the product.
+            const long half = degree/2;
+            if (half <= 1 || (half & (half-1)) || deg(residual) != 1)
+                throw std::logic_error("expected a dyadic parent and a linear compact factor");
+            Matrix conjugated;
+            for (size_t i = 0; i < matrix.size(); ++i)
+                conjugated[i] = frobenius(matrix[i], 5*half);
+            const auto& [aa,bb,cc,dd] = conjugated;
+            const GF2E u = b*aa+bb*a, v = b*cc+d*aa+bb*c+dd*a, w = d*cc+dd*c;
+            if (IsZero(u) || IsZero(w)) throw std::logic_error("proper subfield at an endpoint");
+            LinearImage slope_image(GF2E::degree());
+            GF2E slope(1), preimage;
+            for (long i = 0; i < 10; ++i, slope *= scalar)
+                slope_image.insert(rep(slope*(v+slope*w)), rep(slope));
+            if (slope_image.solve(rep(u), preimage)) throw std::logic_error("proper subfield source");
+            const GF2E leaf = ConstTerm(residual)/LeadCoeff(residual);
+            if (leaf == frobenius(leaf, 5*half)) throw std::logic_error("proper subfield residual");
+            if (levels == -1) {
+                std::cout << "matrix";
+                for (const auto& entry : matrix) std::cout << " " << as_integer(rep(entry));
+                std::cout << '\n';
+            } else if (levels == -2) {
+                const auto points = children(matrix, residual);
+                const QuadraticTarget first(points.front().second, 5*half, numerator, denominator);
+                const FixedFieldImages shared(first);
+                for (const auto& point : points)
+                    descend(point.second, half, -3, search_limit, &shared);
+            }
+            return;
+        }
         if (levels == 0) {
             ZZ compact(1);
             if (deg(residual) == 1)
@@ -142,14 +175,22 @@ int main(int argc, char** argv) {
         const long limit = std::stol(argv[2]);
         long d;
         ZZ absolute, relative;
-        if (levels < 0 || levels > 2 || limit < 1 || !(std::cin >> d >> absolute >> relative) ||
+        if (levels < -2 || levels > 2 || limit < 1 || !(std::cin >> d >> absolute >> relative) ||
             d <= 0 || d%2 || (levels == 2 && d%4) || relative >> (10*d) != 1)
             throw std::invalid_argument("invalid parent");
         const GF2X f = from_integer(absolute);
         if (deg(f) != 10*d || !IterIrredTest(f)) throw std::logic_error("invalid absolute parent");
         GF2E::init(f);
+        std::unique_ptr<FrobeniusMaps> maps;
+        if (levels == -2) {
+            const long n = 10*d;
+            maps = std::make_unique<FrobeniusMaps>(std::vector<long>{
+                n, n/2, n/4, n/8, n-10, n/2-10});
+            batch_frobenius = maps.get();
+        }
         PlaceHalving model(relative, d);
         model.descend(to_GF2E(GF2X(1, 1)), d, levels, limit);
+        batch_frobenius = nullptr;
         return 0;
     } catch (const std::exception& error) {
         std::cerr << error.what() << '\n';

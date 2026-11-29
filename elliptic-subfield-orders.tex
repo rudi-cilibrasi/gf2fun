@@ -1,0 +1,132 @@
+\section{Separating the two components of an elliptic pentanomial order}
+\label{sec:elliptic-subfield-orders}
+Let \(n=4^k+2\), \(k\ge2\), with \(n+1\) prime and 2 primitive
+modulo \(n+1\). By Theorem~\ref{thm:elliptic-pentanomial-order}
+the five-term polynomial
+\[
+                    X^n+X^{n-2}+X^3+X+1
+\]
+is irreducible. For any root \(r\), put \(u=1+r\),
+\(q=2^{n/3}\), \(B=q-1\) and \(C=q^2+q+1\).
+The subfield norm \(r^C=u^n\) and the norm-one element \(r^B\)
+admit separate order bounds. This also raises the constant
+\(2.7819352\ldots\) for the whole order in
+Section~\ref{sec:elliptic-quotient-counts}.
+
+\begin{theorem}\label{thm:elliptic-subfield-orders}
+As \(n\) increases through the indicated degrees,
+\[
+\begin{aligned}
+ \log_2\ord(r^C)&\ge(1.4427-o(1))\sqrt n,\\
+ \log_2\ord(r^B)&\ge(1.8245-o(1))\sqrt n,\\
+ \log_2\ord(r)&\ge(3.2672-o(1))\sqrt n .
+\end{aligned}
+\]
+The three binary logarithms exceed the respective integers below.
+\[
+\begin{array}{r|r|r|r}
+n&\text{subfield norm}&\text{norm-one element}&\text{whole root}\\\hline
+262146&717&912&1630\\
+2^{84}+2&6\,261\,870\,072\,856&7\,935\,431\,709\,215&
+14\,197\,301\,782\,072
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Use the Eisenstein endomorphisms \(\alpha=[a]+[b]\rho\)
+of Theorem~\ref{thm:elliptic-pentanomial-order}, of degree
+\(N_\alpha=a^2-ab+b^2<n+1\), with
+\(0<b<a\), \(\gcd(a,b)=1\), \(3\nmid a+b\). On its \(x\)-line
+let \(X_\alpha=x(\alpha P)\) first denote the rational function of
+\(x(P)\), then its value at the elliptic point with \(x(P)=u\).
+At evaluation every \(X_\alpha\) is a conjugate of \(u\), so
+\(1+X_\alpha^3=X_\alpha^n\).
+Writing \(\omega\) for a primitive cube root of unity, the three
+\(1+\omega^iX_\alpha\), \(0\le i<3\), are conjugates over
+\(\mathbb F_q\), since the three roots above \(X_\alpha^3\) form a
+single orbit because \(u^3\) has degree \(n/3\).
+Every ratio among the three belongs to \(\langle r^B\rangle\).
+Their product for \(X_\alpha=u\) is \(r^C=1+u^3=u^n\).
+
+We count two systems of functions separately. For the norm take
+\[
+            X_\alpha^a(1+X_\alpha^3)^{b/3},
+              \qquad (a,b)\in\mathbb Z^2,\quad 3\mid b.
+\]
+Their values belong to \(\langle u\rangle\). For the norm-one
+component take the three linear forms \(1+\omega^i X_\alpha\)
+with exponents \((a,b,-a-b)\) for arbitrary \(a,b\in\mathbb Z\).
+In both systems put \(h(a,b)=\max(|a|,|b|,|a+b|)\). In the first
+system the orders at the five points of the target line are
+\(a,b/3,b/3,b/3,-a-b\), giving total pole degree \(h(a,b)\).
+In the second the three orders are \(a,b,-a-b\), with the same
+pole degree. Substitution of \(X_\alpha\) multiplies that degree
+by \(N_\alpha\).
+
+For each system use all descriptions of total height
+\(\sum_\alpha N_\alpha h(a_\alpha,b_\alpha)\le H
+=\lfloor(n-1)/4\rfloor\).
+The functions are distinct modulo constants by the multiplicative
+independence of the four forms
+\(X_\alpha,1+X_\alpha,1+\omega X_\alpha,1+\omega^2X_\alpha\)
+over all pairs, proved in Theorem~\ref{thm:elliptic-pentanomial-order}.
+The quotient of two descriptions has degree at most \(2H<n/2\).
+Consequently distinct products remain distinct at \(u\), which has
+degree \(n/2\) over \(\mathbb F_4\). If their counts are \(A_0,A_1\),
+we have
+\[
+   \ord(r^C)\ge A_0/\gcd(n,2^n-1),\qquad \ord(r^B)\ge A_1.
+\]
+Their product bounds \(\ord(r)\) from below even at primes common
+to \(B,C\). Indeed if \(r=g^e\) for a generator of the group of
+order \(BC\), then \(\gcd(e,BC)\mid\gcd(e,B)\gcd(e,C)\).
+
+At one pair, the two local height series are
+\[
+ L_0(t)=\frac{1+2t+2t^2+8t^3+2t^4+2t^5+t^6}{(1-t^3)^2},
+ \qquad L_1(t)=\frac{1+4t+t^2}{(1-t)^2}.
+\]
+Indeed the second lattice has \(6j\) points at height \(j>0\).
+For the first, at height at most \(j\) put \(v=\lfloor j/3\rfloor\)
+and count the \(2j+1-|b|\) choices of \(a\) for each multiple
+\(b\) of three in \([-j,j]\). The result is
+\((2v+1)(2j+1)-3v(v+1)\), yielding the first series.
+
+The count of pairs with \(N_\alpha\le x\) is
+\(\rho x+O(\sqrt x\log(2x))\) with \(\rho=\sqrt3/(2\pi)\).
+The weighted counting proof in Section~\ref{sec:elliptic-quotient-counts}
+therefore gives \(\log A_i=(2\sqrt{\rho I_i}+o(1))\sqrt H\),
+where \(I_i=\int_0^\infty\log L_i(e^{-x})\,dx\).
+For both displayed series the hypotheses follow from their rational formulas. Their
+logarithms are \(-2\log x+O(1)\) at zero, their first two
+derivatives after multiplication by \(x,x^2\) are bounded there,
+and all three functions decay exponentially at infinity up to
+polynomial factors. Factoring the numerator of \(L_1\) gives
+\(I_1=\pi^2/2+\operatorname{arcosh}(2)^2/2\) by the same integral
+identity as in that section. The decreasing integrand for \(I_0\)
+admits a lower bound from the right endpoints of the intervals of
+width \(1/2048\) in \([0,30]\). The resulting lower bounds on
+\(\sqrt{\rho I_i}/\log2\) exceed \(1.4427\) and \(1.8245\).
+
+For degree 262146 the checker computes the two truncated Euler
+products through \(H=65536\), modulo 32 distinct primes above
+\(2^{30}\). Each nonnegative count is at least its least
+nonnegative CRT representative. For degree \(2^{84}+2\), group
+pairs by the intervals \(((i-1)2^{17},i2^{17}]\) for their larger
+entry, \(1\le i\le64\). In each bin prescribe the numbers
+\(v_j\) of pairs using height \(0\le j\le100\). If the bin has
+\(D\) pairs with norm sum \(S\), it gives exactly
+\[
+ \frac{D!}{\prod_j v_j!}\prod_j([t^j]L(t))^{v_j}
+\]
+choices for the chosen local series \(L\) and contributes \((S/D)\sum_j j v_j\) to the mean height.
+The counts and norm sums follow from the integer recurrence of
+Corollary~\ref{cor:elliptic-84}. If the total mean is \(M\), at
+least the fraction \(1-M/(H+1)\) of all assignments has integer
+height at most \(H\). In both finite examples
+\(\gcd(n,2^n-1)=3\). All integer checks, the bin frequencies and
+the outward-rounded bounds are reproduced by
+\nolinkurl{scripts/check_elliptic_subfield_orders.py}.
+\end{proof}
+The number of admissible degrees is unknown. These two component
+bounds require no assumption that either projection has full order.

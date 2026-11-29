@@ -1,0 +1,116 @@
+\section{Dyadic prime representatives of the Seroussi complement}
+\label{sec:1229-height-two-seroussi-complement}
+
+Write $B=\mathbb F_{1024}$, $k=\mathbb F_{1024^2}$,
+$H=\mathbb F_{2^{1229}}$, $E=BH$ and $L=kH$. Use the coordinate $x$,
+its monic $B$-minimal polynomial $F$, and the Seroussi root $r$ from
+Section~\ref{sec:1229-height-two-anchor-order}. Let $r_0(T)$ be the
+degree-$<1229$ representative of $r$, and $P$ the quartic in the
+representative of $r^{2^{643}}$. Ordinary polynomial division gives
+$S=(r_0^{2^{643}}\bmod F)/P$. Then
+\[
+  r^{10\cdot 2^{643}}=VY,\qquad
+  V=N_{E/H}(P(x)),\quad Y=N_{E/H}(S(x)).
+\]
+Over $B$, the seven monic irreducible factors of $S$ have distinct
+occurrences and degrees
+\[
+             1,\ 1,\ 2,\ 3,\ 44,\ 430,\ 743 .
+\]
+The unit has coefficient mask 239 and norm one. The two linear factors
+are $T+[152]$ and $T+[514]$, where $[i]$ denotes the polynomial-basis
+element with binary mask $i$ modulo $Z^{10}+Z^3+1$. The first two
+linear-norm logs use half the corresponding $W_t$ logs, and the
+quadratic uses one $W_t$ log. Their zero-based indices are 464, 278 and
+257315. Their combined log to base $W_0$ is 15381 modulo 36871.
+
+There are also representations involving fewer factors. The following
+rows give the complete $B$-factor degrees of relatively prime $A,D$ with
+$S(x)^{2^j}D(x)=A(x)$. All listed multiplicities are one.
+\[
+\begin{array}{r|l|l}
+j&\deg\text{ factors of }A&\deg\text{ factors of }D\\\hline
+275&1,1,2,448,768&2,6\\
+719&1,2,512,712&1\\
+759&1,1,9,176,336,704&1
+\end{array}
+\]
+In the first row only the places of degrees 448, 768 and 6 remain
+after the linear and quadratic factors are removed; their odd parts
+are 7, 3 and 3. The second representation has one factor whose
+degree has odd part greater than one, and the largest odd part in
+the last row is 21. The
+Euclidean algorithm on $F$ and $S^{2^j}\bmod F$, stopped when the
+remainder first has degree at most 1220 for the first row and 1227
+for the others, reproduces the rows. Taking norms gives all three signed products for $Y^{2^j}$.
+
+The literal cubic $C$ has coefficient mask \texttt{4b393fe6},
+packing ten bits per coefficient from the constant term upward.
+Its ordinary cubic pencil gives the projectivity
+$z\mapsto([16]z+[178])/([760]z+1)$. Indeed, with
+$h=T^2+T+[246]$, comparison of the three coefficients in
+$([760]T+[16])[6]+(T+[178])h=C$ uniquely determines the matrix.
+The source polynomial $[760]T^{1025}+T^{1024}+[16]T+[178]$ has two
+linear factors and one irreducible factor of degree 1023. Its two
+rational eigenlines diagonalize the projectivity, whose eigenvalue
+ratio has order $1023=3\cdot11\cdot31$. Every other point in the
+source therefore has a Frobenius orbit of length 1023.
+
+More generally, pulling back a $k$-rational point by any sequence of
+$k$-rational maps of degrees one or two gives only points of
+power-of-two degree over $k$: each inverse step has degree at most
+two over the field of its image. Products and quotients of such
+pullbacks retain this restriction on their zeros and poles.
+The place $C$ remains cubic over $k$. Thus this entire class of
+rational-function identities cannot express $C$ in terms of linear
+places. Reduction modulo $F$ permits different identities.
+
+A rational reconstruction bypasses this source: $C(x)^{2^{52}}$
+is a quotient of two irreducibles of $B$-degrees 1024 and 256.
+Run the extended Euclidean algorithm for $F$ and
+$C^{2^{52}}\bmod F$, keeping the remainder and its multiplier of the
+second input. Add $[893]$ times the pair with remainder degree 1024
+to the first pair with remainder degree at most 972.
+The resulting remainder and multiplier are the numerator and denominator.
+For a one-prime representative, each of the three polynomials
+\[
+      U+(T^{819}+T+[a])F,\qquad
+      (U,a)=(C,603),\ (S,40),\ (r_0,662)
+\]
+is irreducible of $B$-degree 2048. Each has value $U(x)$.
+Over $k$, a degree-$2e$ prime occurring here splits into two conjugate
+degree-$e$ primes. If $A$ is either monic factor, then
+$N_{L/E}(A(x))=U(x)$ for a one-prime representative. Thus
+$N_{E/H}(C(x))$, $Y$ and $r^{10}$ each equal the norm to $H$ of
+one degree-1024 $k$-prime value. The two-prime cubic identity gives a
+ratio of norms of $k$-primes of degrees 512 and 128, up to a scalar of
+norm one. These identities leave the indicated prime logarithms to be determined.
+
+In the certified binary generator coordinate $g$, both $N_{E/H}(C(x))$
+and $Y$ have smaller prime representatives. For either target $z$ the
+receipt gives its ordinary binary representative $z_0(g)$, and
+binary irreducibles $A,D$ of degree 640 satisfying $zD(g)=A(g)$.
+It also gives an irreducible binary degree-1280 lift of $z_0$.
+Indeed, with $G_0$ the binary minimal polynomial of $g$, these lifts
+are $z_0+(T^{51}+a)G_0$ with binary masks $a=1759,446$, respectively.
+Since $g\in H$, each degree-640 binary prime value is the norm to $H$
+of one degree-32 prime over $k$, and the degree-1280 lift gives one
+degree-64 prime over $k$.
+
+The numerator and denominator in the cubic case have ordinary
+$q=1024$ binary halving pencils at line indices $(25,78)$, and those
+for $Y$ have indices $(26,14)$. The common denominator contribution
+from the field equation cancels between equally sized parents.
+For either target this gives $z^{1024}=\prod_D D(g)^{e_D}$ with
+\emph{2,058 distinct binary degree-320 primes}, hence 2,058
+relative-degree-16 prime norms. The exponents $1,-1,1024,-1024$ occur
+$1025,1025,4,4$ times, respectively. The optional
+\texttt{--dyadic} replay expands all four indexed pencils and checks
+both signed products in the binary field.
+
+\begin{sloppypar}
+The complete literal factors and reconstruction parameters are in
+\nolinkurl{data/degree-1229-height-two-seroussi-complement.json}.
+The verifier \nolinkurl{scripts/check_1229_height_two_seroussi_complement.py}
+checks the factorizations, irreducibility and the full field identities.
+\end{sloppypar}

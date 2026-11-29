@@ -1,0 +1,67 @@
+\section{A two-prime equation for the Seroussi root in the full-rank model}
+\label{sec:1229-height-two-dyadic-root}
+
+Use the model $(6,246)$ and notation $B,k,H,E,L$ of
+Section~\ref{sec:1229-height-two-anchor-order}. Thus $q=1024$ and
+$x h(x^q)=[6]$, with $h(T)=T^2+T+[246]$. Brackets denote the
+polynomial-basis mask modulo $Z^{10}+Z^3+1$. Let $r$ be the root of
+$T^{1229}+T^{15}+T^6+T^2+1$ given in the model data.
+There are monic $B$-irreducibles $A,D$ of degrees $1024,256$ such that
+\[
+                 r^{2^{20}}D(x)=[816] A(x).
+\]
+To construct them, take the Euclidean algorithm for the $B$-minimal
+polynomial $F$ of $x$ and the representative $R$ of $r^{2^{20}}$.
+Keep the multiplier $d$ giving each remainder $b\equiv Rd\bmod F$.
+The rows of degrees $(\deg b,\deg d)=(1024,204),(972,256)$ occur.
+Add $[311]$ times the first row to the second and make the two entries
+monic separately. Their leading-coefficient ratio is $[816]$.
+Polynomial irreducibility tests and substitution modulo $F$ verify the
+assertion before taking any norm.
+
+Write $w(P)=N_{E/H}(P(x))$. Since $N_{E/H}$ kills $B^\times$,
+\[
+                 r^{10\cdot 2^{20}}=w(A)/w(D).
+\]
+Each of $A,D$ splits over $k=\mathbb F_{q^2}$ into two conjugate
+irreducibles of half its degree. For either such factor $P'$ of $P$,
+$N_{L/H}(P'(x))=w(P)$. The whole sparse root thus has a two-prime
+norm equation of respective degrees $512$ and $128$ over $k$.
+Let $a,d$ denote the cofactor logarithms of these norms to base $W_0$
+as in Section~\ref{sec:1229-height-two-anchor-order}.
+Since $\gcd(10\cdot2^{20},2^{1229}-1)=1$ and $r$ passes the four known
+prime-index tests, it is primitive exactly when $\gcd(a-d,C)=1$.
+
+Both places have two complete rounds of the $q=1024$ descent of
+Section~\ref{sec:1229-height-two-complement-halves}.
+Degrees in the table are over $B$. Each chosen projectivity has
+$1025$ finite source points and one linear compact factor. Counts
+include every occurrence before collecting equal factors or exponents.
+\[
+\begin{array}{c|r|rr|rr|r}
+ &\text{first line}&\multicolumn{2}{c|}{\text{first round}}
+ &\multicolumn{2}{c|}{\text{second round}}&\text{largest second line}\\
+ \deg P&&\text{terms}&\text{degree}&\text{terms}&\text{degree}&\\\hline
+ 1024&8&1026&512&1{,}052{,}676&256&13\\
+ 256&1&1026&128&1{,}052{,}676&64&17
+\end{array}
+\]
+For each parent of degree $2m$ the compact polynomial is divisible by
+its prescribed quadratic with linear quotient. The source points
+$s(t)=(b+td)/(a+tc)$, $t\in\mathbb P^1(B)$, belong to
+$\mathbb F_{q^m}$. As $m$ is a power of two, a point has degree
+less than $m$ if and only if it equals its $q^{m/2}$-th power.
+For finite $t$, clearing the two denominators makes this condition
+$u+v t+w t^2=0$. Membership in the image of the binary linear map
+$t\mapsto vt+wt^2$ on $B$ tests all $t$ at once. The checker tests
+the endpoint at infinity and the compact point separately.
+These checks establish the listed degrees at every line.
+
+\path{scripts/check_1229_height_two_dyadic_root.py} reconstructs
+$A,D$ from the model. Its \texttt{--show-places} option prints the
+two packed monic polynomials. Compile
+\path{scripts/check_1229_height_two_place_halves.cpp} with C++17 and
+NTL, then supply its path with \texttt{--backend}. Adding
+\texttt{--second} replays all $2052$ child pencils and verifies the
+ordered line indices for each parent. The cofactor logarithms in the
+two-prime equation remain to be determined.

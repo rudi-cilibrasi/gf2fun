@@ -1,0 +1,205 @@
+\section{Affine symmetries of sparse roots over the algebraic closure}
+\label{sec:geometric-affine-sparse-stabilizers}
+
+The entire projective stabilizer vanishes in many degrees, including
+every prime-power degree \(p^e\) with \(p\ge5\). This applies to every
+irreducible of that degree, in particular to every degree-1229
+irreducible pentanomial.
+
+\begin{theorem}
+Let \(n\ge3\) and \(Q\) be a prime power. If
+\(\gcd(n,Q^n(Q^{2n}-1))=1\), the roots of every degree-\(n\)
+irreducible polynomial over \(\mathbb F_Q\) have trivial projective
+stabilizer over the algebraic closure. For \(Q=2\) the degrees
+satisfying this criterion have natural density greater than \(0.32019\).
+\end{theorem}
+\begin{proof}
+Three roots and their three images uniquely specify a projectivity,
+so the stabilizer \(A\) lies in \(\mathrm{PGL}_2(\mathbb F_{Q^n})\).
+Frobenius permutes the roots transitively and normalizes \(A\), so
+all \(A\)-orbits have the same size. Their common size divides
+both \(n\) and \(|A|\), and \(|A|\mid Q^n(Q^{2n}-1)\).
+Under the asserted criterion each orbit is a singleton, so three
+distinct fixed points force the identity. If \(n=p^e\) for a prime
+\(p\nmid Q(Q^2-1)\), Fermat gives \(Q^n\equiv Q\pmod p\),
+proving the prime-power assertion.
+
+For the density, restrict to \(\gcd(n,6)=1\). For a prime \(p\ge5\)
+write \(t_p=\ord_p(2)/\gcd(2,\ord_p(2))\). The excluded degrees
+are the multiples of \(pt_p\) in this restricted set, for
+\(\gcd(t_p,6)=1\), since \(t_p\mid p-1\). The sum of their
+individual densities is \(\frac13\sum_p1/(pt_p)\) over those primes.
+For each eligible \(t\), all \(p\) with \(t_p=t\) divide
+\(2^{2t}-1\) and satisfy \(p\equiv1\pmod{2t}\).
+There are fewer than \(2t\) such primes, so
+\(\sum_{t_p=t}1/(pt)\le (1+\log(2t))/(2t^2)\).
+The convergent sum ensures that the union of the multiples has
+a natural density, since the upper density of any tail is bounded by
+the sum of its unconditioned reciprocals.
+
+Take \(P=2^{20}\), \(T=8192\). For \(p\le P,\ t_p\le T\) the
+sum of \(1/(pt_p)\) over the 2449 eligible primes is at most
+\(3844729087469/10^{14}\), rounding each summand up separately.
+For \(p>P\) with a given \(t\le T\), the product bound
+\(\prod_{t_p=t}p<2^{2t}\) gives fewer than \(2t/20\) large primes.
+Summing over the 2731 eligible values of \(t\) gives an additional
+\(2731/10485760\). Integration of the preceding decreasing bound for
+\(t>T\) contributes at most
+\((2+\log(2T))/(2T)<59/81920\).
+Subtracting one third of the combined upper bound from \(1/3\)
+gives the claimed lower density.
+\end{proof}
+
+\begin{theorem}
+Let \(f\in\mathbb F_2[X]\) be irreducible of degree \(n>4\).
+Among all maps \(x\mapsto\lambda x+c\) over
+\(\overline{\mathbb F}_2\) permuting its roots, the translation
+subgroup is one of \(0,\mathbb F_2,\mathbb F_4\).
+If a multiplier \(\lambda\ne1\) occurs, the translation subgroup
+is zero, and all nonidentity affine symmetries have the same
+finite fixed point in \(\mathbb F_2\). For a primitive \(f\)
+this point must be one.
+\end{theorem}
+\begin{proof}
+Write \(A\) for the affine stabilizer and \(B\) for its translations.
+Two distinct roots determine each affine map from their images, so its
+coefficients are in \(\mathbb F_{2^n}\). The root set is a union of
+cosets of \(B\), and coefficient squaring preserves \(A\) and \(B\).
+Write \(|B|=2^s\), \(m=n/2^s\). Squaring cycles all the roots, so
+its \(m\)-th iterate acts as a single cycle of length \(2^s\) on
+one coset. In binary coordinates of \(B\) this action is affine,
+with linear part \(b\mapsto b^{2^m}\). Adjoining a constant coordinate
+embeds the affine group in \(\mathrm{GL}_{s+1}(2)\).
+A matrix of 2-power order there is unipotent and has order at most
+\(2^{\lceil\log_2(s+1)\rceil}\), forcing \(s\le2\).
+For \(s=1\) the unique nonzero translation is fixed by squaring.
+For \(s=2\) the linear part of the 4-cycle has order two, since
+translations have order at most two. The order of squaring on \(B\)
+is itself two because the only possible orders in \(\mathrm{GL}_2(2)\)
+are one, two and three. Thus \(m\) is odd and \(B=\mathbb F_4\).
+
+A multiplier preserves \(B\) by conjugation. For \(B=\mathbb F_2\)
+this forces \(\lambda=1\). For \(B=\mathbb F_4\) one has
+\(\lambda\in\mathbb F_4^\times\). The values \(x^4+x\) on the
+roots distinguish exactly the \(m\) cosets, are cycled by squaring,
+and hence belong to \(\mathbb F_{2^m}\). The induced action
+\(y\mapsto\lambda y+c^4+c\) on these values gives
+\(\lambda\in\mathbb F_{2^m}\) by taking the ratio of two
+differences, available since \(m>1\) for \(n>4\). As \(m\) is odd this gives
+\(\lambda=1\) again. With zero translation kernel, \(A\) embeds
+by its multiplier in the cyclic multiplicative group of the field.
+The finite fixed point of a generator is common to its nonidentity
+powers and is therefore fixed by squaring. If this point is zero
+and \(|A|=d>1\), the roots form scalar orbits of size \(d\) and
+\(f\in\mathbb F_2[X^d]\). Every root then has order at most
+\(d(2^{n/d}-1)<2^n-1\), excluding primitivity.
+\end{proof}
+
+\begin{corollary}
+Let \(f\) be binary primitive of degree \(n>8\) and weight at most
+five. If a nonidentity projectivity over the algebraic closure
+preserves the roots and fixes at least one of \(0,1,\infty\),
+then \(f\) or its reciprocal is one of the two translation
+families of Section~\ref{sec:two-translation-lifts} or one of the
+three translated dilation families of
+Section~\ref{sec:translated-dilation-classification}.
+In particular this requires \(n=2^k+2\) or \(n=2^k+4\).
+At most six oriented supports occur per degree.
+\end{corollary}
+\begin{proof}
+If the projectivity fixes infinity it is affine. A nonzero
+translation group contains translation by one, giving the first
+classification. With a nonidentity multiplier the theorem puts
+the center at one, so the translated polynomial belongs to
+\(\mathbb F_2[X^d]\) for an odd \(d>1\), giving the second
+classification. A projectivity fixing zero reduces to the same
+argument for the reciprocal.
+
+If it fixes one, change variable by \(T=1/(X+1)\). The transformed
+root set remains a single degree-\(n\) orbit. A nonzero translation
+group again contains \(T\mapsto T+1\), which in the original
+variable is \(X\mapsto 1/X\). A primitive root cannot have its
+inverse as a conjugate because \(2^i+1<2^n-1\) for \(0\le i<n\) and
+\(n>2\). Hence the affine group in the new coordinate has a second
+fixed point in \(\mathbb F_2\), corresponding to zero or infinity
+in the original coordinate. The preceding cases apply. In degree
+\(2^k+2\) at most one dilation row can occur, and in degree
+\(2^k+4\) at most one dilation row and two translation families
+can occur, before reciprocation.
+\end{proof}
+
+In fact the translation group of such an \(f\) has size at most two.
+For the first translation family
+\(1+(X^{2^k}+X^{2^s})(X^4+X)\) of
+Section~\ref{sec:two-translation-lifts}, \(k,s\) have opposite
+parity, so translation by \(\omega\in\mathbb F_4\setminus\mathbb F_2\)
+changes the polynomial by \(X^4+X\). For the other family
+\(X^{2^k+4}+X^{2^k+1}+X^{2^k}+X^5+1\), \(k\) is odd and the
+coefficient of \(X^4\) in the change is \(\omega^2+\omega=1\).
+The affine calculation through degree twelve can be replayed with
+\nolinkurl{scripts/check_geometric_affine_stabilizers.py}.
+
+\subsection{The relative order of a root in all three dilation families}
+For any irreducible polynomial in the three rows of
+Section~\ref{sec:translated-dilation-classification}, let
+\(r\) be a root, \(u=1+r\), \(m=n/d\), and \(q=2^m\).
+The row parameters, written with \(t\) for the larger dyadic exponent,
+give the following rational Frobenius equations at \(u\).
+\[
+\begin{array}{c|r|r|c|c}
+ f(1+X)&n&d&R(X)\text{ with }u^{2^t}=R(u)&D=\deg R\\\hline
+ 1+X^3+X^n&2^t+2&3&X+X^{-2}&3\\
+ 1+X^5+X^n&2^t+4&5&X+X^{-4}&5\\
+ 1+X^{n-3}+X^n&2^t+4&3&1/(X^4+X)&4
+\end{array}
+\]
+Put \(\ell=\ord_d(2)\), \(L=n/\ell\), and choose finitely supported
+nonnegative integers \(m_j\) with \(\sum_{j\ge0}m_jD^j<L\).
+Then
+\[
+ \ord(r^{q-1})\ \ge\ \prod_{j\ge0}\binom{m_j+d-1}{d-1},\qquad
+ \log \ord(r^{q-1})\ \ge \frac{d-1}{2\log D}(\log n)^2-O(\log n\log\log n).
+\]
+The second bound is uniform across irreducible instances of these
+three rows. If the relative norm of \(r\) is primitive, then the
+exact whole order is \((q-1)\ord(r^{q-1})\).
+
+Indeed \(u^d\) has degree \(m\), so \(T^d-u^d\) is irreducible over
+\(\mathbb F_q\). Thus \(d\mid q-1\), since otherwise taking \(d\)-th
+roots in \(\mathbb F_q\) is bijective for the prime \(d\).
+The element \(\lambda=u^{q-1}\) generates \(\mu_d\), and the conjugates
+of \(r\) over \(\mathbb F_q\) are \(1+\lambda^i u\).
+For \(j\ge0\), \(1\le i<d\), use the functions
+\[
+ F_{ij}(X)=\frac{1+\lambda^i R^{\circ j}(X)}
+                  {1+R^{\circ j}(X)}.
+\]
+Their values at \(u\) are binary Frobenius powers of ratios of two
+of the stated conjugates. We compensate for raising \(\lambda^i\)
+to the \(2^{tj}\)-th power by permuting its exponent. Consequently
+all values belong to \(\langle r^{q-1}\rangle\).
+
+In rows one and two, \(R\) takes all of \(\mu_d\) to zero, then
+to infinity, which is fixed. In row three it takes \(\mu_3\) to
+infinity, and infinity and zero form a 2-cycle. Thus the geometric
+sets \((R^{\circ j})^{-1}(\mu_d)\) are disjoint for different
+\(j\). Each \(F_{ij}\) has a zero above \(\lambda^{-i}\) at level
+\(j\), where no other function has a zero or a pole. This gives
+multiplicative independence. At each level choose nonnegative
+exponents of total at most \(m_j\). All products have one common
+denominator and numerator degrees at most \(\sum m_jD^j\).
+For example if \(R^{\circ j}=A/B\), use
+\((B+A)^{m_j}\) as the level denominator. The field degree of
+\(u\) over \(\mathbb F_{2^\ell}\) is \(L\), so evaluation preserves
+all distinctions. To obtain the asymptotic bound use
+\(J=\lfloor\log_D(L/(\log L)^2)\rfloor\) and
+\(m_j=\lfloor(L-1)/(JD^j)\rfloor\) for \(0\le j<J\).
+Taking logarithms of the product and summing the arithmetic
+progression in \(\log D^j\) gives the displayed error term.
+Finally, if \(r=g^e\) in the cyclic group of order
+\((q-1)(1+q+\cdots+q^{d-1})\), a primitive norm gives
+\(\gcd(e,q-1)=1\), proving the exact order formula.
+The same verifier computes the relative orders in the irreducible
+examples of degrees \(6,12,18,20,66\). They are respectively
+\(21,91,1387,69905,17592190238721\), exceeding the respective
+finite product bounds \(6,21,63,70,3600\).

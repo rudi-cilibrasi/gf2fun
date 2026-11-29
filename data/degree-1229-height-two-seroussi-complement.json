@@ -44,5 +44,104 @@
       1,
       "0x6e7c45d5bb70d17fc86575e4788e391ea1f8d45a01ccd2e460a46c3cedbd7ec9a1ede52d79a286784881aecd5149cdb370730a6738a03b33f23c3dc5ea52068167dffacc628a462650be2ecbc7bd4ac0c079b31c9688ed1ee66f64308d86af7d06fed1f3cbd25d2e9b96dc5754c8d5497b45a89275a18e5246708924a1caf329ddac5aee36baa3423432d6f76024f9d077cf668cc5c9bfa51091dece6575806244b39f58b59c0f9471cfdfa4e7fcadd4d91210c6d26ae691e0deaa2cd05120cfa51cdc4061486e9b818ce58cb98ca2517bb6a5207d60f46ac0be5b6922084df8f2f929154b40b988976591f8e02dff7889a16e8b011dd9ec2185754e4616d6d4521a804ceba6883440ff9c6c68231963bee90092fb6a3cdacff0dff6ec0907325e701c65f027aaf1fd9eb05a5378f9bf457db604c5f4cf24a26ebbc3fede48fc21b5bef8281b52713481dd5bde8348ad4a24dbd588fba73226a3c9b96a7eafc98254b4037fdffa5897ca0f6c8368bced8fbb2bcddf6b52b4928905305f1999508fd63e4b2b774e5ce7e6a19b6bf3baaa12520636458166043ead90e106ea60f0ad23e59d993ad7a96a91c357d62dcad65dff078c8a4d702059f22e4d8946a059c4808feb4eecda5027ecdc9bc22979cfdb5981552be953eed4724c37e7f09524fccb1ffbfcb9e1279fbea0ea268e3d89a3d205080efa703a774e98eb2315746b3c862b7baaf459846e0cea4d73fc87e49cbcb4476609900b498588e6825282b46707f4d27ce2dfd09b61a5769c85e70d05a161c6637d62312d980022c34fab694df22cee29fd0e1a9b42061728c60518a073bbbcb24598e63d17bc4341bf0d58a939c41eef2ab281e78c8e5f8ab0e3e2628fb740da26e77df36deb557fb3c5c94ae6940896a157390b7d5b5b4c66b4bd4963450ee89d98911a04547585670382bd26a2698f3b94096654635a7b8f8e432d6f5782254a6370a61cf81015cfdd76a816f7d51479208c88fce71c1d8d196f282e548a1f47219f41dd7c6d953b22c44e04a83262dfe9ca8077857de73d951c7522a5c27aaa8edbf50a75095bdcef376e8004ed218c349efd8af028c5739f7a5795abefef4c989516d901cbddc0d0d848ad886614057907092a9cc415c15669244d2b294df2a2cceb5d3a02de337577922f64ab088f50bda0f89011906c4724fc11b2765af6fe1c5a782b47a9ab8ee6e8ffda4007376ef2956a0a86b376c680412b4facd316f4ffb918be534ac70040dbd1a633ba0223c7d9395275f0e6b29db58be6cd3ae1995871dd6abc19ced1bc0c"
     ]
-  ]
+  ],
+  "small_label_indices": [
+    464,
+    278,
+    257315
+  ],
+  "small_log_36871": 15381,
+  "dyadic_lifts": {
+    "cubic": [
+      603,
+      1
+    ],
+    "complement": [
+      40,
+      1
+    ],
+    "root": [
+      662,
+      1
+    ]
+  },
+  "complement_fractions": [
+    {
+      "j": 275,
+      "height": 1220,
+      "numerator": [
+        1,
+        1,
+        2,
+        448,
+        768
+      ],
+      "denominator": [
+        2,
+        6
+      ]
+    },
+    {
+      "j": 719,
+      "numerator": [
+        1,
+        2,
+        512,
+        712
+      ],
+      "denominator": [
+        1
+      ],
+      "height": 1227
+    },
+    {
+      "j": 759,
+      "numerator": [
+        1,
+        1,
+        9,
+        176,
+        336,
+        704
+      ],
+      "denominator": [
+        1
+      ],
+      "height": 1227
+    }
+  ],
+  "cubic_fraction": {
+    "j": 52,
+    "coefficient": 893,
+    "degrees": [
+      1024,
+      256
+    ]
+  },
+  "binary_bridge": {
+    "cubic": {
+      "coordinate": "0x15047a5597b0bd69af6d1092faa45286ca7a718f4ff9528aa1370bc9561a8f432eb63a79943ab108cc52e701e6d0e49c5ff80a60599a4a3fedddfeb119c3e874e5fc25204c8408b6a1560d22e7c72735e6b9635995a661a442b1933719b2398ae23f787df32db058e49bb794eba34a001e7dc1c9550cbf439e8dc1095cf0602390def415ed3946a6574b684c337f75b2171eb1255f12d62b4e14",
+      "binary_lift_mask": 1759,
+      "binary_fraction": [
+        "0x1cc5d9f14e48985072783998a3442de7c684b7cc95627572a2ec7a20f1f6b7d0f3429c82d7f57fb41c1fcda99fbbe7635ca7fa4c89eb0f32d200a12024f52f4e71f9b27e4371640f0bb86b2e9ee0ada1b",
+        "0x1f08d6634499959d4c400cee4990652dbf1a766dc03104b4584de338d394bcef67221229aa454cf2a73ca9c0100e7fda4182e20a278603071575be3e216fa68202103222b5efe514d9741b44b332feced"
+      ],
+      "line_indices": [
+        25,
+        78
+      ]
+    },
+    "complement": {
+      "coordinate": "0x125920abff574f91287bc61813922c187449901549ceb793be352e18985fd14ae9c302250a439a8a6ab7f3795f9e4ee9c1e4bb2a305d7702c0d4b2350b154be16c95f9415a191a43de8e65f23adb2d2e6f8278daaf52d5de451be26cee17a362e0406c56d9cad4cf95dcf6096cc624e30b373e208bdeed2ccd664e93ce5e60913cae6d5c327db6cfa5c62a70b6a4eb10ceb78d2d37ef7425802b",
+      "binary_lift_mask": 446,
+      "binary_fraction": [
+        "0x1c11da7802e3f790ce3a1e2888301d87f2dd53e90086f7938395c32b792015d0a0d1b2d7f9bb60215c17909bb31dc8030e1b40c7cf2964b4adf470ed8d7382b0b5585116b10de2c7d44520f539ef7c881",
+        "0x1f663a7ebdc9ede1df2e23cc3cfb5ca2bdc094bee4c487508467d73b53e92aec5cf27386b414b5bb3822e6b8947a47611fabb9addfab093c4331563dc4d7189002463cfe81e4ccd5d8826664549da4225"
+      ],
+      "line_indices": [
+        26,
+        14
+      ]
+    }
+  }
 }

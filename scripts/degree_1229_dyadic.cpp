@@ -32,7 +32,32 @@ ZZ as_integer(const GF2X& p) {
     return ZZFromBytes(bytes.data(), bytes.size());
 }
 
+// In a batch within one ambient field, a fixed binary Frobenius is modular
+// composition with T^(2^bits). Small exponents still use ordinary squaring.
+class FrobeniusMaps {
+    GF2XModulus field;
+    std::map<long, GF2XArgument> arguments;
+public:
+    explicit FrobeniusMaps(const std::vector<long>& shifts) : field(GF2E::modulus()) {
+        for (long bits : shifts) {
+            if (bits < 128 || arguments.count(bits)) continue;
+            GF2X image(1, 1);
+            for (long i=0; i<bits; ++i) SqrMod(image, image, field);
+            build(arguments[bits], image, field, 64);
+        }
+    }
+    bool apply(GF2E& x, long bits) const {
+        const auto it = arguments.find(bits);
+        if (it == arguments.end()) return false;
+        x = to_GF2E(CompMod(rep(x), it->second, field));
+        return true;
+    }
+};
+
+static thread_local const FrobeniusMaps* batch_frobenius = nullptr;
+
 GF2E frobenius(GF2E x, long bits) {
+    if (bits >= 128 && batch_frobenius && batch_frobenius->apply(x, bits)) return x;
     for (long i = 0; i < bits; ++i) sqr(x, x);
     return x;
 }
@@ -265,7 +290,34 @@ GF2E quaternary_walk(const QuadraticTarget& target) {
     throw std::logic_error("no full-degree trace among the powers of the binary generator");
 }
 
-long find_pencil(const QuadraticTarget& target, long start, long count, bool lines, Matrix& result) {
+// Every target in the same quadratic extension has the same two linear maps.
+// When many children share a coefficient field, construct the images once.
+struct FixedFieldImages {
+    LinearImage artin_schreier, q_difference;
+    std::vector<GF2E> scalars;
+    explicit FixedFieldImages(const QuadraticTarget& target, bool lines = true)
+        : artin_schreier(GF2E::degree()), q_difference(GF2E::degree()) {
+        const long m = target.m, q_bits = target.q_bits;
+        LinearImage basis(GF2E::degree());
+        GF2E a(1), ab(1);
+        long rank = 0;
+        for (long i = 0; i < 2*m; ++i, a *= target.alpha, ab *= target.conjugate) {
+            GF2E v = a+ab;
+            if (!basis.insert(rep(v), rep(v))) continue;
+            ++rank;
+            artin_schreier.insert(rep(sqr(v)+v), rep(v));
+            q_difference.insert(rep(frobenius(v, q_bits)+v), rep(v));
+        }
+        if (rank != m) throw std::logic_error("wrong fixed-field dimension");
+        if (lines) {
+            GF2E z = scalar_generator(GF2E::degree(), q_bits), s(1);
+            for (long i = 0; i < q_bits; ++i, s *= z) scalars.push_back(s);
+        }
+    }
+};
+
+long find_pencil(const QuadraticTarget& target, long start, long count, bool lines, Matrix& result,
+                 const FixedFieldImages* images = nullptr) {
     const long m = target.m, q_bits = target.q_bits;
     const long ambient_bits = GF2E::degree();
     const GF2E gamma = frobenius(target.alpha, 2*m-q_bits);
@@ -277,26 +329,19 @@ long find_pencil(const QuadraticTarget& target, long start, long count, bool lin
     const GF2E theta = gamma/step, eta = sqr(theta)+theta, xi = frobenius(theta, q_bits)+theta;
     const Matrix input = triple_coordinates(gamma, gamma_bar, beta);
 
-    LinearImage basis(ambient_bits), artin_schreier(ambient_bits), q_difference(ambient_bits);
-    GF2E a(1), ab(1);
-    long rank = 0;
-    for (long i = 0; i < 2*m; ++i, a *= target.alpha, ab *= target.conjugate) {
-        GF2E v = a+ab;
-        if (!basis.insert(rep(v), rep(v))) continue;
-        ++rank;
-        artin_schreier.insert(rep(sqr(v)+v), rep(v));
-        q_difference.insert(rep(frobenius(v, q_bits)+v), rep(v));
+    std::unique_ptr<FixedFieldImages> owned_images;
+    if (!images) {
+        owned_images = std::make_unique<FixedFieldImages>(target, lines);
+        images = owned_images.get();
     }
-    if (rank != m) throw std::logic_error("wrong fixed-field dimension");
-
+    const auto& artin_schreier = images->artin_schreier;
+    const auto& q_difference = images->q_difference;
     const GF2E walk = q_bits == 8 ? quaternary_walk(target) : step;
     GF2E v = power(walk, start), vq = frobenius(v, q_bits);
     const GF2E stepq = frobenius(walk, q_bits);
-    std::vector<GF2E> scalars;
+    const auto& scalars = images->scalars;
     std::unique_ptr<ReductionTable> lift_table, trace_table;
     if (lines) {
-        GF2E z = scalar_generator(ambient_bits, q_bits), s(1);
-        for (long i = 0; i < q_bits; ++i, s *= z) scalars.push_back(s);
         if (count > 10 && ambient_bits <= 320) {
             lift_table = std::make_unique<ReductionTable>(artin_schreier, ambient_bits, true);
             trace_table = std::make_unique<ReductionTable>(q_difference, ambient_bits, false);
