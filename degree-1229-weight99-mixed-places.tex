@@ -1,0 +1,52 @@
+\clearpage
+\section{Two relative-degree-64 places for the root with taps 3, 9 and 768}
+\label{sec:1229-weight99-mixed-places}
+
+Let $\beta$ be the fixed root of $X^{1229}+X^{768}+X^9+X^3+1$
+from Section~\ref{sec:1229-weight99-circle}. In model 21149 write
+$x$ for its quaternary coordinate, $a=N_{E/H}(x)$ for the primitive
+norm anchor of Section~\ref{sec:1229-complete-quartic-norms}, and
+$\nu(P)=N_{E/H}(P(x))$, where
+$E=\mathbb F_{4^{1229}}$ and $H=\mathbb F_{2^{1229}}$.
+There are 24 explicit identities
+\[
+             \beta^{2^{j+1}}=a^{e_j}\,\nu(P_j)/\nu(Q_j)
+\]
+with $P_j,Q_j$ monic irreducibles of degrees $640,576$ over
+$\mathbb F_4$. Over $\mathbb F_{4^{10}}$, each $P_j$ splits into
+ten irreducibles of degree $64$. Over $\mathbb F_{4^9}$, each $Q_j$
+splits into nine irreducibles of degree $64$. These two constant
+fields have numerical linear norm bases with the same anchor $a$.
+
+To obtain the identities, solve the linear congruence
+$A(x)=\beta^{2^j}B(x)$ for pairs of quaternary polynomials of degrees
+at most $649$ and $588$, respectively. Test the reduced pairs for the
+specified irreducible factors and for small factors with known logarithms.
+For example, at $j=23$ the numerator factors outside $P_{23}$ have
+base-four masks $\mathtt{4},\mathtt{19},\mathtt{57e}$, each with
+multiplicity one. In the denominator the masks are
+$\mathtt{7},\mathtt{7a},\mathtt{79d}$ with multiplicities $3,1,1$
+(hexadecimal mask notation). The leading scalars disappear on taking
+the norm, and the norm squares the element $\beta^{2^j}\in H$.
+The 24 equations use 60 distinct small factors. Their full exponents
+to base $a$ give each $e_j$ by signed summation modulo $G=2^{1229}-1$.
+
+Write $t_j=2^{-(j+1)}e_j\bmod G$ and
+$D_j=(\nu(P_j)/\nu(Q_j))^{2^{-(j+1)}}=\beta a^{-t_j}$,
+with exponents interpreted modulo $G$. Among the 25 elements
+$\{\beta\}\cup\{D_j\}$, every quotient of two distinct elements is primitive. Indeed every pairwise difference of the 25
+offsets $0,t_j$ is a unit modulo $G$. In particular, the four large
+factor norms from any two rows together generate $H^\times$.
+All 25 elements pass the four
+known prime-index tests. Each further prime can divide the index of
+at most one of them, so at least 12 are primitive by
+Section~\ref{sec:1229-small-factor-floor}. The 24 elements $D_j$
+have binary minimal-polynomial weights from 587 to 663. Thus $\beta$
+is the only five-term case among the 25, and its order remains open.
+
+The portable replay is
+\texttt{scripts/check\_1229\_weight99\_mixed\_places.py}.
+It checks every irreducible, all 60 numerical logarithms, and both
+the original quaternary quotient up to its leading scalar and the
+signed norm identity in the degree-$2458$ binary field. The accompanying
+JSON gives every factor, multiplicity and signed offset.
