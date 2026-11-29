@@ -1,0 +1,65 @@
+\clearpage
+\section{Two successive reductions on 256-element lines for taps 3, 9 and 768}
+\label{sec:1229-weight99-q256-second}
+The $528$ factors of Section~\ref{sec:1229-weight99-q256-halving}
+can each be reduced on another $256$-element projective line. These
+second lines give a single identity for the same pentanomial root
+using the norms of $139392$ distinct factors of relative degree $16$. Write $a$ for the
+known exponent in that section, $w=W(X)$ and $B=W(X)W(X+1)$.
+Then
+\[
+              \beta^{2^{40}}=w^{256a} B^{-12574720}
+                                  \prod_V W(V)^{e_V}.
+\]
+\[
+\begin{array}{r|r|r|r}
+ \deg_{\mathbb F_4}V & \text{source of the parent} & e_V &\text{number}\\\hline
+ 160 & \text{numerator} & 1 &66049\\
+ 160 & \text{numerator} & -256 &3598\\
+ 160 & \text{numerator} & 65536 &49\\
+ 144 & \text{denominator} & -1 &66049\\
+ 144 & \text{denominator} & 256 &3598\\
+ 144 & \text{denominator} & -65536 &49
+\end{array}
+\]
+The two constant fields are again $\mathbb F_{4^{10}}$ and
+$\mathbb F_{4^9}$. For a parent $U$ of quaternary degree $d=320$ or
+$288$, the line gives $W(U)^{256}$ as $B^{256d}$ times $257$ source
+norms divided by the $256$th powers of seven residual norms. Each
+witness uses the same degree-nine compact polynomial as the first
+round. Summing the signed pole powers gives
+\[
+  256(320-288)(257-7\cdot256)=-12574720 .
+\]
+The verifier checks irreducibility and orbit lengths while regenerating
+the children. The factor counts also check that different parents have
+no common children in this reduction.
+
+There is a primitive product of the terminal norms with known logarithm.
+To see this, let $T$ be the nonpole product above and let $T'$ be
+the $407880$-factor nonpole product from the mixed second round, with
+the same parents. The latter uses parent power $512$ and pole power
+$256d$. Dividing its equation by the square of the present one gives
+$T'/T^2=B^{-12574720}$. Its exponent to base $w$ is coprime to
+$2^{1229}-1$. The same comparison can be made within each degree
+separately. The exponents of $B$ are $-256\cdot320\cdot1535$ and
+$256\cdot288\cdot1535$, each also coprime to the group order.
+
+The matrix archive is \path{data/degree-1229-weight99-q256-second.bin.gz}.
+Run \path{scripts/check_1229_weight99_q256_second.py} with the compiled
+NTL backend to regenerate the factors and check the signed product
+against $\beta$ in the original field. The option \texttt{--check-parents}
+checks each of the $528$ substitutions there as well. The option
+\texttt{--export} writes the factors and signed exponents, and
+\texttt{--mixed} selects the larger second round for comparison.
+
+
+Two individual factors already have certified third reductions. For
+quaternary degrees $144$ and $160$, the respective search indices
+$30927$ and $32016$ give $264$ factors each, now of quaternary degree
+$72$ and $80$. Both sets have relative degree eight. The optional
+\texttt{--finder} argument to the verifier accepts the executable
+built from \path{scripts/degree_1229_dyadic.cpp}. It regenerates each
+matrix from a single indexed line, checks membership of both parents
+in the second-round product, and checks each signed substitution in
+the original field.

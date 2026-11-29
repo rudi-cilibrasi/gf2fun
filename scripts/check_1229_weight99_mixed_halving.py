@@ -29,9 +29,8 @@ def original_field_check(backend, field, omega, target, counts):
     require(int(text) == sum(e != 0 for e in counts.values()), "missing signed field terms")
 
 
-def replay_parent(backend, parent, degree, q, witness):
-    a, b = coefficient_pair(parent)
-    matrix = [int(x, 16) for x in witness["matrix"]]
+def expand_parent(backend, coefficients, degree, q, matrix):
+    a, b = coefficients
     cmd = [backend] if q == 512 else [backend, f"--q{q}"]
     output = subprocess.check_output(cmd, input=line([a,b,*matrix]), text=True)
     counts = Counter()
@@ -48,6 +47,12 @@ def replay_parent(backend, parent, degree, q, witness):
             "missing or duplicate large child")
     for pole in ((2,0),(3,0)):
         counts[pole] += max(512, q)*degree//2
+    return counts
+
+
+def replay_parent(backend, parent, degree, q, witness):
+    matrix = [int(x, 16) for x in witness["matrix"]]
+    counts = expand_parent(backend, coefficient_pair(parent), degree, q, matrix)
     require(sha256(signed_rows(counts).encode()).hexdigest() == witness["signed_sha256"],
             "signed expansion digest mismatch")
     return counts

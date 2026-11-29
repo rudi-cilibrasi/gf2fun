@@ -1,0 +1,42 @@
+\clearpage
+\section{A second reduction for all 528 factors of the root with taps 3, 9 and 768}
+\label{sec:1229-weight99-mixed-second}
+Let $\beta$, $W$, $w$ and $a$ be as in
+Section~\ref{sec:1229-weight99-q256-halving}, and put $B=W(X)W(X+1)$.
+Every one of its $528$ factors of relative degree $32$ has an explicit
+reduction to relative degree $16$. The combined identity is
+\[
+          \beta^{2^{41}}=w^{512a}B^{-12574720}\prod_V W(V)^{e_V}.
+\]
+The $407880$ distinct monic irreducibles over $\mathbb F_4$ have the
+following degrees and signed exponents.
+\[
+\begin{array}{r|r|r@{\qquad}r|r|r}
+\deg V &e_V&\text{number}&\deg V&e_V&\text{number}\\\hline
+160&1&263425&144&-1&131841\\
+160&-512&1028&144&512&771\\
+160&-256&7175&144&256&3591\\
+160&131072&28&144&-131072&21
+\end{array}
+\]
+
+For a degree-$320$ parent use a $1024$-element source line, and for a
+degree-$288$ parent use a $512$-element line, as in
+Section~\ref{sec:1229-weight99-mixed-halving}. Each compact polynomial for a degree-$320$ parent splits as the
+prescribed quadratic and four linear factors. A degree-$288$ parent
+gives the quadratic and three linear factors. Dividing the exponents of the $1024$-line equation by two
+in the odd-order norm group puts both equations at parent power $512$.
+The normalized source exponents are $1$, the residual exponents are
+$-512$, and the exponent on $B$ is $256d$ for parent degree $d$.
+The sum of parent exponents on the degree-$320$ branch is
+$257-7\cdot256=-1535$, and the degree-$288$ branch has the opposite sum.
+The combined pole exponent is therefore $256(320-288)(-1535)$.
+The $160$ and $144$ degree factors have relative degree $16$ over
+$\mathbb F_{4^{10}}$ and $\mathbb F_{4^9}$, respectively.
+
+The $528$ matrices are in
+\path{data/degree-1229-weight99-mixed-second.bin.gz}. Use
+\path{scripts/check_1229_weight99_q256_second.py} with the compiled
+NTL backend and \texttt{--mixed} to reconstruct the equation and
+verify it in the original field. The option \texttt{--check-parents}
+also verifies every substitution there individually.
