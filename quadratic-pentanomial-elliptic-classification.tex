@@ -1,0 +1,183 @@
+\clearpage
+\section{All genus-one quadratic pentanomial curves and the least genus in odd degree}
+\label{sec:quadratic-pentanomial-elliptic-classification}
+
+In $Y^2+(1+T^d)Y+T^s+T^t=0$ divide the exponents $d,s,t$ by
+their common power of two. Section~\ref{sec:quadratic-pentanomial-positive-genus}
+classifies opposite-parity genus-one curves, and
+Section~\ref{sec:quadratic-pentanomial-elliptic-progressions} gives
+the equal-parity progressions for $d$ odd and $s\equiv t\pmod d$.
+The following two cases complete the classification for all integers
+$s<t$ and $d>0$, up to $(s,t)\mapsto(2d-t,2d-s)$.
+
+\paragraph{Odd $d$ and noncongruent exponents of equal parity.}
+For $d=3$ the complete list is
+\[
+\begin{array}{rrrr}
+(-12,-8)&(-12,2)&(-12,4)&(-12,14)\\
+(-8,0)&(-8,2)&(-8,6)&(-8,14)\\
+(-4,-2)&(-1,7)&(0,2)&(0,4)\\
+(1,3)&(2,4)&&
+\end{array}
+\]
+and $d=9$ supplies $(-3,3)$.
+
+To see this, let $R$ be the residue polynomial at the $d$th roots of
+unity given in Section~\ref{sec:quadratic-pentanomial-curve-classification}.
+There is no pole at $1$. Every other nonzero finite pole occurs with
+its Frobenius conjugates, so genus one permits either no such poles
+or exactly the two primitive cube roots of unity. In the latter case
+there are no poles at zero or infinity. For even $s,t$,
+$R(\alpha)=\alpha^{s/2}+\alpha^{t/2}$ on these roots, so the
+number of poles is $d-\gcd(d,t-s)$. This must be two, giving $d=3$.
+
+For this even pair the Artin--Schreier right hand side may be replaced
+by $(T^{s/2}+T^{t/2})/(1+T^d)$. At infinity its two polar progressions
+have distinct residues modulo $d$. Put $H=t/2-d$. If $H\ge4d$,
+the interval $(H/2,H]$ contains an odd member of the progression
+ending in $H$, which survives reduction: none of its multiples by
+two can occur, and the other residue class misses it. Thus $t<10d$.
+Inverting gives $s>-8d$. Testing odd parts at the two endpoints in
+these finite intervals gives the twelve even pairs in the display.
+
+For odd $s,t$, at every $d$th root of unity the value of $R$ is
+$A^2+A$ with $A=\alpha^{s/2}+\alpha^{t/2}$.
+If there are two poles, $R$ has value one at both cube roots and
+zero elsewhere, by the trace in $\mathbb F_4$. Its coefficients
+modulo $T^d-1$ are one exactly at indices prime to three: this follows
+by summing the two inverse powers of the cube roots in the inverse
+Fourier transform. Hence $2d/3\le4$, the number of available terms.
+This gives $d=3$. The two odd progressions at each endpoint are
+disjoint, so the absence of endpoint poles requires $s,t\in[0,2d]$.
+This leaves $(1,3)$ up to inversion. If $R=0$, doubling must
+interchange the distinct residues of $s,t$, so they are $d/3$ and
+$2d/3$. The endpoints must supply one triple pole or two simple
+poles. Therefore at least one exponent equals $-3$, $2d+3$, $-1$ or
+$2d+1$, and $d/3$ divides $3$ or $1$. The same disjoint progressions
+in $[-3,2d+3]$ give $(3,-1,7)$ and $(9,-3,3)$ in $(d,s,t)$ notation.
+
+\input{quadratic-pentanomial-elliptic-even}
+
+\paragraph{Degree-1229 specialization.}
+The equal-parity families give $13{,}688$ reciprocal supports and
+$17$ irreducibles. Together with the mixed cases there are $18{,}477$
+distinct reciprocal supports and $30$ irreducibles. All $30$ pass
+the four known prime-index tests.
+
+The verifier reproduces the equal-parity substitutions, checks the
+conductor against $190{,}975$ independent local reductions, and
+directly tests every support with \texttt{--direct}. The archive
+and verifier are
+\begin{center}
+\path{data/degree-1229-quadratic-elliptic-shapes.json}\\
+\path{scripts/check_quadratic_elliptic_shapes.py}.
+\end{center}
+
+\begin{theorem}
+Every degree-$n$ binary pentanomial with $n$ odd has a connected
+quadratic Laurent presentation of genus at most $(n-3)/2$.
+In every degree $n$, for $1\le K\le n$, the number of supports admitting
+any connected presentation with $g+1\le K$ is
+\[
+   O\!\left(n^2\big[K(1+\log(n/K))+\tau(3n)\big]\right).
+\]
+In particular, for every sequence of degrees tending to infinity,
+the fraction with least genus below a prescribed threshold $G(n)=o(n)$
+tends to zero.
+The median least genus of all the supports is $\Theta(n)$.
+\end{theorem}
+
+\begin{proof}
+After reciprocation if necessary, write the support as $0<i<j<k<n$
+with $j<n/2$. Put the five terms on the quadratic curve
+\[
+              Z^2+(T^i+T^j)Z+T^k+T^n=0 .
+\]
+Equivalently, use the original coordinates with $Y=T^{-i}Z$ and
+$d=j-i$, and specialize $Z=1$. In the Artin--Schreier equation
+for $Z/(T^i+T^j)$ there is a pole of odd order $n-2j>0$ at
+infinity. This proves connectedness. The nonzero finite poles
+contribute at most $2(j-i)$ to the different, since the square
+denominator gives even pole bounds, reduced to odd orders.
+At zero the contribution is at most
+$2\max(0,i-\lfloor k/2\rfloor)$. The genus is therefore at most
+$(n-1)/2-\min(i,\lfloor k/2\rfloor)\le(n-3)/2$.
+
+For the counting bound use one of the $60$ assignments of
+Section~\ref{sec:quadratic-pentanomial-positive-genus}. Write
+$D=|c-b|$ and $S=|i_1-i_2|$ for its two disjoint differences.
+We first show that a normalized shape with $g+1\le K$ has
+$d\le4K$ or $d\mid3(t-s)$. For odd $d$ and nonzero residue
+polynomial, the cyclic-shift support argument gives at least
+$d/4$ simple poles. Vanishing residues require either congruent
+exponents or the interchanged pair $d/3,2d/3$. For even $d=2^h m$,
+$m$ odd, mixed parity already gives $d\le K$. For equal parity
+both exponents are odd. If $m\nmid t-s$, at least $2m/3$ roots have
+the full conductor $2^{h+1}$. If $m\mid t-s$ but
+$\nu_2(t-s)<h$, every root has conductor
+$2^{h+1}-2^{\nu_2(t-s)}>2^h$. In the remaining case $d\mid t-s$.
+These estimates prove the dichotomy.
+
+In the divisibility case $D\mid3S$. If the two endpoints form the
+pair for $D$, there are at most three values for $S$; if they form
+the pair for $S$, then $D\mid 3n$. These cases cost
+$O(n^2\tau(3n))$. In the other placements, fixed positive $D,S$
+give $O(n)$ supports, since fixing the endpoints leaves at most
+one free translate of a pair or one free entry. Summing over $D$
+and over multiples of $D/\gcd(D,3)$ for $S$ costs $O(n^2\log n)$.
+
+In the other case let $v>0$ denote the absolute maximal substitution
+scale. Then $D\le4Kv$ and $v\le n$. Modulo $v$ all five exponents
+are assigned residues $a,b,b,2b-a,2b-a$. The fixed zero endpoint
+alone leaves at most $v$ possibilities for the two residues $a,b$.
+For fixed $v$ and these residues each of the three interior taps
+has $O(n/v)$ choices. Unless $D=n$, at least one of the taps $b,c$
+is interior; once the other is fixed, it has
+$O(\min(K,n/v))$ choices. Hence the total is at most a constant times
+\[
+               n^2\sum_{v\le n} v^{-1}\min(K,n/v)
+                  =O(n^2K(1+\log(n/K))).
+\]
+If $D=n$, then $v\ge n/(4K)$, and the unrestricted bound
+$O(n^3/v^2)$ for each $v$ sums to $O(n^2K)$.
+The same maximal-scale choice minimizes genus for either parity:
+purely inseparable powers of two preserve genus, and for the odd
+part $m$ the conductor formula under $T\mapsto T^m$ applies to
+all normalized shapes. A disconnected cover remains disconnected
+after pullback. For an upper bound valid also in even degree, first divide all support
+exponents by their common power of two and reserve two exponents
+$i_1<i_2$ of opposite parity. Assign the others to $a,b,c$ with $b<c$.
+In the curve $T^aZ^2+(T^b+T^c)Z+T^{i_1}+T^{i_2}=0$ the mixed constant
+exponents force a pole at $1$. As above, the genus is at most
+\[
+   \left\lceil\max(c,(a+i_2)/2)\right\rceil-
+   \left\lfloor\min(b,(a+i_1)/2)\right\rfloor-1\le n-1.
+\]
+Rescaling the substitution restores the original support. The total
+number of supports is $\binom{n-1}{3}$, and $\tau(3n)=O(\sqrt n)$.
+Choosing $K$ a sufficiently small fixed fraction of $n$ gives the
+lower bound on the median.
+\end{proof}
+
+\paragraph{Minimum over both parities in degree 1229.}
+Exhausting the same $60$ assignments for every one of the $319{,}583$
+irreducible reciprocal pairs gives median $162$, with maximum $612$
+attained by $40$ pairs. For $122{,}159$ pairs an equal-parity chart
+improves the mixed minimum. None of the normalized assignments is
+geometrically disconnected in this census. Exactly $33,26,54$ pairs have least
+genus zero, one and two, respectively.
+All $20{,}749$ pairs of minimum genus at most $50$ pass the four
+known prime-index tests, and the first failure occurs at genus $51$.
+The lookup and full replay are in
+\path{scripts/check_1229_minimum_quadratic_genus.py} with
+\path{data/degree-1229-minimum-quadratic-genus.bin.gz}.
+
+For this computation, at an even $d=2^h m$ with odd exponents, set
+$l=2^{h+1}$, $j=\gcd(m,t-s)$ and
+$k=\max(0,l-2^{\nu_2(t-s)})$. The nonzero finite conductor is
+$l(m-j)+kj$ for $k\ne2$, and $l(m-j)+2(j-\gcd(j,s))$ for $k=2$.
+The first term counts the unaligned roots of unity. At an aligned
+root with $k=2$, the coefficients of orders two and one before
+reduction are $\alpha^{s+2}$ and $\alpha^{s+1}$. The remaining
+simple coefficient vanishes exactly when $\alpha^s=1$. At zero and
+infinity the earlier odd-part calculation applies in all cases.

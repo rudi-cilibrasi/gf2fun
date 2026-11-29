@@ -1,0 +1,72 @@
+\paragraph{Even \(d\) and equal parity.}
+After removing the common power of two, both \(s<t\) are odd.
+Up to the inversion \((s,t)\mapsto(2d-t,2d-s)\), the complete
+genus-one list for even \(d\) is
+\[
+\begin{array}{c|l}
+d &(s,t)\\ \hline
+\text{every even }d &(-3,2d-3)\\
+2 &(-3,-1),\ (-3,3),\ (-1,5)\\
+4 &(1,5)\\
+6 &(-3,3),\ (1,7).
+\end{array}
+\]
+
+\begin{proof}
+Write \(H=(T^s+T^t)/(1+T^d)^2\), \(d=2^h m\) with \(m\) odd,
+\(\Delta=t-s\), \(a=\nu_2(\Delta)\), and \(K=2^{h+1}\).
+The Artin--Schreier different must have degree four.
+At zero the original pole has order \(-s\) if \(s<0\), and at
+infinity it has order \(t-2d\) if \(t>2d\). These orders are odd,
+so the leading terms survive reduction.
+
+At an \(m\)th root of unity \(\alpha\), the original pole has order
+\(K\) if \(\alpha^\Delta\ne1\), and order
+\(k=\max(0,K-2^a)\) otherwise, with zero denoting a regular point.
+For any such pole of even order \(j\ge4\), write
+\(u=T/\alpha-1\). The identity
+\(dH/du=H/(1+u)\) forces the coefficient of \(u^{-(j-1)}\)
+to equal the nonzero leading coefficient of \(u^{-j}\).
+Removing the leading square introduces a term of order
+\(j/2<j-1\), so the reduced order is exactly \(j-1\).
+If \(m\nmid\Delta\), there are
+\(m-\gcd(m,\Delta)\ge2\) roots with original order \(K\).
+Their total contribution is at least \(2K\ge8\).
+Hence \(m\mid\Delta\).
+
+When \(2d\mid\Delta\), the quotient is a Laurent polynomial with
+consecutive exponents \(s,s+2d,\ldots,t-2d\), all odd.
+Two simple poles would require both extremes \(-1,1\), impossible
+with step \(2d\ge4\). A single cubic pole forces all exponents to
+lie in \([1,3]\) or \([-3,-1]\), hence there is only one term,
+of exponent \(3\) or \(-3\). This gives the unbounded row.
+
+Otherwise \(a\le h\) and all \(m\) roots have the same original
+order \(k=K-2^a\ge2\). If \(k\ge4\), their total contribution
+\(mk\) forces \(m=1\), \(k=4\) and \(h=a=2\).
+There are no endpoint poles, so \(0<s<t<8\) and
+\(t-s\equiv4\pmod8\). This gives \((1,5)\) and its inverse.
+
+For \(k=2\) one has \(h=a=1\), so \(d=2m\) and
+\(\Delta=2mb\) for odd positive \(b\). At \(\alpha^m=1\)
+we have
+\[
+ H=T^s\left(\frac{1+T^{mb}}{(1+T^m)^2}\right)^2
+   =\alpha^s u^{-2}+\alpha^s u^{-1}+O(1).
+\]
+Indeed the fraction inside the square has leading term \(u^{-1}\)
+since \(m,b\) are odd. Removing the square leaves a simple pole
+exactly when \(\alpha^s+\sqrt{\alpha^s}\ne0\).
+Thus \(f=m-\gcd(m,s)\) finite nonzero simple poles remain.
+The even integer \(f\) must be zero or two. For \(f=2\),
+\(\gcd(m,s)\) divides two and is odd, so \(m=3\).
+Avoiding endpoint poles requires \(0<s<t<12\).
+The solutions with \(t-s\equiv6\pmod{12}\) and \(3\nmid s\)
+are \((1,7)\) and its inverse.
+
+For \(f=0\), \(m\mid s\). A single cubic pole gives, up to
+inversion, \(s=-3\), \(t=-3+2mb\le4m\). Thus \(m=1\) and
+\(b=1,3\), or \(m=3\) and \(b=1\). Two simple poles give
+\(s=-1\), \(m=1\), \(t=5\). Each listed pair attains
+different degree four by the same local computations.
+\end{proof}

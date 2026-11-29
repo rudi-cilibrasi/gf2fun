@@ -1,0 +1,91 @@
+\clearpage
+\section{Multiplicative logarithms of an elliptic generator and its pairing}
+\label{sec:1229-elliptic-generator-logarithms}
+Use the $(221,442,504)$ root $r$, the primitive binary generator $g$,
+and the Gauss embedding of Section~\ref{sec:1229-quadratic-elliptic-orders}.
+Write $q=2^{1229}$, $Q=q+1$, and $M=18155210416805005140772877421329$.
+For the marked generator $P=(x,y)$ of $E:y^2+y=x^3$ one has
+\[
+       x=(1+r^{504})^{-1},\qquad y=r^{221}x^2,\qquad y+1=r^{-221}x.
+\]
+Let $D=(0,0)$, $R=P+D$, $\tau(x,y)=(x+1,y+x+\omega)$, and
+$z=e_Q(P,\tau P)$. Direct collision logarithms to base $g$, modulo $M$,
+give
+\[
+\begin{array}{c|r}
+\text{element of }\mathbb F_q^\times&\log_g\\\hline
+ r&6617452064627321205236999329997\\
+ x&11239033520973376731543470769943\\
+ 1+r^{221}&2727334281527244379086490949115\\
+ z+z^{-1}&14867800751020213902827159625972
+\end{array}
+\]
+
+\paragraph{A sparse-root power as generator abscissa.}
+The chord from $P$ to $D$ has slope $y/x$, giving
+$x(R)=y/x^2=r^{221}$ and $y(R)=1/(y+1)=r^{221}/x$.
+In this embedding $[Q/3]P=-D$, so $R=[1-Q/3]P$.
+Since $Q/3\equiv2\pmod 3$, the square of this scalar is $1\bmod Q$.
+Consequently $R$ generates $E(\mathbb F_q)$ and
+$e_Q(R,\tau R)=z$. The last equality follows by bilinearity.
+The other two specializations with shape $(2,0,1)$, whose first taps
+are $178$ and $201$, have $P$ of order $Q/3$. For both, $P+D$ has
+order $Q$ and $x(P+D)=r^u$ with $\gcd(u,q-1)=1$.
+Thus all three sparse roots have a unit power which is a generator
+abscissa.
+
+The four collision receipts determine nine further projected logs by
+integer linear combinations. For the two ordinates this gives
+\[
+\begin{aligned}
+ \log_g y &\equiv 14362929563379323417860722341574 \pmod M,\\
+ \log_g(y+1) &\equiv 1198960582735801635996812546926 \pmod M.
+\end{aligned}
+\]
+The four tabulated elements and the nine values
+$r^{504}$, $x+1$, $1+r^{63}$, $y$, $y+1$, $x(R)$, $y(R)$,
+$y(R)+1$ and $x(P-D)$ all pass the four known prime-index tests for $q-1$ and have
+nontrivial projection to its unfactored cofactor.
+
+\paragraph{Logs in the quadratic field.}
+The element $gz$ generates $\mathbb F_{q^2}^\times$, since $g,z$
+have coprime orders $q-1,Q$. In the cyclic quotient of order $MQ$,
+the exponents of $\sqrt r\,z$ and $1+z$ to this base are determined by
+\[
+\begin{array}{c|cc}
+ &\bmod M&\bmod Q\\\hline
+ \sqrt r\,z&\tfrac12\log_g r&1\\
+ 1+z&\tfrac12\log_g(z+z^{-1})&\tfrac12
+\end{array}
+\]
+Indeed $(1+z)^Q=z+z^{-1}$ and $(1+z)^2/(z+z^{-1})=z$.
+The checker combines each pair by CRT and directly verifies both
+1333-bit-modulus field powers.
+
+An independent primitive circle reference $z_0$ has trace $t=g^{21}$
+as in Section~\ref{sec:1229-monomial-circle-lifts}. Choose
+$z_0=t(b+\omega)$, where $b$ is the binary half-trace of $1+t^{-2}$,
+so that $b^2+b=1+t^{-2}$. Its four prime-index tests give order $Q$.
+The actual pairing has $\log_{z_0} z=4538\pmod{7377}$, where
+$7377=3\cdot2459$. Hence relative to the independently specified
+primitive element $gz_0$, the lifts $\sqrt r\,z$ and $1+z$ have
+exponents $5894674506285537828783417222886259$ and
+$43398386796539472393398590616789296$ modulo $7377M$, respectively.
+
+\paragraph{Comparison with fully logged factors.}
+For every binary or quaternary reference $V$ in the two catalogues
+of $52\,488$ and $245\,974$ elements, the equation
+\[
+          r^a x^b=V^{c2^j},\qquad |a|,|b|\le1024,\quad
+          (a,b)\ne(0,0),\quad 1\le |c|\le63
+\]
+has no solution for any binary Frobenius shift $j$.
+In the 74-bit prime component the map $v\mapsto v^{2458}$ on
+nonzero logarithms has kernel $\langle-1,2\rangle$.
+Removing the common sign and powers of two from $(a,b)$ leaves
+$1\,573\,888$ distinct nonzero classes. Against the odd parts of the
+reference multipliers they produce no equality in the quotient
+of order $M$. The same search recovers a planted signed shift and
+its triple scaling.
+The field-power and optional catalogue replays are in
+\nolinkurl{scripts/check_1229_elliptic_generator_logarithms.py}.

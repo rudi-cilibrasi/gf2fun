@@ -20,10 +20,8 @@ from check_factor_base import DATA
 from check_quadratic_mixed_genera import genus, polar_data
 
 
-def minimizing_charts(taps):
+def charts_for(taps):
     entries = (0, *taps, N)
-    best = None
-    charts = set()
     for a, b, c in itertools.permutations(entries, 3):
         shift = 2*b-a
         u = a-b
@@ -33,15 +31,14 @@ def minimizing_charts(taps):
             v = -v
         d = (c-b)//v
         s, t = sorted((s//v,t//v))
-        if (s-t) % 2 == 0:
-            continue
-        g = genus(d, polar_data(d,s), polar_data(d,t))
-        if best is None or g < best:
-            best = g
-            charts = set()
-        if g == best:
-            charts.add((d,s,t,u,v))
-    return best, sorted(charts)
+        yield d,s,t,u,v
+
+
+def minimizing_charts(taps):
+    values = [(genus(d, polar_data(d,s), polar_data(d,t)), (d,s,t,u,v))
+              for d,s,t,u,v in charts_for(taps) if (s-t)%2]
+    best = min(g for g, _ in values)
+    return best, sorted({chart for g,chart in values if g==best})
 
 
 def main():

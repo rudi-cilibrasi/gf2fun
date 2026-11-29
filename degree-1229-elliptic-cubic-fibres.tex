@@ -1,0 +1,126 @@
+\clearpage
+\section{Cubic lifts of sparse roots and towers of relative norm maps}
+\label{sec:1229-elliptic-cubic-fibres}
+
+Over $H=\mathbb F_{2^n}$ with $n$ odd let $E:y^2+y=x^3$ and
+$\pi(x,y)=(x^2,y^2)$. Exactly one of $r,r+1$ is an abscissa of
+$E(H)$: for $x=r+\delta$ take $\delta=\operatorname{Tr}(r^3)$,
+since $\operatorname{Tr}(r^2+r)=0$. Put $P=(x,y)$ and $a=x+1$.
+For the degree-three separable endomorphism $\phi=1-\pi$,
+\[
+       x(\phi L)=t+1+t^{-2}, \qquad t=x(L).
+\]
+Indeed the slope for $L-\pi L$ is $(t^3+1)/(t+t^2)$; the simplified
+rational formula also holds at the removable exceptional value.
+Since $\pi^2=[-2]$, one has $(1-\pi)(1+\pi)=[3]$.
+The map $1+\pi$ is injective on $E(H)$: a point in its kernel is
+negated by $\pi$ and fixed by $\pi^n$, and $E(H)$ has odd order.
+Hence $\phi(E(H))=3E(H)$.
+
+For a degree-$n$ abscissa $x$ with $n>1$,
+the polynomial for $U=1/t$ is
+\[
+                         U^3+aU+1.
+\]
+Its three roots are distinct. If $t$ is rational, any point above it
+is fixed or negated by $\pi^n$. The latter cannot map to the
+nonzero rational point $P$ or $-P$, so a rational root gives
+a rational inverse image. Translation by the three rational kernel
+points yields all three. Otherwise the cubic is irreducible.
+For splitting computations, $U^{2^j}=b_jU+d_jU^2$ in its quotient
+algebra, with $(b_0,d_0)=(1,0)$ and
+\[
+            (b_{j+1},d_{j+1})=(d_j^2,\ b_j^2+a d_j^2).
+\]
+It splits exactly when $(b_n,d_n)=(1,0)$. This criterion reproduces
+every signed norm class after forgetting the sign in
+Section~\ref{sec:1229-elliptic-norm-divisibility}.
+
+For $n=1229$, exactly $424{,}320$ oriented pentanomial roots give an
+irreducible cubic with $x=r$, and $1{,}955$ do so with $x=r+1$.
+The other $212{,}891$ cubics split. Every irreducible cubic above
+gives binary degree $3687$, since $r=U^2+U^{-1}+1+\delta$.
+In its cubic extension $\operatorname{Norm}(U)=1$ and
+$\operatorname{Norm}(U+1)=r+1+\delta$. The two base-field
+and relative norm-kernel orders $q-1$ and $q^2+q+1$, $q=2^n$, are
+coprime, as $q\equiv2\pmod3$. In particular
+$\operatorname{ord}(rU)=\operatorname{ord}(r)\operatorname{ord}(U)$,
+and $\operatorname{Norm}(rU)=r^3$. Full multiplicative order of
+$rU$ would imply full order of the corresponding sparse root.
+
+\paragraph{Iterating the cubic.}
+Start from any $P_0\in E(\mathbb F_{2^n})$ of order $h$ containing
+the full $3$-part of $2^n+1$, with $x(P_0)$ of degree $n>1$ odd.
+Choose successively $\phi P_{j+1}=P_j$ and set $t_j=x(P_j)$.
+Then $t_j$ has binary degree $3^j n$ and $P_j$ has order $3^j h$.
+To prove this inductively, $P_j$ is not divisible by three in its
+current cyclic elliptic group. Cyclicity follows from the
+invariant-factor theorem and $\gcd(2^m-1,2^m+1)=1$ in every odd
+degree $m$. The cubic for $1/t_{j+1}$ is irreducible by the preceding
+test. The ordinate is rational over the same cubic extension by
+the same fixed-or-negated argument, and $t_j=\phi_x(t_{j+1})$
+recovers the preceding field. The points mapping to $P_j$ have
+order $3\operatorname{ord}(P_j)$: they lie in a cyclic group
+and its unique subgroup of order three is the kernel of $\phi$.
+Finally $\nu_3(2^{3m}+1)=\nu_3(2^m+1)+1$, since
+$2^{2m}-2^m+1=3\bmod9$ for $2^m=-1\bmod3$. This restores the
+induction hypothesis. At every step the cubic for $t_{j+1}$,
+$T^3+(1+t_j)T^2+1$, also gives
+\[
+       \operatorname{Norm}(1+t_{j+1})=1+t_j.
+\]
+In particular all $1{,}955$ cases with $t_0=r+1$ give infinite
+towers whose iterated norm of $1+t_j$ is the sparse root $r$.
+
+\paragraph{Primitive starting values without a weight restriction.}
+For every odd prime $n>3$, put $q=2^n$. The fraction of all
+$r\in\mathbb F_q$ for which $t_0=r+1$ is the abscissa of an elliptic
+generator and all six binary projective images of $r$ are multiplicatively
+primitive is
+\[
+                         \tfrac13+O((\log n)/n).
+\]
+Every such $r$ starts the norm tower above. Indeed the cyclic group
+of order $q+1$ has $\varphi(q+1)/2$ generator abscissae, counted
+in pairs of opposite points. Each gives exactly one translated input
+$r=t_0+1$, distinct from $0$ and $1$. A projective transformation
+permutes $\mathbb F_q\setminus\{0,1\}$ when it permutes $0,1,\infty$.
+Consequently the number of simultaneous cases lies between
+\[
+ \frac{\varphi(q+1)}2-6\big(q-1-\varphi(q-1)\big)
+ \quad\text{and}\quad \frac{\varphi(q+1)}2 .
+\]
+Every prime of $q-1$ has order $n$ for the base two, and every prime
+of $q+1$ other than three has order $2n$. They are all $1\bmod 2n$.
+For either integer there are at most $n+1$ distinct such primes, so
+the sum of their reciprocals is bounded by
+$\sum_{j=1}^{n+1}(2nj)^{-1}=O((\log n)/n)$.
+The two totient products give the asserted estimate. At $n=1229$
+the lower bound already exceeds $0.3329q$. For this last inequality
+use the four known primes of $q+1$ and bound the missing fraction
+of $\mathbb F_q^*$ by the sum of the four known prime reciprocals
+for $q-1$ plus $13/B_{\rm ext}$ from
+Section~\ref{sec:1229-prime-pair-front}. The degree-$1229$ sparse
+inputs are a separate finite population.
+
+\paragraph{First-level weights.}
+For $V=U,U+1,U/(1+U)$ and their reciprocals, the minimum weights
+of the degree-$3687$ polynomials are
+\[
+\begin{array}{c|rrr}
+ & U & U+1 & U/(1+U)\\ \hline
+x=r &263&397&263\\
+x=r+1&57&335&303
+\end{array}
+\]
+For each mode write $U=A(V)/B(V)$. If $I$ is the binary support
+of the sparse root, the homogeneous substitution gives
+\[
+ \sum_{e\in I}(AB^2)^{n-e}
+       \bigl(A^3+(1+\delta)AB^2+B^3\bigr)^e .
+\]
+The verifier \path{scripts/check_1229_elliptic_cubic_fibres.py}
+checks all $1{,}278{,}825$ values up to reciprocation with
+\texttt{--weights}, and directly factors or tests every extremal
+polynomial. Its \texttt{--backend} option independently checks all
+$639{,}166$ splitting classes with the adjacent C++ recurrence.

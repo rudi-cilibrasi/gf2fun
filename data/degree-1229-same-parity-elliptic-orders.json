@@ -1,0 +1,224 @@
+{
+  "rows": [
+    {
+      "oriented_taps": [
+        4,
+        150,
+        1154
+      ],
+      "root_hex": "0x78641c37762dc6f86743bb2b1c979f9b87fbd41160643a645461b685ff17535b7ddd2c3813f48cdc48804dc9fde4a0ca68624e00132d3672d9212b3827174d17375d9564b34b24bc7bb012e5c693b4949cb570f7c8d1f1042d85abfaa43672bbe32715cdeb1144b2c7892b18e0950413db8b80fef50516d8fe28c225e785215ba9ddddddc7450f973bdc68983997a70a8aa78675ff87a606650",
+      "literal_index": 3,
+      "marked_index": 1
+    },
+    {
+      "oriented_taps": [
+        626,
+        820,
+        1206
+      ],
+      "root_hex": "0x160b637c77e1e0056e5cf96bb0ebaf3aa1a7782bd63269fa4aa6649f86999a3adb0f7b340a92c478552d0ccfe25eb446b003f93a18eab9fcb51d63e1b732069d173f64a575f2c0718e72ea72e45258e886cdd0415e65dde55a1691502b09648e9b9573a2e0ed98beac3efb9e2eaf83db23e57651fe6fa86d05ae9e1998b304cfe31ebd87feef36aad15286b0f91aba22ba8758e2ced6206b0fbd",
+      "literal_index": 1,
+      "marked_index": 1
+    },
+    {
+      "oriented_taps": [
+        35,
+        316,
+        714
+      ],
+      "root_hex": "0x14a7fef18d755b56e2cca46eef7cb94c70bd6e586a6c5cbde0098bc766e6de4910d1c176fa05177474542e9461851763a87d926a71e0e3ce3d3b07f6896cfc440b2403bbcdab7177383c026e376ac1f2bf64c9a802b886509db7df8b99885a485a30ea443a5dc369b14166a8a10c44680290b4ae5b19516cfa0d20aaa3c0d337d6f78f5644d633b2996a776759592bc2e0cb1b443e0738b05e0",
+      "literal_index": 1,
+      "marked_index": 1
+    },
+    {
+      "oriented_taps": [
+        478,
+        635,
+        1188
+      ],
+      "root_hex": "0x84bc245311035d824ca76b95a7eb6642ac2de2eaacb7200c9df5d47b65c7343f3179092099c8d0b0890d9b81134dd45b180402a7e44b4c903481861171f206440f5ea16f6fd34c02b2b2a1fda9936006d86e31661e5253c9541c089039b58d0d91b9e006bfc5c5dfcd3923beac6f6c5c8e411476398c8fed202922724f3cea9bf835fdae940d5c48f5668d689081ee44fb1e94450e8c7f400f7",
+      "literal_index": 3,
+      "marked_index": 1
+    },
+    {
+      "oriented_taps": [
+        47,
+        488,
+        788
+      ],
+      "root_hex": "0x17dd20bb0d4dc45d9b1e177964b34937f0e30397d12b63f3ae9194da9aeaa36dd54a74184e3c69d988746a7962c41e525b73cc5434ef6b8ccae3513a1e7a6f7fe948a6f8513a2f2d7aca90520e445bdeed3a4816547412f93e0789a171a1204410cf93088429fd63f21c6ef8716e02e10f2eca9bd8aad21795cd898299ae7544c31dc75801285b6b2451ffa4d8dfc210d22941f73b3cf84bb9bb",
+      "literal_index": 1,
+      "old_reference_residues": [
+        1,
+        532,
+        162856529,
+        343232490
+      ]
+    },
+    {
+      "oriented_taps": [
+        592,
+        622,
+        1139
+      ],
+      "root_hex": "0x19e8328502087ac6cf88f6cb37afeb877e0907532c12a81b3e7c535527855deb58551a1b9313ee5b1aa4cb846658e9bd28814b006abb7407ddb870a9e942a28f3193e299711078ec7458ba9328e88d51ebc3a54d17cfe3fb054f3e9721e6cb94ca376bad15d7313713a1f42b718b613fe6cf50bc5048a557efd19a21a253c13a5006673526cde3dea9c832a20c08d7d7aafd4f802d20fff6c24b",
+      "literal_index": 1,
+      "marked_index": 3
+    },
+    {
+      "oriented_taps": [
+        196,
+        674,
+        1110
+      ],
+      "root_hex": "0x1f7e2167171634891333fec06220d6b8be35ff9bf3a728eb92e565df508c905ff00341d60463456c722b0c984a1dfee4717ad538ec19e397c2888f546e92ea625486e4e75dec4d314bfd433357fa16f81c27737de8e986fe66d22f6e9c8345fc2d0bebe04ff3b4a54e25d5cf4fdbd717e7548dca48c104880bf1a702d0babe3afd0399dc478790701b1c530c13d9f5cee8b1d28ceff1a4aa39d5",
+      "literal_index": 3,
+      "marked_index": 1
+    },
+    {
+      "oriented_taps": [
+        450,
+        554,
+        1108
+      ],
+      "root_hex": "0x1dc113841fbd8f7dfe1b0a4d497cf1985b248ebc375e5d96839149c2a4b2cd3f1d5e2d87946145a68448145a5153ca981c522d2c7dd8bc19c60d53d73893dccab27c5c3e76db4eefc3cae91a202f5827cd47ae9f0dc2abdfd1cc4320607ca106084f8d793f8f2f860387b6676865a311e397b618c94f7c4299956bb0d5f9c583b18722d67ed011ab64da9a6238a904fe187695627fb2031763e1",
+      "literal_index": 1,
+      "even_order": false
+    },
+    {
+      "oriented_taps": [
+        410,
+        546,
+        1093
+      ],
+      "root_hex": "0x1a237aebe0718f7f0c2e1739b412ac4c8b48ba79260c8844e475d5e81a8dcfbc8f35e49d826b24868bdc53da7dcabbc6d04bb739a763b61600200d6ff8d040f61a63bd62af95b59e2d0e81b2805df09ce4920601617304557f443914eb606eb80db34998e9d6aa668b4b6623b3602bec06608e08ba2386916d40564ce9461078bfe1ac0f77b280bc6b567f9ede3b549bdef6e5fe41f565464ec2",
+      "literal_index": 1,
+      "old_reference_residues": [
+        0,
+        1602,
+        45790471,
+        230605000
+      ]
+    },
+    {
+      "oriented_taps": [
+        683,
+        742,
+        1092
+      ],
+      "root_hex": "0x18457d4c953b62b34fdf3b7e0b3752fe31b3e0af7dc3e786779fdbb37948684eca1ef54f0ab5af1e404dfd993c521b25b55e6046e062f4656bea82a71dd988a7f4ff213481486654d7b2b222a7501a0d22b3a2d6079a908925173443fb0f89d97b2bc0c797242b738c2e47654d9a3fc1259a8e4e2dc4e4b7ed1749938336cc53411d7f52ad835d9b776c3a61f2d49c97b832b0b9f706e48db6f9",
+      "literal_index": 3,
+      "marked_index": 1
+    },
+    {
+      "oriented_taps": [
+        222,
+        781,
+        892
+      ],
+      "root_hex": "0xa404a4d5a3f8003be6992a047aa8679fa90da40b978ef3932fdf30f194778b8861d1aeb89ccb71aa4879080e7442159ead3c6104a7c7018885d4329d6d12d320767e12e06e56f9b1710c5c429180b7a6326c9a2122681a738fb9bdfefa2510188fdc2435bb25c0c689488f6a22624f573cdf1f52860764c4f197dac7a3ac823dad1e02c9b7f9cdcf7c27e8b6b427a38fe05257cb908e745e84e",
+      "literal_index": 3,
+      "marked_index": 3
+    },
+    {
+      "oriented_taps": [
+        486,
+        676,
+        986
+      ],
+      "root_hex": "0x1fad40d8885e66e28ab7aaa3bb4383707d30c90929a694c836238522b27c8270d7bae436af9cca20afdeec35b6f5385b77c1263277ab41ecabe3b97509bb55e12bc0c919c47a3e6bd960759e2880236ec5ed89caac66bac5a1c07c1a64ab4877208e307034b7b9fa7ced95db1a7e89166700c70f70d6659d561842a33077e4dab9286d657bcba105b6a8a2bf17fe047d07eda96bfc2d3fb291b8",
+      "literal_index": 1,
+      "marked_index": 1
+    },
+    {
+      "oriented_taps": [
+        247,
+        389,
+        562
+      ],
+      "root_hex": "0x18ce4943cdd31157d15ac6707d23b4fbc7ad9b44e97fd5c5d485ea652fc3c24287d8025e3996ba8371ec75e43235fbfde77285022dd87b8ea1b4e9a821d183c50168afd1e7774f1ba033345ffa35b9076003a7fc654b534ffc6bdfb60590c29f4be4020d41c9f298c5fee7f376f51fd7f1d31212b4b028257265c9128cf84d9c52188ab456712682b78702c854b1e1498d0df8daf52153bba6ac",
+      "literal_index": 1,
+      "old_reference_residues": [
+        0,
+        279,
+        34775175,
+        175703263
+      ]
+    },
+    {
+      "oriented_taps": [
+        667,
+        840,
+        982
+      ],
+      "root_hex": "0x19ec74cd62a717942d710e8c1f2d90d3e9baeecc0fea1fb6db4591b137949881ba3461f9e06c695e06d55d044a373bb9445266bb54eb825df482e265899bcd36bb7a9fdac5d72d1afcac2e307a0a892236f7df096d31a83fed9d617582e23d6f860b4a94be2cb98ef1a15b79fb93c2ff9ddad1a09f665d9f452266fd63e10115e05c70add0f4b904b29adfcebb9b8aa064e3958dfb3ae564628",
+      "literal_index": 3,
+      "old_reference_residues": [
+        2,
+        2180,
+        195981866,
+        276074680
+      ]
+    },
+    {
+      "oriented_taps": [
+        430,
+        619,
+        851
+      ],
+      "root_hex": "0x11d240eb7026a62076b67883d979a13b4d87458c611bd78fe20ea82fb0b822a85dfd9064ed5c5a8f1c4bde95a81a0a09793768fac815d850af6f9c24b6309ae4264a03306165755d3457f0bc520208124d0f980c38fc06afe8a0a7571c4b131d2b48ec32219c59af8079bcf57a7205fe4bc530bfb6389cd57156d635d41a66dd92605d7a26a77503dcb267c24bc2e6ff1a69adab429c324e13a0",
+      "literal_index": 1,
+      "marked_index": 3
+    },
+    {
+      "oriented_taps": [
+        419,
+        540,
+        838
+      ],
+      "root_hex": "0x1a764dab8f45b5d74c3637c75097f008e809497d11b28eb82d7488220d67bfe745a69cac32c211d3d60bc8d47962c8dce5c4f9edec1dad9e0172d511f4879b68ec09cd57d6f089bb6577f43ee04476b44b9f6ba692ce682fa85e34c12fb7601327a81c462a98a7c35f043aa7f45a8b18b43241e6557e48be9abb1f035710bc33f281f7368fefaafc0ce9ff0ed849b9c298060643efda824ff764",
+      "literal_index": 1,
+      "even_order": true
+    },
+    {
+      "oriented_taps": [
+        455,
+        658,
+        823
+      ],
+      "root_hex": "0x173d374a163b5b66bfcf7d2b19f66ecbcca43b6c62249dfe0199724fdc7da3c48a563a581140c6b8e8d5689ddc7524ee84d93bd352be31cd7a691acaf9886e3c123d38f9d1d784c554b736bd4c099e4c4fa0448c0bf52f0ea818e64cee2ee2476442b3e4058e674fe658ee08419110679c03da19dfa4ec07f517dadbd451ac46f21a54c503c76071f90a30648cb6dcaee5b76613115e94d23718",
+      "literal_index": 1,
+      "marked_index": 3
+    },
+    {
+      "oriented_taps": [
+        484,
+        658,
+        707
+      ],
+      "root_hex": "0x99bd9871175bccffae9340b8318a227f28f003b1121d97c0b120465445bdaffd83109d68cfcf8ef07a618db90f42ccbbf3878acf42af3ccdf64772860c3d1ac3b4879215e1bb43479a893d3098042d029ea25117046de0de2dac6a945def4bcb2cde74b6b8c3471514e0214818dc71a1d1b4cd3bfd745d2467f01a1f32dfa151f7222d347c8a5ae816e043e68a60566b6c863e9d6b63dcc1caf",
+      "literal_index": 3,
+      "marked_index": 3
+    }
+  ],
+  "twist_pairing": {
+    "prime": 36871,
+    "self_frobenius": [
+      26262,
+      23739
+    ],
+    "joint": 35034,
+    "point_coefficients": [
+      5379,
+      26351
+    ],
+    "sparse_projection_logs_to_joint": [
+      18573,
+      18682
+    ]
+  },
+  "twist_progression": {
+    "log_block": 20,
+    "product": 64642332954006321507120031337815894440874465528512123056602154635986637292295067294790130389969478220462921748311484221845568008344748180479929217555937066707814118835939650573036650425088319251874772792256962101163957953972620694854043001377437240869786319444364400673631682405064208789276396529748748274446099020474689936994691411761440966677196265600129
+  }
+}

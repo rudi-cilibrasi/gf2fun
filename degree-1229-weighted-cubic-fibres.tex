@@ -1,0 +1,84 @@
+\clearpage
+\section{A cubic norm lift of weight 99 for the reciprocal pair $(3,9,768)$}
+\label{sec:1229-weighted-cubic-fibres}
+
+Put $q=2^{1229}$. For an oriented sparse root $r$ in $H=\mathbb F_q$,
+take the nonsplit cubic
+$U^3+(r+c)U+1=0$, with $c=1$ on the direct elliptic lift and $c=0$
+on the translated lift. The weighted variable $W=rU$ satisfies
+\[
+ W=U^3+cU+1,\qquad
+ W^3+(r^3+cr^2)W+r^3=0 .
+\]
+Its norm from $\mathbb F_{q^3}$ to $H$ is $r^3$, whereas
+$\mathrm N(W+1)=1+cr^2$. Since $\gcd(3,q-1)=1$, the norm of $W$
+recovers $r$ by a unit power. Thus $\mathbb F_2(W)$ contains $H$,
+and it contains $U=W/r$; its degree is $3687$. Moreover
+$\mathrm N(U)=1$ and $\gcd(q-1,q^2+q+1)=1$, giving
+$\operatorname{ord}(W)=\operatorname{ord}(r)\operatorname{ord}(U)$.
+
+The six binary projective images have three weights up to
+reciprocity. The table gives each minimum across all nonsplit
+orientations of the indicated kind. Every entry has a unique
+minimizing oriented support.
+\[
+\begin{array}{c|r|l|r|l}
+ c&\text{fibres}&\text{image up to reciprocal}&\text{weight}&
+ \text{oriented taps}\\\hline
+1&424320&W&287&(2,4,1101)\\
+ &&W+1&913&(2,4,1101)\\
+ &&(W+1)/W&581&(2,989,1085)\\\hline
+0&1955&W&109&(461,1220,1226)\\
+ &&W+1&345&(387,614,1228)\\
+ &&(W+1)/W&99&(461,1220,1226)
+\end{array}
+\]
+In the last row $W+1=U^3$, so the weight-$99$ root is
+$Z=U^2/r$. Its order equals that of the weight-$109$ root $W$,
+and $\mathrm N(Z)=r^{-3}$. A proof that either is primitive in degree
+$3687$ would certify the reciprocal pair $(3,9,768)$ in degree $1229$.
+
+\paragraph{Order of the two record roots.}
+Write $K$ for the certified four-prime part of $q-1$ and
+$L$ for the product of the seven primes
+\[
+\begin{gathered}
+ 7,\quad 884881,\quad 31118281,\quad 348538449237993241,\\
+ 173074660293824895961,\quad11270567044835751706351,\quad
+ 18763321566221000425556358463 .
+\end{gathered}
+\]
+They divide $q^2+q+1$ to the first power. At all four distinct
+supports in the table, all four prime-index tests on $r$ and all
+seven on $U$ pass, as do $r^K\ne1$ and $U^L\ne1$. Each prime of
+$R=(q^2+q+1)/L$ has order of $2$ equal to $3687$:
+the order divides $3\cdot1229$, the divisors of $1229$ are excluded by
+$\gcd(q-1,R)=1$, and order three would give the removed prime seven.
+It therefore has the form $1+7374j$. The product over
+$1\le j\le2^{36}$ is coprime to $R$. Together with the bound
+$306778565127438235945$ for primes of $(q-1)/K$
+from Section~\ref{sec:1229-small-factor-floor}, this gives
+\[
+ \operatorname{ord}(Z)=\operatorname{ord}(W)>
+ K L\cdot306778565127438235945\cdot506737421451265 > 2^{743}
+\]
+at the weight-$99$ support. The same bound holds for the
+untransformed $W$ at the other three supports.
+
+\paragraph{Finite census.}
+For each exponent $e$ precompute $W^e U^{1229-e}$ modulo
+$U^3+cU+W+1$. Summing the five contributions gives
+$A+BU+CU^2$ whose norm over $\mathbb F_2(W)$ is the polynomial
+of $W$. With $p=c$, $t=W+1$, its determinant is
+\[
+ A^3+p^2AC^2+pAB^2+t(ABC+B^3+pBC^2)+t^2C^3 .
+\]
+This resultant vanishes at the indicated $W$. It is monic of degree
+$3687$ for every record and hence equals the minimal polynomial.
+Taylor shift by one and reversal supply the remaining weights.
+For all six minima a separate scalar Berlekamp--Massey computation in
+the $U$ basis reconstructs the whole polynomial and tests its
+annihilation. The checker is
+\nolinkurl{scripts/check_1229_weighted_cubic_fibres.py}
+with the adjacent C++17 backend. The option
+\texttt{--relative-sieve} recomputes the $2^{36}$-term product.

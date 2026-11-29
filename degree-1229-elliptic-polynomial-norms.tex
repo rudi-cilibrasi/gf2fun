@@ -1,0 +1,138 @@
+\section{Polynomial norms and signed elliptic three-components of the sparse roots}
+\label{sec:1229-elliptic-norm-divisibility}
+Let $E:y^2+y=x^3$ over $K=\mathbb F_{2^{1229}}$.
+For each root $r$ of an irreducible degree-$1229$ pentanomial $f$,
+exactly one of $x=r,r+1$ occurs on $E(K)$:
+$\operatorname{Tr}((r+1)^3)=\operatorname{Tr}(r^3)+1$.
+Choose the lift $P=(x,y)$ with $\operatorname{Tr}(y)=0$.
+The elliptic trace $S=\sum_{j=0}^{1228}P^{(2^j)}$ lies in
+$E(\mathbb F_2)=\{O,C,-C\}$, with $C=(0,0)$ and $-C=(0,1)$.
+It equals the component $[(2^{1229}+1)/3]P$. In particular
+$S=O$ exactly when $P$ is divisible by three in $E(K)$.
+
+Write $x=r+\delta$, $\delta\in\{0,1\}$, and $x_0=X+\delta$.
+The calculation gives an exact polynomial identity for every support:
+\[
+ A(X)^2+A(X)B(X)+x_0^3 B(X)^2 =
+ \begin{cases}
+ f(X),& S=O,\\
+ x_0 f(X),& S\ne O.
+ \end{cases}
+\]
+In the second case $B(\delta)=1$ and $S=(0,1+A(\delta))$.
+Here are the counts by the orientation used in the irreducible support
+archive; Frobenius conjugation preserves each entry.
+\[
+\begin{array}{l|rrr|rrr}
+&\multicolumn{3}{c|}{x=r}&\multicolumn{3}{c}{x=r+1}\\
+& O&C&-C&O&C&-C\\\hline
+\text{canonical}&106\,688&106\,460&106\,422&7&4&2\\
+\text{reciprocal}&105\,246&105\,713&105\,725&950&999&950
+\end{array}
+\]
+For the $2912$ translated supports the minimum weight of $f(X+1)$ is
+$37$, attained only at taps $(22,197,1228)$ by direct binary expansion.
+Thus none of their abscissas coincides with a direct sparse-root abscissa.
+The charts give $785\,535\,014$ distinct half-trace points with conjugates,
+including $261\,643\,039$ in $3E(K)$. Taking both signs doubles both counts.
+
+The Seroussi and Product roots, with taps $(2,6,15)$ and $(27,50,77)$,
+both give $x=r$ and $S=O$. This also holds for the tap triples
+$(77,646,861)$, $(332,726,1089)$ and $(136,683,819)$.
+For $(166,249,332)$ one has $x=r$ and $S=C$.
+
+The same dichotomy holds for every binary irreducible $f$ of odd
+degree $n=2m+1\ge3$. For $x_0=X+\delta$ chosen as above,
+exactly one of $f,x_0 f$ is an affine polynomial norm. Its residual
+linear point determines the signed elliptic trace of the half-trace
+lift. The norm criterion thus applies in particular when $3\mid n$.
+
+\begin{proof}
+Let $\pi$ denote binary Frobenius. Doubling on $E$ gives
+$[2](x,y)=(x^4,y^4+1)$, so $\pi^2=[-2]$.
+In odd degree $n$ exactly half the field elements satisfy
+$\operatorname{Tr}(x^3)=0$ since cubing permutes the field.
+Thus $|E(\mathbb F_{2^n})|=2^n+1$.
+The three-torsion is rational over $\mathbb F_4$, by
+$\pi^2=[-2]$, so its rational subgroup in odd degree is
+$E(\mathbb F_2)=\langle C\rangle$. The isogeny
+$1+\pi+\cdots+\pi^{n-1}$ is separable, and its product with
+$1-\pi$ is $1-\pi^n$. Thus its kernel consists of rational
+points and has size $(2^n+1)/3$. This kernel contains $3E(\mathbb F_{2^n})$
+and hence equals it. At $n=1229$ the group size is $6\pmod9$.
+Both the trace and multiplication by $(2^{1229}+1)/3$ send $C$
+to $-C$ and kill $3E(K)$, so they agree.
+
+For the norm test put $m=(n-1)/2$. Compute the half-trace of $x^3$
+modulo $f$ as $y$; it satisfies $y^2+y=x^3$ and has trace zero.
+In Euclidean reduction of $(f,0),(y,1)$ let $(U,V)$ be the first
+pair with $\deg U\le m$; it satisfies $U\equiv yV\pmod f$.
+The denominator degree is at most $m$ since it equals $n$ minus
+the preceding remainder degree, or is zero initially.
+If $\deg V<m$, take $(A,B)=(U,V)$. Its norm is a nonzero multiple of
+$f$ of degree at most $n$, hence equals $f$. The norm cannot vanish
+identically, because $x_0^3$ has odd pole order three at infinity and
+is not an Artin--Schreier difference of rational functions.
+
+If $\deg V=m$, take the preceding pair $(A,B)$. Then $\deg A=m+1$
+and $\deg B<m$, so its monic norm has degree $n+1$ and is divisible
+by $f$. At $X=1+\delta$ the norm specializes to $A^2+AB+B^2\ne0$,
+because $A$ and $B$ are coprime. The residual linear factor is $x_0$.
+At $X=\delta$ the norm has a simple zero; here $B(\delta)=1$ by
+coprimality. This proves the polynomial identities in both cases.
+
+On $E$ use the function $A(x+\delta)+yB(x+\delta)$. Its zeros comprise
+the $n$ distinct conjugates of $P$, with the additional point
+$(0,A(\delta))$ in the second case. Indeed these are zeros by construction,
+and $x$ and $y$ have pole orders two and three at $O$, giving total pole
+order $n$ or $n+1$ respectively. The sum of the zeros of a function
+with its only pole at $O$ is $O$ in the elliptic group law.
+This identifies the calculated linear residual with $-S$. Conversely,
+any polynomial norm equal to $f$ or $x_0f$ is squarefree. Its two
+coefficients are therefore coprime, and replacing $A$ by $A+B$ if
+necessary makes $A/B$ agree with the chosen $y$ at $r$. The same
+divisor argument then gives the corresponding value of $S$. Thus the
+two alternatives cannot both occur.
+
+Two independent tests use the elliptic curve directly. The endomorphism
+$1+\pi$ is bijective on $E(K)$: a point in its kernel is rational
+over $\mathbb F_4\cap K=\mathbb F_2$ and equals its own negative.
+Consequently the image of $1-\pi$ is $3E(K)$, and its $x$-coordinate
+map is $t\mapsto t+1+t^{-2}$ by the chord formula. For finite
+$P$ with $x$ of degree $n$ the inverse-fibre cubic
+$Z^3+(x+1)Z+1$ in $Z=t^{-1}$ splits over $K$ exactly when $S=O$.
+Indeed one rational preimage yields three by translation by $E(\mathbb F_2)$;
+conversely a rational abscissa lifts to a rational preimage, since Frobenius
+cannot take it to its negative without also negating $P$.
+
+For a signed test in every odd degree take $\omega^2+\omega+1=0$.
+The tangent line at $(1,\omega^2)$ gives
+$\chi(P)=N_{\mathbb F_{4^n}/\mathbb F_4}(y+x+\omega)$.
+Because $n$ is odd, squaring twice permutes all conjugates of $P$
+transitively. Write $F=A^2+AB+x_0^3 B^2$ for the polynomial norm
+and $H=A+(x_0+\omega)B$. Over $\mathbb F_4$ one has
+\[
+ F\equiv(x_0+1)^3B^2\pmod H,\qquad F\equiv H^2\pmod B .
+\]
+Since $F$ and $B$ are monic, the resultant identities give
+\[
+ \frac{\operatorname{Res}(F,H)}{\operatorname{Res}(F,B)}
+ =\operatorname{lc}(H)^{\deg F-3-2\deg B}\,H(1+\delta)^3=1 .
+\]
+Indeed $H(1+\delta)\ne0$ by coprimality. In the first norm case
+$\deg F=3+2\deg B$; in the second $H$ is monic.
+The quotient on the left is the product of $y+x+\omega$ at all zeros
+of $A+yB$. In the second case the single extra factor is
+$A(\delta)+\omega$. Therefore $\chi(P)=1,\omega,\omega^2$
+for $S=O,C,-C$ respectively. At $n=1229$ this is the cubic
+character $(y+x+\omega)^{(2^{2458}-1)/3}$.
+\end{proof}
+
+The archive \path{data/degree-1229-elliptic-norm-components.bin.gz}
+stores one signed component per oriented support.
+Use \path{scripts/check_1229_elliptic_norm_divisibility.py} with the
+compiled C++ backend of the same name to replay all polynomial norms.
+The checker also verifies the six named tangent resultants, checks the
+norm criterion on all $268$ binary irreducibles in degrees $3,5,7,9,11$,
+and compares sampled norm results against cubic splitting and the elliptic
+group law.

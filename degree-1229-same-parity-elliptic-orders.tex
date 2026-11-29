@@ -1,0 +1,117 @@
+\clearpage
+\section{Elliptic orders for the seventeen same-parity sparse pairs}
+\label{sec:1229-same-parity-elliptic-orders}
+
+The seventeen same-parity reciprocal pairs yield eighteen marked points:
+both orientations of the pair with first tap $247$ occur.
+Write $n=1229$, $q=2^n$, $H=\mathbb F_q$, $G=q-1$, and $Q=q+1$.
+For the oriented sparse root $r$ in the common Gauss embedding put
+$T=r^v$, $Y=r^u$, and $z=Y/(1+T^d)$. Thus
+\[
+ z^2+z=(T^s+T^t)/(1+T^d)^2.
+\]
+The following first-tap identifiers refer to the canonical reciprocal
+representative unless the orientation is explicitly indicated.
+
+\paragraph{Twelve marked points on $S:y^2+y=x^3$.}
+For the nine congruent specializations, $t=s+2d$ and $s=-3\cdot2^j$.
+Putting $x=T^{-1}$ gives $z^2+z=x^{3\cdot2^j}$, hence
+$y=z+\sum_{i=0}^{j-1}x^{3\cdot2^i}$ satisfies $y^2+y=x^3$ and
+$y^{2^j}=z$. The three specializations of $(d,s,t)=(2,-3,3)$ give
+$z^2+z=x^3+x/(x+1)^2$ for the same $x$. Here $y=z+1/(x+1)$.
+All twelve exponents $v$ are coprime to $G$.
+Using the complete squarefree factorization of $\#S(H)=Q$ gives
+\[
+\begin{array}{c|l}
+\operatorname{ord}(P)&\text{first tap}\\\hline
+Q & 4,23,35,41,119,137,243\\
+Q/3 & 90,222,378,406,484 .
+\end{array}
+\]
+Thus seven unit powers $r^{-v}$ are abscissae of generators.
+For each of the other five, let $D_3=(0,0)$, of order three.
+Both $P+D_3$ and $P-D_3$ generate $S(H)$, since $3\nmid Q/3$.
+Their abscissae are $y/x^2$ and $(y+1)/x^2$, respectively, with
+product $1/x=r^v$.
+
+There is also a direct lift of the literal oriented root $r$ to $S$.
+For all eighteen displayed orientations the top three coefficients below
+the leading term of the sparse polynomial vanish. Newton's identity
+gives $\operatorname{Tr}_{H/\mathbb F_2}(r^3)=0$. Thus one may set
+$y_r=\sum_{i=0}^{614}(r^3)^{4^i}$. The two points above $r$ are
+negatives and have the same order. The \emph{oriented} first taps
+\[
+ 35,47,247,410,419,430,450,455,486,592,626
+\]
+give order $Q$. The seven remaining orientations give order $Q/3$.
+
+\paragraph{Ordinary charts and the reciprocal order doubling.}
+Put $D=T^2+T+1$ and $E_c:y^2+xy=x^3+cx^2+1$. Direct substitution
+gives the three charts
+\[
+\begin{array}{c|c|c|c}
+(d,s,t)&x&y&c\\\hline
+(3,1,3)&Dz+1&(x+1)T+1&0\\
+(3,0,2)&Dz&xT+1&1\\
+(3,-1,7)&T&T(z+T/D)+1&0.
+\end{array}
+\]
+For the first two, $T$ is recovered as $(y+1)/(x+1)$ and
+$(y+1)/x$, respectively. With $N_0=\#E_0(H)$,
+$L=4\cdot2459\cdot230757041\cdot451777943$, and $P_*$ the tap-$147$
+reference of Section~\ref{sec:1229-quadratic-elliptic-orders}, the
+following $e$ certify $[N_0/L]P=[e]\,[N_0/L]P_*$.
+\[
+\begin{array}{r|r|r|c}
+\text{canonical tap}&\text{oriented tap}& e \bmod L&\operatorname{ord}(P)>\\\hline
+47 &47 &4950354218012117613&2^{121}\\
+136&410&308478201434056416828&2^{119}\\
+247&247&212386905166809099904&2^{119}\\
+247&667&300319224224032988730&2^{120}.
+\end{array}
+\]
+Indeed $[N_0/L]P_*$ has order $L$, $[L]P\ne O$, and each prime of
+$N_0/L$ exceeds $1+2458\cdot2^{40}$. In the common embedding the last
+two presentations satisfy $r_{667}=r_{247}^{-1}$ and
+$P_{667}=-(P_{247}+(0,1))$. The order of $P_{247}$ is odd by its
+component modulo four, so $\operatorname{ord}(P_{667})=
+2\operatorname{ord}(P_{247})$ exactly.
+
+\paragraph{A rational torsion basis from the two twist points.}
+The canonical taps $121,391$ (oriented first taps $450,419$) give
+$P_1,P_2\in E_1(H)$. Put $N_+=2Q-N_0$, the twist cardinality, and
+$p=36871$. The valuation of $N_+$ at $p$ is two, and
+$\gcd(N_+,G)=p$. Write $U=[N_+/p^2]P_1$ and $V=[N_+/p^2]P_2$,
+$\pi(x,y)=(x^2,y^2)$, and $b=g^{G/p}$, where $g$ is the fixed
+primitive binary $q=1024$ model generator. The original-field Weil
+pairings and group law give
+\[
+\begin{split}
+ e_p(U,\pi U)&=b^{26262},\qquad e_p(V,\pi V)=b^{23739},\qquad
+ h=e_p(U,V)=b^{35034},\\
+ V&=[5379]U+[26351]\pi U,\qquad
+ r_1^{G/p}=h^{18573},\qquad r_2^{G/p}=h^{18682}.
+\end{split}
+\]
+Both $U$ and $V$ are killed by $p$ and $h$ has order $p$.
+They therefore give a basis of the entire rational $p$-torsion.
+The last two identities give numerical projections of the two
+multiplicative sparse roots with respect to their joint pairing.
+The orders of $P_1,P_2$ have respective known components $2459p$ and
+$2\cdot2459p$, and both have a nontrivial component on the residual
+$R=N_+/(2\cdot2459p^2)$. Every prime $\ell\mid R$ exceeds
+$1+2458\cdot2^{40}$, giving point orders above $2^{77}$ and
+$2^{78}$, respectively. Indeed $\gcd(R,2nG)=1$. Modulo $\ell$ one
+root of $X^2-X+2$ has $n$th power one, by the Frobenius cardinality
+formula. This root has order $n$ since $n$ is prime and substituting
+$X=1$ gives $2$. If its conjugate were its $\ell$th power, their
+product $2$ would satisfy $2^n=1$ modulo $\ell$, contradicting
+$\gcd(R,G)=1$. Thus $\ell\equiv1\pmod{2458}$. The product of
+$1+2458i$ for $1\le i\le2^{40}$ is coprime to $R$.
+
+The field and PARI/GP group replay is
+\nolinkurl{scripts/check_1229_same_parity_elliptic_orders.py}.
+The option \texttt{--twist-sieve} recomputes the progression product.
+The receipt records the eighteen root coordinates, their indices and the
+three pairing exponents. Each root is verified against both its sparse
+polynomial and the common Gauss period.

@@ -1,0 +1,93 @@
+\section{Genus-one quadratic progressions for odd \texorpdfstring{$d$}{d}}
+\label{sec:quadratic-pentanomial-elliptic-progressions}
+Consider $Y^2+(1+T^d)Y+T^s+T^t=0$, where $d>0$ is odd,
+$s<t$ have the same parity and $s\equiv t\pmod d$. Write $t=s+2dh$.
+Replacing $(s,t)$ by $(2d-t,2d-s)$ reflects the exponents in the
+Laurent polynomial
+\[
+ H=\frac{T^s+T^t}{(1+T^d)^2}=\sum_{j=0}^{h-1}T^{s+2dj}.
+\]
+The following list characterizes geometric genus one for every integer
+$s$ and $h\ge1$.
+\begin{enumerate}
+\item For $h=1$ the condition is $|s|=3\cdot2^j$, $j\ge0$.
+\item For odd $s$ and $h\ge2$, the only cases are
+$d=1$, $h=2$ and $s=-3,-1,1$.
+\item For even $s$ and $h=2$, put $k=s/2$. Reflect the pair
+$\{k,k+d\}$ if necessary so its odd member $a$ is positive.
+Its even member $b$ then satisfies exactly one of
+\[
+ a=1,\quad b=-2^j\ \text{or}\ 3\cdot2^j;
+ \qquad a=3,\quad b=0\ \text{or}\ 2^j,\qquad j\ge1 .
+\]
+In each case $d=|a-b|$.
+\item For even $s$ and $h\ge3$, put
+$k_0=\min(s/2,-s/2-(h-1)d)$. The complete list is
+\[
+\begin{array}{c|c|l@{\qquad}c|c|l}
+ d&h&k_0&d&h&k_0\\\hline
+1&3&-4,-3,-1&1&7&-4\\
+1&4&-4,-3&3&4&-6\\
+1&5&-4&7&3&-8\\
+1&6&-3&9&3&-12
+\end{array}
+\]
+\end{enumerate}
+
+\begin{proof}
+In the Artin--Schreier equation for $Y/(1+T^d)$ each nonzero exponent
+reduces to its signed odd part. Equal reduced exponents cancel in
+pairs. A pole of reduced order $m$ contributes $m+1$ to the different.
+The total must be four, so the reduced nonconstant support is one of
+$\{3\},\{1,3\},\{-3\},\{-1,-3\},\{-1,1\}$.
+This proves the $h=1$ and odd-$s$ cases directly. For even $s=2k$
+one can first take the square root of $H$, leaving the integers
+$k,k+d,\ldots,k+(h-1)d$. For two terms the odd entry survives unless
+both odd parts cancel. Comparing the even entry against the five
+allowed supports gives the third item.
+
+For at least three terms let $M$ be the maximum absolute value.
+Of the endpoint of magnitude $M$ and its neighbor, one is odd. If
+$M>2d$ and $M>d+3$, its magnitude is above both $M/2$ and $3$.
+No other entry can cancel it. Hence
+$M\le\max(2d,d+3)$. For $d=1$ all values are in $[-4,4]$; taking the
+consecutive intervals in this nine-element set gives the $d=1$ rows.
+For $d\ge3$ we have $M\le2d$, hence $h\le5$. Five terms fill
+$[-2d,2d]$ with spacing $d$; their nonconstant odd parts cancel.
+
+For $h=4$ an interval containing zero has the form
+$(-2d,-d,0,d)$ or its reflection, leaving a single odd part of
+magnitude $d$. This gives $d=3$. Otherwise the progression is
+$(-d-u,-u,d-u,2d-u)$, $0<u<d$. Each sign yields an even number
+of surviving odd parts. Thus one side cancels and the other has
+magnitudes $1,3$. Reflect so that the negative side cancels. Then
+$d=(2^j-1)u$ for $j\ge2$, and $u$ is odd. The odd positive term
+$2d-u=(2^{j+1}-3)u\ge5$ rules out this case.
+
+For $h=3$, zero at an endpoint leaves no pole, while a middle zero
+leaves $\{-d,d\}$, forcing $d=1$. With three nonzero entries, two
+must cancel and the remaining signed odd part has magnitude three.
+Reflect to make the cancelling pair $a,2^j a$ positive, $j\ge1$.
+If they are the two endpoints, then $(2^j-1)a=2d$ with $d$ odd.
+The midpoint $(2^j+1)a/2$ is odd and must equal three, giving
+$(a,j,d)=(2,1,1)$. For an adjacent pair $d=(2^j-1)a$ with $a$
+odd. A following third term $(2^{j+1}-1)a$ forces $j=a=1$.
+A nonzero preceding term has magnitude $2(2^{j-1}-1)a$, so
+$(j,a)=(2,3)$ or $(3,1)$. This gives the two remaining rows,
+$d=9$ and $d=7$. Direct reduction of the listed progressions
+verifies sufficiency.
+\end{proof}
+
+For monomial substitutions $T=r^v$, $Y=r^u$ of width $1229$,
+the bounds $2dh\le1229$ and $|s|,|t|\le2458$ from
+Section~\ref{sec:quadratic-pentanomial-curve-classification} give
+$8134$ reciprocal support pairs, including nine irreducibles.
+Each has one presentation in the normalized list. Its reduced
+Artin--Schreier right side is $T^3$ or $T^{-3}$ with zero constant.
+Taking $x=T$ or $x=T^{-1}$ therefore gives a point on $y^2+y=x^3$.
+All nine sparse roots pass the four known prime-index tests.
+The checker \path{scripts/check_odd_congruent_elliptic_progressions.py}
+reconstructs the points and verifies the support census against
+\path{data/degree-1229-odd-congruent-elliptic-progressions.json}.
+It also tests $580\,176$ progressions by odd-part cancellation and
+$5337$ independently by local principal parts at every pole.
