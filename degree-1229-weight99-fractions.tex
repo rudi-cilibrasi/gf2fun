@@ -1,0 +1,85 @@
+\clearpage
+\section{Balanced fractions for the root with taps 3, 9 and 768}
+\label{sec:1229-weight99-fractions}
+
+Let $\beta$ be the fixed root of $X^{1229}+X^{768}+X^9+X^3+1$ from
+Section~\ref{sec:1229-weight99-circle}, and take $x$ in the height-two
+model $(u,v)=(6,246)$ of Section~\ref{sec:height-two-models}.
+Write $B=\mathbb F_{1024}$, $k=\mathbb F_{2^{20}}$,
+$H=\mathbb F_{2^{1229}}$, $E=BH$ and $L=kH$.
+For every $0\le j<1229$ there is a unique reduced rational function
+$A_j/D_j$ over $B$ such that
+\[
+ \beta^{2^j}=A_j(x)/D_j(x),\qquad
+ \deg A_j\le615,\quad \deg D_j\le613 .
+\]
+The same fractions exhaust this rectangle over $k$.
+Among all $j$, the minimum possible largest irreducible degree in the
+numerator and denominator is $199$ over $B$ ($j=312$) and $125$ over
+$k$ ($j=548$). The minimum largest odd part of a factor degree is
+$45$, attained exactly at $j=410,1219$ over either field. At $j=1219$
+only one factor over $B$ has odd part exceeding $19$.
+
+For the construction, apply Euclid to the relative modulus $f$ of $x$
+and the fixed representative of $\beta^{2^j}$, stopping at the first
+remainder $A_j$ of degree at most $615$. Its multiplier $D_j$ on
+$\beta^{2^j}$ has degree $1229$ minus the preceding remainder degree
+when a division was needed, and is $1$ initially. The consecutive
+Euclidean coefficient pairs have unit determinant, so $\gcd(A_j,D_j)$
+divides the irreducible $f$ and is constant. Two such fractions give a
+cross-difference of degree at most $1228$ divisible by $f$, hence are
+equal as rational functions. Since $1229$ is odd, $f$ stays irreducible
+after the quadratic constant extension. A $B$-factor of degree $d$
+then gives $h=\gcd(d,2)$ factors of degree $d/h$.
+
+Counting numerator and denominator factors with multiplicity, the minimum
+over $B$ is five. Its three profiles, with degrees listed in increasing
+order on each side, are
+\[
+\begin{array}{r|l|l}
+j& A_j&D_j\\\hline
+226 &1,18,596&192,421\\
+877 &6,239,370&36,577\\
+1132&74,541&4,16,593 .
+\end{array}
+\]
+The last profile uniquely minimizes the number of $B$-factors whose
+degrees have odd part greater than one, giving three. The minimum
+number of factors over $k$ is eight. If only nonlinear $k$-factors are
+counted, the minimum is five ($j=986,1167$), or four conjugacy classes
+with multiplicity when the $h$ children of each $B$-factor are grouped
+($j=226,301,769,986$).
+
+For a monic factor $P$ over $B$ write $w(P)=N_{E/H}(P(x))$.
+Assign to each factor its signed multiplicity $e_P$, positive in
+$A_j$ and negative in $D_j$. The whole-root equation in $H$ is
+\[
+    \beta^{10\cdot2^j}=\prod_P w(P)^{e_P}.
+\]
+The leading constants have norm one, and $10$ is invertible modulo
+$2^{1229}-1$. Equivalently one can take a single monic $k$-child $J$
+of each $P$. The $h$ children are conjugate under $\operatorname{Gal}(L/E)$
+and have identical $L/H$ norms. The norm tower gives
+$N_{L/H}(J(x))=w(P)^{2/h}$ (the ambient group $H^\times$ has odd
+order). Thus the equation over $L$ has left side $\beta^{20\cdot2^j}$
+and powers $h e_P$ of these individual child norms.
+
+For example, at $j=1132$ put $S=N_{E/H}(1/(P_4(x)P_{16}(x)))$, where
+subscripts indicate the unique factors of the displayed degrees. Then
+\[
+ \frac{\beta^{10\cdot2^{1132}}}{S}
+       =\frac{w(P_{74})w(P_{541})}{w(P_{593})}.
+\]
+The full value $S$ is recorded in the fixed certified generator
+coordinates. Its logarithm there is $32319$ modulo $36871$. For the
+signed product using just the factors of degree at most two, the
+corresponding logarithms are $23047$ at $j=226$ and $12425$ at
+$j=769$. These are field norms of the evaluated factors, which also
+conjugate the argument $x$.
+
+The receipt \path{data/degree-1229-weight99-fractions.json.gz}
+contains all $1229$ degree profiles. The script
+\path{scripts/check_1229_weight99_fractions.py}
+checks the nine selected quotients, their factorizations and the signed
+field norms. The option \texttt{--all} recomputes every profile by
+direct factorization over $B$.
