@@ -228,7 +228,7 @@ For each fixed $B\ge1$, in every sufficiently large odd degree $n$,
 $\Theta_B(\varphi(n)\log n)$ of these distinct reciprocal supports
 are squarefree, have exponent gcd one, and have no irreducible factor
 of degree at most $B$.
-For fixed $0<c<\sqrt2$, at least $n^{1-c^2/2-o(1)}$ such supports
+For fixed $0<c<\pi/\sqrt3$, at least $n^{1-3c^2/\pi^2-o(1)}$ such supports
 have no irreducible factor of degree at most
 $\lfloor c\sqrt{\log_2 n}\rfloor$.
 \end{corollary}
@@ -250,7 +250,21 @@ $Y^2\ne0$. The normalized support has constant coefficient one.
 For fixed $B$ and $64L\le k\le\sqrt n$ there are $\gg k/L$
 choices of $d$ per dyadic $k$, proving the first assertion.
 For the second take $B=\lfloor c\sqrt{\log_2 n}\rfloor$ and set
-$\beta=c^2/2$. Then $L\le 2^{B(B+1)/2}=n^{\beta+o(1)}$.
+$\beta=3c^2/\pi^2$. For each $i\le B$, the factorization
+$2^i-1=\prod_{j\mid i}\Phi_j(2)$ shows that $L$ divides
+$\prod_{j\le B}\Phi_j(2)$. By M\"obius inversion,
+\[
+  \log_2\Phi_j(2)=\varphi(j)+
+      \sum_{h\mid j}\mu(j/h)\log_2(1-2^{-h})=\varphi(j)+O(1),
+\]
+since the series of absolute values over $h\ge1$ converges.
+Counting coprime pairs in $[1,B]^2$ gives
+\[
+  2\sum_{j\le B}\varphi(j)-1
+    =\sum_{h\le B}\mu(h)\lfloor B/h\rfloor^2
+    =6B^2/\pi^2+O(B\log B).
+\]
+Consequently $L\le n^{\beta+o(1)}$.
 Choose one dyadic $k$ between $n^{(1+\beta)/2}$ and twice that
 value. The $v$ interval still has length $n^{(1-\beta)/2+o(1)}$,
 so inclusion--exclusion gives $\gg \varphi(n)/k$ coprime choices.
