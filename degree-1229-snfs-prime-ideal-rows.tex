@@ -57,3 +57,65 @@ The $1575$ rows are in
 Run \path{scripts/check_1229_snfs_prime_ideal_rows.py} with
 \texttt{python-flint} to verify the rows and both kernels.
 \end{sloppypar}
+
+\subsection{All common pure radical fields}
+\label{subsec:1229-snfs-pooled-squares}
+For the common radical degree
+\[ L=\operatorname{lcm}(8,\ldots,70)=79211881234889091923261227200, \]
+the $1575$ rows in $K_L$ have a square space of dimension $930$ over $\mathbb F_2$.
+In $K_{2L}$ the dimension is $931$, and this space already contains
+every combination that can become a square in any common $K_D$.
+All $931$ basis roots specialize to $+1\bmod C$. In particular no
+recombination of these rows in a common pure radical field with
+$1229\nmid D$ yields a factor of $C$ by a congruence of squares.
+
+To compute the roots without writing down polynomials of degree $L$,
+put $T=2^{1/D}$ with $D=L$ or $2L$. Extract the powers of two in each
+row as powers of $T$, as above. The remaining Laurent binomial is a
+rational scalar times a monomial times $T^n\pm c$ with $n>0$ and
+$c\in\mathbb Q_{>0}$. Replace $T^n+c$ by
+$(T^{2n}-c^2)/(T^n-c)$. Treating $T$ as an indeterminate, the resulting
+distinct monic differences are multiplicatively independent modulo squares:
+the roots of $T^n-c$ are $c^{1/n}$ times the $n$th roots of unity.
+At a fixed radius choose the largest $n$ occurring to odd exponent.
+A root of primitive phase of order $n$ has odd valuation in the product.
+We compute the parity kernel on these differences, $T$, odd rational
+prime factors and the sign. Substitution and halving of the exponents
+give the stated independent basis roots. The verifier checks that all
+factors it inverts are units modulo $C$.
+
+For the reverse bound, degree-one residue characters as above have ranks
+$645$ in $K_L$ and $644$ in $K_{2L}$, witnessed by primes at most
+$55871$ and $56807$, respectively. The two ranks plus the respective
+explicit nullities equal $1575$. In each field $74$ square dimensions
+require combining source degrees, even after accounting for those
+combinations within a single source degree that become squares in the
+larger field. For example, writing $h_{d,j}(a,b)$ for a row, the exact
+identity
+$h_{8,3}(1,4)=h_{16,3}(1,2)h_{16,3}(-1,2)$
+comes from the difference of two squares. As a separate finite check,
+the $108$ populated common fields with $D\le126$ yield $3131$
+square dimensions in total, of which $247$ are mixed. These totals count
+a dimension again when it occurs in more than one field.
+
+To see why larger fields give no additional combinations, take
+$x\in K_L^*$ that becomes a square in some $K_{\operatorname{lcm}(D,L)}$.
+The degrees $[K_m:\mathbb Q]=m$ follow from Eisenstein at $2$.
+Removing the odd part of $\operatorname{lcm}(D,L)/L$ preserves the
+square condition by the field norm. Write $F_j=K_{2^jL}$ and
+$\theta_j=2^{1/(2^jL)}$. If $x$ first becomes a square in
+$F_{j+1}$ with $j\ge1$, expanding a square root in the basis
+$1,\theta_{j+1}$ gives $x=\theta_j b^2$ with $0\ne b\in F_j$.
+The two real embeddings $\theta_j\mapsto\pm\theta_j$ coincide on $K_L$,
+but give opposite signs to $\theta_j b^2$. Thus $x$ is already a square
+in $F_1$. For $1229\nmid D$ the specializations in the common field
+agree, since $2$ has order $1229$ modulo $C$ and
+$\theta_d=\theta_D^{D/d}$ for $d\mid D$. Multiplying basis roots
+therefore gives only trivial gcds for all integral recombinations.
+
+\begin{sloppypar}
+The replay is \path{scripts/check_1229_snfs_pooled_squares.py};
+\path{data/degree-1229-snfs-pooled-characters.tsv.gz} stores the
+residue-character witnesses. Pass \texttt{--local} to verify the
+separate counts through $126$.
+\end{sloppypar}
