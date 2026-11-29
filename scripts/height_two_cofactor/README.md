@@ -1,6 +1,6 @@
 # Reconstruct the height-two cofactor calculation
 
-This calculation seeks 524,800 normalized linear-norm logarithms in the height-two model $(u,v)=(6,246)$ of degree 1,229. The modulus $C$ is the 943-bit unfactored cofactor defined in `scripts/check_degree_1229.py`. The full recurrence, inverse and field certificates modulo $C$ remain open. The completed prime-36,871 calibration is archived in `data/degree-1229-height-two-radon-36871.bin.gz`.
+This calculation recovers 524,800 normalized linear-norm logarithms in the height-two model $(u,v)=(6,246)$ of degree 1,229. The modulus $C$ is the 943-bit unfactored cofactor defined in `scripts/check_degree_1229.py`. The full-rank certificate and the individual exponent of the Seroussi quartic can be checked independently of the full vector recovery. The prime-36,871 calibration is archived in `data/degree-1229-height-two-radon-36871.bin.gz`.
 
 ## Run from a clean checkout
 
@@ -34,6 +34,20 @@ Rerun `solve` on the same directory after interruption. An exclusive lock protec
 
 ## Certificates
 
+From the repository root, the quartic's cofactor exponent and all four known prime-index tests can be checked with NTL, python-flint, NumPy and SymPy on a CPU. This command uses the compact tracked receipt and the original field parameters.
+
+```sh
+c++ -O3 -std=c++17 scripts/check_1229_height_two_anchor_order.cpp -lntl -o "$work/anchor-order"
+python scripts/check_1229_height_two_anchor_order.py "$work/anchor-order" \
+    --quartic-receipt data/degree-1229-height-two-quartic-cofactor.json
+```
+
+To verify the matrix rank, first generate the complete scalar stream and inverse coefficients with the production commands above. The following CPU command regenerates the full Padé witness, reusing any smaller checkpoint in the workspace, and checks all 524,800 inverse coefficients and both determinants. To reuse an existing full-dimensional witness, append `--pade PATH`. [Rank and determinant receipt](../../data/degree-1229-height-two-cofactor-rank.json)
+
+```sh
+python scripts/height_two_cofactor/check_rank.py "$work" --threads 3
+```
+
 The scalar stream `cofactor/moments.bin` begins with the little-endian uint32 pair (524800,1049600) and has one 120-byte little-endian canonical residue per moment. The independent quartic projection uses the 524,800 consecutive vectors starting at index 34,816. Its stream `target-moments.bin` contains the same fixed-width residues without a header. The production RTX 3060 initially took approximately 17–19 ms per moment. At that rate the scalar phase uses approximately 5–5.5 hours and inverse-Horner approximately 2.5–2.8 hours. The intervening FLINT half-GCD also consumes CPU time.
 
 `phase2_minpoly.py --certify-rank` checks the degree, unit determinant and unit constant required for scalar inversion over $\mathbb Z/C\mathbb Z$. The shifted quartic inverse uses $F=P/P(0)$, $a=1/F\bmod X^{34817}$, and weights from $(1-Fa)/X^{34817}$. Original-field verification precedes `early-quartic.json`. The full inverse must satisfy the chosen 524,800 equations and normalize the anchor to one before the driver writes `logs-C.npz`. `verify` rechecks all split circles and pullbacks independently using NTL integers, then verifies 14 binary-field powers for the six additional cubic or quartic factors, their complete solved blocks and both joint products. Final receipts are `verified-quartic.json` and `verified-period-factors.json` under `cofactor/`.
@@ -63,5 +77,9 @@ The extended production prefix, at dimension 319,488, has moment SHA-256 `5658a2
 The third prefix certifies dimension 393,216 from 786,432 moments. Use the same extension and check commands with `--dimension 393216`. The moment SHA-256 is `741ffcb0b63ee3a93a4169063b6493220eb80c90c5c9807d9bcc0c84bed7f204`. The 94,372,004-byte checkpoint has SHA-256 `9895395bd7584b3b7c6440f45603ca59a961630d75e5eff5da146c7d941b3bbd`.
 
 At dimension 458,752 the first 917,504 moments have SHA-256 `ec44629dc3709ef765c6b38572abd3b90b231f21a98822cff1842c035183bd8d`. The 110,100,644-byte checkpoint has SHA-256 `cd1b4d9c525940d11e83b2c3d8267df00fb75f0232ad68663ed4f8928b81c37a`. Use `--dimension 458752 --check` to verify both minors.
+
+At dimension 503,808, the 1,007,616 moments have SHA-256 `8a8bc5ae65f7fa964ee5cc7d5e9e7da89f4d6bb8a8a86065f50d4646eff0bb24`. The 120,914,084-byte witness has SHA-256 `41b0fa57d516eb68279b0e44660646b6f20f25ecfcff776acecfa040451e9aac`.
+
+At dimension 516,096, the 1,032,192 moments have SHA-256 `947bc3bf65534a6b3f9cdf1a95765ecfd724b70904fda8ccf79b939d70f0cb92`. The 123,863,204-byte witness has SHA-256 `c0a4679b3e81a9d75e6cab75a77f813388657178d9a374c86f7b190fd20f3a3e`.
 
 The snapshot's original live job is `gf2-height-two-cofactor.service`, with workspace `.lake/1229-height-two-radon`. To query its committed state, use `scripts/height_two_cofactor/run.sh status .lake/1229-height-two-radon`. Fresh replays use the independent directory above.

@@ -79,7 +79,69 @@ class CoordinateMap {
     }
 };
 
-void make(const char *label_file, const char *positive_file, const char *signed_file) {
+// Test all four known prime indices in the common 1229-bit field. With
+// exponents, also check W_t^K=(W_0^K)^e_t for every canonical label.
+void order_census(const std::vector<Bits> &norms, const GF2XModulus &field, const ZZ &K,
+                  const char *output_file, const char *exponent_file) {
+    std::array<ZZ, 4> primes;
+    for (auto &p : primes)
+        if (!(std::cin >> p) || p <= 1)
+            throw std::runtime_error("missing known prime");
+    const ZZ low = primes[0]*primes[1], high = primes[2]*primes[3];
+    if (low*high != K)
+        throw std::runtime_error("wrong known factorization");
+    const ZZ group = power2_ZZ(n)-1, C = group/K;
+    const size_t width = NumBytes(C);
+    const size_t total = norms.size();
+    std::vector<unsigned char> exponents;
+    std::vector<std::array<GF2X,256>> fixed;
+    if (exponent_file) {
+        exponents.resize(width*total);
+        std::ifstream packed(exponent_file,std::ios::binary);
+        packed.read(reinterpret_cast<char *>(exponents.data()),exponents.size());
+        if (!packed || packed.peek() != EOF || ZZFromBytes(exponents.data(),width) != 1)
+            throw std::runtime_error("incorrect normalized exponent bank");
+        auto a = PowerMod(GF2XFromBytes(reinterpret_cast<const unsigned char *>(norms[0].data()),sizeof(Bits)),K,field);
+        fixed.resize(width);
+        for (auto &row : fixed) {
+            row[0] = GF2X(1);
+            for (size_t j=1; j<row.size(); ++j)
+                row[j] = MulMod(row[j-1],a,field);
+            a = MulMod(row.back(),a,field);
+        }
+    }
+    std::vector<unsigned char> flags(total);
+    bool valid = true;
+#pragma omp parallel for schedule(dynamic,32) reduction(&& : valid)
+    for (size_t i=0; i<total; ++i) {
+        const auto b = GF2XFromBytes(reinterpret_cast<const unsigned char *>(norms[i].data()),sizeof(Bits));
+        const auto z = PowerMod(b,C,field);
+        const auto first = PowerMod(z,high,field), last = PowerMod(z,low,field);
+        unsigned char mask = 0;
+        for (size_t j=0; j<4; ++j) {
+            const bool failed = IsOne(PowerMod(j < 2 ? first : last,primes[j^1],field));
+            if (failed) mask |= 1U << j;
+            if ((failed || i%8191 == 0) && failed != IsOne(PowerMod(b,group/primes[j],field)))
+                valid = false;
+        }
+        flags[i] = mask;
+        if (exponent_file) {
+            const auto *bytes = exponents.data()+width*i;
+            GF2X expected(1);
+            for (size_t j=0; j<width; ++j)
+                expected = MulMod(expected,fixed[j][bytes[j]],field);
+            if (ZZFromBytes(bytes,width) >= C || PowerMod(b,K,field) != expected)
+                valid = false;
+        }
+    }
+    if (!valid) throw std::runtime_error("original-field order or cofactor-power check failed");
+    std::ofstream output(output_file,std::ios::binary);
+    output.write(reinterpret_cast<const char *>(flags.data()),flags.size());
+    if (!output) throw std::runtime_error("cannot write order flags");
+}
+
+void make(const char *label_file, const char *positive_file, const char *signed_file,
+          const char *exponent_file=nullptr) {
     ZZ modulus, theta_mask, period_mask, common_mask, base_mask, common_period, K;
     if (!(std::cin >> modulus >> theta_mask >> period_mask >> common_mask >> base_mask >>
           common_period >> K))
@@ -129,7 +191,9 @@ void make(const char *label_file, const char *positive_file, const char *signed_
             for (int k = 0; k < n; ++k)
                 SqrMod(x, x, extension);
     }
-    std::vector<CyclicValue> values(count), inverse(count);
+    const bool orders = signed_file == nullptr;
+    std::vector<Bits> norms(orders ? count : 0);
+    std::vector<CyclicValue> values(orders ? 0 : count), inverse(values.size());
     bool lift_ok = true;
 #pragma omp parallel for schedule(dynamic, 16) reduction(&& : lift_ok)
     for (size_t i = 0; i < count; ++i) {
@@ -141,12 +205,20 @@ void make(const char *label_file, const char *positive_file, const char *signed_
         GF2X b = GF2XFromBytes(reinterpret_cast<const unsigned char *>(mapped.data()), sizeof(mapped));
         if (i % 8191 == 0 && CompMod(b, binary(common_mask), extension) != v)
             lift_ok = false;
+        if (orders) {
+            norms[i] = mapped;
+            continue;
+        }
         auto projected = PowerMod(b, K, field);
         auto normal = to_normal(projected);
         values[i] = canonical(from_normal_basis(normal));
     }
     if (!lift_ok)
         throw std::runtime_error("norm does not lift to the original field");
+    if (orders) {
+        order_census(norms,field,K,positive_file,exponent_file);
+        return;
+    }
     bool inverse_ok = true;
 #pragma omp parallel for schedule(dynamic, 1) reduction(&& : inverse_ok)
     for (size_t start = 0; start < count; start += 1024) {
@@ -177,6 +249,11 @@ void make(const char *label_file, const char *positive_file, const char *signed_
 
 int main(int argc, char **argv) {
     try {
+        if ((argc == 4 || argc == 5) && std::string(argv[1]) == "--orders") {
+            make(argv[2],argv[3],nullptr,argc == 5 ? argv[4] : nullptr);
+            std::cout << "Verified four prime-index tests on all 524800 linear norms.\n";
+            return 0;
+        }
         if (argc != 4)
             throw std::runtime_error("expected labels, positive output and signed output");
         make(argv[1], argv[2], argv[3]);

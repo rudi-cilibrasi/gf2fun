@@ -1,0 +1,23 @@
+\section{The four known prime components of all height-two linear norms}
+\label{sec:1229-height-two-primary-orders}
+In model $(6,246)$, exactly $524{,}779$ of the $524{,}800$ norms
+$W_t=N_{L/H}(x+t)$ have order divisible by all four known primes in $K$.
+Thirteen miss $36{,}871$, eight miss $46{,}703$, and these sets are disjoint.
+Every norm passes the two larger prime tests. These counts hold over the
+original field independently of the cofactor matrix rank.
+
+For the label $(s,m)=(t+t^q,t^{q+1})$, compute
+$W_t=N_{E/H}(x^2+sx+m)$ by multiplying its ten conjugates.
+Then test $W_t^{G/p}=1$ for each $p\mid K$.
+A separate calculation in Gauss normal coordinates gives the same
+$524{,}800$ four-bit flags, and the $36{,}871$ failures are exactly the
+zero entries of the previously verified logarithm vector.
+The $21$ exceptional labels and flag digest are in
+\path{data/degree-1229-height-two-primary-orders.json}.
+The verifier \path{scripts/check_1229_height_two_primary_orders.py}
+accepts the norm-bank backend from Section~\ref{sec:1229-weighted-cubic-fibres}.
+Given a completed cofactor vector it also checks every identity
+$W_t^K=(W_0^K)^{e_t}$ by direct field powering. Since the $W_t$
+generate $H^\times$, these identities imply that $W_0^K$ has order $C$.
+The exact index of each $W_t$ is then $\gcd(e_t,C)$ times the
+product of its failed known primes.

@@ -109,9 +109,11 @@ def digest_moments(src, width, dimension):
         if len(header) != 8:
             raise ValueError("missing scalar sequence header")
         n, total = unpack("<II", header)
-        if not 0 < dimension < n or total != 2*n:
+        if not 0 < dimension <= n or total != 2*n:
             raise ValueError("invalid scalar dimensions")
         raw = handle.read(2*width*dimension)
+        if dimension == n and handle.read(1):
+            raise ValueError("trailing bytes after the full scalar stream")
     if len(raw) != 2*width*dimension:
         raise ValueError("prefix is not available yet")
     return raw, sha256(raw).digest()

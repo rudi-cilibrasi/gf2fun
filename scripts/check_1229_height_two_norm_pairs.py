@@ -133,10 +133,10 @@ def valid(path, size, fingerprint):
     return path.is_file() and path.stat().st_size == size and digest(path) == fingerprint
 
 
-def norm_banks(generator, work, field, label_data, cert, env):
+def model_parameters(field, model_id):
     with gzip.open(DATA / "degree-1229-height-two-models.json.gz", "rt") as fp:
         models = json.load(fp)["models"]
-    (model,) = (r for r in models if [r["u"], r["v"]] == cert["model"])
+    (model,) = (r for r in models if (r["u"], r["v"]) == tuple(model_id))
     values = [
         int(model[k], 16)
         for k in (
@@ -147,6 +147,11 @@ def norm_banks(generator, work, field, label_data, cert, env):
         )
     ]
     values.extend((int(field["modulus_hex"], 16), int(field["period_hex"], 16), KNOWN))
+    return values
+
+
+def norm_banks(generator, work, field, label_data, cert, env):
+    values = model_parameters(field,cert["model"])
     positive, signed = work / "positive.bin", work / "signed.bin"
     hashes = cert["sha256"]
     if valid(positive, SIZE * WIDTH, hashes["positive"]) and valid(

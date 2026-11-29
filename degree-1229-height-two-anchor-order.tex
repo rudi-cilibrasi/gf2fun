@@ -1,0 +1,138 @@
+\section{The height-two anchor and a Seroussi quartic norm are primitive}
+\label{sec:1229-height-two-anchor-order}
+
+In model $(6,246)$ let $B=\mathbb F_q$, $q=1024$,
+$k=\mathbb F_{q^2}$, $H=\mathbb F_{2^{1229}}$, $E=BH$ and $L=kH$.
+Write $G=2^{1229}-1=KC$, where $K$ is the product of the four known
+distinct primes and $\gcd(K,C)=1$. For $t\in k$ set $W_t=N_{L/H}(x+t)$.
+Let $P$ be the Seroussi quartic at $j=643$ in
+Section~\ref{sec:1229-height-two-sparse-pencils}, and put $V=N_{E/H}(P(x))$.
+
+\begin{theorem}
+The anchor $W_0$ and the quartic norm $V$ both have order $2^{1229}-1$.
+\end{theorem}
+
+\begin{proof}
+Fix any primitive element of $H$. Form the vector $\ell$ of the
+logarithms $\log W_t\bmod C$, indexed by the $524{,}800$ conjugacy
+classes $[t]=\{t,t^q\}$.
+The selected pullback and circle rows are homogeneous identities for
+these logarithms. Let $A$ consist of those rows and the final coordinate
+functional at $[0]$, before diagonal scaling. Then $A\ell=\ell_0 e_{\rm last}$.
+The diagonal entries in the computed operator lie between $1$ and
+$36{,}870$, hence are units modulo $C$ by the prime-divisor floor.
+The full rank certificate of Section~\ref{sec:1229-cofactor-krylov-prefix}
+gives $\ell=\ell_0 A^{-1}e_{\rm last}$.
+The linear norms generate $H^\times$ by Section~\ref{sec:linear-pullback},
+so their logarithms generate $\mathbb Z/C\mathbb Z$ as an additive group.
+Thus $\ell_0$ is a unit modulo $C$, including when $C$ has repeated factors.
+
+For each $p\mid K$, direct computation in $E$ gives
+$W_0^{G/p}\ne1$ and $V^{G/p}\ne1$.
+These computations use $W_0=x^{2(|E|-1)/G}$ and
+$V=P(x)^{(|E|-1)/G}$. Thus $K$ divides both orders, completing the
+claim for $W_0$. The exact exponent $e$ in
+\path{data/degree-1229-height-two-quartic-cofactor.json} satisfies
+$V^K=(W_0^K)^e$ in $E$ and $\gcd(e,C)=1$. Since $W_0^K$ has order
+$C$, the $C$-component of the order of $V$ is $C$ as well.
+\end{proof}
+
+Let $r$ be the Seroussi pentanomial root and let $R(T)$ represent
+$r^{2^{643}}$ in the power basis of $E/B$. The quartic $P$ occurs
+in $R$ with multiplicity one, and $S=R/P$ has degree $1224$.
+For $Y=N_{E/H}(S(x))$ the exact equation
+\[
+                     r^{10\cdot 2^{643}}=VY
+\]
+gives $\langle r,Y\rangle=\langle r,V\rangle=H^\times$. Thus the
+sparse root and its complementary norm generate the full group together,
+and their individual indices are coprime. The order of $r$ remains open.
+
+For each $Z\in\{W_0,V,Y\}$ consider the $2458$ signed products
+$Zr^{\pm2^j}$, $0\le j<1229$. All pass the four known prime-index
+tests. Since $\langle Z,r\rangle=H^\times$, at least $2445$ of
+these products are primitive. Indeed, for $p\mid C$, the logs of
+$Z$ and $r$ cannot both vanish modulo $p$. If the latter is nonzero,
+at most one sign and shift makes the product a $p$th power, since
+$2\bmod p$ has odd prime order $1229$. Section~\ref{sec:1229-small-factor-floor}
+gives at most thirteen such primes.
+All $7374$ binary Frobenius orbits are distinct. For the third known
+prime $p$, with projected logs $z$ and $a$ of $Z$ and $r$ to the
+common generator, the $(z\pm2^j a)^{1229}\bmod p$ are nonzero and
+pairwise distinct. Thus each of the three families contributes at
+least $3{,}004{,}905$ distinct primitive elements.
+
+Across all three families, at least $9{,}044{,}211$ of the
+$9{,}062{,}646$ distinct elements are primitive.
+Put $n=1229$, $D=\{\pm2^j:0\le j<n\}\bmod C$, $\alpha=10\cdot2^{643}$,
+and $D_0=\{2^{644},2^{646}\}$, whose two elements sum to $\alpha$.
+The following two integers are each coprime to $C$:
+\[
+ \prod_{t\in D\setminus D_0}\big((\alpha-t)^{2n}-1\big),\qquad
+ (e^{2n}-1)\prod_{t\in D}\big((\alpha-t)^{2n}-e^{2n}\big).
+\]
+Indeed both Euclidean gcds equal one by direct modular arithmetic.
+For a prime $p\mid C$ where some product fails, write $a,w$ for the
+logs of $r,W_0$ modulo $p$. Then $a\ne0$, and the three possible
+failures correspond to $w/a,ew/a,\alpha-ew/a$ lying in $D\bmod p$.
+Since every element of $D$ has $2n$th power one, the second gcd
+precludes the first failure occurring with either of the others.
+The first gcd permits the second and third failures together only
+at the two shifts in $D_0$. Their products form the two fixed inverse
+pairs $V/r^{c}$ and $Y/r^{\alpha-c}$ for $c\in D_0$.
+After identifying each pair, every $p\mid C$ spoils at most one
+class. Restoring both pairs costs at most two additional orbits.
+This gives $(7374-13-2)1229$ primitive elements.
+
+The order of a specific individual leaf norm follows as well.
+The poles of $h(T)=T^2+T+v$ are $c=\mathtt{c2efe}$ and
+$c^q=\mathtt{c2eff}$ in the archived binary constant basis.
+Then $W_c=N_{E/H}(h(x))$. Taking norms in $x h(x^q)=u$
+gives $W_0 W_c^{2048}=1$. Thus $W_c$ is the inverse of a
+Frobenius conjugate of $W_0$ and has order $G$.
+
+In the common binary power basis the residues $W_0^{G/p}$, in increasing
+order of $p$, have respectively $588,609,618,621$ nonzero coefficients.
+The corresponding counts for $V$ are $611,628,623,630$.
+The binary minimal polynomials of $W_0$ and $V$ have weights $617$ and
+$615$. Under the six binary fractional linear changes of variable the
+possible weights are respectively $\{617,593,603\}$ and $\{615,629,589\}$.
+Up to reversal the polynomials are $f(X)$, $f(X+1)$ and $f^*(X+1)$,
+where $f^*(X)=X^{1229}f(1/X)$. Thus the two norms and their binary
+projective images have no five-term minimal polynomial. This accounts
+for every projectivity over $k$ with image in $H$. Such a map and its
+coefficient conjugate under a generator of $\mathrm{Gal}(L/H)$ agree
+at an element of degree $1229$ over $k$. Their cross difference has
+degree at most two, so the maps coincide and descend to $\mathbb F_2$.
+The same descent holds for rational maps of degree at most $614$.
+
+There is also no equality $s^a=Z$ or $Z^a=s$ with $|a|\le 2^{152}$,
+for $Z=W_0,V$ and any of the six fixed sparse representatives of
+Section~\ref{sec:1229-seven-integer-relations}. For each of the
+24 directions the verified three-prime logarithms fix $a\bmod M$,
+where $M$ is the product of the three smallest known primes.
+Writing $a=b+Mt$ for the centered residue $b$, a full-field
+baby-step giant-step search covers $-2^{49}\le t<2^{49}$.
+Its uniform covered absolute bound is
+\[
+  10220474858494489095984413521136168333753800508 .
+\]
+The search concerns the fixed embeddings and their simultaneously
+applied Frobenius conjugates. Allowing an \emph{independent} Frobenius
+shift $j$ of the target, a separate search excludes $|a|\le2^{115}$ in
+all $24\cdot1229=29{,}496$ orientations. For the centered residue
+$b_j$ of the shifted exponent it compares the adjusted target with
+all $(X^M)^t$, $|t|\le4096$, where $X$ is the base in that direction.
+
+\begin{sloppypar}
+\path{scripts/check_1229_height_two_anchor_order.py} and its NTL backend
+recompute both norms and all eight prime-index powers in the original
+degree-$12{,}290$ field, compare them with the common degree-$1229$
+coordinate, and verify the polynomial weights, pole identity and
+Seroussi complementary norm.
+The verifier checks the archived quartic exponent, both cofactor gcds,
+and all three signed families. The option \texttt{--quartic-receipt}
+accepts a receipt from an independent run.
+\path{scripts/check_1229_height_two_integer_transfers.py} replays the
+24 interval searches from the archived projected logarithms.
+\end{sloppypar}

@@ -1,0 +1,79 @@
+\clearpage
+\section{Bounded powers of sparse roots and the newly prescribed factor norms}
+\label{sec:1229-prescribed-norm-intervals}
+Let $A$ range over the $94$ new primitive norms of
+Section~\ref{sec:1229-q512-prescribed-quartics}, comprising eight
+degree-$36$ and $86$ degree-$18$ places over $\mathbb F_4$.
+Let $B$ range over the $245974$ norm values of
+Section~\ref{sec:1229-quaternary-anchor-bridge}. For each of the six
+sparse roots in the table, each integer $m$ with
+$|m|\le306915609028624514345$, and all choices of independent
+Frobenius conjugates and signs, one has
+\[
+                  r^m\ne A^{\pm 2^i} B^{\pm 2^j}.
+\]
+The endpoint is the known lower bound for the prime factors of $C$.
+In this range any nonzero $m$ preserves the entire $C$-part of the
+order of $r$.
+
+Use the logarithms modulo $M=36871\cdot46703\cdot10543179280661916121033$
+in the same primitive basis, and divide them by the unit $\log r$.
+Normalize the sign of $B$ to positive by allowing both signs of $m$.
+For each of the two signs of $A$ and each shift $i$, center an interval
+of the stated radius at its normalized signed log modulo $M$.
+Test all $1229$ shifts of each $B$ for membership. Marking the occupied
+high-bit buckets first only discards points outside all intervals.
+The sorted list of centers gives every possible $m$ for every point
+that survives, with intervals wrapping across $0$ included. The table
+counts the candidates before original-field tests and gives the least
+absolute exponent allowed by this three-prime projection.
+\[
+\begin{array}{r|r|r}
+ (a,b,c)&\text{candidates}&\min |m|\\\hline
+ (27,50,77)&2377&310389316515904229\\
+ (2,6,15)&2188&112305918685291389\\
+ (77,646,861)&2288&9498497743207317\\
+ (166,249,332)&2309&99183845565947815\\
+ (332,726,1089)&2209&472250121054115009\\
+ (136,683,819)&2381&54872898761465613
+\end{array}
+\]
+Each norm was evaluated from its quaternary coefficient mask in the
+degree-$2458$ binary field. None of the candidates satisfied the
+exact power identity. On each sparse root a control replaces the second
+place by a representative of $\sqrt r$ times the first place;
+its norm gains a factor $r$, and simultaneous fifth Frobenius shifts
+recover exponent $32$. Separate integer controls hit both interval
+endpoints on both sides of the residue wrap. Run
+\path{scripts/check_1229_prescribed_norm_intervals.py} with the
+executables compiled from its same-stem C++ source and
+\path{scripts/check_1229_prescribed_norm_powers.cpp}.
+
+\paragraph{Testing the residual products themselves.}
+Let $\mathcal V$ contain the norms from all $246068$ places in the two
+catalogues combined. Let $Z$ range over the two original residual
+products $r^{2^{j+10}}w^{-e_1}$ in the $q=512$ equations, and their
+eight products with the respective prescribed primitive denominator
+factor. Include the first prescribed Product residual raised to $512$
+and multiplied by $w^t$, where $t$ is the signed numerical contribution
+of its $86$ solved children. None of these eleven $Z$ satisfies
+\[
+ Z^{G/M}=(A^{\epsilon 2^i}B^{\delta 2^j})^{G/M},
+ \quad A,B\in\mathcal V,\qquad \epsilon,\delta=\pm1 .
+\]
+The same holds for $Z=r^3,r^5,r^7$ for all six roots in the table.
+
+To compare logarithms modulo $M$, index the signed Frobenius orbits
+of $\mathcal V$. For a residue nonzero modulo $36871$, choose the
+unique signed rotation taking that component to its least positive
+representative; use the same sign and rotation on the entire residue.
+For a vanishing component insert all its signed rotations instead.
+For each of the $29$ targets scan $2^h\log Z\pm\log B$ for all
+$B\in\mathcal V$ and all $1229$ shifts. This entails $604835144$
+queries per target. The residuals use the Frobenius orientation of
+the actual quaternary representative of $r$, recovered by powering
+in its original field. The exact residue lookup returns no matches.
+A positive control recovers both signs and a place with vanishing
+first component. The verifier is
+\path{scripts/check_1229_prescribed_residual_pairs.py} with the
+C++17/OpenMP backend \path{scripts/check_1229_norm_pair_residues.cpp}.

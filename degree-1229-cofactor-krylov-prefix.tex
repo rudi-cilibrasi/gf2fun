@@ -1,17 +1,18 @@
 \clearpage
-\section{Certified Hankel prefixes for the degree-1229 cofactor}
+\section{Full rank of the degree-1229 height-two cofactor matrix}
 \label{sec:1229-cofactor-krylov-prefix}
 Let $C$ be the 943-bit cofactor of $2^{1229}-1$. Use the selected
 $524800$-dimensional, diagonally scaled operator $A$ of the height-two
 model $(6,246)$ and the scalar moments $s_i=u^{\mathsf T} A^i w$
 specified in \path{scripts/height_two_cofactor/README.md}.
-For each $m\in\{262400,319488,393216,458752\}$ the two Hankel matrices
+For each $m\in\{262400,319488,393216,458752,503808,516096,524800\}$ the two Hankel matrices
 \[
  H_h=(s_{i+j+h})_{0\le i,j<m},\qquad h=0,1,
 \]
-have unit determinant modulo $C$. In particular $A$ has rank at
-least $458752$ over the residue field of every prime divisor of $C$,
-since $H_1$ factors through $A$.
+have unit determinant modulo $C$. At $m=524800$ this proves that $A$
+is invertible over $\mathbb Z/C\mathbb Z$. Indeed, writing $H_1=UAW$
+with rows $u^{\mathsf T}A^i$ in $U$ and columns $A^jw$ in $W$,
+all three square factors have unit determinant.
 
 To verify the claim, put $S=\sum_{j=0}^{2m-1}s_j X^{2m-1-j}$.
 Polynomial Euclidean reduction of $(X^{2m},S)$ gives two denominator
@@ -69,3 +70,29 @@ The SHA-256 of the moment residues is
 \begin{center}\small\ttfamily
 ec44629dc3709ef765c6b38572abd3b90b231f21a98822cff1842c035183bd8d.
 \end{center}
+
+At $m=503808$ the first $1007616$ moments certify both minors by the
+same multiplication check. Their SHA-256 is
+\begin{center}\small\ttfamily
+8a8bc5ae65f7fa964ee5cc7d5e9e7da89f4d6bb8a8a86065f50d4646eff0bb24.
+\end{center}
+
+At $m=516096$ the first $1032192$ moments have SHA-256
+\begin{center}\small\ttfamily
+947bc3bf65534a6b3f9cdf1a95765ecfd724b70904fda8ccf79b939d70f0cb92.
+\end{center}
+
+At full dimension $m=524800$, let $P=t/\operatorname{lc}(t)$ be the
+monic recurrence. Since $U$ is invertible, the recurrence gives
+$P(A)w=0$. The columns of $W$ are a basis, so $A$ is similar to the
+companion matrix of $P$. Its determinant is $P(0)$ since $m$ is even.
+The inverse polynomial has coefficients $-P_{j+1}/P(0)$ for
+$0\le j<m$. Dividing $P(0)$ by the product of the diagonal scalings
+recovers the determinant of the original selected relation matrix.
+\path{data/degree-1229-height-two-cofactor-rank.json} records both
+determinants and the hashes of the scalar stream, full witness and
+inverse coefficients. The CPU verifier
+\path{scripts/height_two_cofactor/check_rank.py} checks both Hankel
+identities, all $524800$ inverse coefficients and both determinants.
+Section~\ref{sec:1229-height-two-anchor-order} applies the full rank to
+the orders of the anchor and a quartic factor norm in Seroussi's equation.
