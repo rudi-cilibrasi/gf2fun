@@ -1,0 +1,127 @@
+\clearpage
+\section{Elliptic generators and Weil pairings of thirteen sparse roots}
+\label{sec:1229-quadratic-elliptic-orders}
+
+Put $n=1229$, $q=2^n$, $H=\mathbb F_q$, and $Q=q+1$.
+Take the thirteen genus-one specializations of
+Section~\ref{sec:quadratic-pentanomial-positive-genus} in the fixed
+Gauss embedding. In each case $r$ denotes the root in the orientation
+specified by the specialization, $T=r^v$, and $P=(x,y)$ is the
+point on its stated Weierstrass model. In the tables, the first tap
+of the canonical reciprocal representative suffices to identify the row.
+
+\paragraph{The two supersingular curves.}
+On $E:y^2+y=x^3$ we obtain the following exact orders.
+\[
+\begin{array}{c|l}
+\operatorname{ord}(P)&\text{first tap}\\\hline
+Q & 77,\ 113,\ 221,\ 303\\
+Q/3 & 16,\ 178,\ 201,\ 279
+\end{array}
+\]
+The curve has three points over $\mathbb F_2$, so its Frobenius
+$\pi$ satisfies $\pi^2=[-2]$. Since $n$ is odd, $\#E(H)=Q$.
+The complete factorization of $Q$ in
+Section~\ref{sec:1229-reciprocal-lifts} is squarefree with first two
+primes $3$ and $2459$. The verifier multiplies each point by $Q/p$
+for every one of its four prime divisors.
+
+Let $\omega^2+\omega+1=0$ in $H(\omega)$ and let
+$\tau(x,y)=(x+1,y+x+\omega)$. Substitution gives an automorphism
+fixing infinity with $\tau^2=[-1]$. For all eight points one has
+\[
+ \frac{x(\tau P)}{x(P)}=1+\frac1{x(P)}=r^v,qquad
+ (\tau P)^{(q)}=-\tau P.
+\]
+The first equality uses $x(P)=1/(1+T)$. If $h=\operatorname{ord}(P)$,
+then $P,\tau P$ are a basis of $E[h]$. Indeed, their cyclic groups
+both have order $h$ and their intersection is killed by $2$ since
+the $q$-Frobenius acts there by both signs. As $h$ is odd,
+nondegeneracy makes the Weil pairing $z=e_h(P,\tau P)$ have exact
+order $h$ in the norm-one group of $H(\omega)/H$.
+Thus each of the four order-$Q$ cases realizes a power of its sparse
+root as the ratio of abscissae of a basis of the full $Q$-torsion.
+In particular $r^{2^{n-1}}z$ has norm $r$ and order
+$\operatorname{ord}(r)h$ because $\gcd(q-1,h)=1$.
+
+The receipt gives both binary coordinates of every $z$. Miller's
+function $f_{h,P}$ may be normalized to leading coefficient one at
+infinity. Since $\tau$ preserves that leading parameter and
+$\tau^{-1}P=-\tau P$, the pairing is
+$f_{h,P}(\tau P)/f_{h,P}(-\tau P)$.
+Its two evaluations are conjugate. Vertical factors lie in $H^\times$;
+each nonvertical chord of slope $\lambda$ through $(x_A,y_A)$
+contributes the factor
+$y+x+y_A+\lambda(x+1+x_A)+\omega$ to the numerator.
+This gives a binary-chain evaluation and direct order checks in
+$H(\omega)$. The optional PARI/GP replay uses its general
+\texttt{ellweilpairing} implementation.
+
+The first tap $330$ gives a generator of
+$E':y^2+y=x^3+x$. Its trace over $\mathbb F_2$ is $-2$, and
+\[
+  \#E'(H)=q-2^{615}+1=5\cdot833758517\cdot p_{361},
+\]
+where $p_{361}$ is a certified 361-digit prime. All three prime-index
+tests are nonzero. On this curve $\tau'(x,y)=(x+1,y+x)$ equals
+$1+\pi$. For $x\ne0,1$ the chord joining $P$ and $\pi P$ has slope
+$(y^2+y)/(x^2+x)=x+1$, giving the displayed coordinates.
+Since $(\tau')^2=[-1]$, this pair of rational generators satisfies
+$x(P+\pi P)/x(P)=r^{330}$.
+
+\paragraph{All signed conjugate sums on the trace-zero curve.}
+The eight marked points give $8n=9832$ distinct points under binary
+Frobenius. The following are the complete index counts in $E(H)$
+for unordered sums with repetition and ordered differences, respectively.
+\[
+\begin{array}{r|r|r}
+\text{index}&\text{unordered sums}&\text{ordered differences}\\\hline
+1&31\,709\,429&57\,382\,010\\
+3&16\,609\,935&39\,246\,886\\
+2459&12\,290&14\,748\\
+7377&7\,374&14\,748\\
+Q&0&9\,832
+\end{array}
+\]
+For each prime $p\mid Q$, a signed sum vanishes on the $p$-component
+precisely when the two $[Q/p]$ projections agree up to the prescribed
+sign. One shift ranges over all $n$ relative conjugates; simultaneous
+Frobenius shifts give $n$ ordered pairs. The sum count follows by
+adding back the diagonal to the ordered count and dividing by two.
+The $9832$ zeros among ordered differences are exactly the diagonal.
+
+\paragraph{The four ordinary points.}
+For $E_0:y^2+xy=x^3+1$, let $N_0=\#E_0(H)$, obtained from the
+binary trace $-1$, and put
+\[
+ L=4\cdot2459\cdot230757041\cdot451777943
+   =1\,025\,412\,258\,781\,684\,177\,268.
+\]
+Writing $P_*$ for the point at first tap $147$, the exact equations
+$[N_0/L]P=[e]\,[N_0/L]P_*$ have the following exponents modulo $L$.
+\[
+\begin{array}{c|r}
+\text{first tap}& e\\\hline
+147&1\\
+196&446513900225378625529\\
+199&974035778668518868029\\
+208&287500506541794706169
+\end{array}
+\]
+The reference has order $L$ after projection, and all four exponents
+are units. Each $[L]P$ is nonzero, with order dividing $R=N_0/L$
+and $\gcd(L,R)=1$. This gives $\operatorname{ord}(P)>2^{121}$:
+every prime of $R$ exceeds $1+2458\cdot2^{40}$.
+Indeed, if $p\mid R$, a root of $X^2+X+2$ modulo $p$ has order
+$1229$. If this root were quadratic over $\mathbb F_p$, its other
+root would be its $p$-th power; their product $2$ would then give
+$p\mid 2^{1229}-1$, excluded by direct gcd. Thus $2458\mid p-1$
+and $-7$ is a quadratic residue modulo $p$.
+Block products over the resulting progressions give gcd one through
+the stated bound. The integer replay also verifies the elliptic
+primality chain for $p_{361}$.
+
+The field and group replays are
+\nolinkurl{scripts/check_1229_quadratic_elliptic_orders.py},
+its adjacent NTL backend, and
+\nolinkurl{scripts/check_1229_quadratic_elliptic_cardinalities.py}.

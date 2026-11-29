@@ -54,7 +54,14 @@ def check_rows(rows, profiles=False, cofactor=None, export=None, census=None, jo
     if census is not None:
         absolute = polynomial(int(field["binary_modulus_hex"],16))
         constant = polynomial(int(field["constant_generator_hex"],16))
-        embeddings = [mask_of(polynomial(i).compose_mod(constant,absolute)) for i in range(Q)]
+        # Each coefficient has ten bits in the constant power basis.
+        embeddings = [0]
+        power = polynomial(1)
+        for _ in range(10):
+            mask = mask_of(power)
+            embeddings.extend([value ^ mask for value in embeddings])
+            power = power*constant%absolute
+        require(power == (constant**3+1)%absolute, "incorrect binary constant embedding")
         def scan(item):
             name,value = item
             binary_value = 0

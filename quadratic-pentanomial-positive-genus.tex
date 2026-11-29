@@ -1,0 +1,197 @@
+\clearpage
+\section{Bounded genus for mixed quadratic curves and the degree-1229 census}
+\label{sec:quadratic-pentanomial-positive-genus}
+
+Consider the quadratic curves of
+Section~\ref{sec:quadratic-pentanomial-curve-classification},
+\[
+       Y^2+(1+T^d)Y+T^e+T^o=0
+       \qquad(d>0,\quad e\text{ even},\quad o\text{ odd}).
+\]
+Their pole above $T=1$ ensures geometric connectedness. Count exponent
+triples up to replacing $(e,o)$ by $(2d-e,2d-o)$.
+
+\begin{theorem}
+The number of these shapes of genus at most $G$ is
+$\Theta((G+1)^3)$. In odd degree $n$, monomial substitutions of
+genus at most $G$ produce at most $O(n\tau(n)(G+1)^2)$ distinct
+pentanomial supports, where $\tau(n)$ counts the divisors of $n$.
+Consequently for each $\epsilon>0$ the fraction admitting such a
+presentation of genus at most $n^{1-\epsilon}$ is
+$O(n^{-2\epsilon+o(1)})$ for $0<\epsilon<1$.
+For prime $n$ the fraction at threshold $G$ is $O((G+1)^2/n^2)$.
+\end{theorem}
+
+\begin{proof}
+Put $L=2d$, $D=2G+1$, and $B=1+T^d$. In the
+Artin--Schreier equation for $Y/B$ no reduced pole has order above $D$.
+If $d$ is odd, let $R$ be the residue polynomial at the roots of $B$
+from Section~\ref{sec:quadratic-pentanomial-curve-classification}.
+It has at most three terms modulo $T^d-1$, and $R(1)=1$.
+Its cyclic translates span a space of dimension $r$, the number of
+$d$th roots of unity at which it is nonzero. Indeed, evaluation there
+diagonalizes multiplication by $R$. The supports of any basis of
+translates must cover all $d$ indices, since the translates together
+use every index. Hence $d\le3r$. The $r$ simple poles contribute
+$2r$ to the different, so $d\le3(G+1)$.
+
+If $d=2^hm$ with $h\ge1$ and $m$ odd, there are $m$ distinct
+nonzero finite poles. At each such root $\alpha$ the term of order
+$2^{h+1}-1$ has nonzero coefficient: the numerator has derivative
+$\alpha^{o-1}$ and the denominator is a square. Removing any
+leading term of even order $2^{h+1}$ changes polar terms only in
+orders at most $2^h$. Each pole therefore contributes $2^{h+1}$ to
+the different. This gives $2d\le2G+2$.
+
+For the contribution at infinity, suppose $e>L$. Set $E=e-L$,
+$k=\min(\nu_2(E),\nu_2(L))\ge1$, $H=E/2^k$, and $b=L/2^k$.
+Before removal of even powers, the polar terms of the even exponent
+have orders $E,E-L,\ldots>0$. Their reduced orders are obtained by
+taking the odd parts of the positive integers $j\le H$ with
+$j\equiv H\pmod b$, and cancelling repetitions in pairs. The odd
+exponent contributes one uninterrupted progression modulo $L$.
+We claim
+\[
+                      H<8b+4D.
+\]
+Suppose the reverse. When $b$ is even, $H$ and $H-b$ are odd,
+exceed $D$, and belong to different residue classes modulo $L$.
+When $b$ is odd and $k\ge2$, the interval $(H/2,H]$ contains two
+consecutive odd members of the selected class modulo $b$. Each
+contributes once. They exceed $D$ and differ by $2b<L$.
+In both cases the odd exponent cannot cancel both.
+
+In the remaining case $k=1$ and $b$ is odd. Choose odd
+$j_1\in(H/2,H]$ with $j_1\equiv H\pmod b$ and odd
+$j_2\in(H/4,H/2]$ with $2j_2\equiv H\pmod b$.
+Both exceed $D$. The first forces the odd exponent's polar
+progression to reach $j_1$ in its class modulo $2b$.
+If $j_2\equiv H\pmod b$, then $j_2$ and $2j_2$ cancel on the
+even side, whereas the odd progression contains $j_2$.
+Otherwise $2j_2$ contributes the odd part $j_2$ outside the
+required class. This proves the claim.
+
+The largest positive polar order from the odd exponent is $o-L$
+if $o>L$. Consequently $o\le L+\max(D,H)$ for $e>L$; the same
+inequality with $H=0$ holds for $e\le L$. Inversion gives the
+corresponding lower bounds. In particular both exponents lie
+between $L-(9+4D)L$ and $(9+4D)L$. These explicit limits suffice
+for exhaustive enumeration.
+
+Write $K=G+1$. For fixed $d\le3K$ there are $O(K)$ possible odd
+exponents. There are $O(K(1+\nu_2(d)))$ even exponents: those
+in $[0,L]$ contribute $O(d)$, and summing the upper bound for $H$
+over $1\le k\le\nu_2(L)$ costs
+$O(\sum_k (L/2^k+D))$. Reflecting accounts for negative exponents.
+As $\sum_{d\le x}(1+\nu_2(d))\le 2x$, this proves the upper bound
+for shapes. For the lower bound choose odd $d\le K$ and opposite
+parities $e,o$ in $[0,2d]$. The only poles are at the $d$th roots of
+unity and are at most simple, so the genus is at most $d-1$.
+There are $\gg K^3$ choices even after inversion.
+
+For the specialization $T=X^v,Y=X^u$, take $v>0$ as in
+Section~\ref{sec:quadratic-pentanomial-curve-classification}.
+Put $h=|e-o|$. The possible widths satisfy
+$\max(d,h)v\le n$ and $|u|\le n$.
+Whenever the two extreme exponents have distinct $u$-coefficients,
+there are at most $16$ choices of $u$ per $v$. For fixed $d,e$ the
+sum of $1/\max(d,h)$ over the $O(K)$ possible odd exponents is
+$O(1+\log(1+K/d))$, by placing the distinct exponents as close
+to $e$ as possible. Summing over the even exponents and $d$ costs
+$O(K^2)$: on each interval $K/2^{j+1}<d\le K/2^j$ the total
+weight $1+\nu_2(d)$ is $O(K/2^j)$, and the logarithm is $O(j+1)$.
+Thus these widths give $O(n K^2)$ supports.
+
+The two other width possibilities are $dv=n$ and $hv=n$.
+In the first, $d\mid n$ is odd, so each such $d$ gives $O(K^2)$
+choices for $e,o$. In the second, fixing $h\mid n$ gives at most
+two even exponents per odd exponent at each $d$, again $O(K^2)$
+choices. In either case $v$ is prescribed and $|u|\le n$.
+This proves the claimed support bound. The total number of degree-$n$
+pentanomial supports is $\binom{n-1}{3}$; reciprocation changes counts
+by at most a factor of two. The estimates follow from
+$\tau(n)=n^{o(1)}$.
+\end{proof}
+
+\paragraph{Low positive genera in degree 1229.}
+The exact conductor at zero and infinity is obtained by the odd-part
+cancellation above and its reflection. At odd $d$ the finite
+conductor is $2(d-\deg\gcd(R,T^d-1))$; at even $d$ it is $2d$.
+Enumerating the explicit bounds gives the following complete counts.
+The last column counts the reciprocal pairs surviving irreducibility
+and the four known prime-index tests.
+\[
+\begin{array}{c|rrrr|r|r}
+g & d=1 & d=2 & d=3 & d=9 &
+\text{degree-1229 reciprocal pairs}& \text{irreducible survivors}\\ \hline
+1 &6&9&4&0&4797&13\\
+2 &14&11&18&4&8984&24
+\end{array}
+\]
+No other $d$ occurs in either row. All irreducibles in these rows pass
+the four order tests. The two rows are disjoint as sets of supports.
+Two genus-two irreducible pairs also occur in the earlier genus-zero
+census. The three genera together give $68$ distinct irreducible pairs
+when the equal-parity genus-zero cases are included.
+
+All $19$ genus-one shapes have explicit changes of variables. For
+odd $d$ use $x=1+T^{\pm1}$, $z=(Y+C(T))/B$, $y=xz+1$,
+giving $y^2+xy=x^3+c x^2+1$. For $d=2$ use $x=1/(1+T)$,
+$y=(Y+C(T))/B$, giving $y^2+y=x^3+ax+c$. The Laurent polynomial
+$C$ and constants for every shape are recorded in
+\path{data/degree-1229-quadratic-mixed-genera.json}. The $13$
+irreducible genus-one pairs give four points on the ordinary curve
+with $c=0$, eight on $y^2+y=x^3$ and one on $y^2+y=x^3+x$,
+in their indicated embeddings. The verifier
+\path{scripts/check_quadratic_mixed_genera.py} checks the changes of
+variables as Laurent identities, the individual field points and
+the degree-$1229$ census. Its \texttt{--direct} option independently
+tests irreducibility on every support in both rows.
+
+\paragraph{Minimum mixed genus for every irreducible degree-1229 support.}
+The $319{,}583$ irreducible reciprocal pairs have median minimum
+genus $204$. The unique maximum, $791$, occurs at taps
+$(6,798,1196)$. Exactly $12{,}690$ pairs have minimum genus at most
+$50$; all pass the four known prime-index tests. Among the eleven
+pairs failing a test, the smallest minimum genus is $51$. The counts
+at the first few individual genera are
+\[
+\begin{array}{c|rrrrrrrrrr}
+g&0&1&2&3&4&5&6&7&8&9\\ \hline
+\text{pairs}&5&13&22&39&41&55&73&52&91&99 .
+\end{array}
+\]
+
+Here the minimization covers every mixed presentation of both members
+of each pair. Take any three distinct exponents $a,b,c$ of a support
+and assign them to $2u+j,u+j,u+dv+j$, respectively. This fixes
+$u=a-b$, $j=2b-a$, and $dv=c-b$. If $i_1,i_2$ are the other
+exponents, put
+\[
+     v=\operatorname{sgn}(c-b)\gcd(c-b,i_1-j,i_2-j),\qquad
+     (d,s,t)=\big((c-b)/v,(i_1-j)/v,(i_2-j)/v\big).
+\]
+Allowing both signs of $v$ incorporates reciprocation. If $s,t$ have
+the same parity, no smaller divisor $|v|$ for this assignment gives
+mixed parity. Otherwise every other mixed choice scales $(d,s,t)$
+by an odd positive $m$. The cover is then pulled back by $T\mapsto T^m$.
+Each nonzero finite pole splits $m$ ways, with its reduced order
+unchanged. A reduced polar order $j_0$ at zero or infinity becomes
+$mj_0$ since both integers are odd. With $t_0$ the number of poles
+among these two endpoints, this gives
+\[
+                       2g'+2=m(2g+2-t_0)+t_0.
+\]
+There is a pole at $1$, so $g'>g$ for $m>1$. Thus the $60$ ordered
+assignments suffice. A mixed assignment always exists in odd degree:
+reserve two exponents of opposite parity for $i_1,i_2$. The gcd
+is then odd. The two minimizing triples for the maximal pair, in
+increasing $(s,t)$ order, are $(792,367,400)$ and $(792,1184,1217)$.
+
+The archive \path{data/degree-1229-minimum-mixed-genus.bin.gz} contains
+one little-endian unsigned 16-bit minimum for each row of the
+irreducible support census. The checker
+\path{scripts/check_1229_minimum_mixed_genus.py} independently
+reconstructs individual minimizing charts with \texttt{--lookup}.
+Its \texttt{--replay} option checks the entire table with the
+C++ verifier of the same name.

@@ -1,0 +1,137 @@
+\section{A 64th-power identity and two-parameter equations through bidegree 20}
+\label{sec:quadratic-parameter-relations}
+For the pentanomial with taps $(402,715,1028)$, let $r$ be a root and
+let $w$ be its rational parameter from
+Section~\ref{sec:quadratic-pentanomial-curve-classification}.
+Write $Q=w^2+w+1$. Two functions of heights $18$ and $19$ recover the
+order of $r$ and give the identity
+\[
+ P(w)=w^9(w+1)^5Q^2=r^{-4224}
+    =U(w)^{64},\qquad
+ U(w)=\frac{(w+1)^{13}}{w^3Q^8}=r^{-66}.
+\]
+Indeed $w(w+1)=r^{-514}$ and $w^2(1+r^{514})=r^{-313}$, so
+$wQ/(w+1)=r^{-313}$. Direct substitution gives the displayed powers.
+Their exponents are units modulo $2^{1229}-1$.
+
+\begin{theorem}
+Form a list of the $34$ rational parameters for the $33$ irreducible
+reciprocal pairs, followed by the certified generator $g$ and the Gauss
+period $\eta$, in a common field $K=\mathbb F_{2^{1229}}$.
+For distinct list entries $x,y$ and $0\le k<1229$, all $441$ monomials
+$x^a(y^{2^k})^b$, $0\le a,b\le20$, are linearly independent over
+$\mathbb F_2$ except at nine shifts for the two parameters of the
+same support. At these nine shifts the kernel consists exactly of
+multiples of their M\"obius equation or its Frobenius variant.
+In particular no nonconstant rational functions of height at most $20$
+in two different charts, after identifying the double presentation,
+give conjugate values. The off-diagonal assertions also hold over a
+finite constant field of degree coprime to $1229$.
+
+Across the $33$ parameter charts, the nonconstant binary rational
+functions of height at most $20$ give exactly $72\,567\,698\,227\,194$
+Frobenius orbits, comprising $89\,185\,701\,121\,221\,426$ distinct
+field values. Among separable functions in any one parameter the only
+identifications between distinct functions are the six simultaneous
+target M\"obius transforms of $P(w)=U(w)^{64}$ above.
+\end{theorem}
+
+\begin{proof}
+For taps $(310,620,919)$ the two parameters are $x=1+r^{310}$ and
+$y=1+r^{-310}$, so $y=x/(x+1)$. Precomposition by this M\"obius
+transformation identifies the two collections at every height.
+For $k=j$ with $0\le j\le4$ and $e=2^j$, the equation in $X,Y$ is
+$X^e+(1+X)^eY=0$. For $k=-j\pmod{1229}$ interchange the variables.
+The bounded multiples have dimension $20(21-e)$.
+For a parameter paired with itself these same shifts have the same
+nullities from $Y=X^e$ or the transposed equation.
+
+The verifier checks each archived root against its pentanomial and
+Gauss-period embedding and reconstructs every parameter. For an
+ordered choice of power basis $1,x,\ldots,x^{1228}$ it expresses $y$
+in that basis and checks the inverse substitution. For every shift it
+tests the rank of the evaluated monomials. A linear projection speeds
+up the test. If $f$ is the minimal polynomial of $x$, $v$ has degree
+less than $1229$, and $\lambda(v)$ is its top coefficient, the series
+\[
+  \sum_{j\ge0}\lambda(X^jv\bmod f)Z^j
+     =\frac{Z^{1228}v(1/Z)}{Z^{1229}f(1/Z)}
+\]
+follows by polynomial division at infinity. Multiplying $v$ by a fixed
+nonzero field element and taking consecutive windows of this series for
+$v=(y^{2^k})^b$ gives projected columns for every $a$. Full projected
+rank proves independence. Every deficient projection is recomputed
+in all $1229$ coordinates. Across the $774\,270$ off-diagonal tests
+the only deficiencies are the nine stated, with precisely the predicted
+dimensions. Linear disjointness gives the constant-field extension.
+
+The $41\,786$ parameter self-tests give only the elementary shifts
+above and $k=\pm6$ at the following three supports. For $k=6$ the
+table counts every nonzero kernel element by the rank of its
+$21\times21$ binary coefficient matrix.
+\[
+\begin{array}{c|r|rrrr}
+\text{taps}&\text{nullity}&\text{rank }2&\text{rank }3&
+                          \text{rank }4&\text{rank }5\text{ or }6\\\hline
+(643,774,1172)&2&0&3&0&0\\
+(711,1036,1166)&14&0&381&0&186+15\,816\\
+(402,715,1028)&6&21&0&42&0
+\end{array}
+\]
+Equality of two nonconstant reduced fractions gives a rank-two
+coefficient matrix by clearing their denominators. For the last
+support write $U=A/B$ in lowest terms. All $21$ rank-two equations
+are $M(X)N(Y)(P(X)B(Y)+A(Y))$, with $M,N$ nonzero and
+$\deg M\le2$, $\deg N\le1$. These are distinct and verified directly.
+Coprimality of the numerator and denominator of each fraction forces
+$M=N=1$. The changes of ordered basis in the resulting two-dimensional
+coefficient spaces give exactly the six common target transformations
+in $\mathrm{PGL}_2(\mathbb F_2)$. The negative shift interchanges the
+two functions. At the elementary shifts a separable fraction cannot
+equal an inseparable fraction as a rational function, and clearing
+denominators there gives degree at most $20(1+16)<1229$.
+
+Every nonconstant binary fraction is a power of a unique separable
+one by iterated squaring. At height $h$ the number of nonconstant
+reduced ordered fractions is $2(4^h-1)$: of the $(2^{h+1}-1)^2$
+pairs of nonzero polynomials, grouping by their monic gcd leaves
+$(2^{h+1}-1)^2-2(2^h-1)^2$ coprime pairs, including $(1,1)$.
+Consequently each chart contributes $2(4^{20}-4^{10})$ separable
+functions. The six identifications join disjoint pairs, because the
+two heights differ and each target action on a nonconstant fraction
+is free. Subtracting six from $33\cdot2(4^{20}-4^{10})$ and multiplying
+by $1229$ gives the stated counts. Each value has this full field
+degree: a nonconstant fraction of height at most $20$ cannot take a
+binary value at an element of degree $1229$.
+\end{proof}
+
+\paragraph{A new sparse image of height fifteen.}
+At taps $(478,635,1188)$ put $D=w(w+1)$. The presentation gives
+$r^{198}=D^{-1}$ and $r^{-157}=w^4(1+D^{-3})$, hence
+\[
+ r^{512}=\frac{(w+1)^5}{w^3(D^3+1)^2},\qquad
+ D^3+1=(w^2+w+1)(w^4+w+1).
+\]
+The fraction is reduced and its height is $15$. Among the $34$ parameters
+and all conjugates of the $33$ sparse roots in their archived orientations,
+the only fractions of height at most $20$ giving one of these values
+are this fraction and $64$ elementary maps. The latter are the first
+four dyadic powers of $1/D$ or $(1+D)/D$ in the $16$ presentations
+where $v$ is a power of two. Inverting the fractions covers the
+reciprocal root orientations.
+
+To check all $1\,378\,938$ triples of parameter, root and shift, let
+$y$ represent the given conjugate in the power basis of $w$ with
+modulus $f$. Apply Euclidean reduction to $(f,0),(y,1)$. At the first
+pair $(U,V)$ with $\deg U\le20$, its preceding remainder has degree
+greater than $20$, so $\deg V<1229-20$ (or $V=1$ initially).
+For any solution $A\equiv By\pmod f$ of height at most $20$,
+$f\mid AV-BU$ and $\deg(AV-BU)<1229$. Thus the two fractions agree.
+The Euclidean pair is coprime because its determinant with the preceding
+pair is $f$. The denominator degrees increase, so the computation can
+also stop as soon as the denominator exceeds $20$.
+
+The checker \path{scripts/check_1229_quadratic_parameter_relations.py}
+accepts the compiled NTL backend of the same name with extension
+\texttt{.cpp}. Its $33$ root representatives are in
+\path{data/degree-1229-quadratic-parameter-relations.json}.
