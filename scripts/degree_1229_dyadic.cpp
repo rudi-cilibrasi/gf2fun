@@ -1,4 +1,4 @@
-// Find and verify degree-halving pencils in the certified q = 1024 model.
+// Find and verify binary q=1024 pencils, and find quaternary q=256 pencils in model 21149.
 #include <NTL/GF2EXFactoring.h>
 #include <NTL/GF2XFactoring.h>
 #include <NTL/ZZ.h>
@@ -10,6 +10,7 @@
 #include <limits>
 #include <map>
 #include <memory>
+#include <optional>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -153,17 +154,28 @@ GF2EX linear(const GF2E& a, const GF2E& b) {
 }
 
 struct QuadraticTarget {
-    long m;
+    long m, q_bits;
     GF2E alpha, conjugate;
     GF2EX h0, h1, quadratic;
     ZZ cube_root_exponent;
 
-    explicit QuadraticTarget(long degree) : m(degree / 2), alpha(to_GF2E(GF2X(1, 1))),
-                                            conjugate(frobenius(alpha, m)) {
+    explicit QuadraticTarget(long degree, std::optional<GF2E> omega = std::nullopt)
+        : m(degree / 2), q_bits(omega ? 8 : 10), alpha(to_GF2E(GF2X(1, 1))),
+          conjugate(frobenius(alpha, m)) {
         GF2EX x;
         SetX(x);
-        h0 = power(x, 5) + sqr(x) + 1;
-        h1 = power(x, 3) + x;
+        if (omega) {
+            // x = h0(y)/h1(y) at y = x^256. The five F4 digits of
+            // the q=512 numerator 669 are evaluated at y^2.
+            for (long j = 0; j <= 4; ++j) {
+                const long digit = (669 >> (2*j)) & 3;
+                SetCoeff(h0, 2*j, GF2E(digit & 1) + (digit >> 1)*(*omega));
+            }
+            h1 = sqr(sqr(x) + x);
+        } else {
+            h0 = power(x, 5) + sqr(x) + 1;
+            h1 = power(x, 3) + x;
+        }
         quadratic = (x + alpha) * (x + conjugate);
         const ZZ cubes = (power2_ZZ(m)-1)/3;
         if (cubes % 3 != 0) cube_root_exponent = InvMod(to_ZZ(3), cubes);
@@ -187,15 +199,15 @@ struct QuadraticTarget {
         return image.solve(rep(r/sqr(p)), z) && image.solve(rep(t/sqr(s)), z);
     }
 
-    // The determinant pencil at x becomes this numerator at y = x^1024.
+    // The determinant pencil at x becomes this numerator at y = x^q.
     bool split_residual(const Matrix& matrix, GF2EX& residual, const LinearImage* image = nullptr) const {
         const auto& [a, b, c, d] = matrix;
         if (IsZero(a*d + b*c)) return false;
-        GF2EX numerator = (a*h0 + b*h1) * linear(frobenius(c, 10), frobenius(d, 10))
-                        + (c*h0 + d*h1) * linear(frobenius(a, 10), frobenius(b, 10));
+        GF2EX numerator = (a*h0 + b*h1) * linear(frobenius(c, q_bits), frobenius(d, q_bits))
+                        + (c*h0 + d*h1) * linear(frobenius(a, q_bits), frobenius(b, q_bits));
         GF2EX rem;
         DivRem(residual, rem, numerator, quadratic);
-        if (!IsZero(rem) || IsZero(residual)) return false;
+        if (!IsZero(rem) || IsZero(residual) || (q_bits == 8 && deg(residual) != 7)) return false;
         MakeMonic(residual);
         if (deg(residual) < 2) return true;
         if (image && deg(residual) == 4 && !IsZero(coeff(residual,3)) && !IsZero(cube_root_exponent))
@@ -228,17 +240,31 @@ Matrix match_triples(const Matrix& input, const Matrix& output) {
     throw std::logic_error("singular triple");
 }
 
-GF2E scalar_generator(long degree);
+GF2E scalar_generator(long degree, long q_bits = 10);
+
+// The quaternary line indices use the first power of the binary field
+// generator whose relative trace generates the entire half field over F2.
+GF2E quaternary_walk(const QuadraticTarget& target) {
+    const GF2XModulus field(GF2E::modulus());
+    GF2E a = target.alpha, ab = target.conjugate;
+    do {
+        const GF2E trace = a+ab;
+        if (deg(MinPolyMod(rep(trace), field, target.m)) == target.m) return trace;
+        a *= target.alpha;
+        ab *= target.conjugate;
+    } while (a != target.alpha);
+    throw std::logic_error("no full-degree trace among the powers of the binary generator");
+}
 
 long find_pencil(const QuadraticTarget& target, long start, long count, bool lines, Matrix& result) {
-    const long m = target.m;
-    const GF2E gamma = frobenius(target.alpha, 2*m-10);
+    const long m = target.m, q_bits = target.q_bits;
+    const GF2E gamma = frobenius(target.alpha, 2*m-q_bits);
     const GF2E beta = eval(target.h0, target.alpha) / eval(target.h1, target.alpha);
     const GF2E gamma_bar = frobenius(gamma, m), beta_bar = frobenius(beta, m);
     const GF2E step = gamma + gamma_bar;
     if (IsZero(step*(beta+beta_bar)*(beta+gamma)*(beta+gamma_bar))) return 0;
     const GF2E invariant = (gamma+beta)*(gamma_bar+beta_bar)/(step*(beta+beta_bar));
-    const GF2E theta = gamma/step, eta = sqr(theta)+theta, xi = frobenius(theta, 10)+theta;
+    const GF2E theta = gamma/step, eta = sqr(theta)+theta, xi = frobenius(theta, q_bits)+theta;
     const Matrix input = triple_coordinates(gamma, gamma_bar, beta);
 
     LinearImage basis(2*m), artin_schreier(2*m), q_difference(2*m);
@@ -249,24 +275,25 @@ long find_pencil(const QuadraticTarget& target, long start, long count, bool lin
         if (!basis.insert(rep(v), rep(v))) continue;
         ++rank;
         artin_schreier.insert(rep(sqr(v)+v), rep(v));
-        q_difference.insert(rep(frobenius(v, 10)+v), rep(v));
+        q_difference.insert(rep(frobenius(v, q_bits)+v), rep(v));
     }
     if (rank != m) throw std::logic_error("wrong fixed-field dimension");
 
-    GF2E v = power(step, start), vq = frobenius(v, 10);
-    const GF2E stepq = frobenius(step, 10);
+    const GF2E walk = q_bits == 8 ? quaternary_walk(target) : step;
+    GF2E v = power(walk, start), vq = frobenius(v, q_bits);
+    const GF2E stepq = frobenius(walk, q_bits);
     std::vector<GF2E> scalars;
     std::unique_ptr<ReductionTable> lift_table, trace_table;
     if (lines) {
-        GF2E z = scalar_generator(2*m), s(1);
-        for (int i = 0; i < 10; ++i, s *= z) scalars.push_back(s);
+        GF2E z = scalar_generator(2*m, q_bits), s(1);
+        for (long i = 0; i < q_bits; ++i, s *= z) scalars.push_back(s);
         if (count > 10 && 2*m <= 320) {
             lift_table = std::make_unique<ReductionTable>(artin_schreier, 2*m, true);
             trace_table = std::make_unique<ReductionTable>(q_difference, 2*m, false);
         }
     }
     for (long i = 0; i < count; ++i) {
-        v *= step;
+        v *= walk;
         vq *= stepq;
         GF2E delta = v+vq, w, u, shift;
         if (IsZero(delta)) continue;
@@ -288,7 +315,7 @@ long find_pencil(const QuadraticTarget& target, long start, long count, bool lin
         GF2E value = v+shift, conjugate_q = vq+shift;
         if (!artin_schreier.solve(rep(eta + weight*value*conjugate_q), w)) continue;
         if (!q_difference.solve(rep(delta*w + conjugate_q*xi), u)) continue;
-        GF2E t = value*theta+u, tq = frobenius(t, 10), tb = t+value;
+        GF2E t = value*theta+u, tq = frobenius(t, q_bits), tb = t+value;
         if (tq == t || tq == tb) continue;
         result = match_triples(input, triple_coordinates(t, tb, tq));
         GF2EX residual;
@@ -301,11 +328,15 @@ long find_pencil(const QuadraticTarget& target, long start, long count, bool lin
     return 0;
 }
 
-GF2E scalar_generator(long degree) {
-    const ZZ exponent = (power2_ZZ(degree)-1)/1023;
+GF2E scalar_generator(long degree, long q_bits) {
+    const long order = (1L << q_bits)-1;
+    const std::array<long,3> primes = q_bits == 8 ? std::array<long,3>{3,5,17}
+                                                  : std::array<long,3>{3,11,31};
+    const ZZ exponent = (power2_ZZ(degree)-1)/order;
     for (long i = 2; ; ++i) {
         GF2E a = power(to_GF2E(from_integer(to_ZZ(i))), exponent);
-        if (!IsOne(power(a, 1023/3)) && !IsOne(power(a, 1023/11)) && !IsOne(power(a, 1023/31)))
+        if (!IsZero(a) && std::none_of(primes.begin(), primes.end(),
+                [&](long p) { return IsOne(power(a, order/p)); }))
             return a;
     }
 }
@@ -408,13 +439,41 @@ void terminal_circles(const ZZ& mask) {
     }
 }
 
+// Input: decimal masks A B of a parent A(X)+omega B(X).
+// Output per parent: A B index [a b c d]. An index of zero is a miss.
+// START COUNT tests the one-based line indices START+1 through START+COUNT.
+void find_quaternary_256(long start, long count) {
+    ZZ a, b;
+    while (std::cin >> a) {
+        if (!(std::cin >> b) || a < 0 || b <= 0)
+            throw std::invalid_argument("expected a pair of nonnegative parent masks with B nonzero");
+        const GF2X A = from_integer(a), B = from_integer(b);
+        const long d = std::max(deg(A), deg(B));
+        const GF2X norm = sqr(A) + A*B + sqr(B);
+        if (d < 8 || d % 8 || deg(norm) != 2*d || !IterIrredTest(norm))
+            throw std::invalid_argument("expected a parent of degree divisible by 8 with irreducible binary norm");
+        GF2E::init(norm);
+        const GF2E omega = to_GF2E(A) / to_GF2E(B);
+        if (!IsZero(sqr(omega) + omega + 1)) throw std::logic_error("incorrect quaternary embedding");
+        QuadraticTarget target(2*d, omega);
+        Matrix matrix;
+        const long index = find_pencil(target, start, count, true, matrix);
+        std::cout << a << " " << b << " " << index;
+        if (index)
+            for (const auto& entry : matrix) std::cout << " " << as_integer(rep(entry));
+        std::cout << '\n';
+    }
+    if (!std::cin.eof()) throw std::invalid_argument("invalid parent mask");
+}
+
 int run(int argc, char** argv) {
     std::string mode = argc > 1 ? argv[1] : "";
-    bool finding = mode == "find" || mode == "find-lines";
+    const bool quaternary = mode == "find-quaternary-256";
+    bool finding = mode == "find" || mode == "find-lines" || quaternary;
     bool terminal = mode == "terminal", replay = mode == "replay-lines" || mode == "expand-lines";
     if ((finding && argc != 4) ||
         (!finding && (argc != 2 || (!terminal && !replay && mode != "expand" && mode != "verify"))))
-        throw std::invalid_argument("use find or find-lines with START COUNT, expand, verify, "
+        throw std::invalid_argument("use find, find-lines or find-quaternary-256 with START COUNT, expand, verify, "
                                     "replay-lines, expand-lines, or terminal");
     long start = 0, count = 0;
     GF2XModulus model;
@@ -423,6 +482,10 @@ int run(int argc, char** argv) {
         count = std::stol(argv[3]);
         if (start < 0 || count < 1 || start > std::numeric_limits<long>::max()-count)
             throw std::invalid_argument("invalid search interval");
+        if (quaternary) {
+            find_quaternary_256(start, count);
+            return 0;
+        }
     } else if (!terminal) {
         ZZ modulus;
         if (!(std::cin >> modulus) || modulus <= 0) throw std::invalid_argument("missing model modulus");
