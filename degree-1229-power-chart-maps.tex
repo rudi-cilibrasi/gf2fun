@@ -1,0 +1,93 @@
+\clearpage
+\section{Low-height Frobenius maps on powers of every sparse root}
+\label{sec:1229-power-chart-maps}
+
+Let $r$ be a root of any irreducible binary pentanomial of degree
+$n=1229$. The height of a reduced rational function $A/B$ is
+$\max(\deg A,\deg B)$. For $z=r^3$ and for $z=r^5$, no separable
+rational function of height at most $48$ maps $z$ to a different
+Frobenius conjugate of $z$. This holds over any finite constant field
+$\mathbb F_{2^m}$ with $\gcd(m,n)=1$. The analogous assertion for
+$z=r$ follows from the previously computed minimum height $205$.
+
+We also classified separable maps
+\[
+             R(r^u)=(r^v)^{2^k},\qquad u\in\{1,3,5\},\quad
+             v\in\{1,3,5,7,9,11,13,15\},\quad 7\le k\le48 .
+\]
+At height at most $48$, the following are all the cases among the
+$319583$ canonical reciprocal representatives. Other orientations
+follow by conjugation by $Y\mapsto1/Y$.
+\[
+\begin{array}{rrr|r|r}
+u&v&k&\text{maps}&\text{least height}\\\hline
+5&1&10&177&41\\
+3&5&8&32&24
+\end{array}
+\]
+Every entry simply regroups the five terms of its defining pentanomial
+$f$. More precisely, for the reduced fraction one has the polynomial
+identity $A(X^u)+X^{v2^k}B(X^u)=X^d f(X)$ for some $d\ge0$.
+The unique height-$24$ entry has interior taps $(3,1211,1214)$.
+Putting $z=r^3$ gives $r^{1280}=z^{23}(z+1)/(z^6+z+1)$.
+
+For the exhaustive check, let $T=X^{v2^k}\bmod f$. In the quotient
+by $f$, remove the coordinates $1,X^u,\ldots,X^{48u}$ from the
+$49$ columns $X^{ju}T$, $0\le j\le48$. The columns are dependent
+precisely when a fraction exists. Cross multiplication shows uniqueness
+of the reduced fraction since $2\cdot48u<n$. A nonzero denominator
+cannot vanish at $r^u$. Over an extended constant field, the
+automorphism fixing $r$ and squaring the constants fixes the value,
+so uniqueness forces the normalized coefficients to be binary.
+
+For a faster exact sieve choose a largest gap $(l,h)$ between
+successive taps including $0,n$. It has length at least $308$.
+On the interval $[h-64,h)$, reduction of $X^{ju}T$ changes no
+coefficient. Each step replacing $X^{n+d}$ with lower monomials
+adds terms at lower taps shifted by at most $48u-1$.
+No such correction reaches this interval, and the allowed numerator
+vanishes there. A dependence of the full columns therefore survives
+projection to these $64$ bits. On every survivor binary elimination
+recovers and verifies the fraction in the full field. After cancellation
+a fraction is a square exactly when both derivatives vanish.
+For the two self-map searches the program checks every shift $6$
+through $1228$. At shifts $1$ through $5$ the unique fraction is a
+power of two. The code and complete support replay are in
+\path{scripts/check_1229_power_chart_maps.cpp} and
+\path{scripts/check_1229_power_chart_maps.py}.
+
+\section{Four signed digits in projected sparse-root logarithms}
+\label{sec:1229-four-digit-projection}
+Let $G=2^{1229}-1=KC$, where $K$ is the product of the four known
+primes, and let $g$ be the certified primitive generator of the
+$q=1024$ model. For every irreducible pentanomial root $r$, every
+$m\in\{\pm1,\pm3,\pm5,\pm7\}$ and every integer $e$ expressible
+as the sum of at most four signed powers of two,
+\[
+                         (r^K)^m\ne(g^K)^e .
+\]
+This tests a family of candidate certificates directly. For nonzero
+$e\bmod G$, Section~\ref{sec:1229-sparse-exponents} shows
+$\gcd(e,C)=1$, so equality for a root passing the known tests
+would have proved primitivity.
+
+Up to sign and cyclic rotation every nonzero sum of at most two
+digits is represented by $1$ or $1\pm2^a$ for $2\le a\le614$.
+An adjacent equal-sign pair is a rotation or negation of $1-2^2$.
+After dividing a four-digit word into two pairs, the full search
+therefore takes $2^t A\pm B$ for all $1229$ shifts and all unordered
+pairs from these $1227$ representatives, including repeats.
+Interchanging the two halves changes at most the sign and rotation.
+A singleton also occurs as the difference of two consecutive powers.
+The targets are closed under both operations.
+
+In the original Seroussi coordinate the normal-basis correlation of
+Section~\ref{sec:1229-signed-quotient-search} computes the first
+$32$ odd-power traces for all shifts at once. Comparing against the
+$2556664$ cached target signatures retains $1105590$ of $1851803124$
+comparisons. None matches all $64$ traces. Replacing the base with
+a specified power of the Seroussi root recovers the planted cube of
+its projected root and verifies its minimal polynomial directly.
+Build \path{scripts/check_1229_four_digit_projection.cpp} with NTL,
+GMP and OpenMP, then pass the executable and \texttt{--four-digits} to
+\path{scripts/check_1229_signed_quotients.py}.

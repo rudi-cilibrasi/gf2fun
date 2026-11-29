@@ -45,6 +45,8 @@ def main():
     parser.add_argument('--cache', type=Path, help='keep or reuse the sparse trace table')
     parser.add_argument('--reverse', action='store_true',
                         help='use the reverse backend and three-digit numerators')
+    parser.add_argument('--four-digits', action='store_true',
+                        help='use the four-digit signed-sum projection backend')
     limits = parser.add_mutually_exclusive_group()
     limits.add_argument('--binomials', action='store_true')
     limits.add_argument('--interval', nargs=2, type=int, metavar=('START', 'STOP'))
@@ -54,6 +56,8 @@ def main():
         return
     if args.backend is None:
         parser.error('the quotient census requires a backend')
+    if args.four_digits and (args.reverse or args.binomials or args.interval):
+        parser.error('--four-digits runs the complete signed-sum search')
     if args.reverse and args.binomials:
         parser.error('the two-binomial scan uses the forward backend')
     limit = 1227 if args.reverse or args.binomials else 1000827
@@ -82,6 +86,10 @@ def main():
                 check_digest(pending)
                 pending.replace(cache)
         check_digest(cache)
+        if args.four_digits:
+            run('control', cache)
+            run('scan', cache)
+            return
         if args.reverse:
             run('reverse-control',cache,98,99)
             run('reverse',cache,first,stop)

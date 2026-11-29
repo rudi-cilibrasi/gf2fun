@@ -1,0 +1,171 @@
+\section{Three primitive pentanomials and their primitive quotients}
+\label{sec:sparse-prime-quotient-sets}
+
+The three binary polynomials $X^n+X^c+X^b+X^a+1$ below are primitive
+and have minimum primitive weight in their degrees.
+Write $r=X\bmod f$ and $G=2^n-1$. At each displayed height $h$,
+\emph{every} nonconstant binary rational function of height at most $h$
+takes a primitive value at $r$. The last column counts a particular
+Frobenius- and inversion-stable set containing $1$ in which every
+quotient of distinct elements is primitive.
+\[
+\begin{array}{r|rrr|r|r|r}
+ n&a&b&c&h&\#\text{ rational functions}&\#\text{ elements}\\\hline
+ 64381&26&54&58&8&131070&61805761\\
+ 84211&17&44&52&5&2046&1347377\\
+ 105269&20&48&62&7&32766&50529121
+\end{array}
+\]
+The middle row attains the largest possible size among all subsets of
+the field's multiplicative group with this quotient property.
+
+\paragraph{Field orders.}
+Put $G=KP$ with $P$ the largest prime factor. The three $K$ are the
+products of the following respective sets:
+\begin{align*}
+&\{50270784325700713,\ 1412688117349577441,
+  257013592408510602566503077077026034209\},\\
+&\{1347377,\ 31358793176711980763958121,
+  3314641676042347824169591561\},\\
+&\{308568703561,\ 44450301591671,\ 36340288035156065237111970871,\\
+&\hspace{26mm}304727251426107823036749303510161\}.
+\end{align*}
+The $19308$-, $25291$- and $31603$-digit $P$ have published elliptic
+primality proofs, respectively by
+\href{https://t5k.org/primes/page.php?id=137948}{Batalov and Masser},
+\href{https://t5k.org/primes/page.php?id=131278}{Gelhar}, and
+\href{https://t5k.org/primes/page.php?id=138584}{Foreman and Batalov}.
+The checker proves primality of the small factors and $n$, verifies the
+factor products, and checks $r^{2^n}=r$. As $n$ is prime and
+$f(0)=f(1)=1$, this establishes irreducibility. For every prime $p\mid G$
+the separately computed $r^{G/p}$ differs from $1$. Each $n$ is
+$3$ or $5\bmod8$, so Swan's trinomial test leaves only $X^n+X^2+1$
+up to reciprocity. It is divisible by $X^2+X+1$ in the first two
+degrees and by $X^3+X^2+1$ in the third.
+
+\paragraph{Rational functions and power traces.}
+For each $p\mid G$ consider the projections $B(r)^{G/p}$ of all nonzero
+binary polynomials $B$ of degree at most $h$. The calculation powers the
+irreducible $B$ and multiplies their projections to recover the rest.
+All $2^{h+1}-1$ values are distinct for each $p$. Thus
+$A(r)/B(r)$ has full order whenever $A\ne B$ are on the list.
+For a count without repetitions, there are $(2^{h+1}-1)^2$ ordered
+pairs of nonzero polynomials. Sorting them by their monic gcd leaves
+$(2^{h+1}-1)^2-2(2^h-1)^2$ coprime pairs. Removing $(1,1)$ gives
+$2^{2h+1}-2$ rational functions. Distinct reduced fractions remain
+distinct at $r$ because $2h<n$.
+
+For degrees $64381$ and $105269$ use all $B$ of degree at most $h$
+which are not polynomial squares. For $84211$, use the eight binary
+coefficient masks $2,3,8,9,11,15,22,37$, with the constant
+coefficient in the least significant bit. Include $B(r)$ and $B(r)^{-1}$
+as seeds. For each $p$ every seed has nontrivial projection $z$.
+Taking successively $\operatorname{Tr}_{\mathbb F_{2^n}/\mathbb F_2}
+(z^{2j-1})$ for $j=1,2,\ldots$ distinguishes their Frobenius orbits:
+the following are the numbers of traces used with the small primes
+in the order displayed and $P$ last.
+\[
+\begin{array}{r|r|l}
+ n & \#\text{ signed seeds}&\text{odd-power traces}\\\hline
+ 64381&960&19,17,20,22\\
+ 84211&16&5,9,7,8\\
+ 105269&480&18,17,16,15,17
+\end{array}
+\]
+Since $\ord_p(2)=n$, each nonidentity projection has $n$ distinct
+conjugates. Adjoin $1$ to the conjugates of all the signed seeds.
+At each prime, projection is injective on the entire resulting set.
+This proves the asserted sizes and the quotient property. In degree
+$84211$ the projection for $p=1347377$ takes all $p$ values. Injectivity
+at $p$ is necessary for every such set, proving optimality.
+
+\paragraph{Extension and symmetry in prime degree.}
+Let $n$ be an odd prime, $G=2^n-1$ and $p$ the smallest prime
+factor of $G$. Every subset with primitive quotients that is stable under
+Frobenius and inversion extends, with both symmetries, to size $p$.
+More generally take a group $U\le(\mathbb Z/G\mathbb Z)^\times$ of
+power automorphisms containing $2$. A $U$-stable set of size at least
+two with primitive quotients exists precisely when $U$ reduces injectively
+modulo each prime $\ell\mid G$. Under that condition every such partial
+set extends to a $U$-stable set of size $p$.
+
+Indeed use integer exponents in any primitive basis. Differences of the
+chosen exponents must be units modulo $G$. Every nonzero chosen exponent
+$a$ is itself a unit, by comparing it with $2a$, so one may adjoin zero.
+If some nonidentity $u\in U$ reduces to one modulo $\ell$, the distinct
+exponents $a,ua$ coincide there. Conversely, suppose every reduction is
+faithful. All nonzero $U$-orbits modulo each $\ell$ have size $|U|$.
+The partial set occupies equally many such orbits modulo every $\ell$.
+For each unoccupied orbit modulo $p$, choose a representative and match
+it to a different available orbit modulo each larger $\ell$. Choose a
+representative there too and lift the residues by CRT to an exponent
+modulo $G$. Prime powers in $G$ allow arbitrary lifts. Adjoining its
+entire $U$-orbit produces no new collision. This exhausts the $p$
+residues at the smallest prime. The subgroup generated by $-1$ and $2$
+reduces faithfully everywhere since $n$ is odd prime.
+
+If a partial set contains $1$ and has $s$ elements, the number of
+choices of a new representative whose $U$-orbit can be adjoined is
+exactly $G\prod_{\ell\mid G}(1-s/\ell)$. At each prime its residue
+must avoid the $s$ already occupied, including zero. The remaining
+choices lift independently and their $U$-orbits stay disjoint.
+
+This gives an explicit maximum set even in degree $1229$.
+In the basis $w$ of Section~\ref{sec:quaternary-full-fibres}, take the
+fourteen norms of Section~\ref{sec:1229-quaternary-fibre-logs}, all
+their conjugates and inverses, and $1$. These are $34413$ elements.
+Adjoin $w^{21}$ and all of its signed Frobenius conjugates: the set
+now has $36871$ elements and every quotient of distinct members is
+primitive. In fact $21$ is the least positive exponent that works here.
+Writing $e_i$ for the fourteen full logarithms, the checker verifies
+$\gcd(k,G)=1$ and
+$\gcd(k^{1229}-e_i^{1229},G)=\gcd(k^{1229}+e_i^{1229},G)=1$
+first at $k=21$. At any prime $\ell\mid G$ the $1229$th roots of
+unity are exactly the powers of two, so these tests are equivalent to
+avoiding the occupied signed orbits. The prime $36871$ proves
+optimality. There are more than $2^{1211}$ different single-orbit
+completions of the same partial set. Indeed let $s=34413$. Apart from
+$36871$ and $46703$ every prime divisor of $G$ exceeds $10^8$ (one
+can test all candidates $1\bmod2458$ up to this bound). There are
+at most $47$ more since $G<2^{1229}$. Thus the number of new
+representatives exceeds
+\[
+ G(1-s/36871)(1-s/46703)(1-47s/10^8)>2^{1223}.
+\]
+Dividing the first quantity by $2458$ still gives more than $2^{1211}$.
+
+The largest possible size of such a symmetry group is
+$D=\gcd_{\ell\mid G}(\ell-1)$, and one of that size can contain both
+Frobenius and inversion. Indeed faithfulness embeds $U$ into each
+$\mathbb F_\ell^\times$. For $\ell^e\parallel G$ its unit group is cyclic
+and contains a subgroup of order $D$, with $2$ in its order-$n$ subgroup.
+Choose a generator $v_\ell$ such that $v_\ell^{D/n}=2\bmod\ell^e$.
+This is possible since units modulo $D$ surject onto units modulo $n$.
+CRT combines the $v_\ell$ into one automorphism of order $D$; its
+$(D/2)$th power is inversion. Its orbit on any specified primitive
+root, together with $1$, therefore extends to a set of size $p$.
+In the three examples $D=2n,2n,10n$, respectively. The extra order-five
+symmetry in the last example applies to this extension from a single
+primitive root. In composite degree no Frobenius-stable set of size
+at least two can have primitive quotients. For a proper divisor
+$m>1$ of $n$, any prime divisor of $2^m-1$ gives identical projections
+for $x$ and $x^{2^m}$. Injectivity would put the entire set, hence
+its quotients, in the proper subfield.
+
+\begin{sloppypar}
+The replay uses \path{scripts/check_sparse_prime_quotient_sets.py},
+\path{scripts/check_sparse_prime_quotient_sets.cpp} and
+\path{data/sparse-prime-quotient-sets.json}. The Python checker verifies
+the sparse roots by packed polynomial arithmetic. Pass the compiled
+NTL program with \texttt{--backend} for the rational functions and orbit
+separations. The deposits for
+\href{https://factordb.com/cert/1100000006880588943}{$64381$},
+\href{https://factordb.com/cert/1100000000907411959}{$84211$} and
+\href{https://factordb.com/cert/1100000007453133731}{$105269$}
+contain $1190$, $2435$ and $1745$ steps. The complete deposits are
+pinned by SHA-256. Pass \texttt{--prime-proof full} with PARI/GP to
+replay every step. The local certificate audit checked the candidate,
+all chain links and their inequalities, the terminal prime, and the
+last $96$ arithmetic steps in each deposit. The remaining elliptic
+arithmetic is supplied by the published certificates.
+\end{sloppypar}

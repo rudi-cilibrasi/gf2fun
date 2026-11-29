@@ -1,0 +1,105 @@
+\section{Numerically prescribed quartics in the two sparse-root denominators}
+\label{sec:1229-q512-prescribed-quartics}
+
+Use the norm model of Section~\ref{sec:1229-q512-norm-root-descent}.
+Write $G=2^{1229}-1$, $q=512$, $k=\mathbb F_{q^2}$,
+$E=\mathbb F_{4^{1229}}$, $H=\mathbb F_{2^{1229}}$,
+$\nu(P)=N_{E/H}(P(x))$, and $w=\nu(T)$, a primitive element of $H$.
+Let $L(P)=\log_w\nu(P)\pmod G$. For each of the two specified
+sparse roots $r$, there is a fully split first pencil for its degree-$72$
+denominator $D$ for which a specified, positive source term has a
+numerical logarithm modulo the entire $G$. In each case this term
+is a prime $P\in\mathbb F_4[T]$ of degree $36$, or of relative degree
+$4$ after extending constants from $\mathbb F_4$ to $k$.
+For example, its coefficients packed in base four give
+$\mathtt{197d8b797ec1fc923c7}$ for the Product root and
+$\mathtt{1f626d5bdcf1e92a70a}$ for the Seroussi root, in hexadecimal.
+The certificates give two such choices for Product and six for Seroussi.
+All eight norms are primitive and all eight places lie outside the prior
+$245{,}974$-place catalogue. Combining any selected denominator
+line with either published numerator line writes
+\[
+ r^{2^{j+10}}w^{-e_1+L(P)}
+ =\prod_{\text{numerator }U}\nu(U)^{a_U}
+  \prod_{\text{denominator }V\ne P}\nu(V)^{-b_V}
+\]
+with $516$ distinct numerator terms of relative degree $64$ and $515$
+distinct denominator terms of relative degree $4$. Here $j=815,96$,
+respectively, and $e_1$ is the common numerical offset of that section.
+
+To compute the individual logarithms, choose $u,b\in k$ and
+$c\in\mathbb F_q$ with $c\ne b^{q+1}$. The source
+\[
+ S(T)=T^{q+1}+b^qT^q+bT+c=(T+b^q)^{q+1}+c+b^{q+1}
+\]
+has $q+1$ simple finite roots in $k$. Put
+$J(Y)=(Y+b)h_0(Y)+(b^qY+c)h_1(Y)$, so that
+$J(x^q)=h_1(x^q)S(x)$. The recorded choices satisfy
+$J(Y)=\lambda(Y+u)Q(Y)$ for a monic irreducible quartic $Q$ over $k$.
+Such choices can be sought by prescribing $u$, choosing $t\in\mathbb F_q$,
+and setting $b=(t+uR(u))/(R(u)+u^q)$ whenever this denominator is nonzero,
+then $c=(u+b)R(u)+b^qu$. Define
+$P=\overline{N_{k/\mathbb F_4}Q}$, where this norm takes the product of
+coefficient conjugates and the bar squares the quaternary coefficients.
+For $s\in k$ write $m_s$ for its monic minimal polynomial over
+$\mathbb F_4$. Taking coefficient norms in the identity above gives
+\[
+ L(P)=9L(h_1)+q^{-1}\sum_{S(s)=0}\frac9{\deg m_s} L(m_s)
+       -\frac9{\deg m_u}L(\overline{m_u})\pmod G.
+\]
+The source sum uses only the existing numerical base of degrees dividing
+nine. The bar on the compact side comes from the $q$-power on the
+argument; the quaternary scalar disappears under $N_{E/H}$.
+The replay verifies irreducibility over both constant fields and checks
+$w^{L(P)}=\nu(P)$ directly in $E$, independently of the logarithm
+derivation. It also reconstructs the $513$ simple source points and the
+three simple compact residual points for each denominator matrix,
+and checks each signed whole-root equation in $E$.
+
+To place a numerical $P$ on the denominator line, take a zero $s$ of $P$
+in $K=\mathbb F_{2^{72}}$, and let $\alpha\in\mathbb F_{2^{144}}$
+be a zero of $\bar D$. Prescribing the pole of
+$M(T)=a+b'/(T+s)$ includes $s$ in
+$M^{-1}(\mathbb P^1(\mathbb F_q))$. With $v=R(\alpha)$, the compact
+incidence equation reads
+\[
+ a^q+a=\frac{b'}{v+s}+\frac{(b')^q}{\alpha+s^q},\qquad a,b'\in K.
+\]
+Taking the quadratic trace to $K$ determines $(b')^{q-1}$ as
+$\operatorname{Tr}((v+s)^{-1})/
+ \operatorname{Tr}((\alpha+s^q)^{-1})$ when the denominator is nonzero.
+After a power-residue test this leaves one binary linear equation for $a$
+and a cubic splitting test.
+
+For instance, a second Product pencil has prescribed prime
+$\mathtt{18c1e527a4faf7b8c8a}$, also of primitive norm. Its $516$
+quaternary places are disjoint from those of the first pencil.
+After deleting the prescribed place on each line, let $U_i$ denote the
+signed product of the other $515$ norms, omitting the two common poles.
+Then $U_1/U_2=w^{L(P_2)-L(P_1)}$. The exponent is coprime to $G$.
+Thus the $1{,}030$ remaining relative quartic norms from these two actual
+denominator lines together generate $H^\times$. The six Seroussi
+lines likewise have disjoint supports and all fifteen quotients of their
+remaining products are primitive.
+
+The portable replay is \path{check_1229_q512_prescribed_quartics.py},
+using the matrix backend from Section~\ref{sec:1229-q512-norm-root-descent}.
+
+For the first Product line the other $515$ places each admit a split
+second pencil. Their $265{,}740$ source and residual occurrences combine
+into $265{,}724$ distinct quaternary degree-$18$ places, of relative
+degree two over $k$. Both accumulated pole exponents vanish.
+Of these places, $86$ have individually verified logarithms coprime to $G$.
+The entire degree-$18$ support is disjoint from both the previous
+$245{,}974$-place catalogue and the $179$ previously logged terminal
+quadratics of these two denominators.
+Writing $t$ for their signed numerical contribution, the identity in
+the original field becomes
+\[
+ \nu(D)^{512^2}=w^{512 L(P)+t}\!
+        \prod_{\text{$265{,}638$ remaining }V}\nu(V)^{c_V}.
+\]
+This leaves exactly $516$ fewer unresolved quadratic places than the
+prior Product expansion of the same denominator. For the matrices and
+numerical exponents, run
+\path{check_1229_q512_prescribed_subtree.py} using the same backend.

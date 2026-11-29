@@ -1,0 +1,164 @@
+{
+  "64381": {
+    "taps": [
+      26,
+      54,
+      58
+    ],
+    "small_prime_factors": [
+      50270784325700713,
+      1412688117349577441,
+      257013592408510602566503077077026034209
+    ],
+    "cofactor_decimal_digits": 19308,
+    "cofactor_primepages": 137948,
+    "trinomial_divisor": 7,
+    "prime_index_powers": [
+      [
+        32137,
+        "13b43b41f0be85cb8f52080473acdb0b1208b4739c22d17e6f33b35cd967cdd5"
+      ],
+      [
+        32203,
+        "f058823efbecbecad12b22f87e66509257144adf8d67c9ebac3a167528b0cf34"
+      ],
+      [
+        32273,
+        "b8cc138a843658658d213a582b60db4163bc8cd0622823c784ae083fe3cc569c"
+      ],
+      [
+        32187,
+        "5e97f95accda178418876fecd67d65dadfc9f793fa815136f91f475ee8bb79f3"
+      ]
+    ],
+    "height": 8,
+    "irreducible_places": 71,
+    "seed_masks": "all nonsquares",
+    "separating_trace_counts": [
+      19,
+      17,
+      20,
+      22
+    ],
+    "signed_set_size": 61805761,
+    "power_symmetry_max": 128762,
+    "certificate_id": 1100000006880588943,
+    "certificate_sha256": "5cefcff08fc033b9a28e0b049a3261ca981efdcefe8a9f432905f0e6d3b4658b",
+    "certificate_steps": 1190,
+    "terminal_prime": 144457492004173,
+    "locally_replayed_suffix": 96
+  },
+  "84211": {
+    "taps": [
+      17,
+      44,
+      52
+    ],
+    "small_prime_factors": [
+      1347377,
+      31358793176711980763958121,
+      3314641676042347824169591561
+    ],
+    "cofactor_decimal_digits": 25291,
+    "cofactor_primepages": 131278,
+    "trinomial_divisor": 7,
+    "prime_index_powers": [
+      [
+        42059,
+        "3f47c30184b98cc7f012b3fc7f85bf569b120ffcf1504810d9b85ac86c50d9f8"
+      ],
+      [
+        42195,
+        "55ef5cba18420cc038dc76b2b6d447192404ee555d98ba8fc97983e2f008d69a"
+      ],
+      [
+        41892,
+        "4a9e9235fb33e8731cb672eba852eecd28d1124fc1ca089db880c8b0ec2c57b7"
+      ],
+      [
+        42098,
+        "2eea8db7ea003c745d1990ee2892ca16c44bd80a473de6e57b9cf26ee13c82cf"
+      ]
+    ],
+    "height": 5,
+    "irreducible_places": 14,
+    "seed_masks": [
+      2,
+      3,
+      8,
+      9,
+      11,
+      15,
+      22,
+      37
+    ],
+    "separating_trace_counts": [
+      5,
+      9,
+      7,
+      8
+    ],
+    "signed_set_size": 1347377,
+    "power_symmetry_max": 168422,
+    "certificate_id": 1100000000907411959,
+    "certificate_sha256": "0ee38f97e61f696d6e3a1da7a4cfdb05b6a3ad7ce4398ed22e839b7a6554fe9d",
+    "certificate_steps": 2435,
+    "terminal_prime": 524499942349189,
+    "locally_replayed_suffix": 96
+  },
+  "105269": {
+    "taps": [
+      20,
+      48,
+      62
+    ],
+    "small_prime_factors": [
+      308568703561,
+      44450301591671,
+      36340288035156065237111970871,
+      304727251426107823036749303510161
+    ],
+    "cofactor_decimal_digits": 31603,
+    "cofactor_primepages": 138584,
+    "trinomial_divisor": 13,
+    "prime_index_powers": [
+      [
+        52783,
+        "1546889399f48db396def8e1a27d753e601a2b32d534649379061c6b820998c0"
+      ],
+      [
+        52681,
+        "ec6b5c2bb5e28dbb45ed91d8b24b7471fa4b87a2dc3e8eb0d9033abbc4d51fe7"
+      ],
+      [
+        52955,
+        "76b402b332e7a364821519004300e2c42161fd9e745776f26a872fb0aefc9d00"
+      ],
+      [
+        52782,
+        "c9f5bc3482f555b0c3fa819049406844ac238483c7bd057d5a7d37ddc2b5d25d"
+      ],
+      [
+        52539,
+        "2510b33712b5904c70ccd3823e1966c44f92051cee8de2cc9e2de9489605155c"
+      ]
+    ],
+    "height": 7,
+    "irreducible_places": 41,
+    "seed_masks": "all nonsquares",
+    "separating_trace_counts": [
+      18,
+      17,
+      16,
+      15,
+      17
+    ],
+    "signed_set_size": 50529121,
+    "power_symmetry_max": 1052690,
+    "certificate_id": 1100000007453133731,
+    "certificate_sha256": "e1c5963e2ceadfb92b0a290f4ee1513448ca1bc65cb4337764ad5a6381728189",
+    "certificate_steps": 1745,
+    "terminal_prime": 281558357387719,
+    "locally_replayed_suffix": 96
+  }
+}
