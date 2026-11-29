@@ -7,7 +7,7 @@ the signed nonpole quaternary labels A+omega B, in decimal.
 import argparse
 from collections import Counter
 from hashlib import sha256
-import json
+from math import gcd
 from pathlib import Path
 import subprocess
 
@@ -15,7 +15,7 @@ from check_1229_q512_norm_denominators import coefficient_pair, line
 from check_1229_quaternary_fibre_logs import NORM, absolute_value, require
 from check_1229_weight99_mixed_places import load
 from check_degree_1229 import GROUP
-from check_factor_base import DATA, polynomial
+from check_factor_base import polynomial
 from period_coordinate import mask_of
 
 
@@ -27,6 +27,30 @@ def original_field_check(backend, field, omega, target, counts):
     header = line([mask_of(field), mask_of(omega), mask_of(target)])
     text = subprocess.check_output([backend, "--field-product"], input=header+signed_rows(counts), text=True)
     require(int(text) == sum(e != 0 for e in counts.values()), "missing signed field terms")
+
+
+def replay_parent(backend, parent, degree, q, witness):
+    a, b = coefficient_pair(parent)
+    matrix = [int(x, 16) for x in witness["matrix"]]
+    cmd = [backend] if q == 512 else [backend, f"--q{q}"]
+    output = subprocess.check_output(cmd, input=line([a,b,*matrix]), text=True)
+    counts = Counter()
+    signs = Counter()
+    for record in output.splitlines():
+        sign, multiplicity, u, v = map(int, record.split())
+        require(sign in (-1, 1) and multiplicity == 1 and
+                max(u.bit_length(), v.bit_length())-1 == degree//2,
+                "wrong sign, orbit length or quaternary child degree")
+        signs[sign] += 1
+        counts[u,v] += max(q//512, 1) if sign == 1 else -q
+    residual_degree = {256: 7, 512: 3, 1024: 4}[q]
+    require(signs == {1:q+1, -1:residual_degree} and len(counts) == q+1+residual_degree,
+            "missing or duplicate large child")
+    for pole in ((2,0),(3,0)):
+        counts[pole] += max(512, q)*degree//2
+    require(sha256(signed_rows(counts).encode()).hexdigest() == witness["signed_sha256"],
+            "signed expansion digest mismatch")
+    return counts
 
 
 def main():
@@ -53,28 +77,25 @@ def main():
                                          (576, q_den, "denominator", -(q_num//q_den))):
         witness = data[side]
         parent = int(row[side]["large"], 16)
-        a, b = coefficient_pair(parent)
-        matrix = [int(x, 16) for x in witness["matrix"]]
-        cmd = [backend] if q == 512 else [backend, f"--q{q}"]
-        output = subprocess.check_output(cmd, input=line([a,b,*matrix]), text=True)
-        counts = Counter()
-        signs = Counter()
-        for record in output.splitlines():
-            sign, multiplicity, u, v = map(int, record.split())
-            require(sign in (-1, 1) and multiplicity == 1 and
-                    max(u.bit_length(), v.bit_length())-1 == degree//2,
-                    "wrong sign, orbit length or quaternary child degree")
-            signs[sign] += 1
-            counts[u,v] += max(q//512, 1) if sign == 1 else -q
-        residual_degree = {256: 7, 512: 3, 1024: 4}[q]
-        require(signs == {1:q+1, -1:residual_degree} and len(counts) == q+1+residual_degree,
-                "missing or duplicate large child")
-        for pole in ((2,0),(3,0)):
-            counts[pole] += max(512, q)*degree//2
-        require(sha256(signed_rows(counts).encode()).hexdigest() == witness["signed_sha256"],
-                "signed expansion digest mismatch")
+        counts = replay_parent(backend, parent, degree, q, witness)
         value = absolute_value(parent, omega, field)
         original_field_check(backend, field, omega, value.pow_mod(NORM*q, field), counts)
+        if args.q256:
+            # Put the earlier pencil and the new pencil at W(parent)^512.
+            # Removing the poles yields a primitive product within this degree.
+            old_q = 1024 if side == "numerator" else 512
+            old = replay_parent(backend, parent, degree, old_q, load("weight99-mixed-halving")[side])
+            old_scale = old_q//512
+            require(all(e % old_scale == 0 for e in old.values()), "old pencil does not divide")
+            quotient = Counter({factor:e//old_scale for factor,e in old.items()})
+            for factor, e in counts.items():
+                quotient[factor] -= 2*e
+            require(quotient.pop((2,0)) == quotient.pop((3,0)) == -256*degree, "pole mismatch")
+            log_b = 1 + int(prior["small_norm_logs"]["0x5"])
+            power = 256*degree*log_b % GROUP
+            require(gcd(power,GROUP) == 1, "pencil quotient is not primitive")
+            original_field_check(backend, field, omega, anchor.pow_mod(power, field), quotient)
+            print(f"Verified a primitive product of {sum(e != 0 for e in quotient.values()):,} degree-{degree//2} norms.")
         for factor, exponent in counts.items():
             combined[factor] += multiplier*exponent
     divisor = 1 if args.q256 else 2

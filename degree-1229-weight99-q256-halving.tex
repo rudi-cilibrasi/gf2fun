@@ -39,6 +39,20 @@ the two equations these pole exponents become $256(640-576)=16384$.
 The left sides are the $q$th powers of the two parent norms, proving
 the stated identity.
 
+The two pencil sizes also give a primitive product made up entirely of
+degree-$320$ norms, and another made up entirely of degree-$288$ norms.
+Write $B=W(X)W(X+1)$, let $N_d$ be the nonpole product for the new
+parent equation and let $O_d$ be the nonpole product for the old
+equation normalized to parent power $512$. Comparing that equation
+with the square of the new equation gives
+\[
+              O_d/N_d^2=B^{256d}.
+\]
+Indeed their pole exponents are $256d$ and $512d$. Direct computation
+gives $\gcd(256d(1+\ell),2^{1229}-1)=1$ in each case. The resulting
+signed products contain $1293$ distinct norms at $d=640$ and $780$ at
+$d=576$. Each set of norms therefore generates the full group.
+
 The two matrices and the signed product digest are in
 \path{data/degree-1229-weight99-q256-halving.json}. Run
 \path{scripts/check_1229_weight99_mixed_halving.py} with the compiled
