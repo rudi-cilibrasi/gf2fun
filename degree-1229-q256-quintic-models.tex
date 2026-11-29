@@ -1,0 +1,66 @@
+\section{Height-five Frobenius models over four elements}
+\label{sec:1229-q256-quintic-models}
+Let $q=256$, $k=\mathbb F_{q^2}$, and $H=\mathbb F_{2^{1229}}$.
+Exactly $31$ equivalence classes of height-five rational functions
+$R=A/B$ over $\mathbb F_4$ have a degree-$1229$ factor in
+$A(X^q)+XB(X^q)$. Equivalence here is projective conjugacy over
+$\mathbb F_4$ together with squaring the coefficients.
+Height five is minimal since at height four the parent has degree at most $1025$.
+
+To reproduce the count, take each reduced pair with monic denominator
+and maximum degree five. There are $3\,932\,160$ such pairs.
+Translation by one, nontrivial scalar dilation, inversion, and coefficient
+squaring partition them into $33\,003$ classes. The first three operations
+give projective conjugacy because the $q$-power map fixes $\mathbb F_4$.
+For one pair per class form the binary coefficient norm $J$ of the parent.
+Remove the factors of $X^4+X$ from $\gcd(J,X^{2^{2458}}+X)$.
+The remaining polynomial is nonconstant in exactly $31$ cases. Every
+remaining root has binary degree $1229$ or $2458$, and hence degree
+$1229$ over $\mathbb F_4$. The executable built from
+\path{scripts/check_1229_height_three_census.cpp} with
+\verb|--q256-quintic| prints the successful pairs.
+
+For two examples encode polynomials by their base-four digits in ascending
+coefficient order, using $0,1,\omega,\omega+1$, where $\omega^2+\omega+1=0$.
+Take $(A,B)$ with integer masks $(2935,320)$ and $(1730,1028)$.
+In each case the remaining binary polynomial is irreducible of degree $2458$.
+Write the parent as $P_0+\omega P_1$ with binary $P_i$. In the binary
+residue field one recovers $\omega=P_0/P_1$, which verifies the
+quaternary parent equation at $x=X$. Both models contain $H$.
+
+For $t\in k\setminus\mathbb F_{256}$ the table counts orbits of $t$
+under fourth powering, grouped by the number of distinct preimages of $t$
+in $\mathbb P^1(k)$. Each such orbit has eight elements.
+\[
+\begin{array}{rr|rrrrrr}
+ A&B&0&1&2&3&4&5\\\hline
+ 2935&320&3288&2018&2720&0&0&134\\
+ 1730&1028&2996&3063&1360&678&0&63
+\end{array}
+\]
+In the first model this gives $134$ completely split five-point fibres.
+For each of the $2720$ two-point fibres, the three remaining points
+form a single irreducible cubic over $k$. Indeed, the finite nonpole
+critical points are zeros of $A'B-AB'$, a square of degree at most
+eight with at most four distinct roots. Their images occur in
+coefficient orbits of length at most four. Poles and the point at
+infinity have images in $\mathbb P^1(\mathbb F_4)$. Thus the norm of the
+cubic evaluated at $x^q$ is a quotient of linear norms and the common
+pole denominator, by $B(x^q)(x+t)=A(x^q)+tB(x^q)$.
+The two denominators $X^3(X+1)$ and $X(X+1)^4$ likewise use only linear factors.
+
+A second set of equations comes from the ordinary norm circles.
+For $b\in k$ and $s\in\mathbb F_q^\times$, substitute $x=R(y)$,
+$y=x^q$, in $(x+b^q)(x^q+b)+s$. The compact numerator is
+\[
+        (Y+b)(A(Y)+b^qB(Y))+sB(Y).
+\]
+Take only centers with $B(b)\ne0$ and nonzero leading coefficient
+at degree six. For the first model $30\,392$ circles have six distinct
+roots in $k$, giving $4619$ coefficient orbits. For the second the
+counts are $34\,912$ and $5228$. Each gives a linear-norm equation
+after including $B(y)$, since the source polynomial has $q+1$
+distinct roots in $k$. These counts concern equations before elimination.
+The verifier \path{scripts/check_1229_q256_quintic_models.py} checks
+the field constructions and fibre counts. Pass \verb|--circles| to
+check the two circle counts by enumerating their geometric roots.

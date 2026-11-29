@@ -1,0 +1,159 @@
+\paragraph{Repeated coefficients and Frobenius recurrences.}
+If $a=1$, the binary norm is $M_b(h)$ with
+$h=X^d+X^s$ and $M_b=T^d+T^s+1$. If $a=b$, reciprocation gives
+the same assertion with $b^{-1}$ and $d-s$. The edge with ratio
+one forces $d$ to have exactly two set bits. Since $d$ is odd, write
+$d=2^j+1$. The seven terms of $M_b(Y+Z)$ consist of
+the four terms of $(Y+Z)^d$, the terms of $(Y+Z)^s$, and the constant.
+Hence $s=2^i$ for $0\le i\le j$ in this orientation.
+Write
+\[
+ U_{j,i}(T)=T^{2^j+1}+T^{2^i}+1.
+\]
+
+If $i=0$ or $i=j$, a root $y$ satisfies $y^{2^j}=1+1/y$ or
+$y^{2^j}=1/(1+y)$, respectively. Both fractional linear maps have
+order three. Irreducibility forces $2^j+1\mid 3j$, giving $j=1,3$.
+At $j=3$ both outer roots have order $73$. For $i=0$ the composition
+has factor $X^9+X^8+X^5+X+1$; for $i=j$ it gives the irreducible
+example of index seven above.
+For $1\le i<j$, Section~\ref{sec:mixed-binomial-odd-outer}
+rules out every primitive composition through $j=20$.
+
+Here are further infinite arithmetic exclusions. Write
+$\nu_p$ for the $p$-adic valuation, with $\nu_p(0)=\infty$.
+For $j\ge4$, $1\le i<j$, each of the following conditions
+implies that $U_{j,i}$ has a proper binary factor:
+\[
+\begin{array}{ll}
+\mathrm{(i)}&\nu_2(j)>\nu_2(i-1),\\
+\mathrm{(ii)}&\max\{\nu_3(i),\nu_3(i-j)\}>\nu_3(j),\\
+\mathrm{(iii)}&\nu_5(j-2i)>\nu_5(j),\\
+\mathrm{(iv)}&\nu_3(2i-j-1)>\nu_3(j).
+\end{array}
+\]
+In (i) work in $\mathbb F_{2^j}$. The equation reduces, after one
+inverse squaring, to $y^{2^{i-1}}+y=1$. Its image is the trace-zero
+space over $\mathbb F_{2^{\gcd(j,i-1)}}$, which contains one exactly
+when $j/\gcd(j,i-1)$ is even.
+
+For (ii) put $g=\gcd(i,j)$ and $q=2^g$. In $\mathbb F_{q^3}$,
+the $2^i$-power either fixes $y$ or equals its $2^j$-power,
+whereas the $2^j$-power is a generator of the cubic Frobenius
+group. The equation is $y^q=B(y)$ with $B$ one of the
+order-three maps above or its inverse. The polynomial obtained
+by clearing the denominator has degree $q+1$,
+and all its roots are finite, nonzero, and fixed by
+$q^3$-power Frobenius. This gives a root of binary
+degree at most $3g$.
+
+For (iii) again set $q=2^g$ with $g=\gcd(i,j)$.
+Modulo five the integer $I=i/g$ is nonzero and $j/g=2I$.
+In $\mathbb F_{q^5}$ the equation becomes
+$y\,y^{q^{2I}}=1+y^{q^I}$. Reversing the three Frobenius
+indices gives an equivalent equation with $-I$. It suffices to
+use the step $h=1$ or $2$. For either step,
+$Y^{q^{2h}+1}+Y^{q^h}+1$ is squarefree of odd degree.
+The Lyness recurrence in Section~\ref{sec:mixed-binomial-odd-outer}
+puts all its roots in $\mathbb F_{q^{5h}}$. For $h=2$ the involution
+over $\mathbb F_{q^5}$ fixes at least one root of this odd set.
+This proves the bound $5g$ on a factor degree.
+
+For (iv) put $g=3^{\nu_3(j)}$ and $e=3g$. Then $j\equiv \pm g\pmod e$.
+The six-cycle in Section~\ref{sec:mixed-binomial-odd-outer}
+puts every root of $U_{g,(g+1)/2}$ in $\mathbb F_{2^e}$.
+The same fact for $g=1$ follows from the degree-three outer
+polynomial. In this field Frobenius indices are taken modulo
+$e$. If $j\equiv g$, then $i\equiv(g+1)/2$.
+If $j\equiv-g$, shift the equation by $-g$ Frobenius steps,
+giving $i\equiv(g+1)/2-g$. In both cases the root satisfies
+$U_{j,i}$. The bounds in (i)--(iv) are strictly below
+$2^j+1$: in (ii)--(iii), $\gcd(i,j)\le j/2$, and in (iv),
+$3g\le3j<2^j+1$. For example if $j$ is coprime to $15$, conditions
+(ii) and (iii) alone exclude $11$ of the $15$ residue classes of $i$.
+
+In fact the four conditions exclude a limiting fraction $239/324$ of
+the pairs $1\le i<j\le L$ as $L\to\infty$. Congruence classes in this
+triangle are equidistributed. For $u=\nu_2(j)$, condition (i) leaves
+one class of $i$ modulo $2^u$. Its mean survival fraction is $2/3$.
+For $v=\nu_3(j)$, condition (ii) excludes the two classes $i=0,j$
+modulo $3^{v+1}$. Condition (iv) adds the class $i=(j+1)/2$ modulo
+the same power when $v>0$ and duplicates an excluded class when $v=0$.
+The two tests exclude $4/9+1/12=19/36$ of all pairs.
+For $w=\nu_5(j)$, (iii) excludes one class modulo $5^{w+1}$,
+giving mean exclusion $1/6$. The Chinese remainder theorem gives
+the product survival fraction $(2/3)(17/36)(5/6)=85/324$.
+The contributions from $j$ divisible by higher powers of a fixed
+prime tend to zero, so finite congruence counts justify the limit.
+
+A further obstruction uses a linear recurrence over a finite field.
+Let $n=\gcd(j,i-1)$, $q=2^n$, $m=j/n$, $r=(i-1)/n$.
+If $m\ne2r$ and an odd prime $\ell$ divides
+$\gcd(|m-2r|,q^2-1)$, then $U_{j,i}$ has a root in
+$\mathbb F_{q^\ell}$. Since $\ell\mid m-2r$ and $\gcd(m,r)=1$,
+the prime $\ell$ divides neither $m$ nor $r$.
+Take $\zeta$ of order $\ell$ and put $c=\zeta+\zeta^{-1}\in\mathbb F_q$,
+using that $q\equiv\pm1\pmod\ell$. On the two-dimensional
+$\mathbb F_q$-space of roots of $Y^{q^2}+cY^q+Y$, the $q$-Frobenius
+$S$ has eigenvalues $\zeta,\zeta^{-1}$. Indeed its minimal polynomial
+divides $T^2+cT+1$, and a Frobenius eigenspace has dimension at most
+one. Thus $S^\ell=1$ on this space. Choose $v$ for which $v,S^rv$
+are independent. The sequence $v_k=S^{rk}v$ satisfies a quadratic
+linear recurrence with constant term one. Hence
+$C=v_kv_{k+2}+v_{k+1}^2$ is constant in $k$. Since
+$\gcd(\ell,r)=1$, this gives $C\in\mathbb F_q$.
+If $C=0$, the ratio $v_1/v_0$ satisfies the characteristic polynomial
+of $S^r$, so is in both $\mathbb F_{q^2}$ and $\mathbb F_{q^\ell}$,
+contradicting independence. Replacing $v$ by $v/\sqrt C$ gives
+\[
+ v v^{q^m}+(v^{q^r})^2=1
+\]
+because $m\equiv2r\pmod\ell$. The binary degree is at most
+$n\ell\le |j-2i+2|<2^j+1$. For example all $(j,i)=(14k,12k+1)$,
+$k\ge1$, are excluded with $\ell=5$. For $k\equiv1\pmod{15}$ this
+family meets none of (i)--(iv).
+
+In particular the five tests together exclude at least $6077/8100$
+of the exponent pairs. Indeed take $j$ even and prime to five, with
+$i\equiv1\pmod{2^{\nu_2(j)}}$ and $i\equiv1+j/2\pmod5$.
+Then $n$ is even and prime to five, and $5\mid m-2r$, so the new test
+applies with $\ell=5$ unless $m=2r$, a set of density zero.
+These congruences satisfy the survival conditions at two and five
+from the four earlier tests. The density after also requiring survival
+at three is $(1/6)(4/25)(17/36)=17/1350$. Adding this disjoint set to
+$239/324$ gives the asserted lower bound.
+
+Every prime-power coefficient degree $d>4$ is excluded in the repeated-coefficient
+case. In fact all $d=2^{2^a}+1$ with $a\ge1$ are excluded, whether prime or composite.
+For $j=2^a\ge4$, condition (i) forces $j\mid i-1$ and hence $i=1$
+among the interior taps. The tap-two exclusion in
+Section~\ref{sec:mixed-binomial-odd-outer} applies; the endpoint taps
+were treated above. At $j=2$ the tap-two composition has a degree-five
+factor, also listed in that section. If $d=2^j+1$ is prime then $j$
+is a power of two by the sum-of-odd-powers factorization. If
+$2^j+1=p^r$ with $r>1$, an odd prime divisor of $r$ would give an
+odd factor greater than one in $p^r-1=2^j$. Thus $r$ is even.
+The positive powers of two $p^{r/2}-1$ and $p^{r/2}+1$ differ by two,
+so they are $2$ and $4$ and $d=9$. The analysis at $j=3$ and the
+small-parameter classification exclude primitivity there.
+
+For $21\le j\le26$ the fixed-field conditions and modular polynomial division
+exclude every interior tap $1<i<j$. Together with the earlier tap-two
+and small-parameter results, this proves that a primitive composition
+in this square-degree family with $d>4$ would have
+\[
+                  d\ge 2^{27}+1,\qquad d^2\ge18014398777917441.
+\]
+The additional divisor file contains $18$ irreducibles. Its largest,
+of degree $1108$, divides $U_{21,19}$ of degree $2097153$. For each
+listed divisor $P$, compute $z_k=X^{2^k}\bmod P$ by squaring,
+then test $Xz_j+z_i+1=0\bmod P$ and $\deg P<2^j+1$.
+These tests leave only $i=20$ at $j=27$ and $i=17$
+at $j=28$. They exclude every tap at $j=29$.
+
+\begin{sloppypar}
+The divisor masks are in \path{data/square-trinomial-outer-divisors.csv}.
+The verifier \path{scripts/check_square_trinomial_composition_obstructions.py}
+checks the degree-$81$ order, the fixed-field constructions at small
+parameters, every divisor, and the remaining parameter lists.
+\end{sloppypar}

@@ -1,0 +1,162 @@
+\clearpage
+\section{Minimum weight of a factor over an intermediate field}
+\label{sec:sparse-factor-norm-classification}
+
+Let \(F\) be a primitive binary polynomial of degree \(dm\), and let
+\(H\) be the monic minimal polynomial of one of its roots over
+\(k=\mathbb F_{2^d}\). It has degree \(m\). Write \(t\) for its
+number of nonzero terms. The following restriction applies to every
+choice of the sparse binary polynomial and its root.
+\begin{theorem}
+If \(d\) has an odd prime divisor and \(F\) has at most five terms,
+then
+\[
+                  m\le d^{t-2},\qquad
+                  t\ge 2+\lceil\log_d m\rceil .
+\]
+For \(d=3\) the exact largest binary degree is \(18\) when \(t\le4\),
+and \(39\) when \(t\le5\). The two degree-\(39\) polynomials are
+\[
+              X^{39}+X^{21}+X^{16}+X^9+1
+              \quad\hbox{and its reciprocal}.
+\]
+\end{theorem}
+
+\begin{proof}
+Write the support of \(H\) as \(0=e_0<e_1<\cdots<e_{t-1}=m\).
+It has gcd one. Otherwise, for a common divisor \(h>1\), the root
+\(\alpha^h\) would have degree at most \(m/h\) over \(k\), giving
+\(\operatorname{ord}(\alpha)\le h(2^{dm/h}-1)<2^{dm}-1\).
+Furthermore \(F\) is the product of all \(d\) coefficient conjugates
+of \(H\), since this monic binary product has the degree and a root of \(F\).
+
+Let \(u_0=0\), with \(u_1,\ldots,u_{t-1}\) the standard basis of
+\(\mathbb Q^{t-1}\). For every pair of multisets of \(d\) indices
+whose \(e_i\)-sums agree, take the difference of their \(u_i\)-sums.
+Let \(W\) be the rational span of these differences and
+\(V=\mathbb Q^{t-1}/W\). The functional \(u_i\mapsto e_i\) descends
+to \(V\) and is injective on the finite set of sums of \(d\) images
+of the \(u_i\). Lift \(H\) to the Laurent polynomial with the same
+coefficients and exponent vectors given by those images, in the
+lattice they generate. Its coefficient norm has exactly the weight
+of \(F\), by this injectivity.
+
+Write \(P\) for the convex hull of the lifted support. The Newton
+polytope of the lifted norm is \(dP\). The polynomial on any edge
+of \(dP\) is the norm of the edge polynomial of \(H\), since only
+terms on the corresponding maximizing face contribute. In the
+primitive lattice direction of the edge, remove the monomial at
+its first endpoint. If only its endpoints survive, the binary edge
+norm becomes \(1+T^L\) for some \(L>0\). The multiplicity of \(1\)
+in this binomial is \(2^{v_2(L)}\). In a coefficient norm that
+multiplicity is \(d\) times the multiplicity of \(1\) in its factor.
+Thus each edge of \(dP\) has a nonzero term in its relative interior.
+In dimension at least two there are at least three vertices and
+three edges, giving at least six terms. Consequently \(\dim V=1\)
+and \(\dim W=t-2\).
+
+Choose \(t-2\) independent difference rows from the defining set of
+\(W\). The positive exponent vector \((e_1,\ldots,e_{t-1})\) is the
+primitive integral vector in their common kernel. Each row divided by
+\(d\) is an average of vectors \(u_i-u_j\), by pairing the two
+multisets in any order. Every square minor of a matrix of such
+directed incidence vectors lies in \(\{0,1,-1\}\). Indeed, expand a
+minor along a row having at most one nonzero entry, or, if all rows
+have two, use their zero row sums. Multilinearity therefore bounds
+each maximal minor of the difference rows by \(d^{t-2}\) in absolute
+value. Their signed maximal minors, divided by their gcd, give the
+primitive kernel vector, proving the bound on \(m\). The same argument
+for an arbitrary coefficient norm of weight at most five gives
+\(m/\gcd(e_1,\ldots,e_{t-1})\le d^{t-2}\) without an order assumption. The case \(t=2\)
+also follows directly from the exponent gcd. The finite \(d=3\)
+classification below gives the sharper conclusions.
+\end{proof}
+
+\paragraph{Three relative terms over every intermediate field.}
+Suppose \(d>1\), \(m>d\), \(H=X^m+aX^s+b\) with \(0<s<m\), and
+\(F\) has at most five terms. Then, up to binary reciprocation,
+\[
+            d\in\{2,4\},\qquad F=(X^m+X^s)^d+X^m+X^s+1 .
+\]
+Both outer degrees occur with \(m=13\), by
+Section~\ref{sec:odd-binomial-five}. Conversely, every primitive
+member of either displayed family has such a factor over
+\(\mathbb F_{2^d}\), by factoring \(Y^d+Y+1\) there.
+
+Indeed \(b=\operatorname{Norm}_{\mathbb F_{2^{dm}}/k}(\alpha)\)
+is primitive in \(k\). The bivariate coefficient norm
+\(J(Y,Z)=\operatorname{Norm}(Y+aZ+b)\) has degree \(d\) and three
+nonzero vertices. Since \(\gcd(m,s)=1\) and \(m>d\), substituting
+\(Y=X^m,\ Z=X^s\) separates all monomials of this triangle.
+At least one open edge is empty. After normalization its polynomial
+is \(U^d+1\), the product of the coefficient conjugates of \(U+v\)
+for \(v=a,b,\) or \(b/a\), up to reversal. Evaluation at \(1\)
+forces \(v=1\), and comparison with \((U+1)^d\) shows \(d\) is a
+power of two. Since \(b\ne1\), either \(a=1\) or \(a=b\). Normalized
+reciprocation in the second case gives middle coefficient one and
+replaces \(s\) by \(m-s\). Thus \(J=M_b(Y+Z)\), where \(M_b\) is
+the primitive minimal polynomial of the new constant. Its leading
+term and constant contribute three monomials. Every occupied
+intermediate degree \(i\) contributes \(2^{\operatorname{popcount}(i)}\)
+distinct monomials of homogeneous degree \(i\). Separability and the
+weight bound now give \(M_b(U)=U^{2^j}+U+1\): the single intermediate
+\(i\) must be a power of two and must be odd. Its roots are fixed by
+\(2^{2j}\)-th powering, forcing \(2^j=d\mid2j\), so \(d=2,4\).
+
+The strict threshold already matters at \(d=m=3\). In
+\(\mathbb F_8=\mathbb F_2[w]/(w^3+w+1)\) the coefficient norm of
+\(X^3+(w^2+w)X+w\) is the primitive \(X^9+X^5+X^4+X+1\).
+Over \(\mathbb F_{512}=\mathbb F_2[w]/(w^9+w^4+1)\), write
+coefficients by their binary masks in the power basis of \(w\).
+The \(33\) terms of \(\operatorname{Norm}(Y+214 Z+12)\) give just
+five after \(Y=X^3,\ Z=X\), namely the primitive
+\(X^{27}+X^{20}+X^4+X^2+1\). In the entire range
+\(3\le m\le d\le12\), exactly \(30\) distinct primitive binary
+pentanomials occur this way. All have \(m=3\), with respective
+counts \(6,8,4,2,6,4\) at \(d=3,4,5,6,7,9\).
+There are also four primitive trinomials at \(d=5,m=3\).
+
+\paragraph{The complete octary classification.}
+Here the constant of the relative factor ranges through the two
+primitive conjugacy classes of \(\mathbb F_8^\times\); use
+representatives \(w,w+1\). Test every nonzero interior coefficient
+and discard \(H(1)=0\). The degree bound above makes this a finite
+calculation. The following counts distinguish a polynomial from
+its reciprocal.
+\[
+\begin{array}{c|r|r|l}
+t & \text{binary trinomials} & \text{binary pentanomials}
+   & \text{binary degree (number of primitive polynomials)}\\ \hline
+2&2&0&3(2)\\
+3&2&10&6(6),\,9(6)\\
+4&2&20&9(12),\,12(2),\,15(6),\,18(2)\\
+5&6&64&12(16),\,15(32),\,18(6),\,21(12),\,27(2),\,39(2)
+\end{array}
+\]
+In particular the census gives \(94\) pentanomials and \(12\) trinomials.
+The degree-\(39\) polynomial displayed above is the norm of
+\(X^{13}+6X^{11}+5X^9+6X^8+3\) in the octary mask convention.
+
+The checker \nolinkurl{scripts/check_sparse_factor_norms.py} enumerates
+the equalities of triples in positive exponent gaps. Equality
+hyperplanes are obtained by differencing two formal triple sums.
+It visits the positive intersections, identifies triples agreeing
+on each intersection, and multiplies the coefficient conjugates.
+In relative weights \(4,5\), respectively, the arrangements have
+\(20,80\) hyperplanes and \(37,1715\) positive rays. The checker
+tests all surviving binary masks for irreducibility and full order
+using complete prime factorizations of \(2^{dm}-1\), and reconstructs
+their univariate norms independently. The full support and coefficient
+receipts are in \nolinkurl{data/sparse-octary-factor-norms.json}.
+The option \texttt{--all-supports} checks the answer a second way by
+enumerating every exponent subset bounded by \(m\le3^{t-2}\).
+
+The verifier \nolinkurl{scripts/trinomial_norm_collision_census.cpp}
+enumerates every primitive-constant orbit and every \(a\ne0\) for
+the range \(d\le12\) above. Run it with \texttt{--collision-census}
+on the Python checker. Its pruning bound follows in the triangle
+\(i,j\ge0,\ i+j\le d\): under \(mi+sj\), equal-weight monomials lie on
+chains of step \((s,-m)\). There are \(\binom{d-m+2}{2}\) adjacent
+pairs in all these chains. A chain of length \(l\) can lose at most
+\(2(l-1)\) terms under parity reduction, giving the stated census
+without enumerating any nonprimitive constant.

@@ -1,0 +1,218 @@
+\clearpage
+\section{Numerical logarithms for quaternary fibres of the two original sparse roots}
+\label{sec:1229-quaternary-fibre-logs}
+
+In quaternary model 21149 put $B=\mathbb F_4$, $H=\mathbb F_{2^{1229}}$,
+$E=HB$ and $a=N_{E/H}(x)$. Section~\ref{sec:quaternary-rank}
+proves that $a$ is primitive. For a polynomial $P\in B[T]$ with
+$P(x)\ne0$, define $\ell_P\in\mathbb Z/C\mathbb Z$ by
+\[
+                 N_{E/H}(P(x))^K=(a^K)^{\ell_P}.
+\]
+Monic irreducibles are encoded in base four with $\omega^2+\omega+1=0$,
+using digits $0,1,\omega,\omega+1$ in that order and the constant term
+as the least significant digit. For an element $r\in H^\times$, write
+$L_a(r)$ for its projected logarithm to base $a^K$.
+
+\paragraph{Pullbacks of known norm logarithms.}
+In Sections~\ref{sec:quaternary-logs} and~\ref{sec:quaternary-large-logs},
+a constant $u\in\mathbb F_{4^m}$, $m=9,10$, has an archived exponent
+$e_u$ relative to the norm of $x$, namely $a^m$. If its minimal
+polynomial $P$ over $B$ has degree $d$, taking the norm over the
+constant extension gives $\ell_P=d e_u\pmod C$. The four common
+linear polynomials have the same logarithms in both tables. Together
+these give $134{,}108$ distinct irreducibles.
+
+Write $q=512$, $y=x^q$, $h_1=T^2+T$ and
+$h_0=\omega T^4+\omega T^3+T^2+(\omega+1)T+1$. The field equation
+is $xh_1(y)=h_0(y)$. Factor the cleared pullback of a degree-$d$ source,
+\[
+         h_1^d P(h_0/h_1)=\lambda\prod_i Q_i^{m_i}\quad(\lambda\in B^\times).
+\]
+If $Q^\sigma$ squares each coefficient of $Q$ then
+$Q(y)=Q^\sigma(x)^q$, while $N_{E/H}(\lambda)=1$. Consequently
+\[
+    \sum_i m_i\ell_{Q_i^\sigma}
+       =q^{-1}\ell_P+d(\ell_T+\ell_{T+1})\pmod C.
+\]
+Whenever precisely one logarithm on the left is unknown, its
+multiplicity is invertible modulo $C$. Factoring all $134{,}108$
+pullbacks and solving these rows gives $111{,}720$ additional
+numerical exponents. Their counts by relative degree are
+\[
+\begin{array}{c|rrrrrrrrrrr}
+d&4&6&8&12&15&18&20&27&30&36&40\\\hline
+\#&2&10&2&4&72&7{,}252&26{,}190&9{,}672&35{,}024&7{,}308&26{,}184 .
+\end{array}
+\]
+
+\paragraph{Split circles over smaller constant fields.}
+Put $q=2^m$ and use $(m,t)=(9,3),(10,2)$. Choose
+$b,d\in B_t=\mathbb F_{4^t}$ with $d^q=d$ and write $b'=b^q$.
+For $A=1$ and $d+bb'\ne0$, the polynomial
+\[
+                    S(T)=A T^{q+1}+bT+b'T^q+d
+\]
+has as roots the $q+1$ points $b'+v$ with $v^{q+1}=d+bb'$ in
+$\mathbb F_{q^2}$. For $A=0$ and $b\ne0$ it has $q$ distinct roots,
+the solutions to $bT+(bT)^q=d$. Put $s=1$ at $q=512$ and $s=2$
+at $q=1024$. Write $h_0^{(s)}$ for the polynomial obtained by
+raising its coefficients to $s$, and put
+\[
+              D=(AT+b)^s h_0^{(s)}+(b'T+d)^s h_1.
+\]
+Then $D(x^q)=h_1(x^q)S(x)^s$. Form the polynomial coefficient norm
+$F=N_{B_t/B}D$, and factor $F^{(q)}=\lambda\prod_i Q_i^{m_i}$,
+where the superscript raises its coefficients to $q$. Taking the
+field norm to $H$ from $E\mathbb F_{4^m}$ yields
+\[
+    \sum_i m_i\ell_{Q_i}
+      = t(\ell_T+\ell_{T+1})
+         +\frac{st}{q}\sum_{S(u)=0}e_u\pmod C .
+\]
+Indeed $D$ has $m/t$ copies of its $t$-fold coefficient norm in
+this field norm, each linear source has logarithm $m e_u$, and the
+nonzero leading constants have norm one. The archive lists 196
+source parameters at $q=512$ and 46 at $q=1024$. Factoring their
+compact coefficient norms yields a further 146 exponents by repeated
+single-unknown substitutions. The counts at degrees $4,6,8,12,15$
+are $10,58,4,48,26$. Every one of the $111{,}866$ new exponents
+has gcd one with $C$, so every associated norm projection has order $C$.
+
+\paragraph{Actual factors, their orders and the residual equations.}
+Let $r$ be the Product root with interior taps $(27,50,77)$ or the
+Seroussi root with taps $(2,6,15)$, using the common embeddings of
+Section~\ref{sec:quaternary-logs}. Let $A_j(T)$, of degree below 1229,
+represent $r^{2^j}$ in $B[T]/(g)$ for $0\le j<1229$. Among the
+irreducibles of all $2{,}458$ polynomials $A_j$ there are 42 distinct
+newly solved factors, twelve quartics and thirty sextics, in 140
+distinct factorizations. Direct binary-field powering verifies every
+one of the 42 numerical exponents and all four prime-index powers.
+Thus all 42 corresponding elements $N_{E/H}(Q(x))$ are primitive.
+Their 861 ordinary pairwise quotients are also primitive. In fact,
+for distinct numerical exponents $u,v$ on this list,
+$\gcd(u^{1229}-v^{1229},C)=1$. For every $0\le j<1229$ it follows
+that $2^ju-v$ is a unit modulo $C$, since $2^{1229}\equiv1\pmod C$.
+All $1{,}058{,}169$ such Frobenius-twisted quotients therefore have
+projected order $C$. For the ordinary quotients, comparing the two
+norms raised to $KC/p$ at each $p\mid K$ gives full order $KC$.
+
+For every $A_j=\lambda\prod_Q Q^{m_Q}$ the relative norm gives
+\[
+        2^{j+1}L_a(r)=
+          o_j+\sum_{Q\ \mathrm{unresolved}}m_Q\ell_Q\pmod C,
+   \qquad o_j=\sum_{Q\ \mathrm{known}}m_Q\ell_Q .
+\]
+The smallest degree of a sole remaining irreducible is $1{,}218$
+for Product at $j=604$, and $1{,}211$ for Seroussi at $j=159$.
+Minimizing the largest residual degree gives the following two rows.
+\[
+\begin{array}{c|r|l}
+r&j&\text{relative degrees of the unresolved factors}\\\hline
+\text{Product}&1100&254,245,235,182,168,119,13\\
+\text{Seroussi}&680&255,203,200,149,126,122,91,72,7
+\end{array}
+\]
+Among the 140 rows using a new logarithm, Product at $j=344$ has
+two residuals of degrees $810,405$ after substituting the quartic
+$\mathtt{0x1fa}$. Seroussi at $j=126$ has two of degrees $1{,}176,39$
+after substituting the sextic $\mathtt{0x1acf}$. The archive specifies
+the full irreducibles and numerical offsets for these and ten other
+extremal rows. Each projected identity is also checked in the
+absolute binary field of degree 2458.
+
+Even the joint system of these $2{,}458$ conjugate factorizations
+and the two numerical constructions above allows arbitrary formal
+values for both $L_a(r)$. Every factorization contains an irreducible
+of degree at least $254$ that occurs in no other conjugate row and
+has multiplicity coprime to $C$. Such a factor is absent from all
+the pullbacks and circles, whose factors have degrees at most $40$.
+Starting with the actual solution, assign arbitrary values to the
+two sparse logarithms and correct one private logarithm per row
+by dividing the change in its right-hand side by its multiplicity.
+
+The default replay verifies the 42 field logarithms, their orders, the
+listed incidences and twelve complete identities. The archive is
+\path{data/degree-1229-quaternary-fibre-logs.json}. Run the verifier
+\path{scripts/check_1229_quaternary_fibre_logs.py}.
+With the companion NTL backend supplied through \texttt{--backend}, it
+also reconstructs all the numerical exponents, factors every conjugate,
+and checks all extrema and private factors.
+
+\subsection{Exact orders of conjugate norm products and quotients}
+\label{sec:1229-quaternary-norm-pairs}
+Let $U$ consist of all binary Frobenius conjugates of the 42 primitive
+factor norms above. It has $42\cdot1229=51\,618$ elements. The table
+counts unordered pairs of distinct elements $x,y\in U$ by the exact
+index of $xy$ or $x/y$. Either orientation of a quotient has the
+same order.
+\[
+\begin{array}{r|rr}
+\text{index in }H^\times&xy&x/y\\\hline
+1&1\,332\,111\,871&1\,332\,122\,932\\
+36\,871&39\,328&33\,183\\
+46\,703&31\,954&27\,038
+\end{array}
+\]
+Both are primitive for $1\,332\,051\,650$ of the $1\,332\,183\,153$
+pairs. The largest subset of $U$ on which both are primitive for
+every distinct pair has $17\,206$ elements. One such subset consists
+of all conjugates of the norms at these fourteen hexadecimal masks:
+\[
+\begin{gathered}
+\mathtt{13a,152,157b,15b2,16ff,1797,17b6,18ba,18fb,1a46,}\\
+\mathtt{1acf,1cbb,1d9e,1f8a}.
+\end{gathered}
+\]
+
+\begin{proof}
+Put $n=1229$, $G=2^n-1$. For each pair of distinct numerical
+logarithms $a,b$ on the list the checker finds
+$\gcd(a^n+b^n,C)=\gcd(a^n-b^n,C)=1$.
+Since $n$ is odd and $2^n\equiv1\pmod C$, every
+$2^ja\pm b$ is therefore a unit modulo $C$.
+This also proves disjointness of the 42 Frobenius orbits and their
+inverses. Within one orbit $2^j\pm1$ is coprime to $G$ for
+$0<j<n$, since $\gcd(2^{2j}-1,G)=1$. Squaring a primitive element
+preserves its order.
+
+For each of the four known primes $p$ and each norm $v_i$, compute
+$z_i=v_i^{G/p}$. In the original binary field of degree $2458$,
+compare all $z_i^{2^j}$ with $z_b$ and $z_b^{-1}$ for $i<b$.
+At $p=36871$ there are 32 product and 27 quotient failures, and at
+$p=46703$ there are respectively 26 and 22. The other two primes
+have none. The 107 triples $(i,b,j)$ are all distinct, even across
+signs and primes. A given relative shift determines exactly $n$
+unordered pairs, one for each simultaneous conjugation. Subtracting
+the resulting losses from $\binom{42n}{2}$ gives the table, since
+each of the four known primes occurs just once in $G$.
+
+For the upper bound at $p=36871$, the $z_i$ occupy fourteen classes
+under Frobenius and inversion. Each class consists of $n$ inverse
+pairs of prime projections. Two selected elements above the same
+inverse pair lose $p$ in their quotient or their product.
+Thus at most $14n=17\,206$ individual elements can be chosen,
+even allowing inverses as additional inputs. The displayed masks meet
+this bound, since no exceptional triple joins two of them.
+
+For quotients alone the sharp maximum is $21n=25\,809$ on $U$.
+At each of $36871$ and $46703$, take the ordinary Frobenius classes
+of the $z_i$. Each norm gives an edge between its two classes.
+The checker exhibits 21 edges with distinct endpoints on both sides,
+and a cover of all edges by 16 classes on the first side and five on
+the second. All conjugates of the matching give primitive quotients.
+For any selection of individual elements with primitive quotients,
+each covering class permits at most $n$ distinct prime projections,
+which proves the upper bound.
+On $U\cup U^{-1}$ the quotient-only maximum is $28n=34\,412$:
+adjoin the inverses of the displayed fourteen orbits. All their
+distinct-element quotients are primitive, and they exhaust the $28n$
+available prime projections at $36871$. In this doubled selection
+the only failing products are the $14n$ inverse pairs.
+\end{proof}
+Build \path{scripts/check_1229_quaternary_norm_pairs.cpp} with NTL
+and GMP and pass its executable to
+\path{scripts/check_1229_quaternary_norm_pairs.py}. The replay checks
+the archived logarithms in the field, reconstructs all 107 failures,
+and verifies the extremal selections and upper bounds.
+The option \texttt{--list-failures} prints every exceptional tuple.

@@ -1,0 +1,130 @@
+\section{Two-place halving and a primitive-index criterion for the elliptic pair}
+\label{sec:1229-elliptic-short-quotients}
+
+Consider the element $r$ obtained by transporting a root of
+\(X^{1229}+X^{819}+X^{683}+X^{136}+1\) to the primitive-generator
+field of Section~\ref{sec:1229-elliptic-model}, using the common
+Gauss period. Let $g$ be the generator. There are $69$ scalar
+identities $W_i=U_i(g)/V_i(g)$ with the following properties.
+All $138$ binary polynomials $U_i,V_i$ are distinct and irreducible.
+\[
+\begin{array}{r|c|l|l}
+\# &(\deg U_i,\deg V_i)&\text{identity}&\text{Frobenius indices }j\\\hline
+28 &(640,640)& W_i=r^{2^j}       &21\text{ distinct indices}\\
+37 &(640,640)& W_i=g r^{2^j}     &24\text{ distinct indices}\\
+3  &(600,600)& H_j W_i=r^{2^j}   &128,139,423\\
+1  &(580,600)& H_j W_i=r^{2^j}   &655
+\end{array}
+\]
+For this fixed $r$ one also has the numerical logarithm
+\[
+ \log_g r\equiv 10174024755783800499442421310699
+       \pmod{18155210416805005140772877421329}.
+\]
+The three residues of Section~\ref{sec:1229-three-prime-logarithms} are
+$7791$, $22433$, and $121937796099912786070$. In the third
+component the baby index $246600258$ and giant index $335851131$
+give a collision with positive sign, Frobenius shift $612$, and
+twist $9$. Direct exponentiation verifies the combined residue in the
+original field. In the first $65$ rows of the table, the projected
+logarithm of $U_i(g)/V_i(g)$ is therefore
+$s_i+2^j\log_g r$, with $s_i=0$ in the first class and $s_i=1$
+in the second. The verifier checks each quotient projection from its
+two recorded polynomial masks.
+For the other four rows, in order $j=128,139,423,655$, the logarithms
+of $H_j$ in the same projection are
+\[
+\begin{array}{r|r}
+128&10914496550016734293573439575865\\
+139&14589168501170228137977506747159\\
+423&4599953997985780724842776008284\\
+655&6191567518597353363199206629944 .
+\end{array}
+\]
+Subtracting these from $2^j\log_g r$ gives the last four quotient
+logarithms. Direct powering checks all $69$.
+
+In the usual binary polynomial mask notation, the
+numerators and denominators of the four $H_j$
+as functions of $g$ are
+\[
+(\mathtt{ded35},\mathtt{533ac0}),\quad
+(\mathtt{157aa7},\mathtt{4b27f2}),\quad
+(\mathtt{1f9ac5},\mathtt{1c7b9b}),\quad
+(\mathtt{2bd991a2996},\mathtt{60cda5}).
+\]
+Factoring these masks over $\mathbb F_2$ and applying the complete
+table of Section~\ref{sec:1229-complete-factor-base-logs} and its
+partial-circle equations gives $\log_g H_j$ modulo $G=2^{1229}-1$
+for all four rows. The four integers appear under
+\verb|full_multiplier_logs| in the data file. Direct powering gives
+the four displayed quotients in the generator field. Each exponent
+is coprime to $G$, so each $H_j$ is primitive.
+
+Put \(\Delta_i=2^{((-j)\bmod 1229)}\) and take
+\(F_i=W_i^{\Delta_i}=K_i r\). The displayed identities give
+\(K_i=1,g^{\Delta_i}\), or \(H_j^{-\Delta_i}\).
+Hence the same table gives full numerical logarithms of every $K_i$
+and of every ratio $F_i/F_l=K_i/K_l$ by subtraction.
+The $29$ distinct $K_i$ have the following multiplicities
+\[
+\begin{array}{c|rrrrr}
+\text{multiplicity}&1&2&3&4&28\\\hline
+\#\text{ scalar factors}&20&4&3&1&1 .
+\end{array}
+\]
+The factor of multiplicity $28$ is $1$. For every distinct pair
+of factors the difference of the normalized logarithms is a unit
+modulo $C$ and the ratio passes all four complementary prime-index
+tests. Thus precisely $1949$ of the $\binom{69}{2}$ pairs give a
+full-order scalar in the form
+\[
+             \frac{F_i}{F_l}
+           = \frac{U_i(g)^{\Delta_i}V_l(g)^{\Delta_l}}
+                   {V_i(g)^{\Delta_i}U_l(g)^{\Delta_l}}.
+\]
+This includes all $28\cdot37=1036$ comparisons of the first two
+classes. In $24$ of those pairs the shifts coincide, giving
+$U_i(g)V_l(g)/(V_i(g)U_l(g))=g$ with row $i$ from the
+second class.
+
+\paragraph{A pairwise criterion for the lifts.}
+The rows all pass the four known prime-index tests in the actual
+field. For every prime $p\mid C$, the $29$ scalar exponents of the $K_i$
+are pairwise distinct modulo $p$. Thus at most one $K_i$ can
+give a $p$-th power $K_i r$. By the uniform prime floor of
+Section~\ref{sec:1229-small-factor-floor}, there are at most
+thirteen possible primes. If $r$ is primitive, all $28$ rows
+at $K_i=1$ pass. The $13$ largest multiplicities among the other
+groups sum to $26$, so at least $43$ of the $69$ dyadic
+quotients $W_i$ are primitive. If $r$ is imprimitive a prime
+already accounts for the $28$ rows at $K_i=1$, and the $12$
+largest multiplicities among the remaining groups sum to $25$.
+Hence the primitive count is in $[16,41]$ in this case. The root $r$ has full order
+if and only if at least $42$ of the $69$ quotients do.
+
+\paragraph{Direct residue-table checks.}
+For each of the selected conjugate orbits, the polynomial
+Euclidean algorithm gives a basis of pairs of binary polynomials satisfying the target congruence. The checker evaluates the resulting identities in the generator field from the polynomial masks. Over $\mathbb F_{2^{20}}$ each of the three
+binary degree-$600$ rows has relative degree $30$ on each side.
+The normalized dyadic pencils from Section~\ref{sec:dyadic-1229}
+give $2058$ distinct relative-degree-$15$ elements for each row,
+compared to $4404$ in the earlier single-halving construction of Section~\ref{sec:elliptic-seven}.
+The $65$ degree-$640$ rows give $2058$ distinct relative-degree-$16$
+elements each. For the mixed row there are $1029$ relative-degree-$29$
+and $1029$ relative-degree-$15$ elements. The denominator correction in the polynomial norm identity for
+$W_i^{1024}$ is
+\((g^{3}+g)^{1024(\deg U_i-\deg V_i)/2}\). This factor equals
+$1$ outside the mixed row.
+All $1025$ source points and all four residual roots per
+parent contribute to these counts.
+
+\begin{sloppypar}
+The polynomial masks and dyadic line indices
+are in \path{data/degree-1229-elliptic-short-quotients.json}.
+\path{scripts/check_1229_elliptic_short_quotients.py} verifies all
+$69$ identities, checks irreducibility, and tests the logarithm differences
+on the known prime factors and the cofactor. With \texttt{--dyadic} and the compiled
+\path{scripts/degree_1229_dyadic.cpp} it also expands the $138$
+pencils and recomputes all the signed rows by binary field arithmetic.
+\end{sloppypar}

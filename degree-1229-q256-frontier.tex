@@ -1,0 +1,165 @@
+\clearpage
+\section{Degree-32 descent for both pentanomial roots}
+\label{sec:1229-q256-complete-frontier}
+
+Let $x\in H=\mathbb F_{2^{1229}}$ be the $q=256$ coordinate of
+Section~\ref{sec:1229-q256-dyadic}. The recorded roots $r$ of the
+product and Seroussi pentanomials each have a multiplicative expression
+in $h(x)$ for binary irreducibles $h$ of degrees dividing $32$.
+Indeed, the verified third-round identity is
+\[
+    r^{256^3}=x^{-4286578688}\prod_{h\in S_r} h(x)^{e_h},
+    \qquad |S_r|=36{,}038{,}100 .
+\]
+Section~\ref{sec:1229-q256-numerator-descent} treats the $68{,}644$
+degree-$64$ labels from the degree-$256$ numerator in each case.
+The table records the choices made by the search on the other
+$35{,}969{,}456$ labels per root. Each entry counts distinct input
+masks. An auxiliary quadratic
+requires one further projectivity with a fully split residual.
+\[
+\begin{array}{l|r|r}
+  &\text{direct splits}&\text{one auxiliary quadratic}\\\hline
+  \text{product}&12{,}472{,}603&23{,}496{,}853\\
+  \text{Seroussi}&12{,}482{,}718&23{,}486{,}738
+\end{array}
+\]
+These choices use $118{,}922{,}503$ applications of the norm identity.
+Of the inputs, $185$ required a wider search after the initial cutoff.
+
+\paragraph{Recovering projectivities from short intervals.}
+For each binary input $h$ let $z=T\bmod h$, $K=\mathbb F_{2^{32}}$,
+$\bar z=z^{2^{32}}$, $\gamma=z^{2^{56}}$, and $\beta=R(z)$.
+A projectivity over $K$ is determined by the images
+$(t,\bar t,t^q)$ of $(\gamma,\bar\gamma,\beta)$. Put
+\[
+ I=\frac{(\gamma+\beta)(\bar\gamma+\bar\beta)}
+              {(\gamma+\bar\gamma)(\beta+\bar\beta)},\quad
+ \theta=\frac{\gamma}{\gamma+\bar\gamma},\quad
+ B=t+\bar t,\quad U=t+t^q .
+\]
+Preserving the cross-ratio imposes
+$U^2+\delta U=I(B^2+\delta B)$, where $\delta=B+B^q$.
+The replay chooses the first $g=z^s+\bar z^s$, $s\ge1$, of binary
+degree $32$, and forms $v=g^i$ for the trial indices $i$. For fixed
+$\delta=v+v^q$, write $t=(v+c)\theta+u$ with
+$c\in\mathbb F_q$ and $u\in K$. The cross-ratio equation is affine
+linear over $\mathbb F_2$ in $(c,u)$. Adding an element of
+$\mathbb F_q$ to $u$ postcomposes the projectivity by a translation
+preserving $\mathbb P^1(\mathbb F_q)$. Thus the replay uses eight
+binary coordinates for $c$ and $24$ for $u$ modulo $\mathbb F_q$.
+For each $c$ the equation has at most two values of $U$, and $U$
+determines $t$ modulo $\mathbb F_q$. Each trial therefore has at
+most $512$ solution classes.
+
+The checker enumerates the positive indices in blocks of $32$.
+It solves the binary system at each trial, tests the
+resulting projectivity's determinant and coefficient field, and
+divides the compact polynomial by $(T+z)(T+\bar z)$. For a direct
+split the residual divides $T^{2^{32}}+T$. Otherwise the replay
+requires its entire nonlinear part to be a single separable
+irreducible quadratic over $K$. It forms the product of the $32$
+binary Frobenius conjugates of that quadratic, checks its binary
+irreducibility in degree $64$, and verifies the auxiliary split in
+the field defined by this new mask.
+
+The norm identity of Section~\ref{sec:1229-q256-numerator-descent}
+therefore expresses every $h(x)$ in the displayed product in terms
+of degrees dividing $32$. Both applications of the identity and the
+initial $256^3$-power can be inverted in $H^\times$, whose order is
+odd. Substitution recovers the two roots in $H^\times$.
+
+The replay is \nolinkurl{scripts/check_1229_q256_frontier.py}, with
+the frontier, dyadic and numerator executables as arguments in that
+order. It obtains $S_r$ by multiplying the third-round identity in
+$H$ and removes the earlier numerator labels by exact comparison.
+For each remaining label it increases the primary and auxiliary
+index bounds until it has found a direct split or a pair of
+projectivities. At each increase it also tests the previous auxiliary
+quadratics at the new auxiliary indices. The largest recorded primary
+and auxiliary trials were $(4977,2751)$ for the product root and
+$(6353,4985)$ for the Seroussi root. The replay rounds each upper
+bound up to the end of its block. These bounds and the sorted-mask
+digests are in
+\nolinkurl{data/degree-1229-q256-frontier.json}. This replay needs
+no list of projectivities. Its order of enumeration can give a
+different split between the two columns of the table.
+The manifest also records the original trial-pair digest in increasing
+mask order. A direct trial $i$ contributes the two little-endian
+$32$-bit words $(2i,0)$, and a repaired pair $(i,j)$ contributes
+$(2i+1,j)$.
+
+\paragraph{Short expressions for arbitrary targets in the same coordinate.}
+Every nonzero element of $H$, including every root of each of the
+$639166$ irreducible pentanomials, has an expression using exactly
+$138$ nonexceptional irreducible values of degree $32$. It also
+has an expression using $366$ of the $699252$ cubic-base norms
+$U_c$ of Section~\ref{sec:1229-cubic-constant-descent}, or $367$
+binary irreducible values all of exact degree $24$. Each sign in
+any one of these products may be prescribed in advance.
+These are existence bounds. The verified four-round expressions above
+give actual identities for the two named roots.
+
+To prove the bounds take $d=24$ or $32$, $Q=2^d$, $G=2^{1229}-1$,
+and $U_c=N_{H\mathbb F_Q/H}(x+c)$ for $c\in\mathbb F_Q$.
+For exact degree $24$ discard the two maximal proper subfields,
+which removes $4336$ parameters. For degree $32$ discard the half
+field and the $32\cdot2080$ exceptional conjugates. Write $D$ for
+the number discarded, $N=Q-D$, and take the uniform distribution
+on the remaining $N$ parameters. If $c$ has binary degree $e$, then
+$U_c=m_c(x)^{d/e}$ for its binary minimal polynomial $m_c$.
+By the affine-line character estimate of Katz used in
+Section~\ref{sec:binary-norm-cover}, every nontrivial multiplicative
+Fourier coefficient has absolute value at most
+$\rho=(1228\sqrt Q+D)/N$. Indeed $x$ has degree 1229 over the
+constant field and the character lifts by the surjective norm.
+Here coefficients are normalized by $N$.
+
+Set $k=\lfloor1228/d\rfloor$. For two independent products of $k$
+terms, equality in $H$ implies equality of the monic binary
+polynomials underlying them, whose degree is $dk<1229$.
+Each irreducible factor in such a product identifies a unique
+parameter orbit and its multiplicity identifies the number of terms
+from this orbit. Given one tuple, at most $k!d^k$ ordered parameter
+tuples can give its product. Orthogonality on $H^\times$ therefore
+bounds the sum of the $2k$-th powers of the absolute Fourier
+coefficients by $Gk!d^k/N^k$. For an $L$-term signed product with
+$L\ge2k$, the sum of all nonprincipal contributions is bounded
+in absolute value by $Gk!d^k\rho^{L-2k}/N^k$, in units of the
+principal contribution. If this is below one, every target occurs.
+For $(d,D,L)=(24,0,366),(24,4336,367),(32,132096,138)$, the strict
+integer inequalities are verified by
+\nolinkurl{scripts/check_1229_short_norm_products.py}.
+
+\paragraph{Joint generation inside each actual numerator.}
+At least $91\,455\,241$ of the $(2^{32}-2^{16})/32$ degree-32
+irreducible values $h(x)$ are primitive in $H$.
+Within each of the two expanded numerator supports of
+Section~\ref{sec:1229-q256-numerator-descent}, more than two thirds
+of the unordered pairs of distinct degree-32 values generate
+$H^\times$. The respective lower bounds are
+$116\,580\,520\,049\,840$ generating pairs for the product numerator
+and $117\,274\,065\,280\,130$ for Seroussi.
+
+Indeed, for any prime $p\mid G$ and any coset of its index-$p$
+subgroup, the same affine-line estimate over $Q=2^{32}$ bounds the
+number of all parameters in that coset by
+$Q/p+(1-1/p)1228\sqrt Q$. Each full-degree label uses 32 parameters,
+all giving the same norm. Consequently at most
+\[
+              c_p=\left\lfloor
+                 \frac{Q+(p-1)1228\sqrt Q}{32p}
+                       \right\rfloor
+\]
+degree-32 labels lie in the coset. The four known primes give bounds
+$2518515,2517764,2514944,2514944$. For each of at most thirteen further
+primes the last bound $2514944$ applies by
+Section~\ref{sec:1229-small-factor-floor}. Subtract the sum of these
+bounds over the maximal proper subgroups to obtain the primitive count.
+If two values fail to generate, both belong to the same one of those
+subgroups. Thus a support of size $n$ contains at least
+$\binom n2-\sum_p\binom{c_p}{2}$ generating pairs. Substitution of the
+two verified nonzero support sizes gives the asserted bounds. The
+numerator identities prescribe particular signed exponents on their
+factors. Joint generation leaves the orders of those particular
+products to be determined.

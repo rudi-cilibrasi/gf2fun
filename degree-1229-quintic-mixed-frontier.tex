@@ -1,0 +1,199 @@
+\section{A projective census for the Seroussi quintic}
+\label{sec:1229-quintic-mixed-frontier}
+
+The Seroussi factor $D$ has degree $100$. Its value $D(g)^{1024^2}$
+admits a signed equation with $156408$ unresolved binary degree-$40$
+factors. For the mixed initial pencil and the quartic line specified
+below, this is the exact minimum over the admissible cubic substitutions.
+
+\paragraph{The initial pencil.}
+Keep the relative quintic $P$, the field $k=\mathbb F_{2^{20}}$,
+$q=1024$, and the source and compact polynomials $S_M,J_M$ of
+Section~\ref{sec:1229-seroussi-quintic-pencil}.
+Up to multiplication by $\mathbb F_q^\times$, exactly $1036$
+Hermitian matrices $M$ of rank two satisfy $P\mid J_M$.
+Forty-three have compact cofactor $J_M/P$ with all irreducible
+factors of degree at most four over $k$. The counts with zero, one,
+two and three quartics are $4,24,12,3$, respectively.
+Among the four having no quartic, the signed binary equations have
+$331,341,341,343$ relative cubic factors.
+
+For each of the $43$ matrices, let $n_i$ count the distinct relative
+degree-$i$ places in the signed equation after binary coefficient
+norms. The following are the four smallest values of
+$n_2+492n_3+1029n_4$. The cost assigns an estimated number of quadratic
+children to each cubic and quartic. The minimizer is unique for these
+specified weights.
+\[
+\begin{array}{r|rrr}
+\text{cost}&n_2&n_3&n_4\\\hline
+155566&541&313&1\\
+157571&533&315&2\\
+161944&523&326&1\\
+163384&532&331&0
+\end{array}
+\]
+The minimizing matrix has $311$ irreducible cubic source members.
+Its compact cofactor has degrees $1,1,1,3,3,4$.
+Using the binary basis for $k$ fixed in the preceding section, it is
+\[
+ M=\begin{pmatrix}
+ 82966&921845&231485&660862\\
+ 253848&264177&991990&641171\\
+ 724053&403031&117567&655925\\
+ 188314&572206&919645&559600
+ \end{pmatrix}.
+\]
+
+\begin{proof}
+The quintic divisibility map on the sixteen-dimensional Hermitian
+space has rank ten over $\mathbb F_q$. In projective coordinates on
+its six-dimensional kernel, the $3$-by-$3$ minors give sixteen
+homogeneous cubic equations over $\mathbb F_q$ after separating real
+and imaginary coefficients. On $X_0=1$, fix $X_1=t$ and compute the
+Gr\"obner basis of the slice. Each of the $1024$ quotient algebras
+has dimension $20$ with multiplicities. Adjoining
+$X_i^q-X_i$ for each free coordinate gives the reduced algebra of
+rational points. Binary traces of $u^jX_i$, $0\le j<10$, separate
+these points, where $u$ has degree ten over $\mathbb F_2$.
+A nonconstant trace separates the two parts by its values zero and one.
+The numbers of slices containing $0,1,2,3,4,5$ rational points are
+$359,402,184,52,25,2$, respectively. The five normalized charts with
+$X_0=0$ contain none. At every recovered point the matrix has a
+nonzero principal $2$-by-$2$ minor. Factorization of each compact
+cofactor and of the $1025$ members of each admissible source pencil
+gives the displayed counts. For all $43$ matrices they also equal
+the corresponding unsigned counts of relative irreducible occurrences.
+\end{proof}
+
+\paragraph{The composed equation.}
+For each of the $313$ relative cubics, the projective-plane enumeration
+of Section~\ref{sec:1229-quadratic-source-counts} gives between
+one and nineteen admissible matrices and $2377$ altogether. They have
+$481$ to $544$ irreducible quadratic source members. Choosing a minimum
+for each cubic gives $153849$ quadratic source occurrences.
+The binary degree-$80$ quartic mask
+$\mathtt{1facc74879f99e8a14bfb}$ halves at line index $31$,
+yielding $1029$ degree-$40$ places and the two denominator factors.
+
+Compose these $314$ signed identities with the quintic equation and
+multiply in the original binary field. The resulting $208807$ distinct
+factors comprise $52386$ in the linear base and $156421$ of degree
+$40$. The quadratic catalogue supplies six further logarithms.
+For each such value $v$ its verified projected logarithm is coprime
+to $C$, and $v^{(2^{1229}-1)/p}\ne1$ for each of the four known
+prime divisors $p$. The same checks hold for the signed product of all
+$52392$ known factors. These tests give their asserted orders and leave
+the $156415$ degree-$40$ inputs for this choice of matrices. The projective census and
+the signed descent can be replayed with
+\path{scripts/check_1229_quintic_rank_two_curve.py} and
+\path{scripts/check_1229_quintic_mixed_frontier.py}.
+The former invokes Singular. The latter uses the
+\path{scripts/degree_1229_dyadic.cpp} backend, and its
+\texttt{--audit-minima} option enumerates all $2377$ subsidiary matrices.
+
+\paragraph{Minimum signed support.}
+Fix the displayed initial matrix and the quartic line $31$.
+Give each of the $313$ cubics any of its admissible matrices,
+collect the signed exponents of the binary factors, and remove the
+known catalogue logarithms. The minimum number of unresolved masks is
+$156408$. To see this, keep the fixed quartic expansion and the
+incoming quadratic factors as the initial signed coefficients.
+The $2377$ candidate rows contain $1225909$ distinct unresolved labels.
+Only $14$ occur in rows belonging to different cubics.
+Joining cubics that share such a label gives $287$ isolated vertices,
+ten pairs and two triples. In each component enumerate the row choices
+and count a shared label precisely when its total exponent is nonzero.
+Private labels contribute through their own row and the initial
+coefficient. Fixed labels outside the rows contribute once.
+The component minima add because different components
+have disjoint variable contributions.
+Sixteen cubic matrices change from the separate source-count minima,
+removing $7918$ unresolved places and introducing $7911$.
+The winning equation contains $208799$ signed factors, including
+$52385$ in the linear base and six primitive quadratic catalogue hits.
+The product of these $52391$ known factors with their signed exponents
+also has exact order $2^{1229}-1$. The mixed-frontier verifier replays it with \texttt{--support-minimum}.
+The interaction calculation is reproduced by
+\path{scripts/check_1229_quintic_support_minimum.py}.
+
+Changing the quartic line from $31$ to $2095$ while retaining the
+same $313$ cubic matrices gives $156407$ unresolved degree-$40$ masks.
+Its $1029$ quadratic factors share precisely the mask
+$\mathtt{12813a8c6af}$ with the $155379$ unresolved factors from
+the cubic substitutions and the initial equation. The two exponents
+$1$ and $-1024$ add to $-1023$. The full signed product is checked by
+\path{scripts/check_1229_quintic_alternate_quartic.py}.
+
+\paragraph{All ordinary quartic lines.}
+The minimum is $156407$ even if all ordinary split lines for this
+quartic are admitted in the linear-combination problem of
+Section~\ref{sec:1229-quadratic-source-counts}.
+Put $E=\mathbb F_{q^4}$ and fix one quadratic factor of the binary
+degree-$80$ mask over $E$. For a source
+$aT^{q+1}+bT^q+cT+d$, divisibility of
+$(aT+c)H_0+(bT+d)H_1$ by this factor gives two independent linear
+conditions over $E$. Indeed $H_1$ is invertible modulo the quadratic.
+The projective solutions form a line. With
+$M=\left(\begin{smallmatrix}c&d\\a&b\end{smallmatrix}\right)$
+nonsingular, all $q+1$ projective source roots lie in $E$ exactly
+when $M^{(q^3)}M^{(q^2)}M^{(q)}M$ is scalar. This follows by
+iterating $T^q=M(T)$ four times. The other quadratic factors are
+conjugates and give the same binary norms.
+
+Write the affine line parameter in four $\mathbb F_q$ coordinates.
+After fixing the first coordinate, each of the $1024$ scalar-matrix
+systems has dimension five as a quotient algebra. Adjoining the
+field equations gives $1035$ affine points in total. The point at
+infinity supplies the last circle. Exactly $62$ of the $1036$ circles
+have split compact residuals, each with four distinct roots.
+Their $63798=62\cdot1029$ unresolved quadratic labels are pairwise
+distinct and miss both initial equations. They meet four direct and
+two mixed cubic rows, with at most one common label per quartic or
+cubic row. Each common cubic contribution is $+1$ and the quartic
+contribution does not cancel it.
+
+Each cubic row thus retains at least $482$ private labels and each
+quartic row at least $1028$. The row replacement argument of
+Section~\ref{sec:1229-quadratic-source-counts} again reduces the
+minimum to one starting equation and one row for each required place.
+On the mixed branch the cubic substitutions and initial equation
+alone require at least $156408-1029=155379$ labels, since line $31$
+is disjoint from all of them. Every quartic line adds at least
+$1028$, and line $2095$ attains equality. The census is verified by
+\path{scripts/check_1229_quintic_quartic_lines.py}. Its
+\texttt{--joint} option checks every cubic intersection.
+
+\paragraph{Primitive products containing a terminal factor.}
+Two previously verified quintic expansions, the quartic-source and
+the direct cubic-source equations of
+Section~\ref{sec:1229-seroussi-quintic-pencil} after reduction to
+relative quadratics, yield the following additional order certificates.
+For the indicated number of distinct degree-$40$ inputs $P_0$ there
+is a primitive product of $P_0(g)$ and partners of the listed
+\emph{binary} degrees. All $580$ products have distinct logarithms
+modulo $C$.
+\[
+\begin{array}{l|rrrrr|r}
+ &\text{none}&40&60&80&40,40&\text{total}\\\hline
+\text{quartic source}&22&106&116&115&51&410\\
+\text{direct cubic source}&7&40&56&46&21&170
+\end{array}
+\]
+To verify each product, take the archived $a,d\in\mathbb F_q$ and
+$b\in k$ with $ad\ne b^{q+1}$ and form
+\[
+ J=(aT+b)H_0+(b^qT+d)H_1 .
+\]
+In the binary coefficient norm of $J$, delete the factors of degrees
+dividing $20$. The remaining factors are distinct, include $P_0$,
+and give the stated product $B(g)$. In $479$ cases this is a pair.
+Its archived logarithm $e$ obeys
+$B(g)^K=g^{Ke}$, where $K=(2^{1229}-1)/C$. Direct powering checks
+the four complementary prime components, and $\gcd(e,C)=1$.
+The certificate is verified by
+\path{scripts/check_1229_quintic_terminal_products.py} with the
+\path{scripts/census_1229_factor_base.cpp} backend. The two optional
+signed frontier exports verify the occurrence of every $P_0$.
+The factor-order conclusion for a product with partners concerns the
+product as a whole.

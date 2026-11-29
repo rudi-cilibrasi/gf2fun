@@ -1,0 +1,150 @@
+\subsection{Primitive translates, norms, and factors in degree \texorpdfstring{\(2^k-1\)}{2 to the k minus one}}
+\label{sec:power-of-two-primitive-norms}
+Keep \(F,a,b,c,D\) from Section~\ref{sec:power-of-two-primitive-factors},
+and put \(B=ab\), \(L=2B\), \(M=2^D-1\), and
+\(\theta(m)=\varphi(m)/m\).
+\begin{theorem}
+For all sufficiently large \(k\), the squarefree four-term polynomial
+\[
+  R_k(Z)=Z^{2^k-1}+Z^{2^a-1}+Z^{2^b-1}+1
+\]
+has primitive factors of both degrees \(B\) and \(2B\); the latter
+is its largest factor degree. For each \(m=B,2B\) the number of its
+roots primitive in \(\mathbb F_{2^m}\) is
+\[
+      2^{k-1}\theta(2^m-1)+O(2^{(1-\epsilon)k})
+\]
+for an absolute \(\epsilon>0\). The support exponents have gcd one.
+
+There are also roots \(x\) of the pentanomial \(F\) for which all
+four translates \(x+t\), \(t\in\mathbb F_4\), are primitive in
+\(\mathbb F_{2^D}\), while \(z=x^2+x\) and \(z^2+z=x^4+x\) are
+primitive roots of \(R_k\) in degrees \(2B\) and \(B\), respectively.
+The number of such \(x\) is \(2^k\rho+O(2^{(1-\epsilon)k})\), with
+\[
+ \rho=\begin{cases}
+   \theta(M), & k\text{ even},\\[2pt]
+   \displaystyle\prod_{p\mid M}(1-1/p)(1-2/p), & k\text{ odd}.
+ \end{cases}
+\]
+For even \(k\) one has \(D=4B\); the four translates are conjugates
+and \(z\) is the quadratic norm of \(x\).
+For odd \(k\) one has \(D=2B\); the four translates form two pairs
+under the quadratic involution. Their two distinct norms and the
+product of those norms are all primitive in \(\mathbb F_{2^B}\).
+
+Putting \(N=2^B-1\) also gives a squarefree pentanomial of
+exponent gcd one at the non-power-of-two degree \(N\),
+\[
+ S_N(Z)=Z^N+Z^{2^k-2}+Z^{2^a-2}+Z^{2^b-2}+1 .
+\]
+It has \(\gg 2^k/\log k\) roots of exact order \(N(N+2)\),
+all belonging to primitive factors of degree \(2B\).
+\end{theorem}
+
+\begin{proof}
+Write \(T=\sigma+1\) for binary Frobenius \(\sigma\) plus the identity.
+Every root of \(F\) has the form \(x=\gamma+v\) with
+\(v\in V=\mathbb F_{2^a}+\mathbb F_{2^b}\) and \(\gamma\in\mathbb F_{16}\)
+as in the preceding theorem. In particular \(\sigma^B\) fixes \(v\).
+For even \(k\), \(B\) is odd and \(T^2\gamma=1\), so
+\((\sigma^B+1)^2\gamma=T^2\gamma=1\).
+Consequently \(d=(\sigma^B+1)x\) lies in \(\mathbb F_4\setminus\mathbb F_2\):
+\(\sigma^{2B}d=d\) and \(\sigma^B d=d+1\).
+The four conjugates under \(\sigma^B\) are precisely
+\(x+\mathbb F_4\), and \(\sigma^{2B}x=x+1\).
+For odd \(k\), \(B\equiv2\pmod4\), \(T^3\gamma=1\), and
+\(d=T^2\gamma\) satisfies \(d^2+d=1\).
+Here \(\sigma^B\) interchanges \(x\) with \(x+d\), and \(x+1\)
+with \(x+1+d\). In either case \(\mathbb F_4\subseteq\ker P(\sigma)\)
+for \(P=(Z^a+1)(Z^b+1)\), so all four translates are roots of \(F\).
+
+In both cases \(\sigma^B z=z+1\), hence \(z^2+z\) is the norm of
+\(z\) down to degree \(B\). A primitive element has primitive norm
+to every subfield. More explicitly, writing
+\(e=\sigma^{D/2}x+x\), the quadratic norm \(n_x=x(x+e)\)
+satisfies \(\operatorname{Tr}_{\mathbb F_{2^{D/2}}/\mathbb F_2}(n_x/e^2)=1\):
+the Artin--Schreier polynomial of \(x/e\) over the half field is
+irreducible. For even \(k\), \(e=1\), so primitivity of \(x\) gives
+the entire chain. For odd \(k\), \(e=d\); the two norms are
+\(n_x\) and \(n_{x+1}=n_x+d^2\), and their product is the norm of
+\(z=x(x+1)\).
+
+For odd \(k\) we count the roots with \(x,x+1,x(x+1)\) all
+primitive. On a generating line \(u+\mathbb F_q\) of the preceding
+proof, \(q=2^a\), \(E=\mathbb F_{2^D}\) and \([E:\mathbb F_q]=4c\).
+The two generators \(u,u+1\) have distinct minimal polynomials over
+\(\mathbb F_q\). A Frobenius carrying \(u\) to \(u+1\) would have
+order two on \(u\), whose quadratic conjugate is \(u+d\).
+Thus \((u,u+1)\) generates the finite \'etale algebra \(E\times E\).
+By \href{https://web.math.princeton.edu/~nmk/old/estcharsums.pdf}
+{Katz, \emph{An estimate for character sums}, Theorem~2},
+each nonprincipal product character has sum of absolute value at
+most \((8c-1)\sqrt q\) on the diagonal translate
+\((u+t,u+1+t)\), \(t\in\mathbb F_q\).
+
+At \(p\mid M\) the three failures impose one of the equations
+\(i=0,j=0,i+j=0\) on the multiplicative exponents modulo \(p\).
+Their union has density \(3/p-2/p^2\).
+Its indicator is the sum of the three subgroup indicators minus
+twice that of their common intersection, hence has absolute
+Fourier mass at most five. For \(h\) different primes, the product
+indicator has mass at most \(5^h\); its principal coefficient is
+the product of their densities by the Chinese remainder theorem.
+Apply the two consecutive Bonferroni truncations of the preceding
+proof, using \(3\sum_{p\mid M}1/p\) for the sum of densities and
+\((5D+5)^{J+1}\) for the Fourier mass at either truncation.
+Both errors still save a fixed power of \(2^k\) after summing the lines.
+The surviving density is the displayed product, at least
+\(\tfrac12\theta(M)^3\), since its ratio to \(\theta(M)^3\)
+is \(\prod_{p\mid M}(1-(p-1)^{-2})\).
+This proves the simultaneous count. In the odd case the pairs are
+also distinct binary Frobenius orbits for a primitive \(x\), since
+a conjugacy \(x\mapsto x+1\) would be the unique involution.
+
+Finally \(P(\sigma)z=T(P(\sigma)x)=0\) and
+\(P(\sigma)(z^2+z)=0\). The \(2^{k-1}\) images \(z=Tx\) of the
+roots of \(F\) satisfy \(\sigma^Bz=z+1\), while the \(2^{k-1}\)
+elements of \(V\) are fixed by \(\sigma^B\). These disjoint sets
+fill \(\ker P(\sigma)\), and the first is the coset
+\(\delta+V\) with \(\delta=T\gamma\). Dividing \(P(\sigma)Z\) by
+\(Z\) yields \(R_k\); it is squarefree because the linearized polynomial
+has derivative one. The exponent gcd is one since \(\gcd(a,b)=1\).
+
+To count primitive elements of \(V\) in degree \(B\), partition it
+into lines \(\beta+\mathbb F_q\) with \(\beta\in\mathbb F_{2^b}\)
+modulo \(\mathbb F_2\). All \(\beta\) of binary degree \(b\) generate
+the degree-\(B\) field over \(\mathbb F_q\); there are
+\(O(2^{b/2})\) exceptions since \(b=c\) or \(2c\).
+On \(\delta+V\) take the lines based at \(\delta+\beta\).
+For \(\beta\notin\mathbb F_{16}\), this base point has binary
+degree \(2b\). Indeed it lies in that field, outside \(\mathbb F_{16}\),
+and \(\sigma^b\delta=\delta+1\): \(T\delta=1\) in even parity
+and \(T^2\delta=1\) in odd parity. Every proper
+divisor of \(2b\) divides four or \(b\).
+Since \(\gcd(a,2b)=1\), this base point generates the degree-\(2B\)
+field over \(\mathbb F_q\). Applying the one-character line estimate
+and truncation from the preceding theorem separately to these two
+cosets gives the stated asymptotics. The other coset contains no
+primitive elements of the degree being counted. All roots lie in
+the degree-\(2B\) field, giving the maximum factor degree.
+
+Finally all the degree-\(2B\) primitive roots just counted satisfy
+\(z^{2^B}=z+1\). Adding \(Z^{2^B}+Z+1\) to \(R_k\) and dividing by
+\(Z\) gives \(S_N\). Its derivative is \(Z^{N-1}\), its constant
+is one, and \(B>k\) for the parameters in the theorem.
+The exponent gcd divides
+\(2^{\gcd(B,a-1,b-1)}-1=1\), since every prime divisor of \(B=ab\)
+divides \(a\) or \(b\). The assigned order is
+\(2^{2B}-1=N(N+2)\), and the standard totient bound gives
+\(\theta(2^{2B}-1)\gg1/\log k\).
+\end{proof}
+
+For \((a,b)=(5,3)\), exactly one primitive degree-60 factor of \(F\)
+realizes the simultaneous conditions, and \(R_k\) has respectively
+five and one primitive factors in degrees 15 and 30. For
+\((a,b)=(5,6)\), ten degree-60 factors of \(F\) are primitive,
+six also have primitive translates by one, and two meet the full
+conditions. Here \(R_k\) has 17 and seven primitive factors in
+degrees 30 and 60. These counts are checked by
+\nolinkurl{scripts/check_power_of_two_primitive_norms.py}.

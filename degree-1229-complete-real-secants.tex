@@ -1,0 +1,57 @@
+\section{Full logarithms from the isogeny and the real projective pencils}
+\label{sec:1229-complete-real-secants}
+Let $q=1024$, $G=2^{1229}-1$, and let $g$ be the certified generator of
+Section~\ref{sec:1229-complete-factor-base-logs}. Write $L(P)$ for the unique
+integer in $[0,G)$ satisfying $g^{L(P)}=P(g)$. Starting with the $52488$
+factor-base exponents, two isogeny pullbacks and all real projective pencils
+give full logarithms for $178163$ distinct binary irreducibles and for
+$5716$ additional products of two irreducibles. Among the individually
+logged values, $178153$ are primitive, six have index $36871$, and four
+have index $46703$. Every pair product is primitive.
+
+Put $H_0=T^5+T^2+1$ and $H_1=T^3+T$. For a binary polynomial $P$ of
+degree $d$, set $P^*=H_1^d P(H_0/H_1)$. Since $g=(H_0/H_1)(g^q)$,
+evaluation gives $P^*(g)^q=H_1(g)^{dq}P(g)$, hence
+\[
+ L(P^*)=q^{-1}L(P)+dL(H_1)\pmod G,\qquad L(H_1)=1+2L(T+1).
+\]
+The two rounds give $21034$ and $16717$ further irreducibles.
+For the real pencils of Section~\ref{sec:1229-real-projective-logs},
+write $N$ for the binary coefficient norm from $\mathbb F_{q^2}$.
+Their identity $J(g^q)=H_1(g^q)S(g)$ gives
+\[
+ L(N(J))=q^{-1}L(N(S))+20L(H_1)\pmod G.
+\]
+All source norms are in the factor base after factorization.
+After subtracting the known compact factors, the common multiplicity of
+each remaining factor is $2$, $4$, $10$, or $20$, each a unit modulo $G$.
+The $104968$ pencil orbits give $11328$ empty residuals,
+$87924$ single factors, and $5716$ pairs. The singles are disjoint from
+the base and both pullback rounds. Of the singles, $61127$ lie outside
+the earlier catalogues compared in Section~\ref{sec:1229-real-projective-logs}.
+All $11432$ pair components are distinct and lie outside these catalogues
+and the $178163$ individually logged masks. Of the $600$ individual
+partial-circle logarithms of Section~\ref{sec:1229-complete-factor-base-logs},
+$596$ also occur here, with matching full exponents. The other four
+are primitive, bringing the union to $178167$ individually logged masks.
+The maximum degree of these masks is $500$. Section~\ref{sec:1229-common-roots}
+gives $1194$ as the minimum degree of a polynomial in $g$ representing
+any degree-$1229$ pentanomial root. Thus no individual entry in this
+union is itself a pentanomial root.
+
+The $61127$ include all $214$ degree-$50$ prescribed poles $U$ in
+Section~\ref{sec:1229-seroussi-prescribed-poles}. In each equation
+$P(g)^q=H_1(g)^{50q}U(g) R$, the multiplier has full exponent
+$50qL(H_1)+L(U)$ modulo $G$. For the five parents with two equations,
+the exponent of $R_1/R_2$ is $L(U_2)-L(U_1)$ modulo $G$.
+All $214$ poles, all $214$ multipliers, and all five quotients are primitive.
+
+\begin{sloppypar}
+\path{scripts/check_1229_complete_real_secants.py} reconstructs the four
+exponent tables and checks their SHA-256 digests against
+\path{data/degree-1229-complete-real-secants.json}.
+Its \texttt{--powers} option independently evaluated $g^e$ against the
+polynomial representatives of all $178163+5716+214+5=184098$ entries in
+the original binary field using NTL. The \texttt{--export} option writes
+the four decimal tables in the order specified by the checksum record.
+\end{sloppypar}

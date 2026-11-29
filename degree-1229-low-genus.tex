@@ -1,0 +1,119 @@
+\section{The genus-four Frobenius models in degree 1229}
+\label{sec:1229-low-genus}
+\begin{theorem}
+The bidegree-20 Frobenius census of Section~\ref{sec:1229-frobenius-curves}
+contains two curves of genus one, two of genus four, and 71 of genus at
+least five. Both genus-four curves have \(q=1024\). Their plane models,
+with the three interior taps in the left column, are
+\[
+\begin{array}{c|l|c}
+ & H(u,v)&(X,Y)\\ \hline
+ (68,136,751)&v^3+u+uv+u^2v^2+u^4v&(v^3/u^7,u^2/v^3)\\
+ (409,615,683)&v^3+u+uv^2+u^3v^3+u^5&(v^3/u^4,1/(uv^3)).
+\end{array}
+\]
+These maps are birational. At a pentanomial root \(r\) the respective
+points are \((r^{-205},r^{-478})\) and \((r^{-205},r^{-273})\).
+Both Jacobians are geometrically simple, and both Jacobian group
+orders over \(\mathbb F_{2^{1229}}\) are coprime to \(2^{1229}-1\).
+\end{theorem}
+\begin{proof}
+For \(g=2,3,4\), write the Frobenius polynomial as
+\(f(Z)=Z^g h(Z+2/Z)\). The monic real Weil polynomial
+\(h(Z)=\sum_{j=0}^g c_jZ^{g-j}\) has integer coefficients
+satisfying \(c_j^2\le\binom gj^2 8^j\), since its roots lie in
+\([-2\sqrt2,2\sqrt2]\). See
+\href{https://aif.centre-mersenne.org/item/10.5802/aif.1990.pdf}
+{Howe and Lauter, \emph{Improved upper bounds for the number of points on curves over finite fields}}.
+For each coefficient vector compute the power sums \(s_m\) of \(f\)
+by Newton's identities. Through \(m=32\) require
+\(s_m^2\le 4g^2 2^m\) and nonnegative integer closed-place counts
+\(B_m\), determined by \(\sum_{d\mid m}dB_d=2^m+1-s_m\).
+This leaves 23, 147 and 1037 vectors, respectively.
+
+For each archived nonelliptic curve, count smooth torus places by
+the fibre gcd of Section~\ref{sec:1229-frobenius-curves}. For each
+Newton edge an invertible integral monomial change sends its
+primitive direction to \((1,0)\) and the polygon above that edge.
+Removing a monomial gives \(A(t)+zB(t)+z^2R(t,z)=0\) on the
+chart \(t\ne0\), where \(A\) records the edge terms and \(B\) the next
+lattice layer. Add one degree-one place when \(A(1)=0\) and either
+\(A'(1)\) or \(B(1)\) is nonzero, the smoothness test at \((1,0)\).
+Distinct edges give distinct orders of vanishing of the original
+coordinates, so these rational places are distinct and outside the
+torus. Each candidate vector must dominate these counts degree by
+degree. Counts through \(m=15\) exclude genera two and three on all
+73 nonelliptic curves and genus four on the 71 outside the table.
+
+For either row, let \(e\) run over the five pentanomial exponents
+and put \(Q(x,s)=\sum_e x^{e\bmod 68}s^{\lfloor e/68\rfloor}\).
+Writing \(F\) for the archived relation, direct Laurent division
+gives \(Q\mid F(x,x^4s^{15})\). Over \(\overline{\mathbb F}_2(x)\)
+each irreducible factor of \(Q\) therefore gives a root of the
+irreducible \(F(x,Y)\) of degree 18. As \(Q\) itself has degree
+18 in \(s\), it is irreducible and its root field is generated
+by \(x^4s^{15}\). The same degree argument holds over \(\mathbb F_2(x)\).
+The first row uses \((x,s)=(v^3/u^7,u^2/v)\), the second
+\((x,s)=(v^3/u^4,u/v)\). Both monomial changes are unimodular.
+Clearing a monomial gives the displayed equations and maps.
+The specified powers of \(r\) give \((x,s)=(r,r^{68})\),
+hence \((X,Y)=(r,r^{1024})\).
+
+For the first quintic, the partials force \(v=1\) and
+\(u^4+u+1=0\) at any affine singularity, while the equation then
+gives \(u^2+u=0\). At infinity \([1:0:0]\) is smooth. The double
+point \([0:1:0]\) has local equation
+\(w^2+uw^4+uw^3+u^2w+u^4=0\). Setting \(w=ut\) and removing
+\(u^2\) gives a double point with distinct tangent lines
+\(t^2+ut+u^2=0\) over \(\mathbb F_4\). Its geometric genus is
+\(6-1-1=4\).
+
+For the sextic, \(H_v=v^2(1+u^3)\). If \(v=0\), the only
+singularity is \((1,0)\), and \(H(1,v)=v^2\).
+If \(u^3=1\) and \(u\ne1\), the equation
+gives \(v=u\) and \(H_u=1+u\ne0\). At \((1,0)\) put \(u=1+x\),
+\(v=y\). The local equation is
+\((1+x)(y+x^2)^2+(x+x^2+x^3)y^3=0\).
+The successive blowups \(y=xz\), \(z=x(1+t)\) leave
+\[
+                (1+x)t^2+(x^3+x^4+x^5)(1+t)^3=0 .
+\]
+Each of the three successive centers is a double point with a
+single rational tangent. The next blowup \(t=xh\) gives a smooth
+rational branch. At infinity \([1:0:0]\) is smooth and
+\([0:1:0]\) is an ordinary triple point with tangent cone
+\(w^3+u^3\). Consequently the genus is \(10-3-3=4\).
+
+The first four projective counts on the smooth models are
+\((2,6,8,14)\) and \((4,8,10,20)\). For the quintic the torus omits
+two rational points and one conjugate pair over \(\mathbb F_4\).
+For the sextic it omits four rational points and one such pair.
+Newton's identities and the functional equation give the respective
+Frobenius polynomials
+\[
+\begin{split}
+  &Z^8-Z^7+Z^6-Z^5-2Z^3+4Z^2-8Z+16,\\
+  &Z^8+Z^7+2Z^6+2Z^5+3Z^4+4Z^3+8Z^2+8Z+16 .
+\end{split}
+\]
+For the two rows put \((p,\ell)=(11,7321),(67,937)\), respectively.
+Each polynomial is irreducible modulo its \(p\). For a root \(z\)
+of the reduction, each \(z^{p^i-1}\), \(1\le i<8\), has order
+divisible by the prime \(\ell\). Thus every ratio of distinct
+complex roots, reduced at a prime over \(p\), has order divisible
+by \(\ell\). Such a ratio has degree at most \(8\cdot7=56\) over
+\(\mathbb Q\), whereas a root of unity of order divisible by
+\(\ell\) has degree at least \(\ell-1>56\).
+Hence every positive power of the eigenvalues gives eight distinct
+Galois-conjugate roots. The Frobenius polynomials stay irreducible
+under every finite constant extension, proving geometric simplicity.
+Consequently neither curve has a nonconstant map, even over the
+algebraic closure, to a curve of genus one, two or three. Such a map
+would pull back its Jacobian with finite kernel into the simple
+four-dimensional Jacobian.
+The Jacobian group order over the degree-1229 field is the integer
+\(\operatorname{Res}_Z(f(Z),Z^{1229}-1)\). Its gcd with
+\(2^{1229}-1\) equals one in both cases.
+All enumerations, monomial identities and modular order tests are
+verified by \nolinkurl{scripts/check_1229_low_genus.py}.
+\end{proof}

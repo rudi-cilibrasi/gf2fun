@@ -1,0 +1,55 @@
+\section{Numerical logarithms from all real linear pencils}
+\label{sec:1229-real-projective-logs}
+
+Let $q=1024$, $k=\mathbb F_q$ and $k_2=\mathbb F_{q^2}$.
+Use the certified binary generator $g=h(g^q)$, with
+$h=H_0/H_1$, $H_0=T^5+T^2+1$, $H_1=T^3+T$. The base logs are taken
+modulo $C$, with $G=2^{1229}-1=KC$ and
+$D(g)^K=(g^K)^{L(D)}$. We use binary coefficient norms from $k_2$.
+A nonsingular symmetric matrix with entries in $k$ gives polynomials
+\[
+ S(T)=aT^{q+1}+b(T^q+T)+d,\qquad
+ J(T)=(aT+b)H_0(T)+(bT+d)H_1(T).
+\]
+The projective roots of $S$ are rational over $k_2$. For $a=1$,
+the affine equation is $(T+b)^{q+1}=d+b^2\ne0$. For $a=0$,
+normalize $b=1$ to obtain a trace equation and the point at infinity.
+It follows that the numerical log of every binary factor of the
+coefficient norm of $S$ is in the original linear table.
+Writing $y=g^q$ gives $J(y)=H_1(y)S(g)$. After taking norms, the
+known terms therefore determine the projected logarithm of the product
+of the remaining factors of $N(J)$, with their multiplicities.
+
+The normalized triples are $(1,b,d)$ with $d\ne b^2$, and $(0,1,d)$.
+There are $q^2=1048576$ triples and $104968$ orbits under binary
+Frobenius. After removing the factors linear over $k_2$, there are
+$11328$ empty orbits, $87924$ with one binary irreducible and $5716$
+with two. In a nonempty row the multiplicities are equal, and their
+common value is one of $2,4,10,20$. Each is invertible modulo $C$.
+
+No remaining binary mask belongs to two different orbits.
+Indeed, for a root $t$ outside $k_2$ of a compact factor, the relation
+$J(t)=0$ specifies the value at $t$ of a projectivity over $k$.
+The numerator and denominator of $h$ are coprime, so the assertion
+also holds in projective coordinates at a pole. The degree of $t$
+over $k$ is at least three. Two projectivities agreeing at $t$ then
+agree at its conjugates and coincide. The projective matrices can
+therefore differ only by binary conjugation and scalar normalization
+if they have a common binary norm factor.
+
+The individual logarithms include $23370$ binary degree-$30$,
+$21036$ degree-$50$ and $17070$ degree-$60$ masks. Of these,
+$23190$, $20922$ and $17015$, respectively, are additional to the
+catalogues used in Section~\ref{sec:1229-quadratic-source-counts}.
+The other individual degrees contribute no new masks. Direct powering
+shows that $87918$ of the $87924$ individual values are primitive.
+Five of the exceptions have order $G/36871$, and one has order
+$G/46703$. All $5716$ pair products are primitive. There are $5703$
+pairs of binary degree $30$ and thirteen pairs of binary degree $15$.
+
+\path{scripts/check_1229_real_projective_logs.py} enumerates every
+normalized orbit and recovers the logarithms, using the
+\texttt{real-logs} mode of \path{scripts/degree_1229_terminal_census.cpp}.
+Its \texttt{--orders} option checks the projected identity and all
+four complementary prime components for each single value and pair
+product. The \texttt{--export} option writes the numerical logarithms.

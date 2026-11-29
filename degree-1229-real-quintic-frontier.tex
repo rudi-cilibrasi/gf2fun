@@ -1,0 +1,127 @@
+\section{Degree-fifty products for a factor of Seroussi's pentanomial}
+\label{sec:1229-real-quintic-frontier}
+
+Let $P$ be the binary degree-$300$ irreducible specified in
+Section~\ref{sec:1229-cubic-pencil-descent}, and put $H_1=T^3+T$,
+$q=1024$. The complete split-source equation in
+Section~\ref{sec:1229-quadratic-source-counts} reads
+\[
+ P(g)^q=H_1(g)^{-100q}\prod_{D\in\mathcal E} D(g)^{w_D},
+ \qquad |\mathcal E|=5139,\qquad \sum_D w_D=8191.
+\]
+For each binary degree-$100$ factor $D$ we choose a line defined over
+$\mathbb F_{2^{50}}$. In the halving equation for $D(g)^q$ there are
+$1025$ source factors with exponent $1$, four compact factors with
+exponent $-q$, and the denominator contribution $H_1(g)^{50q}$.
+Each of the $1029$ factors has binary degree $50$.
+Raising the displayed equation to the $q$th power and substituting gives
+\[
+ P(g)^{q^2}=H_1(g)^{314521600}\prod_F F(g)^{v_F},
+ \qquad 314521600=-100q^2+50q\cdot8191 .
+\]
+The exponent of $H_1(g)$ is coprime to $2^{1229}-1$.
+
+For the first choice of lines all $5139\cdot1029=5288031$
+degree-$50$ factors are distinct. None occurs in the fixed numerical
+catalogue or the individual catalogue of
+Section~\ref{sec:1229-real-projective-logs}.
+For each of the 210 eligible parents we next substitute the first
+prescribed-pole equation in the order recorded in
+Section~\ref{sec:1229-seroussi-prescribed-poles}.
+The resulting product has $5288030$ distinct degree-$50$ factors.
+Of these, 209 have numerical logarithms. Their exponents are $-1$
+for 134 factors, $1$ for 74 and $2$ for one.
+
+Let $A$ be the product of these 209 terms with their signed exponents
+and the displayed power of $H_1(g)$. Its projected logarithm modulo
+$C$ is coprime to $C$, and $A^{G/p}\ne1$ for each of the four
+known primes $p$ dividing $G=2^{1229}-1$. Hence $A$ is primitive.
+Writing $R$ for the signed product of the other $5287821$ factors,
+the identity $P(g)^{q^2}=A R$ shows that $P(g)$ and $R$ together
+generate the full multiplicative group. The individual order of $P(g)$
+and that of Seroussi's sparse root remain open.
+
+\begin{sloppypar}
+The 5139 ordinary line indices occupy less than seven kilobytes in
+\path{data/degree-1229-real-quintic-halvings.bin.gz}.
+\path{scripts/check_1229_real_quintic_frontier.py} rebuilds both signed
+products, checks all overlaps against the numerical catalogues and
+verifies the order of $A$. Its \texttt{--full-product} option multiplies
+both complete products in the original degree-$1229$ field.
+\end{sloppypar}
+
+\subsection{Orders of residual products in the whole sparse-root equation}
+Let $r$ be Seroussi's root. For each of the 210 parents with a numerical
+pole, choose its ordinary line or its first prescribed line.
+With all other parents fixed, these give $2^{210}$ choices of signed
+equation. For each choice $I$, collect the known factors in $A_I$ and
+write the remaining signed product as $R_I$. For the whole sparse root
+the resulting equation is
+\[
+   r^{2^{186}q^3}=A_I R_I .
+\]
+Indeed, $P$ occurs once on the numerator side of the degree-$300$
+equation in Section~\ref{sec:1229-sieved-quotients}. Raise that equation
+to the $q^2$ power and substitute for $P(g)^{q^2}$. The other 2057
+degree-$300$ factors remain in $R_I$. The small quotient $(U/V)^{q^3}$
+is included in $A_I$ in the whole-root case.
+
+For the first sixteen switchable parents in increasing binary mask order,
+write $u_i$ for the numerical pole value, $w_i$ for the parent exponent
+and $d_i=w_i L(u_i)\bmod C$. For each fixed choice at the other parents
+the known part is its ordinary-line value multiplied by
+$\prod_{i\in I}u_i^{w_i}$, and the residual is multiplied by its inverse.
+The $65536$ subset sums $x_I=\sum_{i\in I}d_i$ are distinct modulo
+\emph{every} prime dividing $C$. For an exact check without factoring
+$C$, form the monic polynomial $f(Z)=\prod_I(Z-x_I)$ modulo $C$.
+The verifier evaluates $f'(x_I)$ at every subset sum by a product tree.
+Each value is a unit, so each factor $x_I-x_J$ for $I\ne J$ is a unit.
+
+At each prime dividing $C$, at most one of the $65536$ residual
+products can fail the prime-index test. There are at most thirteen
+such primes. At the four known primes, raising the subset products
+to $G/p$ gives maximum fibre sizes $8,7,1,1$, respectively.
+Consequently, for \emph{every} fixed choice of the other 194 lines,
+at least $65536-13-8-7-1-1=65506$ of the residual products are
+primitive. The same count holds for the known products. This counts
+equation choices and proves distinctness of the products within each
+block of $65536$.
+
+When the other 194 lines are ordinary, the four known prime tests
+exclude exactly two component residuals and three whole-root residuals.
+Thus at least $65521$ and $65520$, respectively, are primitive. For the
+known multipliers, $f(-L(A_\varnothing))$ is a
+unit modulo $C$ in both cases, and the four complementary tests give
+exactly $65533$ primitive component multipliers and $65534$ primitive
+whole-root multipliers. In particular at least $65518$ choices give
+a whole-root equation with \emph{both} its known multiplier and its
+actual residual product primitive. These order statements concern the
+two factors of $r^{2^{186}q^3}$. The order of $r$ remains undetermined.
+
+\begin{sloppypar}
+\path{scripts/check_1229_pole_subset_orders.py} checks the unprojected
+whole-root identity, the derivative evaluations, and all four
+prime-projection counts, using
+\path{scripts/census_1229_pole_subsets.cpp}.
+\end{sloppypar}
+
+\paragraph{A direct search for a sparse-root logarithm.}
+For the first fifty prescribed parents in increasing binary mask order,
+let $T_I=\prod_{i\in I} u_i^{w_i}$. A projected match
+$(A_0T_I)^K=r^{2^j q^3 K}$ would determine the numerical logarithm
+of the sparse root modulo $C$. Here $j$ and $U/V$ are taken from
+the sparse root's own two-place quotient and
+$A_0=(U/V)^{q^3}H_1(g)^{314521600}$. We use both sparse roots
+and also test the degree-$300$ component with $A_0=H_1(g)^{314521600}$.
+For this last test the target is $P(g)^{q^2K}$.
+Split the fifty parents into two lists of 25. Index the $2^{25}$
+projected products from the first list, then multiply each target by
+the inverses of the $2^{25}$ products from the second. The lookup
+uses binary fingerprints followed by equality of the full field values.
+This tests every one of the $2^{50}$ subsets for each target.
+The three targets give zero matches. A planted nonempty subset has
+exactly one match and is recovered with its exact fifty-bit mask.
+This excludes the stated numerical representation for both sparse-root
+logarithms. The \texttt{--transfer-backend} option of the order-count
+verifier performs the search with
+\path{scripts/search_1229_pole_subsets.cpp}.

@@ -1,0 +1,137 @@
+\clearpage
+\section{A linearized octic descent and distant Frobenius exponents}
+\label{sec:1229-additional-relations}
+\paragraph{A split linearized source gives a smaller partner.}
+Let $P=\mathtt{15f}$ and denote the preceding degree-976 partner by $D_{976}$.
+There is an irreducible $D_{736}$ of degree 736 for which
+$P(x)D_{736}(x)$ and $D_{736}(x)/D_{976}(x)$ both have order $G$.
+Consequently the three values $P(x),D_{736}(x),D_{976}(x)$ have pairwise
+coprime indices. One projected logarithm for any of them determines
+all three. The new partner has relative degree 184 over $\mathbb F_{2^{20}}$.
+
+Work in $\mathbb F_{16}=\mathbb F_2[v]/(v^4+v+1)$, encoding a coefficient
+by its four polynomial-basis bits. Write $h=\mathtt4$, $c=\mathtt3$,
+and $A(W)=\sum_i a_iW^{2^i}$ with coefficient masks
+\[
+ (i,a_i)=(0,1),(5,9),(7,5),(8,1),(9,\mathtt a),(10,\mathtt b).
+\]
+Modular powering gives $A(W)+c\mid W^{2^{20}}+W$. Hence the polynomial
+\[
+ U(T)=(T+h)^{1024}\bigl(A(1/(T+h))+c\bigr)
+\]
+splits over the original factor-base constant field. Set $y=x^{32}$,
+$B=H_0^{32}+hH_1^{32}$, $V=T+h^{32}$, and define
+\[
+ J=H_1^{32}V^{32}+B\left(cV^{32}+\sum_{i\ge5}a_iV^{32-2^{i-5}}\right).
+\]
+Since $x=R(y)^{32}$, we have $J(y)=B(y)U(x)$ and
+$B(y)=(x+h)H_1(y)^{32}$. Taking the four coefficient conjugates gives
+\[
+ (NJ(x))^{32}=NU(x)\,N(T+h)(x)\,H_1(x)^{4096}.
+\]
+All 206 distinct factors of $NU$ have tabulated logarithms. The norm
+$N(T+h)$ is $\mathtt{13}$, and $NJ$ is squarefree with precisely the
+factors $\mathtt{1f},P,\mathtt{1bf469},D_{736}$. This determines the
+sum $L(P)+L(D_{736})$. Both the sum and its difference from the
+preceding residue $L(P)+L(D_{976})$ are units modulo $C$. The four
+known prime-index tests pass for the corresponding product and quotient,
+and also for $D_{736}(x)$ individually. For any prime dividing two
+of the three indices, the associated product or quotient would belong
+to the prime-index subgroup, proving the asserted coprimality.
+\nolinkurl{scripts/check_1229_linearized_relations.py} verifies both
+norm equations, factors the polynomials and checks the field powers.
+The archive \nolinkurl{data/degree-1229-linearized-logs.csv.gz} gives
+173 further irreducible masks with their projected logarithms from
+split linearized sources. The \texttt{--factor-base} option verifies
+irreducibility, each projected power and the four known prime-index
+tests. All 173 values have full order $G$.
+
+There is a restriction on moving the first nonlinear term of the
+source closer to $1024$. Let $L=I+E$ be a linearized polynomial, with
+$I(T)=T$, whose $2^m$ distinct roots all belong to $\mathbb F_{2^{20}}$,
+where $0<m<20$. Suppose $j$ is the first index with nonzero coefficient
+of $T^{2^j}$ in $E$. If $j\ge6$, then $j=m=10$ and
+$L=T+aT^{1024}$ with $a^{1025}=1$.
+Indeed there is a linearized polynomial $H$ of index degree $20-m$
+with $H\circ L=T^{2^{20}}+T$. To see this, take a scalar multiple
+of the monic subspace polynomial of $L(\mathbb F_{2^{20}})$. A subspace
+polynomial is linearized by induction on the dimension, adjoining one
+basis element at a time. Comparing leading terms gives the stated
+identity. The normalization of $L$ and its roots put its coefficients
+in $\mathbb F_{2^{20}}$, and $H$ also splits there. Since
+$T^{2^{20}}+T$ commutes with $L$, cancellation gives $L\circ H=H\circ L$.
+Here index degree means the largest $i$ in an exponent $2^i$.
+
+Both factors have linear coefficient one, and $H-I$ also starts at
+index $j$ by comparison in $H\circ L$. For $j\ge7$ both index degrees
+are strictly below $2j$. Comparison below $2j$ forces $H=L$. The first
+term of $L\circ L-I=E\circ E$ then has index $2j$, giving $j=m=10$.
+For $j=6$ interchange the two factors to arrange $m\le10$. If $m=9,10$
+both index degrees are below 12 and the same comparison applies.
+For $6\le m\le8$, write the formal composition inverse of $I+E$ as
+$I+E+E^{\circ2}+\cdots$. Its coefficients through index 19 agree
+with $H$, since $H\circ L=I+T^{2^{20}}$. The highest index of
+$E^{\circ2}$ is $2m\le16$, while $E^{\circ3}$ starts at 18.
+Thus $20-m\ge2m$, forcing $m=6$. Then $H=I+E+E^{\circ2}$ and
+$H\circ L-I=E^{\circ3}$ has index degree 18, a contradiction.
+The same bound applies when an affine translate of $L$ splits there,
+since differences of its roots give the full root space of $L$.
+
+\paragraph{Low-degree Frobenius maps on powers.}
+Let $r$ run over the pentanomial roots in degree 1229 and let
+$m\in\{3,5,7,9,11,13\}$. The only separable binary rational function
+of degree at most five taking $r^m$ to a binary conjugate of $r^m$ is
+the identity. This also applies to $r^{-m}$ by conjugation with inversion.
+To compute the minimal polynomial $f_m$ of $r^m$ from the pentanomial $f$,
+choose a primitive $m$th root of unity $\zeta$ and use
+\[
+       f_m(T^m)=\prod_{j=0}^{m-1}f(\zeta^jT).
+\]
+Indeed $m$ is coprime to $2^{1229}-1$ and the product is monic.
+For pentanomials with identical exponent residues modulo $m$, one
+formal product in five indeterminates gives all the exponents by
+substitution. The split-fiber resultant tests of
+\nolinkurl{scripts/check_1229_sparse_frobenius.py} then apply directly
+to $f_m$. For each $m$ the computations include all 319,583 reciprocal
+representatives, the 2,015 nonidentity separable maps, and the same
+dense field as a positive control. The first auxiliary field leaves
+114,328, 113,940, 114,604, 114,023, 114,452 and 114,248 pairs
+respectively. In each case the second field leaves just the control,
+whose original Frobenius equation holds at exponent 1219. The checker is
+\nolinkurl{scripts/check_1229_power_map_relations.py}.
+
+\paragraph{A degree bound for distant Frobenius exponents.}
+For $d\in\{2,3,4\}$ consider all separable binary maps $R$ of degree
+$d$, up to conjugation by $\mathrm{PGL}_2(\mathbb F_2)$. If a degree-1229
+element $t$ satisfies $R(t)=t^{2^k}$ then $R^{\circ h}(t)=t^{2^{kh}}$.
+Take the signed representative $s$ of $kh\bmod1229$ with $|s|\le614$,
+and write $R^{\circ h}=A/B$. The coprime homogeneous substitution gives
+$\max(\deg A,\deg B)=d^h$. For $s\ge0$ the minimal polynomial of $t$
+divides $A+T^{2^s}B$. For $s<0$ it divides
+$A^{2^{-s}}+TB^{2^{-s}}$. Both polynomials are nonzero by separability
+and the map degree. Define $D(d,k)$ as the minimum over $h\ge1$ of
+$d^h+2^s$ or $d^h2^{-s}+1$, respectively. The following counts cover
+every $1\le k<1229$ for which $D(d,k)\le32768$.
+\[
+\begin{array}{c|r|r|r|r}
+ d&\text{map classes}&D<1229&1229\le D\le32768&\text{parents tested}\\\hline
+ 2&3&92&98&294\\
+ 3&18&58&67&1206\\
+ 4&63&48&50&3150
+\end{array}
+\]
+For each remaining parent, take its gcd with $T^{2^{1229}}+T$ and
+remove the linear factors. Since 1229 is prime, every factor left has
+degree 1229. Test the original equation at each. Three factors pass,
+one each for $k=966,986$ with $R=1/(T^2+T+1)$, and one for $k=703$
+with $R=(T^2+T)/(T^4+T+1)$. The two quadratic-map moduli have
+629 and 609 terms. The quartic map is the second iterate of
+$S=1+1/(T^2+T+1)$, the translate conjugate of the quadratic map,
+and $703\equiv 2\cdot966\pmod{1229}$. The cubic search produces no
+factor. The following replay generates the conjugacy representatives
+and prints the three complete moduli.
+\begin{verbatim}
+c++ -std=c++17 -O3 -march=native -fopenmp \
+    scripts/check_1229_iterated_relations.cpp -lntl -o /tmp/iterated-1229
+OMP_NUM_THREADS=4 /tmp/iterated-1229
+\end{verbatim}

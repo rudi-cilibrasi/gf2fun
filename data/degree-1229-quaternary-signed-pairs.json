@@ -1,0 +1,19 @@
+{
+  "size": 245974,
+  "logarithms_sha256": "f6f6217bcbee4bc9aefd461aa1f95ddd010576351a3fb258d64d3aa3a42fb953",
+  "prime": {
+    "tested": 60504850681,
+    "fixed_bucket": 3284010,
+    "equalities": []
+  },
+  "fourth": {
+    "tested": 60504848619,
+    "fixed_bucket": 3279886,
+    "equalities": []
+  },
+  "cofactor": {
+    "tested": 60504847854,
+    "fixed_bucket": 3278356,
+    "equalities": []
+  }
+}

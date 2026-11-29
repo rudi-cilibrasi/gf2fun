@@ -466,6 +466,73 @@ void factor(const SourceLogs *logs) {
         throw std::invalid_argument("invalid input row");
 }
 
+// For a pencil defined over F_q the compact numerator has degree at most six
+// over that field, hence every irreducible binary norm has degree at most 60.
+std::pair<unsigned long long, int> real_factor_norm(GF2EX factor) {
+    const GF2EX original = factor;
+    GF2EX product;
+    set(product);
+    int length = 0;
+    do {
+        product *= factor;
+        for (long j = 0; j <= deg(factor); ++j)
+            SetCoeff(factor, j, sqr(coeff(factor, j)));
+        ++length;
+    } while (factor != original && length < 20);
+    if (factor != original || 20 % length || deg(product) > 60)
+        throw std::logic_error("invalid coefficient orbit of a real pencil factor");
+    unsigned long long binary_mask = 0;
+    for (long j = 0; j <= deg(product); ++j) {
+        if (IsOne(coeff(product, j)))
+            binary_mask |= 1ULL << j;
+        else if (!IsZero(coeff(product, j)))
+            throw std::logic_error("nonbinary coefficient norm");
+    }
+    return {binary_mask, 20 / length};
+}
+
+void real_census(const Field& k, const SourceLogs& logs) {
+    GF2E::init(binary((1 << 20) + 9));
+    auto evaluate = [&](int a, int b, int d) {
+        if (k.mul(a, d) == k.square[b])
+            return;
+        int cb = b, cd = d, length = 0;
+        do {
+            cb = k.square[cb];
+            cd = k.square[cd];
+            ++length;
+            if (std::pair<int, int>(cb, cd) < std::pair<int, int>(b, d))
+                return;
+        } while (cb != b || cd != d);
+
+        GF2EX compact;
+        const auto coefficients = k.polynomial(a, b, d);
+        for (int j = 0; j <= 6; ++j)
+            SetCoeff(compact, j, to_GF2E(binary(coefficients[j])));
+        MakeMonic(compact);
+        std::vector<long> linear_roots;
+        std::map<unsigned long long, int> nonbase;
+        for (const auto& factor : CanZass(compact)) {
+            if (deg(factor.a) == 1) {
+                for (long j = 0; j < factor.b; ++j)
+                    linear_roots.push_back(mask(rep(ConstTerm(factor.a))));
+            } else {
+                auto [p, m] = real_factor_norm(factor.a);
+                nonbase[p] += m * factor.b;
+            }
+        }
+        std::cout << a << ' ' << b << ' ' << d << ' ' << length << ' ' << nonbase.size();
+        for (auto [p, m] : nonbase)
+            std::cout << ' ' << p << ' ' << m;
+        std::cout << ' ' << logs.exponent(a, b, d, 1, linear_roots) << '\n';
+    };
+    for (int b : k.real)
+        for (int d : k.real)
+            evaluate(1, b, d);
+    for (int d : k.real)
+        evaluate(0, 1, d);
+}
+
 int main(int argc, char **argv) {
     try {
         const std::string mode = argc > 1 ? argv[1] : "";
@@ -473,7 +540,11 @@ int main(int argc, char **argv) {
             census(Field(), argv[2]);
         else if (mode == "supplement" && argc == 3)
             supplement(Field(), argv[2]);
-        else if (mode == "factor" && argc == 2)
+        else if (mode == "real-logs" && argc == 3) {
+            Field field;
+            SourceLogs logs(field, argv[2]);
+            real_census(field, logs);
+        } else if (mode == "factor" && argc == 2)
             factor(nullptr);
         else if (mode == "traces" && argc == 2)
             fiber_traces();
@@ -483,7 +554,7 @@ int main(int argc, char **argv) {
             factor(&logs);
         } else
             throw std::invalid_argument(
-                "use scan or supplement with PENCIL_FILE, factor, traces, or logs FACTOR_BASE");
+                "use scan or supplement with PENCIL_FILE, factor, traces, logs FACTOR_BASE, or real-logs FACTOR_BASE");
         return 0;
     } catch (const std::exception &e) {
         std::cerr << e.what() << '\n';

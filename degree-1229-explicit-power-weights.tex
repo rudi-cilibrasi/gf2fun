@@ -1,0 +1,67 @@
+\clearpage
+\section{Explicit low-weight primitive polynomials from generator powers}
+\label{sec:1229-explicit-power-weights}
+Let $g$ be the certified primitive generator in the $q=1024$ field
+of Section~\ref{sec:1229-q1024-primitivity}, and put $G=2^{1229}-1$.
+The minimal polynomial of
+\[
+                      g^{4\,323\,105(2^{191}+1)}
+\]
+has degree $1229$ and exactly $513$ nonzero coefficients. The exponent
+is coprime to $G$, so the element has exact order $G$.
+The archive \nolinkurl{data/degree-1229-primitive-power-weights.json}
+records the coefficients. Substitution into the monic degree-$1229$
+polynomial gives zero in the generator field. Its degree proves it is
+the minimal polynomial of the indicated primitive power.
+The verifier \nolinkurl{scripts/check_1229_primitive_power_weights.py}
+recomputes the power, substitution, integer gcd and weight.
+Earlier explicit examples have $517$, $519$ and $521$ terms. The last
+is in Section~\ref{sec:1229-signed-quotient-search}.
+The existence bound of Section~\ref{sec:weight-295} is $295$.
+
+\paragraph{Searching distinct powers.}
+Write $c_0=1$ and $c_t=2^t+1$ for all $45$ primes $53\le t\le281$.
+For each such multiplier take the odd $m$ between $1$ and $9\,999\,999$.
+Of these $5\,000\,000$ choices, exactly $4\,999\,757$ give primitive
+elements $g^{c_tm}$. Indeed $\gcd(2^t+1,G)=1$ since $1229$ is odd
+and $\gcd(t,1229)=1$. Only the primes $36\,871$ and $46\,703$ dividing
+$G$ occur in this range. They divide $136$ and $107$ of the odd
+multipliers respectively, with disjoint sets of multiples.
+The $46$ searches cover $230\,000\,000$ minimal polynomials,
+including exactly $229\,988\,822$ primitive ones. The smallest
+weight over the whole searched family is $513$. The archive records
+the triples $(t,\text{minimum weight},\text{first minimizing }m)$ for all ranges.
+Exactly five of the primitive examples have fewer than $521$ terms.
+Their weights are $513,517,517,519,519$.
+
+All these powers have distinct binary minimal polynomials even up to
+reciprocation. Multiplication by two modulo $G$ is cyclic rotation of
+a $1229$-bit binary word. In every exponent $c_tm$ the longest
+circular run of zeros is unique, and its end immediately precedes
+the least significant one. The highest occupied position is at most
+$304$ and $m$ is odd. Thus two such words in one orbit coincide as
+integers. For $t>0$ the occupied bits come in two copies of the same
+24-bit block; its low 24 bits recover $m$, and the second copy
+recovers $t$. Exponents from $c_0$ occupy only the low block.
+Reciprocation complements the cyclic word, while the original words
+have at most 48 ones.
+
+For each $c_t$ put $h=g^{c_t}$ and let $D$ be the reciprocal of its
+minimal polynomial. The trace generating function is
+\[
+     \sum_{j\ge0}\operatorname{Tr}(h^j)T^j
+                          =1+TD'(T)/D(T).
+\]
+The constant coefficient is one since $1229$ is odd. For each $m$,
+the first $2458$ terms of the decimated sequence at indices $mj$
+determine the minimal polynomial of $h^m$ by Berlekamp--Massey.
+Indeed its $1229$ distinct conjugates enter the trace sum with
+coefficient one. The recurrence has all of them as characteristic
+roots. One may store just the odd-indexed traces since absolute trace
+is invariant under squaring. The polynomial certificate above can be
+checked independently of the search.
+
+A portable independent search is available with the matching NTL backend and
+the verifier's \texttt{--scan}, \texttt{--shift}, \texttt{--first}
+and \texttt{--last} options. It recomputes each minimal polynomial
+directly and gives separate minima over all inputs and over unit exponents.

@@ -1,0 +1,54 @@
+\subsection{Two feedback changes give period \texorpdfstring{\(2^{1229}-1\)}{2 to the 1229 minus one}}
+\label{sec:1229-cycle-joining}
+Write a register state from left to right as
+\((c_0,c_1,\ldots,c_{1228})\). Delete \(c_0\), shift left, and append
+\[
+      c_0+c_{133}+
+      \mathbf1_{\{(110)^{409}1,\;0^{1226}11\}}(c_1,\ldots,c_{1228})
+      \pmod2 .
+\]
+Here powers in the two bit strings denote concatenation. This rule
+fixes the zero state and visits all \(2^{1229}-1\) nonzero states
+in a single cycle. Two exceptional suffixes are the minimum for
+this linear feedback rule.
+
+\begin{proof}
+Let \(S\) be the unmodified shift, \(n=1229\),
+\(T=X^n+X^{133}+1\), \(P=X^2+X+1\), and \(h=T/P\).
+By Section~\ref{sec:1229-near-primitive}, \(h\) is primitive of
+degree 1227. The companion module splits as the product of the two
+factor fields. The nonzero elements in the two individual components
+form cycles of lengths 3 and \(M=2^{1227}-1\). The states with both
+components nonzero form one cycle of length \(3M\), since
+\(M\equiv1\pmod3\). Changing the feedback on one suffix swaps the
+successors of its two states, which differ at \(c_0\) alone.
+
+Let \(e_i\) be the state with just bit \(i\) set, and let \(A\) be
+the period-three state whose entries start \(0,1,1,0,1,1\).
+It is killed by \(P(S)\), and \(A+e_0\) has the same suffix.
+Differentiating \(T=Ph\) gives
+\(h\equiv T'=X^{1228}+X^{132}\equiv X^2\pmod P\).
+Also \(h(S)e_0\) is killed by \(P(S)\). Its first two entries
+are 1 and 0 because \(h\) has constant one and degree \(n-2\), and the
+first \(n\) successive output bits starting from \(e_0\) are
+\(1,0,\ldots,0\). These entries determine the period-three state
+\(S^2A\). It follows that \(h(S)(A+e_0)=0\), so the first suffix
+joins the cycles of lengths 3 and \(M\).
+
+For the second suffix take
+\(B=P(S)e_0=e_0+e_{1227}+e_{1228}\).
+It lies in the \(M\)-cycle because \(h(S)B=0\).
+The other state \(B+e_0\) has nonzero small component since
+\(h(S)(B+e_0)=h(S)e_0\ne0\). Its first two bits vanish, and a state
+killed by \(P(S)\) with those initial bits must be zero. Hence its
+large component is nonzero. The second suffix joins the remaining
+\(3M\)-cycle to the first two. Neither suffix occurs at zero.
+Each successor swap can decrease the cycle count by at most one,
+giving the lower bound of two. The two-point indicator on the
+1228 suffix bits has algebraic degree exactly 1227. In the sum of
+the two point indicators their top monomials cancel. Omitting
+any coordinate where the two words differ gives coefficient one.
+The finite field orders, suffixes
+and component memberships are independently checked by
+\nolinkurl{scripts/check_1229_cycle_joining.py}.
+\end{proof}

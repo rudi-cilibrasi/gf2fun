@@ -1,0 +1,124 @@
+\section{Real quadratic source pencils for degree-fifty children}
+\label{sec:1229-real-quintic-children}
+
+Consider the $5288031$ binary degree-$50$ factors in the ordinary
+halving frontier of the Seroussi cubic. For $1112$ of these factors
+$P$, the value $P(g)^{1024}$ has an explicit signed expression in the
+linear base and at most $273$ unresolved binary degree-$40$ factors.
+The least number of unresolved factors is $241$. The two attaining this
+number both have incoming exponent $+1$.
+\[
+\begin{array}{c|r|r}
+\text{binary mask of }P&\text{all signed factors}&\text{unresolved factors}\\\hline
+\mathtt{5be675f6b3037}&790&241\\
+\mathtt{767830e064415}&788&241
+\end{array}
+\]
+The signed product of the known factors is primitive in all $1112$
+equations. These products use $572330$ known-factor occurrences,
+including $12$ additional terminal catalogue values. Each projected
+logarithm is a unit modulo $C$, and direct powering checks the four
+complementary primes. Every pairwise difference of these logarithms
+is also a unit modulo $C$, so the $1112$ primitive products are
+distinct. The two minimum examples use $549$ and $547$
+known factors, respectively.
+Across the $1112$ identities there are $286221$ unresolved occurrences
+on $286219$ distinct masks. Weighting by their exponents in the
+Seroussi frontier cancels $\mathtt{1d70005f6db}$ and gives coefficient
+$-2$ at $\mathtt{118db64143b}$, leaving $286218$ quadratic masks.
+These are the complete reductions available
+from rank-two Hermitian quadratic source pencils whose compact residual
+has relative degree at most two over $\mathbb F_{2^{20}}$.
+
+\begin{proof}
+Put $q=1024$, $k=\mathbb F_q$, and $K=\mathbb F_{q^2}$. A binary
+irreducible $P$ of degree $50$ splits over $k$ into ten conjugate
+quintics. Each remains irreducible over $K$. Write $\alpha$ for the
+binary residue of $T$ modulo $P$, and $p$ for its minimal polynomial
+over $k$. For a symmetric matrix $H=(h_{ij})_{0\le i,j\le2}$ over
+$k$, the compact polynomial is
+\[
+ J_H(T)=\sum_{i,j}h_{ij}H_0(T)^iH_1(T)^{2-i}T^j.
+\]
+The condition $J_H(\alpha)=0$ gives five equations over $k$ in six
+entries. To compute the rank, take a degree-ten binary element of $k$
+obtained by tracing in $\mathbb F_{2^{50}}$. Multiply each of the six
+columns by its first ten powers and reduce the resulting binary
+$50$-by-$60$ matrix. Every rank is $50$. Thus each projective real
+kernel consists of a single symmetric form.
+
+Exactly $5139$ of these forms have rank two, and none is alternating.
+Rank one is impossible. Such a form gives a product of polynomials
+of degree at most two in $H_0/H_1$ and $T$, respectively, after clearing
+denominators. Since $[k(\alpha):k]=5$, vanishing would force
+$H_0(\alpha)/H_1(\alpha)\in k$. All six columns, after a common
+scaling, would then lie in the span of $1,\alpha,\alpha^2$.
+Every Hermitian kernel over $K$ is already real. Write the
+three upper off-diagonal coefficients of a Hermitian matrix as
+$s+zt$ with $s,t\in k$ and $z\in K\setminus k$. Since $p$ is real,
+the coefficient of $z$ in the divisibility equation is exactly the
+real kernel equation for the alternating matrix with the three entries
+$t$. Every nonzero alternating matrix of size three has rank two.
+Consequently all three $t$ vanish. The other choices of real quintic
+factor are conjugate and have identical binary norm equations.
+
+For the $1112$ successful forms, every factor of $J_H/p$ over $K$
+has degree at most two. The Hermitian source
+$S_H(T)=\sum h_{ij}T^{i+qj}$ is the product up to a constant of
+$q+1$ fibres of degree at most two over $K$. Both $S_H$ and $J_H/p$
+have coefficients in $k$. If $N_d$ denotes the coefficient norm from
+$\mathbb F_{2^d}$ to $\mathbb F_2$, each multiplicity in
+$N_{20}(S_H)$ is even and halving gives $N_{10}(S_H)$. Since
+$N_{10}(p)=P$ and $H_1(T)=T(T+1)^2$, the signed equation is
+\[
+ P(g)^q=g^{20q}(g+1)^{40q}
+             N_{10}(S_H)(g)\,N_{10}(J_H/p)(g)^{-q}.
+\]
+Multiplication in the degree-$1229$ field verifies every equation and
+the product weighted by the incoming exponents. For each of the two
+minimizers, the compact residual splits into seven linear factors over
+$K$.
+\end{proof}
+
+\paragraph{Distinct signed frontiers.}
+On $210$ of the $5139$ degree-$100$ parents there is also a prescribed
+pole line. Its $1029$ degree-$50$ factors can replace those of the
+ordinary line. The $210$ prescribed lines collectively use $216089$
+distinct masks, all absent from the entire ordinary frontier.
+Exactly two prescribed lines share one mask. Each therefore has at
+least $1028$ masks unique to that choice, and only one numerical pole
+occurs on each line.
+
+Of the $1112$ reducible children, $1066$ occur on the $4929$ fixed
+ordinary lines. Among the $210$ switchable ordinary lines, $169$
+contain no such child, $36$ contain one and $5$ contain two.
+After a common $q$-power, retaining or eliminating any one of the
+available children gives a binary choice. The choices yield exactly
+\[
+ 2^{1066}\,2^{169}\,3^{36}\,5^5
+ =2^{1235}3^{36}5^5>2^{1303}
+\]
+distinct signed factor-exponent vectors for the same Seroussi
+equation. Indeed a private unresolved degree-$50$ mask identifies
+each prescribed-line choice. Among the remaining ordinary lines,
+the presence of a given reducible child identifies whether it was
+retained, since its substitution produces only factors of smaller
+degree. An ordinary line carrying $j$ such children thus contributes
+$1+2^j$ possibilities when its prescribed alternative is allowed.
+The degree-$300$ ancestor occurs once with coefficient $+1$ in the
+cleared numerator branch of Section~\ref{sec:1229-sieved-quotients}.
+Keeping the other $2057$ branches fixed therefore gives the same
+number of distinct signed expressions for a common Frobenius power
+of the entire Seroussi root.
+
+\begin{sloppypar}
+Export the ordinary packed frontier with
+\path{scripts/check_1229_real_quintic_frontier.py}.
+The matrix parameters are verified by
+\path{scripts/check_1229_real_quintic_children.py}.
+Use \texttt{--examples} for the two minimum cases.
+The option \texttt{--census-backend} with compiled
+\path{scripts/real_quintic_children.cpp} repeats the rank census.
+The options \texttt{--orders-backend} and \texttt{--choice-backends}
+check the $1112$ primitive products and the independent choices.
+\end{sloppypar}

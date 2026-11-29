@@ -1,0 +1,81 @@
+\clearpage
+\section{Ten further degrees with primitive pentanomials}
+\label{sec:additional-composite-orders}
+The polynomials $X^n+X^c+X^b+X^a+1$ in the table below are primitive
+over $\mathbb F_2$. Each is the unique primitive pentanomial with the
+smallest possible largest interior exponent $c$ in its degree.
+In particular, degree $2416$ fills one of the
+three even gaps recorded in Section~\ref{sec:coverage-2416}.
+Together with degree $2432$, these rows increase the lower bound in
+Section~\ref{sec:products-2688} from 2119 to 2121 certified degrees
+through 2688. The final column lists all primitive trinomials
+$X^n+X^k+1$ up to reciprocity. A dash means that the least possible
+weight of a primitive polynomial in that degree is five.
+\[
+\begin{array}{r|r@{,\,}r@{,\,}r|r|r|l}
+ n &\multicolumn{3}{c|}{(a,b,c)}&
+ \omega(2^n-1)&\text{largest prime, digits}& k\\ \hline
+ 2416&13&31&33&23&179&-\\
+ 2432&19&22&29&35&170&-\\
+ 3685&3&4&9&20&736&-\\
+ 3751&8&9&19&10&962&435,463,738,742\\
+ 4527&26&27&33&16&835&674\\
+ 4745&4&15&17&24&940&281,297,444,1511\\
+ 6136&5&7&17&55&772&-\\
+ 6488&7&13&21&23&916&-\\
+ 7112&25&27&47&42&861&-\\
+ 7120&5&15&17&43&788&-
+\end{array}
+\]
+Here $\omega$ counts distinct prime divisors. The factorizations from
+\href{https://factordb.com/index.php?query=2\%5E2416-1}{FactorDB}
+reconstruct each $2^n-1$ exactly, including multiplicities.
+Nineteen of the 269 distinct factors across the ten rows have at least
+150 decimal digits. The archive supplies elliptic-curve primality proofs
+for these nineteen, checked by PARI/GP. FLINT proves all remaining
+factors prime. The polynomial computation checks $X^{2^n-1}=1$ and
+$X^{(2^n-1)/p}\ne1$ for every distinct prime $p\mid 2^n-1$, giving
+291 prime-index tests for the displayed pentanomials. Consequently the
+$2^n-1$ powers of $X$ give all nonzero residues in the degree-$n$
+quotient, which is a field.
+
+Swan's parity theorem excludes irreducible trinomials in the six
+degrees divisible by eight. For the four odd degrees the complete
+trinomial check takes $1\le k\le\lfloor n/2\rfloor$, applies Swan's
+criterion, tests irreducibility in NTL and computes the orders of the
+irreducibles. Each irreducible trinomial in these four degrees is
+primitive. For degree $3685=5\cdot11\cdot67$, Swan's criterion
+leaves the seven taps
+$2,10,22,110,134,670,1474$ up to reciprocity. Small proper divisors
+of the respective trinomials have hexadecimal coefficient masks
+$\mathtt{7},\mathtt{37},\mathtt{b},\mathtt{7},\mathtt{7},
+\mathtt{c89},\mathtt{3b}$, with bit $i$ the coefficient of $X^i$.
+
+For each entry the search takes all $1\le a<b<c$ with $c$ at most the
+displayed bound. Those 35204 supports include precisely sixteen
+irreducible pentanomials. The sieve first tests divisibility by monic
+polynomials of degrees two through eight. For every remaining $f$, it
+computes $X^{2^n}\bmod f$. If this is $X$, the gcd tests at $n/r$ for
+each prime $r\mid n$ finish the irreducibility decision. Of the six
+irreducibles below or tied with the displayed bounds that have proper
+order, four occur in degree $2416$, one in degree $4527$ and one in degree
+$7112$. The full-order tests leave exactly the ten displayed supports.
+
+The field-order factors, shortest supports, and a second primitive
+pentanomial with two complementary interior exponents in each degree are in
+\nolinkurl{data/additional-composite-order-witnesses.json}.
+The following commands use NTL builds of
+\nolinkurl{scripts/prime_degree_trinomials.cpp} and
+\nolinkurl{scripts/search_low_pentanomials.cpp}. The first checks the
+integer primality certificates, complementary pentanomials, and trinomial lists.
+The second enumerates shortest supports, using an independent NTL
+irreducibility test and a sieve with irreducible divisors through degree
+sixteen. For the degree-eight sieve and Rabin tests, omit
+\texttt{--ntl ./pentanomials} or select \texttt{--cuda} for batched
+Frobenius powering.
+\begin{verbatim}
+python scripts/check_composite_orders.py --ntl ./trinomials \
+  --table data/additional-composite-order-witnesses.json \
+  --prime-certificates data/additional-composite-order-prime-certificates.json.gz
+python scripts/check_composite_tap_spans.py --ntl ./pentanomials
+\end{verbatim}

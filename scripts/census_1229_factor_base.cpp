@@ -1,4 +1,5 @@
-// NTL backend for check_1229_factor_base_orders.py. Input and output use decimal integers.
+// NTL backend for degree-1229 order checks. Input and output use decimal integers.
+// --residues accepts composite polynomial representatives, e.g. F(B(T)).
 #include <NTL/GF2XFactoring.h>
 #include <NTL/ZZ.h>
 #include <array>
@@ -17,7 +18,7 @@ static GF2X binary_polynomial(const ZZ& mask) {
     return f;
 }
 
-// The same base is raised to a different 943-bit exponent on every row.
+// The same base is raised to a different exponent on each row.
 constexpr long window = 6;
 using Powers = std::vector<std::array<GF2X, 1L << window>>;
 
@@ -52,7 +53,10 @@ struct Row {
 int main(int argc, char** argv) {
     const bool projected_only = argc == 2 && std::string(argv[1]) == "--projected";
     const bool extended = argc == 2 && std::string(argv[1]) == "--extended";
-    if (argc != 1 && !projected_only && !extended) return 1;
+    const bool residues = argc == 2 && std::string(argv[1]) == "--residues";
+    const bool full = argc == 2 && std::string(argv[1]) == "--full";
+    const bool component = argc == 3 && std::string(argv[1]) == "--component";
+    if (argc != 1 && !projected_only && !extended && !residues && !full && !component) return 1;
     ZZ modulus_mask;
     std::array<ZZ, 4> primes;
     if (!(std::cin >> modulus_mask >> primes[0] >> primes[1] >> primes[2] >> primes[3])) return 1;
@@ -63,9 +67,12 @@ int main(int argc, char** argv) {
     const ZZ small = primes[0]*primes[1], large = primes[2]*primes[3];
     const ZZ known = small*large, cofactor = order/known;
     if (known*cofactor != order || NTL::GCD(known, cofactor) != 1) return 1;
-    const ZZ projector = known*NTL::InvMod(known % cofactor, cofactor);
+    const ZZ exponent_modulus = component ? NTL::to_ZZ(argv[2]) : (full ? order : cofactor);
+    if (exponent_modulus <= 1 || order % exponent_modulus != 0) return 1;
+    const ZZ index = order / exponent_modulus;
+    const ZZ projector = (full || component) ? index : known*NTL::InvMod(known % cofactor, cofactor);
     const Powers powers = fixed_powers(NTL::PowerXMod(order-projector, field),
-                                       NTL::NumBits(cofactor), field);
+                                       NTL::NumBits(exponent_modulus), field);
     std::vector<Row> rows;
     ZZ mask, log;
     while (std::cin >> mask) {
@@ -81,17 +88,22 @@ int main(int argc, char** argv) {
         for (size_t i = 0; i < rows.size(); ++i) {
             Row& row = rows[i];
             const GF2X p = binary_polynomial(row.mask);
-            if (row.mask <= 1 || NTL::deg(p) >= 1229 || !NTL::IterIrredTest(p) ||
-                row.log < 0 || row.log >= cofactor) {
+            if (row.mask <= 1 || NTL::deg(p) >= 1229 || (!residues && !full && !component && !NTL::IterIrredTest(p)) ||
+                row.log < 0 || row.log >= exponent_modulus) {
                 valid = false;
                 continue;
             }
-            const GF2X v = remove_cofactor_part(p, row.log, powers, local_field);
+            const GF2X value = component ? NTL::PowerMod(p, index, local_field) : p;
+            const GF2X v = remove_cofactor_part(value, row.log, powers, local_field);
+            if (full || component) {
+                if (!NTL::IsOne(v)) valid = false;
+                continue;
+            }
             if (projected_only) {
                 if (!NTL::IsOne(NTL::PowerMod(v, known, local_field))) valid = false;
                 continue;
             }
-            if ((!extended && 20 % NTL::deg(p)) || NTL::GCD(row.log, cofactor) != 1) {
+            if ((!extended && !residues && 20 % NTL::deg(p)) || NTL::GCD(row.log, cofactor) != 1) {
                 valid = false;
                 continue;
             }
@@ -115,6 +127,10 @@ int main(int argc, char** argv) {
     if (!valid) {
         std::cerr << "A field identity, irreducibility, or degree check failed.\n";
         return 1;
+    }
+    if (full || component) {
+        std::cout << "Verified all " << rows.size() << (full ? " full field" : " component") << " identities.\n";
+        return 0;
     }
     if (projected_only) {
         std::cout << "Verified irreducibility and all " << rows.size() << " projected field identities.\n";

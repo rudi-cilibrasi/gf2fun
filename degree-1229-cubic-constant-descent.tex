@@ -1,0 +1,195 @@
+\clearpage
+\section{A cubic constant extension for the degree-1229 Seroussi descent}
+\label{sec:1229-cubic-constant-descent}
+In the binary $q=256$ model of Section~\ref{sec:1229-frobenius-models},
+put $k=\mathbb F_{q^3}$, $H=\mathbb F_{2^{1229}}$ and write
+\[
+ x=R(x^q),\qquad R(T)=h_0(T)/h_1(T)
+       =(T^6+T^5+T^2+T+1)/T^2.
+\]
+Use the elements $U_c=N_{Hk/H}(x+c)$ for $c\in k$. They agree on
+binary Frobenius orbits of the constants, so the factor base has
+$\sum_{i=0}^{23}2^{\gcd(i,24)}/24=699{,}252$ labels.
+A root of Seroussi's pentanomial with interior exponents $(2,6,15)$
+gives seven actual quadratic inputs whose logarithms reduce entirely
+to this base in one ordinary pencil. Combining ordinary pencils reduces
+four further inputs. There are $839{,}323$ explicit relations on the base.
+After normalizing the column for $U_0=x^{24}$, a matching covers
+all $699{,}251$ remaining columns. The numerical rank modulo $C$
+and the discrete logarithm of the pentanomial root remain open.
+
+\paragraph{All ordinary pencils for 106 actual quadratic inputs.}
+Let $r$ be the archived Seroussi root in the power basis of $x$.
+Factor the least-degree binary representatives of $r^{2^j}$ for
+$0\leq j<1229$, retaining precisely the distinct irreducibles of
+relative degree two over $k$. Their binary degrees are $16$ or $48$.
+For a root $t$ of one of these polynomials put $v=R(t)$ and take
+$\sigma:z\mapsto z^q$. A source subline has the equation
+$z^q=H(z)$ for a projectivity $H=(\begin{smallmatrix}a&b\\c&d\end{smallmatrix})$
+over $k$, unique up to a scalar matrix representative. It cuts out a
+projective $\mathbb F_q$-subline exactly when
+$H^{\sigma^2}H^\sigma H=1$ in $\mathrm{PGL}_2(k)$.
+Indeed any such subline is a projective image of $\mathbb P^1(\mathbb F_q)$.
+Conversely one may normalize the scalar norm of a matrix representative
+using the surjectivity of $N_{k/\mathbb F_q}$, then apply matrix
+Hilbert 90. The compact numerator is
+\[
+                 (cT+a)h_0(T)+(dT+b)h_1(T).
+\]
+To contain $t$, the matrix must satisfy $av+b+ctv+dt=0$.
+Taking the two coefficients in the basis $(1,t)$ over $k$ gives
+two linear equations and a projective line of matrices
+$L=\langle A,B\rangle$ for every one of the 106 inputs.
+
+For an affine parameter $z$ write $H=A+zB$. The scalar norm condition
+implies $\operatorname{adj}(H)\operatorname{adj}(H^\sigma)\in L^{\sigma^2}$
+projectively. The two linear equations for this last line give two
+forms of bidegree at most $(1,1)$ in $z,z^q$. Eliminating the second
+coordinate gives a polynomial of degree at most two in $z$. All 106
+resultants are nonzero. Test all its roots in $k$ and the point at
+infinity, discarding singular matrices and testing the scalar norm
+directly. This is a complete calculation for these inputs.
+The counts by number of distinct pencils and number with split
+residual cofactor are
+\[
+\begin{array}{c|rrrr}
+ (\#\text{pencils},\#\text{split})&(0,0)&(1,0)&(2,0)&(2,1)\\\hline
+ \deg_{\mathbb F_2}=16&46&0&28&6\\
+ \deg_{\mathbb F_2}=48&13&1&11&1
+\end{array}
+\]
+For example the binary factor $P=\mathtt{11ccadf5e544b}$ occurs at
+$j=512$. One pencil reduces it to 262 distinct labels. For each
+success, if $A_0(x)$ is the product of the norms of the finite source
+roots' linear factors and $B_0(x)$ the analogous residual product,
+then direct multiplication in $H$ gives
+\[
+       \bigl(P(x)^{48/\deg P}B_0(x)\bigr)^{256}
+                       =h_1(x)^{24\cdot256}A_0(x).
+\]
+Five degree-16 successes use 90 labels each and the sixth uses 91.
+For the entire Seroussi representative, the maximum degree contributed
+by factors of binary degree dividing 48, including multiplicity, is
+93, attained at $j=224$ in degree 1228. For the product pentanomial
+$(27,50,77)$ the analogous maximum is 89 at $j=24$, also in degree
+1228. No full representative in either unshifted orbit has all its
+factor degrees dividing 48.
+
+\paragraph{Combining compact quadratic factors.}
+A projectivity over $\mathbb F_q$ of order three has a unique matrix
+representative with trace and determinant one. Indeed its eigenvalue
+ratio is a primitive cube root and hence
+$\operatorname{tr}(H)^2=\det(H)$. Conversely such a matrix satisfies
+$H^2+H+I=0$. Writing $d=a+1$, enumerate $bc=a^2+a+1$.
+This gives $65{,}792$ matrices, or $8{,}264$ binary Frobenius orbits.
+Since $H^3=I$, every projective source point lies in $k$.
+
+Keep every compact numerator with at least one irreducible quadratic
+over $\mathbb F_q$ and no factor of degree greater than three over
+that field. The linear and cubic factors split over $k$. Each remaining
+quadratic has a binary root of degree 16, since $d/\gcd(d,8)=2$ has
+only the solution $d=16$. Its coefficient norm to $\mathbb F_2$ is
+therefore one irreducible of degree 16. These $1{,}409$ rows individually
+reduce 699 distinct degree-16 labels to the linear base. Repeatedly
+substituting all but one of the remaining quadratic labels reduces
+911 distinct labels in total. Each pivot multiplicity is at most three
+and is a unit modulo $2^{1229}-1$. The four additional masks from the
+actual Seroussi input list are $\mathtt{150eb},\mathtt{1c889},
+\mathtt{1df45},\mathtt{1fdb3}$, first occurring at conjugate indices
+$1207,93,135,464$ respectively. The verifier also checks the complete
+field identities supporting these four substitutions.
+
+\paragraph{Generating the relations through a prescribed compact root.}
+For $t_1\in k$ put $u_1=t_1^{q^2}$ and $v_1=R(t_1)$, with
+$u_1\ne v_1$. Choose $y_0$ of binary degree 24 and set
+\[
+ B(z)=\frac{z+u_1}{z+v_1},\qquad
+ Y(z)=\frac{z+y_0}{z+y_0^q}.
+\]
+A subline $M^{-1}(\mathbb P^1(\mathbb F_q))$ contains $t_1$ on its
+compact side when $M(u_1)^q=M(v_1)$. These two images differ, so
+$M(u_1)\in k\setminus\mathbb F_q$. The group
+$\mathrm{PGL}_2(\mathbb F_q)$ acts simply transitively on that set because
+a nonidentity element fixes points of degree at most two and the two
+sets have the same size $q^3-q$. Postcomposing by this group uniquely
+normalizes $M(u_1)=y_0$. The normalized projectivities are therefore
+precisely $M=Y^{-1}\circ(\lambda B)$ with $\lambda\in k^\times$.
+
+For a second finite root set $u=t^{q^2}$ and $v=R(t)$. On the open
+set where $u,v$ are distinct and avoid $u_1,v_1$, tabulate the pairs
+\[
+       s=Y(y^q)/Y(y),\qquad w=Y(y)
+\]
+once, over $y\in k$ with finite nonzero ratios and $y^q\ne y$.
+The condition for this additional root is $s=B(v)/B(u)$, and every
+lookup gives $\lambda=w/B(u)$. Incrementing the corresponding
+counter enumerates the incidences for all $q^3-1$ parameters.
+Six distinct additional finite roots prove that the compact numerator
+has degree seven and splits. It is nonzero since an identity of
+rational maps would equate the degree-six $R$ with a projectivity.
+Omitting the exceptional points can only decrease the count. When
+$t=1$, one has $u=v=1$, so the extra parameters for this point are
+precisely $\lambda=Y(s)/B(1)$ for $s\in\mathbb P^1(\mathbb F_q)$.
+
+Use the polynomial-basis encoding with modulus $\mathtt{100001b}$
+and $y_0$ of mask 2. For $t_1=12345,12346,12347$, the ordinary
+six-additional-root counts are $23{,}514,23{,}078,23{,}373$.
+The 36 consecutive anchors starting at 12345 supply $839{,}320$
+rows. At the first two anchors, including $t=1$ with five ordinary
+additional roots contributes one and two more. A row has coefficient
+$+1$ for each finite source point, $-256$ for each of its seven
+compact roots, and $+512$ at the denominator label $0$. After collecting
+binary orbits and omitting that normalization column, there are
+$221{,}539{,}646$ nonzero entries. Every column occurs in at least
+three rows. Every nonzero coefficient has absolute value at most $7q+257$,
+below the smallest prime divisor of $C$. A greedy matching with distinct rows covers all the
+columns, giving full structural rank.
+
+The companion \nolinkurl{scripts/check_1229_cubic_constant_descent.py}
+independently factors the seven successful pencils and checks their
+unprojected field identities. Its C++17 backend replays the parameter
+scans. With \texttt{--backend}, the Python checker also reconstructs
+48 sampled projectivities and verifies their complete field identities.
+With \texttt{--matrix-dir} it regenerates every row and checks the matching.
+
+\paragraph{The quadratic constant field leaves every individual logarithm free.}
+Take $k_2=\mathbb F_{q^2}$ in the same $q=256$ model, write
+$\bar b=b^q$, and set $V_s=N_{Hk_2/H}(x+s)$.
+The constants give $4116$ binary Frobenius orbits. The ordinary projective
+sublines and the horizontal substitutions $R(T)+s$ give exactly $614$
+fully split orbit relations. Even after fixing the logarithm of $V_0=x^{16}$,
+every other individual logarithm can take every value modulo $2^{1229}-1$
+in this system.
+
+Indeed, write an ordinary source as
+$cT^{q+1}+\bar bT^q+bT+d$, with $c,d\in\mathbb F_q$ and $b\in k_2$.
+For $c=1$ require $d\ne b\bar b$. For $c=0$ normalize the nonzero $b$
+up to $\mathbb F_q^\times$, scaling $d$ with it. Its compact polynomial
+is $(cT+b)h_0+(\bar bT+d)h_1$. Each nonpole $t\in k_2$ supplies a
+root precisely at $d=ctR(t)+bR(t)+\bar b t$. The checker includes the
+pole and counts root multiplicities. Seven of $4132$ affine-line orbits
+and $596$ of $1{,}048{,}594$ genuine-circle orbits have split compact
+polynomial. For the horizontal substitutions a further eleven orbits
+have all six preimages in $k_2$. Each row counts its finite source
+points with coefficient $+1$, the compact roots with coefficient $-q$
+including multiplicity, and $V_0$ with coefficient $2q$ from $h_1=T^2$.
+
+The $614$ rows admit two disjoint sets of $614$ columns, both avoiding
+$V_0$, whose integer determinants have $2872$ and $2766$ bits in absolute
+value. Both are coprime to $2^{1229}-1$. Thus the rank is $614$ over
+every prime divisor of $2^{1229}-1$, or $615$ with the normalization
+row. Given a non-anchor column, prescribe it arbitrarily and solve on
+the disjoint invertible block that avoids it. Nonsplit rows cannot remove
+this freedom. Distinct Hermitian projectivities have at most two graph
+intersections and the switch $(u,v)\mapsto(v^q,u^q)$ permutes them.
+Its square fixes them individually, putting both coordinates in $k_2$.
+Thus each compact root $t\notin k_2$ is private to its subline up to
+conjugacy. A horizontal incidence $R(t)\in k_2$ likewise excludes a
+subline incidence there, since a projectivity over $k_2$ preserves
+$\mathbb P^1(k_2)$. A private factor has coefficient $-q$ times a
+positive multiplicity at most $16\cdot7$. Each prime divisor of
+$2^{1229}-1$ is $1\bmod 1229$, so this coefficient is a unit. It can absorb any prescribed values on the split base.
+The column lists and exact determinants are in
+\nolinkurl{data/degree-1229-quadratic-base-minors.json}.
+\nolinkurl{scripts/check_1229_quadratic_base_rank.py} reconstructs the
+rows and checks both determinants over the integers.

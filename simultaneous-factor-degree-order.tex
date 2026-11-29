@@ -1,0 +1,185 @@
+\section{One factor with superlinear order and degree quadratic in the logarithm}
+\label{sec:simultaneous-factor-degree-order}
+\begin{theorem}\label{thm:simultaneous-factor-degree-order}
+Fix \(1<s<6/5\). In every sufficiently large degree \(n\) there
+are \(\gg_s n^{s/2}\) squarefree binary pentanomials of exponent
+gcd one sharing an irreducible factor of degree
+\(uv\asymp_s(\log n)^2\) whose roots have exact order
+\((2^u-1)(2^v-1)>n^s\). Here \(u,v\) are distinct primes, and the
+factor and pentanomials can be found by finite search.
+\end{theorem}
+\begin{proof}
+Fix \(s<t<6/5\) and choose \(\theta>0\) so small that
+\(3(1-2\theta)>5t/2\). Write \(D=\log_2 n\). By the prime
+number theorem choose a prime \(v\) between \(sD\) and \(tD\)
+and \(K=\lceil8/\theta\rceil\) distinct primes \(u_i\) between
+\(\theta D\) and \(2\theta D\). The integers \(2^{u_i}-1\)
+are pairwise coprime. As
+\(\prod_i\gcd(n,2^{u_i}-1)\mid n\), at least one \(u=u_i\)
+has \(g=\gcd(n,2^u-1)\le n^{1/K}\le 2^{u/4}\).
+Put \(P=2^u-1\), \(q=2^v\), and \(h=P/g\).
+
+We first choose a primitive \(\alpha\in\mathbb F_{2^u}\) such
+that \(1+\alpha^n\) is primitive as well. The \(n\)-th powers
+of the generators of a cyclic group of order \(P\) run over the
+generators of its subgroup of order \(h\), since reduction of
+units modulo \(P\) onto units modulo \(h\) is surjective.
+Here \(n/g\) is a unit modulo \(h\). It therefore suffices to
+find a generator \(y\) of the order-\(h\) subgroup with \(1+y\)
+primitive.
+
+For any nonprincipal multiplicative character \(\chi\) of
+\(\mathbb F_{2^u}\), extended by zero, and any subgroup \(H\),
+\[
+  \left|\sum_{y\in H}\chi(1+y)\right|\le 2^{u/2}.
+\]
+Expand the subgroup indicator as the average of the characters
+trivial on \(H\) and apply the two-character Jacobi bound.
+M\"obius inversion over divisors of \(h\) bounds the corresponding
+sum over exact-order-\(h\) elements by \(2^{\omega(h)}2^{u/2}\).
+The primitive-element character formula now counts the required
+\(y\) as
+\[
+ \frac{\varphi(P)}{P}
+ \left(\varphi(h)+O\left(2^{\omega(h)+\omega(P)}2^{u/2}\right)\right).
+\]
+The principal term is exact since \(h>1\). This is positive
+for large \(n\) since \(h\gg 2^{3u/4}\),
+\(\varphi(h)=h^{1-o(1)}\), and \(2^{\omega(P)}=P^{o(1)}\).
+Write \(1+\alpha^n=\alpha^r\), with \(\gcd(r,P)=1\).
+
+Choose any primitive \(\beta\in\mathbb F_q\), and put \(w=\beta^n\).
+Here \(w\ne1\) since \(q-1>n\) for large \(n\). Seek interior
+taps \(a,b,c\) satisfying
+\[
+  a\equiv0,\quad b\equiv n,\quad c\equiv r\pmod P,
+  \qquad \beta^a=1+\beta^c,\quad \beta^b=w+\beta^c .
+\]
+These give a root \(x=\alpha\beta\) of
+\(1+X^a+X^b+X^c+X^n\). Indeed the sums at \(x\) of the terms
+indexed by \((0,a)\) and \((n,b)\) are respectively
+\(\beta^c\) and \(\alpha^n\beta^c\), and the remaining term
+is \((1+\alpha^n)\beta^c\). The three prescribed residues are
+distinct because \(1,\alpha^n,1+\alpha^n\) are distinct.
+
+For even \(n\), take \(a\) odd and \(b,c\) even; for odd \(n\),
+take all three odd. This gives a monomial derivative in the first
+case and \(f+Xf'=1\) in the second. To impose the exponent gcd
+condition sum with weights \(\mu(j)\) over odd \(j\mid n\) dividing
+all three taps. Only \(j\) coprime to \(P\) contribute since
+\(\gcd(r,P)=1\). Each of the resulting three exponent sets
+is an arithmetic progression of step \(2Pj\) with length
+\(H/j+O(1)\), where \(H=n/(2P)\). Its powers of \(\beta\)
+are distinct, since all tap exponents lie between zero and \(n<q-1\).
+
+For three such power sets of lengths \(h_a,h_b,h_c\), count
+\(z,1+z,w+z\) in the sets corresponding respectively to
+\(c,a,b\). As in Theorem~\ref{thm:jacobi-primitive-factor},
+the multiplicative-character expansion of each indicator has
+coefficient absolute sum \(O(\log q)\) by the geometric-series
+bound. Three principal characters give
+\((q-3)h_ah_bh_c/(q-1)^3\). For any other triple, write its
+characters as powers of a fixed generator. Since \(0,1,w\) are
+distinct, a nonzero character exponent gives a root multiplicity
+not divisible by \(q-1\) in the resulting product of linear
+polynomials. The multiplicative
+\href{https://math.ucr.edu/~mcc/paper/DubProc.pdf}{Weil bound,
+Theorem~1.5} thus gives \(O(\sqrt q)\), allowing for omitted
+zeros at principal characters. The error per divisor is
+\(O(\sqrt q\log^3 q)\).
+
+After summation the main term is asymptotic to
+\[
+ \frac{H^3}{q^2}
+ \prod_{\substack{p\mid n,\ p>2\\p\nmid P}}(1-p^{-3})
+ \gg H^3/q^2.
+\]
+Rounding the three lengths and summing the character errors costs
+\[
+ O\left((H^2+\tau(n))/q^2+\tau(n)\sqrt q\log^3 q\right).
+\]
+Since \(H\gg n^{1-2\theta}\)
+and \(q\le n^t\), this is smaller than the main term, which is
+\(\gg n^{3(1-2\theta)-2t}\gg n^{s/2}\). The distinct prescribed
+residues identify the labeled taps in each support. Finally the component orders \(2^u-1\)
+and \(2^v-1\) are coprime, so \(x\) has their product order.
+The order of 2 modulo this product is \(\operatorname{lcm}(u,v)=uv\),
+which proves the factor-degree assertion.
+\end{proof}
+
+For example, \(1+X^{27}+X^{45}+X^{93}+X^{151}\) has a factor of
+degree \(35=5\cdot7\) and exact root order \(31\cdot127=3937\).
+Its coefficient bit mask is \(\mathtt{e4856a3bd}\) in hexadecimal,
+with bit zero the constant coefficient. Polynomial division shows
+it divides the displayed pentanomial and \(X^{3937}+1\); reduction
+of \(X^{31}+1\) and \(X^{127}+1\) gives units modulo the factor.
+Every root therefore has order 3937 and degree 35, proving irreducibility.
+
+\begin{corollary}\label{cor:simultaneous-distinct-factors}
+Fix \(1<s<3/2\) and \(0<\eta<1-2s/3\). In every sufficiently
+large degree \(n\), a squarefree pentanomial of exponent gcd one
+has both an irreducible factor of degree at least \(n^{\eta-o(1)}\)
+and a distinct primitive factor of order greater than \(n^s\).
+\end{corollary}
+\begin{proof}
+Use the primitive-divisor construction in the proof of
+Theorem~\ref{thm:large-factor-every-degree} to choose a prime
+\(p\nmid 3n\) of binary order \(j=O(\log n/\log\log n)\).
+In particular \(p\) and \(p^{v_p(2^j-1)}\) are \(n^{o(1)}\).
+Choose the largest power \(k\) of \(p\) with \(3k\le n^\eta\).
+Then \(k=n^{\eta-o(1)}\) and the same lifting formula gives
+\(\ord_{3k}(2)\ge n^{\eta-o(1)}\). Prescribe
+\[
+          a\equiv n,\qquad b\equiv4k,\qquad c\equiv2k\pmod{3k}.
+\]
+Every primitive \(3k\)-th root annihilates the resulting
+\(1+X^a+X^b+X^c+X^n\). These residues are distinct since
+\(\gcd(n,k)=1\) and \(k>1\).
+
+Choose a primitive \(y\in\mathbb F_q\) with
+\(n^s<q-1\le3n^s\) and impose the same parity conditions as above.
+Apply the three-variable Jacobi count in
+Theorem~\ref{thm:jacobi-primitive-factor} to \(y^a+y^b+y^c=1+y^n\).
+In the exponent-gcd sieve a common odd divisor of \(n,3k\) can
+only be three, which cannot divide \(b\). For odd \(i\mid n\)
+coprime to \(3k\), the three progressions have step \(6ki\)
+and length \(n/(6ki)+O(1)\). The positive main term after the
+sieve has size \(\asymp (n/k)^3/q\). The errors are
+\(O(\tau(n)q\log^3 q+((n/k)^2+\tau(n))/q)\), which are smaller
+since \(3(1-\eta)>2s\). The primitive factor has degree \(\log_2 q\),
+so the two factors are distinct for large \(n\).
+\end{proof}
+
+\begin{corollary}\label{cor:near-degree-high-order-lifts}
+For any fixed \(A>0\) and \(0<\delta<1\), infinitely many
+degrees \(N\) have an explicit squarefree pentanomial with an
+irreducible factor of degree
+\[
+            \ge N\exp\bigl(-O((\log N)^\delta)\bigr)
+\]
+whose roots have order greater than \(\exp((\log N)^A)\).
+This construction allows a common divisor of the support exponents.
+\end{corollary}
+\begin{proof}
+In the primitive-factor construction of
+Theorem~\ref{thm:sparse-superpolynomial-orders}, take a seed
+pentanomial of degree \(m=q^a-1\), where \(q=2^t\), with a
+root \(\beta\) primitive in \(\mathbb F_{2^d}\) and \(t\mid d\).
+Write \(R=2^d-1\). By that theorem we may take \(m\to\infty\)
+with \(\log R>(\log m)^{A/\delta+1}\). Let \(p\) be any prime
+dividing \(q-1\); here \(q>2\), \(p\mid R\), and \(p\le m\).
+Take the least \(p\)-power \(L\) with
+\(\log L\ge(\log m)^{1/\delta}\), and substitute \(X^L\) for
+\(X\) in the seed. This preserves its five terms and squarefreeness,
+since \(L\) is odd and its roots are nonzero.
+
+Every preimage \(z\) of \(\beta\) under the \(L\)-th power map
+has order \(LR\), because its \(L\)-th power has order \(R\)
+divisible by \(p\). If \(LR\mid 2^h-1\), then \(d\mid h\);
+writing \(h=di\) gives
+\(v_p(2^{di}-1)=v_p(R)+v_p(i)\). Consequently \(z\) has exact
+degree \(Ld\). The new degree \(N=mL\) satisfies
+\(\log N=(\log m)^{1/\delta}+O(\log m)\) by the choice of \(L\).
+The factor degree is at least \(L=N/m\), and the order is at least
+\(R\), giving both bounds on the same root.
+\end{proof}

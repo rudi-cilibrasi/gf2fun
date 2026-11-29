@@ -1,0 +1,61 @@
+{
+  "companion": {
+    "a": [
+      "0x5fccac235b447ad11ff84fc1a",
+      "0xa06acb53d9314ab0d8f73377a",
+      "0x19b4430794f8567214651fa21"
+    ],
+    "b": [
+      "0x2a389ae0f43512379be316f45",
+      "0x0",
+      "0x1"
+    ],
+    "compact_degrees": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      3
+    ],
+    "halving_indices": [
+      407
+    ],
+    "final_degrees": {
+      "1": 2,
+      "100": 3082,
+      "300": 1
+    },
+    "signed_sha256": "212ad1504be2dc6c39e9af377111945b2fc47e8cc905a0c8c48d52d2dd97ee21"
+  },
+  "complete": {
+    "a": [
+      "0xe2572ef503c5a0049bc813ed3",
+      "0xe04677ac0a888e6bb0db8b2c4",
+      "0x8627e1090f99e8003cc9bedd"
+    ],
+    "b": [
+      "0x858430d8cb023a0c7aef94d6a",
+      "0x0",
+      "0x1"
+    ],
+    "compact_degrees": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "halving_indices": [
+      2,
+      77,
+      103
+    ],
+    "final_degrees": {
+      "1": 2,
+      "100": 5139
+    },
+    "signed_sha256": "517efab89ee4b1e186f03c1bfbc8bbd926ebbd4828fd60961eaa78cab187fd50"
+  }
+}

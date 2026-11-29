@@ -1,0 +1,69 @@
+\subsection{The minimum projective weight in degree 4112}
+\label{sec:projective-eleven-terms}
+\begin{theorem}\label{thm:projective-eleven-terms}
+Let \(d=2^s\) with \(s\ge3\), let \(Q>d\) be a power of two, and
+put \(k=\mathbb F_{2^d}\). Suppose \(z\) has binary degree
+\(d(Q+1)\) and \(z^Q\) is a fractional linear function of \(z\)
+over \(k\). If its binary minimal polynomial has at most nine
+terms, then \(z^{Q+1}\in k^\times\). In particular the minimum
+weight of a primitive polynomial in the projective Frobenius model
+of Theorem~\ref{thm:projective-4112} is eleven.
+\end{theorem}
+\begin{proof}
+As in Theorem~\ref{thm:projective-five-obstruction}, write the
+relative equation as \(g(U,V)=UV+bU+cV+e\), with \(e\ne0\).
+The binary minimal polynomial has the weight of the product of its
+\(d\) coefficient conjugates in \(U,V\), since \(i+Qj\) distinguishes
+all resulting monomials \(U^iV^j\).
+
+Suppose the support of \(g\) is a triangle or a square, and orient
+its boundary cyclically. For each edge let \(w\) be the ratio of
+its terminal coefficient to its initial coefficient. The edge
+polynomial in the product of conjugates is, up to a monomial,
+\(J_w(T)^{d/\deg J_w}\), possibly reversed, where \(J_w\) is the
+binary minimal polynomial of \(w\). The exponent is a power of two.
+The open edge therefore contributes exactly
+\(\operatorname{wt}(J_w)-2\) terms. It contributes zero precisely
+for \(w=1\), since every irreducible binary polynomial of degree
+greater than one has odd weight.
+
+At least two of the edge ratios have degree \(d\). Indeed the
+ratios multiply to one, so if at most one lay outside
+\(\mathbb F_{2^{d/2}}\), they would all lie in that subfield.
+The leading coefficient of \(UV\) is one, so all coefficients
+would then lie there, forcing \(z\) to have binary degree at most
+\((d/2)(Q+1)\). Each full-degree ratio contributes at least three
+open-edge terms, since \(8\mid d\) and
+\href{https://msp.org/pjm/1962/12-3/pjm-v12-n3-p27-p.pdf}{Swan's
+trinomial theorem} excludes irreducible degree-\(d\) trinomials.
+A square already gives at least ten terms including its four vertices.
+
+For a triangle of weight at most nine, the remaining edge must thus
+have ratio one. Divide by the monomial at the opposite vertex and
+by the common coefficient of the two equal-coefficient terms.
+The result is \(U'+V'+w\) with independent Laurent monomials
+\(U',V'\) and \(w\) of degree \(d\). Writing \(J=J_w\), the
+weight of its norm is
+\[
+  \operatorname{wt}\bigl(J(U'+V')\bigr)
+     =\sum_{j\in\operatorname{supp}J}2^{\operatorname{popcount}(j)} .
+\]
+Indeed, monomials from distinct total degrees are distinct, and
+the binary expansion of \(j\) gives the number from degree \(j\).
+The constant and leading terms contribute three in total.
+There are at least three interior terms by Swan, and each contributes
+at least two. Under the weight bound there must be exactly three,
+each with exponent a power of two. Therefore \(J(w)=0\) expresses
+\(w^{2^s}\) as the sum of one and earlier binary Frobenius powers
+of \(w\). The binary span of \(1,w,w^2,\ldots,w^{2^{s-1}}\)
+is squaring-stable and has dimension at most \(s+1\).
+On this span squaring \(\sigma\) satisfies
+\((\sigma+1)^d=\sigma^d+1=0\), so its nilpotent part \(\sigma+1\)
+has index at most \(s+1\le d/2\). Thus \(\sigma^{d/2}w=w\),
+contradicting the degree of \(w\).
+
+The remaining shape \(g=UV+e\) gives \(z^{Q+1}=e\).
+Its order divides \((Q+1)(2^d-1)\), strictly below the full order.
+Since an irreducible polynomial here has odd weight,
+Theorem~\ref{thm:projective-4112} attains the bound for \(d=16,Q=256\).
+\end{proof}

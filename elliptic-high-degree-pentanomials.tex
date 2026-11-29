@@ -1,0 +1,212 @@
+\section{Eight irreducible pentanomials of large individual order}
+\label{sec:elliptic-high-degrees}
+The four exponents below occur in the list of primes of the form
+\(4^k+3\) in \href{https://oeis.org/A089437}{OEIS A089437}.
+We verify the additional order condition on 2 and apply the
+elliptic construction in Theorem~\ref{thm:elliptic-pentanomial-order}
+and the fifth-power formulas of Section~\ref{sec:trinomial-decimations}.
+\begin{theorem}
+For \(k=114,195,392,555\), put \(n=4^k+2\) and \(m=n/3\).
+The following two binary pentanomials, of degrees \(n\) and \(m\)
+respectively, are irreducible:
+\[
+ F=X^n+X^{n-2}+X^3+X+1,\qquad
+ G=\begin{cases}
+ X^m+X^{4u+1}+X^{u+1}+X+1,&m=5u+1,\\
+ X^m+X^{(2m+1)/5}+X^{(m+3)/5}+X+1,&m\equiv2\pmod5 .
+ \end{cases}
+\]
+For every root of the indicated polynomial the table gives an
+integer \(e\) such that its individual multiplicative order is
+greater than \(2^{2^e}\).
+\[
+\begin{array}{c|rrrr}
+ k&114&195&392&555\\\hline
+ F&112&193&390&553\\
+ G&111&192&389&552
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+The complete prime factorizations of \(n\) are in
+\nolinkurl{data/elliptic-high-degree-factors.json}. For each
+\(p=n+1\) the verifier proves primality of every listed factor,
+multiplies them back, and checks
+\(2^n\equiv1\pmod p\) and
+\(\gcd(2^{n/\ell}-1,p)=1\) for every prime \(\ell\mid n\).
+Lucas's criterion proves that \(p\) is prime and that the order of
+2 modulo \(p\) is exactly \(n\). Thus \(F\) is irreducible by
+Theorem~\ref{thm:elliptic-pentanomial-order}. If \(U\) is the
+untranslated coordinate there, \(U+1\) is a root of \(F\) and
+\(A=U^3\) has minimal polynomial \(T=X^m+X+1\).
+In particular \(A\) has degree \(m\); this also follows from
+\([\mathbb F_2(U):\mathbb F_2]=3m\) and \(U^3=A\).
+
+Here \(m\equiv2\pmod4\). Thus fifth powering is an automorphism of
+\(\mathbb F_{2^m}^\times\), and \(A^5\) has both the degree and
+the multiplicative order of \(A\). If \(m=5u+1\), raising
+\(A(1+A^{5u})=1\) to the fifth power gives the first formula
+for \(G\). Otherwise \(m\equiv2\pmod5\), since \(4^k\equiv\pm1\pmod5\).
+Substituting \(D=B+1\) gives the binary identity
+\[
+              1+B^5+D^5+B^3D+BD^2=0.
+\]
+Take \(B=A\) and \(D=A^m\) to obtain the other formula. Each
+displayed \(G\) has five distinct terms and is of degree \(m\),
+so is the minimal polynomial of \(A^5\).
+
+For a useful bound with no enumeration over a large disk, let
+\(L\) be a positive integer with \(L^4<n\). Among the
+\(L(L-1)/2\) pairs \(1\le b<a\le L\), at most
+\(L^2/6+L/2\) have \(3\mid a+b\): count all pairs in the
+square by fixing the first entry, then divide by two.
+After removing these pairs a common prime divisor must be different
+from three, so the number lost to common divisors is at most
+\[
+ \frac{L^2}{2}\left(\frac14+\sum_{j\ge2}\frac{1}{(2j+1)^2}\right)
+ <\frac{3L^2}{16}.
+\]
+The strict inequality uses
+\((2j+1)^{-2}<(2j)^{-1}(2j+2)^{-1}\) and telescoping.
+At least \(B=\lfloor7L^2/48-L\rfloor\) eligible pairs remain.
+The sum of their Eisenstein norms is at most \(L^2\binom L2<n/2\).
+Taking multiplicities one in
+Theorem~\ref{thm:elliptic-pentanomial-order} shows
+\(\operatorname{ord}(U+1)\ge5^B/n\).
+
+For the unshifted coordinate, use just the function
+\(x(([a]+[b]\rho)Q)\) for each pair in the proof of that theorem.
+They are a subset of the multiplicatively independent functions
+there, and at its point \(P\) each value is a conjugate of \(U\).
+The binary choices of whether to include each function have a
+common denominator and numerator degrees below \(n/2\). They give
+at least \(2^B\) distinct elements of \(\langle U\rangle\).
+Since \(A^5=U^{15}\), its order is at least \(2^B/15\).
+For the table take \(L=2^{\lfloor k/2\rfloor}\) if \(k\) is even
+and \(L=11\cdot2^{\lfloor k/2\rfloor-3}\) if \(k\) is odd.
+The integer comparisons and the Lucas proofs are reproduced by
+\nolinkurl{scripts/check_elliptic_high_degrees.py}.
+\end{proof}
+
+The roots of all four \(G\) also carry the full power of three
+in \(2^m-1\). Indeed \([\mathbb F_2(U):\mathbb F_2(A)]=3\),
+so \(X^3-A\) is irreducible over \(\mathbb F_{2^m}\) and
+\(A\) is a noncube there. The same holds for \(A^5\).
+For \(k=392\) this gives the full factor \(81\), while
+Theorem~\ref{thm:elliptic-cubic-norm} shows that \(F\) is imprimitive.
+
+\subsection{Individual orders when the torsion group is composite}
+\label{sec:elliptic-composite-orders}
+Keep \(k\ge2\), \(M=4^k+3\), \(m=(M-1)/3\), and the
+polynomials \(T=X^m+X+1\) and \(G\) above. The torsion orbits of
+Fu--Li--Zuo also yield an individual-order estimate on each
+irreducible factor of \(T\), without a primality hypothesis on \(M\).
+We use the coset argument of
+\href{https://web.ma.utexas.edu/users/voloch/Preprints/ellfinprep.pdf}
+{Voloch, Sections 3--4}, with the Eisenstein endomorphisms of
+Theorem~\ref{thm:elliptic-pentanomial-order}.
+
+\begin{theorem}\label{thm:elliptic-composite-orders}
+Fix \(e>1\) dividing \(M\) and in \((\mathbb Z/e\mathbb Z)^\times\) put
+\[
+ c=\frac{(-2)^k-1}{2},\qquad V=\langle -1,c\rangle,\qquad
+ d=2\min\{h>0:2^h\in V\},\qquad \nu=\varphi(e)/(3d).
+\]
+The points of exact order \(e\) in the two cyclic elliptic kernels
+give \(\nu\) irreducible factors of \(T\), all of degree \(d\).
+Given \(L\ge1\), let \(S\) count the pairs \(1\le b<a\le L\) with
+\(\gcd(a,b)=1\), \(3\nmid a+b\) and \(\gcd(a+bc,e)=1\), and put
+\[
+ B=\min\left(\left\lceil\frac{S}{\nu}\right\rceil,
+             \left\lfloor\frac{d/2-1}{L^2}\right\rfloor\right).
+\]
+Each root \(A\) of every such factor has \(\ord(A)\ge2^B\).
+Its fifth power is a root of \(G\) and has order at least \(2^B/5\).
+An explicit lower bound for \(S\) is
+\[
+ S\ \ge\ \frac{7L^2}{48}-L-
+          \sum_{\substack{\ell\mid e\\\ell\ {\rm prime}}}
+             \left(\frac{L^2}{\ell}+L\right).
+\]
+\end{theorem}
+\begin{proof}
+Choose a point \(P\) of order \(e\) in
+\(K=\ker([(-2)^k]-\phi)\) from
+Theorem~\ref{thm:elliptic-pentanomial-order}.
+The action of \(\rho\) on \(K[e]\) is \([c]\) because
+\(\phi=[1]+[2]\rho\). At every prime dividing \(e\) one has
+\(c^2+c+1=0\) and \(c\ne1\), since \(3\nmid M\). Thus
+\(|V|=6\). In either kernel the points with the same \(x^3\)
+coordinate are precisely the orbits under sign and \(\rho\).
+Frobenius exchanges the two kernels, and its square acts as
+\([-2]\). The kernels meet only at the identity and are each
+preserved by sign and \(\rho\). Hence \(x(P)^3\) has binary
+degree \(d\), the two kernels giving altogether \(\varphi(e)/3\)
+such coordinates. The other kernel is the Frobenius image of the
+first, so it suffices to prove the order estimate on the first.
+
+The subgroup \(H=\langle2,V\rangle\) has index \(\nu\).
+Some coset \(tH\) contains the unit scalars \(a+bc\) of at least
+\(\lceil S/\nu\rceil\) pairs, counted with multiplicity.
+Evaluate the corresponding endomorphisms \(\alpha=[a]+[b]\rho\)
+at \(P'=[t^{-1}]P\). Each \(x(\alpha P')^3\) is an even
+Frobenius conjugate of \(A=x(P)^3\), and lies in \(\langle A\rangle\).
+
+As rational functions on the \(X=x(Q)\) line,
+\(x(\alpha Q)^3\) is invariant under \(X\mapsto\omega X\),
+since \(\alpha\) commutes with \(\rho\). It is therefore a
+rational function over \(\mathbb F_4\) in \(Y=X^3\) of
+degree \(N_{a,b}=a^2-ab+b^2\): on the \(X\) line its degree is
+\(3N_{a,b}\). These functions are multiplicatively independent by
+the kernel and valuation argument in
+Theorem~\ref{thm:elliptic-pentanomial-order}, which uses only the
+pair conditions for independence. Choose \(B\) of the pairs.
+All \(2^B\) squarefree products have a common denominator
+nonzero at \(x(P')^3\). Their distinct cleared numerators have
+degree at most \(BL^2<d/2\). The evaluating coordinate has
+degree \(d/2\) over \(\mathbb F_4\), so all the products remain
+distinct. The formula for \(G\) follows from \(A^m=A+1\) as
+above. Finally, each prime \(\ell\mid e\) excludes at most
+\(L(L/\ell+1)\) pairs by fixing \(b\) and counting one residue
+class of \(a\).
+\end{proof}
+
+\begin{corollary}\label{cor:elliptic-105-orbits}
+For \(k=105\) write \(4^{105}+3=pq\) with \(p=149324945743<q\).
+The pentanomial \(G\) of degree \(m=(4^{105}+2)/3\) has exactly
+three irreducible factors. Their degrees are
+\((p-1)/3,(q-1)/3\), and \(d=(p-1)(q-1)/3\).
+The largest has \(d>(1-10^{-11})m\), and every root of this
+factor has order greater than \(2^{2^{102}}\).
+\end{corollary}
+\begin{proof}
+The factors of \(p-1,q-1\) are in
+\nolinkurl{data/elliptic-orbit-105.json}.
+The verifier proves primality of \(p,q\) and the listed factors,
+then checks \(\nu=1\) for \(e=p,q,pq\) by modular powering. These account for
+all roots of \(T\), and each has degree greater than four. Their
+fifth powers are distinct: if \(A,\zeta A\) are both roots for a
+nonidentity fifth root of unity \(\zeta\), then
+\((\zeta^m+\zeta)A=1+\zeta^m\). A zero coefficient would force
+\(\zeta=1\), and otherwise \(A\in\mathbb F_{16}\).
+Fifth powering therefore carries the three orbits bijectively
+onto the roots of \(G\). For \(e=pq\) and \(L=11\cdot2^{49}\),
+the explicit estimate in Theorem~\ref{thm:elliptic-composite-orders}
+gives \(B\ge5592187803875007360353870222931>2^{102}+3\).
+The degree comparison follows by integer multiplication.
+\end{proof}
+
+There is also an unconditional tower for the individual-order
+estimate. For every \(j\ge1\), one can choose \(k\ge2\) with
+\(7^j\mid 4^k+3\). Indeed, \(v_7(2^3-1)=1\) gives
+\(\ord_{7^j}(2)=\ord_{7^j}(4)=3\cdot7^{j-1}\):
+powers of \(4\) exhaust the quadratic residues, which include
+\(-3\) since \(-3\equiv4\pmod7\).
+With \(e=7^j\), adjoining \(-1\) to \(2\) gives the whole unit
+group, hence \(\nu=1\) and \(d=2\cdot7^{j-1}\). Taking
+\(L=\lfloor(d/4)^{1/4}\rfloor\) in the theorem gives
+\(B\gg\sqrt d\) as \(j\to\infty\), since \(7/48-1/7=1/336>0\).
+As \(d\equiv2\pmod4\), fifth powering preserves degree and order.
+Thus these explicit pentanomials contain factors of unbounded
+degrees \(d\) whose roots have order \(2^{\Omega(\sqrt d)}\).
+The degree in this order estimate is the factor degree.

@@ -1,0 +1,106 @@
+\section{Primitive products left by deleting factors of the sparse conjugates}
+\label{sec:1229-quaternary-primitive-residuals}
+
+Use the two sparse roots $r$, the quaternary conjugate representatives
+$A_j$ and the norm $N=N_{E/H}$ of
+Section~\ref{sec:1229-quaternary-fibre-logs}. For each $0\le j<1229$,
+delete all irreducible factors of $A_j$ whose norm logarithms are
+known in that section, with their multiplicities. Let $M(r)$ count
+the rows in which the norm of the remaining product is primitive in $H$.
+
+\begin{theorem}
+The count $M(r)$ satisfies the following disjoint alternatives.
+Reaching the higher interval is equivalent to the original sparse root
+having full order $2^{1229}-1$.
+\[
+\begin{array}{c|cc}
+r & r\text{ imprimitive} & r\text{ primitive}\\\hline
+\mathrm{Product} &[1100,1112]&[1216,1229]\\
+\mathrm{Seroussi}&[1086,1098]&[1216,1229]
+\end{array}
+\]
+Among the $63$ Product and $65$ Seroussi rows with at most two remaining
+irreducibles, at least $46$ and $45$, respectively, have primitive norm.
+Among the $54$ and $58$ with exactly two, at least $38$ and $39$ have
+primitive norm. Each factor in these short products has multiplicity one.
+Some primitive two-factor product uses only relative degrees at most
+$970$ for Product and $891$ for Seroussi.
+\end{theorem}
+
+\begin{proof}
+For a monic divisor $D$ made from factors with known logarithms set
+\[
+ R_{j,D}=N\big((A_j/D)(x)\big),\qquad
+ u_{j,D}=2^{-(j+1)}\sum_{P\mid D}v_P(D)\ell_P\pmod C .
+\]
+Since $A_j(x)=r^{2^j}$ and $r\in H$, the normalized logarithm
+$2^{-(j+1)}L_a(R_{j,D})$ equals $L_a(r)-u_{j,D}$.
+Taking $D$ to be the entire known part, the $1229$ offsets include
+zero $117$ times for Product and $131$ times for Seroussi. All other
+offsets are distinct within each root. All differences between distinct
+offsets are units modulo $C$. Also every $R_{j,D}$ passes the four
+prime-index tests at the primes of $K$.
+
+For each $p\mid C$, at most one offset equals $L_a(r)\pmod p$.
+Section~\ref{sec:1229-small-factor-floor} gives $\Omega(C)\le13$.
+If $r$ is primitive, every zero-offset row passes, and the $13$ possible
+failed classes cost at most one row each. If $r$ is imprimitive, it
+fails at some $p\mid C$ because it passes the four known primes.
+All zero-offset rows then fail, but at most $12$ nonzero offsets can
+fail. These bounds give the two disjoint intervals. In the two short
+families the zero counts are $5$ and $8$ for at most two factors,
+and $4$ and $7$ for exactly two. The same argument gives the asserted
+lower bounds.
+
+Fourteen distinct offsets suffice to guarantee one primitive residual
+whenever the four known-prime tests all pass. For each class retain
+the row with the smallest possible largest residual degree, and sort
+these degrees. With all known factors deleted, the fourteenth degree
+is $341$ for Product and $348$ for Seroussi. Restricting to exactly
+two retained factors gives $970$ and $891$. If zero offsets are
+excluded the corresponding pairs are $341,350$ and $978,911$.
+\end{proof}
+
+\paragraph{Deleting any known subproduct.}
+Allow $D$ to range over all nonconstant monic divisors of the known
+part in every row. The table counts pairs $(j,D)$ and gives an
+unconditional lower bound on those with primitive $R_{j,D}$.
+\[
+\begin{array}{c|r|r|r|r}
+r & (j,D) & \text{distinct offsets} & \text{known-prime failures}
+ & \text{primitive, at least}\\\hline
+\mathrm{Product} &11159&11066&1&11132\\
+\mathrm{Seroussi}&10850&10757&0&10824
+\end{array}
+\]
+For each root every offset is nonzero. Exactly $93$ classes occur
+twice and all others once. All differences among these offsets and
+zero are units modulo $C$, so the $13$ possible bad classes cost at
+most $26$ choices. The sole known-prime failure is at $36871$ for
+Product, $j=806$, deleting the single factor $\mathtt{0x1f}$.
+Within the family of single-factor deletions the offsets are distinct.
+At least $2656$ of $2670$ Product deletions and $2611$ of $2624$
+Seroussi deletions therefore give primitive norms. For each root,
+deleting just the newly logged factor in the $70$ rows where one
+occurs gives at least $57$ primitive norms, or $58$ if $r$ is
+imprimitive. Over all partial deletions that pass the four known
+primes, the fourteenth distinct nonzero offset is available with
+largest retained degree at most $300$ for Product and $309$ for
+Seroussi.
+
+\paragraph{Replay.}
+The archive \path{data/degree-1229-quaternary-residuals.json.gz}
+gives all factorizations and their $774$ used numerical logarithms.
+Its factorizations carry the complete census digest from
+Section~\ref{sec:1229-quaternary-fibre-logs}. The native verifier
+checks every numerical logarithm by field powering. For each
+$p\mid K$ it compares $(r^{G/p})^{2^{j+1}}$ with
+$\prod_{P\mid D}(N(P(x))^{G/p})^{v_P(D)}$, where $G=2^{1229}-1$.
+For the set $V$ of distinct offsets together with zero the Python
+verifier forms $F(T)=\prod_{u\in V}(T-u)$ modulo $C$ and checks
+$\gcd(C,\prod_{u\in V}F'(u))=1$ by multipoint evaluation.
+Build \path{scripts/check_1229_quaternary_residuals.cpp} with NTL
+and GMP and pass its executable to
+\path{scripts/check_1229_quaternary_residuals.py}.
+The option \texttt{--regenerate} takes the preceding section's
+factorization backend and refactors all $2458$ conjugates.

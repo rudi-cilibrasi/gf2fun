@@ -1,0 +1,144 @@
+\section{One of the three coefficients must repeat in a relative trinomial}
+\label{sec:square-distinct-coefficients}
+
+Suppose $d\ge5$ and a primitive binary polynomial $F$ of degree $d^2$
+and weight at most five has a trinomial factor
+$X^d+aX^s+b$ over $k=\mathbb F_{2^d}$. Then $a=1$ or $a=b$.
+Up to taking the reciprocal of $F$, every such example has the form
+$M_b(X^d+X^s)$, where $M_b(T)=T^d+T^s+1$ is primitive,
+$d=2^h+1$, and $s$ is a power of two.
+The coefficient restriction follows from a bound on homogeneous norms
+which does not require a primitive coefficient or coefficient ratio.
+
+\begin{theorem}
+For odd $d\ge5$, let $c_0,c_1,c_2\in\mathbb F_{2^d}^{\times}$ be
+pairwise distinct and satisfy $c_0+c_1+c_2\ne0$. Then
+\[
+ J(U,V,W)=N_{\mathbb F_{2^d}/\mathbb F_2}(c_0U+c_1V+c_2W)
+\]
+has at least nine monomials. The bound is attained at $d=5$.
+\end{theorem}
+
+\begin{proof}
+Suppose $J$ has at most seven terms. Its weight is odd because
+$J(1,1,1)=1$. On each edge of the degree-$d$ support triangle the
+weight is odd and at least three: the two vertices occur and the edge
+evaluates to one at $(1,1)$. Thus the boundary contains at least six
+terms, and an edge with five terms would give at least eight.
+There are exactly three vertices, one intermediate term on each edge,
+and one strictly interior term. In either orientation the polynomial
+on an edge is $T^d+T^t+1$ for some $0<t<d$. This polynomial is
+squarefree: its derivative at every root $z$ is $z^{d-1}$ for even $t$
+and $z^{-1}$ for odd $t$. The edge polynomial is a power of the minimal
+polynomial of its coefficient ratio, so it is that minimal polynomial.
+In particular every pairwise ratio has full binary degree $d$.
+
+We may scale the line coefficients and permute them, since a nonzero
+scalar has binary norm one. The coefficients cannot be proportional to
+$\{1,v,v^2\}$. Indeed the preceding edge argument gives
+$M_v(T)=T^d+T^t+1$. The Dickson polynomial calculation in
+Section~\ref{sec:degree-square-trinomial-factors} then gives
+\[
+  \operatorname{wt}J=3+\operatorname{wt}D_d+\operatorname{wt}D_t+
+                     \operatorname{wt}D_{d-t},
+  \qquad D_i=X_1^i+X_2^i\in\mathbb F_2[X_1+X_2,X_1X_2].
+\]
+For odd $d>3$, $D_d$ has at least three terms and both other polynomials
+are nonzero, contrary to weight seven. This same formula gives equality
+in the theorem for $(1,v,v^2)$ when $v$ is a root of the irreducible
+$T^5+T^2+1$: $D_5,D_2,D_3$ have weights $3,1,2$.
+
+Write the normalized coefficients as $(1,z,w)$. Since only one linear
+factor vanishes at $(z,1,0)$, the normal derivative is
+\[
+ \partial_W J(z,1,0)=w M_z'(z)\ne0 .
+\]
+Only monomials whose $W$ exponent equals one contribute. The analogous
+statement holds at each edge. Call a coordinate covered when a boundary
+term has exponent one in it, and call the edge containing such a term
+near. Each near edge covers just one coordinate since $d>3$. Its ratio
+or its inverse is a root of $f(T)=T^d+T+1$.
+
+If $V,W$ are both uncovered, their derivatives force the interior
+exponents to be $(d-2,1,1)$. Substituting in the two derivative
+identities gives $w=z^{d-1}$ or $z^{-1}$, and $z=w^{d-1}$ or $w^{-1}$.
+An inverse gives the geometric progression already excluded. In the
+remaining case the ratio subgroup has order dividing $d(d-2)$, since
+$z^{(d-1)^2}=z$ and $w=z^{d-1}$. More precisely $z^d=zw=w^d$.
+Thus $w/z\ne1$ has order $e\mid d$, and its binary degree is at most
+$\varphi(e)\le e-1<d$, contradicting the edge degree.
+
+Suppose all three edges are near. The three directed ratios around
+the triangle multiply to one, and each ratio or its inverse is a root
+of $f$. If the three choices of signs are mixed, we have roots $x,y,xy$
+of $f$. Taking $d$th powers gives $(x+1)(y+1)=xy+1$, so $x=y$.
+The two corresponding directed ratios coincide, giving a geometric
+progression. If the signs agree, reverse the cycle if necessary to
+obtain three roots $x,y,t$ of $f$ with $xyt=1$. Their $d$th powers
+give $(x+1)(y+1)(t+1)=1$. Therefore
+\[
+ yt=1/x,\qquad y+t=1+1/x+1/(x+1),\qquad
+ \{y,t\}=\{(x+1)/x,1/(x+1)\}.
+\]
+The normalized coefficients in cyclic order are $(1,x,xy)$.
+If $xy=x+1$ their sum is zero. Otherwise $xy=x/(x+1)$, so
+$P(T)=\partial_WJ(T,1,0)$ satisfies
+$P(x)=x f'(x)/(x+1)=1/(x+1)$. Its degree is at most $d-1$.
+The unique such representative modulo $f$ is $T+T^2+\cdots+T^{d-1}$,
+since multiplying by $T+1$ gives $T^d+T\equiv1\pmod f$.
+The coefficients at $T^1,\ldots,T^{d-2}$ give $d-2$ distinct interior
+terms of $J$, contrary to the unique interior term.
+
+There are consequently exactly two near edges covering two distinct
+coordinates. Label these edges $V=0$ and $W=0$. If the interior term
+has $W$ exponent different from one, the $W$ derivative must come
+from one boundary term. Only the near edge $V=0$ can contribute.
+Even allowing either endpoint orientation, the value of a boundary
+monomial at $(z,1,0)$ after differentiation is $1$ or $z^{d-1}$.
+For $M_z=f$ this gives $w=z$ or $w=z^d=z+1$.
+For $M_z=T^d+T^{d-1}+1$ it gives $w=1$ or $w=z^{1-d}=z+1$.
+These violate distinctness or the nonzero sum. Interchanging $V,W$
+shows that the interior exponents are $(d-2,1,1)$. Hence $U$ must
+be covered by its normal derivative. We may interchange $V,W$ again
+to make $W$ uncovered. Its single derivative term gives $w=z^{-1}$
+or
+\[
+                    f(z)=0,\qquad w=z^{d-1}=(z+1)/z .
+\]
+The first case is a geometric progression. In the second case $w$
+or $w^{-1}$ is a root of $f$, by the edge $V=0$. If $f(w^{-1})=0$
+then $w^d=w/(w+1)=z+1=z^d$, again impossible for the full-degree
+ratio $w/z$. If $f(w)=0$, then $w^d=1/z$ and
+$z^{d^2-d+1}=1$. In particular the ratio subgroup in this branch
+has order dividing $d^2-d+1$. Using $z^d=z+1$ gives
+$z(z+1)^{d-1}=1$. Both $T(T+1)^{d-1}+1$ and $f(T)$ are monic
+of degree $d$ and vanish at $z$, so they coincide. This forces
+$(T+1)^{d-1}=T^{d-1}+1$, hence $d-1=2^h$. Now
+$z^{2^h}=1+1/z$. The projectivity $T\mapsto1+1/T$ has order three,
+so the degree $d$ divides $3h$. For $h\ge4$, $2^h+1>3h$, and at
+$h=2$ divisibility fails. At $h=3$ we have $d=9$, $z^9=z+1$ and
+the third ratio is $v=w/z=z^7$. Direct reduction gives
+\[
+              v^9+v^4+v^2+v+1=0 .
+\]
+For example $z^{63}=(z+1)^7$, $z^{28}=z(z+1)^3$ and
+$z^{14}=z^5(z+1)$. This monic pentanomial must be the minimal
+polynomial of $v$, since $v$ has degree nine, contradicting its edge
+trinomial. This exhausts the possible supports.
+\end{proof}
+
+The nonzero-sum hypothesis is necessary. At $d=9$ let $x$ be a root
+of the irreducible $T^9+T+1$. For coefficients $(1,x,x+1)$ the norm is
+$(U+W)^9+(U+W)(V+W)^8+(V+W)^9$, which has exactly six terms.
+
+For the assertion about $F$, Section~\ref{sec:degree-square-trinomial-factors}
+gives odd $d$, primitive $b$, $M_b(T)=T^d+T^s+1$, and a seven-term norm
+$J=N(U+aV+bW)$ with $J(1,1,1)=F(1)=1$. The theorem forces $a=1$ or
+$a=b$, as $b\ne1$. Reciprocation in the second case replaces
+$(a,b,s)$ by $(1,b^{-1},d-s)$. With $a=1$ the homogeneous edge for
+the equal coefficients has weight $2^{\operatorname{popcount}(d)}$.
+The other two edges each have at least three terms, so the seven-term
+bound limits the repeated edge to four. As $d$ is odd, $d=2^h+1$.
+Finally $J(U,V,1)=M_b(U+V)$ has weight
+$4+2^{\operatorname{popcount}(s)}+1=7$. Thus $s$ is a power of two
+and $F=M_b(X^d+X^s)$ as claimed.

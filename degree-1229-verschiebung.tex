@@ -1,0 +1,87 @@
+\clearpage
+\section{All binary Verschiebung models in degree 1229}
+\label{sec:1229-verschiebung}
+Set \(n=1229\), \(G=2^n-1\), and \(\theta(z)=z+z^{-1}\). There are
+exactly 32 binary irreducible polynomials having a nonzero root
+\(w\in\mathbb F_{2^n}\) with \(w^{2^k}=\theta(w)\) for some
+\(0\le k<n\). Their weights range from 581 to 649. All their roots
+pass the four known prime-index tests for \(G\).
+
+Use \(E:Y^2+XY=X^3+1\) over \(\mathbb F_2\).
+It has four rational points, so its Frobenius \(\pi\) satisfies
+\(\pi^2+\pi+2=0\). Put \(V=-1-\pi\); then \(\pi V=[2]\).
+The doubling formula \(x(2P)=x(P)^2+x(P)^{-2}\) gives
+\(x(VP)=\theta(x(P))\). This description of \(\theta\) is used in
+\href{https://arxiv.org/abs/1107.4565}{S.~Ugolini,
+\emph{Graphs associated with the map \(x\mapsto x+x^{-1}\)
+in finite fields of characteristic two}}.
+
+Each such \(w=x(P)\) gives signs \(u,v\in\{-1,1\}\) for which
+\((\pi^k+uV)P=(\pi^n+v)P=0\), and conversely any common-kernel
+point with finite nonzero abscissa gives a solution. In
+\(\mathbb Z[\pi]\), the norm of \(a+b\pi\) is \(a^2-ab+2b^2\).
+Rounding first the coefficient of \(\pi\) and then the real part in
+\(\mathbb C\) gives squared error at most \(7/16+1/4<1\);
+the ring is norm Euclidean. The common kernel therefore equals the
+kernel of a greatest common divisor. The 4,916 Euclidean algorithms
+give the following complete table of nonunits, up to sign. Each norm
+in the table is an odd prime, hence equals the number of kernel
+points (the degree of an endomorphism is its norm).
+\[
+\begin{array}{r|rr|r|r|r}
+ k&u&v&\text{gcd}&\text{norm}&\text{irreducible factors}\\\hline
+ 150& 1& 1&193+2\pi&36871&15\\
+ 254& 1& 1&191-2\pi&36871&15\\
+ 966&-1& 1&39-14\pi&2459&1\\
+ 986& 1&-1&53+14\pi&2459&1
+\end{array}
+\]
+Opposite nonidentity points have the same abscissa, and \(0,1\) are
+excluded by the equation. Each remaining abscissa has degree \(n\)
+since \(n\) is prime. It admits only one such \(k\), since its
+\(n\) conjugates are distinct. The table follows on dividing the
+number of nonidentity points by \(2n\).
+The supplied moduli are independently checked by the prime-degree
+irreducibility criterion and the equation in their polynomial quotients.
+
+\paragraph{Explicit logarithms.}
+For either norm-2459 kernel and for every \(1\le j<n\), both
+\(1+w^{2^j-1}\) and \(1+w^{2^j+1}\) have explicit exponents to base
+\(w\), even without knowing the order of \(w\).
+For the kernel of \(a+b\pi\) put \(s=-a/b\bmod 2459\).
+The \(2n\) residues \(\pm s^i\) for \(0\le i<n\) exhaust the nonzero
+residues. Write \(i(t)\) for the index of \(\pm t\), and put
+\[
+ U=2^{i(1+s^j)}+2^{i(1-s^j)},\qquad
+ L=\frac{U-2(1+2^j)}{2^{k+1}-4}\pmod G .
+\]
+The inverse exists since
+\(\gcd(2^{k-1}-1,G)=2^{\gcd(k-1,n)}-1=1\).
+The two exponents are respectively \(L-1\) and \(L+U/2\) modulo \(G\).
+
+Indeed, let \(Q=\pi^jP\), set \(A=x(P), B=x(Q)\), and write
+\(C=x(P+Q),D=x(P-Q)\). The binary addition formula gives
+\[
+ (A+B)^2(C+D)=AB,\qquad (A+B)^2 CD=(AB+1)^2 .
+\]
+The first identity follows by subtracting the two addition slopes;
+the second follows by multiplying the two abscissas and substituting
+the curve equations. Applying the first identity also to \(P+Q,P-Q\)
+gives \((C+D)^2(x(2P)+x(2Q))=CD\).
+Since \([2]P=\pm\pi^{k+1}P\), this shows that
+\((A+B)^{2^{k+1}-4}=CD/(AB)^2\).
+Now \(CD=w^U\), \(AB=w^{1+2^j}\), and the displayed exponents follow.
+Frobenius, inversion and the identity
+\(1+w^{-e}=w^{-e}(1+w^e)\) extend these formulas to arbitrary
+nonzero signed sums of two distinct binary places, including their translates
+under cyclic shifts of the \(n\) places.
+Every one of the 4,912 displayed exponents is a unit modulo the
+unfactored cofactor of \(G\). All 2,456 are units modulo \(G\) for
+\(k=966\), and 2,454 are units for \(k=986\). Each of the other
+two has greatest common divisor 46,703 with \(G\). Thus every
+listed translate preserves the full unknown part of the order of
+\(w\), and precisely two lose a known prime.
+The polynomial data and exact arithmetic are in
+\nolinkurl{data/degree-1229-verschiebung.json} and
+\nolinkurl{scripts/check_1229_verschiebung.py}.
+The option \texttt{--all-powers} replays all 4,912 logarithms directly.

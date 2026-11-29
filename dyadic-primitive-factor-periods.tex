@@ -1,0 +1,162 @@
+\clearpage
+\section{Superpolynomial primitive-factor degrees on every double power of two}
+\label{sec:dyadic-primitive-factor-periods}
+\begin{theorem}
+For every sufficiently large $m$, put $N=2^{2^m}$. The explicit
+squarefree pentanomial of exponent gcd one
+\[
+             X^N+X^{\sqrt N/256}+X^{65536}+X+1
+\]
+has largest irreducible factor degree $D$, satisfying
+\[
+  \log D\ \ge\ \left(\frac{1}{2\log 2}-o(1)\right)(\log\log N)^2 .
+\]
+Here and below $\log$ is natural. The polynomial has
+$\gg N/(\log N)^2$ distinct roots of exact order $2^D-1$.
+Thus it has $\gg N/(D(\log N)^2)$ primitive factors of this largest
+degree, and $D$ exceeds every fixed power of $\log N$.
+The bound of Section~\ref{sec:power-of-two-primitive-factors}
+applies to all sufficiently large powers of two and gives $D$ on the
+scale $(\log N)^2$.
+\end{theorem}
+
+\paragraph{From a feedback period to a primitive factor.}
+Write $\sigma(x)=x^2$. Let $T\in\F[Z]$ be squarefree of degree $a$,
+with $T(0)=T(1)=1$. Put $r=\operatorname{ord}(Z\bmod T)$.
+It is odd and $r<2^a$ by the product of the multiplicative group
+orders at the distinct irreducible factors. For a positive integer $h$
+and a positive power of two $e$, put
+\[
+ P(Z)=(Z^h+1)T(Z)^e,\qquad D=\operatorname{lcm}(2h,r),\qquad Q=2^h.
+\]
+The equation $P(\sigma)x=1$ has an entire $\mathbb F_Q$-line in
+$\mathbb F_{2^D}$ whose offset generates the extension of
+$\mathbb F_Q$. To construct it, use a normal basis of
+$\mathbb F_{2^r}$ to identify its Frobenius module with
+$\F[Z]/(Z^r+1)$. The class $(Z^r+1)/T$ gives an element $y$
+of annihilator exactly $T$, hence of binary degree $r$.
+Choose $\delta\in\mathbb F_{2^{2h}}$ with $\delta^{2^h}=\delta+1$.
+The line $\delta+y+\mathbb F_Q$ satisfies the equation because
+$T(\sigma)^e 1=1$. If $\sigma^{hi}$ fixes $\delta+y$, then
+$(\sigma^{hi}+1)y=i\bmod2$. Applying $T(\sigma)$ rules out odd $i$.
+For even $i$ the condition is exactly $r\mid hi$. Thus the least
+such $i$ is $D/h$.
+
+Put $L=2^D-1$ and $l=\omega(L)\le D\le2hr$.
+For every divisor $d\mid L$, the number of elements of this line in
+the subgroup of index $d$ is $Q/d+O((D/h)\sqrt Q)$, by character
+orthogonality and
+\href{https://web.math.princeton.edu/~nmk/old/estcharsums.pdf}{Katz's
+line estimate, Theorem 1}. Apply
+\href{https://www.shoup.net/papers/primroots.pdf}{Shoup's
+Proposition 1} to the discrete logarithms of these elements,
+using the $l$ prime divisors of $L$.
+The number primitive in $\mathbb F_{2^D}$ is at least
+\[
+        c_1\frac{Q}{(1+\log l)^2}
+          -c_2 l^2(D/h)\sqrt Q
+\]
+with absolute positive constants. In particular this is
+$\gg Q/(1+\log(2hr))^2$ uniformly whenever $h\to\infty$ and
+$h^2r^3(1+\log(2hr))^2=o(2^{h/2})$.
+This argument uses the order in the whole quotient ring, even when
+the individual factors of $T$ have different periods.
+
+When $e=8$, $8\mid h$ and $\gcd(T,Z^h+1)=1$, this count applies
+on more than $126/127$ of all root lines. Indeed
+$U=\ker T(\sigma)^8$ has dimension $8a$ and lies in
+$\mathbb F_{2^{8r}}\subseteq\mathbb F_{2^D}$ since
+$T^8\mid Z^{8r}+1$. It intersects $\mathbb F_Q$ trivially.
+The $2^{8a}$ distinct lines $\delta+y+\mathbb F_Q$ with $y\in U$
+therefore give all $2^{h+8a}$ roots. By the normal-basis module
+description $U$ is a direct sum of $\F[Z]/g^8$ for the irreducible
+factors $g$ of $T$. The fraction of $y$ with any zero component is at
+most $\sum_{d\ge1}(2^d/d)2^{-8d}<1/127$, since at most $2^d/d$
+irreducibles have degree $d$. Otherwise the annihilator of $y$ is
+a multiple of $T$ and divides $T^8$. Its Frobenius period is a
+multiple of $r$ dividing $8r$. Applying $T(\sigma)^8$ in the
+preceding offset argument again forces $i$ even, and the least $i$
+fixing the offset is $D/h$ because $8\mid h$.
+
+
+\begin{proof}[Proof of the theorem]
+Take $A=2^{m-4}$, $T(Z)=Z^{A+1}+Z^2+1$, $h=8(A-1)$ and $e=8$.
+Its derivative is $Z^A$ and
+$(Z^h+1)T^8=Z^{16A}+Z^{8(A-1)}+Z^{16}+1$. At a root of $Z^{A-1}+1$ the value of $T$ is one, so
+the line count applies, its error condition following from $r<2^{A+1}$.
+All roots lie in $\mathbb F_{2^D}$, with $\gg N/(\log N)^2$ primitive
+there. The linear tap gives exponent gcd one and derivative one.
+
+For the period estimate we apply the method of
+\href{https://www.math.clemson.edu/~sgao/papers/Gao99.pdf}{Gao}
+and its \href{https://doi.org/10.1007/s00605-020-01393-9}{rational-function
+extension by Young} in the squarefree quotient ring $R=\F[Z]/T$. The class $z$ of
+$Z$ satisfies $z^A=f(z)$ for $f(U)=U+1/U$.
+Thus $f^{\circ i}(z)=z^{A^i}$ in $R^\times$ for all $i\ge0$,
+by Frobenius. Each rational function $f^{\circ i}$ has degree $2^i$,
+and the family is multiplicatively independent over $\F$.
+Indeed $0$ maps to infinity, which is fixed. For $i>0$ take any
+geometric point mapped to $1$ after $i-1$ iterations. It first
+reaches zero at time $i$ and its earlier iterates are finite and
+nonzero. At $i=0$ use the point zero. Valuation at such a point
+for the largest differing index distinguishes any two products.
+
+Take $J=\lfloor\log_2(A/(4\log_2 A))\rfloor$ and all products
+$\prod_{i=0}^{J}(f^{\circ i})^{u_i}$ with
+$0\le u_i\le\lfloor A/(4(J+1)2^i)\rfloor$.
+Each numerator and denominator has degree at most $A/4$.
+At $z$ the denominators are units since every iterate is defined
+and is itself a unit. Distinct rational products remain distinct
+in $R$, as their nonzero cross difference has degree below $\deg T$.
+They are all powers of $z$. Taking logarithms gives
+\[
+ \log r\ \ge\
+ (J+1)\log\frac{A}{4(J+1)}
+      -\frac{J(J+1)}2\log 2
+ =\frac{(\log A)^2}{2\log 2}+O(\log A\log\log A).
+\]
+Now $D\ge r$ and $\log A=\log\log N+O(1)$, as required.
+\end{proof}
+
+\paragraph{Windows of prescribed exponents.}
+Let $m\to\infty$ and let $s=s(m)$ be any integers with
+$\log(2+|s|)=o(m)$. The degree $N=2^{2^m+8s}$ also has a
+squarefree pentanomial of exponent gcd one with
+$\gg N/(\log N)^2$ primitive roots of a degree $D$ exceeding every
+fixed power of $\log N$. To see this put $A=2^{m-4}$, let $d$ be the
+least positive odd integer greater than $s$, and set
+$b=2d-s$, $a=A+d$, $h=8(a-b)$. Then $b>d$ and $b\le |s|+4$.
+For $T=Z^a+Z^b+1$ the derivative is a monomial if $b$ is even,
+and $T+ZT'=1$ otherwise. Thus $T$ is squarefree.
+Since $T=1$ at every root of $Z^{a-b}+1$, the line count applies.
+The four feedback exponents $8(2a-b),8(a-b),8b,0$ give the required
+degree, and $h\sim8a\sim8A$ gives the required sieve bound.
+
+In the quotient by $T$ the $A$-power map on $z$ is
+$f(z)=(z^b+1)/z^d$. This rational function has degree $b$ and still
+sends $1$ to zero, zero to infinity, and infinity to itself.
+The proof above works with $b^i$ in place of $2^i$.
+With $J=\lfloor\log_b(A/(4\log_2 A))\rfloor$ we have
+$J\sim\log A/\log b\to\infty$, and $\log D\ge (1-o(1))(\log A)^2/(2\log b)$.
+
+\paragraph{Transfer from other trinomial periods.}
+For every sufficiently large $a$ and every squarefree trinomial
+$T=Z^a+Z^b+1$ with $0<b<a$, take $h=8a$ and $e=8$.
+The feedback becomes $Z^{16a}+Z^{8(a+b)}+Z^{8b}+1$.
+Its degree-$2^{16a}$ affine linearized pentanomial therefore has a
+primitive factor of degree $\operatorname{lcm}(16a,r)$, with
+$\gg 2^{16a}/a^2$ roots of full order in that degree. Indeed at
+any root of $Z^a+1$ the value of $T$ is $Z^b\ne0$. In particular
+for every fixed $j\ge1$ and $B>0$ there are infinitely many
+such normalized dyadic pentanomials with primitive-factor degree
+greater than $E_j((L_{j+1}N)^B)$, where $E_j,L_j$ are the
+iterated exponential and logarithm. Indeed the normalized trinomial
+sequence of Section~\ref{sec:sparse-primitive-factor-lifts} gives
+$r>E_j((L_j a)^{B+1})$, and $L_{j+1}N=L_j a+O(1)$.
+
+
+At $A=4$ the same displayed pentanomial has degree $2^{64}$ and
+interior taps $2^{24},2^{16},1$. Here $r=31$ and a factor of degree
+$D=1488$ has exact root order $2^{1488}-1$. Its 33 prime-index
+checks and the four initial periods replay with
+\nolinkurl{scripts/check_dyadic_primitive_factor_periods.py}.

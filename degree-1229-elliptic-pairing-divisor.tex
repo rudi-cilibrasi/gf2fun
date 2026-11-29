@@ -1,0 +1,86 @@
+\clearpage
+\section{The Miller divisor on the sparse trace fiber}
+\label{sec:1229-elliptic-pairing-divisor}
+Use the elliptic curve and trace fiber of
+Section~\ref{sec:1229-elliptic-primitive-lifts}, with $n\ge3$ odd,
+$q=2^n$, $H=\mathbb F_q$, $L=\mathbb F_{q^2}$ and $t\in H$ with
+$t\ne0$, $t^3\ne1$. Identify the two geometric elliptic factors
+with $E$ so the fiber has coordinates $(P,Q)$ with
+$x(Q)=x(P)+t$. Its $H$-rational affine points have $Q=\tau P$.
+Put
+\[
+ u=y(P)+y(Q)+\sqrt t\,x(P),\qquad c=1+t\sqrt t,\qquad v=u^2+cu .
+\]
+Let $f_{q,P}$ denote the Miller function with leading coefficient one
+at $O$ and divisor $q(P)-([q]P)-(q-1)(O)$. Write
+$W=f_{q,P}(Q)/f_{q,Q}(P)$. On the rational affine points this is
+$e_{q-1}(P,\tau P)$, by $[q]P=P$ and the normalized Weil pairing
+formula in characteristic two.
+
+\begin{theorem}
+On the geometric trace curve $C_t$, $W$ has exactly $q^2$ simple
+poles and $q^2$ simple zeros. There is a monic $D_t\in H[V]$ of
+degree $q^2/4$ such that, writing $B_t(U)=D_t(U^2+cU)$,
+\[
+ W=\frac{B_t(u+1)}{B_t(u)},\qquad
+ B_t(U+1)B_t(U)=U^{q^2}+U+c .
+\]
+On each rational affine lift $v=N_{L/H}(u)$ and
+$e_{q-1}(P,\tau P)=c/D_t(v)^2$.
+\end{theorem}
+\begin{proof}
+On the affine part of $E^2$ the divisor of $f_{q,P}(Q)$ is
+$q\Delta-\Gamma$, where $\Gamma$ is the graph $Q=[q]P$.
+Indeed this is its divisor in the $Q$ variable, and its normalized
+tangent-and-vertical doubling factors specialize to nonzero rational
+functions of $Q$ at every affine $P$, since all affine points have odd order.
+Thus the divisor of $W$ there is $\Gamma^{\rm op}-\Gamma$.
+
+Since $[q]$ raises coordinates to $q^2$, the points over $\Gamma$
+have $x=x(P)$ satisfying $x^{q^2}=x+t$. There are $q^2$ distinct
+abscissae with two choices of $P$ apiece, all intersections simple
+because $x$ is an \emph{\'etale} coordinate at finite points.
+The transposed graph uses the same abscissae. Its intersection point
+coincides with the original one precisely when $[q]^2P=P$.
+Here $x\in\mathbb F_{q^4}$, and this happens precisely when
+$\operatorname{Tr}_{\mathbb F_{q^4}/\mathbb F_2}(x^3+\omega)=0$.
+On writing $x=x_0+s$ with $s\in L$, the relative trace of
+$x^3$ is $tx^2+t^2x+t^3$, so the absolute trace varies by
+$\operatorname{Tr}_{L/\mathbb F_2}((\sqrt t+t^2)s)$.
+This form is nonzero. Exactly half the abscissae cancel, and at each
+remaining abscissa $[q]^2P=-P$. The remaining affine poles and zeros
+are disjoint and have equal total degree, hence the unique point
+at infinity contributes neither. All their elliptic coordinates lie
+in $\mathbb F_{q^8}$, with ordinates outside $\mathbb F_{q^4}$.
+
+Simultaneous negation fixes $W$ by uniqueness of the normalized
+functions (the sign at $O$ is one). Its quotient has parameter $u$,
+since $u^2+u=(t^2+\sqrt t)x+t^3$ and the remaining ordinate is
+quadratic over $u$. The pole polynomial $B_t$ on this line is monic
+of degree $q^2/2$. It belongs to $H[U]$ because conjugating the constants
+takes $E$ to its conjugate, and adding $\omega$ to both ordinates
+identifies that curve with $E$, preserves $u$, and commutes with
+$[q]$. Negating $Q$ interchanges poles and zeros since $[q]^2P=-P$
+on their support, and adds one to $u$. Swapping $P,Q$ likewise
+interchanges them and adds $t\sqrt t$ to $u$. It fixes infinity and
+inverts $W$, so $W(\infty)=1$. These two symmetries give the first
+formula and $B_t(U+c)=B_t(U)$, whence $B_t(U)=D_t(U^2+cU)$.
+At each pole $y(Q)=y(P)^{q^2}$ and $y(P)^{q^4}=y(P)+1$, so
+$u^{q^2}+u=c$. This holds also after $u\mapsto u+1$.
+The monic squarefree product of the two polynomials therefore has
+the asserted form. In particular $B_t$ can be constructed as the
+monic gcd of $U^{q^2}+U+c$ and
+$U+\sqrt t X+\sum_{i=0}^{2n-1}(X^3+\omega)^{2^i}$, where
+$X=(U^2+U+t^3)/(t^2+\sqrt t)$. The second expression vanishes
+precisely when $y(Q)=y(P)^{q^2}$.
+Finally $Q=\tau P$ implies $u^q=u+c$, giving
+$v=u^{q+1}$ and the stated evaluation.
+\end{proof}
+
+At degree 1229 the canonical ratio has geometric degree $2^{2458}$
+on $C_t$. This excludes any lower-degree rational-function identity
+on the entire curve. An equality with a specified power of $t$ at
+one chosen rational lift remains possible.
+\nolinkurl{scripts/check_1229_elliptic_pairing_divisor.py} recomputes
+the two coprime polynomials directly from Miller doubling in degrees
+three and five.

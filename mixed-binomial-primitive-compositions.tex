@@ -1,0 +1,207 @@
+\section{Five-term mixed-parity binomial compositions of odd outer degree}
+\label{sec:mixed-binomial-odd-outer}
+Let $1<a<b$ be coprime and of opposite parity, and put
+$H=X^a+X^b$. If a monic binary polynomial $M$ has odd degree $k>1$ and
+$M(H)$ is irreducible of weight at most five, there are powers of two
+$t,p\ge2$ such that
+\[
+ M(Y)=1+Y^t+Y^{p+1},\qquad
+ (a,b)=(t,p+1)\quad\hbox{or}\quad (a,b)=(t-1,p).
+\]
+In particular the degree of the composition is $(p+1)^2$ or $p(p+1)$.
+Its outer polynomial must be primitive if the composition is primitive:
+for a root $z$, the norm to the degree-$k$ subfield is $H(z)$ by the
+constant coefficient of its relative polynomial $H(X)+H(z)$.
+
+\paragraph{Binomials in the inner polynomial.}
+Put $m=b-a$, which is odd, and $J(Z)=Z^a(1+Z)^m$.
+Each $H^i$ is supported in residue class $ai\bmod m$.
+Injectivity of substitution shows that the part of a polynomial in $H$
+supported in any one residue class comes from exactly the corresponding
+class of outer exponents.
+In particular a polynomial $V(X^m)$ in $H$ belongs to
+$\mathbb F_2[H^m]$, so $V(Z)\in\mathbb F_2[J]$.
+For odd $l>1$ the geometric sum $R_l(Z)=(1+Z^l)/(1+Z)$ does not belong
+to this ring, because $R_l+1$ has order one at zero while $J$ has order
+$a>1$. Nor does a power $R_l^{2^e}$ belong to the ring. Indeed $J'\ne0$
+makes $\mathbb F_2(Z)/\mathbb F_2(J)$ separable, and a reduced rational
+function of $J$ that is polynomial in $Z$ has constant denominator.
+
+Suppose $X^A+X^B=V(H)$ for $0<A<B$ and $j$ is the order of $V$ at zero.
+Orders at zero and one give $A=aj$ and $j=2^{v_2(B-A)}$.
+Divisibility by $H$ gives $m\mid B-A$, so $B-A=mjl$ for odd $l$.
+Dividing by $H^j$ shows $R_l(X^m)^j\in\mathbb F_2[H]$, forcing $l=1$.
+Thus every such binomial is a Frobenius power of $H$.
+
+\paragraph{The four positive terms.}
+Write $F=M(H)$. Irreducibility forces $F(0)=F(1)=1$, and $F+1$ has two
+or four terms. Each nonempty residue part of $F+1$ vanishes at one because
+it is a sum of positive powers of $H$. Two parts would therefore be two
+binomials, both Frobenius powers of $H$. A single binomial is a Frobenius
+power as well. Neither case has odd outer degree greater than one.
+There are thus four terms in a single residue. If $c$ is the least
+positive exponent of $M$, write
+\[
+ M=1+Y^cR(Y^m),\quad R(0)=1,\qquad
+ F+1=X^{ac}Q(X^m),\quad Q=(1+Z)^cR(J).
+\]
+As $k$ is odd, the two leading terms of $H^k$ differ in exponent by $m$.
+Lower outer exponents are at most $k-m$ and cannot affect them. Hence
+$Q=1+Z^v+Z^e+Z^{e+1}$ for $0<v<e$.
+
+If $c$ is odd, comparison modulo $Z^2$ gives $v=1$ since $a>1$. Then
+$Q=(1+Z)(1+Z^e)$, so $c=1+2^{v_2(e)}$ by the exact order at one.
+Writing $e=2^{v_2(e)}l$ gives $R(J)=R_l^{2^{v_2(e)}}$.
+Consequently $l=1$ and $R=1$, incompatible with four terms and
+irreducibility of $1+Y^c$.
+
+Now $c$ is even. The order of $Q$ at one makes $Q'(1)=0$, so $v$ is odd.
+Let $w$ be the odd exponent among $e,e+1$ and let $h$ be the least
+odd exponent of $R$. It exists because $k$ and $m$ are odd. Write
+$R'(Y)=Y^{h-1}S(Y)$ with $S(0)=1$. Since
+$J'=Z^{a-\delta}(1+Z)^{m-1}$, where $\delta=1$ for odd $a$ and zero
+otherwise, differentiation gives
+\[
+ Z^{v-1}(1+Z^{w-v})
+   =Z^{ah-\delta}(1+Z)^{c+mh-1}S(J).
+\]
+The order at one gives $p=c+mh-1=2^{v_2(w-v)}$, which is at least two.
+Using also the order at zero, divide the equality to obtain
+$S(J)=R_{(w-v)/p}^{p}$. The binomial argument forces $S=1$.
+Thus $h$ is the sole odd exponent of $R$. Since $k$ is odd, $h$ is its
+largest exponent, and $k=c+mh=p+1$.
+
+Write $R=Y^h+D(Y)^2$ with $D(0)=1$. In $Q$ the contribution of $Y^h$
+is $Z^{ah}(1+Z)^{p+1}$, with exponents $ah,ah+1,ah+p,ah+p+1$.
+The last two are the leading exponents of $Q$, by the same degree gap
+as before. Of the first two, the odd one is $v$, as all terms of
+$(1+Z)^cD(J)^2$ are even. Therefore
+\[
+       (1+Z)^cD(J)^2=1+Z^{ah+\delta}.
+\]
+Its order at one gives $c=2^{v_2(ah+\delta)}$. Dividing by $(1+Z)^c$
+and excluding nonconstant odd geometric sums once more gives $D=1$
+and $c=ah+\delta$. If $a$ is even, $c=ah$ is a power of two and $h$
+is odd, hence $h=1$, $a=c$, $b=p+1$. If $a$ is odd then
+$p=c+mh-1=bh$ is a power of two, so $h=1$, $a=c-1$, $b=p$.
+Taking $t=c$ proves the assertion.
+
+\paragraph{Two periodic outer families.}
+Neither $p=t$ nor $p=t^2$ can yield a primitive composition.
+For $p=t=2^i$ an outer root $y$ satisfies $y^t=1/(y+1)$.
+The indicated fractional linear map has order three, so the degree of
+$y$ divides $3i$. Irreducibility then requires $2^i+1\mid 3i$,
+which holds only for $i=1,3$. At $i=3$ the reciprocal outer trinomial
+is $Y^9+Y+1$, whose roots have order $73$ by
+Section~\ref{sec:polylogarithmic-primitive-compositions}. At $i=1$
+the only allowed pair $(a,b)=(2,3)$ gives a composition divisible by
+$X^3+X+1$.
+
+For $p=t^2$, put $y_j=y^{t^j}$. The outer equation gives
+$y_jy_{j+2}=1+y_{j+1}$, the
+\href{https://doi.org/10.3934/dcds.2012.32.587}{Lyness recurrence}
+with parameter one. Starting with $u,v$, the next four values are
+$(1+v)/u$, $(1+u+v)/(uv)$, $(1+u)/v$, and $u$; thus $y_5=y$.
+The divisions are valid because all $y_j$ are conjugates of a nonzero
+element. The degree of $y$ divides $5i$, whereas $t^2+1>5i$ for
+$i\ge2$. At $i=1$ the only allowed pair is $(2,5)$, and the
+composition has factor $X^5+X^3+X^2+X+1$.
+
+\paragraph{A six-cycle and the tap two.}
+Write $p=2^j$, $t=2^i$. If $2i=j+1$, every outer root has degree
+dividing $3j$. Write $x_l=y^{2^l}$. The outer equation gives
+$x_lx_{l+j}=1+x_{l+i}$. Put $z_{2h}=x_{hj}$ and $z_{2h+1}=x_{hj+i}$.
+Then $z_{2h}z_{2h+2}=1+z_{2h+1}$ and
+$z_{2h+1}z_{2h+3}=1+z_{2h+2}^2$. Starting at $A,B$, successive terms are
+\[
+ \frac{1+B}{A},\quad \frac{(A+B+1)^2}{A^2 B},\quad
+ \frac{A^2+B+1}{AB},\quad \frac{(A+1)^2}{B},\quad A,\quad B .
+\]
+The divisions are legitimate because all terms are conjugates of $y\ne0$.
+Thus $y^{2^{3j}}=y$. For odd $j\ge5$, $2^j+1>3j$.
+For $j=1$ the $p=t$ case applies; for $(j,i)=(3,2)$ the respective
+inner pairs $(4,9),(3,8)$ give compositions with proper factors
+$X^9+X^8+X^7+X^6+X^2+X+1$ and $X^9+X^5+X^4+X+1$.
+
+The case $i=1$ also gives no primitive composition. For $j\ge3$
+the outer equation is $y^{2^j}=y+y^{-1}$. Use the elliptic curve,
+Frobenius $\pi$, and Verschiebung $V$ of
+Section~\ref{sec:1229-verschiebung}. The abscissas of the nonidentity
+points of each of $\ker(\pi^j-V)$ and $\ker(\pi^j+V)$ give roots.
+Both norms are odd: modulo $\pi$ the element $V=-1-\pi$ is a unit,
+and modulo $V$ the element $\pi$ is a unit, while $2=\pi V$.
+Each norm is at least $(2^{j/2}-\sqrt2)^2>1$.
+Both endomorphisms are separable of these odd degrees.
+The two abscissa sets are disjoint, since a common point up to sign
+is annihilated by both maps, hence by $2V$ of power-of-two degree.
+They are each nonempty and Frobenius stable. This proves reducibility.
+For $j=1,2$, the small cases above apply.
+
+\paragraph{An infinite reducible subfamily.}
+In the second shape $H=X^{t-1}+X^p$, the specialization $p=2t$
+is reducible for every dyadic $t\ge4$. In fact whenever $M$ is
+irreducible the composition has a degree-$(2t+1)$ factor.
+Let $y$ be a root of $M$, set $z=y^t$, and put $B(Y)=Y/(Y+1)$.
+The outer equation gives $y=(z+1)/z^2$ and $z\ne0,1$.
+For $x=B(y)$, one has $x^t=B(z)$ and hence
+\[
+ H(x)=\frac{B(z)}{B((z+1)/z^2)}+B(z)^2
+     =\frac{z(z^2+z+1)+z^2}{(z+1)^2}=z .
+\]
+Thus $x$ is a root of $M(H)$, and $x,y$ generate the same field because
+$B$ is its own inverse. When $M$ is reducible, composition already gives
+a factorization. In fact for every such $t$ the explicit pentanomial
+\[
+ D_t=(X+1)^{2t+1}M(X/(X+1))=X^{2t+1}+X^{t+1}+X^t+X+1
+\]
+divides $M(H)$. The identity applies to every root of the squarefree
+$M$, whose derivative is $X^{2t}$.
+
+If $M$ is irreducible, $D_t$ has exactly the same root order as $M$.
+Indeed $(y+1)^t=y^{2t+1}$ gives $B(y)^t=y^{-(t+1)}$.
+Since $t+1$ has the form $2^i+1$ and $2t+1$ is odd,
+$\gcd(t+1,2^{2t+1}-1)=1$. The multiplicative order of two modulo each prime factor of
+$2^i+1$ is even, so that prime cannot divide
+$2^{2t+1}-1$. Thus the indicated exponents preserve order.
+For $t=32$, both $Y^{65}+Y^{32}+1$ and
+$X^{65}+X^{33}+X^{32}+X+1$ are primitive. The latter divides the
+pentanomial $X^{4160}+X^{4127}+X^{2015}+X^{992}+1$.
+The order test uses $2^{65}-1=31\cdot8191\cdot145295143558111$.
+
+\paragraph{Finite cutoff for primitive compositions.}
+Every primitive composition satisfying the theorem has
+$p\ge2^{27}$, and hence degree at least $2^{27}(2^{27}+1)$. The additional
+outer exclusions for $21\le j\le26$ are in
+Section~\ref{sec:degree-square-trinomial-factors}; they apply to both shapes
+because the two compositions have the same outer polynomial. Among $1\le i\le j\le20$, remove $i=1$, $i=j$,
+$2i=j$ and $2i=j+1$ by the preceding arguments.
+Of the $153$ remaining pairs, $152$ have a proper outer divisor in
+\path{data/mixed-binomial-outer-divisors.csv}. The table contains $34$
+irreducible divisor masks, the largest of degree $904$.
+The verifier evaluates the trinomial by repeated squaring at the
+residue of $X$ modulo each mask and checks that the divisor is proper.
+At the remaining pair $(j,i)=(6,5)$ the composition in degree $4160$
+has the explicit factor $D_{32}$ above. The one in degree $4225$ has
+the degree-$65$ factor with binary mask \texttt{24ec50e61d3ba4a91}
+in hexadecimal. Both polynomial divisions are checked directly.
+
+These checks also give the exact census of primitive outer trinomials
+$Y^{2^j+1}+Y^{2^i}+1$ for $1\le i\le j\le20$.
+They occur precisely at $(j,i)=(1,1),(2,1),(3,2),(6,5)$, in degrees
+$3,5,9,65$. The only further irreducible is at $(3,3)$ and has order $73$.
+For each of the three degrees $2t+1=5,9,65$ the six binary fractional
+linear images of an outer root give two primitive trinomials and four
+primitive pentanomials of that degree. The pentanomials are $D_t$,
+$M(X+1)=X^{2t+1}+X^{2t}+X^t+X+1$, and their reciprocals.
+Indeed translation preserves order since $(y+1)^t=y^{2t+1}$
+and $\gcd(2t+1,2^{2t+1}-1)=1$ by the same odd-degree argument.
+The order calculation for $D_t$ applies also to $t=2$.
+
+Each displayed shape gives a polynomial of exactly five terms whenever
+the stated exponent hypotheses hold: the two expansions of $H^t$ and
+$H^{p+1}$ have one common term. Irreducibility is a further condition.
+For example $a=8,b=9,t=p=8$ gives an irreducible polynomial of
+degree $81$. Its relative norm has order $73$ in the group of order
+$511$, so this example is imprimitive.
+The finite verifier \path{scripts/check_mixed_binomial_compositions.py}
+independently expands all small cases and checks this example.

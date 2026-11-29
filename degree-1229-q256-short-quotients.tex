@@ -1,0 +1,104 @@
+\clearpage
+\section{Short whole-root quotients over the cubic constant field}
+\label{sec:1229-q256-short-quotients}
+
+Let $r$ be either degree-$1229$ root in the $q=256$ coordinate of
+Section~\ref{sec:1229-q256-dyadic}, and put $k=\mathbb F_{2^{24}}$.
+The product candidate has interior exponents $(27,50,77)$ and the
+Seroussi candidate has $(2,6,15)$. The following quotients give
+identities for the entire root. The subscripts on $A,B,D$ denote
+degrees of binary irreducible polynomials, and $x$ is the field
+coordinate. Each row represents $r^{2^j}$.
+\[
+\begin{array}{c|rr|c}
+ \text{quotient at }x & j\ (\text{product})&j\ (\text{Seroussi})
+    &\text{largest relative degree after one halving}\\ \hline
+ A_{624}/B_{624} &0&1&13\\
+ A_{768}/(B_{384}D_{96})&14&38&16\\
+ A_{576}/(B_{576}D_{96})&60&80&12
+\end{array}
+\]
+For the first quotient, the $256$th power of the displayed ratio is a
+signed product of exactly $524$ distinct binary degree-$312$ factors
+for each candidate. Each factor has degree $13$ over $k$. The factors
+of $x$ from the two denominator clearings cancel.
+
+To find the quotients, let $I$ be the binary field modulus and
+$w=r^{2^j}$. The extended Euclidean algorithm on $I,w$ gives a
+basis of the binary pairs $(a,b)$ satisfying $a\equiv wb\pmod I$.
+In the row with numerator bound $s$ and denominator bound $t$,
+shifted multiples of the two consecutive basis pairs on either side of the step where
+$\deg a-s$ drops below $\deg b-t$ span the pairs within the bounds. Enumerating
+this space and factoring the two entries gives the displayed examples.
+The checks require only the quotient and projectivity coefficients.
+Starting from the row with numerator degree $768$, halve just the $262$
+degree-$384$ children of the numerator a second time. For each root
+the resulting signed expression for $r^{q^2 2^j}$ has one
+relative-degree-one value, $262$ relative-degree-two values and
+$68906$ relative-degree-eight values. For numerator degree $576$,
+halving all $524$ degree-$288$ children a second time instead gives
+$137288$ relative-degree-six values, $262$ relative-degree-two
+values and $x$, for each candidate. The last two profiles comprise
+$69169$ and $137551$ distinct values, respectively. The relative-degree-six
+places still require descent to the cubic linear base.
+
+For a halved place $P$ of binary degree $2m$, take $z=T\bmod P$ and
+$Q(T)=(T+z)(T+z^{2^m})$. All the half fields here contain
+$\mathbb F_{256}$. With $H_0,H_1$ as in
+Section~\ref{sec:1229-q256-dyadic}, the archived projectivity
+$[a:b:c:d]$ over $\mathbb F_{2^m}$ has $ad+bc\ne0$ and
+\[
+ Q(T)\mid (aH_0+bH_1)(c^qT+d^q)+(cH_0+dH_1)(a^qT+b^q).
+\]
+The quotient splits in the half field. Taking binary norms of
+its linear factors and of the source projective line gives
+\[
+ P(x)^q=x^{2mq}\prod_f f(x)^{u_f-qv_f}.
+\]
+Here $u_f$ and $v_f$ are the respective multiplicities in the
+source and compact residual norms. A point of binary degree $e$
+contributes $m/e$ to its multiplicity. Substitution proves the
+whole-root identities in the original group.
+
+\paragraph{Factors of the unshifted conjugates.}
+Among the $1229$ reduced binary representatives of $r^{2^j}$ for each
+candidate, the smallest possible maximum relative factor degree is
+$34$ for the product candidate and $33$ for Seroussi. Each minimum
+has a unique index. At product index $403$ the binary degrees are
+$1,2,2,10,13,384,816$. At Seroussi index $857$ they are
+$1,1,1,15,17,48,50,60,72,93,198,672$. Thus the degree-$48$ factor
+at the latter index is one of several unresolved places.
+
+The certificate identifies $29$ distinct factors of these conjugate
+orbits with cubic-cover reductions to the $699252$ linear norms. The listed
+factors occur in $164$ product conjugates and $201$ Seroussi
+conjugates. For each row choose cubics of degree at most three
+$A,B$ over $\mathbb F_{16}$ and form
+\[
+ \Phi(U,V)=\frac{A(U)B(V)+A(V)B(U)}{U+V}.
+\]
+For $N$ the four-conjugate coefficient norm, set
+$S=N(\Phi(T^q,T))$ and $D=N(H_1^2\Phi(H_0/H_1,T))$.
+Symmetry and the field equation give $D(x)^q=x^{4096}S(x)$.
+The verifier factors $S$ and checks that every degree divides
+$16$ or $24$. Binary degree-$16$ values reduce to the same base by
+Section~\ref{sec:1229-all-degree-sixteen}. Factoring $D$ and
+substituting earlier rows isolates the $29$ values. In particular,
+at product index $403$ the binary degree-$10$ mask
+$\mathtt{793}$ has a $65536$th power equal to a signed product of
+$10261$ distinct irreducible values, all of degrees dividing $24$.
+The saved product multiplies directly to that power. For a binary
+irreducible of degree $d\mid24$, its value raised to $24/d$ is a
+linear coefficient norm. This exponent is a unit in the field group,
+since $2^{1229}-1$ is coprime to $24$.
+The signed products for all $29$ factors contain $786210$ entries
+on $313007$ distinct base labels in total.
+
+The quotient expansions can be reproduced with
+\nolinkurl{scripts/check_1229_q256_short_quotients.py} and
+\nolinkurl{scripts/q256_projective_norms.cpp}. The conjugate
+incidences and explicit degree-$10$ product are checked by
+\nolinkurl{scripts/check_1229_q256_conjugate_factors.py}. Its
+\texttt{--census} option recomputes both minima by factoring all
+$2458$ conjugate representatives, and \texttt{--all-products}
+multiplies out the $29$ complete linear-base expressions.

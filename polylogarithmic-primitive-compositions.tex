@@ -1,0 +1,496 @@
+\section{Primitive binary compositions of polylogarithmic weight}
+\label{sec:polylogarithmic-primitive-compositions}
+
+\begin{theorem}\label{thm:polylogarithmic-primitive-compositions}
+Fix an integer $m\ge5$. For every sufficiently large $u$, put $s=2^u$,
+$k=mu$, and $n=k(s+1)$. There are
+$\gg 2^k\varphi(s+1)/(n(1+\log n)^2)$ distinct degree-$n$ primitive
+binary polynomials of the form
+\[
+                         M(X^{s+1}+X),\qquad \deg M=k .
+\]
+Each has at most $\sum_{j=0}^k2^{\operatorname{popcount}(j)}
+=O((\log n)^{\log_2 3})$ terms. In particular this upper bound for
+minimum primitive weight holds on an unconditional infinite sequence
+of degrees, including every $5u(2^u+1)$ with $u$ odd and sufficiently large.
+For general $k$ the same count and the explicit binomial-digit sum
+hold when $k$ is any
+multiple of $u$ and
+$k^2(s+1)^4(1+\log(k(s+1)))^2=o(2^{k/2})$ along the sequence. The polylogarithmic weight conclusion follows whenever
+$k=O(\log n)$.
+The translates $F(X+1)$ are also primitive and satisfy the same
+weight bound. For $k<s$ the translate has exactly the weight of $F$.
+\end{theorem}
+
+\begin{proof}
+Write $q=2^k$, $d=s+1$, $E=\mathbb F_{q^d}$ and $h(X)=X^{s+1}+X$.
+On the projective line over $\mathbb F_s$ put
+\[
+ V=(Z^s+Z)^{s-1},\qquad U=(1+V)^{-1},\qquad
+               h(U)=\frac{V^s}{(1+V)^{s+1}}.
+\]
+For the projective structure of these trinomials see
+\href{https://arxiv.org/abs/1610.05853}{Bluher, \emph{A new identity of Dickson polynomials}}.
+Put $A=\mathbb P^1(\mathbb F_s)$ and
+$B=\mathbb P^1(\mathbb F_{s^2})\setminus A$, so $|B|=s(s-1)=b$.
+The identity $1+V=(Z^{s^2}+Z)/(Z^s+Z)$ shows that $U$ has one
+zero of order $b$ at infinity and simple poles at $B$.
+The zeros of $h(U)$ are the points of $A$, each of order $b$,
+and its poles are the points of $B$, each of order $d$.
+The function $h(U)$ is invariant under $\mathrm{PGL}_2(\mathbb F_s)$.
+Indeed affine transformations preserve $V$, and inversion preserves
+the divisor of $h(U)$ and hence multiplies it by a constant.
+The constant squares to one. Affine transformations and inversion
+generate the group.
+
+Choose $g\in\mathrm{PGL}_2(\mathbb F_s)$ acting in a single
+$d$-cycle on $A$. For example use multiplication by a generator of
+$\mathbb F_{s^2}^{\times}/\mathbb F_s^{\times}$ on the projective
+lines in $\mathbb F_{s^2}$. The $d$ functions $U\circ g^i$ have
+distinct zeros, and the invariance just proved gives
+\[
+        \prod_{i=0}^{d-1}(X+U(g^iZ))=h(X)+h(U(Z)).
+\]
+Choose $C\in\mathrm{PGL}_2(E)$ with $C^{(q)}=gC$, where the
+superscript raises coefficients to $q$. Indeed $Z^q=gZ$ has $q+1$
+distinct projective solutions. In affine coordinates its polynomial
+has derivative $c Z^q+a$ for $gZ=(aZ+b')/(cZ+e)$, and a common
+root with the derivative would contradict $ae-b'c\ne0$. When $c=0$,
+infinity supplies the extra simple solution. All solutions belong to
+$E$ since $g^d=1$. Choose $C$ taking $0,1,\infty$ to three of these
+solutions. Then $C^{(q)}=gC$ by equality at three points.
+Put $f=U\circ C$ and $v=h(f)$.
+Invariance gives $v\in\mathbb F_q(T)$. The displayed product, evaluated at $C(T)$, gives the coefficient norm
+$N_{E/\mathbb F_q}f=v$.
+For every $t\in\mathbb F_q$ with $C(t)\notin A\cup B$ the element
+$f(t)\in E^\times$ satisfies $h(f(t))=v(t)\in\mathbb F_q$.
+
+\paragraph{All multiplicative characters.}
+Uniformly over nonprincipal characters $\chi$ of $E^\times$ we have
+\[
+        \left|\sum_{t\in\mathbb F_q,\ C(t)\notin A\cup B}
+                       \chi(f(t))\right|\ll s^2\sqrt q .
+\]
+The preimages of $A$ form one degree-$d$ orbit over $\mathbb F_q$,
+since $q$-Frobenius acts there through $g^{-1}$. The zero of $f$
+occurs at just one member $a$ of this orbit with multiplicity $b$.
+The entire pole set $C^{-1}B$ is $q$-stable and consists of simple
+poles. Hence
+\[
+            f(T)=c_0(T-a)^b/B_0(T),\qquad
+            B_0(T)=\prod_{w\in C^{-1}B,\ w\ne\infty}(T-w)
+                            \in\mathbb F_q[T].
+\]
+Here $a$ is finite because its $q$-orbit has length $d>1$.
+For $t\in\mathbb F_q$ the numerator gives the character $\chi^b$
+on the residue field at $a$. For each irreducible factor of $B_0$
+with root $w$, its value at $t$ equals the norm of $t-w$ to
+$\mathbb F_q$. Thus each such place contributes a character obtained
+from $\chi^{-1}|_{\mathbb F_q^\times}$ by the norm. By the Chinese
+remainder theorem the product is a Dirichlet character evaluated at
+$T-t$, up to a constant, of squarefree modulus degree at most
+$|A|+|B|=s^2+1$.
+If $\chi^b\ne1$, its local component at $a$ is nonprincipal,
+as $\mathbb F_q(a)=E$. The degree-one Dirichlet character estimate
+now gives the claimed bound. Omitting additional exceptional
+points costs $O(s^2)$. See \href{https://doi.org/10.1090/S0025-5718-97-00835-1}{Wan, \emph{Generators and irreducible polynomials over finite fields}, Theorem~2.1}.
+
+If $\chi^b=1$, its odd order divides $s-1$, hence divides $q-1$.
+It has the form $\chi_0\circ N_{E/\mathbb F_q}$ with $\chi_0$
+of the same order. The resulting character sum is that of $\chi_0(v(t))$.
+The function $v$ has poles of order $d$, coprime to $s-1$, and
+therefore is not an $\operatorname{ord}(\chi_0)$-th power even over
+the algebraic closure. The ordinary multiplicative Weil bound gives
+the same estimate.
+
+\paragraph{Primitive roots and the support.}
+There are $q+O(s^2)$ eligible parameters.
+For each squarefree divisor $e\mid q^d-1$, character orthogonality
+counts $q/e+O(s^2\sqrt q)$ parameters at which $f(t)$ lies in the
+index-$e$ subgroup. With $l=\omega(q^d-1)\le n$, the sieve of
+\href{https://www.shoup.net/papers/primroots.pdf\#page=5}{Shoup,
+\emph{Searching for primitive roots in finite fields}, Proposition~1}
+gives at least $c_1 q/(1+\log l)^2-c_2 l^2s^2\sqrt q$ primitive
+parameters, for absolute positive constants $c_1,c_2$. This proves
+the assertion under the stated unrestricted-$k$ hypothesis.
+
+For fixed $m\ge5$ we use the smaller error for a prime-index
+test at $p\nmid q-1$. An order-$p$ character of $E^\times$ is then
+trivial on $\mathbb F_q^\times$. In the displayed factorization of
+$f$ the denominator drops out, while $p\nmid b$ because every odd
+prime divisor of $b$ divides $q-1$. The sole remaining place has
+degree $d$, giving error $O(s\sqrt q+s^2)$ after deletions.
+
+For $x\ge1$ the number of $p\mid 2^n-1$ with $p\le x$ is at most
+$\tau(n)\sqrt x$, where $\tau$ counts divisors. For each possible
+$e=\ord_p(2)\mid n$ the primes divide $2^e-1$ and are $1\bmod e$,
+so their number is at most $\min(e,x/e)$. Summing the reciprocal
+weights above $T$ in dyadic intervals gives
+$\sum_{p>T,\,p\mid 2^n-1}p^{-1}\ll\tau(n)/\sqrt T$.
+Use Shoup's sieve only on the primes up to
+$T=\tau(n)^2(1+\log n)^8$ and the primes dividing $q-1$.
+There are at most $k+\tau(n)\sqrt T=n^{o(1)}$ of them for fixed
+$m$, by the elementary divisor bound. Remove the others by the union
+bound and the smaller single-prime error. This leaves at least
+\[
+ \frac{c_1q}{(1+\log n)^2}
+ -O\!\left(n^{o(1)}s^2\sqrt q
+       +q/(1+\log n)^4+n(s\sqrt q+s^2)\right).
+\]
+Since $q=s^m$ and $n=s^{1+o(1)}$, this is
+$\gg q/(1+\log n)^2$ for every fixed $m>4$.
+
+There is no multiplicity loss among the values from one twist.
+Indeed the affine subgroup $J$ of order $b$ fixes $U$, whose degree
+is $b$, so its fibers away from $A\cup B$ are free $J$-orbits.
+To see freeness, a nonidentity projectivity over $\mathbb F_s$ has
+all its fixed points in $\mathbb P^1(\mathbb F_{s^2})$. If $z'=jz$
+are in twists for $g,g'$ and $U(z)=U(z')$, taking $q$-th powers
+gives $g'jz=jgz$. Freeness of the full projective action there forces
+$g'=jgj^{-1}$. For $g'=g$, the affine map $j$ commutes with the
+cycle $g$ and fixes infinity. It fixes all of $A$ and hence is the
+identity. For different conjugacy classes the resulting sets are
+disjoint. There are at least $\varphi(d)/2$ such classes: take the
+generator powers of one Singer cycle. Their eigenvalue ratios are
+distinct up to inversion, which is necessary for conjugacy. Dividing
+the resulting primitive root count by $n$ gives the assertion.
+
+The corresponding total number of $a\in\mathbb F_q$ for which
+$h(X)+a$ is irreducible, without an order condition, is exactly
+\[
+                  \frac{\varphi(d)}{2d}\bigl(q-(-1)^{k/u}\bigr).
+\]
+Indeed $h(U)$ has degree $|\mathrm{PGL}_2(\mathbb F_s)|$ and free
+fibers off $A\cup B$, so rational $a\ne0$ determine projective
+Frobenius classes. Irreducibility means a single $d$-cycle, or
+equivalently an element of order $d$. These nonsplit classes are
+classified by their eigenvalue ratio up to inversion. In each twist
+no point of $A$ satisfies $z^q=gz$. For $k/u$ even the two
+eigenpoints are exactly the solutions in $B$. For $k/u$ odd such
+a solution would satisfy $g^2z=z$ since $q^2$ fixes $B$. It would
+then be an eigenpoint, fixed by $g$ but moved by $q$.
+Each remaining solution gives a different root on that twist, and
+there are $d$ roots per irreducible polynomial.
+
+For such a value $\alpha=f(t)$ put $a=h(\alpha)$ and let $M$ be
+its binary minimal polynomial. Then $\deg M\le k$, and $M(h(X))$
+has the primitive degree-$n$ root $\alpha$. Degree forces
+$\deg M=k$ and makes the entire monic composition its minimal
+polynomial. For each $j$, $h(X)^j=X^j(1+X^s)^j$ has exactly
+$2^{\operatorname{popcount}(j)}$ terms. If $k<s$, the supports for
+different $j$ are disjoint by reduction modulo $s$. Taking
+$r=\lceil\log_2(k+1)\rceil$, the sum of these weights for
+$0\le j<2^r$ is $3^r$, giving the bound.
+\end{proof}
+
+\paragraph{All six binary fractional linear images.}
+Put $h(X)=X^{s+1}+X$, $d=s+1$, $q=2^k$, $G=q^d-1$, and
+$Q=G/(q-1)$. For any irreducible composition $F=M(h)$ with root $z$,
+the constant coefficient of the relative minimal polynomial
+$X^{s+1}+X+h(z)$ gives
+\[
+            z^Q=h(z)=z(z+1)^s,\qquad (z+1)^s=z^{Q-1}.
+\]
+Now $\gcd(Q-1,G)=\gcd(Q-1,q-1)=\gcd(d-1,q-1)=1$.
+Raising to the $s$th power is also an automorphism. Hence $z$ and
+$z+1$ generate the same subgroup, regardless of its order.
+The translated polynomial is $M(X^{s+1}+X^s)$, so each outer
+monomial of degree $j$ again contributes $2^{\operatorname{popcount}(j)}$
+terms. For $k<s$ different $j$ contribute on disjoint intervals
+$[sj,sj+j]$. The original and translated weights are then equal.
+Taking reciprocals preserves both weights and orders.
+
+Suppose now that $z$ is primitive and $k=mu$. The two remaining
+images $w=z/(z+1)$ and $w^{-1}$ have exact order
+\[
+      \operatorname{ord}(w)=
+      \begin{cases}Q,&m\text{ odd},\\ Q/d,&m\text{ even}.\end{cases}
+\]
+Indeed $w^s=z^{d-Q}$, so its order is $Q/\gcd(T,Q)$ for
+$T=(Q-d)/(q-1)=\sum_{i=0}^{d-2}(d-1-i)q^i$.
+Every common prime divisor of $T,Q$ divides $d$. For odd $m$ we
+have $q\equiv-1\pmod d$ and $Q\equiv1\pmod d$. For even $m$,
+$q\equiv1\pmod d$ gives $T\equiv d(d-1)/2\equiv0\pmod d$.
+Consequently $Q=d+(q-1)T\equiv d\pmod{d^2}$, proving the formula.
+In particular, for odd $m$ these two elements generate the full
+relative norm-one group.
+
+For fixed $m\ge5$ and sufficiently large $u$, all six images give
+distinct binary minimal polynomials. For $z$ and $z+1$ the relative
+norms are both the primitive element $h(z)$ of degree $k$.
+A conjugacy between them would therefore be a power of $q$-Frobenius,
+of odd order dividing $d$. Iterating a translation by one that many
+times is impossible. The norms of their inverses are $h(z)^{-1}$,
+which for $k>2$ is not conjugate to $h(z)$: no $2^i+1$ with
+$0\le i<k$ is divisible by $2^k-1$. Finally $w$ has smaller order
+than $z$ and greater order than $2^{n/2}+1$ for large $u$.
+It has binary degree $n$, and a conjugacy with its inverse would
+force $n$ even and $w^{2^{n/2}+1}=1$.
+
+The two norm-one elements also have sparse minimal polynomials.
+Write $M(Y)=\sum m_jY^j$. The involution $X\mapsto X/(X+1)$
+gives the polynomial $\sum_j m_j X^j(X+1)^{(s+1)(k-j)}$ for $w$.
+Its degree is $n$ since $F(1)=1$. For $k<s$ the binary expansions
+of $k-j$ and $s(k-j)$ have disjoint supports. The weight of this
+polynomial and its reciprocal is at most
+$\sum_{i=0}^k4^{\operatorname{popcount}(i)}
+ =O(k^{\log_2 5})$. Thus on the infinite sequences above four
+primitive polynomials have weight $O((\log n)^{\log_2 3})$, and
+the two norm-one polynomials have weight $O((\log n)^{\log_2 5})$.
+
+\paragraph{The base degree is necessary.}
+If $M(X^{2^u+1}+X)$ is primitive of degree $k(2^u+1)$, where
+$\deg M=k$, then $u\mid k$. To see the restriction already imposed
+by irreducibility, let $a\in\mathbb F_{2^k}$ and suppose that
+$X^{2^u+1}+X+a$ is irreducible. For a root $x$,
+$x^{2^u}=1+a/x$. Put $g_0=\gcd(k,u)$ and $w=u/g_0$. Iterating the
+semilinear equation $k/g_0$ times gives $x^{2^{kw}}=P(x)$ for
+$P\in\mathrm{PGL}_2(\mathbb F_{2^k})$. The $2^u$-th coefficient
+power of $P$ cyclically permutes the factors of its matrix product,
+so it is conjugate to $P$. Thus
+$\operatorname{tr}(P)^2/\det(P)\in\mathbb F_{2^{g_0}}$. If $P$ has
+distinct eigenvalues this invariant is $\lambda+\lambda^{-1}$ for their
+ratio $\lambda$, so the projective order $t$ divides $2^{g_0}-1$
+or $2^{g_0}+1$. For a repeated eigenvalue $t\le2$. Consequently
+$2^u+1\mid wt$, since $x\in\mathbb F_{2^{kwt}}$. For $w\ge2$,
+$(2^{g_0})^w+1>w(2^{g_0}+1)$ except at $(g_0,w)=(1,2),(1,3)$,
+as follows first at $w=2$ and then by induction (also at $w=4$
+when $g_0=1$). The first exception gives $5\nmid 2t$ for $t\le3$.
+Relative irreducibility therefore forces $u\mid k$ or $u=3$, $3\nmid k$.
+
+\paragraph{The exceptional irreducibles are seventh powers.}
+Suppose $u=3$, $3\nmid k$ and $q=2^k$. Here $s=8$, $d=9$, $b=56$.
+The invariant quotient $h(U)$ has degree $9\cdot56=504=|G|$ for
+$G=\mathrm{PGL}_2(\mathbb F_8)$. Its fibers outside $0,\infty$ are
+single free $G$-orbits. If $h(U(z))\in\mathbb F_q^\times$, there is
+therefore a unique $g\in G$ with $z^q=gz$. Write $\sigma$ for
+$q$-Frobenius on $A=\mathbb P^1(\mathbb F_8)$, of order three.
+The roots $U(jz)$ are labeled by $j^{-1}\infty\in A$, and Frobenius
+permutes them by $L=g^{-1}\sigma$. Thus irreducible fibers correspond
+to nine-cycles in $G\sigma$.
+
+All such nine-cycles are $G$-conjugate. Indeed $L^3\in G$ has order
+three. These elements of $G$ have one conjugacy class of size $56$, since
+their eigenvalue ratios are the two primitive cube roots, interchanged
+by field conjugation, and their centralizer is the nonsplit torus
+of order nine. For a fixed cube $h_0=L^3$, another lift in $G\sigma$
+is $tL$ for $t$ in this cyclic torus. Conjugation by $L$ acts on it
+as an exponent $e\equiv1\pmod3$, because $L$ fixes $h_0$. Thus
+$(tL)^3=t^{1+e+e^2}h_0=t^3h_0$, giving at most three lifts.
+There are at most $168$ nine-cycles in $G\sigma$. Each has
+$G$-conjugacy class of size $168$, since its centralizer in the full
+symmetric group is generated by the nine-cycle itself, and
+its intersection with $G$ has order three.
+
+For one of these twists all $q+1$ solutions to $z^q=gz$ lie in
+$E=\mathbb F_{q^9}$, since $L^9=1$ and $q^9$ fixes the coefficients
+of $G$. The same three-point parametrization and $q$-stable pole
+divisor give $f(T)=c_0(T-a_0)^{56}/B_0(T)$ with
+$B_0\in\mathbb F_q[T]$. Every order-seven character of $E^\times$
+is trivial on $\mathbb F_q^\times$, since $7\nmid q-1$. It therefore
+takes a constant value on the nonexceptional parameters of this twist.
+One twist contains a root of $X^9+X+1$. Its roots satisfy
+$x^8=(x+1)/x$, $x^{64}=1/(x+1)$, hence $x^{73}=1$. They lie in
+$\mathbb F_{2^9}$ and none lies in $\mathbb F_8$, where a nonzero
+root would satisfy $x^2+x+1=0$. They thus still have degree nine
+over $\mathbb F_q$. At such a root the character is one.
+A change of twist by $G$-conjugacy replaces $U(z)$ by $U(jz)$,
+another Frobenius conjugate in the same fiber. Equivalently
+$z'=jz$ changes $g$ to $j^{(q)}gj^{-1}$, and $L$ to $jLj^{-1}$.
+Every root on every irreducible fiber is therefore a seventh power,
+giving the claimed restriction for primitive compositions.
+
+\paragraph{Five terms in the separated-support range.}
+For $k<2^u$ exactly two primitive binary compositions $M(h)$ have at
+most five terms. They are $X^3+X+1$ and $X^{10}+X^5+X^2+X+1$.
+Indeed, for $k>1$ the irreducible $M$ has constant one and
+at least two positive exponents. Their disjoint contributions have
+weight at least two each. Equality forces both exponents to be
+powers of two, and separability forces the smaller to be one.
+Thus $M(Y)=Y^{2^a}+Y+1$ and its roots lie in
+$\mathbb F_{2^{2a}}$, giving $k=2^a\le2a$ and $k\in\{2,4\}$.
+The conditions $u\mid k$ and $k<2^u$ give respectively $u=2,4$.
+The degree-$68$ candidate has factor $X^4+X^3+1$.
+For $k=1$, primitivity forces $u=1$ and $M=Y+1$.
+The two surviving compositions pass their prime-index order tests.
+
+\paragraph{Five terms in arbitrary even outer degree.}
+For every even $k$, without a restriction on $k/s$, exactly one
+primitive binary composition of weight at most five is possible. It is
+$X^{10}+X^5+X^2+X+1$ at $(u,k)=(2,2)$.
+More generally, if at most two of the positive exponents are odd,
+the only additional primitive example is $X^3+X+1$.
+
+Indeed $h=X(X+1)^s$ has zero orders $1,s$ at $0,1$. For any
+nonzero polynomial $V(h)$ its order at $1$ equals $s$ times its order
+at $0$. Let $F=M(h)$ be squarefree of degree greater than one and
+suppose it has precisely two odd exponents $a<b$. Its derivative is
+\[
+                X^{a-1}(1+X^{b-a})=(X+1)^s M'(h).
+\]
+Comparing orders at $0,1$ gives $2^{v_2(b-a)}=sa$. As $a$ is odd,
+$a=1$ and $b=1+st$ for an odd positive $t$. Put
+$R_t=1+X+\cdots+X^{t-1}$. The derivative now gives
+$M'(h)=R_t^s$. The extension $\mathbb F_2(X)/\mathbb F_2(h)$ is
+separable, as $h'\ne0$. Thus $R_t\in\mathbb F_2(h)$, and it lies
+in $\mathbb F_2[h]$ because a finite pole of a reduced rational function
+of $h$ would be a finite pole after substitution of the polynomial
+$h$. For $t>1$, $R_t+1=X(X^{t-1}+1)/(X+1)$ has order one at zero
+and odd order $2^{v_2(t-1)}-1$ at one. This contradicts the required
+ratio $s$, proving $b=s+1$. This argument only requires the displayed
+derivative to be nonzero.
+
+Likewise, if $X^A+X^B\in\mathbb F_2[h]$ for $0<A<B$, the same
+orders give $2^{v_2(B-A)}=sA$. Hence $A$ is a power of two and
+$B=A(1+st)$ with $t$ odd. Taking the $A$-th root leaves
+$X+X^{1+st}\in\mathbb F_2[h]$ by separability. The derivative
+argument forces $t=1$, so the binomial is $h^A$.
+
+For a primitive composition the number of odd exponents is positive
+and even, since $F'\ne0$ and $F'(1)=0$. In even degree the leading
+exponent is even, leaving exactly two odd ones at weight at most five.
+With two odd exponents in any degree, removing $1+h$ leaves zero or
+a binomial on two even positive exponents. The binomial lemma gives
+$M=1+Y$ or $M=1+Y+Y^{2^j}$ with $j\ge1$. In the latter case
+$k=2^j\le2j$, as above. For $k=2$ the admissible $u$ are $1,2$.
+For $k=4$ they are $1,2,4$. In the four cases
+$(u,k)=(1,2),(1,4),(2,4),(4,4)$ the respective proper factors are
+$X^2+X+1$, $X^4+X^3+X^2+X+1$, $X^4+X+1$, and $X^4+X^3+1$.
+The remaining cases give the two stated primitive polynomials.
+
+\paragraph{The four odd exponents.}
+Suppose all positive exponents of a five-term irreducible
+\(F=M(h)\) are odd. Let \(a\) be their minimum and let \(L\)
+be the largest power of two dividing all their differences. Write
+\(F+1=X^a Q(X)^L\), where \(Q\) has constant one, four terms,
+and at least one odd exponent. The order of \(F+1\) at one is
+\(sa\), since its order at zero is \(a\). Hence \(L\mid sa\),
+and \(L\mid s\) as \(a\) is odd. Each \(h^j=X^j(1+X^s)^j\)
+has all exponents congruent to \(j\bmod L\). The substitution
+into \(h\) is injective, so \(F+1=h^a R(h)^L\) for a polynomial
+\(R\) with \(R(0)=1\). It follows that
+\(Q=(X+1)^{sa/L}R(h)\).
+
+If \(L<s\), then \(B=sa/L\) is even and
+\(Q'=(X+1)^{B+s}R'(h)\). This derivative is nonzero and vanishes
+at one. Exactly two exponents of \(Q\) are therefore odd, say
+\(v<w\). Its derivative has order \(v-1\) at zero and
+\(2^{v_2(w-v)}\) at one. Applying the two valuations to the
+right-hand side gives
+\[
+      2^{v_2(w-v)}=B+s v=(s/L)(a+Lv),
+\]
+which is impossible since \(a+Lv>1\) is odd. Thus \(L=s\) exactly.
+
+The four-term polynomial \(Q\) has order \(a\) at one, so the
+binary expansion of \(a\) has at most two ones. Indeed, every
+binary polynomial of exact order \(t\) at one has at least
+\(2^{\operatorname{popcount}(t)}\) terms. First reduce modulo
+\(X^{2^b}+1\) with \(2^b>t\), which cannot increase weight.
+Split the result into halves \(C+X^{2^{b-1}}D\).
+If \(t<2^{b-1}\), the sum \(C+D\) has order \(t\) and no
+greater weight. Otherwise \(C=D\) and the original weight is twice
+the weight of \(D\), whose order is \(t-2^{b-1}\). Induction proves
+the bound.
+
+For \(u\ge3\) all positive exponents therefore agree with the odd
+degree \(n\) modulo eight. For the monic integer lift with coefficients
+zero and one, \(XF'\equiv n(F-1)\pmod 8\). Taking the resultant
+with \(F\) gives discriminant
+\(\operatorname{disc}(F)\equiv(-1)^{(n-1)/2}n\pmod 8\).
+By Stickelberger--Swan, odd-degree irreducibility requires this to
+be one. Thus \(n\equiv1,7\pmod8\). The residue seven contradicts
+the bound on the binary weight of \(a\), since \(n\equiv a\pmod s\).
+In particular \(k\equiv1\pmod8\), and \(k\bmod 2^u\) is either
+one or \(1+2^j\) with \(3\le j<u\).
+
+\paragraph{Complete classification at five terms.}
+\begin{theorem}\label{thm:all-projective-five-term-compositions}
+Let $u\ge1$ and let $M$ be a nonconstant monic binary polynomial.
+Exactly four irreducible binary polynomials of weight at most five
+have the form $F=M(X^{2^u+1}+X)$. Three are primitive.
+\[
+\begin{array}{c|c|l|r}
+ u&M(Y)&F(X)&\operatorname{ord}(X\bmod F)\\\hline
+ 1&Y+1&X^3+X+1&7\\
+ 1&Y^3+Y+1&X^9+X^7+X^5+X+1&511\\
+ 2&Y^2+Y+1&X^{10}+X^5+X^2+X+1&1023\\
+ 3&Y+1&X^9+X+1&73
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+We first finish the four-odd case for $s=2^u\ge8$. Its least exponent
+$a$ is odd and has at most two ones in binary. Write $a=1+p$,
+where $p=0$ or $p$ is a power of two. The congruence $a\equiv1\pmod8$
+above gives $p\ge8$ if $p>0$. The outer degree $k$ is odd, so
+$h^k=X^k(1+X^s)^k$ has top two exponents $n$ and $n-s$.
+Every lower power of $h$ has degree at most $n-(s+1)$.
+Thus the top two exponents of the previously defined $Q$ are
+consecutive, and $Q=1+X^v+X^e+X^{e+1}$ for $0<v<e$.
+With $R_v=1+X+\cdots+X^{v-1}$, division by $X+1$ gives
+\[
+                R_v+X^e=(X+1)^p R(h).
+\]
+
+Take $g=s$ if $p=0$, and $g=\min(p,s)$ otherwise.
+In either case $g\ge8$ and $g$ divides both $p$ and $s$.
+Write $R(Y)=\sum_{i=0}^{g-1}Y^i R_i(Y)^g$. The right side of
+the last equation is then
+\[
+              \sum_{i=0}^{g-1} X^i
+                   \left((X+1)^{(p+si)/g}R_i(h)\right)^g.
+\]
+For every $0\le i<\min(v,g)$ except $i\equiv e\pmod g$, the
+left component in this residue class after taking the $g$-th root
+is $R_{\ell_i}$, where $\ell_i$ is either
+$\lfloor v/g\rfloor$ or $\lceil v/g\rceil$.
+Its constant coefficient gives $R_i(0)=1$, so its order at one
+is exactly $(p+si)/g$. These orders are distinct as $i$ varies,
+whereas the lengths $\ell_i$ take at most two values. There are
+therefore at most two nonexceptional residues and $\min(v,g)\le3$.
+It follows that $v\le3$, and each nonexceptional $R_{\ell_i}$ is $1$.
+
+If $p>0$ the required order is positive at every residue. Thus
+$v=1$ and $1+X^e=(1+X^p)R(h)$. Divisibility at one implies $p\mid e$,
+so $R(h)=R_{e/p}(X)^p$. By separability $R_{e/p}(X)\in\mathbb F_2[h]$.
+A repunit of even length has different values at zero and one.
+For odd length greater than one the valuation argument above
+again excludes membership. Hence $e=p$, $R=1$ and
+$M=1+Y^a$ is reducible since $a>1$.
+
+If $p=0$, only $i=0$ can be nonexceptional, giving $v\le2$.
+The simple zero of $Q$ at one requires $Q'(1)=1$, which makes
+$v$ even. Thus $v=2$ and $R(h)=1+X+X^e$. The binomial lemma
+forces $e=s+1$ and $R(Y)=1+Y$. We obtain
+$M(Y)=1+Y(1+Y)^s=1+Y+Y^{s+1}$.
+Irreducibility of $F$ implies that of $M$. Applying the relative
+degree restriction to $M$ itself over $\mathbb F_2$ gives $u=3$
+when $s\ge8$. Its composition in degree $81$ has the proper factor
+$X^9+X^8+X^5+X+1$.
+
+It remains to collect the lower degrees and the two-odd case.
+For $u=1$ the cubic classification of Section~\ref{sec:sparse-cubic-components}
+gives the first two rows. For $u=2$ relative irreducibility forces
+even $k$, and the binomial lemma and proper factors above leave
+the third row. For $u\ge3$ and two odd exponents the same argument
+forces $M=1+Y$ or $1+Y+Y^k$ with $k=2,4$.
+The only additional irreducibility cases to test are $u=3$,
+$k=1,2,4$ because the divisibility restriction for relative
+irreducibility allows $u=3$, $3\nmid k$. The first gives the fourth
+row. At $k=2,4$ the proper factors are $X^2+X+1$ and $X^4+X^3+1$,
+respectively. The table exhausts the possibilities.
+\end{proof}
+
+At $u=6$, take $s=64$, $k=60$ and
+$M(Y)=Y^{60}+Y^{36}+Y^{16}+Y+1$.
+Then $M(X^{65}+X)$ is primitive of degree $3900$ and has exactly
+$16+4+2+2+1=25$ terms. The distinct supports are
+$\{j+64a:a\text{ is a binary submask of }j\}$ for
+$j=0,1,16,36,60$. The complete group-order factorization in
+\path{data/mersenne-3457-4096.json} and all prime-index powers are
+checked by
+\nolinkurl{scripts/check_polylogarithmic_primitive_compositions.py}.
+The four primitive images have distinct polynomials of weight $25$.
+The remaining two have weight $1129$ and exact order
+$(2^{3900}-1)/(65(2^{60}-1))$.

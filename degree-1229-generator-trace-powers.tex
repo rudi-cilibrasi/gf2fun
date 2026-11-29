@@ -1,0 +1,65 @@
+\section{Comparing 230 million numerical powers with conjugate products of sparse roots}
+\label{sec:1229-generator-trace-powers}
+
+Let $g$ be the certified degree-$1229$ generator. Take $a=1$ or
+$a=2^h+1$ for a prime $53\le h\le281$. For each of these $46$ choices
+and each positive odd $m<10^7$, the logarithm of $g^{am}$ is explicit.
+Among the $230000000$ exponent choices, $229988822$ are coprime to
+$G=2^{1229}-1$. The exceptions come from the odd multiples of $36871$
+and $46703$. The cofactor prime floor ensures every $am$ is a unit
+modulo $C$. The powers $(g^K)^{am}$ therefore all have order $C$.
+
+Even after projection these powers occupy $230000000$ different orbits
+under Frobenius and inversion. A collision between two exponents $u,w$
+gives $2^iu\equiv\pm w\pmod C$ with $0\le i\le614$, after interchanging
+them if necessary. Yet $(2^{614}+1)(2^{281}+1)9999999<C$. Thus the
+only possible equality is $2^iu=w$ in the integers. Both exponents
+are odd, so $i=0$. The lowest $24$ bits recover $m$, and division by
+$m$ recovers $a$. This also proves there are $565340000000$ distinct
+field elements after admitting both signs and all conjugates.
+
+For each of the $319583$ reciprocal pairs of irreducible pentanomials,
+choose a root $r$. Let $e=1$ or $e=2^j\pm1$ with $2\le j\le614$.
+For each $v\in\{1,K\}$ the comparison tests $392128341$ sparse-root
+images against the $230000000$ numerical powers. It gives
+\[
+     (r^e)^v\ne (g^{am})^{\pm2^i v}
+       \qquad (0\le i<1229)
+\]
+for all the indicated choices. In particular no direct or reciprocal
+Frobenius identification in this family supplies a sparse-root logarithm.
+The integer $90189518430000000$ counts pairs of inputs per comparison;
+different pairs can encode the same algebraic condition.
+Mixed comparisons, with just one side raised to $K$, are also impossible.
+All raw generator powers and sparse roots retain the two largest known
+primes in their orders. Each $e$ is a unit modulo $G$, since both
+$2^j-1$ and $2^j+1$ divide $2^{2j}-1$ and $\gcd(2j,1229)=1$.
+Every projected element has order dividing $C$.
+
+For a field element $u$, bit $k$ of its comparison key is
+$\operatorname{Tr}(u^{s_k}+u^{-s_k})$, where $s_k=1949+2k$ and
+$0\le k<64$. Frobenius and inversion preserve every bit. Fix $s_k,a,v$
+and put $x=g^{avs_k}$. If $D$ is the product of the minimal polynomial
+of $x$ and its reciprocal, then $D'/D$ has coefficient
+$\operatorname{Tr}(x^t+x^{-t})$ at $T^{t-1}$. To select the odd $t$,
+write $D=E(T)^2+T O(T)^2$. In characteristic two,
+\[
+ \frac{D'}{D}=
+       \left(\frac{EO}{D}\right)^2+
+     T\left(\frac{O^2}{D}\right)^2 .
+\]
+Thus $[T^i](EO/D)$ gives the bit for $m=2i+1$. After extracting a
+block of $b$ coefficients, multiply its starting numerator by
+$T^{-b}$ modulo $D$ to obtain the next numerator. The checker transposes
+the $64$ resulting bit sequences and tests sampled words directly in
+the field, including both sides of a block boundary.
+
+The sorted arrays have no common key for either $v$. Three independently
+evaluated reciprocal Frobenius images inserted into each comparison
+are all recovered. The candidate arrays are produced by
+\path{scripts/check_1229_conjugate_power_transfers.cpp}. The finite
+comparison and its per-block digests are in
+\path{scripts/check_1229_generator_trace_powers.py}, its C++ backend,
+and \path{data/degree-1229-generator-trace-powers.json}. The generator
+files store little-endian $64$-bit words in increasing $m$ within each
+block, starting with $a=1$ and continuing in increasing $h$.

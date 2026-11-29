@@ -1,0 +1,131 @@
+\clearpage
+\section{All degree-sixteen labels in the cubic constant descent}
+\label{sec:1229-all-degree-sixteen}
+Put $q=256$, $B=\mathbb F_q$, $k=\mathbb F_{q^3}$, $H=\mathbb F_{2^{1229}}$
+and $G=2^{1229}-1$. Use the generator of the polynomial basis $x$,
+the rational function $R=h_0/h_1$ with $x=R(x^q)$, and
+$U_s=N_{Hk/H}(x+s)$ from Section~\ref{sec:1229-cubic-constant-descent}.
+\begin{theorem}
+For every one of the $4080$ binary irreducibles $P$ of degree $16$,
+there is an explicit multiplicative expression for $P(x)$ in the
+$699252$ elements $U_s$, with exponents taken modulo $G$.
+This includes all 80 degree-sixteen factors among the reduced binary
+Frobenius conjugates of Seroussi's pentanomial root in this model.
+At least seven of its degree-48 factors also have explicit reductions,
+giving expressions for 87 of its 106 distinct factors of relative degree
+two over $k$.
+\end{theorem}
+\begin{proof}
+Let $\lambda$ be a primitive cube root in $B$. Fix $a\in B^\times$,
+$d\in B$ such that $\operatorname{Tr}_{B/\mathbb F_2}(ad/(1+\lambda))=0$.
+For $p\in B\cup\{\infty\}$, put $v(W)=1/(W+p)$ or $v(W)=W$ at infinity, and
+put $h(W)=a v(W)^2+v(W)$. The projective source equation
+\[
+                    h(W)^q+\lambda h(W)+d=0
+\]
+gives 512 distinct points of $\mathbb P^1(k)$.
+Indeed the possible $h(W)$ form $d/(1+\lambda)+uB$ with
+$u\in k^\times$, $u^q=\lambda u$. Such $u$ exists since $3\mid q-1$
+and $3\mid q^2+q+1$. It has relative trace zero since
+$1+\lambda+\lambda^2=0$. For every $s$ on this affine line,
+$\operatorname{Tr}_{k/\mathbb F_2}(as)=0$ by the imposed trace condition
+and the odd extension degree $[k:B]=3$. Therefore $av^2+v=s$ has two
+distinct roots in $k$.
+
+At finite $p$ write $Y=T+p$, $D=h_0+p h_1$. The compact numerator is
+\[
+ J=(a+Y)D^2+\lambda(a h_1^2+h_1 D)Y^2+d(DY)^2 .
+\]
+The finite source polynomial is
+$S=a+Y^q+\lambda(a+Y)Y^{2q-2}+dY^{2q}$.
+Substitution gives $J(x^q)=h_1(x^q)^2(x+p)^2 S(x)$.
+At infinity the corresponding polynomials are
+\[
+ J=(aT^2+T+d)h_1^2+\lambda(a h_0^2+h_1h_0),
+ \qquad S=aT^{2q}+T^q+\lambda(aT^2+T)+d,
+\]
+and $J(x^q)=h_1(x^q)^2 S(x)$. All scalar constants have norm one to $H$.
+
+Take the product of all eight binary conjugates of the coefficients.
+For any compact factor of degree one or three over $B$, all its roots
+lie in $k$. Its coefficient norm consequently factors into binary
+polynomials $m_s$ with $s\in k$. For such $s$ of binary degree $e$,
+$U_s=m_s(x)^{24/e}$ and $24/e$ is invertible modulo $G$.
+The same applies to the finite source factors and the denominators.
+Every irreducible quadratic over $B$ instead has a binary irreducible
+of degree 16 as its coefficient norm. Indeed the binary degree of a
+root satisfies $e/\gcd(e,8)=2$, forcing $e=16$.
+
+The first certificate uses $1074$ ordinary projective sublines from
+Section~\ref{sec:1229-cubic-constant-descent} and $2931$ of the quadratic
+covers above. In the archived order each compact polynomial factors over
+$B$ in degrees one, two and three, and exactly one new binary quadratic
+norm occurs. Its multiplicity is at most 14. Both this multiplicity and
+the Frobenius exponent $q$ are units modulo $G$: for every prime
+$\ell\mid G$, the order of $2$ modulo $\ell$ is 1229. These substitutions
+express $4005$ distinct labels in terms of the cubic linear base.
+
+For the remaining 75 labels take projectivities
+$M=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ over $B$
+of order two. The source $z^q=M(z)$ is a projective subline in
+$\mathbb F_{q^2}$. Indeed the order-two condition gives the degree-two
+descent condition of Section~\ref{sec:1229-cubic-constant-descent},
+or one can apply $q$-th powering twice to the projective equation.
+Its finite factors over $B$ have degree one or two. The compact
+$(cT+a)h_0+(dT+b)h_1$ in each chosen row factors in degrees at most
+three. The signed equations from the source and the $q$-th power of the
+compact norm restrict to the $75\times75$ identity matrix on the remaining
+columns. Thus each gives its designated missing label with coefficient
+$+1$. The independent verifier multiplies each unprojected norm identity
+in $H$. The number of binary irreducibles of degree 16 is
+$(2^{16}-2^8)/16=4080$, completing the census.
+\end{proof}
+
+\paragraph{A degree-48 input without a one-row reduction.}
+In the basis of $k$ with modulus $\mathtt{100001b}$, set
+\[
+ (p,a,b,c)=(10268700,4296058,6456248,15096460),\qquad
+ h(W)=a/(W+p)^2+b/(W+p)+c.
+\]
+For $h(W)\in B$, the two inverse images of every value belong to $k$:
+the verifier checks $\operatorname{Tr}_{k/B}(a/b^2)=0$ and
+$\operatorname{Tr}_{k/\mathbb F_2}(ac/b^2)=0$.
+Write $Y=T+p^q$, $D=h_0+ph_1$, $d=c^q+c$. The compact polynomial
+\[
+ (a^q+b^qY)D^2+(a h_1^2+b h_1D)Y^2+d(DY)^2
+\]
+has ten linear factors and two distinct quadratics over $k$.
+The coefficient norms to $\mathbb F_2$ of the two quadratics have
+masks $\mathtt{145e5e2dc6dd1}$ and $\mathtt{1be585a446597}$.
+The first divides the reduced representative of the $2^{229}$-th power
+of Seroussi's root and has no ordinary one-row split. The second has an
+ordinary projective pencil whose residual quintic splits. Substitution
+gives the first logarithm in terms of the linear base. The earlier
+single-pencil degree-48 example occurs at Frobenius index 512.
+\nolinkurl{scripts/check_1229_cubic_constant_covers.py} verifies the
+two unprojected identities at index 229, including the compact and
+source factorizations.
+
+Five more binary degree-48 inputs reduce by successive covers.
+At Frobenius index $504$ the target $\mathtt{1f398ffe8d6a5}$ has
+partner $\mathtt{18347814cda23}$. A second cover through this
+partner has twelve linear residual factors. At index $682$ the target
+$\mathtt{120113c991d6d}$ reduces through $\mathtt{1ad9d3b248297}$ to
+$\mathtt{14cb922bc9561}$, which has a split ordinary pencil. At index $687$ three quadratic
+covers take $\mathtt{1e775a931b5d5}$ through $\mathtt{12085c7bd0111}$
+and $\mathtt{1abfe9edd8201}$ to the linear base. At index $877$ the
+target $\mathtt{174b5379f0ff5}$ reduces through
+$\mathtt{1294be840c843}$ to $\mathtt{1f66629125667}$, which has a
+split ordinary pencil. At index $965$ three quadratic covers take
+$\mathtt{1270c87778f3b}$ through $\mathtt{140950df3165d}$ and
+$\mathtt{1c6072e4d0e2b}$ to the base. The checker reconstructs each intermediate
+compact polynomial, checks every target multiplicity, and multiplies
+out each identity in the original binary field. Together with indices 229 and 512, these paths
+give seven certified degree-48 inputs, bringing the total to $87$
+of the $106$ relative-degree-two factors found in the conjugates.
+
+The ordered certificate and the 75 involutions are checked by
+\nolinkurl{scripts/check_1229_artin_schreier_pivots.py}.
+The option \texttt{--all-field-identities} also multiplies out the
+4005 intermediate identities. The numerical logarithms of the cubic
+linear base and the logarithm of the pentanomial root remain open.

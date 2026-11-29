@@ -1,7 +1,4 @@
-"""Phase 2 of 943-bit Wiedemann: Compute minimal polynomial of sequence s[0..2N-1] mod C
-using FLINT's subquadratic fmpz_mod_poly half-GCD (takes ~15 seconds for N=52488!).
-Also supports --selftest on a toy 200x200 matrix mod C to verify Phases 1, 2, 3 end-to-end!
-"""
+"""Compute and optionally certify a scalar Wiedemann recurrence using FLINT half-GCD."""
 import argparse, gzip, struct, time
 from pathlib import Path
 from flint import fmpz, fmpz_mod_poly_ctx
@@ -22,15 +19,15 @@ def write_u960(val):
     limbs = [(val >> (64 * i)) & ((1 << 64) - 1) for i in range(15)]
     return struct.pack("<15Q", *limbs)
 
-def read_moments(raw):
+def read_moments(raw, modulus=COFACTOR, width=120):
     if len(raw) < 8:
         raise ValueError("missing scalar sequence header")
     n, count = struct.unpack_from("<II", raw)
-    if not n or count != 2*n or len(raw) != 8+120*count:
+    if not n or count != 2*n or len(raw) != 8+width*count:
         raise ValueError("the sequence must supply exactly twice the matrix dimension in moments")
-    seq = [read_u960(raw, 8+120*i) for i in range(count)]
-    if any(v >= COFACTOR for v in seq):
-        raise ValueError("scalar moment outside the cofactor residue range")
+    seq = [int.from_bytes(raw[i:i+width], "little") for i in range(8, len(raw), width)]
+    if any(v >= modulus for v in seq):
+        raise ValueError("scalar moment outside the requested residue range")
     return n, seq
 
 def half_gcd_minpoly(seq, C, certify_rank=False):
@@ -152,22 +149,23 @@ def main():
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--seq", type=Path, help="binary or gzip-compressed scalar moments from phase one")
     ap.add_argument("--out", type=Path, help="destination for the phase-three coefficients")
-    ap.add_argument("--certify-rank", action="store_true", help="check a full-rank Krylov certificate over the composite modulus")
+    ap.add_argument("--certify-rank", action="store_true", help="check a full-rank Krylov certificate for the selected modulus")
+    ap.add_argument("--prime183", action="store_true", help="use the known 183-bit factor and 24-byte residues")
     args = ap.parse_args()
+    modulus, width = (PRIMES[-1], 24) if args.prime183 else (COFACTOR, 120)
 
     if args.selftest:
-        # Test on a random degree-300 recurrence mod 943-bit C!
         import random
         rng = random.Random(42)
         L_true = 300
         # monic poly of deg 300
-        p_true = [rng.randrange(1, COFACTOR) for _ in range(L_true)] + [1]
-        seq = [rng.randrange(COFACTOR) for _ in range(L_true)]
+        p_true = [rng.randrange(1, modulus) for _ in range(L_true)] + [1]
+        seq = [rng.randrange(modulus) for _ in range(L_true)]
         for k in range(L_true, 2 * L_true):
-            val = (-sum(p_true[j] * seq[k - L_true + j] for j in range(L_true))) % COFACTOR
+            val = (-sum(p_true[j] * seq[k - L_true + j] for j in range(L_true))) % modulus
             seq.append(val)
         t0 = time.time()
-        p_rec = half_gcd_minpoly(seq, COFACTOR)
+        p_rec = half_gcd_minpoly(seq, modulus)
         print(f"Selftest L={L_true}: recovered deg={len(p_rec)-1} in {time.time()-t0:.3f}s, exact match={p_rec == p_true}")
         assert p_rec == p_true
         return
@@ -177,33 +175,33 @@ def main():
     t0 = time.time()
     with (gzip.open(args.seq, "rb") if args.seq.suffix == ".gz" else args.seq.open("rb")) as stream:
         raw = stream.read()
-    N, seq = read_moments(raw)
+    N, seq = read_moments(raw, modulus, width)
     seq_len = len(seq)
     print(f"Loaded sequence: N={N}, seq_len={seq_len}")
-    print(f"Unpacked {len(seq)} 943-bit integers in {time.time()-t0:.2f}s. Running FLINT Half-GCD...")
+    print(f"Unpacked {len(seq)} {modulus.bit_length()}-bit integers in {time.time()-t0:.2f}s. Running FLINT Half-GCD...")
     t1 = time.time()
-    p = half_gcd_minpoly(seq, COFACTOR, args.certify_rank)
+    p = half_gcd_minpoly(seq, modulus, args.certify_rank)
     L = len(p) - 1
     print(f"Half-GCD DONE in {time.time()-t1:.2f}s! Minimal polynomial degree L = {L} / {N}")
 
     # Verify recurrence on 20 random positions!
     import random
     for k in random.sample(range(seq_len - L), min(20, seq_len - L)):
-        chk = sum(p[j] * seq[k + j] for j in range(L + 1)) % COFACTOR
+        chk = sum(p[j] * seq[k + j] for j in range(L + 1)) % modulus
         assert chk == 0, f"Recurrence check failed at k={k}!"
-    print("Verified recurrence on 20 random shifts: ALL ZERO mod C!")
+    print(f"Verified the recurrence at {min(20, seq_len - L)} sampled shifts.")
 
     # Compute c[k] = (-p[0]^{-1} * p[k+1]) mod C for k = 0..L-1
     from math import gcd
-    g = gcd(p[0], COFACTOR)
+    g = gcd(p[0], modulus)
     if g != 1:
         raise RuntimeError(f"WHOA!! p[0] SHARES A FACTOR WITH C: gcd = {g}!!")
-    neg_inv_p0 = (-pow(p[0], -1, COFACTOR)) % COFACTOR
+    neg_inv_p0 = (-pow(p[0], -1, modulus)) % modulus
     with open(args.out, "wb") as out:
         out.write(struct.pack("<I", L))
         for k in range(L):
-            ck = (neg_inv_p0 * p[k + 1]) % COFACTOR
-            out.write(write_u960(ck))
+            ck = (neg_inv_p0 * p[k + 1]) % modulus
+            out.write(ck.to_bytes(width, "little"))
     print(f"Saved Phase 3 coefficients (L={L}) to {args.out}")
 
 if __name__ == "__main__":

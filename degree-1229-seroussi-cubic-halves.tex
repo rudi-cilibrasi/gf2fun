@@ -1,0 +1,59 @@
+\section{Reducing the entire specified Seroussi cubic to quintic places}
+\label{sec:1229-seroussi-cubic-halves}
+
+Let $P$ denote the binary degree-$300$ factor of the Seroussi equation
+selected in Section~\ref{sec:1229-cubic-pencil-descent}. Its cubic
+elimination there introduced $1061$ binary degree-$100$ places and
+$499$ binary degree-$200$ places in the certified generator field.
+Every one of those $499$ places has a split quadratic elimination
+over $\mathbb F_{2^{100}}$. Consequently $L(P(g))$ reduces entirely
+to relative-degree-five logarithms over $\mathbb F_{2^{20}}$ and one
+known numerical offset.
+
+For each binary degree-$200$ parent $D$ we use the projective-line
+identity of Section~\ref{sec:dyadic-1229} with half-field degree
+$m=100$. Its source contains $1025$ finite points and its compact
+cofactor has four finite roots. Each has binary degree exactly 100.
+The resulting $513471=499\cdot1029$ binary minimal polynomials are
+all distinct, and none occurs among the preceding $1061$ places.
+The expansion and its signs yield
+\[
+  P(g)^{1024^2}=H_1(g)^{-54067200}
+                 \prod_{D\in\mathcal D}D(g)^{w_D},
+  \qquad H_1(T)=T^3+T .
+\]
+Here $\mathcal D$ contains $514532$ binary degree-$100$ irreducibles.
+Their multiplicities, after signed collection, are
+\[
+\begin{array}{r|rrrrr}
+ w_D&1&-1024&1024&1024^2&-1024^2\\\hline
+ \#D&508400&5059&1058&12&3 .
+\end{array}
+\]
+To see the known term, multiply the preceding signed coefficient of
+each unchanged place by $1024$. A degree-$200$ parent of preceding
+weight $e$ adds $100\cdot1024 e$ copies of $H_1(g)$.
+Collecting these contributions with the earlier denominator gives the
+displayed exponent. None of the $514532$ places occurs in the fixed
+numerical catalogue of Section~\ref{sec:1229-targeted-norms}.
+
+The known term $H_1(g)^{-54067200}$ is primitive. Its projected
+logarithm is a unit modulo $C$ and it passes all four known-prime
+index tests. Thus $P(g)$ and the displayed product of quintic-place
+values together generate the full multiplicative group. The equation
+determines $L(P(g))$ when the weighted sum of the quintic logarithms
+is known.
+
+\paragraph{Replay.}
+The $499$ line indices in \path{data/degree-1229-seroussi-cubic-halves.json}
+are in increasing binary parent-mask order. The smallest index is one
+and the largest is 296. The verifier
+\path{scripts/check_1229_seroussi_cubic_halves.py} reconstructs the
+preceding signed row and all $499$ eliminations with
+\path{scripts/degree_1229_dyadic.cpp}. It checks the full identity
+in the original field for each parent, compares every binary mask and
+signed multiplicity to the combined digest, and verifies the known
+term's order. The option \texttt{--full-product} independently
+multiplies the $514534$ signed factors, including the two linear
+factors of $H_1$. The option \texttt{--export} writes the complete
+signed list.

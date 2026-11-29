@@ -1,0 +1,106 @@
+\section{Three places for each sparse root and six-place generator identities}
+\label{sec:1229-three-place-quotients}
+
+Let $g$ be the certified $q=1024$ generator, $r$ the indicated root in
+its field, and $k=\mathbb F_{2^{20}}$. There are four exact quotients
+$W_j=P_j(g)Q_j(g)/R_j(g)$ in which the numerator places have binary
+degree $320$ and the denominator place has degree $640$.
+\[
+\begin{array}{c|r|l|r}
+r & j & W_j &\text{line for }R_j\\\hline
+\mathrm{Product}&52&g\,r^{2^{52}}&40\\
+&55&r^{2^{55}}&86\\
+\mathrm{Seroussi}&14&g\,r^{2^{14}}&33\\
+&130&r^{2^{130}}&3
+\end{array}
+\]
+One halving gives exactly $1031$ distinct relative-degree-$16$
+places for the whole root in each row. A second round gives exactly
+$1060899$ distinct relative-degree-eight places, improving the
+corresponding counts $2058$ and $2117682$ in
+Section~\ref{sec:dyadic-1229}. The twelve initial places are distinct.
+Eliminating the sparse root gives
+\[
+ \frac{W_{52}^{8}}{W_{55}}=g^{8},\qquad
+ \frac{W_{14}^{2^{116}}}{W_{130}}=g^{2^{116}}.
+\]
+In particular, each six-place product has full multiplicative order.
+
+Seroussi's root also admits two three-place quotients $W_j$ of binary
+degrees $(400,400,440)$. In these rows $r^{2^j}=D_j W_j$ with
+\[
+ \begin{array}{c|l|c}
+ j&D_j&\text{lines for }P_j,Q_j,R_j\\\hline
+ 187&(g^3+1)^{-1}&248,113,247\\
+ 594&g^{-2}&16,171,131 .
+ \end{array}
+\]
+For each, a single round produces exactly $2058$ relative-degree-ten
+places and $1029$ relative-degree-eleven places. Both $D_j$ are
+primitive. Across all six rows the eighteen initial places are
+distinct. For every pair $j<l$ belonging to the same root,
+$W_j^{2^{l-j}}/W_l$ is primitive. This gives seven exact-order
+certificates involving six places each, including the two
+displayed generator powers. The individual orders of the sparse
+roots remain open.
+
+A third root comes directly from the common-coordinate catalogue of
+Section~\ref{sec:1229-common-roots}. Its pentanomial has interior
+exponents $(77,646,861)$ and passes all four known prime-index tests.
+In its archived embedding the unique polynomial $F$ of degree less
+than $1229$ with $r=F(g)$ factors as
+\[
+ F(T)=(T+1)^2\,U_8(T)V_{16}(T)A_{480}(T)B_{720}(T),
+\]
+with the subscripts giving the degrees of the four distinct binary
+irreducibles. For this same $r$, $W_{120}=g r^{2^{120}}$ has degrees
+$(320,320,640)$ and the same signed counts $1031$ and $1060899$ after
+one and two rounds. Let $V=r/(g+1)^2$ be the four-place product.
+Then
+\[
+   W_{120}/V^{2^{120}}=g(g+1)^{2^{121}} .
+\]
+The projected logarithm $1+2^{121} L(g+1)$ is a unit modulo $C$,
+and the four complementary prime tests show that this product is
+primitive.
+
+\paragraph{Construction and verification.}
+For each conjugate, successive polynomial Euclidean remainders
+supply a binary basis of pairs $(A,B)$ satisfying
+$A(g)=g^s r^{2^j} B(g)$ within the specified degree bounds.
+We imposed a monic numerator of degree $2d$ with nonzero values at
+zero and one, and sieved affine subspaces of these pairs by small
+irreducible divisors. The test $A\mid T^{2^d}-T$ selects squarefree
+numerators whose factor degrees divide $d$, with $d=320$ or $400$.
+The archived rows pass separate irreducibility tests and direct
+multiplication in the generator field. In the $j=187$ denominator,
+the two small factors are $g+1$ and $g^2+g+1$.
+
+For a parent of binary degree $2m$, the norm of its indexed line
+has $1025$ finite source points and four compact cofactor roots.
+Section~\ref{sec:dyadic-1229} proves the signed identity after
+multiplying by the denominator correction $(g^3+g)^{mq}$.
+For each $(320,320,640)$ row only $R_j$ needs halving in the first round.
+The resulting signed exponents are $-1$ on $1025$ places and $1024$
+on six, including $P_j,Q_j$. In the second round the multiplicities
+are $1050625,10250,24$ at exponents $-1,1024,-1024^2$ respectively.
+For the last two rows, the signed exponents are $1,-1,-1024,1024$
+on $2050,1025,8,4$ places.
+
+Finally set $D_j=r^{2^j}/W_j$ also for the first four rows. The
+six-place quotient equals $D_l/D_j^{2^{l-j}}$. The checker verifies
+the projected logarithms of all the small factors by powering, tests
+each resulting difference for coprimality to the composite cofactor
+$C$, and checks the four remaining prime components in the field.
+
+\begin{sloppypar}
+The factor masks and line choices are in
+\path{data/degree-1229-three-place-quotients.json}.
+\path{scripts/check_1229_three_place_quotients.py} checks the seven
+three-place equations and the six- and seven-place order certificates. With
+\texttt{--dyadic} and the compiled \path{scripts/degree_1229_dyadic.cpp}
+it expands the first rounds and multiplies their complete signed
+products independently in FLINT. Adding \texttt{--second} verifies the
+field identity for each of the $5155$ second-round parent occurrences
+and collects their signed supports.
+\end{sloppypar}

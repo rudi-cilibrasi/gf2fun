@@ -1,0 +1,177 @@
+\clearpage
+\section{Testing products of quaternary norm values against pentanomial roots}
+\label{sec:quaternary-two-factor-search}
+
+Let $V$ be the set of $245\,974$ norms in
+Section~\ref{sec:1229-complete-quartic-norms}.
+For a subset $U$ of the degree-$1229$ multiplicative group write
+\[
+ U^*=\{u^{\epsilon 2^i}:u\in U,\; \epsilon\in\{-1,1\},
+                            \;0\le i<1229\}.
+\]
+The following statements hold after projection by $z\mapsto z^K$
+onto the subgroup of order $C$. They therefore also hold for
+the elements in the full field.
+\begin{enumerate}
+\item No root of any of the following $25$ pentanomials
+belongs to $V^* V^*$. Six have interior taps
+$(27,50,77)$, $(2,6,15)$, $(166,249,332)$, $(332,726,1089)$,
+$(77,646,861)$ and $(136,683,819)$.
+The other nineteen are all the irreducible pentanomials whose interior
+taps include both $263$ and $483$. The certified binary generator $g$
+of Section~\ref{sec:1229-complete-factor-base-logs} also lies outside this set.
+\item Let $U\subset V$ consist of the norms of the $34$ factors in
+the degree-dividing-nine calculation of Section~\ref{sec:quaternary-full-fibres}
+and of all four monic linear and all twenty monic irreducible cubic
+polynomials over $\mathbb F_4$. These $58$ polynomial keys are distinct.
+None of the $785\,535\,014$ roots of the $639\,166$ irreducible
+pentanomials belongs to $V^*(\{1\}\cup U^*)$.
+\end{enumerate}
+
+Represent the binary field inside $\mathbb F_2[Z]/(\Phi_{2459})$
+using $Z+Z^{-1}$. Each element has a unique representative of degree
+at most $2458$ with zero constant term. For binary field elements
+the coefficients at $Z^i$ and $Z^{-i}$ are equal. The cyclic product
+modulo $Z^{2459}-1$ of two such representatives again has zero
+constant term, since the summands there occur in opposite pairs.
+This permits exact filtering on the $64$ coefficients at
+$Z^1,\ldots,Z^{64}$ before multiplying in the full field. Every
+candidate with matching coefficients is tested for equality on all
+coordinates. The hash table retains every entry with each fingerprint.
+
+For the first test, index all $2\cdot1229\cdot245\,974=604\,604\,092$
+signed conjugate descriptions of the projected norms. For each target $t$,
+look up every $t^{K2^j}v^{\pm K}$ in that index.
+A common inverse Frobenius rotation recovers every independently
+shifted pair of factors for the specified target.
+In the second test, index all projected sparse roots from the ordered
+normal-coordinate catalogue and repeat with $t=1$ and each of the $58$
+scalar norms. Inversion and Frobenius preserve the sparse catalogue.
+The implementation reconstructs both primitive generators in the
+cyclotomic coordinates and checks the pentanomial equation of each
+selected sparse target. A planted quotient with independently shifted
+factors gave both expected descriptions. A second control recovered the
+actual $(27,50,77)$ root at coordinate record $84\,442$.
+\begin{sloppypar}
+The driver is \path{scripts/check_1229_quaternary_two_factor_search.py},
+with NTL backend \path{scripts/check_1229_quaternary_two_factor_search.cpp}.
+\end{sloppypar}
+
+\paragraph{All pairs with a common Frobenius shift.}
+Let $V_0=\{1\}\cup V$. No product or quotient of two elements
+of $V_0$ has the same projection as a sparse root. The index contains
+every conjugate and is inverse closed. For quotients it suffices to
+check the identity and one orientation of each off-diagonal pair.
+This gives $245\,975\cdot245\,974/2=30\,251\,727\,325$ quotient probes;
+the unordered products add $30\,251\,973\,300$ probes including squares.
+Of the $106$ quotient and $92$ product candidates surviving the
+fingerprint filter, none was equal in all field coordinates. The
+$60\,503\,700\,625$ probes allow both factors from the whole table
+and a common Frobenius shift.
+\begin{sloppypar}
+The \texttt{--catalogue-fibres} mode of
+\path{scripts/check_1229_quaternary_mobius_norms.py} reconstructs the
+signed endpoint file and uses the generic pair-search backend.
+\end{sloppypar}
+
+\paragraph{Products of two pentanomial roots.}
+Let $S$ be the full set of $785\,535\,014$ roots of the $639\,166$
+irreducible binary pentanomials of degree $1229$. Neither the binary
+generator $g$ nor the quaternary norm generator $a$ of
+Section~\ref{sec:1229-complete-quartic-norms} belongs to $SS$.
+For the six specified sparse targets in item~1, there are exactly
+$24$ ordered factorizations $t=xy$ with $x,y\in S$, or $15$ up to
+exchanging the factors. For each target, squaring gives the three
+ordered products from $t=\sqrt t\,\sqrt t=t^2t^{-1}$.
+Write $u,v$ for the selected roots with taps $(166,249,332)$ and
+$(332,726,1089)$, respectively. In the catalogue coordinates
+$u^7=v^{2^{284}}$ by the relation of Theorem~\ref{thm:seventh-pair}.
+The identity $u^8=uv^{2^{284}}$ gives the remaining three unordered products
+\[
+ u=u^8v^{-2^{284}},\qquad u=u^{1/8}v^{2^{281}},\qquad
+ v=(u^8)^{2^{945}}(u^{-1})^{2^{945}} .
+\]
+Thus $u,v$ have seven and five ordered products, respectively, and
+each of the other four targets has three.
+
+For each of the eight targets the search performs $785\,535\,014$
+lookups in the catalogue of projected roots. The set $S$ is closed
+under inversion and Frobenius, so these lookups include every ordered
+factorization. All $24$ projected matches lift by direct multiplication
+in the original field. Inversion and Frobenius transport the same
+counts to the reciprocals and conjugates of each target.
+\begin{sloppypar}
+The $24$ record and Frobenius index tuples are in
+\path{data/degree-1229-sparse-root-products.json}.
+The driver \path{scripts/check_1229_sparse_root_products.py} reproduces
+the search with the same NTL backend. Its \texttt{--identities-only}
+option uses the ordered coordinate catalogue to check the field
+identities and their derivation from squaring and the seventh-power relation.
+\end{sloppypar}
+
+\paragraph{Testing powers of every sparse root against shifted norms.}
+Let $a$ be the quaternary norm generator. For
+\[
+       t\in\{-16,-15,\ldots,16\}\cup\{-234060,234060\},
+       \qquad v\in V,
+\]
+none of the $8\,609\,090$ values $(a^t v)^K$ equals the projection
+of a nonidentity product or quotient of two conjugates of the
+same sparse root, even up to inversion. In particular the search
+includes all $245\,974$ individually certified primitive values at
+$t=234060$. The $392\,128\,341$ class records in
+Section~\ref{sec:1229-conjugate-power-transfers} cover all such products
+and quotients for all $319\,583$ reciprocal pairs of irreducible
+pentanomials. They represent $963\,851\,457\,262$ distinct elements.
+The powers $2^j\pm1$ involved at distinct shifts are coprime to $G$,
+so a match with primitive projected value would establish full
+cofactor order for the corresponding sparse root.
+
+The fingerprints for the two lists use the same $64$ binary traces
+$\operatorname{Tr}(y^k+y^{-k})$, $k=1949,1951,\ldots,2075$.
+They are invariant under inversion and binary conjugacy.
+In the cyclotomic coordinates $e_i=Z^i+Z^{-i}$,
+$1\le i\le1229$, we have
+$\operatorname{Tr}(e_i e_j)=\delta_{ij}$. Indeed,
+$e_ie_j=e_{i+j}+e_{i-j}$ and every nonzero index modulo $2459$
+gives an element of trace one, whereas $e_0=0$.
+Thus the trace of each product $(v^K)^k(a^{tK})^k$
+is a binary dot product of coordinates.
+The two fingerprint lists have empty intersection.
+The replay also compares a planted sparse root and its
+$(2^{43}-1)$-st power to the corresponding original class records.
+\begin{sloppypar}
+Run \path{scripts/check_1229_quaternary_norm_transfer_keys.py} with
+the NTL backend \path{scripts/check_1229_quaternary_norm_transfer_keys.cpp}
+and the projected class files from
+Section~\ref{sec:1229-conjugate-power-transfers}.
+\end{sloppypar}
+
+\paragraph{Three signed norms and every conjugate of the six targets.}
+Let $V^\pm=\{v,v^{-1}:v\in V\}$. No root of any of the six pentanomials
+in item~1, or of their reciprocals, belongs to $(V^\pm)^3$, even when
+the same norm may occur several times. This test uses the projection
+of order $M=36\,871\cdot46\,703\cdot10543179280661916121033$ from
+Section~\ref{sec:1229-quaternary-anchor-bridge}. The two-factor tests
+at the start of the section use the separate cofactor $C$.
+
+Write the signed norm logarithms to base $a$ as $\ell$, and write $t$
+for each of the $2\cdot6\cdot1229=14\,748$ signed Frobenius rotations
+of the six sparse-root logarithms. For each residue modulo $36\,871$,
+index the differences $t-\ell_3$ and compare the pair sums
+$\ell_1+\ell_2$ in the same class. Negation allows testing just one
+class from each pair of opposite residues. The search checks the
+singletons separately, so it also covers cancellation of opposite
+factors. For $n=245\,974$ norms the number of unordered signed triple
+descriptions without an opposite pair is
+$\binom{2n+2}{3}-2n^2=19\,842\,955\,001\,324\,548$.
+No comparison gives equality even modulo
+$36\,871\cdot10543179280661916121033$, which divides $M$.
+The factors in this test are the listed norm values and their inverses,
+and all conjugates of the sparse target are included.
+\begin{sloppypar}
+The verifier \path{scripts/check_1229_quaternary_sparse_triples.py}
+uses the public anchor and norm residues, verifies the six embeddings
+in both native fields, and checks planted triples with one, two,
+and three distinct factors.
+\end{sloppypar}

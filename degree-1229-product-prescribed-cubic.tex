@@ -1,0 +1,152 @@
+\section{A prescribed primitive cubic in the Product root descent}
+\label{sec:1229-product-prescribed-cubic}
+
+Write $q=1024$, $G=2^{1229}-1$, $k=\mathbb F_{2^{20}}$ and let $g$ be the
+certified binary generator. In the three-round descent for the Product root
+of Section~\ref{sec:1229-product-cubic-frontier}, one can choose a final
+pencil with a primitive source value of known full logarithm. Its binary
+mask is $C=\mathtt{12aa17924b3c2f9b}$. This polynomial has binary
+degree $60$ and splits into irreducible cubics over $k$.
+
+Start with the shift $80$ quotient. One of its degree-$480$ numerator
+factors has a degree-$240$ source whose line $107$ has the degree-$120$
+source $P=\mathtt{10bdf31bd8c05131f1e9bb76b2deeeb}$.
+The alternative final pencil for $P$ has $1025$ distinct source factors and
+four distinct compact factors, all of binary degree $60$. The three
+successive source multiplicities on the path to $C$ are $+1$.
+In particular $C(g)$ occurs to exponent $+1$ in this branch of the
+uncollected whole-root equation.
+
+To prescribe the source, put $x=T\bmod P$, $y=H_0(x)/H_1(x)$, with
+$H_0=T^5+T^2+1$, $H_1=T^3+T$. Choose a root $\beta$ of $C$ in
+$K=\mathbb F_{2^{60}}$ and a projectivity
+$\psi(T)=a+B/(T+\beta)$ over $K$. The pole $\beta$ belongs to
+the source $\psi^{-1}(\mathbb P^1(\mathbb F_q))$. To put $x$ in
+the compact side one needs $\psi(y)=\psi^{(q)}(x)$, where the
+superscript acts on coefficients. With $u=(y+\beta)^{-1}$ and
+$v=(x+\beta^q)^{-1}$, this becomes
+$a+a^q=Bu+B^qv$. Taking the trace from $\mathbb F_{2^{120}}$ to $K$
+gives $B^{q-1}=\operatorname{Tr}(u)/\operatorname{Tr}(v)$ when
+$\operatorname{Tr}(v)\ne0$. Solving the two equations and testing the
+quartic cofactor for splitting gives the archived matrix. Its binary
+norm identity is checked directly in $\mathbb F_{2^{1229}}$.
+
+The numerical logarithm uses a second, ordinary Hermitian pencil, now
+over $k$. Encode $k$ in the polynomial basis for $Z^{20}+Z^3+1$,
+put $b=157$, $d=285491$ in that encoding and $\bar b=b^q$. The source
+$S=T^{q+1}+\bar bT^q+bT+d$ splits into $1025$ linear factors over $k$.
+The compact polynomial
+$J=(T+b)H_0+(\bar bT+d)H_1$ has three linear factors and one
+cubic of binary coefficient norm $C$. Write $N$ for coefficient norm
+from $k$ to $\mathbb F_2$, and $L(F)=\log_g F(g)\bmod G$.
+The generator satisfies $g=H_0(g^q)/H_1(g^q)$, hence
+\[
+ L(C)=q^{-1}L(N(S))+20L(H_1)-
+       \sum_{\substack{f\mid J\\ \deg f=1}}L(N(f))\pmod G .
+\]
+Every input on the right has a full logarithm in the linear factor base.
+Direct powering verifies $g^{L(C)}=C(g)$ and Euclid's algorithm gives
+$\gcd(L(C),G)=1$. This removes this cubic from the numerical unknowns in
+the prescribed branch. The same degree-$240$ ancestor has $44$ distinct degree-$120$ source
+children with this property, including $P$. On each of these $44$ children
+one may choose a final pencil prescribing a different binary degree-$60$
+cubic norm. All $44$ ordinary compacts split as $3+1+1+1$ over $k$.
+All $44$ full exponents are units modulo $G$, and direct powering verifies
+each one. Merging all $44$ final pencils leaves coefficient $+1$ on each
+prescribed value.
+
+The same construction also resolves an entire second-round source before
+the cubic descent. At a different degree-$240$ ancestor prescribe a pole
+in $\mathbb F_{2^{120}}$ with binary mask
+$D=\mathtt{1173e62537da2ee320a32d3d3ae0213}$.
+For $(a,b,d)=(1,37,129519)$, the ordinary compact
+$J=(T+b)H_0+(\bar bT+d)H_1$ is itself an irreducible sextic over $k$
+with coefficient norm $D$. Consequently
+$L(D)=q^{-1}L(N(S))+20L(H_1)\bmod G$, with no compact residual.
+Direct powering verifies the full exponent and $\gcd(L(D),G)=1$.
+The second pencil contains $D$ once as a source and gives $1028$
+other degree-$120$ places. All $1028$ have explicitly certified final
+pencils with relative degrees at most three. All $1029$ new children
+are disjoint from the previous second frontier. Neither the replaced
+final subtree nor its replacement contains any of the $44$ prescribed
+cubics.
+
+Thus the $44$ cubic choices and the numerical sextic can be used
+simultaneously. With $C_1,\ldots,C_{44}$ their binary masks, the
+explicitly removed factor
+\[
+             D(g)^q\prod_{i=1}^{44} C_i(g)=g^e,\qquad
+ e=qL(D)+\sum_{i=1}^{44}L(C_i)\pmod G
+\]
+also satisfies $\gcd(e,G)=1$. The exponent of $H_1(g)$ drops from
+$600959959040$ to $600959897600$, since the known sextic replaces one
+last expansion of weight $+1$ and correction $60q$. The extracted
+multiplier stays primitive after including $H_1(g)^{600959897600}$. After merging the entire three-round equation, the exponent of $D(g)$
+is exactly $q$, and the exponent of each $C_i(g)$ is exactly $+1$.
+Indeed the $2117681$ cubic-bearing final pencils contain just the
+$44$ designated source occurrences and no compact occurrence of these
+masks. The denominator branch has binary degrees dividing $40$ and cannot
+contribute any of them. The coefficient screen computes the first
+sixteen odd power traces to filter half-field points, then evaluates the
+degree-$60$ target polynomial at every survivor. The remaining numerical
+unknowns have relative degree at most three.
+
+At shift $131$ one can prescribe a known factor already in the first
+round. The second degree-$480$ numerator has a pencil with a source
+in $k$ of binary mask $B=\mathtt{10f67b}$. Its coefficient norm from
+$\mathbb F_{2^{240}}$ contributes $B(g)^{12}$. The complete first-round
+equation for $r^{2^{131}q}$ contains this primitive value,
+$2057$ distinct places of degree $240$, $1029$ of degree $160$,
+and the fixed correction $H_1(g)^{320q}$. Its full signed field product
+is checked independently.
+
+There is also a simultaneous first-round solution for all three
+primary parents at shift $80$. In their numerator, numerator and
+denominator order, choose binary degree-$40$ source masks
+\[
+     (\mathtt{15098a0bb25},\ \mathtt{1582331878f},\ \mathtt{167aad4373f}).
+\]
+Their signed norm multiplicities are $+6,+6,-4$. Their combined
+numerical factor is primitive. The other first-round factors consist
+of $2056$ distinct degree-$240$ places and $1028$ distinct degree-$160$
+places. This is a separate choice of pencils from the three-round
+equation above. There are five archived choices for the first numerator, giving five
+simultaneous primitive numerical factors with the same signed weights.
+
+Keeping the new denominator and the two numerator trees containing the
+$44$ cubics and the sextic gives \emph{one} three-round equation with
+a completely logged factor at every depth. Put
+$B=\mathtt{167aad4373f}$ and retain $D$ and $C_i$ as above. Then
+\begin{align*}
+ r^{2^{80}q^3}&=H_1(g)^{600917995520}g^{e_*}
+                     \prod_{m\in\mathcal V}m(g)^{u_m},\\
+ g^{e_*}&=B(g)^{-4194304}D(g)^{1024}\prod_{i=1}^{44}C_i(g),
+                     \qquad\gcd(e_*,G)=1 .
+\end{align*}
+None of these $46$ binary masks occurs in $\mathcal V$. All degrees in
+$\mathcal V$ divide $40$ or $60$. The changed first-round denominator
+has $1028$ remaining degree-$160$ places. Their second pencils give
+$1057812$ distinct degree-$80$ places, each with a split last pencil.
+In their signed order, $1049600$ have weight $-1$, $8196$ have weight
+$q$, and $16$ have weight $-q^2$. To check the final coefficient of $B$,
+the replay takes the gcd of $B$ with the source and compact polynomials
+of each last pencil over $\mathbb F_{2^{40}}$. All these gcds are one.
+The early coefficient is therefore $-4q^2$. The two numerator trees
+cannot contribute $B$ since their last degrees divide $60$.
+The correction exponent follows by summing the denominator powers of
+$H_1$ at each level. Including this correction in $g^{e_*}$ still gives
+a primitive value. Before collecting the remaining places, there are
+at most $1029(2117681+1057812)-44=3267582253$ geometric occurrences.
+
+\begin{sloppypar}
+The matrix and canonical exponent are in
+\path{data/degree-1229-product-prescribed-cubic.json}. Run
+\path{scripts/check_1229_product_prescribed_cubic.py} with
+\texttt{--dyadic} pointing to a build of \path{scripts/degree_1229_dyadic.cpp}.
+The optional \texttt{--incidence} argument takes a build of
+\path{scripts/degree_1229_prescribed_cubic_incidence.cpp} and replays
+the signed coefficient screen for the cubic places. The
+\texttt{--updated-denominator} option uses the same executable and
+\path{data/degree-1229-product-prescribed-denominator-lines.bin.gz}
+to check the complete changed denominator.
+\end{sloppypar}

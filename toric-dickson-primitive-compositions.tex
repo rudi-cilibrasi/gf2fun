@@ -1,0 +1,236 @@
+\clearpage
+\section{Primitive Dickson compositions with Mersenne relative degree}
+\label{sec:toric-dickson-primitive-compositions}
+Let $D_j$ be the binary Dickson polynomial specified by
+$D_j(V+V^{-1})=V^j+V^{-j}$, with $D_0=0$ and $D_1=X$.
+
+\begin{theorem}\label{thm:toric-dickson-primitive-compositions}
+Fix $m\ge5$. For all sufficiently large $u$, put
+$s=2^u$, $d=s-1$, $k=mu$ and $n=kd$. There are
+$\gg 2^k\varphi(d)/(n(1+\log n)^2)$ distinct primitive binary polynomials
+\[
+         F=M(D_d),\qquad \deg M=k,\qquad
+         \operatorname{wt}(F)=O_m\bigl((\log n)^{1+\log_2(2+\sqrt2)}\bigr).
+\]
+The outer polynomial $M$ is primitive. Each selected root $z$ gives
+$s(s-1)/2$ distinct primitive elements
+\[
+        a(z+\xi+\xi^{-1}),\qquad
+        a,\xi\in\mathbb F_s^\times .
+\]
+In particular $z$ belongs to an entirely primitive binary affine space of
+size $s/2\asymp_m n/\log n$. If $u$ is even, all
+$az+b$ with $a\in\mathbb F_{\sqrt s}^\times$ and
+$b\in\mathbb F_{\sqrt s}$ are primitive.
+For arbitrary monic $M$ of degree $1\le k<2^{u-1}$ one also has
+$\operatorname{wt}(M(D_d))\ge u-\lceil\log_2 k\rceil$.
+In particular these compositions eventually exceed five terms when $k=mu$.
+\end{theorem}
+
+\paragraph{A cyclic torus and a line sum.}
+More generally let $d\ge3$ be any odd divisor of $q-1$, where
+$q=2^k$, $E=\mathbb F_{q^d}$ and $n=kd$.
+For any $\zeta\in\mathbb F_q^\times$ of order $d$, choose
+$\gamma\in E^\times$ with $\gamma^{q-1}=\zeta$. Such $\gamma$
+exists since the norm of $\zeta$ is one. Its $q$-conjugates
+$\zeta^i\gamma$ are distinct. For $t\in\mathbb F_q^\times$ put
+\[
+       v=\gamma t,\quad z=v+v^{-1},\quad
+       T=D_d(z)=v^d+v^{-d}\in\mathbb F_q .
+\]
+The $q$-conjugates of $z$ have degree $d$: equality between two
+distinct labels would force $v^2\in\mathbb F_q$ and hence
+$v\in\mathbb F_q$. Their relative polynomial is $D_d(X)+T$.
+Its constant term $T$ is the norm of $z$.
+
+Uniformly for every nonprincipal multiplicative character $\chi$ of
+$E^\times$ one has
+\[
+      \left|\sum_{t\in\mathbb F_q^\times}\chi(z)\right|\le d\sqrt q .
+\]
+Indeed $z=\gamma(t+\gamma^{-1})^2/t$. Up to its constant multiplier the
+summand is a Dirichlet character at a monic linear polynomial, of modulus
+the product of the place of $\gamma^{-1}$ and the place zero.
+The component $\chi^2$ at the former place is nonprincipal since
+$E^\times$ has odd order, and $\gamma^{-1}$ has full degree $d$.
+The character at zero is the restriction of $\chi^{-1}$ to
+$\mathbb F_q^\times$. The bound is the degree-one estimate of
+\href{https://doi.org/10.1090/S0025-5718-97-00835-1}{Wan,
+\emph{Generators and irreducible polynomials over finite fields},
+Theorem~2.1}.
+
+Here is the uniform range of the primitive sieve needed below.
+Suppose $d\to\infty$, $k=O(\log d)$, $d\mid 2^k-1$ and
+$q\ge d^{4+\epsilon}$ for some fixed $\epsilon>0$.
+For any squarefree index $e\mid q^d-1$ the subgroup count is
+$(q-1)/e+O(d\sqrt q)$ by orthogonality.
+Put $B=\tau(n)^2(1+\log n)^8$. The elementary bound
+\[
+   \#\{p\mid 2^n-1:\ p\le x\}\le\tau(n)\sqrt x
+\]
+follows by grouping primes according to their order $l\mid n$ of two:
+each group has at most $\min(l,x/l)$ members. Dyadic summation gives
+$\sum_{p>B,\ p\mid 2^n-1}1/p\ll (1+\log n)^{-4}$.
+Apply \href{https://www.shoup.net/papers/primroots.pdf\#page=5}{Shoup,
+\emph{Searching for primitive roots in finite fields}, Proposition~1}
+to the $\le\tau(n)\sqrt B=n^{o(1)}$ smaller primes as in
+Section~\ref{sec:polylogarithmic-primitive-compositions}. Subtract the
+remaining at most $n$ individual subgroup counts. This gives
+\[
+ \gg q/(1+\log n)^2
+       -O\left(q/(1+\log n)^4 + (n+n^{o(1)})d\sqrt q\right)
+\]
+primitive choices of $t$. Since $n=d^{1+o(1)}$, the main term dominates.
+The $\varphi(d)$ eigenlines are disjoint on nonzero elements and
+each $z$ has at most two preimages $v$. At most $n$ choices of $z$ give
+one binary minimal polynomial. For primitive $z$ this polynomial is
+$M(D_d)$, where $M$ is the binary minimal polynomial of $T$: the
+relative norm $T$ is primitive in $\mathbb F_q$, and the composition
+has degree $n$ and vanishes at $z$.
+
+\paragraph{Order-preserving translations.}
+For $\xi=\zeta^i$ one has the field identity
+\[
+       (z+\xi+\xi^{-1})^2
+          = z^{q^i} z^{q^{d-i}} .
+\]
+It follows by multiplying
+$(\xi v+\xi^{-1}v^{-1})(\xi^{-1}v+\xi v^{-1})$.
+The integer $q^i+q^{d-i}$ is coprime to $q^d-1$:
+modulo any odd prime factor of the latter the order of $q$ is odd,
+so a power of $q$ cannot equal $-1$. Thus these shifts preserve the
+exact order even for imprimitive $z$. In the Mersenne case they give
+$(d+1)/2=s/2$ distinct constants, since inversion is the only ambiguity.
+Scaling a primitive element by $a\in\mathbb F_s^\times$ preserves
+primitivity. Indeed $(2^n-1)/(s-1)$ is $n/u=md$ modulo $s-1$,
+so each prime index exponent is a multiple of $s-1$. The asserted
+field elements are distinct because $z\notin\mathbb F_s$.
+An affine hyperplane of $\mathbb F_s$ through $1$ that misses zero
+gives $s/2$ primitive scalar multiples of $z$. For even $u$, every
+$\lambda\in\mathbb F_{\sqrt s}$ is $\xi+\xi^{-1}$ for some
+$\xi\in\mathbb F_s^\times$, by splitting $Y^2+\lambda Y+1$ over the
+quadratic extension. This proves the assertion concerning the plane.
+
+\paragraph{Upper and lower support bounds.}
+With $L(Y)=\sum_{j=1}^uY^{2^j}$, the identities
+$D_{2s-1}=D_sD_{s-1}+X$ and $D_s=X^s$ give
+$D_{s-1}(X)=X^{s+1}L(1/X)$ by induction. For the bound across all powers of $D_d$, put $C_0=0$, $C_j=D_j/X$
+for $j\ge1$, and let $S_j$ be the exponent support of $C_j$.
+For $X=V+V^{-1}$ induction gives $V^j=C_j(X)V+C_{j-1}(X)$.
+Apply this identity to $V^{sj}V^{-j}+V^{-sj}V^j$ to get
+\[
+\begin{split}
+ D_{dj}={}&C_j(X^s)C_j(X)D_d
+       +X^s C_j(X^s)C_{j-1}(X)
+       +X C_{j-1}(X^s)C_j(X).
+\end{split}
+\]
+All degrees in $S_j$ are $j-1$ modulo two. For $l\ge0$ let
+\[
+ \mathcal A_l=\bigcup_{0\le j\le2^l} S_j\times S_j,\qquad
+ \mathcal B_l=\bigcup_{0\le j<2^l}
+      ((S_j\times S_{j+1})\cup(S_{j+1}\times S_j)).
+\]
+These sets are disjoint by the parity of the coordinate difference.
+Since $C_{2j}=XC_j^2$ and $C_{2j+1}=C_j^2+C_{j+1}^2$, the cardinalities
+$a_l,b_l$ satisfy
+\[
+   (a_0,b_0)=(1,0),\qquad
+   (a_{l+1},b_{l+1})=(2a_l+b_l,\ 2a_l+2b_l).
+\]
+In fact $\mathcal A_{l+1}$ consists of the doubled points of
+$\mathcal A_l$ shifted by $(1,1)$ and the doubled points of
+$\mathcal A_l\cup\mathcal B_l$. For $\mathcal B_{l+1}$ the two
+parts are both the doubled union, now shifted by $(1,0)$ and $(0,1)$:
+each adjacent input pair $S_j,S_{j+1}$ occurs with both orientations.
+The two parts are disjoint in each case by coordinate parity.
+Both counts are $O((2+\sqrt2)^l)$ by the eigenvalues of this matrix.
+Expand $M$ in the triangular basis $1,D_1,\dots,D_k$ and use
+$D_j(D_d)=D_{dj}$. With $l=\lceil\log_2 k\rceil$, the three summands
+in the identity for $D_{dj}$ give at most $u a_l+2b_l$ possible
+exponents altogether, since $D_d$ has weight $u$. Including the
+constant proves the stated bound. Its logarithmic exponent is
+$2.771553\ldots$.
+
+The exponent of this common support bound is sharp when $k=2^l$ and
+$u-\log_2 k\asymp u$. In the first summand each exponent has the form
+$s(a+1)+b+1-2^e$ with $(a,b)\in\mathcal A_l$. For
+$l+1\le e\le u-1$ its residues modulo $s$ occupy the interval
+$[1-2^e,k-2^e]$ modulo $s$. These intervals are disjoint from all
+other shifts $1\le e'\le u$ and from the last two summands, whose
+residues are in $[0,k]$, provided $s>2k$. Within each such interval
+the exponent recovers $(a,b)$. Hence the union of the supports of the
+$D_{dj}$, $1\le j\le k$, contains at least $(u-l-1)a_l$ positions.
+Here $a_l=((2+\sqrt2)^l+(2-\sqrt2)^l)/2$. A uniformly chosen binary
+combination has expected weight half the size of the support union.
+
+For the lower bound, monicity of $M$ in the same basis implies that all terms of
+$D_{kd}$ above degree $(k-1)d$ survive. The coefficient at $X^{N-2t}$
+of $D_N$ for $0\le2t<N$ equals $\binom{N-t-1}{t}$ modulo two.
+This follows from $D_1=X$, $D_2=X^2$ and
+$D_{N+1}=XD_N+D_{N-1}$ by Pascal's formula. It is one precisely when
+the binary digits of $t$ and $N-2t-1$ have disjoint support.
+Set $N=k(s-1)$ and $t=2^e-k$ for
+$\lceil\log_2 k\rceil\le e\le u-1$. Then $0\le2t<d$ and
+$N-2t-1=ks-2^{e+1}+k-1$. Its lowest $e$ bits are those of $k-1$,
+complementary to those of $t$. The resulting degrees are all distinct.
+
+\begin{corollary}\label{cor:toric-cyclotomic-compositions}
+For any fixed positive-degree monic $P\in\mathbb Z[X]$ dividing $X^h-1$
+and fixed $m\ge5$, let $d=P(2^u)$, $k=mhu$ and $n=kd$.
+For all sufficiently large $u$ there are
+$\gg 2^k\varphi(d)/(n(1+\log n)^2)$ distinct primitive compositions
+$M(D_d)$ of weight $O_{P,h,m}((\log n)^{2\deg P+3})$.
+\end{corollary}
+\begin{proof}
+The constant term of $P$ is $\pm1$, so $d$ is odd, and
+$d\mid2^{hu}-1$. Since $\deg P\le h$, the uniform sieve applies.
+Let $w(N)$ denote the weight of $D_N$. One has
+$w(0)=0$, $w(1)=1$, $w(2a)=w(a)$ and
+$w(2a+1)=w(a)+w(a+1)$. For the odd recurrence use
+$X D_{2a+1}=D_{2a+2}+D_{2a}=D_{a+1}^2+D_a^2$.
+The summands have disjoint degrees modulo four.
+When reading the binary expansion of $N$, appending a digit replaces
+one entry of $(w(a),w(a+1))$ by their sum. An arbitrary block of
+$l$ bits increases the maximum by at most $2^l$, and a constant block
+of $u$ bits increases it by at most $u+1$.
+
+For $1\le j\le k$ the base-$2^u$ expansion of $jd$ has at most
+$1+\deg P$ digits. Before carrying, each is a signed integer of
+magnitude $O_P(k)$; the propagated carry is zero or minus one for
+large $u$. Each normalized digit thus has a run of equal leading bits
+and at most $\log_2 k+O_P(1)$ remaining bits.
+Consequently $w(jd)\ll_P((u+1)k)^{1+\deg P}$.
+Sum over the Dickson basis expansion of $M$ to obtain the claim.
+For example $P(X)=X^2-X+1$ gives the relative degrees
+$2^{2u}-2^u+1$.
+\end{proof}
+
+\paragraph{The obstruction at prime degree.}
+Suppose $r\in\mathbb F_{2^{1229}}$ and $R(v)=r$ for a nonconstant
+rational function $R$ over $\mathbb F_{2^j}$. If any power of $v$
+has order $1229$, then necessarily
+\[
+                  \deg R\ge 1228/\gcd(1228,j).
+\]
+Indeed over $\mathbb F_{2^{1229j}}$ the point $v$ has degree at most
+$\deg R$. Its field contains a primitive $1229$th root of unity.
+The order of $2$ modulo $1229$ is $1228$: one has
+$2^{614}\equiv-1$ by the quadratic character of two,
+$2^4\not\equiv1$, and $1228=4\cdot307$ with $307$ prime.
+This proves the degree bound. In particular a binary rational preimage
+of degree below $1228$ cannot support a torus rotation of order $1229$.
+
+\paragraph{Finite full-order checks.}
+In degree $300$ take $u=4$, $k=20$ and $M=X^{20}+X^{17}+1$.
+In degree $1890$ take $u=6$, $k=30$ and
+$M=X^{30}+X^{20}+X^7+X^2+1$.
+The respective compositions have weights $31$ and $131$ and yield
+$120$ and $2016$ distinct primitive binary minimal polynomials
+among the displayed affine values. The verifier
+\path{scripts/check_toric_dickson_compositions.py} checks irreducibility
+and every prime-index power for the distinguished root, reconstructs all
+squared translates from products of conjugates, and tests that no
+nonidentity binary conjugate of the root lies in
+$\mathbb F_s^\times z+\mathbb F_s$. Such a conjugate is necessary for a
+collision of minimal polynomials between any two affine values.

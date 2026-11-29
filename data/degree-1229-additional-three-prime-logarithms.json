@@ -1,0 +1,95 @@
+{
+  "primes": [
+    36871,
+    46703,
+    10543179280661916121033
+  ],
+  "modulus": 18155210416805005140772877421329,
+  "seventh_power_frobenius": 284,
+  "roots": [
+    {
+      "taps": [
+        77,
+        646,
+        861
+      ],
+      "orientation": 0,
+      "normal_code_hex": "0x1efb2470fee05d7f70a405092a87e95bc10e2b19fe82320a89493fff0e299bd52d1dd1159dc071ec54912010885af49fe88be236db5b8fc5f6c535224b51d39f88dc3cb1760fc02e062ebd55830336a0022764a218dc2826b741b3c9213b74dc6fef0771ac0caa781624711f6c961ede3787d4bea4d6ea7fec0f6acc6dd63457c7a275fedd2967df29924d38e1a5c08164d2fd4e4efc0f665eaf",
+      "root_hex": "0x57cef7d7bd5a07dbf7e58e76764ba0f50258742b42b0f843880fd7043e7c15f601956818ccfd03c4a5dd1bc056bd546b1061be67cc3b876d165892f20163461805668ee210d9d905f20c8994836b9839d0418c92ed5f7c90d225ccf5d1bbf7abdaea9675b4ee7627ccc5b602675e12a66fcf8e0dfc3e8eea598d30fabde6a3dc78b41a76e990647206aa618f551454f1cca57662172bcdedb91",
+      "common_row": 109816,
+      "component_logs": [
+        31000,
+        36810,
+        1883776779284715292856
+      ],
+      "logarithm_modulo_product": 7601370159804101047314739412476,
+      "search_witness": {
+        "baby_index": 72885915,
+        "giant_index": 316228202,
+        "frobenius": 858,
+        "sign": -1,
+        "stride": 7987861079288358465707,
+        "prime": 10543179280661916121033,
+        "eta": 9595660204164799817883,
+        "twist": 9,
+        "log": 1883776779284715292856
+      }
+    },
+    {
+      "taps": [
+        166,
+        249,
+        332
+      ],
+      "orientation": 0,
+      "normal_code_hex": "0x108b10a585c721cb1b277b1e1eaf79cefc0eadea0d246554f914d982702ab471a42d40fdbe194257481698763327b2c5e5c54c06f11213d5f196422b43c7e6dbead5ada46768b7cd7160f655b16f8eb3b4dda6c229487d4ae8fae6a9b280767e25bd32495751cf515762038fa0a71d43eaa06cf2049d56c1c95a6f2f4d97268245978a54140b18838ef75b84c043577c6029c56db143e8ae411e",
+      "root_hex": "0xb4a828e3530a304707f87a47f8794d15c48cb0d91b6b1ffbe2e17e11b66bac041911f5360a54611368e5793b45652f40d6ac046505dd7679ba3e3dc8cdce17f0f1a55eadc2f8e3596779db7a194d514aaaed69e96dae00bf64d973aef6ec9fb51532c4d3220d2b55414306fae448160f6b47b06891078ae4709048408ae0ee7ddd3166f35314a4c01e7651406f3d0ac9f573c7683a641ed271c",
+      "common_row": 198840,
+      "component_logs": [
+        26794,
+        35759,
+        5252872561560380905246
+      ],
+      "logarithm_modulo_product": 2408808599505945786603771120613,
+      "search_witness": {
+        "baby_index": 442594302,
+        "giant_index": 209577993,
+        "frobenius": 519,
+        "sign": -1,
+        "stride": 7987861079288358465707,
+        "prime": 10543179280661916121033,
+        "eta": 9595660204164799817883,
+        "twist": 0,
+        "log": 5252872561560380905246
+      }
+    },
+    {
+      "taps": [
+        332,
+        726,
+        1089
+      ],
+      "orientation": 1,
+      "normal_code_hex": "0x1d7206da277f48ded8a556bd8f51396b7802c1f09bd11ee697eed8776cc7b957d6aaff4af1c01f8b5d0780897a2a8d498a52b4b4f419e8c5275554c56e900f4bfc625c93cbaa414a7b87bc70267f14c1db6a6463bddd26a136710a4f34ba3f88c327cc23541a2efd71f238923ef8b8809d2d69cceec6664aa46ee9a5fce8dd917e80e8f27c7511a7619d0757cbc59a36a4b2f86121b62ffa8245",
+      "root_hex": "0x67e66b7348f205a6577428217a28403648e4735c1ae9a6f10ee77ff1947718c37e11c11f734122b0b4b3e9b0d09f3a754ff5f3afed57180a3f82e639d0d12d3a14479a35071587b55f5653501a01131b6fccc975ceb00af931103a1f9158bf5641e61423981fac8972a444a0766b05bbd06bfa982a338f04d6c5cdc64ec1c61650156244ebf5477818a745891b3628554129b9c4d0c423dfed8",
+      "common_row": 176563,
+      "component_logs": [
+        3492,
+        472,
+        5556105707516734739542
+      ],
+      "logarithm_modulo_product": 17191198251367054762885699141596,
+      "search_witness": {
+        "baby_index": 378095177,
+        "giant_index": 882000519,
+        "frobenius": 1096,
+        "sign": 1,
+        "stride": 7987861079288358465707,
+        "prime": 10543179280661916121033,
+        "eta": 9595660204164799817883,
+        "twist": 0,
+        "log": 5556105707516734739542
+      }
+    }
+  ]
+}

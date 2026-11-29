@@ -1,0 +1,100 @@
+{
+  "coordinates_sha256": "2d205fd74ef2d2d4b52900e571785818211366d16fc72e672718d73900a46ba0",
+  "charts": {
+    "base": {
+      "minimum_weight": 532,
+      "max_low_quotients_per_value": 1,
+      "longest_run": 30,
+      "run_witness": [
+        425681,
+        742
+      ],
+      "low_quotients": [
+        [
+          163831,
+          926,
+          511
+        ],
+        [
+          207096,
+          1044,
+          512
+        ],
+        [
+          313628,
+          814,
+          510
+        ],
+        [
+          353967,
+          448,
+          511
+        ]
+      ],
+      "low_multiples": [
+        [
+          603656,
+          450,
+          512,
+          548
+        ]
+      ]
+    },
+    "plus": {
+      "minimum_weight": 533,
+      "max_low_quotients_per_value": 1,
+      "longest_run": 30,
+      "run_witness": [
+        425681,
+        742
+      ],
+      "low_quotients": [
+        [
+          94372,
+          1098,
+          511
+        ],
+        [
+          141855,
+          924,
+          511
+        ],
+        [
+          370493,
+          543,
+          507
+        ],
+        [
+          476798,
+          306,
+          511
+        ]
+      ],
+      "low_multiples": []
+    },
+    "invplus": {
+      "minimum_weight": 537,
+      "max_low_quotients_per_value": 1,
+      "longest_run": 33,
+      "run_witness": [
+        168370,
+        355
+      ],
+      "low_quotients": [
+        [
+          433129,
+          1190,
+          505
+        ]
+      ],
+      "low_multiples": [
+        [
+          384182,
+          273,
+          512,
+          558
+        ]
+      ]
+    }
+  }
+}

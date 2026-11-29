@@ -1,0 +1,32 @@
+{
+  "coefficient_orbits": 104968,
+  "census_sha256": "de196ae9d7cc57b288ec1f29d4f0add53b8ff4f9282c2e8f41dfba22285b597e",
+  "single_logs_sha256": "c2d82f26c149e6205ac1b86ca633ddc4d13b9cc6dc07008c0882c2f462c929ec",
+  "pair_logs_sha256": "9567a671e28028d1ed8ad5ede574833c5ee658840b175309b7532e1513e4ea84",
+  "single_by_binary_degree": {
+    "3": 1,
+    "6": 1,
+    "8": 2,
+    "12": 2,
+    "15": 30,
+    "25": 52,
+    "30": 23370,
+    "40": 26360,
+    "50": 21036,
+    "60": 17070
+  },
+  "new_by_binary_degree": {
+    "30": 23190,
+    "50": 20922,
+    "60": 17015
+  },
+  "single_failures": {
+    "0x4d46c8c1": 2,
+    "0x74980b75": 1,
+    "0x7731680d": 1,
+    "0x18317f86161": 1,
+    "0x77d82e53a5fb3": 1,
+    "0x1c15f47aec6370bf": 1
+  },
+  "pair_failures": {}
+}

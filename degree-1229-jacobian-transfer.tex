@@ -1,0 +1,153 @@
+\clearpage
+\section{A genus-two logarithm transfer for Seroussi's root}
+\label{sec:1229-jacobian-transfer}
+
+Let \(n=1229\), \(q=32\), \(M=2^n-1=KC\), and let \(r\) be the
+root of \(X^n+X^{15}+X^6+X^2+1\) in its polynomial basis. In
+\(E=\mathbb F_q(r)\) there is an explicit point \(B\) of order
+\(n^2\) on a genus-two Jacobian, with \(B^\pi=B+T\) for its
+\(q\)-power Frobenius \(\pi\) and a rational point \(T\) of order
+\(n\). Evaluation at \(B\) gives 615 rational sections on its
+Kummer surface whose 377,610 ordered ratios, after taking norms to
+\(\mathbb F_2(r)\), all have the same multiplicative order.
+Their common order passes the four known prime-index tests and has
+nontrivial projection to the group of order \(C\).
+
+\paragraph{The Lang point.}
+Write \(\mathbb F_q=\mathbb F_2[z]/(z^5+z^2+1)\). The curve
+\[
+    y^2+y=\frac{zt+(z^2+1)t^2}{t^3+t+1}
+\]
+has three simple geometric poles and genus two by the
+Artin--Schreier genus formula. The denominator is irreducible over
+\(\mathbb F_2\) and hence over \(\mathbb F_{32}\).
+Its smooth projective curve has 38 points over \(\mathbb F_q\) and
+1078 over \(\mathbb F_{q^2}\), by the absolute trace test and the
+two points at infinity. Thus its Jacobian \(J\) has
+\((38^2+1078)/2-32=1229\) rational points. Indeed the effective
+degree-two divisors map bijectively to their divisor classes except
+for the canonical class, whose linear system has \(q+1\) points.
+This is the smallest binary constant field allowing a rational
+point of order \(n\) on an abelian surface, since for \(q\le16\)
+the Weil upper bound \((\sqrt q+1)^4\) is at most 625.
+
+The Frobenius polynomial is
+\(\Phi(Z)=Z^4+5Z^3+39Z^2+160Z+1024\).
+Writing \(S=1+\pi+\cdots+\pi^{n-1}\) and
+\(H(Z)=(\Phi(Z)-n)/(Z-1)\), one way to obtain the certificate
+is to take \(D\in J(E)\) and form
+\[
+ B=\left(\frac{S-n}{\pi-1}-H(\pi)\right)D,
+ \qquad T=SD.
+\]
+The quotient in this formula is polynomial division before
+evaluation at \(\pi\). Since \(\Phi(\pi)=0\), one has
+\((\pi-1)B=T\). The recorded \(T\ne0\) generates \(J(\mathbb F_q)\).
+Applying \(\Phi\) to \(B\), with \((\pi-1)^2B=0\), gives
+\([n]B=-[257]T\) and proves the exact order of \(B\).
+
+For reproducibility set \(h=t^3+t+1\),
+\(A=h(zt+(z^2+1)t^2)\), and use \(Y=hy\), so
+\(Y^2+hY=A\). The archived pair \((u,v)\), with \(u\) monic
+quadratic, describes the two points cut out by \(u(t)=0\) and
+\(Y=v(t)\), minus the canonical divisor. The verifier constructs the
+degree-6145 field in the coordinate \(r+z\), verifies that
+\(u\mid v^2+hv+A\), and uses chord interpolation to check
+\(B+T=\pi B\) directly. This avoids assuming the point-search
+algorithm succeeds for an arbitrary starting divisor.
+
+\paragraph{One scalar for the split sections.}
+Take a rational point \(P_0\) on the curve and its theta divisor
+\(\Theta=\{[P-P_0]\}\) on \(J\). Write \(\tau D=D+T\) for
+translation of divisors. For \(0\le i\le614\), the divisor
+\((\tau^i+\tau^{-i})\Theta\) lies in \(|2\Theta|\) by the theorem
+of the square. Choose its defining section \(s_i\) over
+\(\mathbb F_q\). These 615 sections, up to scalar, exhaust the
+divisors in this linear system which are sums of two rational
+translates of \(\Theta\). Indeed \(\Theta\) defines a principal
+polarization, so the translates must have opposite indices.
+Translating the origin to obtain a symmetric theta divisor is
+possible over \(\mathbb F_q\), since doubling is bijective on its
+odd-order group of rational points. Thus \(|2\Theta|\) gives the
+Kummer model up to a rational translation.
+None contains \(B\). Otherwise a rational translate and its
+translate by \(T\) would meet on the entire \(n\)-point Frobenius
+orbit of \(B\), although they are distinct with intersection
+number \(\Theta^2=2\).
+
+Put \(N=\operatorname{Norm}_{E/\mathbb F_2(r)}\) and
+\(g_i=s_i/s_0\). The identity in the integral group ring
+\[
+ \tau^i+\tau^{-i}-2
+ = (\tau+\tau^{-1}-2)
+       \sum_{j=1-i}^{i-1}(i-|j|)\tau^j
+\]
+and \(B^{\pi}=B+T\) express \(N g_i(B)\) as a power of
+\(N g_1(B)\). Translating a divisor by \(jT\) evaluates its
+function at \(B-jT\), and \(N\) kills \(\mathbb F_q^\times\).
+Consequently the power for \(N(s_i/s_j)(B)\) is
+\[
+ \frac{q^i+q^{-i}-q^j-q^{-j}}{q+q^{-1}-2}\pmod M.
+\]
+The denominator and every numerator with \(i\ne j\) are units.
+For the numerator use
+\((q^i-q^j)(1-q^{-i-j})\), since every prime dividing \(M\) gives
+multiplicative order \(n\) for \(q\).
+
+For the actual norm evaluation let \(P_0=(0,0)\) in the
+\((t,Y)\)-coordinates. Above 18 finite abscissas \(a\in\mathbb F_q\)
+the two points \(P_a,\bar P_a\) are rational.
+The rational function \(u(a)/u(b)\) on the Jacobian, in the
+indicated divisor chart, has two theta translates as its zeros and
+two as its poles. This follows by taking the product of
+\((t-a)/(t-b)\) on the two points of the effective divisor.
+For each \(a\) the two translation indices are those of
+\([P_a-\bar P_0]\) and \([\bar P_a-\bar P_0]\) in base \(T\).
+Their common sum is 245 modulo \(n\). Thus these pairs differ
+from the preceding opposite-index pairs by a common rational
+translation, which evaluates at a Frobenius conjugate of \(B\).
+
+The verifier obtains the 18 pairs by arithmetic in \(J(\mathbb F_q)\).
+Put \(d_a=q^{-c_a}+q^{-c'_a}\bmod M\) for those two indices.
+For \(a=0,2\) the respective pairs are \((245,0)\) and
+\((1003,471)\). The recorded field element
+\(U=N(u(0)/u(2))\) passes the four prime-index tests and
+\(U^K\ne1\). With \(G=U^{1/(d_0-d_2)}\), direct powering
+checks every \(N(u(a)/u(2))=G^{d_a-d_2}\). Thus all 153 unordered
+finite-fiber ratios have the stated common order. Their binary
+minimal-polynomial weights range from 553 to 659 for the recorded
+orientation with \(a<b\) in the polynomial-basis encoding.
+
+\paragraph{Testing the sparse transfer.}
+Up to a common binary Frobenius conjugation, the complete ordered
+family above has expressions
+\(G^{q^i+q^{-i}-q^j-q^{-j}}\), \(0\le i,j\le614\), \(i\ne j\).
+Compare their \(K\)-th powers with \(r_f^{eK}\) at
+\(e=\pm1,\pm3,\pm5,\pm7\) for all 319,583 reciprocal sparse
+representatives \(f\), and with the \(K\)-th powers of all 1,304,685
+reference values from Section~\ref{sec:1229-projected-relations}.
+The 64 traces at odd powers from 1 to 127 have no cross-catalogue
+match. The test checks conjugacy-invariant necessary conditions for
+these power exponents. It also recovers a sparse and a certified
+positive control. It leaves the pentanomial order open.
+
+The size of the next linear system illustrates a limitation on
+extending the scalar transfer. There are 33,825 rational members
+of \(|2\Theta|\). There are precisely \((n^2+3n+2)/6=252355\)
+unordered triples of rational translates in \(|3\Theta|\), by
+Burnside's lemma on triples of indices with sum zero. By
+Riemann--Roch on the abelian surface the complete latter system
+has \((32^9-1)/31\) rational members. These counts concern rational
+theta translates. More generally a two-section representation of a
+prescribed element of \(E\) at \(B\) has \(2m^2\) scalar unknowns
+in \(|m\Theta|\) and at most 1229 scalar equations. The first
+height with \(2m^2>1229\) is 25. At that height even the upper
+bound \(\binom{1253}{25}\) for multisets of rational translates
+accounts for less than \(2^{-2946}\) of the rational sections up to
+scalar. This gives the cost limitation of a search restricted to
+products of rational theta translates.
+For the elliptic-curve counterpart see
+\href{https://arxiv.org/abs/1907.02689}{Joux and Pierrot, \emph{Algorithmic aspects of elliptic bases}}.
+The point is in \nolinkurl{data/degree-1229-jacobian-lang.json}.
+Use \nolinkurl{scripts/check_1229_jacobian_transfer.py} with its
+NTL backend and \texttt{--scan} to reproduce the full comparison.

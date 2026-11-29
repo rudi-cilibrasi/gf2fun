@@ -1,0 +1,142 @@
+\section{Minimum weight five in degrees 82,939, 86,371 and 87,691}
+\label{sec:primitive-low-tail-projective-orbits}
+
+For each row below, the five-term binary polynomial $X^n+X^c+X^b+X^a+1$
+is primitive. Its root $r$ and all five other members of
+$\mathrm{PGL}_2(\mathbb F_2)r$ are primitive. The whole six-element orbit belongs to a binary affine space in which
+every element is primitive. The three dimensions are $49$, $64$, and $48$,
+respectively.
+\[
+\begin{array}{r|r|l}
+ n&(a,b,c)&\text{smaller prime factors of }2^n-1\\ \hline
+ 82\,939&(14,21,26)&867140681119,\quad1018662740943783967\\
+ 86\,371&(29,51,56)&41681512921035887\\
+ 87\,691&(2,27,43)&500982892169,\quad1610747697738457
+\end{array}
+\]
+After the displayed factors are removed, the complementary primes have
+$24\,938$, $25\,984$, and $26\,371$ decimal digits. The corresponding
+published ECPP proofs are due to
+\href{https://t5k.org/primes/page.php?id=132049}{Paul Underwood},
+\href{https://t5k.org/primes/page.php?id=134046}{Ryan Propper}, and
+\href{https://t5k.org/primes/page.php?id=134494}{Serge Batalov}.
+The original certificates are available for
+\href{https://factordb.com/cert/1100000000213099295}{degree $82\,939$},
+\href{https://factordb.com/cert/1100000000013774407}{degree $86\,371$},
+and \href{https://factordb.com/cert/1100000000014330195}{degree $87\,691$}.
+
+Write $f$ for the displayed polynomial, $G=2^n-1$, and $r=X\bmod f$.
+A search by modular squaring produced the supports. Independently, NTL
+verified $r^G=(r+1)^G=1$. For every prime $p\mid G$, the projections
+$r^{G/p}$ and $(r+1)^{G/p}$ are distinct and both differ from $1$.
+Consequently $r$ has order $G$ and its $G$ powers exhaust the nonzero
+residues, proving that $\mathbb F_2[X]/f$ is a field. The same tests give
+order $G$ to $r+1$ and $r/(r+1)$. These three points and their inverses
+are exactly the six projective images. Their binary affine span also
+contains $s=r+1/(r(r+1))$ and $s+1$. The six images form three pairs
+modulo the direction $1$, so adjoining the fourth pair gives their
+affine span of size eight. The pairs are distinct since $r$ has degree
+greater than three. Each prime-index test on $s,s+1$ compares the
+projected numerators $r^3+r^2+1,r^3+r+1$ with the projected common
+denominator $r^2+r$. These tests also pass in all three fields.
+In all three degrees the minimum
+primitive weight is five. Indeed $n$ is prime and $n\equiv3\pmod8$, so
+\href{https://msp.org/pjm/1962/12-3/pjm-v12-n3-p27-p.pdf}{Swan's criterion}
+leaves only $X^n+X^2+1$ up to reciprocation. Since $n\equiv1\pmod3$,
+this last trinomial is divisible by $X^2+X+1$.
+
+\paragraph{A bound for translating prescribed sets.}
+Let $Q=2^n$, $G=Q-1$, $\theta=\varphi(G)/G$, $t=1-\theta$,
+$h=t/\theta$, and $C=2^{\omega(G)}-1$. For $1\le m\le k<Q$ set
+\[
+ A=\sum_{j=0}^m\binom{k}{j}h^j,\quad
+ S=\sum_{j=0}^m\binom{k}{j}C^j,\quad
+ D=A-kt\binom{k-1}{m}h^m .
+\]
+For every $k$-element set $V\subset\mathbb F_Q$, at least
+\[
+              \frac{QD-(2m\sqrt Q+k)(1+kC)S^2}{A^2}
+\]
+values $x$ have $x+V$ entirely primitive.
+
+To prove this, exclude $x\in -V$ so that all shifts are nonzero.
+Let $I_v$ indicate that $x+v$ is nonprimitive.
+First take independent Bernoulli variables of mean $t$ in place of these
+indicators. Put $H_v=(t-I_v)/\theta$, $Z=\sum I_v$, and
+\[
+ L=\sum_{\substack{U\subset V\\|U|\le m}}\prod_{v\in U}H_v .
+\]
+The $H_v$ have mean zero and second moment $h$. Products indexed by
+distinct subsets are orthogonal, giving $\mathbb E L^2=A$. Conditioning
+on $I_v=1$ sets $H_v=-1$, which cancels every term of degree below $m$
+in the remaining variables. Thus
+$\mathbb E[ZL^2]=kt\binom{k-1}{m}h^m$. At $Z=0$, $L=A$.
+For $Z\ge1$ the quantity $(1-Z)L^2$ is nonpositive. Hence
+$(1-Z)L^2/A^2$ is a pointwise lower bound for $\mathbf1_{Z=0}$.
+
+Return to the shifted field elements. For each prime $p\mid G$, the
+indicator of avoidance of the index-$p$ subgroup is one minus the
+average of the $p$ characters of order dividing $p$. Multiplying these
+indicators gives $1-I_v$ with constant coefficient $\theta$.
+After division by $\theta$, the nonprincipal coefficients at prime $p$
+have total absolute value one, as does the principal coefficient.
+Distinct tuples of prime-order characters give distinct characters.
+Consequently the expansion of $H_v=(1-I_v)/\theta-1$ has zero constant
+coefficient and total absolute coefficient sum $C$. For $I_v$ the
+corresponding sum is $t+\theta C\le C$. The expansion of $(1-Z)L^2$
+therefore has sum of absolute coefficients at most $(1+kC)S^2$, with
+at most $2m+1$ distinct shifts in each term. Its constant coefficient
+after multiplying the characters at each shift is exactly $D$, by
+the independent calculation. For any other term write all characters
+as powers of a generator of the character group. At some shift the
+resulting exponent is nonzero modulo $G$, so the corresponding product
+of linear polynomials is not a $G$th power. The
+\href{https://doi.org/10.1073/pnas.34.5.204}{Weil bound} gives at most
+$2m\sqrt Q$ in absolute value for its complete sum. Omitting up to
+$k$ points adds at most $k$, including the error in the constant term.
+This proves the bound.
+
+The following choices give more than $k$ wholly primitive translates
+of every $k$-element set, and hence of every smaller set by padding.
+\[
+\begin{array}{r|r|r|r|r}
+ n&\log_2 k&m&B& b=\lceil k/B\rceil \\ \hline
+ 82939&48&400&860000000000&328\\
+ 86371&63&320&41680000000000000&222\\
+ 87691&47&360&499000000000&283
+\end{array}
+\]
+For each row $h<1/B$ and
+$\binom{k}{b}B^{m-b+1}>k\binom{k-1}{m}$.
+Since $t<h$, the term $\binom{k}{b}h^b$ exceeds the quantity subtracted
+in $D$, so $D>1$. Bounding $A\le S\le(1+kC)^m$, it remains to check
+\[
+ 2^n >
+ \big((2m\,2^{\lceil n/2\rceil}+k)(1+kC)+k\big)(1+kC)^{2m}.
+\]
+The differences between $n$ and the bit lengths of the right-hand sides
+are respectively $762$, $1776$, and $7924$.
+Start from the primitive eight-point affine span of the projective orbit.
+For each primitive affine space constructed, choose a good translate
+outside its direction space. Its union with the original space is a
+primitive affine space with twice as many points. A final doubling
+at size $k$ gives dimensions $49$, $64$, and $48$. Starting instead from
+a primitive pair proves the same extension for every such pair in each
+field.
+
+\begin{sloppypar}
+The direct field replay uses \path{scripts/check_primitive_low_tail_orbits.cpp},
+\path{scripts/check_primitive_low_tail_orbits.py}, and
+\path{data/primitive-low-tail-projective-orbits.json}. It checks the small
+prime factors, the weights of every projected remainder and their sums,
+and the two integer inequalities for the affine bound. The
+\texttt{--packed} option independently recomputes the projections at
+$r$ and $r+1$ with Python integer arithmetic. The large primes
+use the published ECPP proofs above. The three deposited certificates
+have $1895$, $928$ and $1351$ arithmetic steps, respectively. The
+\texttt{--prime-proof suffix} replay verifies the SHA-256 of each
+uncompressed certificate, every parent--child link, its terminal prime
+and the arithmetic of its final $96$ steps. The \texttt{--prime-proof full}
+option checks the arithmetic at every step. Either option accepts
+\texttt{--cache} for the downloaded files and \texttt{--gp} for PARI/GP.
+\end{sloppypar}

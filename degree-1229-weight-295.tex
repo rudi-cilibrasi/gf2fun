@@ -1,0 +1,144 @@
+\clearpage
+\section{Primitive degree-1229 polynomials with at most 295 terms}
+\label{sec:weight-295}
+
+\begin{theorem}
+More than $2^{653}$ primitive binary polynomials of degree $1229$ have at most
+295 terms. More than $2^{652}$ have their first 516 interior coefficients
+zero, with the same count at the opposite end. For any monic constant-one
+degree-1229 template the same counts hold within distance 294, or within
+distance 293 for an even-weight template, with agreement on the indicated end.
+\end{theorem}
+
+\begin{proof}
+Put $n=1229$, $G=2^n-1$, $d=516$, $u=196$, and
+$P=n2^{n-1}/G$. Fix the first $d$ interior coefficients to zero. Write
+$i$ for the weight in the next $d$ coefficients and $y$ for the weight
+in the last $u$. An irreducible has $i+y$ odd, so the heavy region is
+$i+y\ge295$. Normalize the field count by $G/2^d$ as in
+Section~\ref{sec:weight-297}.
+
+Use the field score $F(i)=\sum_p f_p K_p(i;d)$ and subgroup
+comparison $V(i)=\sum_p v_p K_p(i;d)$ from
+\nolinkurl{data/degree-1229-weight-295.json}, extended by zero off the
+prescribed coset. The file gives integer numerators with denominator
+$2^{220}$ and $f_0=1$. Write $\|f\|_1=\sum_p\binom dp|f_p|$,
+$E=2^d(1+\lfloor\sqrt G\rfloor)2d/G$, and use
+$\mathbb E$ for uniform independent coefficient bits. By the field and
+subgroup character bounds in Section~\ref{sec:weight-299}, the main
+term is one, the field error is at most $E\|f\|_1<0.150469$, and the
+failed prime-index subgroups cost at most
+\[
+ \frac{v_0}{20000}+18E\|v\|_1
+ +P\mathbb E\big[(F_+-V)_++17(-V)_+\big]<0.014289 .
+\]
+Indeed $v_0>0$ and, for membership in $h$ subgroups with $1\le h\le18$,
+the error term dominates $F_+-hV$ pointwise.
+
+\paragraph{A separate divisor level for each pair of Walsh weights.}
+Let $b_{pq}$ be the archived matrix and set $H_{pq}=K_p(i;d)K_q(y;u)$,
+$M_{pq}=\binom dp\binom uq$, and $z_{pq}=330-\lceil(\log_2 M_{pq})/2\rceil$.
+The indices satisfy $0\le p\le34$ and $0\le q\le18$. On the heavy odd region
+$\mathcal H$ the positive score missed by the square satisfies
+\[
+ P\mathbb E\Big[{\bf1}_{\mathcal H}
+       \big(F-(\textstyle\sum_{pq} b_{pq}H_{pq})^2\big)_+\Big]<10^{-9}.
+\]
+This follows by exact evaluation at the integer pairs $(i,y)$. For a
+squarefree monic divisor $D$ coprime to $T(T+1)$, set
+$\kappa(D)=\deg D+\omega(D)$, and let
+\[
+ G_z=\sum_{\kappa(D)\le z}\frac1{\phi(D)},\qquad
+ L_z(f)=\frac1{G_z}\sum_{\kappa(D)\le z}\frac{\mu(D)c_D(f)}{\phi(D)}
+\]
+with the residue characters of Section~\ref{sec:weight-297}. Each $L_z$
+equals one on degree-$n$ irreducibles. Thus the remaining heavy score
+costs at most the average over all polynomials of the nonnegative function
+\[
+ P{\bf1}_{f(1)=1}\left(\sum_{pq}b_{pq}H_{pq}L_{z_{pq}}(f)\right)^2 .
+\]
+The constant character of the product of two sieve factors is
+$G_{\min(z,z')}/(G_zG_{z'})$. The Walsh blocks are orthogonal with
+$\mathbb E H_{pq}^2=M_{pq}$, so the trivial sieve character and trivial
+parity character contribute
+$\frac P2\sum_{pq}b_{pq}^2M_{pq}/G_{z_{pq}}<0.774845$.
+The parity character alone has weight $d$ on the middle block, above
+the largest product weight.
+
+\paragraph{Nontrivial characters.}
+Suppose the minimal nonlinear modulus has degree $e$ and $a$ prime
+factors. For $\lambda=2^s>1$, weight a pair of divisors by
+$\lambda^{z+z'-\kappa(D)-\kappa(D')}\ge1$. At a required prime of
+degree $k$ and norm $Q=2^k$, the two one-sided choices contribute
+$2/(Q-1)$ after extracting $\lambda^{-(k+1)}$.
+The two-sided choice contributes
+$\lambda^{-(k+1)}(Q-2)/(Q-1)^2$. Outside the modulus, a prime in
+both divisors contributes $\lambda^{-2(k+1)}/(Q-1)$. These are the
+character convolutions of Section~\ref{sec:weight-297}. The absolute
+coefficient of $L_zL_{z'}$ is therefore at most
+\[
+ \frac{4O_s}{G_zG_{z'}}\,
+ 2^{-e}\lambda^{z+z'-e-a}(2+\lambda^{-3})^a,\qquad
+ \log O_s\le\frac43\lambda^{-2}\sum_{k\ge2}\frac{\lambda^{-2k}}k .
+\]
+Here the product of $Q/(Q-1)$ over the required primes is less than
+four, checked by filling degree budget 660 with the smallest available
+primes. The optional product uses at most $2^k/k$ primes of degree $k$.
+
+Write $A_s=\sum_{pq}|b_{pq}|\lambda^{z_{pq}-330}H_{pq}/G_{z_{pq}}$.
+For a given pair of middle and central frequency weights $(w,v)$,
+all coefficients of $A_s^2$ are nonnegative. For a fixed frequency of
+weight $w$ in a block of length $d$, the overlap at input weights $p,p'$
+is
+\[
+ \binom{w}{(w+p-p')/2}\binom{d-w}{(p+p'-w)/2},
+\]
+interpreting invalid binomial arguments as zero. The same formula holds
+on the other block. Consequently the absolute contribution of one sieve
+character, before $P/2$, is bounded by the minimum, for
+$s\in\{1/20,3/20,3/10,1/2,3/4,1\}$, of
+\[
+   4O_s 2^{-e}\lambda^{660-e-a}(2+\lambda^{-3})^a
+                   \widehat{A_s^2}(w,v).
+\]
+
+The full minimal recurrence degree is $m=e$ or $m=e+1$ after parity.
+For a fixed modulus, $m$ consecutive bits determine the character.
+Without the modulus, $2m$ suffice by the least-common-multiple argument
+of Section~\ref{sec:joint-301}. For a determining length
+$\ell\in\{m,2m\}$ use the least of the following description counts.
+In either block, record one of $b$ disjoint windows of length
+$h=\min(\ell,\lfloor d/b\rfloor)$ with at most $\lfloor w/b\rfloor$
+ones, then fill the remaining $\ell-h$ bits freely. Exclude the zero
+window if $h\ge m$; also $w\ge\lfloor d/m\rfloor$. Apply the same
+rules to $(u,v)$. Alternatively, take a window straddling the two
+blocks. Recording $h$ entries of a length-$d$, weight-$w$ word has at
+most $\sum_{j=\max(0,w+h-d)}^{\min(w,h)}\binom hj$ possibilities.
+Multiply the two block bounds and pad if $\ell>d+u$.
+Let $N_{ea}$ count squarefree nonlinear moduli of degree $e$ with $a$
+factors. At each $(e,a,m,w,v)$ use the lesser of the global $2m$-bit
+count and $N_{ea}$ times the fixed-modulus $m$-bit count. Multiply by
+the character estimate and sum. Including the factor $P/2$, this costs
+less than $0.001972$.
+
+\paragraph{Exact replay and ordinary counts.}
+The verifier \nolinkurl{scripts/check_1229_weight_295.py} computes
+$N_{ea}$ by the product $\prod_{k\ge2}(1+tX^k)^{I_k}$, where $I_k$ is
+the number of monic irreducibles of degree $k$. Replacing a factor with
+$(1+X^{k+1}/(2^k-1))^{I_k}$ and rounding each positive update down
+gives lower bounds on $G_z$. The character computation rounds bounds on
+the positive amplitudes up to multiples of $2^{-760}$ and checks its
+fractional powers of two by integer powers. Its final lower bound on the
+normalized light score exceeds $0.0584$.
+
+Cap each light polynomial at $C=70\cdot2^{40}$.
+From $0.0584G/(2^d n)$ subtract $(F(i)-C)_+$ for each light support,
+counting the $\binom di\binom uy$ supports whenever $i+y\le293$ is odd.
+Dividing by $C$ gives more than $2^{652}$ polynomials. Reciprocation
+gives the other end, and subtracting at most $2^u$ common polynomials
+gives more than $2^{653}$ jointly. For an even-weight template use
+differences from its coefficients: translation preserves the Walsh
+absolute masses and support counts, as in
+Section~\ref{sec:1229-template-radius}. For an odd-weight template flip
+one coefficient outside both prescribed ends.
+\end{proof}

@@ -1,0 +1,24 @@
+{
+  "field_modulus": "0x10000000000391fa3ccb598b69",
+  "subfield_generator": "0x1b0c31b096930926bad9ad271",
+  "parent": "0x1c42111a0a0b1cd50368b2b3f1e10a0fcd84e637b0a7dea39426ad1dd92cf371f64cf5a9b2e2eea511e425b78703d930de0d14590197b99fdf42f532748f3f28a93d4aba50c704560212703",
+  "child": "0x1003517ff1a63586a3930b72b20a323f11515a41e7b1c27ef83547594d9323b501bf89170665",
+  "cubic": [
+    "0x10c8405eaa0060f8226d390b",
+    "0xa55fcbe1633534731fc9b78a4",
+    "0xed14892778359b30448d173a7"
+  ],
+  "a": [
+    "0xcf11efed29730ae1ede3548a2",
+    "0x30e2e3b5ad89ae8e0f6201a01",
+    "0x5aff1569cc913c9a3367faf89"
+  ],
+  "b": [
+    "0xc99eff094e23e9af3ea1a2d64",
+    "0xa46a1e088c48dc04d52711728",
+    "0x4a5f1f9897a1920126917ce81"
+  ],
+  "source_multiplicity": 1,
+  "residual_multiplicity": 0,
+  "signed_sha256": "cc6c976f8e42d9d4797d5a37358de1678662854726cefdd5df72121b799c6a88"
+}

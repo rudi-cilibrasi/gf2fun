@@ -1,0 +1,57 @@
+\clearpage
+\section{Quaternary norm quotients for twenty-six sparse roots}
+\label{sec:1229-hermitian-transfer}
+
+Let $F=\mathbb F_{2^{1229}}$, let $E=F(\omega)$ with
+$\omega^2+\omega+1=0$, and let $X\in E$ be the coordinate of quaternary
+model 21149. Write $\bar u=u^{2^{1229}}$ and $N(u)=u\bar u$.
+For each of the nineteen pentanomials with fixed taps $263,483$ in the
+largest pencil, and each of the seven pentanomials with interior taps
+\[
+ \begin{gathered}
+ (27,50,77),\ (2,6,15),\ (166,249,332),\ (332,726,1089),\\
+ (136,683,819),\ (29,58,400),\ (256,461,922),
+ \end{gathered}
+\]
+the following holds. No root $r$ admits an expression
+\[
+ r=\frac{N(B(X))}{N(D(X))},\qquad
+ B,D\in\mathbb F_4[T]\setminus\{0\},\qquad
+ \max(\deg B,\deg D)\le24 .
+\]
+The same statement holds for the reciprocal pentanomials, by interchanging
+$B$ and $D$. The computation uses equality in $F$. An equality after
+raising both sides to $K$ can have additional solutions.
+
+For a Hermitian matrix $H$ of size $d+1$ over $\mathbb F_4$ define
+\[
+ L(H)=\sum_{i,j=0}^{d} H_{ij}X^i\bar X^j\in F.
+\]
+This is a binary linear map on a space of dimension $(d+1)^2$.
+If $b$ is the vector of coefficients of $B$, then $N(B(X))=L(bb^*)$.
+Thus a quotient requires a pair of rank-one matrices in the kernel of
+$(H,H')\mapsto L(H)+r L(H')$. At $d=23$ this kernel has dimension zero
+for all $26\cdot1229=31\,954$ roots. At $d=24$ it has dimension
+$2\cdot625-1229=21$ in every case.
+
+Use the 21 binary coordinates $z_i$ of this last kernel. Each of its
+matrix entries is a linear form in the $z_i$ over $\mathbb F_4$.
+For $H_{ij}=u+\omega v$, the two-by-two principal minor requires
+\[
+ H_{ii}H_{jj}+u+v+uv=0,
+\]
+since $N(u+\omega v)=u+v+uv$ for binary $u,v$. Impose these
+equations on both matrices. After reducing $z_i^2=z_i$, the equations
+are binary linear forms in the 21 individual parameters and their
+210 pairwise products. On every one of the $31\,954$ targets their
+rank is 231, forcing all $z_i=0$.
+
+The checker reconstructs $X=s+t\omega$ in the certified binary power
+basis using $t=X+\bar X$ and $s=X+\omega t$. As a positive control it
+forms a quotient independently in the degree-2458 field, using monic
+degree-24 polynomials with packed quaternary coefficients
+$\mathtt{10bb011fcde6a}$ and $\mathtt{14f339834df13}$, starting at
+the constant coefficient. Its linear kernel again has dimension 21 and
+the principal minors now have rank 230. The field embeddings, target
+checks and binary ranks replay with
+\nolinkurl{scripts/check_1229_hermitian_relations.py} and its C++ backend.

@@ -1,0 +1,120 @@
+\section{A three-round cubic frontier for the entire Product root}
+\label{sec:1229-product-cubic-frontier}
+
+Let $r$ be the archived root of $X^{1229}+X^{77}+X^{50}+X^{27}+1$
+in the field of the certified generator $g$. Put $q=1024$,
+$k=\mathbb F_{2^{20}}$ and $H(T)=T^3+T$.
+There are nine reduced quotients
+\[
+       Y_j=\frac{A_j(g)B_j(g)}{D_j(g)}=g^{s_j}r^{2^j},
+       \qquad (\deg A_j,\deg B_j,\deg D_j)=(480,480,320).
+\]
+All $27$ polynomials are distinct binary irreducibles.
+The shifts $80$, $131$, $176$, $184$, $241$, $324$ and $407$ have
+$s_j=0$. The shifts $369$ and $408$ have $s_j=1$. For $j<l$ the quotient
+$Y_l/Y_j^{2^{l-j}}$ equals $g^{s_l-2^{l-j}s_j}$.
+Every comparison involving at least one shifted row therefore gives
+a primitive signed product of six places. This includes the comparison
+of the two shifted rows, since
+$\gcd(2^{39}-1,2^{1229}-1)=1$. There are $15$ such pairs.
+
+At least one of the following fourteen three-place quotients is primitive.
+Take the shifted equations $Y_j=g r^{2^j}$
+at
+\[
+ j\in\{369,408,460,465,498,532,542,545,612,636,677,742,753,905\}.
+\]
+These use $42$ distinct binary places. The quotients lie in disjoint
+Frobenius orbits, and all fourteen pass the four known prime-index
+tests. Write $G=2^{1229}-1=KC$ as in
+Section~\ref{sec:1229-small-factor-floor} and $t=\log_g r$.
+The normalized logarithms are $t+2^{-j}\bmod G$.
+For distinct $i,j$ their difference is a unit: after multiplication
+by a power of two, it is $\pm(2^{|i-j|}-1)$, coprime to $G$.
+Consequently a prime divisor of $C$ excludes at most one row.
+Since $\omega(C)\le13$, at least one of the fourteen three-place
+quotients is primitive. If $r$ is imprimitive, some prime $p\mid C$
+divides $t$; this prime excludes none of the fourteen rows, so
+at least two of them are primitive.
+
+The search constructed the binary linear space of polynomial pairs
+$(A,D)$ satisfying $A(g)=g^{s_j}r^{2^j}D(g)$ with respective degrees at
+most $960$ and $320$. We fixed leading and endpoint coefficients, sieved
+small irreducible divisors, and tested $D$ for irreducibility before
+testing $A\mid T^{2^{480}}+T$. Ordinary binary factorization and
+evaluation at $g$ then check the displayed identities independently.
+
+For each of the nine quotients, the three relative degrees $24,24,16$
+become $12,12,8$ after one round. The halving formula of
+Section~\ref{sec:dyadic-1229} gives a factor $H(g)^{mq}$ and signed
+exponents $1,-q$ from a parent of binary degree $2m$. Here every
+parent gives $1025$ finite source factors and four compact factors of
+degree $m$. These $3087$ children are distinct within each row.
+For $j=80$ the original line numbers are $70,22,47$. All $3087$
+second-level eliminations for that row give distinct places, and the
+full signed equation is
+\[
+ r^{2^{80}q^2}
+    =H(g)^{-167608320}\prod_{P\in\mathcal F_2}P(g)^{e_P}.
+\]
+The set $\mathcal F_2$ contains $2117682$ binary irreducibles of degree
+$120$ and $1058841$ of degree $80$, of relative degrees six and four.
+Specifically, the two degree-$480$ numerators each contribute
+$1029^2$ places, and the degree-$320$ denominator contributes another
+$1029^2$. The correction exponent is
+$q^2(240+240-160)+q(120+120-80)(1025-4q)$.
+
+Each of these $3176523$ places has a verified last pencil. The source
+points and the compact cofactor roots belong to the half field.
+Thus the complete root has a signed equation using only binary
+irreducibles whose degrees divide $60$ or $40$. Their relative degrees
+over $k$ belong to $\{1,2,3\}$. In particular,
+\[
+ r^{2^{80}q^3} =
+ H(g)^{600959959040}
+ \prod_P P(g)^{f_P}.
+\]
+Here each occurrence of a source child of $P'\in\mathcal F_2$ has
+weight $e_{P'}$ and each compact occurrence has weight $-q e_{P'}$,
+multiplied by its coefficient-norm multiplicity. The displayed
+correction exponent is
+$q(-167608320)+q(60+60-40)(1025-4q)^2$.
+Before collecting binary factors there are at most
+$3\cdot1029^3=3268642167$ finite geometric occurrences.
+The certificate consists of $3176522$ positive ordinary line
+indices, all at most $1324$, and one explicit projective matrix.
+For the exceptional binary degree-$80$ input
+$\mathtt{102e7a7c45027397c5129}$, the usual ratio of consecutive
+search parameters lies in a proper subfield. If $\alpha$ is the
+quadratic root and $\gamma^{1024}=\alpha$, adding the relative
+norm of $\alpha$ to the usual relative trace of $\gamma$ gives the
+parameter ratio used to find the archived matrix. Its full field identity was checked by expansion.
+For every other input, the replay constructs the indexed matrix,
+divides the compact numerator by the specified quadratic and checks
+the splitting of the cofactor by Frobenius.
+
+For six explicit cubic descendants of a degree-$120$ member of
+$\mathcal F_2$, rank-two Hermitian pencils from
+Section~\ref{sec:1229-quintic-terminal-factors} give full field
+identities with only relative quadratics beyond the linear base.
+For example, the cubic of binary mask $\mathtt{10022385371c9f07}$
+gives $1560$ distinct factors, with $1076$ linear-base logarithms and
+$484$ remaining quadratic places. The other five matrix identities
+are included in the archive. On a separate binary degree-$80$ branch,
+expanding $250$ third-level pencils identifies $17$ occurrences in the
+numerical terminal catalogues. Their full exponents to base $g$ are
+individually verified by powering in the degree-$1229$ field, and all
+$17$ are units modulo $2^{1229}-1$. These are local factors in the
+expanded pencil identities. This calculation does not collect
+coincident factors across the entire third round.
+
+\begin{sloppypar}
+The compact archive \path{data/degree-1229-product-cubic-frontier.json}
+specifies the nine original equations, the exceptional matrix and
+the numerical examples. The two compressed line-index files have
+suffixes \texttt{-second.bin.gz} and \texttt{-last.bin.gz}.
+The verifier \path{scripts/check_1229_product_cubic_frontier.py}
+takes \texttt{--backend} with the compiled
+\path{scripts/degree_1229_dyadic.cpp}; \texttt{--last} checks all
+three levels. The full-order question for $r$ remains open.
+\end{sloppypar}

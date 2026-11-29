@@ -1,0 +1,67 @@
+\clearpage
+\section{The exact largest reducible period in degree 1229}
+\label{sec:1229-max-reducible-period}
+\begin{theorem}
+The binary pentanomial
+\[
+                    X^{1229}+X^{114}+X^{65}+X^{64}+1
+\]
+is the product of two primitive polynomials of degrees 614 and 615.
+Its quotient-ring period is
+\[
+         B=(2^{614}-1)(2^{615}-1)=2^{1229}-1-(3\cdot2^{614}-2).
+\]
+This is the largest period of any reducible constant-one binary
+polynomial of degree 1229, with no restriction on its weight.
+Consequently the maximum period among degree-1229 pentanomials is
+exactly one of \(B\) and \(2^{1229}-1\). The latter occurs precisely
+when the degree-1229 case of the conjecture holds.
+The displayed polynomial uniquely minimizes the largest interior
+exponent among pentanomials attaining \(B\).
+\end{theorem}
+\begin{proof}
+\nolinkurl{scripts/check_1229_max_reducible_period.py} factors the displayed
+polynomial and checks the full power and every prime-index power of
+\(X\) modulo each factor. It verifies the primality and completeness
+of both order-prime lists; the same primes have Lean certificates in
+\nolinkurl{GF2Sparse/Witnesses609To624.lean}. An independent NTL search
+isolated the first factor as the gcd with \(X^{2^{614}}+X\) and checked
+both factors and their orders. Their orders are coprime since
+\(\gcd(614,615)=1\), so the Chinese remainder theorem gives \(B\).
+The taps \(17,19,484\) give another such example.
+
+For the upper bound, let \(f=\prod_i f_i^{e_i}\) be monic and
+constant-one, with distinct irreducibles \(f_i\) of degrees \(d_i\).
+Put \(E=\max_i e_i\). Its period divides
+\[
+       2^{\lceil\log_2 E\rceil}\operatorname{lcm}_i(2^{d_i}-1),
+\]
+since raising a binomial to a power of two raises all its root
+multiplicities by that factor. If \(E\ge2\) and all \(d_i\ge2\),
+then \(\sum d_i\le1229-2(E-1)\). As
+\(\lceil\log_2 E\rceil\le E-1\), the period is at most \(2^{1228}\).
+If a linear factor is present, its odd period contribution is one.
+Now \(\sum d_i\le1229-(E-1)\) and the product over the nonlinear
+factors is at most \(2^{\sum d_i-1}\), giving the same upper bound.
+This is smaller than \(B\).
+
+For a squarefree reducible polynomial there are at least two factors.
+Replacing degrees \(u,v\) by \(u+v\) increases the order-product
+bound, since \((2^u-1)(2^v-1)<2^{u+v}-1\). For two factors of total
+degree 1229 the product is largest at 614 and 615, since
+\(2^u+2^{1229-u}\) is smallest there. This proves the stated optimum.
+Finally the period of a nonprimitive irreducible is a proper divisor
+of \(2^{1229}-1\), hence is at most \((2^{1229}-1)/2<B\).
+The quotient period of the displayed witness is the lcm of the orders
+in two different fields.
+
+For the tap minimum enumerate \(1\le a<b<c\le114\), dropping
+polynomials having a factor of degree at most eight. This leaves
+61,365 of 240,464 supports. A split attaining
+\(B\) requires \(g=\gcd(f,X^{2^{614}}+X)\) to be irreducible of degree
+614 and \(f/g\) irreducible of degree 615. Exactly two triples meet
+these factor-degree tests. At \(6,86,113\) both factors fail a
+prime-index test. At \(64,65,114\) both pass all tests. Use
+\texttt{--least-span cuda} or \texttt{--least-span flint} in the
+verifier to repeat the enumeration.
+\end{proof}

@@ -1,0 +1,141 @@
+\subsection{Larger primitive factors along a subsequence of powers of two}
+\begin{theorem}\label{thm:power-of-two-large-primitive-factor}
+Let \(E_j,L_j\) denote the \(j\)-fold iterates of the exponential
+and natural logarithm. For every fixed integer \(j\ge1\) and real
+\(A>0\), infinitely many powers of two \(N=2^k\) admit a squarefree
+pentanomial of exponent gcd one with a primitive factor of degree
+\[
+                         D>E_j((L_j k)^A).
+\]
+Its number of roots of exact order \(M=2^D-1\) is
+\[
+    N\frac{\varphi(M)}{M}
+        \bigl(1+O((1+\log D)^{-3})\bigr).
+\]
+All but \(O(N/(1+\log D))\) roots have degree \(D\) and order
+at least \(M\exp(-(\log D)^2)\).
+\end{theorem}
+\begin{proof}
+The iterated bound following Theorem~\ref{thm:sparse-superpolynomial-orders}
+gives squarefree trinomials \(T(Z)=1+Z^u+Z^v\) of unbounded degree
+\(v\) whose quotient period \(r\) exceeds \(E_j((L_j v)^B)\)
+for any fixed \(B>0\). Indeed the order of each root divides \(r\).
+Take the reciprocal if necessary to arrange \(u\le v/2\).
+Equality would give period at most \(3v/2\) and can be discarded.
+The quotient is a product of finite fields, so \(r\) is odd and
+\(r<2^v\).
+
+Put \(m=\lceil4\log_2 v\rceil\) and
+\[
+ e=\operatorname{lcm}_{1\le d\le m}(2^d-1),\qquad
+ a=e(v-u),\qquad b=eu,\qquad k=e(2v-u).
+\]
+In particular \(e\) is odd, \(e\ge 2^m-1\), and
+\(\log e=O(m^2)\) by bounding the lcm by the product.
+The polynomial \(T(Z^e)\) is squarefree since \(T\) is squarefree
+with nonzero constant term. Every irreducible factor of \(T(Z^e)\)
+has degree greater than \(m\): for \(d\le m\), every nonzero
+\(\alpha\in\mathbb F_{2^d}\) has \(\alpha^e=1\), and \(T(1)=1\).
+
+Cancellation gives
+\[
+        P(Z)=(Z^a+1)T(Z^e)=Z^k+Z^a+Z^b+1.
+\]
+Let \(D\) be the order of \(Z\) modulo \(H=(Z+1)P\). Then
+\[
+             a\mid D,\qquad r\le D\le 4aer.
+\]
+The substitution \(Z\mapsto Z^e\) embeds the quotient by \(T\)
+in that by \(T(Z^e)\), so the order of \(Z^e\) in the latter
+is \(r\). Each of \(Z+1,Z^a+1,T(Z^e)\) divides the binomial
+\(Z^{\operatorname{lcm}(a,er)}+1\), whose fourth power is divisible
+by their product. Finally \(Z^a+1\mid Z^D+1\) gives \(a\mid D\).
+Thus \(\log D=O(v)\) and \(\log k=O((\log v)^2)\).
+For \(j=1\) take \(B>2A+2\); for \(j\ge2\) one has
+\(L_jk=O_j(L_jv)\), so the same choice proves the degree bound.
+
+Write \(\sigma(x)=x^2\) on \(K=\mathbb F_{2^D}\).
+A normal basis identifies its binary Frobenius module with
+\(\mathbb F_2[Z]/(Z^D+1)\). Since \(H\mid Z^D+1\), the kernel
+of \(H(\sigma)\) is a cyclic module isomorphic to
+\(\mathbb F_2[Z]/H\). The solutions of \(P(\sigma)x=1\) are
+exactly \(\ker H(\sigma)\setminus\ker P(\sigma)\), since
+\(P(\sigma)x\) is fixed by \(\sigma\) there. They are the \(2^k\)
+roots of the squarefree pentanomial
+\[
+                X^{2^k}+X^{2^a}+X^{2^b}+X+1.
+\]
+They form a union of lines parallel to \(\mathbb F_q\), where
+\(q=2^a\), since \(Z^a+1\mid P\).
+
+We count the lines whose points generate \(K/\mathbb F_q\).
+If \(2^h\parallel a\), the multiplicity of \(Z+1\) in \(H\)
+is \(2^h+1\), and no irreducible has larger multiplicity.
+Thus the 2-part of \(D\) is \(2^{h+1}\). Here an irreducible
+\(f\) with root order \(t\) has polynomial order \(t\) modulo \(f\)
+and \(2^{\lceil\log_2 n\rceil}t\) modulo \(f^n\), since
+\(Z^t+1\) is squarefree. In the Chinese remainder decomposition
+of \(\mathbb F_2[Z]/H\), the condition \(P(\sigma)x=1\) restricts
+only the \(Z+1\) coordinate, requiring it to be a unit.
+Hence the binary degree of every solution contains the full 2-part
+of \(D\), and its other coordinates range independently.
+
+For each odd prime \(p\mid D\) with \(v_p(D)>v_p(a)\), choose a
+factor \(f_p\mid H\) whose root order is divisible by
+\(p^{v_p(D)}\). Such a factor exists by the lcm formula for \(D\).
+It divides \(T(Z^e)\), since the roots of \(Z^a+1\) have order
+dividing \(a\). Requiring the \(f_p\) coordinate to be a unit
+therefore excludes a fraction \(2^{-\deg f_p}\le2^{-m}\)
+of the solutions. Once all these conditions hold, if \(x\) has
+binary degree \(n\), then \(\operatorname{lcm}(n,a)=D\) and
+\(\mathbb F_q(x)=K\). The union bound excludes at most a proportion
+\(\log_2(D)2^{-m}=O(v^{-3})\). The equality \(\mathbb F_q(x)=K\)
+is constant along each line.
+
+On each generating line the sum of any nontrivial multiplicative
+character of \(K\) has absolute value at most
+\(\Delta=(D/a-1)\sqrt q\) by
+\href{https://web.math.princeton.edu/~nmk/old/estcharsums.pdf}
+{Katz, \emph{An estimate for character sums}, Theorem~1}.
+The line avoids zero since \(D>a\). By character orthogonality,
+the number lying in the subgroup of index \(d\mid M\) differs
+from \(q/d\) by at most \(\Delta\).
+Let \(\ell=\omega(M)\le D\) and \(S=\sum_{p\mid M}1/p\).
+The elementary harmonic bound gives \(S\le1+\log(D+1)=O(v)\).
+Truncate inclusion--exclusion over the \(\ell\) primes at
+consecutive depths \(J=2v^2\) and \(J+1\). Bonferroni gives
+upper and lower bounds whose principal terms bracket
+\(q\varphi(M)/M\), with gap at most \(qS^{J+1}/(J+1)!\).
+The error in either sum is at most \(\Delta(D+1)^{J+1}\).
+If \(\ell\le J\) the principal gap is zero and the error bound
+still holds. By the factorial bound the gap is
+\(O(q\exp(-v^2))\). The character errors are
+\(O(\sqrt q\exp(O(v^3)))=O(q\exp(-v^2))\),
+as \(a\ge(2^m-1)v/2\gg v^5\).
+Nongenerating lines contain no primitive elements. Since
+\(\varphi(M)/M\gg 1/(1+\log D)\) by the standard totient bound,
+summing over generating lines gives the stated primitive count.
+
+For the last assertion, on such a line the mean of
+\(\log(M/\operatorname{ord}x)\) is at most
+\[
+ \sum_{p\mid M}\frac{\log p}{p-1}
+       +\frac{\Delta}{q}\log M=O(1+\log D).
+\]
+Indeed the index logarithm is the sum of \(\log p\) over prime
+powers \(p^i\mid M\) whose index-\(p^i\) subgroup contains \(x\).
+In the prime sum use \(\sum_{p\le D}(\log p)/p=O(1+\log D)\)
+and bound the tail by \((\log M)/(D-1)\). Markov's inequality,
+including the \(O(v^{-3})\) fraction of nongenerating lines, gives
+the asserted count. Its order threshold exceeds \(2^{D/2}-1\)
+for large \(D\), which forces binary degree \(D\).
+\end{proof}
+
+The linearized equation also limits the degree of a power-of-two
+factor. A root of binary degree \(2^t\) has minimal Frobenius
+annihilator dividing both \(H\) and
+\(Z^{2^t}+1=(Z+1)^{2^t}\). Its annihilator is therefore
+\((Z+1)^n\) with \(n\le k+1\), giving
+\(2^t\le2^{\lceil\log_2(k+1)\rceil}\).
+In particular no such polynomial is irreducible of degree
+\(2^k\) for \(k\ge3\).

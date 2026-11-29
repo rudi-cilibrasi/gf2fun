@@ -1,0 +1,79 @@
+\section{Exact ranks of the quintic subline equations}
+\label{sec:1229-quintic-subline-rank}
+Put $G=2^{1229}-1$ and choose a generator of $H^\times$.
+Write $\ell_c$ for the logarithm of the linear norm $L_c$ in
+Section~\ref{sec:1229-quintic-subline-relations}.
+The fourth-power orbits on $k$ give $8230$ coordinates, since
+$L_{c^4}=L_c$. In the two models the complete systems of smooth
+subline and finite-fibre equations have the following sizes over
+$\mathbb Z/G\mathbb Z$.
+\[
+\begin{array}{rr|rrr}
+ A&B&\text{coordinates}&\text{unit minor size}&
+ \text{free coordinates}\\\hline
+ 2935&320&8230&4990&3240\\
+ 1730&1028&8230&5405&2825
+\end{array}
+\]
+In particular every assignment to the indicated complementary
+coordinates extends uniquely to a formal solution. Knowing the actual
+logarithms on that complement suffices to recover the remaining
+linear-norm logarithms in the same model.
+
+The same ranks bound the relations obtained from polynomials of
+bidegree at most $(9,9)$ with squarefree, completely split projective
+source and completely split compact side. By the component argument
+in the preceding section, every mixed component is a subline. A
+factor in the first coordinate alone gives a finite fibre (or a
+constant in affine coordinates). A nonconstant factor in the second
+coordinate alone would give a multiple root after the substitution
+$V=X^{256}$. Each compact factor must itself split, since the pole
+denominator has only linear factors. Thus the logarithmic equation
+is a sum of the counted equations.
+
+For a smooth source with finite roots $S$ and compact numerator
+$\lambda\prod_t(Y+t)^{m_t}$, its signed row is
+\[
+ \sum_{s\in S}\ell_s+
+ 256\sum_{v\in\{0,1\}} \operatorname{ord}_v(B)\ell_v
+ -256\sum_t m_t\ell_t=0 .
+\]
+Here $\operatorname{ord}_v(B)$ is the multiplicity of $v$ in the
+denominator. Order the rows by family (affine, circle, finite fibre),
+then by the two integer parameters. Order the columns by the least
+field mask of each fourth-power orbit. The archive
+\path{data/degree-1229-quintic-subline-rank.json.gz} lists
+the columns of one square minor $M$ in each model, in determinant
+order. These minors were selected by elimination modulo three.
+Their unit determinants modulo $G$ are certified independently.
+
+For $m$ rows the verifier computes $2m$ moments
+$s_j=u^T(DM)^jv$ modulo $G$, with an explicit diagonal unit matrix
+$D$ and fixed vectors $u,v$. The moment calculation is replayed in
+each of the four known prime components and the remaining composite
+component by reducing the residues. In each coefficient ring the
+extended Euclidean algorithm on $T^{2m}$ and
+$S(T)=\sum_{j<2m}s_jT^j$ gives a polynomial $V$ of degree $m$ and
+$U=VS\bmod T^{2m}$ of degree less than $m$. Both ends of $V$ are
+units. The verifier checks the determinant of the polynomial
+transformation and its two row identities. These imply that $(U,V)$
+contains $T^{2m}$. Since $V(0)$ is invertible, $(U,V)$ is the unit
+ideal. Normalize $V(0)=1$.
+
+To see why this identifies the determinant even in the composite
+component, let $W(T)=\det(I-TDM)$. Cayley--Hamilton gives
+$B_0=WS\bmod T^{2m}$ of degree less than $m$. The polynomial
+$VB_0-WU$ is divisible by $T^{2m}$ and has degree below $2m$, so it
+vanishes. Coprimality gives $V\mid W$. The leading coefficient of
+$V$ is a unit, $\deg W\le m$, and $W(0)=V(0)=1$, hence $W=V$.
+Its coefficient of $T^m$ is $(-1)^m\det(D)\det(M)$. The checker
+recovers $\det(M)$ by Chinese remaindering and verifies
+$\gcd(\det(M),G)=1$. The complement sizes now follow by solving
+for the coordinates indexed by $M$.
+
+The verifier \path{scripts/check_1229_quintic_subline_rank.py}
+takes the same C++ enumerator as the preceding section. It regenerates
+the signed matrices and moments, checks the recurrences, and compares
+the determinants and residue hashes with the archive. Its default
+CUDA computation checks selected products against Python integers.
+The option \verb|--cpu| uses integer arithmetic for every product.

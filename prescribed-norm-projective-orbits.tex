@@ -1,0 +1,114 @@
+\clearpage
+\section{Four primitive projective images with a prescribed sparse norm}
+\label{sec:prescribed-norm-projective-orbits}
+Let $q$ be a power of two, $H=\mathbb F_q$, $E=\mathbb F_{q^2}$,
+$G=q-1$ and $Q=q+1$. Write $N:E^\times\to H^\times$ for the norm.
+For each $r\in H^\times\setminus\{1\}$, count the $w$ satisfying
+\[
+ N(w)=r,\qquad \operatorname{ord}(w)=Q\operatorname{ord}(r),\qquad
+ 1+w\text{ and } w/(1+w)\text{ primitive in }E .
+\]
+Write $d_p(r)=1$ if $r$ is a $p$th power in $H^\times$ and $d_p(r)=2$
+otherwise. The count differs from $qD(r)$ by at most
+$3\sqrt q\,8^{\omega(Q)}3^{\omega(G)}$, where
+\[
+ D(r)=\prod_{\ell\mid Q}^{\text{prime}}
+ \left(1-\frac1\ell\right)\left(1-\frac2\ell\right)
+ \prod_{p\mid G}^{\text{prime}}\left(1-\frac{d_p(r)}p\right).
+\]
+In particular every sufficiently large binary field admits such lifts
+for every $r\ne0,1$. Indeed $\omega(GQ)=o(\log q)$ by the factorial
+bound on the product of distinct primes. Each displayed local factor
+is bounded below by an absolute positive constant, so
+$D(r)\ge q^{-o(1)}$ uniformly.
+
+At $q=2^{1229}$ the count exceeds $0.221929q$ for every $r\ne0,1$.
+Use the four known primes of $Q$, the four known primes of $G$,
+and at most thirteen other primes exceeding
+$306\,778\,565\,127\,438\,235\,945$. Even replacing every $d_p(r)$
+by two gives $D(r)>0.22192963$, and the error is less than
+$2^{41}\sqrt q$. Thus every actual pentanomial root has this many lifts
+with four primitive elements in the six-element projective orbit (the
+two displayed primitive elements and their inverses). The two other
+elements, $w$ and $1/w$, are primitive precisely when $r$ is.
+
+\begin{proof}
+Set $s=\sqrt r$, choose $\omega\in E\setminus H$, and let a bar denote
+the $q$th power. The norm fibre is parametrized without repetition by
+\[
+  w=s\frac{t+\omega}{t+\bar\omega},\qquad
+  1+w=(1+s)\frac{t+\beta}{t+\bar\omega},\qquad
+  \beta=\frac{s\omega+\bar\omega}{1+s},\qquad t\in\mathbf P^1(H).
+\]
+The linear fractional map is injective and takes all $q+1$ values into
+the norm fibre. The infinite parameter $w=s$ fails the circle test.
+Since $s\ne0,1$, the distinct pairs $\{\omega,\bar\omega\}$ and
+$\{\beta,\bar\beta\}$ define two coprime quadratic primes over $H$.
+For finite $t$ put $A=(t+\bar\omega)/(t+\omega)$ and
+$B=(t+\bar\beta)/(t+\beta)$. The $G$th powers of $w,1+w,w/(1+w)$
+are $A^2,AB,A/B$. The last two norms are
+\[
+ b=(1+s)^2 N(t+\beta)/N(t+\omega),\qquad r/b .
+\]
+As $G,Q$ are coprime, the required orders are equivalent to each of
+the three circle components generating $\mu_Q$ and both $b,r/b$
+generating $H^\times$.
+
+First take two independent uniform nonzero residues at the two quadratic
+primes. For either residue $u$, the components $N(u)$ and $\bar u/u$
+are independent and uniform in their respective groups by cyclicity.
+The two circle exponents $a_1,a_2$ modulo a prime $\ell\mid Q$ must
+satisfy $a_1\ne0$, $a_2\ne a_1,-a_1$. This gives
+$(\ell-1)(\ell-2)$ pairs. At a prime $p\mid G$ the exponent of $b$
+must avoid $0$ and the exponent of $r$, giving the stated $p$ factor.
+The Chinese remainder theorem makes these constraints independent.
+
+Now specialize both residues to the values of the same monic linear
+polynomial $T+t$. Any nonprincipal character of the product residue
+group is a nonprincipal Dirichlet character of modulus degree four.
+Its sum over $t\in H$ has absolute value at most $3\sqrt q$, by the
+degree and inverse-root bounds for its Dirichlet $L$-function; omitted
+Euler factors for imprimitive characters have reciprocal roots of
+absolute value one. See \href{https://www.math.tau.ac.il/~rudnick/papers/KeatingRudnickIMRNfinal.pdf}
+{Keating and Rudnick, Section 3.4}. The indicator of any coset of a
+subgroup has absolute Fourier mass one (normalized coefficients).
+Excluding the three circle hyperplanes costs mass at most $2^3$
+at each $\ell$. At each $p$ subtract the indicators of at most two
+distinct forbidden cosets from one, giving mass at most three.
+Multiplying these bounds and keeping the constant character separately
+proves the estimate.
+\end{proof}
+
+\paragraph{Two explicit families in the generator field.}
+Let $g$ denote the certified primitive generator of
+Section~\ref{sec:1229-q1024-primitivity}. Take the archived Seroussi or
+$(27,50,77)$ root $r$ in that field. For $1\le i\le512$, set
+$b=g^i$, $c=1+r+b$, and take the two roots of $W^2+cW+r$.
+When irreducible, their norms are $r$ and the norms of their translates
+are $b$. The three circle traces for a root and its projective images
+are $c^2/r,c^2/b,c^2/(rb)$. For Seroussi's root all three circle
+components generate $\mu_Q$ at $47$ indices, first at $i=10$.
+For $(27,50,77)$ there are $53$, first at $i=7$.
+Every $b$ is primitive since the prime divisors of $G$ exceed $512$.
+Thus $1+w$ is an explicitly primitive element whose translate has norm
+exactly the specified sparse root. For a fixed unknown prime $p\mid G$,
+at most one $i$ in the interval can make $r/b$ a $p$th power, since it
+would prescribe $i$ modulo $p$. Both candidates pass the four known tests for $r/b$ at all $512$
+indices. At least $47-13=34$ and $53-13=40$ of the successful
+indices therefore have the other four projective images primitive.
+If $r$ is imprimitive, one of the unknown primes already divides
+the logarithm of $r$ and cannot divide the logarithm of $r/b$ for
+any such $i$. The two lower bounds then increase to $35$ and $41$.
+
+The $100$ primitive translates $y=1+w$, one quadratic conjugate pair
+at each successful index, have distinct binary minimal polynomials.
+Conjugate $y$ would give conjugate $N(1+y)=r$. The two sparse
+polynomials are different, and for either fixed $r$ such a shift must
+be divisible by $1229$ and fixes $N(y)=g^i$. This forces equal indices.
+The reciprocals give $100$ more polynomials: the exponents $-i$
+modulo $G$ have at least $1220$ ones, whereas the positive indices
+have at most nine, and doubling rotates the word.
+The first two primitive translates (at $i=10,7$ for the respective roots)
+have binary minimal polynomials of weights $1235$ and $1223$. Their
+coefficient masks are in \path{data/degree-1229-prescribed-norm-orbits.json}.
+The field tests and the complete circle replay are in \path{scripts/check_1229_prescribed_norm_orbits.py}.

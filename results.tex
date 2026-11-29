@@ -9084,6 +9084,20 @@ candidate passing the known order checks. The proven model generator
 in Theorem~\ref{thm:1229-q1024-primitive} gives the shorter one-scalar
 test in this particular degree.
 
+In fact, $u_T$ together with any $382$ of the $386$ archived
+nonidentity-coset representatives generates $E^\times$. To prove this,
+take $H$ to be the subgroup they generate. Direct powering of the archived
+$u_T$ in the period basis gives $u_T^{(2^{1229}-1)/p}\ne1$ for each
+of the four known primes in Section~\ref{sec:1229-fourteen}. Thus every
+prime divisor of $[E^\times:H]$ divides $C$, and the nine-window bound in
+Section~\ref{sec:1229-small-factor-floor} permits $J=3\cdot10^{20}$.
+With $k=383$ and $w=(11,35,36,62,46,62,36,35,11)$, the exact rational
+left side in Theorem~\ref{thm:elliptic-ray} exceeds $1230$.
+Consequently $H=E^\times$. In particular, full-group logarithms of
+these $383$ targets to a proposed base certify that base with no separate
+prime-index tests on it. Projected logarithms require the four
+candidate-specific tests to recover the four known order components.
+
 \nolinkurl{scripts/check_elliptic_ray.py} verifies the curves, orders,
 points above \(b\), Frobenius translations, and the actual norms of
 the functions computed by Miller's algorithm. It also replays all
@@ -11372,6 +11386,20 @@ Finally the four known prime tests put the subgroup of order \(K\) inside
 map. Thus verifying \(B(r)^K=(r^K)^e\) proves \(B(r)\in\langle r\rangle\),
 as required by the moment theorem.
 \end{proof}
+
+\paragraph{A direct test with 4856 supplied logarithms.}
+The local cofactor divisor lower bound of
+Section~\ref{sec:1229-small-factor-floor} permits
+$J=306\,572\,802\,022\,126\,287\,146$ in
+Theorem~\ref{thm:factor-moments}. Keep every requested mask of degree
+at most fifteen and the first $139$ degree-sixteen masks on the same list.
+The folded identities in the proof recover all $4720$ values up to
+degree fifteen, a $140$th value of degree sixteen and one of degree
+eighteen. At $L=152$ the symmetric integer weights in the
+\texttt{--local-floor} replay give $1227.015<Q<1227.016$ by exact
+rational arithmetic. Thus the $4856$ specified powers suffice also
+when supplied after projection by $K$. The exponents for these
+evaluations at the sparse root remain to be found.
 
 \section{The smallest Frobenius bidegrees for the five original terms}
 \label{sec:sparse-frobenius-boxes}
@@ -28485,4 +28513,621 @@ failed primes in every degree.
 The \texttt{--degree} and optional \texttt{--prime} and \texttt{--limit}
 arguments list the tap triples with indices starting at zero.
 
+
+\input{degree-1229-weight-299}
+
+\clearpage
+\section{Thirteen possible missing primes in degree 1229}
+\label{sec:thirteen-record}
+Let $G=2^{1229}-1=KC$ with $K$ the product of the four verified
+primes of Section~\ref{sec:1229-fourteen}. PrimeNet's
+\href{https://www.mersenne.org/report_exponent/?exp_lo=1229\&swversion=1}
+{public exponent report for 1229} records trial factoring through 68
+bits and lists these same four primes. The following arithmetic uses
+that external trial-factoring record. The local computation of
+Section~\ref{sec:1229-fourteen} independently gives fourteen.
+
+The 943-bit cofactor $C$ is less than $(2^{68})^{14}$. Thus it
+has at most thirteen prime factors counted with multiplicity.
+All 319,572 surviving reciprocal pairs have root order divisible
+by $K$ and by some prime of $C$, hence exceeding $2^{354}$.
+If none is primitive, one missing prime excludes at least
+$\lceil319572/13\rceil=24583$ pairs. A fourteen-bit code per prime
+would leave at least $319572-13\cdot2^{14}=106580$ primitive pairs.
+
+Consider an edge between two reciprocal classes if they can be
+oriented to agree in two interior positions, as in the single-tap
+pencil census. The following graph calculation is independent of
+the trial-factoring record. For each number $c$ of colors the table
+gives the exact least number of edges with equal endpoint colors in
+a coloring of all 319,572 vertices. The last column is the minimum
+number of vertices to delete to make the graph $c$-colorable.
+\[
+\begin{array}{r|r|r|r|r|r}
+ c & \text{pencils of size }>c & \text{vertices in them} &
+ \text{edges in them} & \text{equal-color edges} & \text{deletions}\\\hline
+ 12&146&2005&12936&258&253\\
+ 13&60&889&6228&112&109\\
+ 14&28&443&3316&52&51
+\end{array}
+\]
+Each pencil of size $s>c$ forces at least $s-c$ equal-color edges
+and requires at least $s-c$ deletions. For these rows no two such
+pencils share an edge. In the three rows respectively, five, three
+and one vertices belong to two large pencils, and every other
+vertex belongs to at most one. Summing the pencil lower bounds gives
+both columns, allowing a saving of one for each double incidence in
+the deletion column. For attainment the verifier precolors the
+shared vertices and the endpoints of all edges between large-pencil
+members outside their common large pencils. It completes the
+coloring within each large pencil, then peels the remaining graph
+at vertices of degree less than $c$ and colors them in reverse order.
+It checks every edge and a deletion set of the indicated size.
+These computations can be replayed with
+\nolinkurl{scripts/check_1229_tap_pencils.py} and
+\texttt{--colors 12}, \texttt{13} or \texttt{14}.
+
+In particular, using the reported trial-factoring bound, a
+counterexample requires at least 112 of the 6,228 specified edges
+to have a common failed prime. If no such edge inside those 60
+pencils has a common failed prime, at least 109 distinct reciprocal
+pairs must be primitive by the deletion lower bound alone.
+
+\clearpage
+\section{Power relations between a sparse root and its translate}
+\label{sec:1229-translate-orbits}
+\begin{theorem}
+Let $r$ be a root of any irreducible degree-1229 binary pentanomial.
+For every $1\le |a|,b\le1229$ and $0\le j<1229$ one has
+\[
+                 r^{a2^j}\ne(1+r)^b.
+\]
+Furthermore the 208 elements $r^a(1+r)^b$ with $0\le a,b\le16$
+and at least one exponent odd have pairwise disjoint Frobenius
+orbits. Their conjugates give 255,632 distinct elements for each $r$.
+\end{theorem}
+\begin{proof}
+The support census has 319,583 reciprocal representatives, giving
+639,166 oriented irreducibles. For a representative $f$ put
+$Q(T)=T^{1229}f(1/T)$. The coefficients of $TQ'(T)/Q(T)$ at positive
+indices $j$ are $\operatorname{Tr}(r^j)$ by logarithmic
+differentiation of $Q(T)=\prod_i(1-r^{2^i}T)$. The trace at zero
+is one. For nonnegative $b$ and each positive $m$ the binomial
+theorem in characteristic two gives
+\[
+ \operatorname{Tr}\!\left((r^a(1+r)^b)^m\right)
+    =\bigoplus_{s\subseteq_2 bm}\operatorname{Tr}(r^{am+s}),
+\]
+where $s\subseteq_2 k$ means that every set bit of $s$ occurs in $k$.
+The reciprocal gives the traces of inverse powers. Different
+power traces rule out conjugacy. For pairs surviving this filter
+the verifier constructs both elements in the polynomial quotient
+and compares all 1,229 successive conjugates.
+
+For pure powers on both sides, remove powers of two from the
+exponents by shifting $j$ cyclically. Every integer from 1 through
+1,229 is coprime to $G$, so one may also cancel a common divisor.
+There are 306,601 ordered coprime pairs of positive odd exponents
+in this range. The two possible signs and the two orientations
+give 391,937,869,532 comparisons up to Frobenius across the census.
+All fail.
+
+For mixed powers compare every pair among
+$17^2-9^2=208$ choices in each oriented polynomial. Again no pair
+is conjugate. Each element is nonzero and differs from one because
+$X^a(1+X)^b+1$ is a nonzero polynomial of degree at most 32.
+Since 1,229 is prime, each orbit has length 1,229.
+\end{proof}
+\nolinkurl{scripts/check_1229_translate_orbits.py} verifies the
+support digest, exponent cancellations and both searches using
+\nolinkurl{scripts/check_1229_translate_orbits.cpp}. The backend
+checks its trace formulas against direct field arithmetic and recovers
+a known shift of 37 before scanning the census. These exclusions
+limit short logarithm relations. They leave the multiplicative
+orders of the surviving pentanomials open.
+
+\input{degree-66981}
+
+
+\input{degree-1229-projected-relations}
+
+\clearpage
+\section{Five terms are necessary on more than 36 percent of degrees}
+\label{sec:extended-trinomial-density}
+\begin{theorem}
+The lower natural density of degrees having no primitive binary trinomial
+exceeds $36.2101\%$. For degrees having no irreducible binary trinomial
+it exceeds $36.0048\%$. Among prime degrees the latter lower relative
+density exceeds $48.3303\%$. For a set of primes of lower relative
+density greater than $30.5129\%$, every positive odd power of the prime
+has no irreducible binary trinomial.
+\end{theorem}
+
+For $n\equiv3,5\pmod8$, Swan's theorem reduces the candidate list up
+to reciprocals to $T_m(X^d)$, with $T_m=X^m+X^2+1$ and $n=md$.
+Only $d=1$ can be primitive. Section~\ref{sec:trinomial-density}
+also excludes all degrees divisible by eight. Sieve $T_n$ using
+every binary field through degree 34 as in that section. For a field
+of degree $j$, let $M_j=2^j-1$ and let $R_j$ be the set of exponents
+$n\bmod M_j$ for which $T_n$ has no field root. The native verifier
+solves the same linear congruences as the earlier Python verifier,
+once per squaring orbit. For the largest four fields, the total number of root-free residues
+and the number among the units are
+\[
+\begin{array}{r|r|r}
+ j & |R_j| & |R_j\cap(\mathbb Z/M_j\mathbb Z)^\times|\\\hline
+ 31&2079314923&2079314922\\
+ 32&1909318314&689986493\\
+ 33&5440791365&4117658518\\
+ 34&10487978044&5243824147
+\end{array}
+\] Combining the fields by the Chinese
+remainder theorem gives the first and third bounds.
+
+For the second bound let $S$ consist of the 24 odd primes $p\le400$
+whose binary order $h_p=\ord_p(2)$ is odd. An irreducible dilation
+with $p\mid d$ requires $h_p\mid n/d$. For any prime outside $S$,
+use the convergent union bound from Section~\ref{sec:trinomial-density},
+subtracting the exact contributions for $S$. If at least two distinct
+members $p,q$ of $S$ divide $d$, then
+$pq\operatorname{lcm}(h_p,h_q)\mid n$. The resulting upper density
+inside the two eligible residue classes modulo eight is bounded by
+\[
+ \frac14\sum_{\{p,q\}\subset S}\frac1{pq\operatorname{lcm}(h_p,h_q)}.
+\]
+If $d=p^a$ for $p\in S$, the base degree is $m=h_p v$. Let $B(h)$ be
+the fraction of $v$ surviving every root test for $T_{hv}$.
+The upper density contribution of all pure powers is at most
+\[
+            \frac14\sum_{p\in S}\frac{B(h_p)}{(p-1)h_p},
+\]
+using $\sum_{a\ge1}p^{-a}=1/(p-1)$. The finitely many possible base
+degrees $m\le31$ give density zero even as $a$ varies.
+The factor $1/4$ in both estimates follows from independence of the
+odd moduli and the classes modulo eight. The tail over powers in
+the pure-power bound is justified by the convergent geometric
+majorant.
+
+To calculate $B(h)$, let $L$ be the least common multiple of the
+pairwise gcds of the field periods, $g=\gcd(L,M_j)$ and
+$t=\gcd(hg,M_j)$. At fixed $v\equiv a\pmod g$, the residues $hv$
+fill exactly the class $ha\pmod t$, each $t/g$ times. Thus one can
+reuse counts of $R_j$ in congruence classes rather than repeating a
+field calculation for each prime $p$. The total possible dilation
+loss from all three cases is less than $0.205233\%$.
+
+Finally take a prime $p>25$ with $p\equiv3,5\pmod8$. For $n=p^a$
+with $a$ odd, a proper dilation would require the even order of
+2 modulo $p$ to divide an odd base degree. Thus $T_n$ is the sole
+candidate up to reciprocation. Use the fields of degrees 13 through
+25. For each unit $u\bmod M_j$ record the odd classes $b\bmod12$
+such that $u^b\langle u^{12}\rangle$ is disjoint from $R_j$.
+For every prime in this unit class, all exponents $a\equiv b\pmod{12}$
+are excluded by that field. Different fields may exclude different
+classes. For each subset of the six odd classes count, by the same
+Chinese remainder theorem, the prime residues on which every class
+in the subset is missed by every field. Inclusion--exclusion gives
+the proportion covered in all six classes. Combining with the
+prime classes modulo eight and applying the prime number theorem
+in arithmetic progressions gives the lower bound
+\[
+ \frac{119047090047511622883436135601}
+      {390152729537386905600000000000}>0.305129 .
+\]
+The local residue counts are archived in
+\nolinkurl{data/trinomial-residue-counts-34.json.gz} and are reproduced by
+\nolinkurl{scripts/sieve_trinomial_residues.cpp}.
+All four estimates are exact rational calculations in
+\nolinkurl{scripts/check_trinomial_density_extensions.py}. The
+\texttt{--prime-towers} calculation uses only the Python standard library.
+
+
+\input{degree-1229-cofactor-shapes}
+
+\clearpage
+\section{Testing sparse signed binary exponents without factoring the group order}
+\label{sec:1229-sparse-exponents}
+Put $n=1229$, $G=2^n-1$, $p_1=36871$, $p_2=46703$, and
+$L=G/(p_1p_2)$. This 1,199-bit integer includes the entire unresolved
+cofactor. Consider sums of signed powers of two modulo $G$.
+The following calculation tests all primes dividing $L$ simultaneously.
+
+A signed word is cyclically nonadjacent if its nonzero positions,
+including across the boundary at $n$, are separated by a zero.
+Identify words differing by an overall sign or a cyclic shift.
+For weight one take the representative 1. For weight two use
+$1\pm2^a$, $2\le a\le614$. For weight three let $u,v,w\ge2$
+sum to $n$, select the lexicographically least cyclic rotation of
+the three gaps, and take
+\[
+                1\pm 2^u\pm 2^{u+v}.
+\]
+The signs are independent. Every gap triple has three different
+rotations since $3\nmid n$. There are 1,227 classes through weight
+two and 1,000,827 through weight three. In fact the weight-$k$ count is
+$2^{k-1}\binom{n-k-1}{k-1}/k$ in these cases, by marking a nonzero
+position and recording the $k$ gaps.
+
+For every prime $p\mid L$, $2$ has order $n$ modulo $p$.
+The $2n$ residues $\pm2^j$ therefore exhaust the $(2n)$th roots of
+unity in $\mathbb F_p$. For a list of representatives $a_i$, put
+$h_i=a_i^{2n}\bmod L$ and form the monic polynomial
+$P(T)=\prod_i(T-h_i)$ over $\mathbb Z/L\mathbb Z$. The two tests
+\[
+  \gcd\left(L,\prod_i h_i\right)=1,\qquad
+  \gcd\left(L,\prod_i P'(h_i)\right)=1
+\]
+prove that the represented signed rotation orbits are nonzero and
+pairwise disjoint modulo \emph{every} $p\mid L$. Indeed the second
+product is the squared Vandermonde product up to sign. Both products
+can be evaluated using monic polynomial division over the composite
+residue ring.
+
+To pass from orbit separation through weight $k$ to divisibility
+through weight $2k$, write a signed sum as $A-B$ with at most $k$
+terms on either side. Each half has a cyclically nonadjacent expression
+with at most the same number of terms for $k\le3$. Rotate the few
+occupied positions to leave a gap of at least four at the top and bottom,
+and normalize the resulting integer from low to high. Equal-position
+digits combine or cancel, opposite adjacent signs combine into one,
+and same-sign adjacent digits satisfy
+$\pm(2^i+2^{i+1})=\pm(2^{i+2}-2^i)$. Each replacement leaves weight
+unchanged or lowers it, and leaves the lowest surviving digit followed
+by a zero. No normalization can run across the gap: the ordinary
+nonadjacent form of an integer of magnitude $m$ has top exponent
+at most $\lfloor\log_2 m\rfloor+1$, since the lower digits have
+total magnitude strictly below half the leading power.
+A common residue of the two halves modulo $p$ now forces a common
+class, shift and sign by the two tests. The halves already agree modulo
+$G$. Thus every nonzero signed sum in the tested range can share
+with $G$ only the two indicated small primes.
+
+\begin{theorem}
+If a nonzero residue $e\bmod G$ is a sum of at most six signed powers
+of two, then $\gcd(e,G)\mid 36871\cdot46703$. For every other prime
+$p\mid G$, two different $n$-bit words representing the same residue
+modulo $p$ have Hamming distance at least seven.
+\end{theorem}
+Both gcd calculations above give one for the full list of 1,000,827
+classes. A difference of two words differing in at most six positions
+is a signed sum of that length. The only distinct words with equal residue
+modulo $G$ are zero and the all-ones word, which differ in all positions.
+
+All 639,166 irreducible pentanomial roots in the degree-1229 census
+pass the third and fourth known prime tests. Consequently each root
+has 2,460,032,766 distinct powers expressible as a product of at most
+three signed Frobenius conjugates, allowing inverses. All these powers
+preserve the entire unknown part of its order. The 1,000,771 signed
+rotation classes coprime to $G$ give 2,459,895,118 powers of exactly the
+original order. The remaining 36 classes have gcd 36,871 and the
+remaining 20 have gcd 46,703. Indeed equality of two distinct represented
+exponents as powers of the root would force their difference to vanish
+modulo the third known prime. The first two known primes each occur
+only once in $G$.
+
+The integer calculation and the individual index counts for powers of
+a primitive generator are in \nolinkurl{scripts/check_1229_sparse_exponents.py}.
+Primitivity of a particular power $x^e$ of a certified generator can
+also be verified directly with $\gcd(e,G)$.
+
+For the certified generator $x$ of Theorem~\ref{thm:1229-q1024-primitive},
+put $e=1-2^{164}+2^{819}$. Euclid's algorithm gives $\gcd(e,G)=1$.
+The minimal polynomial of $x^e$ has exactly 535 terms. This is the
+least weight among the 1,000,827 signed rotation classes of powers
+of this generator through weight three. Negating an exponent replaces
+the polynomial by its reciprocal, and rotation fixes its polynomial.
+The NTL program \nolinkurl{scripts/census_1229_signed_generator.cpp}
+checks the minimum, and the integer power-basis calculation in
+\nolinkurl{scripts/check_1229_sparse_exponents.py} with
+\texttt{--example} independently reconstructs the 535-term polynomial
+and prints its coefficients.
+
+
+\clearpage
+\section{A stronger joint code bound from the folded tap incidences}
+\label{sec:1229-disjoint-matrix}
+If none of the $N=319572$ surviving reciprocal pairs is primitive,
+at least 3,297,607,693 unordered pairs of survivors both have
+disjoint folded taps and fail a common prime. This bound uses the
+fourteen-prime local certificate. With the thirteen-prime bound from
+the public trial-factoring record the number rises to 3,575,674,754.
+A 31-bit code for these objects would guarantee at least 58,149
+primitive reciprocal pairs using the local certificate, or 68,075 using
+the public record.
+
+Let $B$ be the $N\times614$ binary incidence matrix of the surviving
+supports and their folded taps. A row $v$ has $k_v=2$ or $3$ distinct
+taps. Write $t_j=\sum_v B_{vj}$ and let $J$ be the all-ones matrix
+on the vertices. Give row $v$ the integer weight
+\[
+ w_v=50+100\left\lceil\frac{\max_{j:B_{vj}=1}t_j}{100}\right\rceil,
+ \qquad W=\operatorname{diag}(w_v).
+\]
+The finite positive definite matrix inequality $BB^{\mathsf T}\preceq
+J+W$ can be checked in dimension 614. Indeed it follows from
+$I-B^{\mathsf T}(J+W)^{-1}B\succeq0$ by the Schur complement.
+For the exact calculation put $d=\operatorname{lcm}_v w_v$,
+$H=B^{\mathsf T}(dW^{-1})B$, $b=\operatorname{diag}(H)$ and
+$s=\sum_v d/w_v$. The matrix to be certified is
+\[
+ T=d(d+s)I-(d+s)H+bb^{\mathsf T}.
+\]
+This follows by inverting the rank-one update $W+J$.
+The verifier proposes an integer matrix $F$ from a numerical Cholesky
+factor, then checks in integer arithmetic that $2^{48}T-d(d+s)FF^{\mathsf T}$
+has positive diagonal exceeding the sum of the absolute off-diagonal
+entries in each row. This proves the required inequality independently
+of how the proposal was obtained.
+
+Suppose $m$ survivors fail. Partition them into $c$ classes by
+assigning each one failed prime. Write $u_i$ for the indicators
+and $u=\sum_i u_i$. The folded-disjoint adjacency matrix is at least
+$A+\operatorname{diag}(k_v-1)$ entrywise, where
+$A=J-BB^{\mathsf T}$. Since $A\succeq-W$, subtracting $u/c$ from
+each $u_i$ gives
+\[
+ \sum_i u_i^{\mathsf T} A u_i
+ \ \ge\ c^{-1} u^{\mathsf T} A u
+           -(1-1/c)\sum_{v:u_v=1}w_v.
+\]
+For the omitted set $V$ of size $N-m$, one has
+\[
+ \|B^{\mathsf T}u\|^2
+ \le\sum_j t_j^2-\sum_{v\in V}\sum_j B_{vj}t_j
+\]
+because $t_j^2-(t_j-b_j')^2\ge t_j b_j'$ for $0\le b_j'\le t_j$.
+Combining the inequalities bounds twice $c$ times the number of
+same-class disjoint pairs from below by
+\[
+ m^2-\sum_jt_j^2-(c-1)\sum_v w_v+c\sum_v(k_v-1)
+ +\sum_{v\in V}\left(\sum_j B_{vj}t_j+(c-1)w_v-c(k_v-1)\right).
+\]
+Taking the $N-m$ least summands gives a bound valid for any omitted
+set. At $m=N$ it gives the stated lower counts. Testing successive
+numbers of omissions until this lower count is at most $2^{31}$
+gives the conditional primitive count. The full calculation is in
+\nolinkurl{scripts/check_1229_disjoint_failure_bound.py}.
+
+\clearpage
+\section{Eight primitive trinomials and at least 28 primitive pentanomials in degree 48617}
+\label{sec:degree-48617}
+In degree $n=48617$ there are exactly four irreducible trinomials
+up to reciprocation. All four are primitive. Their polynomials are
+$X^n+X^t+1$ with
+\[
+                       t=4275,\quad9095,\quad14600,\quad17166 .
+\]
+The pentanomial $X^n+X^{25}+X^{10}+X^5+1$ is also primitive.
+Write $M_d=2^d-1$. The factorization of $M_n$ has nine distinct
+prime factors, each with multiplicity one. It takes the form
+\[
+ n=61\cdot797,\qquad M_n=M_{61}M_{797}P,\qquad P=\Phi_{48617}(2).
+\]
+$M_{61}$ is prime, $M_{797}$ gives seven primes, and $P$ is a
+14377-digit prime. The \href{https://factordb.com/cert/1100000000006239253}
+{archived certificate for $P$} has 1278 PRIMO records.
+The integer verifier checks the group-order product, all eight
+smaller primes and the chain for $P$ with PARI/GP.
+For each of the five displayed witnesses, FLINT and NTL independently
+verify irreducibility and the nine prime-index powers. An NTL search
+of all 24308 possible reciprocal trinomial representatives gives
+the four listed above.
+
+More generally, \emph{every} irreducible trinomial or pentanomial
+in this degree has $P$ in its root order. Indeed $61\le10000$ and
+$2^{61}\equiv568\bmod797$, so Theorem~\ref{thm:sparse-semiprime-primes}
+forces some full-degree prime in the order. Only $P$ has binary
+degree $48617$. It follows that such a root $z$ is primitive if
+and only if its norms to degrees 61 and 797 are both primitive.
+For a generator $\gamma$ write $z=\gamma^a$. The norm to degree
+$d\mid n$ has order $M_d/\gcd(a,M_d)$. The two norm requirements
+cover all eight smaller primes, and $P$ already occurs to its
+full multiplicity.
+
+The short-power classification of Section~\ref{sec:short-trinomial-powers}
+gives 13 more reciprocal pentanomial pairs from these trinomials.
+The table lists the odd parts of powers $1\le e\le n$ yielding
+primitive five-term images; multiplying $e$ by a power of two
+only changes the Frobenius conjugate.
+\[
+\begin{array}{r|l@{\qquad}r|l}
+ t&\text{odd parts}&t&\text{odd parts}\\\hline
+ 4275&3,5,7,9&14600&3,5,7,17\\
+ 9095&3,5,17&17166&3,5
+\end{array}
+\]
+For example, at $t=4275$ the ninth power has interior exponents
+$(475,3800,4275)$. For each image $F$ the verifier reduces $F(X^e)$
+modulo the source trinomial, checks $\gcd(e,M_n)=1$, and checks
+distinctness including reciprocals. These 26 polynomials and the
+first pentanomial with its reciprocal give at least 28.
+Lean checks the ninth-power implication in
+\nolinkurl{GF2Sparse/LargeTrinomialSamples.lean} and the general
+two-projection order criterion in \nolinkurl{GF2Sparse/PartialOrder.lean}.
+The input is \nolinkurl{data/degree-48617-orders.json}.
+Use it as the \texttt{--table} for \nolinkurl{scripts/check_mers_project_orders.py}.
+The complete trinomial lists are in \nolinkurl{data/mers-project-trinomial-census.csv}.
+
+
+\clearpage
+\input{trinomial-quotient-period}
+\clearpage
+\input{trinomial-prime-norms}
+\clearpage
+\input{sparse-individual-root-orders}
+\input{degree-1229-quartic-class}
+\input{degree-1229-verschiebung}
+\clearpage
+\input{prescribed-primitive-factors}
+\clearpage
+\input{large-factor-every-degree}
+\clearpage
+\input{prescribed-factors-almost-every-degree}
+\input{sparse-primitive-factor-lifts}
+\clearpage
+\input{degree-1229-additional-relations}
+\clearpage
+\input{degree-1229-subspace-partners}
+\input{degree-1229-bivariate-partners}
+
+\input{degree-1229-rational-transfers}
+\input{degree-1229-hermitian-transfer}
+\input{degree-1229-artin-schreier-transfer}
+\input{degree-1229-targeted-norms}
+\clearpage
+\input{elliptic-high-degree-pentanomials}
+\clearpage
+\input{projective-eleven-terms}
+
+\input{degree-57131}
+\input{degree-1229-order-interval}
+\clearpage
+\input{simultaneous-factor-degree-order}
+\input{simultaneous-factors-almost-every-degree}
+\input{power-of-two-primitive-factors}
+\input{mersenne-degree-primitive-factors}
+\input{power-of-two-trace-obstructions}
+\input{power-of-two-trinomial-feedback}
+\input{additional-composite-degree-witnesses}
+\clearpage
+\input{degree-1229-shell-obstruction}
+\input{reciprocal-trinomial-period}
+\clearpage
+\input{degree-1229-low-genus}
+\input{degree-1229-near-primitive}
+\input{degree-1229-cycle-joining}
+\input{degree-1229-max-reducible-period}
+\input{degree-1229-weight-297}
+\input{degree-1229-global-circles}
+\input{degree-1229-odd-extension}
+\input{degree-1229-small-factor-floor}
+\input{degree-1229-elliptic-primitive-lifts}
+\input{degree-1229-projection-classes}
+\input{degree-1229-jacobian-transfer}
+\input{degree-1229-elliptic-pairing-divisor}
+\input{dyadic-primitive-factor-periods}
+\input{degree-1229-template-radius}
+\input{degree-58199-63703}
+\input{degree-1229-cubic-constant-descent}
+\input{degree-1229-all-quadratic-labels}
+\input{degree-1229-q256-dyadic}
+\input{degree-1229-kummer-partners}
+\input{degree-1229-zech-coordinates}
+\input{degree-1229-q256-numerator-descent}
+
+\input{degree-1229-weight-295}
+\input{degree-1229-weight-293-obstruction}
+
+\input{degree-1229-q256-cubic-cover}
+
+\input{degree-1229-split-cover-degrees}
+\input{degree-1229-q256-affine-sources}
+\input{degree-1229-q256-frontier}
+\input{degree-1229-q256-fibre-counts}
+\input{degree-1229-small-frobenius-cubics}
+\input{degree-1229-elliptic-constant-cover}
+\input{degree-1229-elliptic-incidences}
+\input{degree-1229-translated-elliptic-pencils}
+\input{degree-1229-seroussi-circle-lifts}
+\input{degree-1229-reciprocal-lifts}
+\input{degree-1229-quotient-classes}
+\input{degree-1229-signed-quotient-search}
+\clearpage
+\input{sparse-odd-coefficient-ends}
+\input{degree-1229-q512-height-three}
+\input{degree-1229-cyclotomic-traces}
+\input{degree-1229-period-local-floor}
+\clearpage
+\input{degree-1229-prime-pair-front}
+\input{degree-1229-common-root-coordinates}
+\input{degree-1229-gauss-digit-weights}
+\input{sparse-gauss-period-rational-images}
+\input{mersenne-trace-plane-factors}
+\input{gauss-period-sophie-germain}
+\input{degree-130439}
+\input{degree-1229-sparse-coordinate-heights}
+\input{degree-1229-frobenius-multipliers}
+\input{degree-1781-primitive-lines}
+\input{primitive-low-tail-projective-orbits}
+\input{degree-1229-partition-jacobian}
+\input{degree-1229-quaternary-fibre-logs}
+\input{degree-1229-quaternary-primitive-residuals}
+\input{degree-1229-explicit-power-weights}
+\input{mersenne-uniform-trace-planes}
+\input{degree-1229-monomial-circle-lifts}
+\clearpage
+\input{degree-1229-weight-295-primitive-space}
+\clearpage
+\input{prime-degree-sparse-primitive-images}
+\input{prescribed-norm-projective-orbits}
+\input{prescribed-norm-projective-orbit-fields}
+\clearpage
+\input{degree-1229-sieved-quotients}
+\input{degree-1229-cubic-pencil-descent}
+\input{degree-1229-seroussi-cubic-halves}
+\clearpage
+\input{degree-1229-seroussi-quintic-pencil}
+\input{degree-1229-quintic-terminal-factors}
+\input{degree-1229-quadratic-source-counts}
+\input{degree-1229-simultaneous-root-quotients}
+\input{degree-1229-quintic-mixed-frontier}
+\input{degree-1229-q256-short-quotients}
+\input{degree-1229-real-projective-logs}
+\input{degree-1229-seroussi-prescribed-poles}
+\input{degree-1229-real-quintic-frontier}
+\input{degree-1229-real-quintic-children}
+\input{degree-1229-decomposed-quintics}
+\input{degree-1229-exception-order-relations}
+\input{degree-1229-conjugate-power-transfers}
+\input{degree-1229-generator-trace-powers}
+\clearpage
+\input{polylogarithmic-primitive-compositions}
+\input{odd-binomial-primitive-compositions}
+\input{degree-1229-three-place-quotients}
+\input{degree-1229-three-prime-logarithms}
+\input{degree-1229-additional-three-prime-logarithms}
+\input{degree-1229-rational-logarithms}
+\input{degree-1229-signed-logarithm-relations}
+\input{positive-density-primitive-compositions}
+\input{prescribed-popcount-primitive-compositions}
+\input{toric-dickson-primitive-compositions}
+\input{dickson-five-term-classification}
+\input{higher-rank-projective-primitive-compositions}
+\input{degree-1229-elliptic-short-quotients}
+\input{degree-1229-necklace-order-bounds}
+\input{degree-1229-q256-quintic-models}
+\input{degree-1229-quintic-subline-relations}
+\input{degree-1229-quintic-subline-rank}
+\input{degree-1229-q256-quintic-halving}
+\input{degree-1229-seven-integer-relations}
+\input{degree-1229-q1024-prime183-logarithms}
+\input{degree-1229-complete-factor-base-logarithms}
+\input{degree-1229-factor-base-pairs}
+\input{degree-1229-complete-real-secants}
+\input{mixed-binomial-primitive-compositions}
+\input{sparse-factor-norm-classification}
+\input{dyadic-sparse-factor-norms}
+\input{degree-1229-quintic-coordinate-maps}
+\input{degree-1229-cross-parent-poles}
+\input{degree-1229-quaternary-generation}
+\input{degree-1229-complete-quartic-norms}
+\input{degree-1229-quaternary-full-fibres}
+\input{degree-1229-q512-norm-root-descent}
+\input{degree-1229-top-numerical-poles}
+\input{degree-square-trinomial-factors}
+\input{degree-square-distinct-coefficients}
+\input{degree-1229-quaternary-two-factor-search}
+\input{degree-1229-quaternary-mobius-norms}
+\input{degree-1229-quaternary-norm-quotients}
+\input{degree-1229-quaternary-anchor-bridge}
+\input{degree-1229-bounded-denominators}
+\input{degree-1229-dyadic-numerator}
+\input{degree-1229-height-two-sparse-pencils}
+\input{degree-1229-height-two-translated-circles}
+\input{degree-1229-height-two-gauss-bridge}
+\input{degree-1229-product-cubic-frontier}
+\input{degree-1229-product-prescribed-cubic}
+\input{degree-1229-product-quadratic-sector}
+\input{degree-1229-period-cubic-logarithms}
+\input{quadratic-pentanomial-curve-classification}
 \end{document}

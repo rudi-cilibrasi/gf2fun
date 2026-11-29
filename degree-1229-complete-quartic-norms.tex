@@ -1,0 +1,210 @@
+\clearpage
+\section{Full logarithms of quaternary norms at the quartic coordinate}
+\label{sec:1229-complete-quartic-norms}
+
+Let $H=\mathbb F_{2^{1229}}$, $E=H\mathbb F_4$, and
+$G=2^{1229}-1=KC$ as in Section~\ref{sec:1229}.
+In model 21149 let $x$ be the polynomial coordinate and $a=x^{1+2^{1229}}$.
+The primitivity of $a$ is established in Section~\ref{sec:quaternary-rank},
+with a second proof in Section~\ref{sec:quaternary-norm-generation}.
+For each of the $29{,}144$ monic irreducibles $P\in\mathbb F_4[T]$
+with $d=\deg P$ dividing nine, the archive determines the unique integer
+$0\le L_P<G$ for which
+\[
+                         N_{E/H}(P(x))=a^{L_P}.
+\]
+All these exponents are distinct. Exactly $29{,}143$ are coprime to $G$.
+The polynomial with base-four coefficient mask $\mathtt{4da96}$
+has $\gcd(L_P,G)=46703$. These orders follow directly from the full
+exponents. Section~\ref{sec:quaternary-logs} previously supplied the
+exponents modulo $C$.
+
+For a fourth-power orbit in $\mathbb F_{4^9}$ with representative $u$
+and minimal polynomial $P$, write $e_u$ for the logarithm of
+$N_{E/H}(P(x))^{9/d}$ to base $a^9$. Norm transitivity gives
+$L_P=d e_u\pmod G$, since $9$ is invertible modulo $G$.
+The split-circle relations, normalized by $e_0=1$, yield a square
+system of order $29{,}144$. A length-$58{,}288$ sequence returned a
+monic recurrence of this full degree with unit constant term separately
+modulo each of the four primes dividing $K$ and modulo $C$.
+Only the residues modulo $K$ are needed to supplement the previous
+table. Combining them by the Chinese remainder theorem gives every
+$e_u\pmod G$.
+
+For a direct verification independent of this linear solve, the checker
+reconstructs the binary degree-$2458$ field and the embedded coefficient
+$\omega$ from the model equation. It matches both to the archived model.
+It computes each $P$ as the minimal polynomial of $u$, checks its
+irreducibility, and evaluates $P(x)P(x)^{2^{1229}}$ in that field.
+Expressing the product in the power basis of $a$ permits an exact
+comparison with $a^{L_P}$. There are $4$ linear, $20$ cubic and
+$29{,}120$ degree-nine irreducibles. These counts exhaust the degrees
+dividing nine.
+
+The same anchor gives full logarithms for all $104{,}968$ monic
+irreducibles whose degree divides ten. There are $4,6,204,104{,}754$
+of degrees $1,2,5,10$, respectively. If $u\in\mathbb F_{4^{10}}$
+has minimal polynomial $P$ of degree $d$, the normalized orbit
+logarithm $e_u$ has base $a^{10}$ and satisfies
+$10e_u=(10/d)L_P$ modulo $G$. Thus $L_P=d e_u\bmod G$.
+The archived components at $K$ supplement the earlier component at
+$C$ from Section~\ref{sec:quaternary-large-logs}. Direct powering
+has checked $a^{L_P}=N_{E/H}(P(x))$ for all $104{,}968$ places.
+Exactly $104{,}964$ values are primitive. The other four have index
+$36{,}871$, agreeing with the earlier order tests.
+
+The two initial tables overlap in the four linear polynomials.
+Their union has $134{,}108$ places. The full-group pullback and
+circle equations then give the following catalogue, with each new
+polynomial counted once.
+\[
+\begin{array}{l|r|r|r|r}
+ &\text{places}&\text{index }1&\text{index }36871&\text{index }46703\\ \hline
+ \text{initial union}&134108&134103&4&1\\
+ \text{new by pullback}&111720&111714&6&0\\
+ \text{new by circles}&146&146&0&0\\ \hline
+ \text{combined}&245974&245963&10&1
+\end{array}
+\]
+Every entry has a canonical exponent modulo $G$. The index columns
+are obtained by taking its gcd with $G$. Section~\ref{sec:quaternary-full-fibres}
+gives the applications to the two sparse roots.
+
+The height-four census at $q=512$ enumerates $245{,}760$ reduced
+rational maps over $\mathbb F_4$ in $2{,}113$ classes under coordinate
+changes and coefficient Frobenius. Exactly two classes admit a relative
+degree-$1229$ factor. They are the previously exhibited models 21149 and
+72554, with numerator and denominator masks $(669,20)$ and $(874,70)$,
+respectively.
+\begin{sloppypar}
+Run \path{scripts/check_1229_quartic_norm_logs.py} for the field replay.
+The default selects the degree-dividing-nine table. Use
+\texttt{--extension 10} for its degree-dividing-ten counterpart.
+The two supplementary archives are
+\path{data/degree-1229-quartic-norm-components-9.bin.gz} and
+\path{data/degree-1229-quartic-norm-components-10.bin.gz}.
+The \texttt{--fibres} replay independently checked all $245\,974$
+full field powers and confirmed that all their values are distinct.
+The optional \texttt{--backend} takes the executable built from
+\path{scripts/census_1229_factor_base.cpp}. The map census uses
+\path{scripts/check_1229_height_three_census.cpp} with
+\texttt{--q512-quartic}.
+\end{sloppypar}
+
+\paragraph{Primitive residual products of the two sparse roots.}
+Using only the degree-dividing-nine table in the pullback and circle
+identities of Section~\ref{sec:1229-quaternary-fibre-logs}, one recovers
+another $24{,}244$ pullback and $129$ circle logarithms modulo $G$.
+For each of the two sparse roots $r$ in that section, take all $1229$
+quaternary factorizations of the polynomial representing $r^{2^j}$.
+Remove the factors with known norm logarithm, retaining multiplicities.
+Take the norm of the remaining product, and apply the inverse
+of the $(j+1)$-st binary Frobenius. The resulting field element is
+\[
+                       D_j=r a^{-u_j},\qquad
+  u_j=2^{-j-1}\sum_{P\ \mathrm{known}} m_P L_P \pmod G .
+\]
+Indeed, the original norm is $r^{2^{j+1}}$, and the leading
+coefficient in $\mathbb F_4^\times$ has norm one.
+There are $1019$ distinct $D_j$ for the product root
+and $1029$ for the Seroussi root. All pass the four known
+prime-index tests. For each root separately all differences between
+distinct offsets are units modulo $C$. If a prime $p\mid C$ divides
+the indices of two residuals, then their quotient $a^{u_i-u_j}$ also
+has order dividing $G/p$, which is impossible for distinct offsets.
+The bound of thirteen on the number of prime factors of $C$ therefore
+gives at least $1006$ and $1016$ primitive residuals, respectively.
+Section~\ref{sec:1229-quaternary-primitive-residuals} gives separate
+bounds using the larger set of places from both constant fields,
+originally obtained with projected logarithms. The counts in this
+paragraph use only the degree-dividing-nine full table. The joint
+full exponents now also determine the removed factors numerically
+in the two-extension calculation.
+The original root is the residual at offset zero in each family.
+This count allows that offset to be exceptional.
+
+The verifier \path{scripts/check_1229_quaternary_residual_offsets.py}
+reconstructs the full logarithms, checks the factorizations against the
+archived canonical digest, tests the known-prime projections, and
+computes the gcd with $C$ of the product of all offset differences.
+It accepts the NTL executable built from
+\path{scripts/check_1229_quaternary_fibre_logs.cpp}.
+
+\paragraph{Products and quotients in the combined table.}
+For the $245\,974$ full exponents $L_i$ let $A(T)=\prod_i(T-L_i)$
+over $\mathbb Z/C\mathbb Z$. Both $\prod_i A'(L_i)$ and
+$\prod_i A(-L_i)$ have gcd one with $C$. Thus every product and
+every off-diagonal quotient of two listed norms has full projected
+order $C$. Counting residue classes at each of the four known primes
+and their products as in Section~\ref{sec:1229-factor-base-pairs}
+gives the full multiplicative indices in the table below.
+\[
+\begin{array}{r|rr}
+\text{index}&i\le j,\ v_i v_j&i\ne j,\ v_i/v_j\\\hline
+1&30\,250\,260\,400&60\,500\,023\,778\\
+36\,871&818\,974&1\,640\,540\\
+46\,703&647\,935&1\,298\,340\\
+1\,721\,986\,313&16&44
+\end{array}
+\]
+Each entry counts distinct field elements. In fact, projection onto the
+subgroup of order $p_3=10543179280661916121033$ already distinguishes
+all the products $v_iv_j$ with $i\le j$, all their inverses, all
+quotients $v_i/v_j$ with $i\ne j$, and the identity from one another.
+Writing $n=245\,974$, the first two sets each have $\binom{n+1}{2}
+=30\,251\,727\,325$ elements, and the third has $n(n-1)=60\,502\,962\,702$.
+Their union with the identity has $2n^2+1=121\,006\,417\,353$ elements,
+of which $121\,000\,544\,578$ are primitive by the index counts above.
+The option \texttt{--pair-orders} of
+\path{scripts/check_1229_quartic_norm_logs.py} checks the order counts
+against \path{data/degree-1229-quaternary-pair-orders.json}.
+
+For the distinctness check, take all $2n$ signed logarithms
+$r=\pm L_i\bmod p_3$ as integers in $[0,p_3)$. They are distinct and
+nonzero. Form their unordered sums with repetition, omitting the $n$
+opposite pairs. The checker partitions their reduced sums by residue
+modulo $B=36\,871$. For a fixed residue $b$ and first summand $r$,
+the second summand $s$ lies in class $b-r$ if $r+s<p_3$, and in class
+$b+p_3-r$ otherwise. To recognize the carry, set
+$h(r)=\lfloor 2^{64}r/p_3\rfloor$. The only ambiguous case is
+$h(r)+h(s)=2^{64}-1$, and the input table verifies that every such
+pair satisfies $r+s=p_3$. These are exactly the omitted opposite pairs.
+Within each output class a hash table flags matching fingerprints of
+the reduced sums and the checker compares each flagged pair exactly.
+Equal sums necessarily have the same fingerprint. Each is inserted
+even when another entry shares its fingerprint.
+
+Negation exchanges output classes $b$ and $p_3-b$ modulo $B$.
+One representative per pair of classes suffices. The comparison finds
+no equality among $60\,504\,850\,681$ directly tested sums, of which
+$3\,284\,010$ belong to the fixed class. Thus
+$2\cdot60\,504\,850\,681-3\,284\,010=2n^2$ nonzero sums are covered.
+The same comparison separately modulo the fourth known prime $p_4$ and
+modulo $C$ also gives no collisions. The respective fixed classes have
+$3\,279\,886$ and $3\,278\,356$ entries, as independent binary searches
+among sorted integer residues confirm. Hence the quotient of any two
+distinct members of this family has order divisible by $p_3p_4$ and
+by at least one prime divisor of $C$. The prime bound in
+Section~\ref{sec:1229-prime-pair-front} gives order greater than $2^{323}$.
+\begin{sloppypar}
+The CUDA driver \path{scripts/check_1229_quaternary_signed_pairs.py}
+reconstructs the exponents, checks planted relations against exhaustive
+enumeration, and verifies \path{data/degree-1229-quaternary-signed-pairs.json}.
+\end{sloppypar}
+
+Every multiplicative translate $uV$ of the $245\,974$ norms contains
+at least $245\,923$ primitive elements. More precisely, the minimum
+over $u\in H^\times$ is $245\,936-\omega(C)$, where $\omega$ counts
+distinct primes. The largest exponent classes modulo the four known
+primes have sizes $19,17,1,1$. At the first two primes the classes
+$10\,262$ and $29\,830$ attain the two maxima and share no entry.
+At each prime divisor of $C$ the discriminant calculation above
+ensures that a translate can lose at most one entry. Conversely
+choose the two disjoint largest classes, assign a different remaining
+entry to each of the other primes, and use the Chinese remainder
+theorem to realize their negatives simultaneously in the shift.
+The upper bound of thirteen on $\omega(C)$ gives the stated lower bound.
+In the opposite direction, all $245\,974$ values of $a^{234060}V$
+are primitive. This is the first nonnegative shift with that property.
+The verifier first discards shifts meeting a known prime class, then
+checks every surviving translated exponent by gcd with $G$.

@@ -1,0 +1,78 @@
+{
+  "product": {
+    "direct": 12472603,
+    "one_quadratic": 23496853,
+    "sorted_masks_sha256": "2e41c49abee8ae36c968fc03b25fa481d0a97af233a1d4029ecefe6deb275773",
+    "archive_sha256": "337b05a36d94d37c8d567b2575f6a9aa318bc0e173e985947a9460c30e704c2a",
+    "largest_primary": 4977,
+    "largest_auxiliary": 2751,
+    "exact_sorted_trial_pairs_sha256": "2ab68f3b4d2166e0fef68387432840ead5c55415d21aaecb8d209d754a8029b5",
+    "sources": [
+      {
+        "source": "expand-product-0.bin",
+        "labels": 11989906,
+        "shards": 480,
+        "higher_cutoff": 33,
+        "input_sha256": "365571fe9be3756dcea9b9cb2a5df789d638be40e86e5d4778740e7953a36c8e",
+        "shard_receipts_sha256": "f495ef8e2926cf66e9a531c1fd30e0b7a03e295c53c975df16034c974272665e",
+        "checked_utc": "2026-11-29T02:15:14+00:00"
+      },
+      {
+        "source": "expand-product-1.bin",
+        "labels": 11989906,
+        "shards": 480,
+        "higher_cutoff": 30,
+        "input_sha256": "07af75bdc5549bb06b7456b893e7df53324a0817813a940620876caa1ef99bb8",
+        "shard_receipts_sha256": "6ec86c9ba32cf04906ebc9015ebe27d021e79a2d4a1fefa9a9b20a60bd42a0e2",
+        "checked_utc": "2026-11-29T02:15:21+00:00"
+      },
+      {
+        "source": "expand-product-2.bin",
+        "labels": 11989644,
+        "shards": 480,
+        "higher_cutoff": 32,
+        "input_sha256": "f4836d48104550ae3d6055a615754f74abdcd641ac0e2acc0a66ec8f2ccb9fee",
+        "shard_receipts_sha256": "c9c6d774016c08b7ebc5052b189c5fdd8aba7bb3ace95cd67b59c617d4c65658",
+        "checked_utc": "2026-11-29T02:15:21+00:00"
+      }
+    ]
+  },
+  "seroussi": {
+    "direct": 12482718,
+    "one_quadratic": 23486738,
+    "sorted_masks_sha256": "8b93444478620d429660552f5a5712a907b59c44a3cee733f454dcbb18ab76b6",
+    "archive_sha256": "e08772d94747317651c66f5974ed4a90da3242f68bfe5aef663998bda82d68b3",
+    "largest_primary": 6353,
+    "largest_auxiliary": 4985,
+    "exact_sorted_trial_pairs_sha256": "d7eae7f9343d28c8bd73698de7b080436a1684280f1fd3c6a1ef296a00637ab8",
+    "sources": [
+      {
+        "source": "expand-seroussi-0.bin",
+        "labels": 11989906,
+        "shards": 480,
+        "higher_cutoff": 23,
+        "input_sha256": "9c285447db8fc0cf130d863e0f2fcc21a6e5d2c5ac7d8227bf6308b9c62daab5",
+        "shard_receipts_sha256": "f1ad2d6242871806d61effaac593085a71e2d84fda085fc2e81d43bf06ba62c6",
+        "checked_utc": "2026-11-29T02:16:19+00:00"
+      },
+      {
+        "source": "expand-seroussi-1.bin",
+        "labels": 11989906,
+        "shards": 480,
+        "higher_cutoff": 37,
+        "input_sha256": "3974687c8aeadd26d6c5b24f235a44d72e2de545931d7f60ad8b7457ca215fa0",
+        "shard_receipts_sha256": "569ffdbfb6b73f53772c7f00c1384d728293671f55df5e7e086109c817318671",
+        "checked_utc": "2026-11-29T02:17:28+00:00"
+      },
+      {
+        "source": "expand-seroussi-2.bin",
+        "labels": 11989644,
+        "shards": 480,
+        "higher_cutoff": 30,
+        "input_sha256": "8538f839a10ca8e746a6aea176d885d5157fe3f8dbf73b08892e0c7ea0bd9755",
+        "shard_receipts_sha256": "dcc53d83e7f98274d4b934384ae25f6c9e7ba2ef8cc2094bc2a281a4a4b09bc1",
+        "checked_utc": "2026-11-29T02:18:36+00:00"
+      }
+    ]
+  }
+}

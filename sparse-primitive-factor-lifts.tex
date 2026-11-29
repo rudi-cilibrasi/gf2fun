@@ -1,0 +1,197 @@
+\clearpage
+\section{Individual roots of superpolynomial order from Frobenius lifts}
+\label{sec:sparse-primitive-factor-lifts}
+\begin{theorem}\label{thm:sparse-superpolynomial-orders}
+For every fixed \(A>0\), infinitely many degrees \(N\) admit
+both a squarefree trinomial and a squarefree pentanomial of exponent
+gcd one, each with \(N-o(N)\) distinct roots of order greater than
+\[
+                   \exp((\log N)^A) .
+\]
+For a second sequence of degrees the same conclusion holds and each
+polynomial has a primitive irreducible factor whose roots meet the
+order bound. In this sequence a common divisor of the support
+exponents is allowed.
+\end{theorem}
+Here a primitive factor of degree \(D\) has roots of order
+\(2^D-1\). The construction determines \(D\); it is smaller than
+the degree of the polynomial in this theorem.
+
+\begin{lemma}\label{lem:sparse-katz-lift}
+Let \(T(Z)=Z^a+Z^b+1\), \(0<b<a\), \(\gcd(a,b)=1\), and let \(r>2\)
+be the order of \(Z\) modulo \(T\).
+For all sufficiently large odd \(t\) and \(q=2^t\), put
+\([j]_q=(q^j-1)/(q-1)\). The trinomial of degree \(N=[a]_q\)
+with interior exponent \([b]_q\) has exponent gcd one and has a
+root of exact order \([r]_q\). The trinomial of degree \(q^a-1\)
+with interior exponent \(q^b-1\) has a primitive irreducible factor
+of degree \(tr\). Each trinomial has a squarefree pentanomial
+of the same degree whose roots are the cubes of its roots and which
+retains the indicated order. For the latter assertion take \(q\)
+sufficiently large that the three-term arithmetic progression
+collision in Corollary~\ref{cor:midpoint-quotient-period} is excluded.
+\end{lemma}
+\begin{proof}
+The normalized trinomial is squarefree, as one sees from its
+derivative. Thus \(r\) is the least common multiple of the orders of
+its roots and is odd. Let \(K=\mathbb F_{q^r}\) and write \(\sigma(x)=x^q\).
+A normal basis identifies \(K\), as a module over
+\(\mathbb F_q[Z]\) acting by \(\sigma\), with
+\(\mathbb F_q[Z]/(Z^r-1)\). Since \(r\) is odd, this polynomial
+is separable. The subspace \(U=\ker T(\sigma)\) has dimension
+\(a\) and the eigenvalues of \(\sigma\) on it are exactly the
+roots of \(T\) over the algebraic closure.
+
+Fix \(v\in U\setminus\{0\}\). For every proper divisor \(j\mid r\),
+\(U\) is not contained in \(v\mathbb F_{q^j}\). Otherwise
+\(\sigma^j\) on \(U\) would be multiplication by
+\(\lambda=v^{q^j-1}\). Commutation with \(\sigma\) and stability
+of \(U\) give \(\lambda^q=\lambda\). Every root \(\zeta\) and its square
+are eigenvalues, so \(\zeta^j=\zeta^{2j}\) and \(\zeta^j=1\)
+for every root. This would imply \(r\mid j\).
+For \(q>r\) the union of these proper subspaces cannot cover \(U\).
+Choose \(z\in U\) outside the union, so \(z/v\) generates \(K/\mathbb F_q\).
+
+On the affine line \(z+v\mathbb F_q\subset U\), the character sum of
+each nontrivial multiplicative character of \(K\) has absolute value
+at most \((r-1)\sqrt q\) by
+\href{https://web.math.princeton.edu/~nmk/old/estcharsums.pdf}{Katz,
+\emph{An estimate for character sums}, Theorem~1}.
+The multiplicative character formula for primitivity therefore gives
+at least
+\[
+ \frac{\varphi(q^r-1)}{q^r-1}
+ \left(q-(2^{\omega(q^r-1)}-1)(r-1)\sqrt q\right)
+\]
+primitive elements on the line. This is positive for all sufficiently
+large \(q\) at fixed \(r\), since \(2^{\omega(M)}=M^{o(1)}\).
+For such an element \(x\), \(T(\sigma)x=0\), or
+\(x^{q^a}+x^{q^b}+x=0\). Dividing by \(x\) gives the unnormalized
+trinomial. Its root \(x\) has order \(q^r-1\). Substituting
+\(y=x^{q-1}\) gives the normalized trinomial and order \([r]_q\).
+Indeed \(\gcd([a]_q,[b]_q)=[\gcd(a,b)]_q=1\).
+
+Both trinomials are squarefree since both positive exponents are odd
+and \(f+Xf'=1\). Since \(q=-1\bmod3\), the exponents of the
+normalized trinomial are 0 or 1 modulo three; the unnormalized
+ones have the same property. Coprimality of \(a,b\) ensures that
+at least one exponent is in the nonzero class. The cube construction
+of Corollary~\ref{cor:midpoint-quotient-period} thus applies. Its
+only possible internal collisions require a tap at one third or
+two thirds of the degree. The ratio of the interior tap to the degree
+tends to zero. Its output contains all three source exponents. In
+the normalized case it therefore still has exponent gcd one.
+Finally \(tr\) is odd, so cubing preserves the full order of the
+indicated root.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sparse-superpolynomial-orders}]
+The normalized inputs have unbounded ratios \(r/a\) by
+Theorem~\ref{thm:trinomial-quotient-period}, even taking a midpoint
+tap in every degree. Starting with a fixed input satisfying
+\((r-1)/(a-1)>B\), the lemma gives an infinite sequence of normalized
+trinomials with degrees \(a'\) and quotient periods \(r'>(a')^B\):
+the exhibited individual order \([r]_q\) already exceeds this bound.
+Thus such inputs exist for every fixed \(B\).
+
+Choose \(t\) odd so that \(r^8\le q=2^t<4r^8\).
+Write \(M=q^r-1\) and \(l=\omega(M)\le r\log_2 q\).
+Partition \(U\) into the \(q^{a-1}\) lines parallel to
+\(v\mathbb F_q\). At most \(r q^{a-2}\) lines meet a proper
+subfield after division by \(v\), by the proper-subspace argument
+above. On every other line, character orthogonality and Katz's
+estimate show that the count in the subgroup of index \(D\mid M\)
+differs from \(q/D\) by at most \((r-1)\sqrt q\).
+Apply \href{https://www.shoup.net/papers/primroots.pdf}{Shoup,
+\emph{Searching for primitive roots in finite fields}, Proposition~1}
+to the discrete logarithms on the line, sieving by the \(l\)
+prime divisors of \(M\). Its lower bound for the count of primitive
+elements on each such line is
+\[
+  \frac{c_1 q}{(1+\log l)^2}-c_2 l^2(r-1)\sqrt q
+       \gg \frac{q}{(1+\log r)^2}.
+\]
+Here \(c_1,c_2>0\) are absolute; the error divided by
+\(q/(1+\log r)^2\) is \(O((\log r)^4/r)\).
+Thus positive counts persist uniformly for growing \(r\).
+In particular, the unnormalized trinomial has
+\(\gg q^a/(1+\log r)^2\) distinct primitive roots of binary degree \(tr\).
+
+For the high-order count choose a uniformly random point of a good
+line. For \(x\ne0\) the identity
+\[
+ \log(M/\ord x)=\sum_{p^j\mid M}(\log p)\,
+       {\bf1}_{\{x\text{ belongs to the subgroup of index }p^j\}}
+\]
+sums over primes and positive exponents. The expectation divided by
+\(\log M\) is therefore at most
+\[
+ \frac{1}{\log M}\sum_{p\mid M}\frac{\log p}{p-1}
+             +\frac{r-1}{\sqrt q}=o(1).
+\]
+For the first term, the sum through any fixed cutoff is bounded,
+and the tail beyond \(Y\) is at most \((\log M)/(Y-1)\).
+Markov's inequality and the \(O(r/q)\) fraction of bad lines show
+that all but \(o(q^a)\) points of \(U\) have order greater than
+\(M^{3/4}\). Its nonzero points are exactly the roots of the
+unnormalized trinomial. Projection to \(y=x^{q-1}\) has constant
+fiber size \(q-1\), and reduces an order by at most \(q-1\).
+Cubing preserves all orders in both root sets. Indeed \(t r\) is
+odd, and \((q^b-1)/(q^a-1)<1/q\) rules out a support collision
+for all large inputs. Every counted root has binary degree \(tr\),
+since even its projected order exceeds \(q^{r/2}\).
+
+For either degree \(N\), one has \(\log N\le a\log q\ll a\log r\)
+and the logarithm of the order of each counted root is
+\(\gg r\log r\). Since \(a<r^{1/B}\), choosing \(B>A+1\) yields
+\(r\log r>(a\log q)^A\) by an unbounded factor. This proves the theorem.
+\end{proof}
+
+\begin{corollary}
+Write \(E_j,L_j\) for the \(j\)-fold iterates of the exponential
+and natural logarithm, respectively. For any fixed integer
+\(j\ge1\) and real \(A>0\), both sequences in
+Theorem~\ref{thm:sparse-superpolynomial-orders} exist with bound
+\(E_j((L_jN)^A)\) in place of \(\exp((\log N)^A)\).
+\end{corollary}
+\begin{proof}
+Proceed by induction, taking a normalized trinomial from the
+previous level as the next input. Its quotient period \(r\) is
+at least as large as the exhibited root order, and \(r<2^a\)
+by factoring the squarefree degree-\(a\) trinomial and multiplying
+the group orders of its irreducible factors. With \(q\asymp r^8\)
+the new degree satisfies \(\log N\ll a^2\), so
+\(L_{j+1}N\ll_j L_j a\). At the preceding level use exponent
+\(B>A\). Then \(r\ge E_j((L_ja)^B)\) and the new root orders have
+logarithms \(\gg r\log r>E_j((L_{j+1}N)^A)\), as required.
+\end{proof}
+
+At \(q=8\) the seed \(Z^3+Z+1\) already gives a degree-21 factor
+of \(X^{73}+X+1\) with root order \(299593\), and a primitive
+degree-21 factor of \(X^{511}+X^7+1\) with order \(2097151\).
+Their binary coefficient masks are respectively
+\(\mathtt{22b1e9}\) and \(\mathtt{202067}\).
+The polynomial divisions, multiplicative orders and both five-term
+images are checked by \nolinkurl{scripts/check_sparse_primitive_factor_lifts.py}.
+
+\paragraph{The prime-degree obstruction.}
+Let \(p\) be an odd prime with \(\ord_p(2)=p-1\), and let \(S\)
+be any binary polynomial of odd weight less than \(p\). Neither
+\(1\) nor any primitive \(p\)-th root of unity is a zero of \(S\):
+reduce the support exponents modulo \(p\). Annihilating a primitive
+root would give either the zero polynomial or
+\(1+Z+\cdots+Z^{p-1}\), since the latter is irreducible. The first
+is excluded by parity and the second by the number of terms.
+Consequently \(S(\sigma)\) is invertible on \(\mathbb F_{2^p}\)
+for \(\sigma(x)=x^{2^t}\), since \(\sigma^p=1\).
+The unnormalized lift \(\sum_{i\in\mathrm{supp}(S)}X^{2^{ti}-1}\)
+therefore has no nonzero root in this field, for any \(t\ge1\).
+When \(p\nmid t\) the same holds for the normalized lift, because
+\(x\mapsto x^{2^t-1}\) is a bijection on the multiplicative group.
+When \(p\mid t\) the normalized lift agrees with \(S\) on this
+group, since \([i]_{2^t}=1+2^t+\cdots+2^{t(i-1)}\) reduces to
+\(i\) modulo \(2^p-1\).
+In particular this construction cannot supply a new degree-1229
+root from any sparse odd-weight seed. Indeed
+\(1228=4\cdot307\), and the powers of 2 at exponents 614 and 4
+modulo 1229 are respectively \(-1\) and 16.

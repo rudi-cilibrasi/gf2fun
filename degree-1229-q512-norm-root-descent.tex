@@ -1,0 +1,209 @@
+\section{Two dyadic factors for each whole pentanomial root in the quartic model}
+\label{sec:1229-q512-norm-root-descent}
+
+Put $q=512$, $H=\mathbb F_{2^{1229}}$, $E=H\mathbb F_4$, and
+$\nu(P)=N_{E/H}(P(x))$. Use the quartic model with coefficient
+masks $(669,20)$, so $x=R(x^q)$, $R=h_0/h_1$ and $h_1=T^2+T$.
+Write $z=\nu(T)$. For the specified roots $r$ of the following
+pentanomials there are monic irreducibles $A,D\in\mathbb F_4[T]$
+and a product $S$ of factors from the numerical norm table such that
+\[
+   r^{2^j}=\frac{A(x)}{S(x)D(x)},\qquad
+   r^{2^{j+1}}=z^{e_0}\frac{\nu(A)}{\nu(D)},\qquad
+   e_0=-\log_z\nu(S)\pmod{2^{1229}-1}.
+\]
+\[
+\begin{array}{c|r|r|r|l}
+ \text{interior exponents}& j&\deg A&\deg D&
+       \text{degrees of the factors of }S\\\hline
+ (27,50,77)&815&1152&72&1,9\\
+ (2,6,15)&96&1152&72&1,1,3,3
+\end{array}
+\]
+Thus only two unknown factor norms enter either root equation. Over the
+constant field $\mathbb F_{2^{18}}$ their relative degrees are $128$ and $8$.
+The starting fractions were found by binary linear elimination on the high
+quaternary coefficients of $r^{2^j}B(x)$ while bounding the numerator
+degree by $1152$ and the denominator by $83$.
+
+For each of the four unknown factors, two projectivities independently
+halve its degree. The two choices for $A$ and two for $D$ give four
+whole-root equations per candidate. Each writes
+$r^{2^{j+10}}z^{-e_1}$ as a signed product of $1032$ distinct
+factor norms, $516$ of relative degree $64$ and $516$ of relative
+degree $4$. The numerical exponent, common to the four choices, is
+\[
+ e_1=512 e_0+512(1152-72)\log_z\nu(h_1)/2\pmod{2^{1229}-1}.
+\]
+The coefficients of the two initial fractions, both numerical exponents
+for each candidate, and all eight projectivities are archived together.
+
+To verify one halving, write $P$ for its monic quaternary parent of
+degree $d$. For the compact factor choose a root $\alpha$ of
+$\bar P$, where the bar squares the quaternary coefficients, and
+work in $\mathbb F_{2^{2d}}$. Its conjugate in the quadratic
+extension of $k=\mathbb F_{2^d}$ is $\alpha^{2^d}$.
+For the recorded matrix $M=(\begin{smallmatrix}a&b\\c&e\end{smallmatrix})$
+over $k$, the determinant pencil on the source has projective roots
+$M^{-1}(\mathbb P^1(\mathbb F_q))$.
+At $x=R(y)$, $y=x^q$, its numerator becomes
+\[
+ (a h_0+b h_1)(c^qT+e^q)+(c h_0+e h_1)(a^qT+b^q).
+\]
+The checker divides this by
+$(T+\alpha)(T+\alpha^{2^d})$. In every branch the remaining cubic
+has three distinct roots in $k$. For a finite point $u\in k$, let
+$m_u$ be its monic minimal polynomial over $\mathbb F_4$.
+The $513$ source points and three residual points all have quaternary
+degree $d/2$ in these eight branches. Taking coefficient norms to
+$\mathbb F_4$ and then the norm to $H$ gives
+\[
+  \nu(P)^q=\nu(h_1)^{qd/2}
+   \prod_{s\text{ source}}\nu(m_s)
+   \prod_{t\text{ residual}}\nu(\bar m_t)^{-q}.
+\]
+The bars are necessary since $q=512$ interchanges the two nonbinary
+quaternary constants. A leading scalar in $\mathbb F_4^\times$ has
+norm one to $H$. Substitution gives the eight stated equations.
+The numerical logarithms of the remaining factors would give the
+order of the corresponding sparse root.
+
+\begin{sloppypar}
+The witnesses are in \path{data/degree-1229-q512-norm-root-descent.json.gz}.
+Compile \path{scripts/check_1229_q512_norm_root_descent.cpp} with NTL
+and pass the executable to \path{scripts/check_1229_q512_norm_root_descent.py}.
+The replay reconstructs the individual irreducibles and checks each
+signed product in the actual field against the named pentanomial root.
+\end{sloppypar}
+
+\paragraph{Two complete denominator descents.}
+Fix the first archived projectivity for each $A$ and $D$. For each of the
+$516$ degree-$576$ numerator children there is a further archived
+projectivity whose residual cubic has three distinct roots in
+$\mathbb F_{2^{576}}$. The source roots are in the same field, giving
+quaternary degrees dividing $288$ and hence relative degrees dividing
+$32$ over $\mathbb F_{2^{18}}$.
+
+For each denominator the $516$ children of degree $36$ have likewise
+been halved. Let $a_i$ be their signed exponents and $b_T$ the aggregated
+signed exponent of each resulting monic irreducible $T$. Applying the
+norm formula twice gives
+\[
+ \nu(D)^{512^2}=\nu(h_1)^{9216}\prod_T\nu(T)^{b_T},
+ \qquad
+ 9216=512^2\cdot36+512\cdot18\,(513-3\cdot512).
+\]
+In general each finite point in the second halving contributes the
+additional orbit multiplicity $18/\deg T$. The two lower-degree
+factors for the product candidate have degree $9$ and signed exponent
+$+2$ each. Every other $T$ in these two expansions has degree $18$,
+so its roots are quadratic over $k=\mathbb F_{2^{18}}$. Write
+$\mathcal L$ for the factors with known numerical exponents and set
+\[
+ e_D=9216\log_z\nu(h_1)+\sum_{T\in\mathcal L}b_T\log_z\nu(T)
+ \pmod{2^{1229}-1}.
+\]
+The following identity was checked in the original field independently
+of the intermediate matrix equations for both denominators:
+\[
+ \nu(D)^{512^2}=z^{e_D}\prod_{T\notin\mathcal L}\nu(T)^{b_T}.
+\]
+\[
+\begin{array}{c|r|r|r|r|r}
+\text{interior exponents}&\text{distinct }T&\deg T=9&
+\text{quadratics over }k&\text{quadratic logs}&\text{still unknown}\\\hline
+(27,50,77)&266248&2&266246&92&266154\\
+(2,6,15)&266247&0&266247&87&266160
+\end{array}
+\]
+
+The quadratic counts exhaust the projective $\mathbb F_{512}$-sublines and
+finite fibres that yield an individual logarithm with all remaining factors
+linear over $k$, allowing repeated factors and conjugates of the target.
+For a root $t$ of the coefficient conjugate of $T$, put $u=R(t)$. If
+$u\notin k$, solve
+\[
+ A t u+B u + B^q t + C=0,
+ \qquad A,C\in\mathbb F_q,\quad B\in k.
+\]
+There are $36$ binary unknowns and $36$ binary conditions. A rank-one
+form at $(u,t)$ would put one coordinate in $k$. Two distinct
+nonsingular Hermitian forms cannot contain this pair by
+Section~\ref{sec:terminal-census}. For the unique projective solution,
+when it exists, divide the compact polynomial by all quadratic
+coefficient conjugates of the prescribed target, with multiplicity.
+The radical of the remaining factor must divide $Y^{2^{18}}+Y$.
+When $u\in k$, the point lies on no nonsingular Hermitian form, and
+the only finite fibre to test is $h_0+u h_1$. Each test takes place
+over the binary field of degree $36$ given by $T\bar T$.
+There are $91$ ordinary circles and one finite fibre for the product
+candidate, and $87$ ordinary circles for the Seroussi candidate.
+Every one of the $179$ numerical logarithms was checked by raising
+$z$ to its full exponent. The finite-fibre logarithm also follows
+from an earlier degree-nine pullback. The $178$ ordinary-circle
+logarithms are absent from the earlier projected catalogue.
+
+After removing the prescribed quadratic and all linear factors, the
+remaining irreducible companion, if present, has relative degree $2$
+or $3$. In the product denominator these counts are $257$ and $169$;
+in the Seroussi denominator they are $220$ and $170$. All $816$ companions are distinct, with $477$ of quaternary degree
+$18$ and $339$ of quaternary degree $27$. None is a quadratic of either denominator or
+has a logarithm in the projected pullback and circle catalogue of
+Section~\ref{sec:1229-quaternary-fibre-logs}. In particular two distinct
+target quadratics never occur together in one of these relations.
+The coefficient pair $(262145,54490)$ for the product denominator and
+$(262144,94371)$ for the Seroussi denominator each have signed
+exponent $+1$, with the convention $T=u+\omega v$ for binary masks
+$(u,v)$. For each, $R(t)\notin k$ and the Hermitian map above has
+binary rank $36$. Consequently its coefficient is zero in every
+circle, affine-line and finite-fibre relation over $k$. No combination
+of those terminal relations accounts for the whole denominator in
+formal factor arithmetic.
+
+There is also an extended projected pullback test. If a quaternary
+place of degree $18$ or $27$ occurs in $h_1^{\deg P}P(R)$, then
+$\deg P$ divides $18$ or $27$, respectively. The degrees $1,3,9$ are
+already completely covered by the initial scalar pullbacks. Starting
+with the existing projected catalogue and the $179$ direct terminal
+logs, take the pullbacks of the known places in degrees $2,6,18,27$.
+Repeat single-unknown substitutions, adding eligible new sources
+until closure. There are $17181$ distinct sources and $4373$
+additional projected exponents, of which none is a denominator
+quadratic or a nonlinear companion. Two rows do contain a Seroussi
+denominator quadratic. Their sources have masks
+$\mathtt{10f619a456}$ and $\mathtt{172b019212}$, and both have
+full numerical logarithms from the degree-nine scalar table.
+The first row gives a numerical product of factors of degrees
+$18,18,36$ and the second a product of degrees $18,54$.
+Each row contains one denominator factor. The archive records the
+full exponents and both products have been evaluated directly in $H$.
+
+Pulling a trace-zero affine line back through a separable additive
+quadratic gives the same terminal equations in pairs. Indeed, after
+affine changes write the quadratic as $L(Y)=Y^2+Y$. If the entire
+line $\xi+v\mathbb F_q$ is in the image of $L$ on $k$, absolute
+trace duality gives $v\in\mathbb F_q^\times$ and
+$\operatorname{Tr}_{k/\mathbb F_2}(\xi)=0$. Choose $b\in k$ with
+$L(b)=\xi$. The roots of $L(Y)\in\xi+\mathbb F_q$ satisfy
+\[
+ ((Y+b)^q+(Y+b))^2+((Y+b)^q+(Y+b))=0.
+\]
+They form two parallel affine $\mathbb F_q$-lines. The identity
+factors before substitution as well, since it is the product of
+the two linear equations in $Y$ and $Y^q$. Thus this family gives
+no further individual denominator logarithms.
+
+\begin{sloppypar}
+The second-level matrices, the complete list of recovered exponents
+and both aggregate numerical offsets are in
+\path{data/degree-1229-q512-norm-denominators.json.gz}. Compile
+\path{scripts/check_1229_q512_terminal_quadratics.cpp} with NTL and
+pass the root-descent and terminal-quadratic executables, in that
+order, to \path{scripts/check_1229_q512_norm_denominators.py}.
+The verifier rebuilds the signed denominator products, screens all
+$532493$ relative quadratics, checks all numerical exponents by direct
+powering, and evaluates both remaining products in the original field.
+The optional \texttt{--pullbacks} takes the executable built from
+\path{scripts/check_1229_quaternary_fibre_logs.cpp} and reruns the
+projected closure.
+\end{sloppypar}

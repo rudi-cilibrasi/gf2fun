@@ -29,7 +29,8 @@ def primo_integer(value):
     return int(value.replace("$", "0x"), 0)
 
 
-def check_primo(path, candidate, gp):
+def primo_steps(path, candidate):
+    """Check the candidate, chain links and terminal prime, then return independent steps."""
     certificate = configparser.ConfigParser(interpolation=None, allow_no_value=True)
     with gzip.open(path, "rt", encoding="ascii") as stream:
         certificate.read_file(stream)
@@ -97,6 +98,11 @@ def check_primo(path, candidate, gp):
         n = q
     if not steps or n >= 2**64 or not fmpz(n).is_prime():
         raise ValueError("invalid terminal prime in PRIMO certificate")
+    return steps
+
+
+def check_primo(path, candidate, gp):
+    steps = primo_steps(path, candidate)
     # The 16,008-digit certificate exceeds GP's parser stack as a single vector.
     # The chain links and terminal prime above bind the independent step checks.
     for first in range(0, len(steps), 64):

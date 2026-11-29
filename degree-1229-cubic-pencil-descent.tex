@@ -1,0 +1,96 @@
+\clearpage
+\section{Reducing an odd-degree factor in the Seroussi logarithm}
+\label{sec:1229-cubic-pencil-descent}
+One of the $2058$ distinct binary degree-$300$ factors in the actual
+Seroussi equation of Section~\ref{sec:1229-sieved-quotients} admits
+a further reduction. All its new factors have binary degrees
+dividing $200$, hence degree at most $10$ over $\mathbb F_{2^{20}}$.
+Its previous relative degree was $15$.
+The construction works in $K=\mathbb F_{2^{100}}$, where this
+particular binary polynomial is the coefficient norm of a monic cubic
+$P$. Write $q=1024$, let $g$ be the certified primitive generator,
+and put $h=h_0/h_1$ with
+\[
+         h_0(Y)=Y^5+Y^2+1,\qquad h_1(Y)=Y^3+Y,\qquad g=h(g^q).
+\]
+We find two quadratics $A,B$ over $K$ such that
+\[
+ R(Y)=h_1(Y)^2\big(A(h(Y))B^{(q)}(Y)+B(h(Y))A^{(q)}(Y)\big)=P(Y)S(Y),
+\]
+where the superscript raises coefficients to their $q$th powers.
+The degree-nine $S$ is a product of three linear and three quadratic
+factors, all distinct. On the other side of the same identity,
+\[
+ A(g)^qB(g)+B(g)^qA(g)
+            =B(g)\prod_{\lambda\in\mathbb F_q}(A(g)+\lambda B(g)).
+\]
+This follows from $Z^q+Z=\prod_{\lambda\in\mathbb F_q}(Z+\lambda)$.
+Consequently multiplying the right side by $h_1(g^q)^2$ gives
+$P(g^q)S(g^q)$. Take the coefficient norm from $K$ to $\mathbb F_2$.
+The constant units have norm one. Each factor on the right of the
+product formula has degree at most two over $K$, and each irreducible
+of $S$ has the same property. Their binary norms can therefore have
+only irreducible factors of degrees dividing $200$. Evaluation of the
+binary norm of $P$ at $g^q$ gives the $q$th power of the degree-$300$
+target at $g$. This power is invertible on the odd-order group.
+
+For the recorded pencil the $1025$ source polynomials yield $1058$
+distinct binary factors of degree $100$ and $496$ of degree $200$.
+The compact cofactor adds three more of each degree on the opposite
+side, each with exponent $-1024$. Clearing $h_1^2$ adds
+$g^{204800}(g+1)^{409600}$. There are thus $1562$ distinct signed
+factors in the identity for the $1024$th power of the specified target.
+The witness is in \path{data/degree-1229-seroussi-cubic-pencil.json}.
+\path{scripts/check_1229_seroussi_cubic_pencil.py} expands all factors
+and multiplies them in the degree-$1229$ field.
+
+\paragraph{Finding the pencil.}
+The fixed-denominator linear method for small odd degrees appears in
+\href{https://eprint.iacr.org/2020/965.pdf}{Granger, Kleinjung,
+Lenstra, Wesolowski and Zumbr\"agel, Section 8.2}.
+Here $\deg h_0=5$, so divisibility by the cubic leaves a cofactor
+of degree up to nine. We check its factorization for every pencil.
+
+Let $y$ be the class of $Y$ in $K[Y]/P$. In the $1,y,y^2$ basis
+let $H$ have columns $1,h(y),h(y)^2$. Its determinant is nonzero
+for the archived target. The $q$-semilinear map
+$U(F(h(y)))=F^{(q)}(y)$ for $\deg F<3$ has matrix $U_0=(H^{-1})^{(q)}$.
+For $b=B(h(y))\ne0$, seek $a=A(h(y))$ fixed by
+$\Phi_b(x)=bU(x)/U(b)$ and independent of $b$.
+Write $M(v)$ for multiplication by $v$ in this cubic field and put
+\[
+  d=\det M(U(b)),\qquad C=\operatorname{adj}(M(U(b)))M(b)U_0.
+\]
+Then $\Phi_b(x)=C x^{(q)}/d$. Two independent fixed vectors force
+rank at most one for
+\[
+ C C^{(q)}\cdots C^{(q^9)}
+             -N_{K/\mathbb F_q}(d) I.
+\]
+On a two-parameter affine $\mathbb F_q$-plane of possible $b$ the entries
+of $C$ and $d$ have degree at most three. The entries of the displayed
+matrix have degree at most $30$ and its two-by-two minors degree at
+most $60$. Evaluating a subfield trace of one minor on a $61$-by-$61$
+grid therefore screens the entire $1024$-by-$1024$ plane. For each
+zero of that trace we test the full matrix. On its kernel, sums
+$\sum_{j=0}^9\Phi_b^j(v)$ give fixed vectors. The recovered polynomials
+are checked in the cubic quotient, and the signed product is checked
+in the original field. Numerical logarithms of the new factors
+are still needed.
+
+\paragraph{Pencils for both pentanomials.}
+The same method reduces all $2058$ signed degree-$300$ factors for
+Seroussi's pentanomial and all $2058$ for the pentanomial with taps
+$(27,50,77)$. Thus the entire two-place quotient for each sparse root
+reduces to relative degrees at most ten over $\mathbb F_{2^{20}}$.
+For each of the $4116$ distinct targets, the archive specifies the
+monic cubic $P$ and the two quadratics $A,B$ over $K$. The verifier
+reconstructs the signed incidence with the appropriate pentanomial
+from its two degree-$600$ factors. It then checks that $N(P)$ is the
+specified binary irreducible, that $A,B$ are coprime, and that the
+compact polynomial divided by $P$ splits in degrees at most two.
+The source polynomials $B$ and $A+\lambda B$ are quadratic or
+lower for every $\lambda\in\mathbb F_q$. Thus all factors have
+binary degrees dividing $200$. The witnesses are in
+\path{data/degree-1229-sparse-cubic-pencils.json.gz}. See
+\path{scripts/check_1229_sparse_cubic_pencils.py} for the replay.

@@ -1,0 +1,101 @@
+\clearpage
+\section{Projected powers of pentanomial roots and a primitive octic product}
+\label{sec:1229-projected-relations}
+Let $G=2^{1229}-1=KC$, with $K$ the product of the four verified
+primes and $\gcd(K,C)=1$. Use the primitive generator $x$ in the
+$q=1024$ model of Theorem~\ref{thm:1229-q1024-primitive}.
+The reference set consists of the 1,304,685 distinct $B(x)$ from the
+extended factor base and both terminal catalogues used in the power-transfer
+census. Their projected logarithms to base $x$ are all units modulo
+$C$ by Section~\ref{sec:terminal-census}. A match with any reference
+would therefore prove full order for a pentanomial root that passes
+the four known prime-index tests.
+
+\begin{theorem}
+For every root $r$ of an irreducible binary pentanomial of degree
+1229, every reference $B(x)$, every element $z$ with $z^K=1$, and
+every $0\le j<1229$, one has
+\[
+       r^m\ne z B(x)^{2^j} \qquad (m=\pm1,\pm3,\pm5,\pm7).
+\]
+\end{theorem}
+\begin{proof}
+Raising to $K$ tests equality up to the entire subgroup of order $K$.
+For a nonzero element $u$ use the 64 binary traces
+$\operatorname{Tr}(u^{2i+1})$, $0\le i<64$. These depend only on
+the Frobenius orbit. The verifier indexes these traces for the
+1,304,685 elements $B(x)^K$ and tests the signatures of $r^{Km}$ in
+the polynomial quotient of each of the 319,583 reciprocal
+representatives. The two signs of $m$ cover both orientations.
+A matching signature is checked by evaluating the minimal polynomial
+of $r^{Km}$ at $B(x)^K$. The 2,556,664 tests give zero equal orbits.
+
+For a positive control, take the 19 archived roots $r_i$ of the
+single-tap pencil, indexed from zero. Set $m_i=1+2(i\bmod4)$ and
+use the 19 reference elements $r_i^{m_i}x^C$. Since $x$ is primitive,
+$x^C$ has order $K$. The verifier checks each root coordinate and the
+nontrivial twist directly. Of the 152 tests, exactly the prescribed
+19 matches are recovered, including their signs and reference masks.
+\end{proof}
+With NTL and OpenMP installed, build and replay the census from the
+repository root. Appending \texttt{--self-test} to the final command
+runs the positive control.
+\begin{verbatim}
+c++ -O3 -march=native -fopenmp scripts/check_1229_projected_relations.cpp \
+    -lntl -o /tmp/projected-1229
+uv run --no-project --with numpy --with python-flint==0.9.0 \
+    python scripts/check_1229_projected_relations.py /tmp/projected-1229
+\end{verbatim}
+
+The octic $P=T^8+T^6+T^4+T^3+T^2+T+1$ is an input for the
+pentanomial with taps $(136,683,819)$ in
+Section~\ref{sec:elliptic-octic-equations}. Its projected logarithm
+satisfies an equation with one other unknown binary irreducible.
+
+\begin{theorem}
+There is an explicit monic irreducible $D$ of degree 976 such that
+$P(x)D(x)$ has full order $G$. The individual indices of $P(x)$ and
+$D(x)$ are coprime divisors of $C$. The equation for
+$L(P)+L(D)$ is independent of the isogeny and linear Hermitian
+equations of Section~\ref{sec:octic-free-branches}.
+\end{theorem}
+\begin{proof}
+Put $H_0=T^5+T^2+1$, $H_1=T^3+T$ and $y=x^q$.
+Then $x=H_0(y)/H_1(y)$. Take $v^4+v+1=0$ in
+$\mathbb F_{16}$ and set $a=v^3+v^2+1$, $b=v^2$, $w=b+1$. Define
+\[
+\begin{aligned}
+  S&=(T+a)^{451}+w(T+b)^{451},\\
+  U&=(T+a^q)^7(H_0+aH_1)^{48}
+       +w(T+b^q)^7(H_0+bH_1)^{48}.
+\end{aligned}
+\]
+The equality $7q+48=16\cdot451$ gives
+$U(y)=S(x)^{16}H_1(y)^{48}$. Let $N$ multiply the four coefficient
+conjugates over $\mathbb F_2$. Binary factorization of $NS$ gives
+91 distinct factors, all in the original linear-factor table.
+Binary factorization of $NU$ gives $T^4PD$, which specifies $D$
+and verifies its irreducibility. The field identity yields
+\[
+ L(P)+L(D)=16q^{-1} L(NS)+192 L(H_1)-4 L(T)\pmod C,
+ \qquad B(x)^K=x^{K L(B)}.
+\]
+The verifier factors both norms, recomputes the residue from the table,
+verifies the projected power and checks that the residue is coprime to
+$C$. Each of the four prime-index powers of $P(x)D(x)$ is nonidentity.
+Together these tests give order $G$. Both individual values pass
+the four known tests as well. A prime dividing both indices would
+place the product in the corresponding proper subgroup.
+
+The variation from Section~\ref{sec:octic-free-branches} changes
+$L(P)$ by one. It fixes every factor in the right-hand side and
+fixes $L(D)$, since 976 is absent from both finite paths and is
+not divisible by their terminal degree 200. This proves independence.
+The remaining unknown has relative degree $976/\gcd(976,20)=244$
+over $\mathbb F_{2^{20}}$. The individual value $L(P)$ remains open.
+\end{proof}
+The following command prints $D$ and the exact projected logarithm.
+\begin{verbatim}
+uv run --no-project --with python-flint==0.9.0 \
+    python scripts/check_1229_octic_relations.py
+\end{verbatim}

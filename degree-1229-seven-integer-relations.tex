@@ -1,0 +1,92 @@
+\clearpage
+\section{Integer relations among seven specified degree-1229 elements}
+\label{sec:1229-seven-integer-relations}
+
+Let $G=2^{1229}-1=Mp_4 C$, where $M=18155210416805005140772877421329$
+is the product of the first three known primes and $p_4$ is the fourth.
+Take $z_0=g$ in the certified $q=1024$ model and let $z_1,\ldots,z_6$
+be the specified sparse roots, in the following order of interior taps:
+\[
+ (27,50,77),\ (2,6,15),\ (77,646,861),\
+ (166,249,332),\ (332,726,1089),\ (136,683,819).
+\]
+Use the embeddings of Sections~\ref{sec:1229-three-prime-logarithms},
+\ref{sec:1229-additional-three-prime-logarithms}
+and~\ref{sec:1229-elliptic-short-quotients}.
+The logarithm of the last root to base $g$ modulo $M$ is
+$10174024755783800499442421310699$; raising $z_6$ and this power of $g$
+to $G/M$ checks the value. Write $Z(a)=\prod_{i=0}^6 z_i^{a_i}$.
+
+\begin{theorem}
+For these fixed embeddings,
+\[
+ \|a\|_\infty\le 2\,100\,181,\qquad Z(a)=1
+ \quad\Longrightarrow\quad a=0.
+\]
+The same implication holds for $Z(a)^C=1$, so it already holds in the
+quotient of order $Mp_4$. Consequently the $(2\,100\,182)^7$ products
+with each exponent between $0$ and $2\,100\,181$ have distinct
+images in this quotient. More precisely, if $a\ne0$ in the stated box
+and $Z(a)^{G/M}=1$, the order of $Z(a)$ is $p_4t$ for some $1<t\mid C$.
+\end{theorem}
+
+\paragraph{Exact projected minima.}
+Let $\ell_i=\log_g z_i\bmod M$ and
+$L=\{a\in\mathbb Z^7:\sum a_i\ell_i=0\pmod M\}$.
+Its index is $M$ since $\ell_0=1$. Its seven successive minima in the
+maximum norm are
+\[
+ 14\,960,\quad16\,489,\quad18\,480,\quad19\,016,\quad
+ 20\,511,\quad20\,552,\quad21\,343.
+\]
+The shortest vector is unique up to sign and equals
+$(-10342,14729,-5455,1223,-6432,14960,12854)$.
+The receipt records a row basis $B$ obtained by integer LLL.
+Checking each congruence and $|\det B|=M$ proves $\mathbb Z^7 B=L$.
+Exact rational Gram--Schmidt also verifies the reduction parameters
+$\delta=99/100$, $\eta=51/100$.
+For $a=uB$ of height at most $H$, one has
+$|u_j|\le\lfloor H\sum_i |(B^{-1})_{ij}|\rfloor$.
+At $H=29633$ these bounds are $(2,3,2,2,2,2,2)$.
+Enumerating the $109375$ coefficient vectors gives $72$ nonzero
+vectors of height at most $H$ up to sign. In order of increasing
+height, the vectors that first raise the rank have the seven displayed
+heights and determinant of absolute value $M$, so they even form
+an integral basis. Each of their field values has order greater than $2^{250}$ by the
+theorem and the prime floor in Section~\ref{sec:1229-prime-pair-front}.
+They generate the whole subgroup of order $G/M$: they are all in it, and their products include $g^M$.
+
+\paragraph{Testing the remaining lattice points.}
+At $H=2^{21}$ the same inverse-column bounds are
+$(157,228,169,197,206,171,143)$, and they remain valid through $2\,100\,181$.
+Write $E_j=Z(B_j)$. Negation allows $u_4\ge0$ and we write
+$u_4=15s+t$, $0\le t<15$, $0\le s\le13$. The test compares
+\[
+ E_0^{u_0}E_2^{u_2}E_3^{u_3}E_4^t
+ \ =\ E_1^{-u_1}E_5^{-u_5}E_6^{-u_6}E_4^{-15s}.
+\]
+The left and right lists contain respectively $632\,701\,125$ and
+$629\,825\,518$ points. Each side is a product of two smaller lists of
+original-field elements. For a product $uv$, the $i$th fingerprint
+bit is the coefficient of $X^{1228}$ in $X^iuv$ reduced by the
+field modulus, $0\le i<64$. Precomputing this coefficient on $X^ju$
+and taking its dot products with the binary coefficients of $v$ gives
+all $64$ bits by carryless polynomial multiplication.
+Equal field values always have equal fingerprints. The complete
+sorted lists have one common fingerprint with one occurrence on each
+side, at the zero lattice vector. Direct field products check the
+prescribed positions. A planted corner and a separate test in which
+three different field values have the same fingerprint check both
+match recovery and collision handling.
+
+Repeating the comparison after raising every $E_j$ to $C$ and,
+separately, to $p_4$, again leaves only the origin in each case.
+Since every $E_j$ lies in the subgroup of order $p_4 C$ and
+$\gcd(p_4,C)=1$, these two tests give the asserted order $p_4t$.
+\begin{sloppypar}
+The signed data are in
+\path{data/degree-1229-seven-integer-relations.json}.
+\path{scripts/check_1229_seven_integer_relations.py} and its NTL
+backend certify all three comparisons. The embeddings matter:
+the two seventh-power entries satisfy $z_4^7=z_5^{2^{284}}$.
+\end{sloppypar}

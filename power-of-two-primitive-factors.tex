@@ -1,0 +1,152 @@
+\clearpage
+\section{Primitive factors in every sufficiently large power-of-two degree}
+\label{sec:power-of-two-primitive-factors}
+\begin{theorem}
+For every sufficiently large integer \(k\) there are distinct
+positive integers \(a,b\) with \(a+b=k\) and an integer \(D\) such that
+\[
+ F(X)=X^{2^k}+X^{2^a}+X^{2^b}+X+1
+\]
+is squarefree and the number of its roots of exact order
+\(M=2^D-1\) is
+\[
+       2^k\frac{\varphi(M)}{M}+O\big(2^{(1-\delta)k}\big)
+\]
+for an absolute \(\delta>0\). One can take \(D=(1-o(1))k^2\) for
+even \(k\), and \(D=(1/2-o(1))k^2\) for odd \(k\).
+In particular \(F\) has \(\gg 2^k/(D\log k)\) distinct primitive
+factors of degree \(D\). Its support exponents have gcd one.
+All but \(O(2^k/\log k)\) roots have degree \(D\) and
+order at least \(M\exp(-(\log k)^2)\).
+\end{theorem}
+\begin{proof}
+If \(k\) is even, choose an odd prime \(c<k/2\) with
+\(c=(1/2-o(1))k\), put \(b=c\), and set \(a=k-b\).
+If \(k\) is odd, choose an odd prime \(c<k/4\) with
+\(c=(1/4-o(1))k\), and put \(b=2c\), \(a=k-b\).
+In both cases take \(c\nmid k\). Such primes exist by the prime
+number theorem on each fixed proportional interval, since only
+\(O(\log k)\) primes divide \(k\). Then \(a\) is odd,
+\(\gcd(a,b)=1\), and \(D=4ac=\operatorname{lcm}(4,a,b)\)
+has the claimed size. The derivative of \(F\) is one.
+
+Write \(\sigma(x)=x^2\), \(T=\sigma+1\), and
+\(P(Z)=(Z^a+1)(Z^b+1)\). The equation \(F(x)=0\) is
+\(P(\sigma)x=1\). Set \(j=2\) for even \(k\) and \(j=3\)
+for odd \(k\). Then \(P(Z)=(Z+1)^j U(Z)\) with \(U(1)=1\).
+On \(\mathbb F_{16}\), the operator \(T\) is a single nilpotent
+Jordan block of size four: its fourth power is zero, and its kernel
+is \(\mathbb F_2\). Hence \(T^j\gamma=1\) has \(2^j\) solutions
+there, all of exact degree four (\(T^2\) vanishes on \(\mathbb F_4\)).
+Each solves \(P(\sigma)\gamma=U(\sigma)1=1\).
+
+Let \(V=\mathbb F_{2^a}+\mathbb F_{2^b}\). It has size
+\(2^{k-1}\) by coprimality, and \(P(\sigma)\) vanishes on \(V\).
+Its intersection with \(\mathbb F_{16}\) is \(\mathbb F_2\)
+if \(b=c\), and \(\mathbb F_4\) if \(b=2c\). Indeed
+\(V\subset\mathbb F_{2^{ab}}\), which gives the upper bound, and
+the indicated subfield lies in \(\mathbb F_{2^b}\).
+Thus the \(2^j\) solutions \(\gamma\) in \(\mathbb F_{16}\)
+represent exactly two cosets \(\gamma+V\). Their union already
+contains \(2^k\) distinct roots, hence all of them, in
+\(\mathbb F_{2^D}\).
+
+Put \(q=2^a\). Partition each coset into its lines
+\(\gamma+\beta+\mathbb F_q\), with \(\beta\in\mathbb F_{2^b}\)
+taken modulo \(\mathbb F_2\). If \(\beta\notin\mathbb F_{16}\),
+then \(u=\gamma+\beta\) has binary degree \(4c\).
+Indeed \(u\in\mathbb F_{2^{4c}}\); it is outside \(\mathbb F_{16}\),
+and \(\sigma^{2c}\) fixes \(\beta\) while acting on \(\gamma\) as
+\(\sigma^2\), which does not fix it. Every proper divisor of \(4c\)
+divides \(4\) or \(2c\).
+As \(\gcd(a,4c)=1\), this \(u\) generates
+\(\mathbb F_{2^D}\) over \(\mathbb F_q\). At most eight lines across
+the two cosets are excluded.
+
+On each generating line, the sum of any nontrivial multiplicative
+character of \(\mathbb F_{2^D}\) has absolute value at most
+\((4c-1)\sqrt q\) by
+\href{https://web.math.princeton.edu/~nmk/old/estcharsums.pdf}
+{Katz, \emph{An estimate for character sums}, Theorem 1}.
+The line avoids zero. For any divisor \(m\mid M\), the count of
+line elements in the subgroup of index \(m\) therefore differs
+from \(q/m\) by at most \(4c\sqrt q\), by character orthogonality.
+
+Here elementary truncated inclusion--exclusion gives an asymptotic
+for the primitive elements on the line. Let \(\ell=\omega(M)\le D\).
+The sum \(S\) of the reciprocals of its distinct primes is at most
+\(1+\log(D+1)\), even using just the harmonic sum of the first
+\(D+1\) integers. Use consecutive even and odd Bonferroni
+truncations at \(J=\lfloor\lambda k/\log k\rfloor\) and \(J+1\),
+with a sufficiently small fixed \(\lambda>0\).
+Their principal terms bracket \(q\varphi(M)/M\) and differ by
+at most \(q S^{J+1}/(J+1)!\). This is \(O(q\exp(-c_1k))\)
+for some \(c_1>0\), by the factorial bound and \(S=O(\log k)\).
+Across either truncation the character errors are at most
+\[
+       4c\sqrt q\,(D+1)^{J+1}=O(q\exp(-c_2 k)),
+\]
+since \(a\asymp k\), \(D=O(k^2)\), and \(\lambda\) is small.
+The two bounds remain valid if fewer than \(J+1\) primes occur.
+
+Summing over lines costs an additional \(O(2^a)\) for the excluded
+ones. Both \(a\) and \(b\) are asymptotic to \(k/2\), giving the
+asserted power saving. Finally \(\varphi(M)/M\gg1/\log\log M
+\gg1/\log k\) by the standard totient bound, and each primitive
+degree-\(D\) factor accounts for exactly \(D\) roots.
+
+On a generating line, the expected logarithm of the multiplicative
+index is the sum of \(\log p\) times the probabilities of belonging
+to the subgroups of indices \(p^e\), over prime powers \(p^e\mid M\)
+with \(e\ge1\). The character estimate bounds it by
+\[
+     \sum_{p\mid M}\frac{\log p}{p-1}
+           +4c\frac{\log M}{\sqrt q}=O(\log k).
+\]
+For primes up to \(\log M\) the bound follows from the standard
+estimate \(\sum_{p\le y}(\log p)/p=O(\log y)\); beyond that
+cutoff use \(\sum_{p\mid M}\log p\le\log M\).
+Markov's inequality gives the claimed exceptional count, including
+the excluded lines. The resulting order exceeds \(2^{D/2}-1\)
+for large \(k\), so each of these roots has binary degree \(D\).
+\end{proof}
+
+\begin{corollary}
+For these choices of \(a,b,c\), put \(g=\gcd(4,b)\) and
+\(A_d=\sum_{e\mid d}\mu(d/e)2^e\).
+For each \(d\mid a\), the numbers of irreducible factors of
+degrees \(4d\) and \(4cd\) respectively are
+\[
+       \frac{2^g A_d}{4d},\qquad
+       \frac{(2^b-2^g) A_d}{4cd}.
+\]
+These give the complete factorization by degree. In particular,
+the number of roots of the largest degree \(D\) is exactly
+\((2^b-2^g)A_a\).
+\end{corollary}
+\begin{proof}
+In each of the two cosets, \(2^{g-1}\) line representatives
+\(u=\gamma+\beta\) have \(\beta\in\mathbb F_{16}\).
+Those \(\beta\) belong to \(\mathbb F_{2^g}\subseteq\mathbb F_4\),
+so \(u\) has degree four. The other representatives have degree
+\(4c\) by the theorem's proof. For \(\alpha\in\mathbb F_{2^a}\),
+if \(\sigma^i(\alpha+u)=\alpha+u\), the common difference
+\(\sigma^i\alpha+\alpha=\sigma^iu+u\) belongs to
+\(\mathbb F_{2^a}\cap\mathbb F_{2^{4c}}=\mathbb F_2\).
+Thus \(\sigma^{2i}\alpha=\alpha\). Since \(a\) is odd,
+\(\sigma^i\alpha=\alpha\), and \(\sigma^iu=u\) as well.
+The degree of \(\alpha+u\) is therefore the product of the coprime
+degrees of \(\alpha\) and \(u\). There are \(A_d\) choices of
+\(\alpha\) of degree \(d\) on every line. Dividing each root
+count by its degree gives the stated numbers. The two degree lists
+are disjoint since \(c\nmid a\).
+\end{proof}
+
+For \((a,b)=(5,3),(5,6),(7,5)\), the respective degrees of \(F\)
+are \(256,2048,4096\). Their respective counts of primitive factors of
+the indicated degrees \(60,60,140\) are \(1,10,13\).
+\nolinkurl{scripts/check_sparse_primitive_factor_lifts.py} verifies the
+complete counts by factoring \(F\) and testing the order of \(X\)
+modulo each factor of the indicated degree.
+
+\input{power-of-two-primitive-norms}

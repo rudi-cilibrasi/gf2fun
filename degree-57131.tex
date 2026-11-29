@@ -1,0 +1,53 @@
+\clearpage
+\section{The least largest interior tap is 35 in degree 57131}
+\label{sec:57131-five}
+\begin{theorem}
+The least weight of a primitive binary polynomial of degree $57131$ is five.
+Among the $\binom{35}{3}=6545$ pentanomials of that degree whose interior
+exponents are at most 35, precisely one is irreducible. It is primitive:
+\[
+                 X^{57131}+X^{35}+X^{18}+X^2+1 .
+\]
+A second primitive pentanomial has interior exponents $24,111,113$.
+\end{theorem}
+\begin{proof}
+Put $n=57131$ and $M=2^n-1$. The four smaller prime factors of $M$ are
+\[
+       457049,\quad 49644668023,\quad 359585713337,\quad
+       7535393191738347569 .
+\]
+Dividing by their product gives a 17152-digit prime $P$. The
+\href{https://factordb.com/index.php?id=1100000000031303086}{FactorDB record for $P$}
+identifies its stored primality certificate. An independent local replay
+of the archived PRIMO proof verified all 1816 records for this exact
+quotient, ending at the prime $264269059361981$. The chain contains
+1800 elliptic-curve steps, 13 Pocklington steps and three Lucas steps.
+PARI/GP checked 862 records and a separate CUDA implementation checked
+967, with 13 checked by both. The product of the five distinct primes is $M$.
+
+For each displayed polynomial $f$, NTL checks irreducibility over
+$\mathbb F_2$. The order verifier checks $X^M=1$ and $X^{M/p}\ne1$
+modulo $f$ at each of the five primes. These identities give full
+multiplicative order to every root. The prime degree $n$ is congruent to 3 modulo 8.
+Swan's trinomial parity criterion leaves only $X^n+X^2+1$ and its reciprocal
+as possible irreducible trinomials. The sextic $X^6+X^5+1$ divides
+the former, as direct polynomial division verifies. A binary polynomial
+of even weight vanishes at 1. This proves the minimum weight.
+
+For the tap bound, enumerate $1\le a<b<c\le35$ and put
+$f=X^n+X^c+X^b+X^a+1$. Testing monic divisors with constant term one
+of degrees two through eight eliminates 4893 supports. For each of the
+remaining 1652, the verifier squares $X$ modulo $f$ exactly $n$ times.
+Only $(2,18,35)$ returns $X$. Since $n$ is prime, every irreducible
+factor of $X^{2^n}+X$ has degree one or $n$, and this polynomial is
+squarefree. Neither 0 nor 1 is a root of $f$. The Frobenius equality is
+therefore equivalent to irreducibility for these degree-$n$ polynomials.
+\end{proof}
+Use \path{data/degree-57131-orders.json} as the \texttt{--table} for
+\path{scripts/check_mers_project_orders.py}. The primality chain can
+also be replayed in parallel with \path{scripts/replay_primo_steps.py}
+using \texttt{--degree 57131 --index 4}.
+The archived record receipts, checker sources and coverage are audited by
+\path{scripts/check_57131_replay_receipt.py}. The finite support calculation
+is in \path{scripts/check_57131_tap_span.py}, with \texttt{--cuda} for
+batched Frobenius tests.

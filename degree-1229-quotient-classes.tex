@@ -1,0 +1,169 @@
+\section{Signed Frobenius classes of binomial quotients}
+\label{sec:1229-quotient-classes}
+Put $G=2^{1229}-1=KC$ as in Section~\ref{sec:1229-projection-classes}.
+In $(\mathbb Z/C\mathbb Z)^\times/\langle-1,2\rangle$ let $E_j$
+be the classes represented by at most $j$ cyclically nonadjacent
+signed binary digits, and set $Q_{ij}=E_i/E_j$. The signed rotation
+group has order 2458. Every member of $E_3$ is a unit modulo $C$.
+
+\begin{theorem}
+The $1227^2$ ordered pairs defining $Q_{22}$ give 1,501,849 distinct
+classes. In order of multiplicities $1,2,3,1227$, their counts are
+$1499396,2450,2,1$. Exactly 2,458 classes of $E_3$ occur in $Q_{22}$.
+They consist of $E_2$, the progressions $[1\pm2^j+2^{2j}]$ for
+$1\le j\le614$, and
+\[
+ [1-2^{409}\pm2^{819}],\qquad [1-4\pm2^{616}],\qquad [-11].
+\]
+All coincidences in these two counts lift with the same signed rotation
+to $\mathbb Z/G\mathbb Z$. The union $Q_{22}\cup E_3\cup E_3^{-1}$
+has 3,498,587 classes.
+\end{theorem}
+\begin{proof}
+Write $h(a)=a^{2458}\bmod C$. For all ordered pairs of the archived
+$E_2$ representatives, group $(a,b)$ by $h(a)h(b)^{-1}\bmod C$.
+For each repeated key, compare with the first $(a_0,b_0)$ in its group
+by testing $ab_0\equiv \epsilon2^j a_0 b\pmod C$ over the 2458 rotations.
+All 3,680 comparisons pass, and their congruences also hold modulo $G$.
+The only repeated classes outside $E_2\cup E_2^{-1}$ are $[5/3]$ and
+$[3/5]$, accounted for by $5/3=15/9$. Comparing every $h(e)$ for
+$e\in E_3$ with the same table and testing $eb\equiv\epsilon2^j a$
+gives the displayed intersection. The sum and difference of cubes
+place the progressions in $Q_{22}$, and they supply 1,226 classes
+outside $E_2$. Finally $Q_{22}$ is invariant under inversion and
+Section~\ref{sec:1229-projection-classes} computes
+$|E_3\cap E_3^{-1}|=7$. All seven lie in the displayed intersection.
+The exact checks replay with
+\nolinkurl{scripts/check_1229_quotient_classes.py}.
+\end{proof}
+
+\begin{theorem}
+The 1,228,014,729 ordered quotients defining $Q_{23}$ give exactly
+1,227,976,691 distinct signed Frobenius classes, containing
+3,018,366,706,478 individual residues modulo $C$. Of these classes
+3,697 belong to $E_3$, and all 1,000,827 classes of $E_3^{-1}$
+occur. Exactly 1,226,972,174 lie outside their union.
+The numbers of distinct classes for which the denominator has index
+$1,36871,46703$ modulo $G$ are 1,227,907,985, 44,166, and 24,540.
+In the two orientations together,
+\[
+  |Q_{23}\cup Q_{32}|=2,454,436,775,\qquad
+  |Q_{23}\cap Q_{32}|=1,516,607 .
+\]
+Their union contains 6,033,005,592,950 individual residues modulo $C$,
+and 2,452,435,128 of its classes lie outside $E_3\cup E_3^{-1}$.
+Exactly 2,454,299,363 classes have a defining sparse fraction whose
+two entries are units modulo $G$. They give 6,032,667,834,254 distinct
+primitive powers of any generator of $\mathbb F_{2^{1229}}^\times$.
+\end{theorem}
+
+\begin{proof}
+For $a\in E_2$, $b\in E_3$, form the low 64 bits of the least
+nonnegative residue of $a^{2458}(b^{2458})^{-1}$ modulo $C$.
+Equal signed rotation classes necessarily give equal keys. There are
+1,227,976,691 distinct keys. In each of the 26,954 keys occurring
+more than once, compare every quotient with a representative by testing
+the cross products $ab'$ and $a'b$ against all signed rotations
+modulo $C$. In every case the observed rotation also equates the cross
+products modulo $G$. Since every numerator is a unit modulo $G$,
+these equalities preserve $\gcd(b,G)$, including for denominators
+that are nonunits modulo $G$. The multiplicities are
+\[
+\begin{array}{c|rrrrrrr}
+\text{ordered pairs per class}&1&2&3&4&5&6&1227\\\hline
+\text{classes}&1227949737&19572&6132&21&1227&1&1 .
+\end{array}
+\]
+Adding the keys for $E_3$ and $E_3^{-1}$ to the same comparison gives
+the stated intersections. Every class in $E_3^{-1}$ occurs already
+with numerator one.
+
+To compare the two orientations, use the smaller of the two 64-bit
+keys for $a/b$ and $b/a$. Partition every repeated key by the same
+cross-product test, allowing inversion. Separately test $a/b$ against
+$b/a$ whenever their two keys agree. There are 1,227,218,388 classes
+up to rotation, sign, and inversion, and only $[1]$ is self-inverse.
+Every tested equality again lifts with the same rotation to $G$.
+Doubling the class count and subtracting one gives the union, which
+contains both $E_3$ and $E_3^{-1}$.
+Every shared class equates $a/b$ and $b'/a'$ with $a,a'\in E_2$.
+The lifted equality $bb'\equiv\pm2^j aa'\pmod G$ forces both
+three-digit representatives to be units too. Thus each orientation
+supplies 1,227,907,985 full-order unit classes, with precisely the
+stated overlap. In the reverse orientation the remaining 44,166 and
+24,540 classes give full-group exponent indices 36871 and 46703.
+
+For a full replay compile \nolinkurl{scripts/quotient_classes_1229.cpp}
+with a C++17 compiler, OpenMP and GMP, then run
+\nolinkurl{scripts/check_1229_quotient_classes.py} with
+\texttt{--large} followed by the executable path and \texttt{--both}.
+The native pass
+retains the quotient row number beside each key. The Python replay
+checks the cross products in every returned collision group with
+arbitrary-precision integers. The optional \texttt{--passes 4}
+limits the table to a quarter of its usual size.
+\end{proof}
+
+\paragraph{Reciprocal quotients over other extension degrees.}
+Removing $Q_{22}$ and $E_3\cup E_3^{-1}$ from the intersection
+$Q_{23}\cap Q_{32}$ leaves 12,280 classes, or 6,140 pairs under
+inversion. Five polynomial identities account for 6,095 pairs. For
+$s\in\{1,-1\}$ they are
+\begin{align*}
+ (1+sX)(1+sX^3)&=(1+sX)^2(1-sX+X^2),\\
+ (1+2sX)(1-sX^3)&=(1+sX-2X^2)(1+sX+X^2),\\
+ (1-X^2)(1+4X^4)&=(1+X-2X^3)(1-X+2X^3).
+\end{align*}
+In an identity $AC=BD$, the quotients $A/B$ and $C/D$ are reciprocal,
+as are $A/D$ and $C/B$. Substitute $X=2^j$ and compare these fractions
+with the 6,140 pairs by signed cross multiplication. The other 45 pairs
+come from explicit identities $AC=sY^kBD$ in
+$\mathbb Z[Y,Y^{-1}]/(Y^d-2)$, with $A,C$ binomials and $B,D$
+trinomials of signed powers. Every displayed monomial, including $Y^k$,
+has exponent in $[-12,12]$. For $d=1,2,3,4,5,6,7,9$ the archive gives
+respectively $7,2,5,14,5,6,3,3$ pairs. The default verifier multiplies
+each identity by $Y^{36}$ and reduces its coefficients modulo $Y^d-2$.
+It checks the 45 distinct specialized pairs directly from
+\nolinkurl{data/degree-1229-quotient-radicals.json}.
+
+All 45 identities produce primitive powers of a primitive generator in
+every degree $m>1$ coprime to 210. Put $Y=2^{d^{-1}\bmod m}$ modulo
+$2^m-1$. The sums of two powers are units since $m$ is odd.
+In the difference binomials the positive gaps between the powers of
+$Y$ are $1,2,3,4,6,8,9$, all coprime to $m$, so the differences are
+also units. The identities force both trinomial factors to be units.
+Thus the paired quotients exist and have full multiplicative order
+as exponents applied to the generator. The count of distinct pairs
+above is for degree 1229.
+
+\paragraph{An explicit family for every odd extension degree.}
+For odd $m>1$, put $x=2^j$ and $y=2^{m-1-j}$ with $0\le j<m$.
+Then $2xy\equiv1\pmod{2^m-1}$, hence
+\[
+ (1+x+y)(1-x-y)\equiv-(x^2+y^2)\pmod{2^m-1}.
+\]
+The order of two modulo every prime divisor of $2^m-1$ is odd, so a
+sum of two powers of two is a unit modulo $2^m-1$. It follows that both
+signed trinomial exponents are units and that each is a binomial
+divided by the other. Thus both corresponding powers of any primitive
+field generator remain primitive. At $m=1229$ this identity gives 1,229
+signed rotation classes, of which 1,222 lie outside $Q_{22}\cap E_3$.
+It accounts for 1,222 of the 1,239 new three-digit intersections above.
+
+More generally, for every odd $m\ge7$ the two exponents in this
+identity give exactly $m-\mathbf1_{3\mid m}$ signed rotation classes
+modulo $2^m-1$ as $j$ varies. To count them, put $h=(m-1)/2$ and
+use $0\le j\le h$ by symmetry. Negation complements the cyclic binary
+word, so use the unique sign with weight at most $h$. For
+$2\le j<h$, the positive word has three isolated ones with cyclic gaps
+$(j,m-1-2j,j+1)$. A second choice of starting gap gives another triple
+of this form exactly when $m=3j$ or $m=3(j+1)$. This identifies the
+single pair $m/3-1,m/3$ when $3\mid m$. The other sign in the identity
+has, after negation, support $\{0,\ldots,j-1\}\cup\{m-1-j\}$.
+These words have distinct weights $j+1$ and an adjacent pair, so cannot
+match the positive ones. The endpoints $j=0,1,h$ contribute five
+further classes: a singleton, a pair of shorter cyclic gap two, a pair
+of shorter cyclic gap $h$, the word supported on $\{0,1,m-2\}$,
+and a contiguous run of length $h$. The endpoint of weight three
+with exactly one adjacent pair differs from the interior $j=2$ word
+at its isolated bit. This gives the asserted count.

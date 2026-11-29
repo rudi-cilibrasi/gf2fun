@@ -1,0 +1,153 @@
+\clearpage
+\section{Rewriting all 2080 exceptional degree-32 factors}
+\label{sec:1229-q256-affine-sources}
+Let $q=256$, $k=\mathbb F_{2^{32}}$ and $H=\mathbb F_{2^{1229}}$,
+with $x=R(x^q)$ as in Section~\ref{sec:1229-q256-dyadic}. Call a
+binary irreducible $P$ of degree 32 exceptional when $R(z)$ lies in
+$\mathbb F_{2^{16}}$ for a root $z$ of $P$.
+Every exceptional $P(x)$ has a verified expression using $x$ and
+values of nonexceptional irreducibles of degrees dividing 32.
+This removes all exceptional masks simultaneously from any product
+in these degrees, including the two expanded sparse numerator factors.
+The degree-$32$ values on the right still need logarithms for an order
+certificate.
+
+\begin{proof}
+For each of the $2080$ inputs work in $k=\mathbb F_2[T]/P$ with $z$
+the residue of $T$. The archive gives a nonzero $a\in k$. Put
+$b=a^{q-1}$, $d=z+bz^q$ and
+\[
+ S(W)=bW^q+W+d,\qquad J(T)=h_0(T)+(bT+d)h_1(T).
+\]
+The roots of $S$ are exactly $z+a^{-1}\mathbb F_q$. The specified
+point $z$ is therefore on the source side of the pencil. The sextic
+$J$ is monic. At the archived value of $a$ it divides $T^{2^{32}}+T$.
+The model gives $J(x^q)=h_1(x^q) S(x)$. Taking coefficient norms
+from $k$ down to $\mathbb F_2$ gives
+\[
+                  N(J)(x)^q=x^{2q\cdot32}N(S)(x).
+\]
+A point $u$ of binary degree $e$ contributes $m_u(x)^{32/e}$, where
+$m_u$ is its binary minimal polynomial. The nonzero leading
+coefficient has binary norm one. For each row the verifier enumerates
+the 256 source points and the six compact roots. Exactly one source
+point has an exceptional minimal polynomial, namely $z$, contributing
+$P(x)$ with exponent $+1$. Every compact root has a nonexceptional
+minimal polynomial. Solving the displayed identity for $P(x)$ proves
+the assertion. Restricted to the exceptional columns these $2080$
+relations therefore give the identity matrix over the integers. Across
+all rows the remaining factors comprise $541784$ distinct binary
+minimal polynomials.
+
+The witness archive \nolinkurl{data/degree-1229-q256-affine-sources.json.gz}
+stores one positive integer per input in increasing binary mask order.
+The largest scale mask is $6564$. The independent verifier
+\nolinkurl{scripts/check_1229_q256_affine_sources.py}, with its C++ NTL
+backend, reconstructs the input list from the half-field fibres, tests
+every compact split and every source multiplicity, and checks
+all $2080$ identities by multiplication in $H$.
+\end{proof}
+
+\paragraph{Uniform replacements in all higher dyadic degrees.}
+The affine construction extends to every $d=2m$ divisible by eight with
+$d\ge48$. Let $z$ have exact binary degree $d$ with
+$R(z)\in\mathbb F_{2^m}$. There exists a scale whose only source or
+compact point having image in $\mathbb F_{2^m}$ is the single source
+point $z$. In particular every exceptional factor of degree $64$ and
+every higher power-of-two degree has a same-degree replacement of this
+kind. For each input there are more than $2^{54}$ choices at degree $64$.
+
+\begin{proof}
+Put $k=\mathbb F_{2^d}$, $t=z^{256}$ and
+\[
+ F_z(W)=\frac{R(W)+z}{W+t}
+ =\frac{W^6+W^5+(1+z)W^2+W+1}{W^2(W+t)}.
+\]
+Here $R(t)=R(z)^{256}$ lies in the half field, so $R(t)\ne z$.
+Thus $F_z$ has exactly three poles, at infinity, zero and $t$, with
+orders $3,2,1$ respectively. Over algebraically closed constants the
+inertia group at the pole value contains both a single three-cycle
+and a single transposition. The cubic local extension is tame cyclic.
+The quadratic local extension is separable and cyclic, so their
+composite has inertia $C_3\times C_2$ on the two disjoint sets of sheets.
+
+The transitive geometric monodromy cannot preserve blocks of size two.
+A single three-cycle can neither permute such blocks nor act inside one.
+Blocks of size three would, by the intermediate field and L\"uroth's
+theorem, give $F_z=A\circ B$ with $\deg A=2$, $\deg B=3$. The two
+poles of $A$ must be simple because some pole of $F_z$ has odd order.
+The groups of pole orders of $F_z$ above them must be $3$ and $2+1$.
+After a projectivity on the intermediate coordinate, $B$ has its
+only pole at infinity and its zeros at zero with multiplicity two and
+at $t$ with multiplicity one. Hence we can take $B=W^2(W+t)$ and
+$F_z=c_1 B+c_0+c_{-1}/B$. The numerator after multiplication by
+$B$ has zero coefficient at $W^5$, contrary to the displayed
+formula. The group is therefore primitive. The conjugates of the
+transposition give a graph on the six sheets whose connected components
+are blocks. Its edges generate the full symmetric group on each
+connected component, so the geometric group is $S_6$.
+
+Now pull the six-sheet cover back by $b=a^{255}$. The geometric
+splitting field is disjoint from this cyclic odd-degree extension,
+since the abelianization of $S_6$ has order two. The new splitting
+curve is consequently geometrically irreducible and Galois of degree
+720 over the $a$-line, also over $k$.
+A uniform bound for its genus suffices. Before the pullback, form the
+tower of fields generated by one through five ordered sheets.
+Each individual sheet gives a rational function field. The successive
+degrees are $5,4,3,2$, and the degrees over the newly adjoined
+rational field are $5,20,60,120$. Castelnuovo--Severi applied at
+each compositum bounds their genera by $16,121,481,1081$, respectively.
+See Stichtenoth, \emph{Algebraic Function Fields and Codes},
+second edition, Theorem 3.11.3.
+Over the splitting curve the Kummer extension ramifies tamely
+only over zeros and poles of $b$, with at most $2\cdot720$ geometric
+places in their support. Riemann--Hurwitz therefore gives
+\[
+ 2g'-2\le 255(2\cdot1081-2)+254\cdot1440=916560 .
+\]
+The rational function $F_z$ has total different degree ten. Its branch
+values have at most $2550$ inverse images on the $a$-line. Omit those
+and the values zero and infinity. With $s=2^m$, the Weil bound gives
+at least $(s^2+1-916562s)/720-2552$ nonzero scales for which the
+six compact roots are distinct and lie in $k$.
+
+At most $6s$ finite points have finite $R$-image in the half field.
+For any such point $w$, occurrence at a source position other than
+$z$ requires $a=(w+z)^{-1}j$ for one of the 255 nonzero elements
+$j\in\mathbb F_{256}$. Occurrence on the compact side requires
+$a^{255}=F_z(w)$, again with at most 255 solutions. The point $w=t$
+cannot occur on the compact side. Removing these scales costs at most
+$3060s$. The remaining lower bound is positive for $s\ge2^{24}$.
+For $d=64$ it gives at least $25\,601\,867\,774\,925\,571$ scales.
+The same coefficient norm as above isolates the target with unit
+exponent. At each dyadic level the replacement introduces no new
+exceptional factor at that level.
+\end{proof}
+
+\paragraph{The first two levels.}
+All ten exceptional binary degree-16 factors admit same-degree
+replacements in which the other factors have degrees dividing 16
+and no other exceptional degree-16 input occurs.
+In $k=\mathbb F_{2^{16}}$ take a root $z$ and the certified circle
+center $c\ne z$, and set $d=c^{257}+(z+c)^{257}$. The source and
+compact polynomials are
+\[
+ S(W)=W^{257}+cW^{256}+c^{256}W+d,\qquad
+ J(T)=(T+c^{256})h_0(T)+(cT+d)h_1(T).
+\]
+The source is the norm circle $(W+c)^{257}=(z+c)^{257}$.
+For the ten specified choices both polynomials have distinct roots in
+$k$ and $z$ is the only exceptional point on either side. Consequently
+$N(J)(x)^{256}=x^{2\cdot256\cdot16}N(S)(x)$ isolates the desired
+factor. The script \nolinkurl{scripts/check_1229_q256_small_circles.py}
+checks the two splits, all 160 candidate conjugates and each full field
+identity. Together with the degree-32 archive and the uniform argument
+this gives same-degree replacements at every dyadic degree from 16 on.
+
+At degree eight there is one exceptional factor. The binary source
+$W^{256}+W$ contains every irreducible of degree dividing eight once.
+Its compact polynomial is
+$h_0(T)+Th_1(T)=(T+1)(T^5+T^2+1)$.
+Thus the exceptional factor can also be isolated using the other
+factors of degrees dividing eight together with the displayed quintic.

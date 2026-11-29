@@ -1,0 +1,124 @@
+\clearpage
+\section{A complete test for the norm circles through the degree-1229 octic}
+\label{sec:1229-global-circles}
+Keep the notation of Section~\ref{sec:1229-targeted-norms}.
+Of the $16{,}777{,}215$ nonzero-radius circles through a fixed root of
+$P=T^8+T^6+T^4+T^3+T^2+T+1$, exactly 74 have all nonlinear
+numerator factors accounted for by the external tables and equations
+specified there. The 72 split centers give the earlier 27 equations.
+The other two centers give two more equations. Even using every
+circle through every conjugate of this octic, together with the 619
+Dickson equations and all 335 partner laws, the projected octic
+logarithm can vary by every residue modulo $C$ with the fixed
+logarithms held constant.
+
+\paragraph{Intersections of Hermitian circles.}
+Let $k=\mathbb F_{Q^2}$ and $\bar b=b^Q$.
+In $\mathbb P^1\times\mathbb P^1$, a nonzero-radius Hermitian circle
+\[
+                 (u+B)(v+\bar B)=r,\qquad 0\ne r\in\mathbb F_Q,
+\]
+is the graph of a projectivity. Two distinct such graphs meet in
+at most two geometric points, since their intersection is determined
+by the fixed points of a nonidentity projectivity. Both graphs are
+preserved by the bijection $\iota(u,v)=(v^Q,u^Q)$ on geometric
+points. Hence $\iota^2$ fixes every point of their intersection.
+Its fixed points have both coordinates in $\mathbb P^1(k)$.
+
+In the octic construction $u=R(t)$ and $v=t^4$, with rational
+functions over $\mathbb F_2$. If $t\notin k$, then $t^4\notin k$,
+so at most one nonzero-radius circle contains $(u,v)$. This also
+gives uniqueness up to binary conjugacy for factors of the
+coefficient norms. Indeed, applying a binary Frobenius power
+carries any two chosen roots of the same irreducible binary
+polynomial to one another and conjugates the corresponding circles.
+If $t$ has absolute degree $e$, its $2^e$-power fixes the unique
+circle, so the degree $d=[\mathbb F_2(B,r):\mathbb F_2]$ divides
+$\gcd(e,24)$ when $Q=4096$. The only poles of $R$ here are in $k$.
+
+The same intersection argument applies to $u=R(t),\ v=t$ in each
+of the five height-two models in Section~\ref{sec:height-two-models}.
+It gives a limit on a single quadratic descent over $k$.
+There are $Q^2(Q-1)$ nonzero-radius circles, each with substituted
+numerator of degree at most three and hence at most one irreducible
+quadratic. Among the $(Q^4-Q^2)/2$ monic irreducible quadratics
+over $k$, these circles can eliminate at most a fraction $2/(Q+1)$.
+For $Q=1024$ this is less than $0.196\%$.
+For a prescribed quadratic with root $t$, the normalized center
+condition is the linear system
+\[
+                 vB+u\bar B+D=uv,\qquad
+                 B\in k,\quad D\in\mathbb F_Q .
+\]
+It has four scalar equations over $\mathbb F_Q$ in three unknown
+coordinates. A solution gives a nonzero-radius circle exactly when
+$D+B\bar B\ne0$.
+
+\paragraph{The full octic pencil.}
+Here $Q=4096$, $k=\mathbb F_{2^{24}}$, and $A$ is the fixed octic
+root used in the previous census. Set
+$r=(A+B)(\bar A+\bar B)$. The proper subfields of $k$ lie in
+$\mathbb F_{2^{12}}\cup\mathbb F_{2^8}$. For $B\in\mathbb F_{2^{12}}$,
+both $A+\bar A$ and $A\bar A$ are in $\mathbb F_{16}$, so $r$ lies in
+$\mathbb F_{2^{12}}$. For $B\in\mathbb F_{2^8}$ it lies in
+$\mathbb F_{16}$. Excluding $B=A$ leaves $4096+256-16-1=4335$
+proper-subfield centers. Factoring the binary coefficient norm of
+the degree-nine numerator gives the following counts. An external
+factor is one occurring in the fixed logarithms, a partner law,
+or a Dickson equation.
+\[
+\begin{array}{r|r|r|r}
+ d&\text{split over }k&\text{unsplit, all nonlinear factors external}
+   &\text{has a private nonlinear factor}\\\hline
+ 2&0&0&1\\
+ 4&3&2&10\\
+ 8&3&0&236\\
+ 12&24&0&4056
+\end{array}
+\]
+For the two additional centers the triples $(B,r,NJ_B)$, written
+in the previous binary polynomial basis with the last entry in
+hexadecimal, are
+\[
+  (12026308,4610158,\mathtt{1015a5ae0f}),\qquad
+  (15849899,4605985,\mathtt{15d3c7ff63}).
+\]
+The binary factor masks of the first numerator are $25,7555,1229501$,
+all simple. Those of the second are $7$ twice and $7953,1589727$
+once. In each case the nonlinear part over $k$ comes from a known
+degree-20 factor.
+
+For a full-degree center, every nonlinear binary factor must have
+degree divisible by 24, between 48 and $24\cdot9=216$.
+Among the $1{,}308{,}547$ external masks, the counts at degrees
+$48,72,96,120,144,168,192,216$ are respectively
+$53,33,32,27,25,14,13,12$. For each of these 209 masks take a
+root $t$, compute $u=R(t)$ and $v=t^4$ in $\mathbb F_{2^e}$,
+and test the center condition above by binary linear algebra.
+A basis of $\mathbb F_{2^{24}}$ gives the 24 columns for $B$ and a
+basis of $\mathbb F_{2^{12}}$ the 12 columns for $D$. In all 209
+cases $uv$ lies outside their span. Thus only fully split numerators
+can contribute at full-degree centers after elimination of new
+nonlinear factors.
+
+The 74 retained centers give 29 distinct binary equations. The two
+additional equations have respectively 616 and 613 private
+degree-24 source factors. For all 29 the range is 612 to 3704.
+Elimination with the 619 Dickson equations gives 631 unit pivots
+and a homogeneous variation with $\Delta L(P)=1$, preserving the
+fixed logarithms and partner laws. Each discarded circle orbit has
+a private nonlinear binary index outside the external masks. It
+cannot occur in a source, since all source roots lie in $k$. Its
+coefficient is $-1024e'$ for $1\le e'\le216$, a unit modulo $C$
+because every prime factor of $2^{1229}-1$ is $1\bmod2458$.
+Setting that index independently extends the homogeneous variation
+to every discarded orbit. Taking multiples gives every residue.
+The computation concerns the full pencil through the octic and its
+conjugates; additional split-source relations from other pencils
+can provide further constraints.
+
+With the two built executables and the verified partner CSV from
+Section~\ref{sec:1229-targeted-norms}, the standalone replay is
+\begin{verbatim}
+python scripts/check_1229_global_circles.py ./pencils ./circles laws.csv
+\end{verbatim}

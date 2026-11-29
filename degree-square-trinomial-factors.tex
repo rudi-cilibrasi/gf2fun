@@ -1,0 +1,150 @@
+\clearpage
+\section{Recovering a sparse primitive polynomial from an intermediate norm}
+\label{sec:degree-square-trinomial-factors}
+
+Let $F$ be a primitive binary polynomial of degree $dm$, with $d,m>1$.
+Let $H$ be the monic minimal polynomial of a root over $k=\mathbb F_{2^d}$,
+write $b=H(0)$, and let $I\subset\{1,\ldots,m-1\}$ be the interior
+support of $H$. The norm $b$ of the primitive root generates $k^\times$.
+Consequently its binary minimal polynomial $M_b$ is primitive of degree $d$.
+Write $R(T)=\sum_{u=0}^d [X^{mu}]F(X)T^u$. For $j\ge1$ let $jI$
+denote sums of $j$ elements of $I$, with repetition.
+
+\begin{theorem}
+The coefficients of $M_b$ agree with those of $R$ except possibly at
+the following set of positions:
+\[
+ \mathcal E=\bigcup_{\substack{1\le j\le d,\;\ell m\in jI}}
+             \{\ell,\ell+1,\ldots,\ell+d-j\}.
+\]
+If $F$ has at most five terms and $\mathcal E$ is empty, $M_b=R$ is a
+primitive trinomial. If $|\mathcal E|\le2$, $M_b$ has at most five terms.
+
+In particular, suppose $I\subset\{s,2s,\ldots,hs\}$, with $hs<m$
+and $\gcd(s,m)=1$. For $m>dh$ the decimation $R$ is a primitive
+trinomial, assuming $F$ has at most five terms. For $d\ge4$ and
+$m>(d-2)h$ the constant $b$ yields a primitive binary polynomial
+of degree $d$ with at most five terms. These statements allow every
+number of nonzero intermediate coefficients in the indicated support.
+\end{theorem}
+
+\begin{proof}
+The polynomial $F$ is the product of the $d$ coefficient conjugates
+of $H$. Taking only constant or leading terms in this product gives
+$M_b(X^m)$. For any other term contributing to $X^{mu}$, let $j$
+be the number of interior choices and $k'$ the number of leading
+choices. Its interior exponents sum to $\ell m$ and $u=k'+\ell$,
+where $0\le k'\le d-j$. This proves the support claim.
+At least one occupied exponent of $F$ is outside $m\mathbb Z$:
+otherwise $\alpha^m$ for a root $\alpha$ would have binary degree at
+most $d$, and $\operatorname{ord}(\alpha)\le m(2^d-1)<2^{dm}-1$.
+Thus $R$ has at most four terms. An irreducible binary polynomial of
+degree greater than one has odd weight. When no coefficient changes,
+at most four terms therefore means precisely three; two changes give
+at most six, hence at most five.
+
+In the progression case the sum of the $j$ interior exponents equals
+$s v$, where $j\le v\le jh$. A multiple of $m$ requires
+$v=am$ for some positive $a$, and the exceptional indices then belong to
+$[as,as+d-\lceil am/h\rceil]$. When $m>dh$ there is no such $a$.
+When $d\ge4$ and $m>(d-2)h$, only $a=1$ is possible and the
+interval contains at most two integers.
+\end{proof}
+
+For $d=1229$ the complete trinomial factor list of
+Section~\ref{sec:1229} rules out the case $m>1229h$ for every such
+primitive five-term $F$. In the range $1227h<m\le1229h$, any such $F$
+would supply a degree-$1229$ primitive pentanomial. Only the coefficients
+at $s$ and $s+1$ can require correction in the binary decimation.
+The condition concerns the support of a relative factor and does
+not assert the existence of the required larger primitive polynomial.
+
+\paragraph{A trinomial relative factor in square degree.}
+Take $m=d$, $H=X^d+aX^s+b$, $0<s<d$. Then $\gcd(s,d)=1$, since
+a common divisor greater than one bounds the root order as above
+over $k$. If $d>4$ and $F$ has at most five terms, then
+\[
+                 M_b(T)=T^d+T^s+1.
+\]
+Moreover $d$ is odd. For $d=1229$ this rules out every primitive
+binary polynomial of weight at most five and degree $1229^2$ having a
+trinomial factor over $\mathbb F_{2^{1229}}$.
+
+The parity restriction holds for arbitrary nonzero $a,b$ independently
+of the binary weight. Over an even-dimensional extension of $\mathbb F_2$,
+an irreducible trinomial of even degree must have exponents $2k,k,0$
+with $k$ odd, by
+\href{https://doi.org/10.1006/ffta.1997.0191}{Vishne, Corollary~5.1}.
+At even $d\ge4$ this would give $\gcd(d,s)=d/2>1$.
+
+To prove this write $J(Y,Z)=N_{k/\mathbb F_2}(Y+aZ+b)$.
+On the triangle $i,j\ge0$, $i+j\le d$, the substitution
+$Y=X^d$, $Z=X^s$ separates all monomials except $Y^s$ and $Z^d$.
+Indeed two exponents in one fibre differ by a multiple of $(s,-d)$.
+In particular $J$ has at most seven terms. The three edge polynomials
+are, up to reversal and normalization, the coefficient norms
+of $T+v$ for $v=b,a,b/a$. For $v\ne1$ their weight is odd and at
+least three by evaluation at $1$. For $v=1$ it is
+$2^{\operatorname{popcount}(d)}$.
+
+If $d$ is not a power of two, all three edges have at least three
+terms. Counting the three vertices only once gives at least six
+boundary terms. The weight of $J$ is odd since $F(1)=1$.
+Thus its weight is seven and the single collision must cancel both
+terms. Its $Y$-axis polynomial $M_b$ cannot have five or more terms:
+with the other edges it would already give at least eight. Hence
+$M_b$ is a trinomial and the cancelled $Y^s$ is its middle term.
+The even-degree restriction already covers all dyadic $d>4$.
+
+\paragraph{Finite square-degree classification.}
+For every $5\le d\le255$, there is no primitive binary polynomial of
+degree $d^2$ with at most five terms and a trinomial minimal factor over
+$\mathbb F_{2^d}$. The proof above reduces the finite calculation to
+a short list of field elements. Each of the other two edge polynomials
+also has weight at most four. For a ratio different from one it must
+therefore be a trinomial. Every binary trinomial with constant one
+is squarefree after removing the common power of two from its exponents:
+its derivative is a monomial, or has nonzero roots satisfying
+$T^{d-s}=1$ at which the trinomial evaluates to one. Thus a nontrivial
+ratio is a root of an irreducible trinomial raised to a power of two.
+The ratio $1$ is possible only when $d$ has exactly two set bits.
+
+The verifier enumerates the irreducible possibilities for $T^d+T^s+1$.
+For each, it fixes one root $b$, builds the list of admissible ratios
+in $k$ and retains every $a$ for which $b/a$ also occurs. Simultaneous
+Frobenius conjugation covers all choices of $b$. For $a=1$,
+$J=M_b(Y+Z)$, so the seven-term condition requires
+$\operatorname{popcount}(s)=1$. For $a=b$ reciprocation imposes this
+condition on $d-s$.
+
+One further exact shortcut applies when $\{1,a,b\}$, with coefficients
+counted with multiplicity, is proportional to $\{1,z,z^2\}$ with
+$z=b,b^{-1}$ or a square root of $b$. Permuting the three homogeneous
+coordinates preserves the weight. With $u+v=Z$, $uv=Y$, the dehomogenized
+norm of $Y+zZ+z^2$ equals $M_z(u)M_z(v)$. If
+$M_z(T)=T^d+T^t+1$, its weight is
+\[
+ 3+\operatorname{wt}(D_d)+\operatorname{wt}(D_t)+\operatorname{wt}(D_{d-t}),
+ \qquad D_i=u^i+v^i\in\mathbb F_2[Y,Z].
+\]
+The three summands involving $D$ have distinct weighted degrees
+$d,t,d+t$ (the last is multiplied by $Y^t$). Each is divisible by
+$Z$ and cannot overlap the three pure $Y$ terms. The recurrence
+$D_j=ZD_{j-1}+YD_{j-2}$ gives a monomial precisely when $j$ is a
+power of two and a binomial precisely when its odd part is three.
+For odd $j>3$ the distinct terms $Z^j,YZ^{j-2},Y^{(j-1)/2}Z$
+all occur, by the recurrence and $D_{2j}=D_j^2$. Thus weight seven
+for non-dyadic $d$ would require $t$ and $d-t$ to be coprime powers of
+two, one of which equals one, and $d$ to have odd part three. This
+forces $d=3$. It justifies omitting $a=b^2,b^{-1},\sqrt b$ at $d>3$.
+
+The remaining coefficient norms are multiplied as univariate polynomials
+and tested for irreducibility over $\mathbb F_2$. Between $5$ and $255$,
+the only irreducible outputs even before requiring $b$ primitive are
+$X^{81}+X^{17}+X^8+X+1$ and its reciprocal, at $d=9$. Their constants
+have minimal polynomials $T^9+T+1$ and its reciprocal and order $73$.
+The two degree-$81$ roots have exact order $(2^{81}-1)/7$.
+The calculation is reproducible with
+\path{scripts/check_square_trinomial_norms.cpp}.
+
+\input{square-trinomial-composition-obstructions}

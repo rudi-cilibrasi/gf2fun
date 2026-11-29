@@ -1,0 +1,102 @@
+\clearpage
+\section{Integer relations between the two sparse roots and the generator}
+\label{sec:1229-rational-logarithms}
+
+Let $g,r_{\rm P},r_{\rm S}$ be the three specified degree-$1229$ elements of
+Section~\ref{sec:1229-three-prime-logarithms}. Write $G=2^{1229}-1$,
+$M=18155210416805005140772877421329$, and $B=306778565127438235945$,
+a certified lower bound on every prime divisor of $C$.
+
+\begin{theorem}
+For each pair of distinct entries $x,y$ in this list, the equation
+$x^u=y^v$ has only the zero solution when $|u|,|v|\le2^{78}$.
+Allowing arbitrary Frobenius conjugates of both entries preserves the
+conclusion throughout $|u|,|v|\le B$.
+For the specified embeddings, $x^e=y$ implies $|e|>2^{156}$ in all
+six directions. Finally,
+\[
+ g^a r_{\rm P}^b r_{\rm S}^c=1,\qquad
+ \max(|a|,|b|,|c|)\le 2^{51}
+ \quad\Longrightarrow\quad a=b=c=0 .
+\]
+\end{theorem}
+
+\begin{proof}
+Write $\ell_x=\log_g(x)\bmod M$. For $x^u=(y^{2^t})^v$ the integer
+pair must belong to the lattice $v\equiv\ell_x(2^t\ell_y)^{-1}u\pmod M$.
+Both sparse-root residues are units. Gauss reduction produces a basis
+$A=(a,b),D=(c,d)$ with determinant $\pm M$. If
+$(u,v)=iA+jD$ and both coordinates have absolute value at most $H$, then
+\[
+ |i|\le I=\lfloor H(|c|+|d|)/M\rfloor,\qquad
+ |j|\le J=\lfloor H(|a|+|b|)/M\rfloor .
+\]
+Negation allows $i\ge0$. Put $z=y^{2^t}$, $L=x^az^{-b}$ and
+$R=x^{-c}z^d$. Comparing $L^i$ and $R^j$ in the original field for
+$0\le i\le I$ and $-J\le j\le J$ tests every admissible pair.
+
+For $t=0$ and $H=2^{78}$ each pair uses a padded rectangle with
+$2^{27}$ baby and $2^{28}$ giant positions. For $H=B$, all $1229$
+relative Frobenius shifts use, without padding, the following totals
+of progression points. Simultaneous Frobenius on both sides accounts
+for all choices of conjugates.
+\[
+\begin{array}{c|r}
+(x,y)&\text{progression points}\\\hline
+(g,r_{\rm P})&367766340\\
+(g,r_{\rm S})&357659077\\
+(r_{\rm P},r_{\rm S})&434689793
+\end{array}
+\]
+Every rectangle returns just the origin.
+
+For the one-exponent assertion take the centered residue
+$e_0=\ell_y/\ell_x\bmod M$. Test $(x^M)^t=yx^{-e_0}$ over
+$-2^{53}\le t<2^{53}$ by the interval algorithm of
+Section~\ref{sec:1229-direct-order-interval}. All six intervals have
+zero field matches. Since $|e_0|<M/2$ and $M(2^{53}-1)>2^{156}$,
+every asserted exponent was covered.
+
+For three elements the projected relation lattice has the following row
+basis, whose determinant is $M$:
+\[
+ A=\begin{pmatrix}
+ 7851671285&14825003305&-1168805533\\
+ -10096519261&8049213525&-27646598184\\
+ -31936314697&21500625808&2091825343
+ \end{pmatrix}.
+\]
+Each row $(a,b,c)$ satisfies $a+\ell_{r_{\rm P}}b+\ell_{r_{\rm S}}c
+\equiv0\pmod M$, and the coefficient of $a$ in this congruence is one.
+For a relation at height $2^{51}$, the column sums of $|A^{-1}|$
+give absolute bounds $192903,89217,104459$ on its three basis
+coordinates $i,j,k$. Negate the relation to take $j\ge0$ and write
+$j=220s+t$, $0\le t<220$. Let $U,V,W$ be the field evaluations of
+the three rows. Compare $U^iV^t$ with $W^{-k}V^{-220s}$ on the
+resulting two grids. They have $84877540$ and $84821114$ points.
+Only the zero vector gives equality.
+
+Both comparisons use the same $64$ binary traces on each side of an
+equality. For column steps $L,R$ the key of a value $w$ consists of
+$\operatorname{Tr}(w L^iR^j)$ for $0\le i,j<8$. Linear recurrences
+generate entire progressions. Every equal key is retained and checked
+by full field arithmetic. The code also recovers planted points at the
+four corners of a rectangle, in its interior, and at the final row and
+column of two grids with different steps.
+\end{proof}
+
+The three successive minima of the projected lattice in the maximum
+norm are $14825003305$, $25799861831$, and $28569617994$.
+Indeed at the last height the same inverse-matrix bound gives
+$|i|\le2$ and $|j|,|k|\le1$. Enumeration in this box gives independent
+vectors with row coordinates $(1,0,0),(2,-1,0),(1,-1,1)$ at the
+three stated minimum heights. These rows have determinant $-1$,
+so they generate the entire integral lattice up to orientation.
+Their field evaluations consequently generate the entire subgroup of
+order $G/M$: the projection kills all three, and their products
+include $g^M$. This conclusion uses the full multiplicative group
+without factoring the remaining cofactor.
+
+The driver \path{scripts/check_1229_rational_logarithms.py} replays
+the calculations. Its NTL backend is
+\path{scripts/check_1229_order_interval_relations.cpp}.

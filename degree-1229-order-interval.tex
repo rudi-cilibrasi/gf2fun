@@ -1,0 +1,169 @@
+\clearpage
+\section{A direct order bound for Seroussi's degree-1229 root}
+\label{sec:1229-direct-order-interval}
+
+Let $r$ be a root of $X^{1229}+X^{15}+X^6+X^2+1$, write
+$2^{1229}-1=KC$ as in Section~\ref{sec:1229}, and put
+$s=r^K$. Then
+\[
+   \operatorname{ord}(s)>62\,787\,316\,040\,463\,286\,272\,001,
+   \qquad \operatorname{ord}(r)>2^{362}.
+\]
+In particular either a prime of $C$ larger than the displayed integer
+divides the order of this specific root, or its part coprime to $K$
+contains at least two prime factors counted with multiplicity. In the second
+case $\operatorname{ord}(r)>2^{422}$ by the certified prime floor in
+Section~\ref{sec:1229-small-factor-floor}.
+
+\paragraph{The possible orders.}
+The four prime-index checks and the separate test $r^K\ne1$ give
+$\operatorname{ord}(r)=Kt$,
+where $t=\operatorname{ord}(s)>1$ divides $C$. For every prime
+$p\mid C$, the order of $2$ modulo $p$ is $1229$. Thus $p$ is one
+modulo $2458$, and $2$ is a square modulo $p$ since its order is odd.
+Consequently $p\equiv1,7\pmod8$. Both restrictions are preserved by
+multiplication. Write $t=1+2458u$. For $g=s^{2458}$ a sufficiently
+small $t$ therefore gives $g^u=s^{-1}$.
+
+Set $W=4\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17=1\,021\,020$.
+The integer $1+2458u$ must be $1$ or $7$ modulo eight and must be
+coprime to each of the six odd wheel primes, all coprime to $2^{1229}-1$.
+There are $2\prod_{p\mid W,\,p>2}(p-1)=184\,320$ allowed residues of
+$u$ modulo $W$. Take $B=W\lfloor2^{30}/184320\rfloor=5\,947\,441\,500$
+and $J=2^{32}$. For $0\le u<BJ$ write $u=i+Bj$, with $0\le i<B$,
+$0\le j<J$. Since $W\mid B$, the wheel condition depends only on $i$.
+The tested equality is
+\[
+               g^i=s^{-1}h^j,\qquad h=g^{-B}.
+\]
+The search gives no equality. At the next integer $1+2458 BJ$ the
+checker computes $\gcd(C,1+2458 BJ)=1$, proving the strict bound above.
+
+\paragraph{Trace sequences.}
+For a field element $z$ form the 64 bits
+$\operatorname{Tr}(z g^a h^b)$, $0\le a,b<8$. Equal elements give
+identical bits. On the baby side, for each $b$ the eight values at $i$
+are consecutive entries of the sequence
+$\operatorname{Tr}(h^b g^i)$. On the giant side, for each $a$ they
+are consecutive entries of $\operatorname{Tr}(s^{-1}g^a h^j)$.
+Transposing the eight-by-eight array aligns the signatures.
+
+For a step $v=g$ or $h$, put $D(X)=X^{1229}m_v(1/X)$, where $m_v$
+is its binary minimal polynomial. The trace sequence for any fixed
+initial value is the coefficient sequence of $A(X)/D(X)$ with
+$\deg A<1229$, by the recurrence $m_v(v)=0$.
+Its first 1229 terms determine $A$ by multiplication by $D$
+modulo $X^{1229}$. Discarding the first $k$ terms changes the
+numerator to $A X^{-k}\bmod D$. Indeed, subtract the degree-$<k$
+prefix from $A/D$ and divide by $X^k$. These formulas generate
+blocks of $2^{17}$ consecutive trace bits. The checker independently
+compares sample signatures from both sequences with all 64 direct
+field traces, including block boundaries and interval endpoints.
+
+Each retained baby signature sets five bits of a fixed Bloom filter
+using bitwise OR. A giant with the same signature therefore passes the
+filter. The verifier retains every passing giant, revisits every
+admissible baby, compares complete signatures and exponentiates each
+remaining pair in the original binary field. The wheel retained
+$1\,073\,664\,000$ babies. Of the $4\,294\,967\,296$ giants,
+$348\,568$ passed the Bloom filter and none matched a full signature.
+The plain interval
+$B=2^{30}$, $J=2^{32}$ without a wheel gives $348\,444$ Bloom positives,
+one equal signature, and zero field equalities. Two smaller planted
+intervals, one using the wheel, recover the prescribed exponent.
+The complete replay is
+\nolinkurl{scripts/check_1229_order_interval_relations.py}
+with its NTL backend. The full sweep uses an eight-GiB filter.
+
+For the seventh-power pair of Theorem~\ref{thm:seventh-pair}, the plain
+interval gives
+\[
+ \operatorname{ord}(r^K)>11\,335\,524\,233\,294\,519\,468\,033,
+ \qquad \operatorname{ord}(r)>2^{359}.
+\]
+Run the same checker with \verb|--plain --taps 166 249 332|.
+Of the $4\,294\,967\,296$ giant steps, $349\,820$ passed the Bloom
+filter, one matched a baby signature, and direct field exponentiation
+excluded that pair. The seventh power of this root has the other
+interior taps $(332,726,1089)$. Since $\gcd(7,2^{1229}-1)=1$, both
+pentanomials and their reciprocals have the same order.
+
+
+\paragraph{Larger intervals for the two complete candidate roots.}
+For Seroussi's taps $(2,6,15)$ the same wheel with baby capacity $2^{31}$
+and $2^{35}$ giant positions gives
+\[
+ \operatorname{ord}(r^K)>1\,004\,597\,056\,647\,412\,580\,352\,001,
+ \qquad \operatorname{ord}(r)>2^{366}.
+\]
+For the product candidate with taps $(27,50,77)$ the capacity $2^{30}$
+and $2^{33}$ giant positions give
+\[
+ \operatorname{ord}(r^K)>125\,574\,632\,080\,926\,572\,544\,001,
+ \qquad \operatorname{ord}(r)>2^{363}.
+\]
+The wheel widths are respectively $11\,894\,883\,000$ and
+$5\,947\,441\,500$. The Bloom filter retained $2\,787\,701$
+and $698\,187$ giants. Three full signatures matched in the first
+run and one in the second. Direct exponentiation excluded all four.
+The checker accepts \verb|--baby-bits 31 --giant-bits 35| for the
+first case and \verb|--taps 27 50 77 --giant-bits 33| for the second.
+The larger table uses $16$ GiB.
+
+For the root with taps $(77,646,861)$, the same wheel with baby capacity
+$2^{29}$ and $2^{32}$ giant positions gives
+\[
+  \operatorname{ord}(r^K)>31\,388\,268\,551\,043\,620\,536\,321,
+  \qquad \operatorname{ord}(r)>2^{361}.
+\]
+Of the $2\,973\,210\,240$ baby positions the wheel retained
+$536\,739\,840$. The Bloom filter admitted $347\,753$ giants, and none
+matched a full signature. Both planted-collision controls recovered
+their field matches. To replay, pass
+\verb|--taps 77 646 861 --baby-bits 29 --giant-bits 32| to the checker.
+
+
+For comparison, a uniform element conditioned on the four known tests
+has uniform projection to the group of order $C$ since
+$\gcd(K,C)=1$. Its probability of failing any remaining test is
+$1-\varphi(C)/C$, at most the sum of the reciprocals of the
+distinct primes of $C$. Write $B=306\,778\,565\,127\,438\,235\,945$
+as in Section~\ref{sec:1229-prime-pair-front}. Each factor exceeds $B$
+and there are at most thirteen counted with multiplicity.
+For $u,v\ge B$, replacing $u,v$ by $B,uv/B$ increases the
+sum of reciprocals by $(u-B)(v-B)/(Buv)$. Applying this successively
+gives the upper bound $12/B+B^{12}/C<3.912\cdot10^{-20}$.
+Assigning this marginal probability to each of the 319572 surviving
+reciprocal pairs would give an expected number of failures below $1.2501\cdot10^{-14}$
+by linearity, even with dependencies between pairs. Applying the
+uniform-element law to the sparse roots is a heuristic.
+
+\paragraph{What the order data alone permit.}
+Let \(A=1\,004\,597\,056\,647\,412\,580\,352\,001\).
+The exact cofactor satisfies \(A^{11}<C<A^{12}\).
+If its largest prime divisor exceeds \(A\), take that prime as \(d\).
+Otherwise the actual Seroussi projection has composite order, and
+\(C\) has at least twelve prime factors counted with multiplicity.
+In this case take any two of them, with multiplicity, and let \(d\)
+be their product. The certified prime floor gives \(d>A\).
+In either case \(d\) is a proper divisor of \(C\).
+
+In the cyclic group of order \(KC\), assign the sparse labels
+projections of order \(d\), and choose their components of order
+dividing \(K\) to give the recorded four test outcomes.
+The \(\varphi(d)\) generators in the subgroup of order \(d\)
+form signed Frobenius orbits of size \(2458\), since \(2\) has odd
+order \(1229\) modulo \(d\). There are more than \(319\,583\)
+such orbits by the prime floor. The seventh-power pair can occupy
+two of them with its prescribed relation, since direct integer
+arithmetic gives \(\gcd(C,7^{2458}-1)=1\).
+The 336 auxiliary elements can retain their certified values.
+This assignment realizes the index-test outcomes, orbit counts and
+interval bounds, with all sparse projections in one proper subgroup.
+Its labels have no prescribed pentanomial equations.
+
+If two actual sparse projections of prime order generate the group
+of order \(C\), then \(C=pq\) for distinct primes \(p,q\), and the
+two projections have opposite order labels \(p,q\). Hence an odd
+cycle of jointly generating pairs of sparse projections would force
+at least one vertex to have composite projected order.

@@ -1,0 +1,105 @@
+\clearpage
+\section{Cubic pencils at Frobenius scales four and sixteen leave the octic logarithm free}
+\label{sec:1229-small-frobenius-cubics}
+Let $x=R(x^{1024})$ be the certified primitive coordinate, where
+$R=H_0/H_1=(T^5+T^2+1)/(T^3+T)$. Let $P=\mathtt{15f}$ be the octic
+in the elliptic pentanomial descent. Adjoin all coprime rational
+pencils of degree at most three over $\mathbb F_4$ and $\mathbb F_{16}$
+at their respective Frobenius scales to the $1{,}304{,}957$ fixed
+logarithms of Section~\ref{sec:1229-global-circles} and all 360 partner
+laws of Section~\ref{sec:1229-kummer-partners}. For every $v\bmod C$,
+the resulting equations admit a homogeneous variation
+$\Delta L(P)=v$. In particular, these two full pencil families do
+not determine the projected octic logarithm.
+
+For $q=2^j\in\{4,16\}$ put $b=1024/q$. Two coprime independent
+polynomials $A,B\in\mathbb F_q[W]$ of degree at most three give
+\[
+ \Phi(U,V)=\frac{A(U)B(V)+A(V)B(U)}{U+V}.
+\]
+Writing $N$ for coefficient norm from $\mathbb F_q$ to $\mathbb F_2$,
+the binary source and compact polynomials are
+\[
+ S(T)=(N\Phi)(T^q,T),\qquad J(T)=H_1(T)^{2jb}(N\Phi)(R(T)^b,T).
+\]
+They satisfy $J(x)^q=H_1(x)^{2048j}S(x)$.
+Every source root lies in a fibre of $A/B$ over
+$\mathbb P^1(\mathbb F_q)$, so its binary degree divides one of
+$j,2j,3j$.
+
+\paragraph{A compact factor unique to one equation.}
+Write $s=U+V$, $p=UV$, and $p_{ik}=A_iB_k+A_kB_i$. Then
+\[
+ \Phi=p_{01}+p_{02}s+p_{03}(s^2+p)+p_{12}p+p_{13}sp+p_{23}p^2.
+\]
+For a degree-three rational function this is a geometrically
+irreducible conic in $(s,p)$. Indeed, the map is separable. In a
+generic fibre, the unordered pair of two preimages is determined by
+the third. Conversely, dividing the cubic fibre polynomial by the
+linear term corresponding to the third preimage gives the quadratic
+for the pair, rationally in that third point. This parametrizes the
+entire unordered curve over the algebraic closure. The generic pairs
+are distinct and simple. Degree-two functions give lines, including
+the diagonal line $s=0$ in the inseparable case. For degree one the
+divided difference is constant. The six coefficients recover the
+Pl\"ucker coordinates up to scalar, so distinct pencils give distinct
+curves.
+
+Suppose a binary irreducible divides two compact norms and let $t$
+be one of its roots, away from the poles. Choose a coefficient
+conjugate of each pencil that vanishes after substitution at $t$.
+At one scale, distinct norm rows give distinct curves, with at most
+four common $(s,p)$ by B\'ezout. Each pair gives at most
+two possible $t$, since $t^2+st+p=0$. At different scales use ordered
+coordinates $(U,V)=(t,R(t)^{64})$. The equations are
+$\Phi_{16}(U,V)=0$ and $\Phi_4(U,V^4)=0$ with bidegrees bounded by
+$(2,2)$ and $(2,8)$. They have no common component. Indeed, on every
+component the first equality of rational-function values forces the
+two coordinate projections to have equal degrees, whereas the second
+forces their degrees to have ratio four. Both projections are
+nonconstant. The intersection therefore has at most 20 points.
+All coefficients lie in $\mathbb F_{16}$. More than 80 absolute
+conjugates give more than 20 conjugates over this field. Thus every
+compact irreducible of degree greater than 80 is private to its
+binary norm equation across both scales. The known denominator
+$H_1$ has only linear factors.
+
+\paragraph{Exact octic and partner checks.}
+The verifier enumerates every two-dimensional coefficient space in
+reduced echelon form. At scale four none of the 357 spaces meets $P$
+on either side. At scale sixteen there are $70{,}161$ spaces.
+Testing at one octic root on both sides gives $4881$ incidences,
+representing $4418$ coefficient-conjugacy classes. Removing common
+base factors and identifying equal binary norm pairs leaves exactly
+$4156$ equations. Conjugating the coefficients covers every other
+root of $P$. In every retained compact polynomial the verifier
+selects a largest irreducible factor, confirms its irreducibility
+and recomputes its multiplicity $e$ by division. All $4156$ factors
+are distinct and outside the fixed catalogue and the partner lists.
+The smallest selected degree is $368$, and all $16e$ are units
+modulo $C$.
+
+The 335 original partners have binary degree at least 40, excluding
+every source. At a partner root $t$, let $u=R(t)^b$. The six columns
+$(u^kt^i+u^it^k)/(u+t)$, interpreted polynomially, give the
+compact incidence equation on the six minors. Their Moore matrix
+under $q$-powering has full rank at both scales for 334 partners.
+Any incidence vector over $\mathbb F_q$ annihilates all six rows,
+also after extending the coefficient field to contain $t$.
+For the remaining mask $\mathtt{1100c6d95f5}$ the ranks are six and
+five. The latter kernel gives a single projective pencil with a
+quadratic common factor. Thus no coprime pencil meets any of these
+partners. At scale sixteen the compact degree is at most $2568$,
+below all 25 Kummer partner degrees. At scale four complete
+factorization of the compact sides of all $147$ distinct coprime
+norm pairs excludes each of those degrees.
+
+Assign $\Delta L(P)=v$ and vary the 360 partners as prescribed by
+their individual laws, whose partner coefficients are units.
+Keep the fixed logarithms and the remaining labels constant except
+for the selected private factors. In each octic row its private unit
+coefficient absorbs the prescribed change. It occurs in no other
+row, and no partner change occurs in a pencil. This proves the
+claim. Replay the field identities, factorizations and rank tests
+with \nolinkurl{scripts/check_1229_small_frobenius_cubics.py}
+and its companion NTL backend.

@@ -1,0 +1,214 @@
+\clearpage
+\section{Orders of every quaternary fractional linear norm}
+\label{sec:quaternary-mobius-norms}
+
+Use the coordinate \(x\in E=\mathbb F_{4^{1229}}\) of quaternary model
+\(21149\), the binary field \(H=\mathbb F_{2^{1229}}\), and its
+primitive element \(w=N_{E/H}(x)\) from
+Section~\ref{sec:quaternary-norm-generation}. For \(m=9,10\), put
+\(k=\mathbb F_{4^m}\), \(S=Ek\), \(Q=4^m\), and
+\(\mathcal N=N_{S/H}\).
+
+\begin{theorem}
+The following table counts \(M\in\mathrm{PGL}_2(k)\) according to the
+multiplicative order of \(\mathcal N(M(x))\). An index \(a\) denotes
+order \((2^{1229}-1)/a\).
+\[
+\begin{array}{r|rr}
+ &m=9&m=10\\ \hline
+\text{index }1&18\,012\,972\,477\,514\,140&1\,152\,855\,629\,420\,731\,500\\
+\text{index }36\,871&489\,009\,416\,490&31\,226\,794\,186\,500\\
+\text{index }46\,703&387\,371\,332\,530&24\,757\,442\,952\,000\\
+\text{index }1\,721\,986\,313&0&838\,860\,000\\
+\text{order }1&549\,650\,956\,680&9\,890\,109\,068\,400
+\end{array}
+\]
+For each \(F\in k[T]\) of degree at most two that is nonzero and splits
+over \(k\), including constants, the analogous counts for
+\(\mathcal N(F(x))\) are
+\[
+\begin{array}{r|rr}
+&m=9&m=10\\ \hline
+\text{index }1&9\,006\,829\,424\,838\,378&576\,433\,922\,137\,550\,400\\
+\text{index }36\,871&244\,507\,067\,532&15\,602\,198\,312\,250\\
+\text{index }46\,703&194\,041\,918\,602&12\,327\,163\,043\,250\\
+\text{index }1\,721\,986\,313&0&314\,572\,500\\
+\text{order }1&262\,143&1\,048\,575
+\end{array}
+\]
+No norm in either table equals a root of any binary irreducible
+degree-\(1229\) pentanomial, even after both sides are raised to the known
+part \(K\) of the group order. The same exclusion holds for all binary
+Frobenius conjugates and inverses of these norms. Consequently, a
+representation of even a projected sparse root as the projected norm
+of a quotient of split polynomials in \(x\) requires total numerator
+and denominator degree at least three.
+\end{theorem}
+
+\begin{proof}
+For \(t\in k\), let \(P_t\) be its minimal polynomial over \(\mathbb F_4\)
+and \(d=\deg P_t\). The two logarithm archives give
+\(N_{E/H}(P_t(x))=w^{d e_t}\). Since \(1229\) is coprime to \(m\),
+the norm from \(S\) to \(E\) of \(x+t\) is \(P_t(x)^{m/d}\).
+Thus \(\mathcal N(x+t)=w^{m e_t}\).
+Adjoin the point \(\infty\) with exponent zero and weight one. Finite
+fourth-power orbits contribute one exponent \(v_i=m e_t\) with weight
+\(d_i=d\). Constants in \(k^\times\) have norm in
+\(k\cap H=\mathbb F_2\), hence norm one.
+
+A fractional linear function is specified by its distinct ordered zero
+and pole and one of \(Q-1\) scalars. Zeros and poles in the same orbit give
+norm one, in precisely \((Q-1)\sum_i d_i(d_i-1)\) transformations.
+A split polynomial is specified by its unordered pair of zeros, padded
+to two with infinity, and one of \(Q-1\) scalars. Repetitions are allowed.
+These descriptions give respectively \(Q(Q^2-1)\) and
+\((Q-1)(Q+1)(Q+2)/2\) inputs. Within either family the evaluations
+at \(x\) are distinct before taking norms, since equality would give
+a polynomial of degree at most two vanishing at \(x\) over \(k\).
+
+Write \(2^{1229}-1=KC\). For the finite orbit representatives form
+\(D(X)=\prod_i(X-v_i)\) over \(\mathbb Z/C\mathbb Z\).
+The checker verifies that \(\prod_iD'(v_i)\) and \(\prod_iD(-v_i)\)
+are units modulo \(C\), as is each finite \(v_i\). This accounts
+for all differences between distinct orbits, all sums, and all pairs
+involving infinity. Every norm apart from the listed identities has its
+full \(C\)-part. For each divisor \(b\mid K\), write
+\(h_r=\sum_{v_i\equiv r\pmod b}d_i\), including infinity. The numbers
+of nonidentity zero-pole pairs and unordered zero pairs whose exponents
+are divisible by \(b\) are respectively
+\[
+ \sum_r h_r^2-\sum_i d_i^2,\qquad
+ \tfrac12\bigl(\sum_r h_rh_{-r}+h_0\bigr)-1 .
+\]
+Here \(b\) is odd, so a diagonal product contributes exactly when
+its exponent is zero modulo \(b\). Inclusion--exclusion over the four
+known primes and multiplication by \(Q-1\) give the tables.
+
+For the exclusion, the complete common-coordinate archive of
+Section~\ref{sec:1229-common-roots} supplies
+\(639\,166\) signed representatives. Store the 64 coefficients at
+\(Z,\ldots,Z^{64}\) of all \(785\,535\,014\) projected conjugates
+in symmetric cyclic coordinates.
+Here \(Z\) has order \(2459\), and the representative has constant
+coefficient zero. Multiplication of coefficient windows gives those same
+64 bits of each quotient and product. An equality must pass this
+window test. The implementation uses a smaller table of partial tags
+and checks every tag hit against full field coordinates. A minimum of
+the 64-bit windows over each Frobenius orbit restricts the candidates for
+that exact check. Both root orientations occur, so one quotient per
+unordered pair suffices. The identity is checked separately.
+\[
+\begin{array}{c|rr|rr}
+ &\multicolumn{2}{c|}{\text{unordered distinct quotient endpoints}}&
+   \multicolumn{2}{c}{\text{unordered product endpoints with repetition}}\\
+m&\text{probes}&\text{tag hits}&\text{probes}&\text{tag hits}\\ \hline
+9 &424\,700\,940&1&424\,730\,085&0\\
+10&5\,509\,192\,996&11&5\,509\,297\,965&20
+\end{array}
+\]
+Every tag hit in this run failed full equality. The count of partial-tag
+hits can vary with parallel insertion order. The checker also plants
+quotients at nonzero Frobenius shifts using actual sparse roots and
+recovers their exact archive entries.
+\end{proof}
+
+\paragraph{Distinct elements of the binary field.}
+In model \(21149\) the monomials
+\(x^i\bar x^j\), \(0\le i,j\le34\), are independent over
+\(\mathbb F_4\), where \(\bar x=x^{2^{1229}}\). Binary elimination on
+these monomials and their multiples by a generator of \(\mathbb F_4\)
+gives rank \(2450\). Suppose two monic rational functions have equal
+binary norms and let \(A/B\) be their quotient after cancellation. If
+\(\deg A,\deg B\le34\), the bivariate polynomial
+\[
+ A(U)\overline A(V)-B(U)\overline B(V)
+\]
+vanishes at \((x,\bar x)\). Independence makes it the zero polynomial.
+Comparing the leading coefficients in \(V\) gives \(A=B\).
+In the two families above all cross-products have degree at most \(30\).
+Their norms are therefore equal exactly when their reduced monic
+rational functions coincide.
+
+The finite endpoint functions are the powers \(P_t^{m/d}\), one for each
+quaternary place of degree \(d\mid m\). Unique factorization makes the
+nonidentity quotients distinct for ordered unequal endpoints and the
+products distinct for unordered endpoints, including infinity. Their
+intersection consists of the identity and the finite endpoint values.
+The two choices of \(m\) share only the identity since their nonconstant
+reduced numerator or denominator degrees are in \(\{9,18\}\) and
+\(\{10,20\}\), respectively. Giving each orbit weight one in the
+inclusion--exclusion above and removing the shared endpoints gives the
+following numbers of distinct primitive elements:
+\[
+ \begin{array}{c|rr}
+ m&9&10\\ \hline
+ \text{primitive norms in the union}&1\,274\,040\,827&16\,526\,777\,091
+ \end{array}
+\]
+
+\paragraph{A larger family with explicitly computable logarithms.}
+Let \(\mathcal P\) consist of all quaternary places in degrees
+\(1,2,3,5,9,10\), with respective counts \(4,6,20,204,29120,104754\).
+The norms of reduced monic fractions \(A(x)/B(x)\) supported on
+\(\mathcal P\), with \(\deg A,\deg B\le17\), give exactly
+\(3\,494\,686\,711\,976\,267\,463\) distinct field elements, each with
+a full logarithm obtained by adding and subtracting the place logarithms.
+At least \(3\,457\,775\,258\,496\,122\,118\) are primitive.
+
+Indeed, the bidegree-\(34\) test proves injectivity for all these
+fractions. For any permitted subset of the place degrees, the generating
+function \(\prod_j(1-T^j)^{-n_j}=\sum_k c_kT^k\) counts the supported monic
+polynomials. Writing \(S_a=\sum_{k\le a}c_k\), the count of reduced
+fractions with degree bounds \(a,b\) follows by removing their monic gcd:
+\[
+ T(a,b)=S_a S_b-\sum_{k=1}^{\min(a,b)}c_k T(a-k,b-k).
+\]
+With all six degrees this gives the asserted \(T(17,17)\).
+
+For the primitive count, classify fractions by their largest place degree
+\(d\in\{10,9\}\) and prefer its occurrence in the numerator. Each side
+has at most one such place. In the numerator class vary \(P\) in
+\(PA/B\), with \(A/B\) reduced, \(\deg A\le17-d\), \(\deg B\le17\),
+and place degrees through \(d\) allowed. At most one \(P\) divides \(B\).
+For the denominator class take the reciprocals and require all places dividing \(AB\)
+to have degree strictly below \(d\); then all \(P\) give reduced fractions.
+In either orientation these classes determine the displayed factor \(P\)
+uniquely. The signed logarithm of the fixed factor translates the
+degree-\(d\) endpoint exponents. At each prime dividing \(C\) at most
+one translated exponent vanishes by the unit difference test.
+Section~\ref{sec:1229-small-factor-floor} gives \(\omega(C)\le13\).
+At the four known primes the largest residue-class occupancies for
+degree \(10\) are \(12,12,1,1\), and for degree \(9\) they are \(8,6,1,1\).
+For each prime dividing \(C\), the unit discriminant makes the degree-\(d\)
+exponents pairwise distinct modulo that prime. A fixed translate therefore
+has at most one failure per such prime. Section~\ref{sec:1229-small-factor-floor}
+gives \(\omega(C)\le13\). Subtracting these failures, the four occupancies,
+and any cancellation gives
+\[
+\begin{array}{c|l|r|r}
+d&\text{location of }P&\text{fixed fractions}&\text{primitive choices at least}\\ \hline
+10&\text{numerator}&15\,943\,307\,675\,991&104\,714\\
+10&\text{denominator}&8\,329\,236\,892\,737&104\,715\\
+9&\text{numerator}&26\,269\,205\,395\,089&29\,090\\
+9&\text{denominator}&5\,222\,251\,292\,369&29\,091
+\end{array}
+\]
+The sum of the four row products proves the stated lower bound.
+
+By transitivity the exclusion covers all nonzero polynomials of degree
+at most two over \(k_0=\mathbb F_{4^5}\), taking the norm from
+\(Ek_0\) to \(H\). An irreducible quadratic over \(k_0\) is, up to a
+scalar, the relative norm of \(T+t\) with \(t\in\mathbb F_{4^{10}}\).
+For a polynomial split over \(k_0\), its large-field norm is the
+square of its small-field norm, and the sparse root set is Frobenius-stable.
+The same relative norm argument covers quotients of quadratic forms
+over \(k_0\) whose zero divisors are each a conjugate pair or a double
+rational point.
+
+The order calculation is replayed by
+\nolinkurl{scripts/check_1229_quaternary_mobius_orders.py}, using
+\nolinkurl{data/degree-1229-quaternary-mobius-orders.json}.
+The sparse comparison is replayed by
+\nolinkurl{scripts/check_1229_quaternary_mobius_norms.py}
+with the two-factor and M\"obius norm native backends and the common
+normal-coordinate archive.

@@ -1,0 +1,226 @@
+\clearpage
+\section{Primitive Weil pairings above every prescribed trace coordinate}
+\label{sec:1229-elliptic-primitive-lifts}
+Let $q=2^n$, $H=\mathbb F_q$, $L=\mathbb F_{q^2}$ and $M=q-1$.
+Write $\bar z=z^q$, choose $\omega^2+\omega+1=0$ in $\mathbb F_4$, and use
+\[
+ E/\mathbb F_4:\quad y^2+y=x^3+\omega,\qquad T(P)=x(P)+\overline{x(P)}.
+\]
+\begin{theorem}
+For every $n\ge3$ and every $t\in H$ with $t\ne0$ and $t^3\ne1$,
+there are exactly $q$ points $P\in E(L)$ with $T(P)=t$.
+One can choose such a point so that $P,\tau P$ form a basis of $E[M]$.
+Their Weil pairing $e_M(P,\tau P)$ then generates $H^\times$.
+For odd $n$ take $\tau(x,y)=(\bar x,\bar y+\omega)$.
+For even $n$ take
+\[
+ \tau_h(x,y)=(\bar x+h,\bar y+h^2\bar x+\omega),\quad h\in\mathbb F_4^\times.
+\]
+The choice $h=1$ suffices except at $n=4$, where each trace class works
+for exactly two of the three choices. Every root of an irreducible binary
+polynomial of degree $n\ge3$ is an eligible $t$.
+
+At $n=1229$, let $N_t$ count the lifts giving a primitive pairing.
+Uniformly for every $t\ne0,1$,
+\[
+ 0.999999998805950074 < N_t/q < 0.999999998805950077.
+\]
+This applies also to the roots of pentanomials known to be imprimitive.
+\end{theorem}
+\begin{proof}
+There is no affine point on $E$ over $\mathbb F_4$, since
+$x^3+\omega$ has absolute trace one there. Its Frobenius has
+characteristic polynomial $(Z-2)^2$ and thus equals $[2]$ because a nonzero elliptic endomorphism is an isogeny and its square is nonzero.
+Consequently $E(L)=\ker([2^n]-1)=E[M]\cong(\mathbb Z/M)^2$.
+For odd $n$ the displayed $\tau$ composes the $q$-power map with the
+isomorphism from the conjugate curve to $E$. For even $n$ the map
+$(x,y)\mapsto(x+h,y+h^2x+\omega)$ is an automorphism over $H$.
+In each case $\tau^2=-1$ on $E(L)$, since negation adds one to $y$.
+Its determinant on $E[p]$ is its degree $q\equiv1\pmod p$ for
+every $p\mid M$.
+
+Write $x=s+t\eta$ with $s,t\in H$, $\bar\eta=\eta+1$, and
+$d=\eta^2+\eta$. The coefficient of $s$ in
+$\operatorname{Tr}_{L/\mathbb F_2}(x^3+\omega)$, viewed as a binary
+linear form in $s$, is $\sqrt t+t^2$ under the trace pairing on $H$.
+Indeed the relative trace of $x^3$ is
+$s^2t+st^2+(1+d)t^3$. The coefficient is nonzero exactly when
+$t\ne0$ and $t^3\ne1$. Exactly $q/2$ choices of $s$ then give
+absolute trace zero, each with two possible ordinates.
+
+\emph{The trace fiber.}
+Let $A=\operatorname{Res}_{L/H}E_L$ and complete the affine fiber
+$T=t$ to its smooth projective model $C_t$ over $H$. Geometrically
+$A$ is a product of the two conjugate elliptic curves, and the fiber
+has equations
+\[
+ y_1^2+y_1=x^3+c_1,\qquad
+ y_2^2+y_2=(x+t)^3+c_2 .
+\]
+For $u=y_1+y_2+\sqrt t\,x$, these give
+$u^2+u=(t^2+\sqrt t)x+c$ for a constant $c$.
+Substitution for $x$ gives an Artin--Schreier equation for $y_1$
+with right side of degree six in $u$. Adding a multiple of $u^3$
+to $y_1$ removes its degree-six term. The degree-five coefficient
+is $(t^2+\sqrt t)^{-3}\ne0$. The resulting degree-five
+Artin--Schreier cover is geometrically connected of genus two
+and has one point over infinity. The affine coordinate changes
+are invertible. Thus the unique added point is $H$-rational,
+maps to $(O,O)$, and $\#C_t(H)=q+1$.
+
+Over the algebraic closure, the two projections
+$\rho_i:C_t\to E_i$ have degree two. Their norm maps induce
+$\Phi:J(C_t)\to A$, defined over $H$ by conjugacy.
+The sum of the two pullbacks gives $\Psi$ in the opposite
+direction, with $\Phi\Psi=[2]$. Indeed
+$\rho_{i*}\rho_i^*=[2]$, and the involution which negates one ordinate
+and fixes the other shows that each off-diagonal homomorphism equals
+its negative, hence vanishes. Both maps are isogenies of
+$2$-power degree since both sides have dimension two.
+The isogenous varieties have equally many $H$-points, namely
+$M^2$, so $\Phi$ induces an isomorphism on these odd-order groups.
+Under this isomorphism the Abel--Jacobi map based at infinity
+takes an affine point of $C_t(H)$ to its original lift $P\in E(L)$.
+
+\emph{Counting bases.}
+Every nontrivial character of $E(L)$ therefore has absolute sum at
+most $2\sqrt q$ over $C_t(H)$, with the point at infinity evaluated
+at the identity. This is the unramified character bound for the
+Abel--Jacobi embedding of a genus-two curve
+(\href{https://www.normalesup.org/~tibouchi/papers/welldistributed.pdf}
+{Farashahi, Fouque, Shparlinski, Tibouchi and Voloch, Theorem~3},
+applied to the identity of $C_t$).
+
+It suffices to test linear independence modulo every $p\mid M$.
+On the two-dimensional quotient $E(L)/pE(L)$ the operator $\tau$
+has square $-1$ and determinant one, by the equivariant identification
+with $E[p]$ given by multiplication by $M/p$. For $p\equiv3\bmod4$
+failure means that $P$ reduces to zero. For $p\equiv1\bmod4$ it
+means that $P$ reduces into one of two distinct eigenlines, since a scalar with square $-1$ would have determinant $-1$.
+The mean $\kappa$ of the basis indicator on $E(L)$ and the number
+$s$ of conditions are accordingly
+\[
+ \kappa=\prod_{p\equiv3(4)}(1-p^{-2})\prod_{p\equiv1(4)}(1-p^{-1})^2,
+ \qquad s=\#\{p\equiv3(4)\}+2\#\{p\equiv1(4)\},
+\]
+where the products and counts run over distinct primes dividing $M$.
+The sum of the absolute normalized Fourier coefficients of this
+indicator is exactly $2^s\kappa$. On a group of size $b$ the indicator
+of a nonzero element has constant coefficient $1-1/b$ and all other
+coefficients $-1/b$. Use $b=p^2$ for the zero-vector exclusion,
+and two independent coordinates with $b=p$ for the eigenlines.
+The Chinese remainder theorem multiplies these norms across primes.
+The character bound now gives
+\[
+             |N_t-\kappa(q+1)|\le 2\sqrt q\,\kappa(2^s-1).
+\]
+The identity fails the basis test, so $N_t$ counts only affine lifts.
+The Weil pairing of two basis elements has exact order $M$, and conversely
+its order is $M$ precisely when their determinant is a unit modulo $M$.
+
+For odd $n$ the order of $2$ modulo each $p\mid M$ is odd, so
+$p\equiv1,7\bmod8$. In the split case $p\ge41$, since $17$ has
+even order of $2$. In the inert case $p\ge7$.
+Thus $2^s\le M^{3/8}$ by $4^8<41^3$ and $2^8<7^3$.
+The displayed character estimate proves positivity for $n\ge9$.
+At $n=3,5,7$ the order $M$ is an inert prime and every lift works.
+
+For even $n$, the same inequality for each prime holds with possible
+exceptions $3,5,13,17,29,37$. Their combined loss is bounded by
+$2^{11}/(3\cdot5\cdot13\cdot17\cdot29\cdot37)^{3/8}<8$.
+Hence $2^s<8M^{3/8}$ and the estimate gives positivity for $n\ge32$.
+Direct trial division gives $q+1>2\sqrt q(2^s-1)$ for all even
+$n$ from 6 through 30 except 8 and 12. At $n=12$ the primes
+are $3,5,7,13$, and the union bound for the six failure subgroups is
+$(q+1)(1/9+1/49+2/5+2/13)+12\sqrt q<q$.
+At $n=4$ every eligible trace has 16 bases for two choices of $h$
+and none for the third. At $n=8$ every eligible trace has between
+96 and 192 bases for $h=1$. The finite checks enumerate points and
+test the displayed eigenline conditions in the actual elliptic group.
+
+Finally $36871,46703$ are inert primes of $2^{1229}-1$.
+The other two known primes and all of the at most fourteen further
+primes exceed $2^{64}$ by Section~\ref{sec:1229-small-factor-floor}.
+Thus $s\le34$ and, with $D=(1-36871^{-2})(1-46703^{-2})$,
+\[
+                  D(1-32/2^{64})\le\kappa\le D .
+\]
+Substitution in the character estimate gives the stated interval.
+\end{proof}
+
+\paragraph{Explicit pairings and the order of the trace.}
+In degree 1229 every eligible $t$ has a lift with
+$x=t^{2^j}+t\omega$ for some $1\le j\le614$.
+Write $c_j=\operatorname{Tr}_{H/\mathbb F_2}(t\,t^{2^j})$ with
+cyclic indices. Solvability at this abscissa is equivalent to
+$c_{j-1}+c_{j+1}=1$. If no such $j$ exists the $c_j$ are constant.
+Then $t^2+t$ is orthogonal under the trace pairing to all conjugates
+of $t$. These conjugates span a subspace containing the trace-zero
+hyperplane because $2$ has order $1228$ modulo $1229$, so that hyperplane
+is an irreducible Frobenius module by the normal basis theorem, and
+it contains the nonzero $t^2+t$. Its orthogonal is $\mathbb F_2$,
+whereas $t^2+t$ is nonzero of trace zero in odd degree. This is a
+contradiction. Since $c_j=c_{-j}$ it suffices to test the stated
+half range. Take the first successful $j$. The verifier fixes the
+ordinate by the binary half trace and computes $e_M(P,\tau P)$
+with $n$ Miller doublings. Since $[2^n]P=P$, the normalized function
+for $2^n$ also serves $M$. For the degree-1229 taps $(2,6,15)$
+and $(32,338,1050)$, $j$ is respectively $16$ and $15$.
+Both resulting pairings pass the four known prime-index tests.
+The trace in the second example fails the $46703$ test.
+In degree nine the root of $X^9+X^4+X^2+X+1$ has order $73$.
+Exactly 496 of its 512 lifts give a primitive pairing. For $j=1$
+the pairing has mask $\mathtt{10d}$ in the power basis of this
+root and order $511$.
+
+The order difference in these examples matters for certification.
+A basis lift would prove that its trace $t$ is primitive if one also
+verified $e_M(P,\tau P)=t^u$ with $\gcd(u,M)=1$. The trace condition
+alone applies to every eligible $t$, including the imprimitive examples.
+The finite arithmetic and the complete small-field checks replay with
+\nolinkurl{scripts/check_1229_elliptic_primitive_lifts.py}.
+
+\paragraph{An obstruction on each individual sparse trace.}
+For odd $n$ let $P$ be any lift of any eligible $t$. Suppose two nonzero
+geometric elliptic endomorphisms satisfy $\lambda P=\mu\tau P$. Then
+\[
+            \operatorname{ord}(e_M(P,\tau P))\mid\operatorname{ord}(P),
+       \qquad \operatorname{ord}(P)\le(\deg\lambda+\deg\mu)^2 .
+\]
+Indeed $A/H$ is simple. Its Frobenius interchanges the two conjugate
+elliptic Tate modules and squares to the scalar $q$, so its polynomial
+is $(Z^2-q)^2$. As $q$ is nonsquare, this has no elliptic factor
+$Z^2-aZ+q$ over $\mathbb Q$. All geometric endomorphisms of $E$ are
+defined over $\mathbb F_4$, since its Frobenius $[2]$ is central.
+Over $L$ identify $A$ with $E\times E$ using the twisting isomorphism
+on the second factor, taking each rational point to $(P,\tau P)$.
+Let $D$ be the pullback of $O$ by $(U,V)\mapsto\lambda U-\mu V$.
+A common component with its conjugate $D^\sigma$ would make the
+reduced identity component of their subgroup intersection
+an elliptic subvariety defined over $H$.
+
+Both divisors have self-intersection zero, by pulling back distinct
+point translates. Each meets the product polarization $\Theta$
+in $\deg\lambda+\deg\mu$ and $\Theta^2=2$. The Hodge index inequality
+$(D+D^\sigma)^2\Theta^2\le((D+D^\sigma)\cdot\Theta)^2$ bounds
+$D\cdot D^\sigma$ by $(\deg\lambda+\deg\mu)^2$. All multiples of
+$(P,\tau P)$ are rational points of this intersection, which proves
+the claim. More generally, if $\lambda P-\mu\tau P$ has known
+order $h$, apply the claim to $[h]P$ to obtain
+$\operatorname{ord}(P)\le h(\deg\lambda+\deg\mu)^2$.
+In degree 1229 a lift giving a primitive pairing under the
+untranslated constraint requires $\deg\lambda+\deg\mu\ge
+\sqrt{2^{1229}-1}>2^{614}$.
+
+In fact two degree-one maps are impossible on any nonzero lift for
+odd $n$. Every elliptic automorphism has the form
+$g(x,y)=(rx+s,y+rs^2x+v)$ with $r,s,v\in\mathbb F_4$, $r^3=1$
+and $v^2+v=s^3$, by substitution in the Weierstrass change of variables.
+Conjugation by $\tau$ squares these coefficients.
+The composite $h=g^\sigma g$ adds $a=r^2s+s^2$ to $x$.
+If $a=0$ then $s=0$ or $s=r^2$; the ordinate constant
+$v^2+v+r^2s^2$ vanishes in both cases and $h=1$.
+If $a\ne0$ then $h^2=-1$, since applying a translation of the
+abscissa by $a$ twice adds $a^3=1$ to the ordinate.
+Now $\tau P=gP$ implies $hP=-P$, forcing $[2]P=O$ in both cases.
+The group $E(L)$ has odd order.

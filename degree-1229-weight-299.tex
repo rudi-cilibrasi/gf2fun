@@ -1,0 +1,121 @@
+\clearpage
+\section{Primitive polynomials with at most 299 terms in degree 1229}
+\label{sec:weight-299}
+
+\begin{theorem}
+More than $2^{648}$ primitive binary polynomials of degree 1229 have
+at most 299 terms. More than $2^{647}$ of them have no terms in
+positions 1 through 520. The same count holds at the opposite end.
+More generally, for every monic, constant-one binary template of this
+degree, more than $2^{648}$ primitive polynomials agree with at least
+one end of the template in 520 interior positions and differ in at
+most 298 coefficients overall. The distance bound is 297 for a template
+of even weight.
+\end{theorem}
+
+\begin{proof}
+Use the field character estimates and polynomial divisor sieve of
+Sections~\ref{sec:1229-signed-weight} and~\ref{sec:joint-301}.
+Put $n=1229$, $G=2^n-1$, $d=520$, $t=20$, and $s=90$.
+On the coset with the first $d$ interior coefficients zero, write $I$ for
+the weight of the next $d$ coefficients. Of the remaining 188 bits, let
+$J$ count the first and last ten, and let $Y$ count the central 168.
+If $g_j$ are the thirteen nonnegative integer frequencies recorded in
+\nolinkurl{scripts/check_1229_weight_299.py}, write
+\[
+ A_i=\sum_j g_j K_j(i;d),\qquad
+ m=\sum_j\binom dj g_j^2,\qquad W_i=A_i^2/m.
+\]
+Set $W=0$ outside the coset. On the middle coefficient cube $W$ has mean
+one and Walsh coefficients $u_k=U_k/m$ at frequency weight $k$, with
+$U_k$ the overlap from Section~\ref{sec:1229-signed-weight}.
+The $u_k$ are nonnegative and vanish for $k>24$.
+The peak $P=(\sum_j\binom djg_j)^2/m$ is also the absolute Fourier mass.
+Normalize all field sums by $G/2^d$.
+
+First sum $W(301-2-I-J-s)$ over the whole multiplicative group.
+Put $a=301-2-s-(d+t)/2$. Its principal contribution is $a+du_1/2$.
+The middle portion $W(a+d/2-I)$ has Walsh coefficient
+\[
+ b_k=a u_k+\tfrac12\big(k u_{k-1}+(d-k)u_{k+1}\big).
+\]
+Indeed $d/2-I$ is half the sum of the $d$ coordinate signs. Multiplying
+by a sign shifts the Walsh frequency by its coordinate. Extension by zero
+from the square-zero coset preserves absolute Fourier mass. Hence the
+error for the whole field, including the twenty other signed bits, is at most
+\[
+ E=\frac{2^d(1+\lfloor\sqrt G\rfloor)}{G}
+ \left(2d\sum_{k=0}^{25}\binom dk|b_k|
+  +P\sum_{i=1}^{10}(2d+i)2^{(i-1)/2}\right).
+\]
+Here each of the two signs at depth $i$ has scalar coefficient $1/2$.
+The sign bounds at the two ends are those of
+Section~\ref{sec:1229-signed-weight}.
+
+To remove failed subgroups, put $c=301-2-s$ and take a second real
+radial function $V_i=\sum_{k=0}^{20} v_kK_k(i;d)$ on the same coset,
+zero elsewhere. The verifier records each $v_k$ as a dyadic rational.
+There are at most eighteen prime-index subgroups, with index reciprocals
+summing to less than $1/20000$ by Section~\ref{sec:1229-fourteen}.
+At a field element in $h\ge1$ failed subgroups, subtracting the simplified
+score costs at most $cW$. For $1\le h\le18$ the pointwise inequality
+\[
+ W\le h V+(W-V)_+ +17(-V)_+
+\]
+holds by considering the sign of $V$. At $h=0$ the two correction terms
+are nonnegative. Thus we may sum $V$ once on each subgroup and charge
+the correction over all polynomials. Each monic degree-$n$ polynomial
+is the Frobenius product of at most $n$ elements, since every such element
+is one of its roots. There are $2^{n-1-2d}\binom di$ supports with the
+prescribed zeros and middle weight $i$. Writing
+$D_i=(W_i-V_i)_++17(-V_i)_+$, the normalized loss is at most
+\[
+ B=c\left(\frac{v_0}{20000}
+ +18\frac{2^d(1+\lfloor\sqrt G\rfloor)}{G}\,(2d)
+       \sum_k\binom dk |v_k|
+ +\frac{n2^{n-1}}{G}\sum_i 2^{-d}\binom di D_i\right).
+\]
+The first term uses $v_0>0$. The second is the subgroup character estimate
+on the prescribed coset. The last term checks the error of the radial
+approximation pointwise, including any negative values.
+
+Finally the true signed score on primitive roots is at least the
+simplified score there minus $W(Y-s)_+$ summed over primitive roots.
+Use the joint tail bound of Section~\ref{sec:joint-301} at level 226.
+Here the largest recurrence degree is 453. Group its possible values
+above ten in intervals of length two, using the maximum coefficient and
+the upper endpoint of each interval in both support counts. The same
+proof gives the normalized loss $T$. The integer verifier gives
+\[
+ a+du_1/2>4.31481,\qquad E<0.58994,\qquad
+ B<0.31810,\qquad T<3.33191 .
+\]
+Together the exact bounds give a normalized true score above $0.074884$.
+For the ordinary count use the cap from Section~\ref{sec:capped-303}
+with the unnormalized weight $A_i^2$ and cap $\lfloor mP/2^{29}\rfloor$.
+The verifier enumerates all middle weights and both free-block parities,
+subtracts the total excess above the cap, and obtains more than
+$2^{647}$ primitive polynomials at this end. A positive score requires
+weight below 301, and every such irreducible has odd weight since it
+does not vanish at one. Taking reciprocals gives the other end. At most
+$2^{188}$ supports can satisfy both sets of zero conditions. Subtracting
+this overlap from twice the computed one-end bound gives more than $2^{648}$.
+For a general template, fix the low coefficients to its values and measure
+$I$, $J$ and $Y$ on the coefficient differences. On this coset the raw
+middle difference word is an invertible affine transform of the
+square-zero subgroup coordinate, as in Theorem~\ref{thm:weight-entropy-rate}.
+The transform permutes the Walsh frequencies and multiplies them by signs,
+so it preserves the exact norm of the combined signed middle function and
+that of $V$. Translations of the outer signed bits and of the central
+sieve words likewise preserve all the absolute bounds used above.
+The pointwise correction uses the same binomial count of each difference
+weight. The cap calculation bounds both parities. Positive true score
+requires $2+I+J+Y<301$, giving distance at most 298. A primitive polynomial
+of this degree has odd weight, so the distance is odd when the template
+has even weight. Reciprocating also the template gives the opposite
+prescribed end with the same overlap bound.
+The Lean kernel separately checks the four outward error bounds and the
+capped count in \nolinkurl{GF2Sparse/SignedWeight1229.lean}. Its score
+lower bound $0.074$ alone gives more than $9\cdot 2^{644}$ for either
+prescribed end before subtracting the overlap.
+\end{proof}

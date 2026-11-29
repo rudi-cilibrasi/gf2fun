@@ -1,0 +1,176 @@
+{
+  "82939": {
+    "taps": [
+      14,
+      21,
+      26
+    ],
+    "small_prime_factors": [
+      867140681119,
+      1018662740943783967
+    ],
+    "cofactor_decimal_digits": 24938,
+    "primepages_id": 132049,
+    "certificate_id": "1100000000213099295",
+    "certificate_sha256": "ea878a3952cf6c2016183727dc68334200b8faacd02c7328aa69cf6af0a3c5f2",
+    "certificate_steps": 1895,
+    "terminal_prime": 3227244327071,
+    "locally_replayed_suffix": 96,
+    "projection_weights": [
+      [
+        41336,
+        41441,
+        41397
+      ],
+      [
+        41250,
+        41641,
+        41445
+      ],
+      [
+        41345,
+        41710,
+        41785
+      ]
+    ],
+    "affine_span_weights": [
+      [
+        41287,
+        41376,
+        41649
+      ],
+      [
+        41518,
+        41345,
+        41413
+      ],
+      [
+        41275,
+        41830,
+        41649
+      ]
+    ],
+    "projection_sha256": [
+      "9289bf25133134f51553bfddc00e97af49e1f59afd6978d9574d22735e2ef710",
+      "cbc6fce3d1b6e4eef5e75f78e24eab08fdf8174be4201a0b08f0995b93230fa9",
+      "f86735567b11aa43981f0c3f42dfe94f18d0573e4e6bb1f21c4bc48241fb574b"
+    ],
+    "primitive_affine_space": {
+      "dimension": 49,
+      "cutoff": 400,
+      "odds_bound_denominator": 860000000000
+    }
+  },
+  "86371": {
+    "taps": [
+      29,
+      51,
+      56
+    ],
+    "small_prime_factors": [
+      41681512921035887
+    ],
+    "cofactor_decimal_digits": 25984,
+    "primepages_id": 134046,
+    "certificate_id": "1100000000013774407",
+    "certificate_sha256": "37446b205fec7608b8da079fed27630741a75aa1b0f9dc47d694aa77af9b73ed",
+    "certificate_steps": 928,
+    "terminal_prime": 79084434067,
+    "locally_replayed_suffix": 96,
+    "projection_weights": [
+      [
+        43153,
+        43174,
+        43193
+      ],
+      [
+        43122,
+        42891,
+        43149
+      ]
+    ],
+    "affine_span_weights": [
+      [
+        43366,
+        43297,
+        42969
+      ],
+      [
+        43094,
+        43104,
+        43304
+      ]
+    ],
+    "projection_sha256": [
+      "5b21725e4bade6407445c6f9c749ddde2628e47ebaa93e1b1988300da274e362",
+      "f1509f6c2fdd99059e1efc719f8ea2676b2795a1f6758abd4caef203e826cfd3"
+    ],
+    "primitive_affine_space": {
+      "dimension": 64,
+      "cutoff": 320,
+      "odds_bound_denominator": 41680000000000000
+    }
+  },
+  "87691": {
+    "taps": [
+      2,
+      27,
+      43
+    ],
+    "small_prime_factors": [
+      500982892169,
+      1610747697738457
+    ],
+    "cofactor_decimal_digits": 26371,
+    "primepages_id": 134494,
+    "certificate_id": "1100000000014330195",
+    "certificate_sha256": "d6262dbf46a8d11c5b1b1535c10f90c5698a1e138258dff128d7f84612478806",
+    "certificate_steps": 1351,
+    "terminal_prime": 1111103227319,
+    "locally_replayed_suffix": 96,
+    "projection_weights": [
+      [
+        43780,
+        43855,
+        43903
+      ],
+      [
+        43838,
+        43536,
+        44184
+      ],
+      [
+        43758,
+        44055,
+        43933
+      ]
+    ],
+    "affine_span_weights": [
+      [
+        43520,
+        43708,
+        43928
+      ],
+      [
+        43854,
+        43888,
+        43880
+      ],
+      [
+        44104,
+        43881,
+        43757
+      ]
+    ],
+    "projection_sha256": [
+      "2f5acd7c99d4f71fcc863c4106b07690e05374769203910ff6bea1db5ee63eeb",
+      "030f4c4628dd4dd74e8dd6eb0ff57727cfec253539a1350cbabf20b1a35f83db",
+      "991196ba16ead46d637381555e9bc614522b1534bf31b6ea5527c32612951e02"
+    ],
+    "primitive_affine_space": {
+      "dimension": 48,
+      "cutoff": 360,
+      "odds_bound_denominator": 499000000000
+    }
+  }
+}

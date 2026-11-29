@@ -1,0 +1,62 @@
+\section{Every degree-1229 pentanomial root in a certified generator field}
+\label{sec:1229-common-roots}
+Fix the primitive element $g$ and the $q=1024$ field model of
+Section~\ref{sec:1229-q1024-primitivity}. Every root $r$ of a binary
+irreducible degree-1229 pentanomial has a unique expression $F(g)$
+with $\deg F<1229$. Over all $785\,535\,014$ such roots, the least
+possible degree of $F$ is 1194 and the least possible weight of $F$ is
+510. Each minimum is attained at a unique field element. The interior
+exponents of their respective minimal polynomials are $(631,769,1007)$
+and $(508,602,843)$. The actual polynomials $F$, as binary coefficient
+masks, are in \path{data/degree-1229-common-root-coordinates.json}.
+These are bounds on the expression of a pentanomial root in the specified
+generator. Its multiplicative order requires further information.
+
+\paragraph{Transport and completeness.}
+Let $z$ have order 2459 and write $a_i=z^i+z^{-i}$, $a=a_1$.
+The signed powers of two cover every nonzero residue modulo 2459,
+so the 1229 conjugates of $a$ are exactly $a_i$ for
+$1\le i\le1229$. They sum to one. Each has binary trace one and
+$a_i a_j=a_{i+j}+a_{i-j}$, with $a_0=0$. Taking traces proves that
+these conjugates form a self-dual normal basis.
+
+For each of the 319,583 reciprocal pairs take $x=X$ in the field of
+its canonical support polynomial. Construct a Gauss period $a_f$ there
+by the norm-one torus projection of \path{scripts/period_coordinate.py}.
+For each $v=x,x^{-1}$ compute the 1229 bits
+$\operatorname{Tr}(v a_f^{2^j})$. The field isomorphism mapping $a_f$
+to the recorded period $a$ of the generator field carries $v$ to the
+element with these same normal coordinates. In that field the verifier
+checks the pentanomial equation and that the two elements multiply to
+one. Iterating all 1229 squares of each orientation covers every root.
+In the normal basis the smallest support size is 532, attained on the
+two orbits with interior exponents $(59,450,663)$ and $(192,338,562)$.
+Frobenius rotates the normal coordinates, so this last statistic is
+constant on each orbit.
+
+The checker \path{scripts/check_1229_common_roots.py} and its NTL backend
+regenerate the coordinates or verify an existing archive. Each record
+has 160 little-endian bytes per orientation, ordered by the support table,
+with the direct orientation first. The archive has 102,266,560 bytes;
+the certificate gives its SHA-256 digest, each extremal support and the
+Frobenius shift attaining each power-basis minimum.
+
+\paragraph{Two targeted order equations.}
+Write $K$ for the product of the four known prime divisors and
+$C=(2^{1229}-1)/K$. For each of the fixed embeddings of the roots with
+taps $(2,6,15)$ and $(27,50,77)$ in
+\path{data/degree-1229-frobenius-models.json}, let $s=r^K$ and $h=g^K$.
+Neither $h^e=s$ nor $s^e=h$ holds for any integer $|e|\le2^{58}$.
+Here $h$ generates the order-$C$ subgroup. A solution of the second
+equation would certify full order of $r$ because $r$ passes all four
+known prime-index tests. A solution of the first equation would give
+$\operatorname{ord}(s)=C/\gcd(C,e)$.
+
+For either equation $v^e=w$, compare $v^i$ with
+$wv^{2^{58}}(v^{-2^{29}})^j$ using $0\le i<2^{29}$ and
+$0\le j<2^{30}$. This covers the half-open centered interval, and a
+separate powering tests its positive endpoint. The trace fingerprints and
+Bloom filter of Section~\ref{sec:1229-direct-order-interval} preserve every genuine
+collision. Full field multiplication tests every matching fingerprint.
+The driver \path{scripts/check_1229_generator_interval.py} includes planted
+positive and negative solutions and both endpoints of a smaller interval.

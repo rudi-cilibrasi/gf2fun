@@ -1,0 +1,52 @@
+\paragraph{Prescribing an actual quadratic factor.}
+\label{sec:q256-elliptic-incidences}
+In the setting of the preceding section, write $k=\mathbb F_{2^{24}}$,
+$q=256$, and $S=(1,\omega)$ on $E:y^2+y=x^3$.
+Of the nineteen degree-48 inputs in the Seroussi orbit still requiring
+a complete reduction, nine occur on the compact side of an explicit
+elliptic correspondence with completely split source over $k$.
+They occur at binary Frobenius indices
+\[
+                 322,614,665,935,946,948,1056,1104,1111 .
+\]
+For each there are two certified projectivities. The residual degree
+over $k$ is nineteen in these pencils.
+
+Let $z$ be a root of the relative quadratic, $\gamma=z^{2^{40}}$ and
+$\beta=R(z)$. A bar denotes the $2^{24}$-power conjugation.
+Choose $P=(X,Y)$ on $E$ with $\bar P=-P$, so $X\in k$ and
+$\bar Y=Y+1$. For a finite point with this conjugation condition
+the criterion is $\operatorname{Tr}_{k/\mathbb F_2}(X^3)=1$.
+Set $A=y(P+S)$, $B=Y^{256}$. A projectivity $M$ over $k$ carrying
+$\gamma$ to $A$ and $\beta$ to $B$ exists when the two conjugate
+quadruples of distinct coordinates have the same cross ratio.
+To find $P$, put
+\[
+ h=(X+1)^{-1},\quad j=(X^2+X+1)/(X+1),\quad
+ d=h^3+jh+h,\quad e=j(j^2+h^2+1),\quad
+ C=1+\sum_{i=0}^7X^{3\cdot2^i}.
+\]
+The slopes of the lines from $P$ to $S$ and $-S$ sum to $h$ and
+multiply to $j$. For either slope $\lambda$ the translated ordinate
+is $Y+1+\lambda^3+\lambda$. Also $Y^{256}+Y=C+1$.
+Consequently the cross ratio of the output coordinates is
+\[
+ \frac{(A+B)(\bar A+\bar B)}
+      {(A+\bar A)(B+\bar B)}
+             =\frac{C^2+dC+e}{1+d}.
+\]
+Equating this to the cross ratio for $\gamma,\beta$, clearing
+denominators, testing roots in $k$ and lifting the points gives the
+archived pencils.
+
+For each matrix the verifier reconstructs $z$ from its binary mask
+and finds the input in the specified orbit of the actual sparse root.
+It checks $M(\gamma)=y(P+S)$ and $M(\beta)=Y^{256}$ in the relative
+quadratic field, the entire split source, the simple compact quadratic
+and the norm identity in $\mathbb F_{2^{1229}}$.
+In the notation of the preceding section the homogeneous compact
+arguments are $M^{(q)}(T)$ and $M(R(T))$. Since $S$ is $q$-rational,
+the source pair corresponds to translating the $q$-power of $P$ by $S$.
+The records and verifier are
+\nolinkurl{data/degree-1229-elliptic-incidences.json} and
+\nolinkurl{scripts/check_1229_elliptic_incidence.py}.

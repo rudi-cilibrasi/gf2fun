@@ -1,0 +1,151 @@
+\clearpage
+\section{Quadratic primitive-factor degrees at every Mersenne exponent}
+\label{sec:mersenne-uniform-trace-planes}
+\begin{theorem}
+For every sufficiently large $k$, put $N=2^k-1$. There are
+$\gg\sqrt k/(\log\log k)^2$ distinct squarefree pentanomials of
+degree $N$, each with a primitive factor of degree $D\gg k^2$.
+The factor degrees supplied by different members are distinct.
+If exponent gcd one is required, put
+$J=(1+\omega(k))^2\log^2(2+\omega(k))$.
+There are $\gg\sqrt{k/J}/(\log\log k)^2$ such pentanomials
+with distinct primitive-factor degrees $D\gg k^2/J$.
+In particular $D\gg k^2/(\log k)^2$ uniformly under this condition,
+and $D\gg_s k^2$ for $\omega(k)\le s$.
+\end{theorem}
+Section~\ref{sec:mersenne-trace-plane-factors} proved a lower bound for
+the largest factor degree with a primitive factor of that very degree
+on a density-one set of exponents. Here one selects a particular
+Frobenius component of the feedback; no assertion about larger
+components is needed.
+
+\begin{proof}
+Use $J=1$ for the unrestricted assertion. In the normalized case
+let $J$ temporarily denote the maximum Jacobsthal function on
+$\omega(k)$ arbitrary primes, plus one. The
+\href{https://doi.org/10.1515/dema-1978-0121}{bound of Iwaniec}
+gives $J\ll (1+\omega(k))^2\log^2(2+\omega(k))\ll(\log k)^2$;
+the last bound follows by comparing $k$ with $\omega(k)!$.
+Take three consecutive integers $d_0,d_0+1,d_0+2$ with $d_0$ odd
+such that each $m_d=2^d-1$ is comparable to $k/J$ and smaller
+than $k/(30J)$. This is possible by decreasing $d_0$ by at most
+a constant from $\log_2(k/(30J))$. The three exponents are pairwise
+coprime, as are the corresponding $m_d$. Select $d$ for which
+$m=m_d$ satisfies $g=\gcd(k,m)\le k^{1/3}$.
+
+\paragraph{Two primitive elements in the feedback equation.}
+In $\mathbb F_{m+1}$ choose $v\ne0,1$ primitive such that
+$w=v^3/(1+v)$ generates the subgroup of order $m/g$.
+Writing $\theta(j)=\varphi(j)/j$, the number of such $v$ is
+\[
+ (m-1)\theta(m)\theta(m/g)/g
+       +O\big(4^{\omega(m)}\sqrt{m+1}\big).
+\]
+Indeed, in the cyclic group the indicator of generators of its
+index-$g$ subgroup is
+$\sum_{b\mid m/g}\mu(b){\bf1}_{H_{gb}}$, where $H_i$ has index $i$.
+Its constant Fourier coefficient is $\theta(m/g)/g$ and its
+absolute Fourier mass is at most $2^{\omega(m/g)}$. Use the same
+expansion at $g=1$ for primitivity of $v$. A character pair contributes
+the Jacobi sum of $\chi\psi^3$ and $\bar\psi$ at $v,1+v$.
+Both are trivial only when $\chi=\psi=1$; the other sums have
+absolute value at most $\sqrt{m+1}$.
+Since $4^{\omega(m)}=m^{o(1)}$, $m\gg k/(\log k)^2$ and
+$g\le k^{1/3}$, the main term dominates.
+Each such $w$ has exactly $\varphi(m)/\varphi(m/g)$ primitive
+preimages $\zeta$ under the $k$-th power map, by cyclicity.
+This gives $\gg m\theta(m)^2\gg m/(\log\log m)^2$ ordered pairs.
+
+For each pair, $v=\zeta^{h_0}$ with $\gcd(h_0,m)=1$.
+Pick an integer $k/4<h<k/3$ congruent to $h_0$ modulo $m$,
+and set $u=k-3h$, so $0<u<h$. In the normalized case choose
+$h$ coprime to $k$. There are at least $J$ consecutive available
+lifts. Primes common to $m,k$ already miss every lift. Each other
+prime divisor of $k$ forbids one residue for the lift index, and
+the Chinese remainder theorem translates these forbidden residues
+to zero simultaneously. The definition of $J$ now applies.
+Choose just one lift per class throughout. Our equation gives
+\[
+                  1+\zeta^u+\zeta^{u+h}=0.
+\]
+For a fixed $h$, the nonzero roots of this trinomial in
+$\mathbb F_{m+1}$ form a set with distinct ordered quotients of
+distinct members. If $x$ and $tx$ are roots and $t\ne1$, subtraction
+gives $x^h=(t^u+1)/(t^{u+h}+1)$. The denominator cannot vanish
+since this would force $t^u=t^{u+h}=1$, contrary to $\gcd(h,m)=1$.
+Thus $t$ determines $x$. At most $1+\sqrt m$ roots occur at this $h$,
+and $v$ is determined by $\zeta$. The pair count yields the asserted
+number of distinct $h$.
+
+\paragraph{The prescribed primitive factor.}
+Write $\sigma(x)=x^2$, $Q=2^h$ and
+\[
+ A=1+Z^h+Z^{2h},\qquad B=1+Z^u+Z^{u+h},\qquad
+ P=AB=1+Z^u+Z^h+Z^{2h}+Z^k .
+\]
+Dividing $P(\sigma)x$ by $x$ gives the pentanomial
+\[
+       F=X^N+X^{2^{2h}-1}+X^{2^h-1}+X^{2^u-1}+1 .
+\]
+It satisfies $F+XF'=1$ and its exponent gcd is $2^{\gcd(h,k)}-1$.
+Its distinct interior tap indices, in increasing order, are $u,h,2h$.
+
+The minimal polynomial $p$ of $\zeta$ divides $B$ and has period $m$.
+In $\mathbb F_{2^m}$, the Frobenius subspace $W=\ker p(\sigma)$
+has $2^d=m+1$ elements, and every nonzero $y\in W$ has binary
+degree $m$. Indeed a normal basis identifies $W$ with the simple
+$\mathbb F_2[Z]$-module $\mathbb F_2[Z]/p$; its nonzero vectors
+have annihilator $p$. The trace-zero plane
+$V=\ker A(\sigma)$ in $\mathbb F_{Q^3}$ has dimension two over
+$\mathbb F_Q$. Both spaces are killed by $P(\sigma)$. They intersect
+trivially because $m\nmid3h$ for large $k$, as $\gcd(m,h)=1$.
+
+Put $D=\operatorname{lcm}(3h,m)=3hm/\gcd(3,m)\asymp k^2/J$
+and fix $b\in V\setminus\{0\}$. In each $y+V$, $y\in W\setminus\{0\}$,
+at least $Q-1$ of the $Q$ lines $t+b\mathbb F_Q$ have
+$t/b$ generating $\mathbb F_{2^D}$ over $\mathbb F_Q$.
+Indeed each maximal proper intermediate field has binary degree
+$D/\ell$ for a prime $\ell\mid D/h$. If $3h\mid D/\ell$,
+that field contains $b,V$ but misses $y$, by the definition of
+the least common multiple. The sole other possible prime is three.
+Its subfield intersects $\mathbb F_{Q^3}$ in $\mathbb F_Q$, so
+it meets $(y+V)/b$ in at most one $\mathbb F_Q$-line.
+On each generating line, every multiplicative subgroup of index $s$
+therefore has $Q/s+O((D/h)\sqrt Q)$ members by
+\href{https://web.math.princeton.edu/~nmk/old/estcharsums.pdf}
+{Katz's line estimate, Theorem~1}. With $\omega(2^D-1)\le D\ll k^2$
+and $h>k/4$, the sieve of
+\href{https://www.shoup.net/papers/primroots.pdf}{Shoup,
+Proposition~1} gives $\gg Q/(1+\log D)^2$ primitive members per
+line, as in Section~\ref{sec:mersenne-trace-plane-factors}.
+Each nonzero member is a root of $F$. In particular each of the
+asserted polynomials has $\gg m2^{2h}/(1+\log k)^2$ primitive
+roots of binary degree $D$. Different $h$ give different $D$.
+\end{proof}
+
+\paragraph{An explicit factor degree exceeding $2^{101}$ at $N=2^{1229}-1$.}
+Take $h=404$, $u=17$, $d=91$, $m=2^{91}-1$.
+The trinomial $Z^{421}+Z^{17}+1$ has a primitive degree-91
+factor with hexadecimal coefficient mask
+\texttt{a42b15d85d8f3e69aec7669}. Here $\gcd(3h,m)=1$.
+The normalized $F$ above consequently has more than $2^{896}$ roots
+of exact order $2^D-1$, with
+\[
+                  D=1212(2^{91}-1)
+                   =3\,000\,766\,655\,227\,761\,786\,355\,477\,117\,764 .
+\]
+For the finite estimate put $Y=20000$. Direct enumeration of
+primes at most $Y$ dividing $2^D-1$ gives reciprocal sum below
+$0.760219$. The primes above $Y$ of binary order $s\mid D$ have
+reciprocal sum at most
+$\min(s/(14Y),(1+\lfloor\log_2s\rfloor)/s)$.
+Their product divides $2^s-1$, each exceeds $2^{14}$, and they
+are distinct positive multiples of $s$ plus one; summing the
+harmonic series by dyadic blocks gives the second bound.
+The sum of these bounds over the divisors of $D$ is below $0.051228$.
+On each generating line a union bound now gives primitive fraction at
+least $1-0.760219-0.051228-D(D/h)2^{-h/2}>0.185$.
+Multiply by $m(Q-1)Q$ to obtain the stated count. The elementary
+certificate, including the complete degree-91 order test and the
+rational sieve estimates, replays with
+\nolinkurl{python scripts/check_mersenne_uniform_trace_planes.py}.

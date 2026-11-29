@@ -1,0 +1,28 @@
+{
+  "modulus": "2^1229-1",
+  "encoding": "ASCII decimal keys followed by the canonical nonnegative exponent, one space between integers, LF after each row; numeric lexicographic order of keys.",
+  "keys": {
+    "individual": "binary polynomial mask",
+    "pairs": "two binary factor masks in increasing order",
+    "seroussi-multipliers": "prescribed pole mask",
+    "seroussi-ratios": "first and second pole masks in archived parent order; exponent is log(U2/U1)"
+  },
+  "tables": {
+    "individual": {
+      "rows": 178163,
+      "sha256": "11e47b09503a9d097b0a9a298ab5f61d8fe747e03d82eb8cfef8d3e846012fd2"
+    },
+    "pairs": {
+      "rows": 5716,
+      "sha256": "0c4ec1d80f078a567bcad2c494d0a6121e752a166b7cc5667ad155c7ce2f181a"
+    },
+    "seroussi-multipliers": {
+      "rows": 214,
+      "sha256": "3cf7428847560d3da194f0af82e395b6bcf7538bbb4b1bd5c1d014c75be3749e"
+    },
+    "seroussi-ratios": {
+      "rows": 5,
+      "sha256": "a58ad979722d5059f0965cdbc0f16294820592bedfcac3ecd55f7b9828bee6e2"
+    }
+  }
+}

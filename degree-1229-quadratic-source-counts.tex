@@ -1,0 +1,240 @@
+\section{Counting irreducible quadratic fibres before a descent}
+\label{sec:1229-quadratic-source-counts}
+Let $q$ be a power of two, $K=\mathbb F_{q^t}$, and let $A,B$
+be relatively prime homogeneous quadratic forms in two variables over
+$K$ defining a separable degree-two map on the projective line.
+Let $m$ count the irreducible members over $K$ among the $q+1$ forms
+$sA+B$ for $s\in\mathbb P^1(\mathbb F_q)$, with $A$ the member at
+infinity. There is just one branch value $\beta\in\mathbb P^1(K)$.
+Put $d=[\mathbb F_q(\beta):\mathbb F_q]$, with $d=1$ at infinity.
+The following bounds apply to individual pencils.
+\begin{itemize}
+\item If $d=1$, the only possibilities are $m=0,q/2,q$.
+\item If $d>1$, then either the trace of the residue below vanishes
+and $m\in\{0,q+1\}$, or
+\[
+                |2m-(q+1)|\le 2(d-1)\sqrt q .
+\]
+The residue trace is nonzero whenever $d=t$.
+\end{itemize}
+In particular, over $\mathbb F_{2^{20}}$ with $q=1024$ the possible
+counts belong to
+\[
+           \{0,1024\}\ \cup\ \{481,482,\ldots,544\}.
+\]
+Over $\mathbb F_{2^{100}}$ with the same $q$, every pencil with a
+branch value of degree ten has at least $225$ irreducible quadratic
+members.
+
+\begin{proof}
+The branch member is the unique one for which the mixed coefficient
+of the binary quadratic form vanishes. A change of parameter over
+$\mathbb F_q$ lets us assume it is finite. Write
+$sA+B=(s+\beta)A+D$, where the mixed coefficient of $D$ is zero.
+Set $l=1/(s+\beta)$ and write the affine polynomial $A+lD$ as
+$a_2Z^2+a_1Z+a_0$. The coefficient $a_1\ne0$ is constant.
+The two points of this fibre are rational over $K$ exactly when
+$\operatorname{Tr}_{K/\mathbb F_2}(a_0a_2/a_1^2)=0$.
+The rule also covers a point at infinity by homogenization.
+The argument of the trace is $c_0+c_1l+c_2l^2$, which has the
+same absolute trace as $c_0+b l$, with $b=c_1+\sqrt{c_2}$.
+Here $b\ne0$: otherwise the quadratic function-field extension
+would split geometrically after subtracting an Artin--Schreier
+term and a constant, contradicting the degree-two hypothesis.
+
+Trace $c_0+b/(s+\beta)$ down to $\mathbb F_q$, fixing the
+parameter $s$. Its possible poles are the $d$ conjugates of $\beta$
+and its residue at $\beta$ is
+$b'=\operatorname{Tr}_{K/\mathbb F_{q^d}}(b)$.
+When $b'=0$ the rational function is constant and all unramified
+rational parameters give the same splitting decision. For $d=t$
+the residue $b'=b$ is nonzero. When $d=1$ and $b'\ne0$, the $q$
+unramified parameters run through all values of a nonconstant affine
+function of $l\in\mathbb F_q$. Exactly $q/2$ give trace one.
+The remaining fibre has a repeated rational point.
+
+When $d>1$ and $b'\ne0$, none of the $d$ simple poles is rational.
+The smooth Artin--Schreier curve over $\mathbb F_q$ with right side
+equal to the traced function has $2(q+1-m)$ rational points. Each
+simple pole has different exponent two. Riemann--Hurwitz gives
+genus $d-1$, and the Hasse--Weil bound proves the claim.
+For the point-counting formula see
+\href{https://doi.org/10.1112/S1461157000000681}{Lauder and Wan,
+\emph{Computing zeta functions of Artin--Schreier curves over finite fields}},
+Section~2.
+\end{proof}
+
+\paragraph{Selecting a split source.}
+In the degree-$300$ calculation of Section~\ref{sec:1229-cubic-pencil-descent},
+impose $B(W)=(W+p)^2$. In the coordinate $z=1/(W+p)$ write
+\[
+              A(W)/B(W)=\alpha z^2+\eta z+\gamma,\qquad
+              \delta=\alpha/\eta^2 .
+\]
+For $\alpha\eta\ne0$, all $q+1$ members split over $K$ precisely when
+\[
+   \operatorname{Tr}_{K/\mathbb F_q}(\delta)=0,\qquad
+   \operatorname{Tr}_{K/\mathbb F_2}(\delta\gamma)=0.
+\]
+Indeed the finite parameter $s$ gives trace
+$\operatorname{Tr}_{K/\mathbb F_2}(\delta(\gamma+s))$, and the
+member at infinity is a square. These two exact tests can be applied
+before factoring the compact cofactor.
+
+For the specific degree-$300$ Seroussi factor $P$ in
+Section~\ref{sec:1229-cubic-pencil-descent}, one such square denominator
+gives $2049$ distinct binary degree-$100$ source factors. The compact
+cofactor over $K$ has four linear factors, one quadratic and one cubic.
+The binary degree-$200$ quadratic norm halves on line $407$.
+Writing $P'$ for the binary norm of the remaining cubic gives
+\[
+     (P(g)P'(g))^{q^2}
+       =(g^3+g)^{100q^2}\prod_{D\in\mathcal D} D(g)^{e_D},
+       \qquad |\mathcal D|=3082 .
+\]
+Every $D$ has binary degree $100$. The two trace tests, source
+factorizations, signed incidence of $P$, and both full field products
+are checked by \path{scripts/check_1229_split_cubic_sources.py}.
+The coefficients and halving index are recorded in
+\path{data/degree-1229-split-cubic-sources.json}.
+
+A second split-source pencil eliminates $P$ completely using only
+$5139$ binary degree-$100$ irreducibles, compared with $514532$ in
+Section~\ref{sec:1229-seroussi-cubic-halves}. Its compact cofactor
+has three linear and three quadratic factors over $K$. The quadratic
+norms halve on lines $2,77,103$ in increasing binary mask order.
+All signed exponents in the resulting $q^2$-power equation are
+divisible by $q$. Removing this common Frobenius gives
+\[
+ P(g)^q=(g^3+g)^{-100q}\prod_{D\in\mathcal E}D(g)^{w_D},
+ \qquad |\mathcal E|=5139,\qquad
+ \begin{array}{r|rrrrr}
+ w_D&1&2&-1&q&-q\\\hline
+ \#D&2048&1&3075&12&3 .
+ \end{array}
+\]
+The $5139$ values have no entry in the fixed numerical catalogue.
+The known multiplier has a unit projected logarithm and passes the
+four complementary order tests, so it is primitive. The stored
+pencil determines the entire product in the original binary field.
+
+\paragraph{An exhaustive comparison for the direct quintic equation.}
+For each of the $343$ cubic labels in the direct equation of
+Section~\ref{sec:1229-quintic-terminal-factors}, take its canonical
+relative cubic and enumerate the projective plane of Hermitian
+matrices annihilating it. Keep the rank-two matrices whose remaining
+compact factors have relative degree at most two. The $2618$ eligible
+matrices have from $481$ to $544$ irreducible quadratic source
+members. Both endpoints occur. Choosing a matrix with the smallest
+source count for each cubic gives $168603$ such occurrences, the
+minimum sum over these choices.
+
+Substitution gives a signed $q^2$-power equation with $222616$ distinct
+binary factors. The base table supplies $52434$ logarithms, and the
+quadratic catalogues supply seven more, all with full-order field
+values. This leaves $170175$ unknown binary degree-$40$ logarithms.
+The number of source occurrences is measured before taking coefficient
+norms, merging equal factors, and incorporating compact cofactors.
+The option \texttt{--short-source} in the frontier verifier rebuilds
+the $343$ signed substitutions and the product in the original field.
+The independent recount is in
+\path{scripts/check_1229_quadratic_source_counts.py}.
+
+\paragraph{The minimum after binary norms and cancellation.}
+For the fixed starting equation on $343$ cubics, the smallest
+number of unknown factors among all simultaneous choices of one
+eligible pencil per cubic is $170168$. This count uses the given
+base table and the terminal logarithm catalogues. The signed product
+attaining it has $222609$ distinct factors. Of these $52433$ belong
+to the base and eight further factors have individually verified
+primitive values. The quartic-free starting equation is fixed in
+this minimum.
+
+To compute the minimum, take the binary coefficient norms of every
+irreducible quadratic source and compact factor in each of the $2618$
+eligible pencils. Keep the signed exponents, which include the
+coefficient of the parent in the starting equation. After removing
+known logarithms there are $1349600$ different masks in the cubic
+substitutions. Only $39$ masks can occur in substitutions for two
+different parents. Join two parents if they can share such a mask.
+There are $276$ isolated vertices, $18$ components of size two, nine
+of size three and one of size four. The support contribution of a
+private mask includes its coefficient in the starting equation if
+present. Its final presence is decided by just one choice. For a
+shared mask, sum the coefficients in its component before counting.
+Minimizing over each component independently now gives the claim.
+The option \texttt{--minimum-support} replays the attaining product.
+\path{scripts/check_1229_quintic_support_minimum.py} enumerates the
+possible substitutions and checks the finite minimum.
+
+\paragraph{The linear-fractional comparison for all $4116$ cubic places.}
+Over $K=\mathbb F_{2^{100}}$, let $y$ be a root of any one of the
+$2058$ relative cubics for either whole-root quotient in
+Section~\ref{sec:1229-sieved-quotients}. Both $y$ and $h(y)$
+have degree three over $K$ in every case. There is a unique
+$L=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)
+\in\mathrm{PGL}_2(K)$ taking $y$ to $h(y)$. Indeed the unique map
+between the ordered triples of their three conjugates is fixed by the
+$K$-Frobenius. The associated source equation is $X=L(X^q)$.
+Its homogeneous degree-$q+1$ form has $q+1$ distinct geometric roots.
+At a fixed point the map $L(X^q)$ has zero derivative, also in a
+coordinate at infinity. For
+\[
+     N=L L^{(q)}\cdots L^{(q^9)}
+\]
+the $K$-Frobenius acts as $N^{-1}$ on these roots by iteration.
+All source factors have degree at most two precisely when $N^2=1$,
+since a nonidentity projectivity fixes at most two geometric points.
+
+None of the $4116$ projectivities has $N=1$. Exactly five have
+$N$ of order two, two for Seroussi and three for the other root.
+In these five cases the source has one rational projective point
+and $512$ irreducible quadratics. Divide
+$(cY+d)h_0(Y)+(aY+b)h_1(Y)$ by the specified cubic. For one
+Seroussi input the residual cubic is irreducible. In the other
+four cases it factors in degrees one and two. Thus exactly four
+of the $4116$ inputs admit a complete reduction to degrees at most
+two from this linear-fractional comparison. The separate searches
+with quadratic pencils have more degrees of freedom.
+\path{scripts/check_1229_cubic_projectivities.py} reconstructs both
+original sets of cubics and performs the Frobenius and division tests.
+
+\paragraph{Arbitrary linear combinations of two starting equations.}
+Use the equation on $343$ cubics above and the mixed equation of
+Section~\ref{sec:1229-quintic-mixed-frontier}, including its specified
+quartic elimination. Allow arbitrary linear combinations of these
+equations and all $4995$ eligible cubic equations. Normalize the
+coefficient of the original quintic to its prescribed unit, and
+eliminate the quartic and every cubic. After substituting the known
+logarithms, the smallest possible support is $156408$. This holds
+over $\mathbb Z/C\mathbb Z$ and separately over $\mathbb F_p$ for
+each prime $p\mid C$.
+
+The sets of $343$ and $313$ prescribed cubics are disjoint. The
+$4995$ candidate rows contain $2575462$ different unknown labels.
+In every row, at least $483$ of its unknown labels occur in no other
+row and in neither starting equation after the fixed quartic
+elimination. At most two labels of a row lack this property.
+Each nonzero coefficient of an unknown label in an unweighted cubic row has absolute
+value at most $1024$. All are units modulo $C$, as are the initial
+cubic coefficients. Hence for any nonzero scalar multiplying a row,
+all its private labels survive. If both starting coefficients are
+nonzero, all $656$ cubic groups require a nonzero row, giving at
+least $656\cdot483=316848$ surviving labels.
+
+For one starting equation the normalization forces its coefficient
+to be a unit. Suppose a cubic group uses $k\ge2$ nonzero rows.
+Assign the sum of their coefficients to one currently used row,
+setting all others to zero. The cubic coefficient is preserved.
+At least $483(k-1)$ private labels disappear, while at most $2k$
+nonprivate labels can enter. This strictly improves the support.
+The same argument deletes any gratuitous group with coefficient sum
+zero. Thus a minimum selects exactly one row per required cubic.
+After dividing by the normalized unit, every terminal coefficient
+in any such selection has absolute value less than $2^{40}$, below
+every prime divisor of $C$. The signed integer support counts
+therefore apply over each of the rings above. The two separate
+minima are $170168$ and $156408$.
+\path{scripts/check_1229_quintic_support_minimum.py} with
+\texttt{--starting-equation both} checks the signed coefficients,
+private labels and both finite minima.

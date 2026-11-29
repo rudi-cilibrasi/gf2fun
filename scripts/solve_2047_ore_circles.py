@@ -52,9 +52,9 @@ def vectors(q, n):
 
 
 class Matrix:
-    """Each warp evaluates one signed CSR row modulo 2^2047-1."""
+    """Each warp evaluates one signed CSR row modulo the selected Mersenne number."""
 
-    def __init__(self, ptr, entries, diagonal, u, start, count, coefficients=None):
+    def __init__(self, ptr, entries, diagonal, u, start, count, coefficients=None, bits=2047):
         import cupy as cp
         n = self.n = len(ptr)-1
         row_l1 = np.add.reduceat(abs((entries >> 16).astype(np.int16).astype(np.int64)), ptr[:-1])
@@ -70,7 +70,7 @@ class Matrix:
         self.partial = cp.empty((self.blocks, 64), dtype=cp.uint64)
         self.seq = cp.empty((count, 64), dtype=cp.uint32)
         code = Path(__file__).with_name("ore_2047_mersenne.cu").read_text()
-        module = cp.RawModule(code=code, options=("--std=c++17",))
+        module = cp.RawModule(code=code, options=("--std=c++17", f"-DMERSENNE_BITS={bits}"))
         self.multiply_row = module.get_function("spmv")
         self.project_rows = module.get_function("partial")
         self.finish_projection = module.get_function("finish")

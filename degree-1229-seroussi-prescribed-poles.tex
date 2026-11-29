@@ -1,0 +1,182 @@
+\section{Numerical poles in 210 factors of the Seroussi descent}
+\label{sec:1229-seroussi-prescribed-poles}
+Of the 5139 binary degree-$100$ factors in the complete equation of
+Section~\ref{sec:1229-quadratic-source-counts}, 210 admit an explicit
+halving with a prescribed numerical source factor from
+Section~\ref{sec:1229-real-projective-logs}. Five of the 210 admit two
+different such halvings.
+
+Let $q=1024$, $E=\mathbb F_{q^{10}}$, $H=\mathbb F_{q^5}$, and
+$\bar x=x^{q^5}$. For a degree-$100$ input $P$, choose a root
+$\alpha\in E$, and put $\beta=h(\alpha)$,
+$\gamma=\alpha^{q^9}$. Fix a proposed pole $u\in H$ with binary
+minimal polynomial $U$. A projectivity sending $u$ to infinity has
+the form $M(W)=A/(W+u)+B$, with $A\in H^*$ and $B\in H$.
+Use
+\[
+ w=(\beta+u)^{-1},\qquad v=(\gamma+u)^{-q},\qquad
+ k=\frac{w+\bar w}{v+\bar v}.
+\]
+For the present targets both $\beta$ and $\gamma$ are outside $H$.
+The incidence $M(\beta)=M(\gamma)^q$ requires
+$B^q+B=Aw+A^qv$. Its right-hand side lies in $H$ exactly when
+$A^{q-1}=k$. Such $A$ exists exactly when $N_{H/\mathbb F_q}(k)=1$.
+Here $s=(q^5-1)/(q-1)$ is coprime to $q-1$, so take
+$A=k^{(q-1)^{-1}\bmod s}$. Write $z=Aw+A^qv$.
+The additive equation is soluble exactly when
+$\operatorname{Tr}_{H/\mathbb F_q}(z)=0$, in which case
+$B=z^q+z^{q^3}$ is a solution. The choices of $A,B$ differ by
+postcomposition with affine maps over $\mathbb F_q$ and give the same
+projective source. Any projective source containing $u$ can be
+normalized in this way by first moving its image to infinity over
+$\mathbb F_q$.
+
+The union of the 208 earlier numerical pole masks of degrees 25 and 50
+and the 21088 such masks from the real projective pencils contains
+21130 distinct masks. Their complete binary orbits contain 1055150
+elements of $H$. Of the $5139\cdot1055150=5422415850$ pairs, 5301419
+satisfy $N_{H/\mathbb F_q}(k)=1$, and 5192 also satisfy the additive
+trace condition. Exactly 215 give a squarefree split compact
+cofactor. All their pole masks have degree 50 and lie outside the
+earlier catalogue.
+
+For each retained pencil we divide its compact numerator by
+$(Y+\alpha)(Y+\bar\alpha)$ and check that the quotient consists of
+four different linear factors over $H$. The 1025 preimages of
+$\mathbb P^1(\mathbb F_q)$ are finite. Their binary minimal
+polynomials and the four compact factors' binary minimal polynomials
+all have degree 50 and are distinct within each pencil.
+Taking coefficient norms and evaluating at the primitive $g$ gives
+\[
+  P(g)^q=(g^3+g)^{50q}\,U(g)\,R,\qquad
+  R=\frac{\prod_{D\in\mathcal S}D(g)}
+           {\prod_{D\in\mathcal T}D(g)^q},\qquad
+  |\mathcal S|=1024,\quad |\mathcal T|=4.
+\]
+The 215 equations contain 214 different prescribed polynomials $U$.
+All $215\cdot1028=221020$ factors in the products $R$ are distinct
+across the equations and disjoint from these $U$. Every $U(g)$ and
+every known multiplier $(g^3+g)^{50q}U(g)$ has exact order
+$2^{1229}-1$. Consequently each $P(g)$ and its corresponding $R$
+together generate the full multiplicative group.
+For each of the five parents with a second pencil,
+$R_1/R_2=U_2(g)/U_1(g)$ gives the numerical logarithm of a quotient
+of two actual residual products. All five quotients have exact order
+$2^{1229}-1$. For each such parent any two of $P(g),R_1,R_2$ generate
+the full group. The individual logarithms of the parents remain
+undetermined by these equations, since each $R$ contains a private factor
+with exponent one.
+
+\path{data/degree-1229-seroussi-prescribed-poles.json} records each
+$P$, $\alpha$, $U$, $u$ and every projected logarithm used.
+\path{scripts/check_1229_seroussi_prescribed_poles.py} rebuilds the
+specified branch or accepts its digest-checked signed export. Its
+C++ backend recovers $A,B$, factors both sides, multiplies every
+identity in the original degree-$1229$ field, checks the numerical
+logarithms there, and tests the four complementary prime components.
+Its optional \texttt{--sieve} mode reproduces the full search with
+\path{scripts/sieve_1229_seroussi_prescribed_poles.cpp}, starting
+from the binary masks and the numerical catalogue export. Any choice
+of a conjugate of $\alpha$ gives the same pole-mask incidences because
+the search includes every binary conjugate of every pole.
+
+\paragraph{The compact quartic for every admissible projectivity.}
+For each of these 5139 inputs, \emph{every} projectivity $M$ over $H$
+satisfying the target incidence gives a compact numerator equal, up
+to a scalar, to the target quadratic times a disjoint squarefree
+quartic. This also covers projectivities whose source contains none
+of the numerical poles.
+
+Indeed, put $F=M^{-1}M^{(q)}$ and write the target quadratic as
+$Q(Y)=Y^2+tY+n$. Write $h(\alpha)=s\alpha+b$ in $E/H$.
+Here $s\ne0$ for all the inputs. The condition
+$F(\alpha)=h(\alpha)$ determines $F$ from its lower row
+$(c:d)\in\mathbb P^1(H)$. A representing matrix is
+\[
+ F_{c,d}=\begin{pmatrix}
+ (st+b)c+sd & snc+bd\\ c&d
+ \end{pmatrix},
+ \qquad \det F_{c,d}=s(nc^2+tcd+d^2)\ne0.
+\]
+If $(a,b_0)$ is its first row, the compact residual is
+\[
+ f_{c,d}(Y)=
+ \frac{h_0(Y)(cY+d)+h_1(Y)(aY+b_0)}{Q(Y)}
+     =c f_{1,0}(Y)+d f_{0,1}(Y).
+\]
+Every matrix arising from $M$ satisfies the projective cocycle identity
+$F F^{(q)} F^{(q^2)} F^{(q^3)} F^{(q^4)}=1$.
+
+On the affine parameter chart $(c,d)=(1,v)$ write
+$f_{1,v}=A_4Y^4+A_3Y^3+A_2Y^2+A_1Y+A_0$.
+The $A_i$ are linear in $v$ and $A_4=1$.
+In characteristic two a repeated root occurs exactly when
+\[
+         A_4 A_1^2 + A_3 A_2 A_1 + A_3^2 A_0=0.
+\]
+When $A_3\ne0$, substitute $Y^2=A_1/A_3$ from the derivative.
+When $A_3=0$, the derivative equals $A_1$ and the same test applies.
+This gives a polynomial of degree at most three in $v$.
+For each target the verifier takes its gcd with $v^{2^{50}}+v$,
+extracts all roots, and tests $(c,d)=(0,1)$ separately. The counts
+of targets with zero, one, or three singular parameters are
+$1712,2574,853$, respectively. None of the resulting
+$2574+3\cdot853=5133$ matrices satisfies the cocycle identity.
+The sole parameter at infinity gives a cubic residual on every input,
+but none of its 5139 matrices satisfies that identity either.
+Finally, reducing $f_{1,0}$ and $f_{0,1}$ modulo $Q$ shows directly
+that no $(c:d)$ gives $Q\mid f_{c,d}$, even before the cocycle test.
+These checks use the canonical root $Y\bmod P$ in each target's own
+binary field, independently of its embedding in the pole search.
+
+
+The repeated-target test also has a general form. Since
+$h(Y)=Y^{-1}+(Y^2/(Y+1))^2$, its derivative is $Y^{-2}$.
+For a target root $\alpha\notin H$, tangency with $F_{c,d}$ requires
+$(c+\sqrt{\det F_{c,d}})\alpha+d=0$. Thus $d=0$ and
+$sn=1$. Conversely, when $sn=1$ the matching map $F_{1,0}$
+differs from $h$ by a square in $H(Y)$, so the target repeats.
+Put $j(Y)=Y^2/(Y+1)$. From
+$s=1/n+(j(\alpha)+j(\bar\alpha))^2/t$, the criterion $sn=1$
+is equivalent to $j(\alpha)=j(\bar\alpha)$. Clearing their
+denominators gives $t(n+t)=0$, or $n=t$ since $t\ne0$. This is
+exactly $N_{E/H}(\alpha+1)=1$. For a binary irreducible $P$ of
+degree $100$ it holds precisely when $P(Y+1)$ is self-reciprocal.
+Indeed inversion then acts on the binary orbit of $\alpha+1$ as
+its unique nontrivial involution, the $2^{50}$-power map.
+None of the 5139 translated masks is self-reciprocal. As a positive
+control, the binary mask \texttt{0x1eac8c0cf288f723d7eec81019}
+outside this branch gives a repeated target and a singular compact
+pencil satisfying the cocycle identity.
+
+\paragraph{The relative degree of every term in a split halving.}
+For these 5139 targets no admissible projectivity has an
+$\mathbb F_q$-rational compact root. Six finite rational source
+incidences satisfy the cocycle test, and all six compact residuals
+fail to split over $H$. Hence in \emph{any} completely split halving
+each of the 1025 source points and all four compact roots has degree
+exactly five over $\mathbb F_q$. Each binary coefficient norm is
+therefore a power of an irreducible of absolute degree 25 or 50.
+
+To check the finite points, let $u\in\mathbb F_q$.
+For a compact root use $(c(u),d(u))=(f_{0,1}(u),f_{1,0}(u))$.
+For a rational source point, $M(u)\in\mathbb P^1(\mathbb F_q)$
+requires $F(u)=u$, giving
+\[
+      (c(u),d(u))=\big((s+1)u+b,\ u^2+(st+b)u+sn\big).
+\]
+In each case the two parameter polynomials are coprime on every
+input. Their substitution in $F_{c,d}$ gives a matrix $J(u)$
+whose entries have degree at most four. Because $u^q=u$, the five
+factors of the cocycle product raise only the coefficients of $J$
+to successive $q$-powers. For the resulting polynomial matrix $L$,
+compute
+\[
+ \gcd\big(u^q+u,\,L_{12},\,L_{21},\,L_{11}+L_{22}\big).
+\]
+Its roots supply exactly the rational parameters passing the
+projective norm test. The compact-root calculation gives none,
+and direct factorization at the six source candidates gives the
+stated split counts. At infinity both tests require an affine $F$,
+already excluded. The degree conclusion follows since $[H:\mathbb F_q]=5$
+is prime.

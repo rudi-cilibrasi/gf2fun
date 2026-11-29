@@ -1,0 +1,140 @@
+\clearpage
+\section{Cubic covers for degree-32 inputs with half-field images}
+\label{sec:q256-cubic-cover}
+
+In the $q=256$ coordinate $x=R(x^q)$ of
+Section~\ref{sec:1229-q256-dyadic}, $95$ of the $2080$ degree-$32$
+inputs with a half-field image admit direct cubic-cover reductions to
+binary irreducibles of degrees dividing $16$ or $24$. The $90$ direct
+fibres and these cubic covers together give $182$ distinct reductions.
+Section~\ref{sec:1229-all-degree-sixteen} places both sets of values in the cubic linear base.
+
+\begin{proof}
+Let $P$ be one of the $2073$ inputs for which
+$\beta=R(z)$ has binary degree $16$, with $z=T\bmod P$.
+Put $U(W)=(W+z)(W+z^{q^2})(W+\beta)$ and write $\bar U$ for its
+coefficientwise $q$-conjugate. The two cubics have disjoint roots
+and coefficients in $\mathbb F_{q^2}$. Their span has a basis
+$U+\bar U$, $\eta U+\eta^q\bar U$ over the descended constants,
+for any $\eta\in\mathbb F_{q^2}\setminus\mathbb F_q$.
+The ratio of this basis gives a degree-three rational function over
+$\mathbb F_q$ taking the same value at $z$ and $\beta$.
+
+Form the symmetric polynomial over $\mathbb F_q$
+\[
+  \Phi(A,B)=\frac{U(A)\bar U(B)+\bar U(A)U(B)}{A+B}.
+\]
+Its degree in each variable is at most two. Every root $w$ of
+$S(W)=\Phi(W^q,W)$ maps under the cubic function to a value in
+$\mathbb P^1(\mathbb F_q)$, including any point above infinity.
+Each such fibre has degree three, so $w$ has degree one, two or three
+over $\mathbb F_q$. With $R=H_0/H_1$ and $H_1=T^2$, put
+$D(T)=H_1(T)^2\Phi(R(T),T)$, of degree at most $14$.
+The numerator of $\Phi(\beta,z)$ vanishes and $\beta\ne z$.
+Thus $Q(T)=\prod_{j=0}^{3}(T+z^{q^j})$ divides $D(T)$ over
+$\mathbb F_q$, leaving a nonzero polynomial $D/Q$ of degree at most ten.
+Taking binary coefficient norms $N$ from $\mathbb F_q$ gives
+\[
+           \big(P(x)N(D/Q)(x)\big)^q=x^{8192}N(S)(x).
+\]
+Indeed $N(Q)=P$ and $D(x^q)=H_1(x^q)^2 S(x)$ by symmetry.
+The coefficient norm removes constants, and $q$ is coprime to the group order.
+
+Exactly $95$ of the $2073$ compact residuals factor completely in
+the indicated degrees. Grouping them by the other factors of the
+original fibre $H_1^{16}L(R)$, where $L$ is the binary minimal
+polynomial of $\beta$, gives
+\[
+\begin{array}{c|rrrrr}
+\text{other fibre degrees}&(16,48)&(16,16,32)&(64)&(32,32)&(16,16,16,16)\\\hline
+\text{successful cubic covers}&31&29&21&11&3
+\end{array}.
+\]
+The seven smaller-image inputs all have an original fibre with the
+other factors of degrees dividing $16$. The verifier checks all $95+7$ power identities in the original field.
+\end{proof}
+
+In the fully expanded degree-$256$ numerators of
+Section~\ref{sec:1229-q256-numerator-descent}, the cubic covers remove
+$20$ of the $296$ surviving Seroussi half-field labels and $16$ of the
+$272$ product labels. Respectively $19$ and $16$ lie outside the original
+$90$ direct fibres. Three positive unit-weight sources follow, with zero-based row indices
+and point masks in the degree-$64$ power basis of each row.
+\[
+\begin{array}{l|r|l|l|l}
+ &\text{row}&\text{point mask}&P&\text{cubic residual degrees}\\\hline
+\text{Seroussi}&1273&\mathtt{d12660031bc3bcc7}&\mathtt{115f16b23}&16,16,24,24\\
+\text{Seroussi}&4491&\mathtt{cc51eb005447fbf4}&\mathtt{141da5b41}&4,8,8,16,16,16\\
+\text{product}&9403&\mathtt{301224e39f8abbdc}&\mathtt{1f6b3e38d}&8,16,16,16,24
+\end{array}.
+\]
+Residual degrees count distinct binary factors. Replay the census, source
+occurrences and field identities with \nolinkurl{scripts/check_1229_q256_cubic_cover.py}.
+
+\paragraph{A chain of cubic and fibre reductions.}
+A further $37$ half-field inputs reduce to the same base, giving
+$219$ of the $2080$ trapped masks. Among the nonzero coefficients of
+the fully expanded numerators this covers $32/272$ product labels and
+$39/296$ Seroussi labels. The certificate adds $49$ identities in
+dependency order: $21$ cubic identities and $28$ original fibres.
+Their targets are the $37$ inputs and $12$ auxiliary irreducibles
+of degree $32$.
+
+For a general target $P$, write $z=T\bmod P$ and consider cubics
+$A,B$ over $\mathbb F_q$ of degree at most three. Their coefficients
+give six minors $p_{ij}=A_iB_j+A_jB_i$, $0\le i<j\le3$.
+Conversely, a nonzero six-tuple over $\mathbb F_q$ arises from such a
+pair precisely when
+\[
+           p_{01}p_{23}+p_{02}p_{13}+p_{03}p_{12}=0 .
+\]
+Indeed, pivoting on a nonzero minor reconstructs a two-row matrix over
+the same field. The pencil condition $A(R(z))B(z)+B(R(z))A(z)=0$
+is linear in these six entries. Expanding in a basis of
+$\mathbb F_{q^4}/\mathbb F_q$ gives at most four linear equations.
+For a two-dimensional kernel it suffices to intersect a projective
+line with the displayed quadric.
+
+Each cubic certificate encodes the six minors in the target's binary
+power basis. The verifier checks they lie in $\mathbb F_q$, constructs
+$\Phi(X,Y)=(A(X)B(Y)+B(X)A(Y))/(X+Y)$ from them, and checks the
+quartic divisor and the entire field identity above. It also checks
+the binary source norm directly by removing all factors of
+$T^{2^{16}}+T$ and $T^{2^{24}}+T$, including repeated factors.
+In each of the $49$ rows, every other unsupported factor is a
+previously eliminated mask. The target multiplicity times $q$ is a
+unit modulo $2^{1229}-1$, so the row isolates its value in the original
+group. The ordered records are in
+\nolinkurl{data/degree-1229-q256-cubic-cover-chains.json}.
+
+\paragraph{Eight degree-48 partners.}
+For eight further degree-$32$ inputs $P$ the binary fibre of the
+image label $L$ factors as $PFD$, where $F$ has degree 16 and $D$
+has degree 48. In each case an ordinary cubic-constant projectivity
+has a completely split source over $\mathbb F_{2^{24}}$. Its compact
+polynomial has exactly one nonlinear factor, a simple quadratic whose
+binary coefficient norm is $D$. This expresses $D(x)$ in the cubic
+linear base. The fibre identity
+\[
+             (P(x)F(x)D(x))^{256}=x^{8192}L(x)
+\]
+then gives $P(x)$ in the same base because $F(x)$ and $L(x)$ are
+among the solved degree-$16$ values. The eight are distinct from
+the preceding 219, giving a total of 227 exceptional inputs.
+Among the signed products of Section~\ref{sec:1229-q256-numerator-descent},
+this covers 35 product and 40 Seroussi labels. The eight projectivities
+and both unprojected identities for each are checked by
+\nolinkurl{scripts/check_1229_q256_fibre_partners.py}.
+
+A ninth degree-48 partner, $D=\mathtt{1bdb5481564ab}$, gives two
+further degree-32 reductions. The ordinary pencil has coefficients
+$(1,14186886,5224882,2048043)$ in the same cubic constant field.
+The cubic for $P=\mathtt{14d30d471}$ has compact residual with
+binary degrees $8,24,48$, with $D$ the sole degree-48 factor.
+The binary fibre of $L=\mathtt{12ec5}$ has factors of degrees
+$16,16,32,32$. Its degree-32 factors are $P$ and
+$\mathtt{18c74a4a3}$. The three identities successively remove $D$,
+$P$, and the last factor. The combined reductions cover $229$ of
+the $2080$ exceptional labels, including $36$ of the $272$ product
+labels and $40$ of the $296$ Seroussi labels. The same verifier
+checks all three additional identities in the original field.

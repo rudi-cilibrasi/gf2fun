@@ -1,0 +1,102 @@
+\clearpage
+\section{Exact orders in the Gao--Vanstone conjecture}
+\label{sec:gao-vanstone-sophie-germain}
+
+\begin{theorem}
+For each of the 43 primes $n\le1228$ for which $p=2n+1$ is prime,
+and for each of the following further degrees, every primitive $p$th
+root of unity $z$ in characteristic two gives
+$\operatorname{ord}(z+z^{-1})=2^n-1$:
+\[
+\begin{gathered}
+1289,1409,1559,2069,2351,2549,2699,3359,3413,4349,4871,\\
+8243,9689,11813,14561,14621,21701,32531,\\
+130439,859433,43112609 .
+\end{gathered}
+\]
+At the first missing degree $1229$, the period has order divisible
+by the four known primes and greater than $2^{354}$. Its exact order
+remains open.
+\end{theorem}
+
+\begin{proof}
+The quotient $(\mathbb Z/p)^\times/\{\pm1\}$ has prime order $n$,
+and the class of $2$ is nonidentity for $p\ge5$. All periods
+$z+z^{-1}$ are therefore Frobenius conjugates of degree $n$.
+For the direct order checks put $A=Z+Z^{-1}$ in the binary ring
+$\F[Z]/(Z^p-1)$. For every positive exponent $t$, $A^t(z)=1$ if
+and only if the degree-less-than-$p$ representative of $A^t$ is
+\[
+                            Z+Z^2+\cdots+Z^{p-1}.
+\]
+Indeed Frobenius and inversion give the same equality at every primitive
+$p$th root, and $A^t(1)=0$ distinguishes this representative from $1$.
+For each set bit $j$ of $t$, multiplication by
+$Z^{2^j}+Z^{-2^j}$ consists of two cyclic shifts and an exclusive-or.
+This implements the exponentiation of
+\href{https://www.math.clemson.edu/~sgao/papers/GV95.pdf}{Gao and
+Vanstone, \emph{On orders of optimal normal basis generators},
+the exponentiation algorithm and Table~1}. Their 1995 table marks incomplete factorizations
+with a question mark, including $n=593$.
+\href{https://arxiv.org/abs/2006.10344}{Breuer, \emph{Multiplicative
+orders of Gauss periods and the arithmetic of real quadratic fields},
+Section~4} identifies $n<593$ as the verified initial range in that paper
+and gives a heuristic for larger degrees.
+
+For $M=2^n-1$ the 60 factor-table rows satisfy $A^M(z)=1$.
+All 227 tests $A^{M/\ell}(z)\ne1$ pass for the distinct prime divisors
+$\ell$ in those rows. The compact table stores all factors except the
+largest, recovered by exact division. It draws on the
+\href{https://homes.cerias.purdue.edu/~ssw/cun/}{Cunningham tables}
+and the integer certificates for the field orders already used in this
+paper. Nineteen supplementary PARI certificates cover the larger
+factors in the smaller rows. The 43 initial rows also passed independent
+FLINT powering modulo the ordinary minimal polynomial
+$U_n+U_{n-1}$, where $U_0=1$, $U_1=X$,
+$U_{j+2}=XU_{j+1}+U_j$. Indeed
+$(z+z^{-1})U_j(z+z^{-1})=z^{j+1}+z^{-j-1}$, giving the claimed
+monic degree-$n$ polynomial at $z^{2n+1}=1$.
+
+In degree $130439$ the factors are $260879$ and
+$(2^{130439}-1)/260879$. For the latter we use
+\href{https://t5k.org/primes/page.php?id=135686}{Alan Mock's published
+39,261-digit ECPP prime}, with its
+\href{https://factordb.com/cert/1100000000013752311}{2,344-record
+certificate}. The two index powers have cyclic representative weights
+$130440$ and $8190$, respectively, whereas the identity has weight
+$260878$. In the four further degrees $9689,21701,859433,43112609$
+the nonidentity period has full order immediately from the
+\href{https://www.mersenne.org/primes/}{published Mersenne primality
+results}. These four do not enter the 227 factor-index tests.
+
+In degree $1229$ put $M=KC$ as in
+Section~\ref{sec:1229-small-factor-floor}. The four prime-index
+residues in increasing prime order have cyclic weights
+$1246,1242,1288,1186$. The weight of $A^K$ is $1252$, while the
+identity has weight $2458$. Thus the order is $Ks$ with
+$1<s\mid C$. The local prime floor gives
+$s>306572802022126287145$, proving the stated bound.
+In particular the explicit 85-term polynomial of $A^3$ in
+Section~\ref{sec:gauss-period-rational-images} has the same order,
+since $3\nmid M$. Primitivity of this single period would give
+$W_{1229}\le85$.
+\end{proof}
+
+Run \nolinkurl{python scripts/check_gao_vanstone.py} for the field
+powers. The options \texttt{--degree}, \texttt{--cross-check} and
+\texttt{--prove-primes} select rows, ordinary FLINT field arithmetic
+and integer primality proofs, respectively. The last option uses
+PARI/GP and \texttt{python-flint}; for degree $130439$ pass
+\texttt{--fetch-to} with a local directory to cache the external
+certificate. The compact factors and supplementary chains are in
+\nolinkurl{data/gao-vanstone-factorizations.json} and
+\nolinkurl{data/gao-vanstone-prime-certificates.json.gz}.
+
+For a separate search for counterexamples, \texttt{--partial} takes
+the identified version of the
+\href{https://mers.sourceforge.io/lowM.txt}{Mers Project partial
+factor list}. All 877 supplied-divisor tests pass in 312 further
+Sophie Germain degrees through $25000$. The degrees $270059$ and
+$406583$ pass all candidate-factor tests under \texttt{--large-prps};
+their complementary factors of 81,265 and 122,388 digits have only
+probable-prime status. These partial results are excluded from the theorem.

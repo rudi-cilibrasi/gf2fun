@@ -1,0 +1,36 @@
+{
+  "modulus": 36871,
+  "dimension": 524800,
+  "pullbacks": 262656,
+  "all_split_circles": 698021,
+  "selected_circles": 262143,
+  "logs_le16_sha256": "80896928840c8657424d54ee9f908aca7ab122aff904509d7e242caf69b11fb3",
+  "moments_le32_sha256": "8936b49c2a63d1acaaa820bcdd980e3d6b1360f5ae9df2a64414612665227857",
+  "recurrence_le32_sha256": "dd4567762777ab5053338d26c6d599b2523e92b5a59f481cc993f301aed752cf",
+  "moment_count": 1049600,
+  "monic_recurrence_degree": 524800,
+  "recurrence_constant": 16553,
+  "normalized_anchor": 1,
+  "quartic": {
+    "root": "seroussi",
+    "j": 643,
+    "model": [
+      6,
+      246
+    ],
+    "coefficients_low_to_high": [
+      611,
+      994,
+      214,
+      226,
+      1
+    ],
+    "source_sum": 31380,
+    "pole_sum": 15807,
+    "residual_twice": 17425,
+    "anchor_to_original_generator": 35145,
+    "norm_to_original_generator": 29877,
+    "norm_to_anchor": 27433
+  },
+  "first_128_moments_le32_sha256": "08c089f9b045677d07067e49f14d2d5bd1400cecf33302a126eafb3df30b02b8"
+}

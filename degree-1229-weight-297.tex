@@ -1,0 +1,136 @@
+\clearpage
+\section{Primitive polynomials with at most 297 terms in degree 1229}
+\label{sec:weight-297}
+
+\begin{theorem}
+More than $2^{650}$ distinct primitive binary polynomials of degree
+1229 have at most 297 terms. More than $2^{649}$ have their first
+520 interior coefficients zero. The same count holds at the other end.
+\end{theorem}
+
+\begin{proof}
+Set $n=1229$, $G=2^n-1$, $d=520$ and $u=n-1-2d=188$.
+Prescribe zeros in positions $1$ through $d$, let $i$ count the next
+$d$ bits, and let $y$ count the last $u$ interior bits.
+Use $W_i=A_i^2/M$, with $A_i=\sum_j g_j K_j(i;d)$ and
+$M=\sum_j\binom djg_j^2$ from Section~\ref{sec:weight-299}.
+Normalize field sums by $G/2^d$. Our score is $W_i(199-i)$.
+Its principal contribution exceeds $4.31481$. Writing $u_w$ for
+the Walsh coefficient of $W$ at weight $w$, the score has coefficient
+\[
+  (199-d/2)u_w+\tfrac12\big(wu_{w-1}+(d-w)u_{w+1}\big).
+\]
+The field estimate of Section~\ref{sec:weight-299} bounds the error
+by $0.42782$. The normalized $W$-mass in the union of failed prime-index
+subgroups is less than $0.31810/209$ by that section. Charge 40 times
+this mass and bound the remaining excess over all constant-one monic
+polynomials with the prescribed zeros, each accounting for at most $n$
+roots. This costs less than $0.06207$ in total, including the excess
+\[
+  \frac{n2^{n-1}}{G}\,2^{-d}
+       \sum_i\binom di W_i(199-40-i)_+ .
+\]
+
+A primitive polynomial has $i+y$ odd. If its weight exceeds 297, then
+$i+y\ge297$. Its score is positive only if $i<199$, so $y\ge99$.
+For each $99\le y\le188$ use the certified Krawtchouk polynomial
+$B_y(i)=\sum_{j=0}^{22} b_{yj}K_j(i;d)$ and put
+$V_y(i)=B_y(i)^2/(2^{120}M)$. At every integer $297-y\le i<199$
+with $i+y$ odd the verifier checks
+\[
+                  B_y(i)^2\ge 2^{120}(199-i)A_i^2 .
+\]
+Thus $V_y$ covers the positive score on heavy polynomials at central
+weight $y$. At other middle weights its nonnegativity suffices.
+
+\paragraph{Fourier coefficients of the divisor sieve.}
+Use level $z=204$ and squarefree monic divisors $D$ of degree at most
+$z$ coprime to $T(T+1)$. Write $G_z=\sum_D1/\phi(D)\ge(z+3)/4$.
+On the residue ring put $c_P(f)=|P|{\bf1}_{P\mid f}-1$ and
+$c_D=\prod_{P\mid D}c_P$. Use the square of
+\[
+                 L(f)=G_z^{-1}\sum_D\mu(D)c_D(f)/\phi(D).
+\]
+On irreducibles of degree $n$, $L(f)=1$. Its square has constant
+Fourier coefficient $1/G_z$ by orthogonality. Multiply the square by
+the indicator of $f(1)=1$ as in Section~\ref{sec:joint-301}.
+
+Each $c_P$ is the sum of the nontrivial additive characters at $P$.
+Consider a coefficient of $L^2$ whose minimal modulus is $F$ of degree
+$f$ with $a$ prime factors. In the convolution of the two Fourier
+expansions of $L$, a prime outside $F$ occurs in both supports or neither.
+If it occurs, summing the character choices gives weight $1/(Q-1)$,
+where $Q=|P|$. A prime of $F$ occurs on the left only, on the right
+only, or in both. The first two each contribute $1/(Q-1)$ in absolute
+value, and the third contributes $(Q-2)/(Q-1)^2$. Keep the cutoff
+on the product of optional primes, giving a sum at most $G_z$, and
+drop the other cutoffs. Through degree 409 the product of $Q/(Q-1)$
+over required primes is less than four. Filling the budget with primes
+in order of increasing degree verifies this bound. We obtain
+$8\cdot 3^a 2^{-f}/G_z$ with room in the constant.
+
+For the second estimate weight every pair of supports $D,E$ by
+$2^{2z-f}2^{-(\deg D+\deg E-f)}\ge1$ and drop the cutoffs.
+After extracting $2^{2z-f}$, a required prime costs at most
+$(2+1/Q)/(Q-1)$ and an optional prime gives $1+1/(Q^2(Q-1))$.
+The product of $1+1/(2Q)$ over the required primes is less than
+two by the same degree-budget check. The logarithm of the optional
+product is at most $(4/3)\sum_{k\ge2}4^{-k}/k\le1/18$, so this product
+is less than two as well. Including normalization gives the third bound in
+\[
+ L_f=\min\left\{G_z^{-1},\
+       8G_z^{-1}3^{a_f}2^{-f},\
+       64G_z^{-2}2^{a_f+2z-2f}\right\},
+\]
+where $a_f$ is the largest possible $a$. The first bound follows by
+positivity of $L^2$. The parity factor contributes $1/2$ and changes
+the full minimal recurrence degree to $m=f$ or $f+1$.
+
+\paragraph{Counting nonprincipal characters.}
+A character of minimal recurrence degree $m>0$ has weight
+$w\ge\lfloor d/m\rfloor$ in the middle and $v\ge\lfloor u/m\rfloor$
+in the central block. Its sequence is determined by $2m$ consecutive
+bits by the recurrence argument in Section~\ref{sec:joint-301}.
+Choose $b$ disjoint middle windows of length $s=\min(2m,\lfloor d/b\rfloor)$.
+One has weight at most $\lfloor w/b\rfloor$. Record its index and
+support, then append $2m-s$ bits. This gives at most
+\[
+ b2^{2m-s}
+ \left(\sum_{r=0}^{\min(s,\lfloor w/b\rfloor)}\binom sr
+                 - {\bf1}_{s\ge m}\right)
+\]
+descriptions, since a nonzero sequence has no zero run of length $m$.
+Let $H_{mw}$ be the minimum of these bounds over $1\le b\le45$ and
+the full-middle bound $\binom dw2^{(2m-d)_+}$.
+Recording both complete supports instead gives at most
+$\binom dw\binom uv2^{(2m-d-u)_+}$ choices at fixed $(w,v)$.
+
+Write $T_y(v)=2^{-u}K_y(v;u)$, the transform of the central weight-$y$
+indicator, and $s_{yw}$ for the individual Walsh coefficient of $V_y$
+at weight $w$. The latter is its amplitude autocorrelation divided by
+$2^{120}M$ and vanishes for $w>44$. At each $(m,w)$ bound the sum of
+$|T_y(v)|$ by the lesser of
+\[
+ H_{mw}\max_v |T_y(v)|,\qquad
+ \binom dw2^{(2m-d-u)_+}\sum_v\binom uv|T_y(v)| ,
+\]
+using $v\ge\lfloor u/m\rfloor$ in both expressions. Multiply by
+$|s_{yw}|\max(L_{m-1},L_m)/2$ and sum over $y,m,w$. The constant
+contributes $\sum_y s_{y0}T_y(0)/(2G_z)$. After multiplying by
+$n2^{n-1}/G$ to count roots, the constant contribution is less than
+$3.64574$ and the nonconstant contribution less than $0.01692$.
+The bounds, including each upward rounding of $L_f$, use integer or
+rational arithmetic in \nolinkurl{scripts/check_1229_weight_297.py}
+with the amplitudes in \nolinkurl{data/degree-1229-weight-297-slices.json}.
+Subtracting the field, subgroup and heavy-polynomial charges leaves
+a normalized score greater than $0.16$ on the light primitive roots.
+
+Cap each unnormalized positive polynomial score $(199-i)A_i^2$ at
+$U=\lfloor A_0^2/2^{30}\rfloor$. Sum the excess over all supports
+with $i<199$, $i+y$ odd and $i+y\le295$, using $\binom di\binom uy$
+choices. Subtracting this excess from the score lower bound times
+$MG/(n2^d)$ and dividing by $U$ gives more than $2^{649}$ light
+primitive polynomials with the low end prescribed. Their reciprocals have
+the high end prescribed. At most $2^{188}$ supports have both ends,
+and twice the verified count less this overlap exceeds $2^{650}$.
+\end{proof}

@@ -1,0 +1,335 @@
+\section{Primitive binomial compositions in higher projective rank}
+\label{sec:higher-rank-projective-compositions}
+
+Fix $r\ge3$ and an integer $m>2(r^2+r-2)$. For every sufficiently
+large $u$, put
+\[
+ s=2^u,\qquad d=1+s+\cdots+s^{r-1},\qquad k=mu,\qquad n=kd.
+\]
+There is a primitive binary polynomial $F=M(X^d+X)$ of degree $n$
+whose translate $F(X+1)$ is also primitive. The outer polynomial
+$M$ is primitive of degree $k$, and
+\[
+ \operatorname{wt}(F)\le \sum_{j=0}^k2^{\operatorname{popcount}(j)}
+   =O_{m,r}\bigl((\log n)^{\log_2 3}\bigr).
+\]
+Thus, for example, every sufficiently large $u$ gives this bound
+at $n=21u(2^{2u}+2^u+1)$. The rank-$r$ construction uses a relative
+degree with $r$ nonzero binary digits, extending the relative degree
+$2^u+1$ of Section~\ref{sec:polylogarithmic-primitive-compositions}.
+
+\paragraph{The projective splitting field.}
+Put $q=2^k$ and $h(X)=X^d+X$. The projective, subvectorial and vectorial
+polynomials are respectively $h(Y)+T$, $h(V^{s-1})+T$, and
+\[
+                  L(V)=V^{s^r}+V^s+TV .
+\]
+Over any constant field containing $\mathbb F_s$ their respective Galois
+groups are $\mathrm{PGL}_r(s)$, $\mathrm{GL}_r(s)$ and
+$\mathrm{GL}_r(s)$, by
+\href{https://ems.press/content/serial-article-files/38045}{Abhyankar,
+\emph{Galois theory of special trinomials}, pp.~265--266}.
+In particular both splitting covers are geometrically connected.
+The root labels of the first cover are the projective points of
+the $r$-dimensional $\mathbb F_s$-space of zeros of $L$.
+Multiplication by a generator of $\mathbb F_{s^r}^\times$
+induces a single $d$-cycle on its lines. Twist the projective
+splitting cover by this cycle over $\mathbb F_q$, and remove the
+points over $T=0,\infty$ to obtain $U$. Write the root functions as
+$x_0,\ldots,x_{d-1}$ in cycle order. At every $P\in U(\mathbb F_q)$
+they form one Frobenius orbit in $E=\mathbb F_{q^d}$.
+
+Both the genus and the number of removed geometric points are
+$O_r(d^{r+1})$. Indeed $r+1$ points in a projective frame have
+trivial simultaneous stabilizer. Their root functions therefore
+generate the splitting field. Each of their rational function fields
+has degree $d$ over the $T$-line. In the successive composita, the
+Castelnuovo--Severi inequality gives
+$g_j\le d g_{j-1}+(d-1)(d^{j-1}-1)$, with $g_1=0$.
+There are at most $2d^{r+1}$ points over $0,\infty$.
+
+\paragraph{Valuations at zero.}
+Above $T=0$ the vectorial roots reduce to the $s^{r-1}$ distinct
+roots of $V^{s^{r-1}}+V$. Each residue has multiplicity $s$;
+the reduction map on the root space has a line as its kernel.
+Inertia acts trivially on the quotient by this line and on the line
+through $\mathbb F_s^\times$. Its order therefore divides
+$(s-1)s^{r-1}$. The projective ramification index $e$ divides the
+same integer. At a point above zero exactly one projective root
+$x_a$ vanishes, to order $e$, since $h$ has a simple zero at zero.
+The roots $x_j$ reducing to one correspond to the other $s$ points
+on a projective line $D$ through $a$. Indeed the lifts of the
+one-dimensional space $\mathbb F_s$ of residues in the vectorial
+root space form a two-dimensional space, and $x_j=v_j^{s-1}$.
+Each $x_j+1$ for these $s$ labels has order $e/s$, by the exact
+multiplicity $s$ of one as a root of $h$. All incident pairs
+$(a,D)$ occur by projective linear transitivity.
+
+Certain index primes pass automatically. For $p\mid\gcd(r,s-1)$
+choose an $\mathbb F_s$-basis of the vectorial roots at a rational
+point of the twist. Its Moore determinant $\Delta$ satisfies
+$\Delta^{s-1}=T(P)$ by the coefficient of $V$ in $L$.
+If $A$ is the $q$-Frobenius matrix on that basis then
+$\Delta^{q-1}=\det A$. A projective $d$-cycle has no proper invariant
+linear subspace: hence $A$ is multiplication by some
+$\alpha\in\mathbb F_{s^r}^\times$, whose class generates
+$\mathbb F_{s^r}^\times/\mathbb F_s^\times$. Writing $\alpha$ as a
+power of a primitive element, its exponent is coprime to $d$.
+As $d\equiv r\pmod{s-1}$ we have $p\mid d$. The determinant
+$N_{\mathbb F_{s^r}/\mathbb F_s}\alpha$ is therefore not a $p$th
+power in $\mathbb F_s$. It follows that
+$T(P)^{(q-1)/p}=(\det A)^{(s-1)/p}\ne1$.
+Both $x_0(P)$ and $x_0(P)+1$ have relative norm $T(P)$, because
+$h(0)=h(1)=0$. Both thus pass the index-$p$ test in $E$.
+
+\paragraph{Nontrivial characters on the twist.}
+For $p\mid q-1$ keep only the test on $x_0$, since the relative
+norms agree; omit the automatic primes just identified. For all
+other $p\mid q^d-1$ keep the tests on both $x_0$ and $x_0+1$.
+For any nonprincipal product of the characters in these retained
+tests, choose a prime $p$ at which its character exponents $(A,B)$
+are nonzero as a pair modulo $p$. Tensor induction on the curve,
+as in Section~\ref{sec:positive-density-primitive-compositions},
+assigns $Q_j=q^j\bmod p$ to the conjugate label $j$, up to reversing
+the cycle. At primes $p\nmid e$ the valuations at the flags would
+force, for geometrically trivial monodromy,
+\[
+          (sA-B) Q_a+B\sum_{j\in D} Q_j=0
+                 \qquad(a\in D).
+\]
+For $p\mid q-1$ we have $B=0$, so this is impossible.
+If $p\nmid q-1$ then $p\nmid e$ and two of the $Q_a$ differ.
+Comparing the corresponding point flags on their joining line gives
+$B=sA$. Hence all line sums would vanish. Within any projective
+plane add the $s+1$ line sums through a point $a$. This gives
+$sQ_a+\sum_{j\text{ in the plane}}Q_j=0$. All the $Q_a$ in that
+plane would be equal. Any two points belong to a common projective
+plane since $r\ge3$, giving a contradiction.
+
+It remains to consider $p\mid e$. Such an odd prime divides $s-1$
+and hence $q-1$, and we have retained it only when $p\nmid d$.
+At infinity the original polynomial map has tame index $d$ and one
+point above infinity. Its geometric local Galois closure has the
+same tame index, so every root function has a simple pole in the
+splitting field. The valuation of the induced character there is
+$-A\sum Q_j=-Ad\ne0\bmod p$. This completes the nontriviality
+check. The tame character-sum bound on the twist and the point
+bound for the trivial character now have error $O_r(d^{r+1}\sqrt q)$.
+
+\paragraph{Sieve at logarithmic outer degree.}
+In the independent local model each retained test fails with probability
+$1/p$, with independence for the two tests retained at one prime.
+The intersection count for specified tests differs from its modeled
+count, normalized with total $q$, by $O_r(d^{r+1}\sqrt q)$.
+This follows by expanding the subgroup indicators; their normalized
+Fourier masses are one and the preceding argument treats every
+nonprincipal character. The product survival probability is
+$\gg (1+\log n)^{-2}$ by Mertens' bound, since there are at most $n$
+distinct index primes.
+
+For clarity, the small-prime sieve here can be implemented by
+Bonferroni inequalities. Use $B_0=\tau(n)^2(1+\log n)^{10}$.
+As in Section~\ref{sec:toric-dickson-primitive-compositions}, summing
+$\#\{p\mid 2^n-1:p\le x\}\le\tau(n)\sqrt x$ on dyadic intervals gives
+$\sum_{p>B_0,\ p\mid 2^n-1}1/p\ll(1+\log n)^{-5}$.
+Divide the primes up to $B_0$ into intervals
+$(B_0^{2^{-j-1}},B_0^{2^{-j}}]$, ending when the lower endpoint is below
+two. Each interval has bounded sum of the event probabilities, by
+Mertens' estimate, and independent survival probability bounded away
+from zero. Take consecutive Bonferroni lower and upper polynomials
+$L_j,U_j$ of odd and even orders $R-1,R$, with $R$ even and
+$R\asymp\log(2+\log\log B_0)$ and a sufficiently large implied
+constant. In the model the local gap is at most $O(1)^R/R!$.
+For the exact survival indicators $I_j$, positivity of
+$U_j\ge I_j\ge0$ gives the lower bound
+\[
+ \prod_j I_j\ge
+ \prod_j U_j-\sum_j(U_j-L_j)\prod_{i\ne j}U_i .
+\]
+By independence between intervals its model expectation is at least
+half the independent survival probability for large $n$.
+Every term in this comparison involves index primes whose product,
+counting repeated tests at one prime, is at most $B_0^{2R}$.
+Each integer product has at most $2^{\Omega(t)}\le t$ choices of
+test labels, where $t$ is that product. Thus the total number of
+terms including the outer sum is $B_0^{O(R)}=n^{o(1)}$, by the
+divisor bound $\log\tau(n)=O(\log n/\log\log n)$.
+The small-prime sieve therefore costs $n^{o(1)}d^{r+1}\sqrt q$
+in total error. Subtracting the remaining at most $2n$ single tests
+costs $O_r(q/(1+\log n)^5+n d^{r+1}\sqrt q)$.
+Since $d\asymp_r s^{r-1}$, $q=s^m$ and $n=mu d$, the hypothesis
+$m>2(r^2+r-2)$ leaves $\gg_{m,r} q/(1+\log n)^2$ good points.
+
+Finally $x_0(P)$ has degree $n$ over $\mathbb F_2$ and its relative
+norm $T(P)$ is primitive in $\mathbb F_q$. Its binary minimal
+polynomial is therefore $M(h)$ with $M$ the minimal polynomial of
+$T(P)$. The expansion of $h^j$ has $2^{\operatorname{popcount}(j)}$
+terms, proving the weight bound. Reciprocation gives the same bound
+for the inverse root. The translate is primitive and has weight
+$O_{m,r}((\log n)^{\log_2(2^r-1)})$, since $h(X+1)$ has exactly
+$2^r-2$ terms.
+
+\paragraph{Finite examples.}
+With $h=X^d+X$, the choices in the table give primitive polynomials
+and primitive translates. The final columns give their exact weights.
+\[
+\begin{array}{r|r|r|r|c|r|r}
+r&s&d&n&M(Y)&\operatorname{wt}(F)&\operatorname{wt}(F(X+1))\\\hline
+3&8&73&657&Y^9+Y^4+1&7&27\\
+4&8&585&1755&Y^3+Y^2+1&7&211\\
+5&4&341&682&Y^2+Y+1&5&61
+\end{array}
+\]
+The last row gives $X^{682}+X^{341}+X^2+X+1$.
+\begin{sloppypar}
+The checker \path{scripts/check_projective_rank_primitive_compositions.py}
+uses the complete prime factorizations in
+\path{data/projective-rank-primitive-compositions.json} and raises both
+roots to every prime-index exponent.
+\end{sloppypar}
+
+\paragraph{The five-term specialization.}
+For arbitrary $k,u$ and $r\ge3$, if $X^d+X+b$ is irreducible over
+$\mathbb F_{2^k}$ then $u\mid k$. Indeed the Frobenius $H:x\mapsto
+x^{2^k}$ is semilinear on the $r$-dimensional $\mathbb F_s$-space of
+roots of $L$, now specialized at $T=b\ne0$. Put
+$g=\gcd(u,k)$ and $w=u/g$. Its projective permutation is a $d$-cycle,
+so $H^d$ fixes every line. A semilinear operator fixing every line is
+scalar with trivial companion automorphism: apply it to a basis and
+to $e_i+c e_j$ for all $c\in\mathbb F_s$. Thus $w\mid d$ and $w$ is
+odd. The linear map $A=H^w$ has projective order $d/w$ and odd order
+in $\mathrm{GL}_r(s)$ because the scalar group has odd order. Its
+characteristic polynomial has coefficients in $\mathbb F_{2^g}$:
+commutation with $H$ conjugates $A$ to its coefficientwise
+$2^k$-power. As $A$ is semisimple, its order is at most
+$2^{gr}-1$, by multiplying $2^{g f}-1$ over the degrees $f$ of
+the distinct irreducible characteristic factors over $\mathbb F_{2^g}$.
+If $w\ge3$, then
+$d>2^{gw(r-1)}\ge w2^{gr}$ for $r,w\ge3$, a contradiction.
+
+When $k<d-1$, the powers $h^j$ for $0\le j\le k$ are supported in
+distinct residue classes modulo $d-1$. An irreducible $M(h)$ of
+weight at most five therefore has $M=Y+1$ or
+$M=Y^{2^v}+Y+1$. Indeed each positive outer exponent contributes at
+least two terms. A lone positive exponent forces the irreducible
+binomial $M=Y+1$; two positive exponents must both be powers of two,
+and separability forces the smaller one to be one. In the latter
+case a root $b$ satisfies $b^{2^v}=b+1$, so $2^v\mid 2v$.
+Thus $k=1,2,4$ and $u\mid k$. In particular the fixed-rank
+polylogarithmic construction itself eventually has more than five terms.
+
+For these separated specializations, direct irreducibility tests through
+$n=160000$ give the five pentanomial degrees
+$14,254,682,1364,65534$. Among them only the displayed degree-$682$
+polynomial is primitive. At the three degrees with $u=1,k=2$ and
+$r$ odd one has $d=2^r-1\equiv1\pmod3$. A primitive cubic root of
+unity $b$ therefore gives
+$(bY)^d+bY+b=b(Y^d+Y+1)$. Under relative irreducibility the roots
+of $Y^d+Y+1$ lie in $\mathbb F_{2^d}$: a degree-$d$ binary polynomial
+that stays irreducible over $\mathbb F_4$ is already irreducible over
+$\mathbb F_2$. The rescaled root order divides $3(2^d-1)$.
+In degree $1364$ the root fails the prime-index test at $397$.
+The irreducible trinomials in the same enumeration have degrees
+$7,15,63,127,32767$. The last is the previously discussed
+$X^{32767}+X+1$.
+The finite census is replayed by
+\path{scripts/check_projective_rank_five_terms.cpp}.
+
+\paragraph{Prescribing sparse outer coefficients.}
+The power $k^{\log_2 3}$ in the unweighted support estimate can be
+reduced when $k/u$ grows. Put $\gamma=\log_2 3$, and let
+$\theta,H_*,A$ be the constants of
+Section~\ref{sec:prescribed-popcount-primitive-compositions}, so that
+$\theta=0.57534438\ldots$, $H_*=H(\theta)=0.98355772\ldots$ and
+$A=H_*+\theta=\gamma H_*=1.55890211\ldots$.
+Fix $r\ge3$ and $m_0>2(r^2+r-2)$. Uniformly for large $u$ and
+all multiples $k\ge m_0u$ of $u$, the primitive pair above may be
+chosen with
+\[
+        \operatorname{wt}(M(h))\ll_{r,m_0}
+              k^A+(u+\log k)^\gamma .
+\]
+In particular $k=O(u^{1/H_*})$, even with $k/u$ unbounded, still
+gives weight $O((\log n)^\gamma)$; $1/H_*=1.01671714\ldots$.
+For rank two the same assertion holds for $m_0>8$: the projective
+cover has degree $s(s^2-1)$ and genus zero, and primitivity of
+$x_0+1$ then follows from that of $x_0$ by
+Section~\ref{sec:polylogarithmic-primitive-compositions}.
+
+To prove the bound write $L=\lceil\log_2 k\rceil$ and put
+$J=\lceil 2^{LH_*}\rceil$. Take
+\[
+ v=\left\lceil J+2(r+2)\log_2 d+4\log_2 k
+                 +20\log_2(2+\log n)\right\rceil .
+\]
+Then $v<k$ for all sufficiently large $u$ in the stated range.
+For $v\le j<k$, prescribe the coefficient of $Y^j$ in $M$ to vanish
+when $\operatorname{popcount}(j)>\theta L$. The number $a$ of
+prescriptions is at most $J$ by the binary entropy bound.
+For $T(P)$ use its degree-$k$ binary characteristic polynomial, which
+equals its minimal polynomial whenever $x_0(P)$ is primitive.
+On the group of $k-v$ leading coefficient digits, the indicator of the
+prescriptions has mean $2^{-a}$ and normalized Fourier mass at most
+$2^{(k-v-a)/2}$ as in
+Section~\ref{sec:prescribed-popcount-primitive-compositions}.
+A nontrivial coefficient character has wild conductor at infinity
+at most $k-v$ and positive Swan conductor there. The map from the
+twist to the $T$-line has tame index $d$ at infinity, so its pullback
+remains wild after tensoring with the tame characters of the order
+tests. Its total Swan conductor is at most $(k-v)|\mathrm{PGL}_r(s)|$.
+Thus the individual intersection count in the sieve now has main
+term multiplied by $2^{-a}$ and absolute error at most
+\[
+             O_r\!\left(k d^{r+1}\sqrt q\,2^{(k-v-a)/2}\right).
+\]
+The sieve costs at most $O(n)$ such errors in total. Dividing by
+the restricted main scale $2^{-a}q$ gives
+$O_r(n k d^{r+1}2^{(a-v)/2})=O_r((1+\log n)^{-10})$.
+This leaves a primitive pair satisfying all the prescribed zeros.
+
+The monic term contributes at most $2^{\lceil\log_2(k+1)\rceil}$.
+All unconstrained positions below $v$ together contribute
+$O(v^\gamma)$. The remaining allowed positions contribute at most
+$\sum_{j\le\theta L}2^j\binom Lj=O(2^{L(H_*+\theta)})$:
+successive summands in reverse order have ratio bounded away from one
+since $\theta<2/3$. As $v=O_r(k^{H_*}+u+\log k)$ and
+$\gamma H_*=A$, this proves the claim.
+
+\paragraph{Order projections of the degree-$32767$ trinomial.}
+Let $N=32767=7\cdot31\cdot151$, $G=2^N-1$ and
+$z^N=z+1$. All $32767$ nonzero binary linearized forms
+$\sum_{i=0}^{14}c_i z^{2^i}$ are conjugates of $z$. Indeed squaring
+acts on their coefficient masks through multiplication by $T$ modulo
+the primitive polynomial $T^{15}+T+1$. The forms have distinct
+polynomial representatives of degree at most $2^{14}$. In particular
+the space obtained by adjoining $1$ has dimension $16$. Except for
+$0,1$, all its elements have the same order as $z$: the additional
+elements are conjugates of $z+1=z^N$ and $\gcd(N,G)=1$.
+
+The product $K$ of $21$ proven primes with a total of $1593$ bits
+divides $\operatorname{ord}(z)$. In particular the norms of $z$ to
+both $\mathbb F_{2^{217}}$ and $\mathbb F_{2^{1057}}$ are primitive.
+The only remaining parts of the group order arise from
+$\Phi_{4681}(2)$ and $\Phi_{32767}(2)$, where $\Phi$ is the
+cyclotomic polynomial. After removing the known primes their
+respective cofactors $C_1,C_2$ have $4265$ and $26910$ bits.
+Each projection $z^{G/C_i}$ is nonidentity. These two tests do not
+determine whether the order includes all prime divisors of $C_1C_2$.
+
+The arithmetical inputs come from the
+\href{https://factordb.com/index.php?id=1000000000000032767}{FactorDB
+entry for $2^{32767}-1$}. The verifier proves primality of every
+listed prime, checks the exact factorization $G=KC_1C_2$, and verifies
+that $K$ contains both subfield group orders. For an independent
+power calculation, write the exponent in binary and multiply its
+selected Frobenius conjugates using their linearized masks. Each
+product with a running polynomial of degree $<N$ has degree
+$<2N-1$, so a single reduction by $X^N=X+1$ suffices. For all
+$23$ exponents this agrees byte for byte, via an ordered digest,
+with ordinary NTL powering modulo the trinomial.
+\begin{sloppypar}
+The factors and digest are in
+\path{data/degree-32767-projective-trinomial-orders.json};
+\path{scripts/check_32767_projective_trinomial_orders.py} replays
+the additive calculation.
+\end{sloppypar}

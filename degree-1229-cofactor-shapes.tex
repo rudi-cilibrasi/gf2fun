@@ -1,0 +1,110 @@
+\clearpage
+\section{Prime factors of \texorpdfstring{\(p-1\)}{p minus one} for the degree-1229 cofactor}
+\label{sec:1229-cofactor-shapes}
+
+Write \(M=2^{1229}-1\), let \(K\) be the product of its four known
+primes, and put \(C=M/K\). Every prime \(p\mid C\) has the form
+\(p=1+2458k\), since \(2\) has order \(1229\) modulo \(p\).
+The following restrictions hold for the prime factors of \(k\).
+
+\begin{enumerate}
+\item If \(p\le 2^{73}\), then \(k=tq\) for a prime \(q>10^{15}\)
+with \(\operatorname{ord}_q(2)>1229\) and an integer \(t\le3842\).
+In particular \(q\) occurs once, and all other primes in \(p-1\)
+are at most \(3842\).
+\item For every \(p\mid C\), the product, counted with multiplicity,
+of primes \(r\mid k\) satisfying both \(r>10^7\) and
+\(\operatorname{ord}_r(2)>1229\) exceeds \(10^{14}\).
+\end{enumerate}
+
+\paragraph{Orders modulo factors.}
+For an exponent \(e\), set \(z=3^{2458e}\bmod C\).
+If \(k\mid e\), Fermat's theorem gives \(z=1\bmod p\).
+If \(k\mid eq\) for a prime \(q\), the order of \(z\) modulo \(p\)
+divides \(q\). We check \(\gcd(z-1,C)=1\) and use the fast
+\(P-1\) stage two of GMP-ECM 7.0.5 to exclude prime orders throughout
+a specified interval. The verifier reconstructs the effective interval
+from the wheel and transform parameters, checks that it covers the
+requested one, that each prime divisor of the wheel is below
+or equal to the lower endpoint, and that every reported stage-two
+product has gcd one with \(C\). The interval coverage is derived in
+the function \texttt{test\_P} in the
+\href{https://sources.debian.org/src/gmp-ecm/7.0.5+ds-1/pm1fs2.c/}{stage-two source}.
+
+\paragraph{Small factors.}
+Put \(J=\lfloor(2^{73}-1)/2458\rfloor=3\,842\,446\,283\,864\,642\,159\),
+\(H=\lfloor J^{1/3}\rfloor=1\,566\,279\), and
+\(Y=\lfloor\sqrt J\rfloor=1\,960\,215\,876\). Take
+\[
+ e=\prod_{r\le H} r^{\lfloor\log_r J\rfloor}
+       \prod_{H<r\le Y}r ,
+\]
+with products over primes. For \(k\le J\), at most two prime factors
+above \(H\) occur with multiplicity. If two occur, the smaller is at
+most \(Y\). Thus \(k/\gcd(k,e)\) is one or a prime above \(H\).
+The first order test excludes one and all primes through
+\(B=1300000000000\). The remaining prime \(q>B\) occurs once since
+\(q^2>J\). Its complementary factor \(k/q\) is at most
+\(\lfloor J/(B+1)\rfloor=2955727\). We next take
+\(e=\operatorname{lcm}(1,\ldots,2955727)\) and test prime orders from
+\(B\) to \(10^{14}\). The resulting bound on \(k/q\) is \(38424\).
+Repeating with \(e=\operatorname{lcm}(1,\ldots,38424)\) excludes
+prime orders through \(10^{15}\), giving \(k/q\le3842\).
+An independent FLINT convolution computes the entire ordinary product
+\(\prod_{i=1}^{B}(z^i-1)\bmod C\) for the first base. Its gcd with
+\(C\) is one.
+
+\paragraph{All factors.}
+Let \(L=10^7\) and \(U=\lfloor(C-1)/2458\rfloor\). Take
+\(e=\prod_{r\le L}r^{\lfloor\log_r U\rfloor}\). Then
+\(k/\gcd(k,e)\) is exactly the product of all prime powers in \(k\)
+whose prime exceeds \(L\). The order of the single archived residue
+\(z=3^{2458e}\bmod C\) modulo each \(p\mid C\) divides that product.
+If its order were at most \(L^2\), it would be one or a single prime
+in \((L,L^2]\). The fourth order test excludes both cases. Grouping
+the primes in \(e\) by their exponent and using GMP primorials
+independently reproduces \(z\). For a prime
+\(p\le2^{73}\) the small-factor tests give \(\operatorname{ord}_p(z)=q\).
+
+The odd part of \(\lvert\mathrm{GL}_{1229}(\mathbb F_2)\rvert\) is
+\(G=\prod_{j=1}^{1229}(2^j-1)\). Since \((L+1)^{41}>U\),
+every prime valuation of \(\operatorname{ord}_p(z)\) is at most \(40\).
+Set \(w=z^{G^{40}}\bmod C\). A prime \(r\) surviving in
+\(\operatorname{ord}_p(w)\) satisfies \(\operatorname{ord}_r(2)>1229\).
+A fifth order test on \(w\) excludes one and every prime through
+\(L^2\), so \(\operatorname{ord}_p(w)>L^2\) for every \(p\mid C\).
+When \(p\le2^{73}\), this forces \(\operatorname{ord}_p(w)=q\).
+
+\paragraph{Consequences for sparse supports.}
+Suppose a root \(\alpha\) fails the prime-index test for \(p\), so
+\(\alpha^{M/p}=1\). Every unit modulo \(M\) congruent to one modulo
+\(M/p\) fixes \(\alpha\) under powering. If \(p\parallel M\), this
+kernel is cyclic of order \(p-1\), by the Chinese remainder theorem.
+It therefore has a cyclic subgroup of order greater than \(10^{14}\)
+whose prime divisors exceed \(10^7\) and avoid the order of
+\(\mathrm{GL}_{1229}(\mathbb F_2)\). If \(p^2\mid M\), the kernel
+itself is cyclic of prime order \(p>10^{14}\), and
+\(\operatorname{ord}_p(2)=1229\). In both cases the subgroup order
+is coprime to \(\lvert\mathrm{GL}_{1228}(\mathbb F_2)\rvert\).
+It is also coprime to the order
+\(2^{1228}\lvert\mathrm{GL}_{1228}(\mathbb F_2)\rvert\) of a
+nonzero-vector stabilizer in \(\mathrm{GL}_{1229}(\mathbb F_2)\).
+The same subgroup fixes every root failing the index test for this \(p\).
+In a counterexample, Section~\ref{sec:1229-fourteen} therefore gives
+one such subgroup fixing the roots of at least \(22\,827\) surviving
+reciprocal pairs.
+
+If \(C\) has fourteen prime factors with multiplicity, at least eight
+of them lie below \(2^{73}\). Indeed the local lower bound
+\(b=8\,317\,007\,399\,072\,301\,057\) from Section~\ref{sec:1229-fourteen} gives
+\((b+1)^7(2^{73}+1)^7>C\). The smallest factor is at most
+\(\lfloor C^{1/14}\rfloor=184\,607\,293\,229\,374\,782\,555\), hence its
+coefficient \(t\) is at most \(75\). The odd order of \(2\) modulo
+\(p\) implies \((2/p)=1\), so \(p\equiv 1,7\pmod8\). As
+\(2458\equiv2\pmod8\), this excludes \(t\equiv2\pmod4\), leaving
+\(56\) possible coefficients.
+
+The file \nolinkurl{data/degree-1229-cofactor-shapes.json} records the
+residues. Run \nolinkurl{scripts/check_1229_semismooth.py} with
+\texttt{--independent-low} and \texttt{--independent-universal} to
+reproduce both arithmetic checks.

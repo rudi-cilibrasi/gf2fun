@@ -57,6 +57,9 @@ def main():
     parser.add_argument("--ntl", help="compiled scripts/prime_degree_trinomials.cpp for an exhaustive census")
     parser.add_argument("--table", type=Path, default=DATA / "composite-order-witnesses.json",
                         help="JSON table of witnesses and order factorizations")
+    parser.add_argument("--prime-certificates", type=Path,
+                        default=DATA / "composite-order-prime-certificates.json.gz",
+                        help="gzip archive of PARI ECPP certificates for matching order factors")
     parser.add_argument("--degree", type=int, help="verify only this degree from the table")
     args = parser.parse_args()
     if hasattr(sys, "set_int_max_str_digits"):
@@ -67,7 +70,7 @@ def main():
             parser.error(f"degree {args.degree} is absent from the witness table")
         rows = {str(args.degree): rows[str(args.degree)]}
     primes = {p for row in rows.values() for p in row["order_factors"]}
-    certified = certified_primes(DATA / "composite-order-prime-certificates.json.gz", primes, args.gp)
+    certified = certified_primes(args.prime_certificates, primes, args.gp)
     for degree, row in rows.items():
         if "primo_certificate" in row:
             p = max(row["order_factors"])

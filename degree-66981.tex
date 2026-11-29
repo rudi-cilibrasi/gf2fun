@@ -1,0 +1,53 @@
+\clearpage
+\section{Minimum primitive weight and shortest tap span in degree 66,981}
+\label{sec:degree-66981-orders}
+Let $n=66981=3\cdot83\cdot269$ and $G=2^n-1$. The minimum primitive
+weight is five. The unique irreducible pentanomial minimizing its largest
+interior exponent is $X^n+X^{56}+X^{19}+X^{11}+1$, whose roots have
+order $G$. Among the $\binom{85}{3}=98770$ triples $0<a<b<c\le85$,
+the complete list giving an irreducible $X^n+X^c+X^b+X^a+1$ is
+\[
+(11,19,56),\quad(27,28,58),\quad(2,9,65),\quad(7,60,73),\quad(9,48,79),\quad(5,27,80).
+\]
+The order for $(27,28,58)$ is exactly $G/7$. The other five triples and
+the two further triples $(36,68,86)$ and $(27,102,106)$ have order $G$.
+
+The exhaustive checker \nolinkurl{scripts/check_66981_tap_span.py}
+discards every support with a factor of degree at most eight and tests
+$X^{2^n}=X\pmod f$ on the remaining 26,115. For each fixed point,
+$\gcd(f,X^{2^{n/p}}-X)=1$ for $p=3,83,269$ proves irreducibility.
+All eight supports satisfy $X^G=1\pmod f$. Among their 112 powers
+$X^{G/q}$ for the fourteen distinct primes $q\mid G$, only $(27,28,58)$
+at $q=7$ gives one. Since $7^2\nmid G$, these tests determine every
+stated order. NTL independently verified irreducibility and the 112 powers.
+
+Swan's theorem in Section~\ref{sec:trinomial-density} restricts an
+irreducible trinomial, up to reciprocation, to a dilation of
+$X^m+X^2+1$ with $m\mid n$. For $m=n$, $X^6+X+1$ divides it. Otherwise
+choose a prime $p\mid n/m$. Each of $3,83,269$ is $3$ or $5\bmod 8$,
+so $2$ has even order modulo $p$ and $p\nmid 2^m-1$. Thus every root
+of an irreducible base polynomial in $\mathbb F_{2^m}$ is a $p$th power
+there, making its dilation reducible. A reducible base remains so after
+dilation. This excludes every trinomial.
+
+Of the fourteen primes, twelve were proved directly and the 6,616-digit
+prime was verified in Section~\ref{sec:semiprime-22327}. The
+\href{https://factordb.com/index.php?id=1100000000850312123}{certificate
+uploaded by Alex Kruppa} proves the 13,217-digit prime
+$\Phi_{66981}(2)/157923222309031$ in 725 elliptic steps ending at
+151464805363313251. At the first complete local replay PARI/GP had
+verified 501 steps and a separate GPU implementation had verified 261,
+with 37 verified by both. Both implementations subsequently verified
+all 725 steps independently. A fresh parse checked every chain link and the
+terminal prime. The manifest beside the archive records a sufficient
+cover by GPU steps 1--252 and PARI steps 253--725.
+
+Use \nolinkurl{scripts/check_mers_project_orders.py} to replay the order
+table. The exhaustive checker uses CUDA 12 with CuPy and FLINT, or FLINT
+alone with \texttt{--cpu}. The portable PARI verification of the largest
+prime resumes from its saved steps.
+\begin{verbatim}
+uv run --no-project --with python-flint==0.9.0 \
+  python scripts/replay_primo_steps.py --table data/degree-66981-orders.json \
+  --degree 66981 --index 13 --jobs 3 --checkpoint .lake/degree-66981
+\end{verbatim}

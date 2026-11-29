@@ -1,0 +1,46 @@
+\section{A primitive pentanomial in degree 130,439}
+\label{sec:130439-pentanomial}
+\begin{theorem}
+The binary polynomial
+\[
+                f=X^{130439}+X^{408}+X^{88}+X^{16}+1
+\]
+is primitive.
+\end{theorem}
+\begin{proof}
+Put $n=130439$, $M=2^n-1$, $p=260879$ and $P=M/p$.
+Trial division proves $p$ prime. The primality of $P$ is
+\href{https://t5k.org/primes/page.php?id=135686}{Alan Mock's 2023 ECPP
+result}; the original
+\href{https://factordb.com/cert/1100000000013752311}{39,261-digit
+primality certificate} is independently replayable. The 2,344 links end at the prime $2291705898059957$.
+For $x=X\bmod f$, powering gives
+\[
+ x^M=1,\qquad \operatorname{wt}(x^P)=65099,\qquad
+ x^p=x^{817}+x^{177}+x^{33}+x .
+\]
+Here the weight is that of the unique degree-less-than-$n$ remainder.
+The last identity also follows by squaring the defining equation and
+multiplying by $x$, since $p=2n+1$. The two prime-index powers therefore
+differ from one. The $M$ distinct powers of $x$ exhaust the nonzero
+residues of $\F[X]/(f)$ and are units, so the quotient is a field
+and $x$ is primitive.
+
+The search tested interior exponents divisible by eight, after
+excluding factors of degree at most 16. For this odd $n\equiv7\bmod8$
+the integer derivative of such a lift is $nX^{n-1}\bmod8$.
+The discriminant is therefore $(-1)^{n(n-1)/2}n^n=1\bmod8$;
+the Stickelberger--Swan criterion gives an odd number of binary
+irreducible factors. Among the surviving supports, repeated squaring
+found the displayed one with $x^{2^n}=x$.
+\end{proof}
+Run \nolinkurl{python scripts/check_130439.py} to replay the three
+field powers with the Python standard library. The verifier spreads
+each four coefficient bits into a byte before folding the square with
+the five terms of $f$. An independent NTL run confirmed irreducibility
+and both prime-index powers. Replay it by sending the input
+\texttt{130439 16 88 408 260879} to
+\nolinkurl{scripts/check_large_prime_degree_supports.cpp} built as an
+executable and invoked with \texttt{--orders}. For the separate integer
+certificate, use \texttt{--degree 130439 --prove-primes --fetch-to}
+with a cache directory in \nolinkurl{scripts/check_gao_vanstone.py}.

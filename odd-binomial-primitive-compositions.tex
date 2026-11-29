@@ -1,0 +1,193 @@
+\clearpage
+\section{Five-term compositions with an odd binomial}
+\label{sec:odd-binomial-five}
+
+Let \(H(X)=X^a+X^b\) with \(1\le a<b\) both odd and coprime.
+Write \(m=b-a\). The coprimality condition is automatic for primitive
+compositions: if an irreducible polynomial of degree \(n\) has the
+form \(V(X^t)\) with \(t>1\), the order of a root is at most
+\(t(2^{n/t}-1)<2^n-1\).
+
+\begin{theorem}
+Suppose \(F=M(H)\) is a primitive binary polynomial with at most five
+terms and \(M\) is monic of degree \(k>1\).
+If \(a>1\), then \(M=Y^2+Y+1\) or \(Y^4+Y+1\).
+The same conclusion holds in every even outer degree, including \(a=1\).
+Both outer polynomials occur with \(a>1\): for \((a,b,k)=(5,13,2)\) and
+\((7,13,4)\) the resulting polynomial is primitive.
+
+For \(a=1\) and odd \(k>1\), the degree-nine example of
+Theorem~\ref{thm:all-projective-five-term-compositions} and the
+following single family exhaust the possibilities:
+\[
+ s=2^d,\quad b=s-1,\quad k=s+1,\quad
+ F=1+X^3+X^{3s-3}+X^{s^2-s+1}+X^{s^2-1},\qquad
+ M=1+Y^3+Y^{s+1}.
+\]
+For this last family primitivity requires even \(d\ge44\). A set of
+even parameters of relative natural density exceeding \(9/10\) gives
+reducible compositions.
+\end{theorem}
+
+\begin{proof}
+A nonzero element of \(\mathbb F_2[H]\) vanishing to order \(aj\)
+at zero vanishes to order \(tj\) at one, where
+\(t=2^{v_2(m)}\). For an odd integer \(v>1\) put
+\(R_v(Z)=(1+Z^v)/(1+Z)\). The orders of
+\(R_v(X^m)+1\) at zero and one are \(m\) and
+\(t(2^{v_2(v-1)}-1)\), respectively. Membership in
+\(\mathbb F_2[H]\) would give
+\(m=a(2^{v_2(v-1)}-1)\), impossible because \(m\) is even and \(a\)
+is odd. We also use that if a positive power of two of a polynomial
+lies in \(\mathbb F_2[H]\), the polynomial itself belongs to this ring.
+Indeed the rational function extension defined by \(H\) is separable
+and a reduced fraction in \(H\) that is a polynomial in \(X\) has
+constant denominator.
+
+If exactly two exponents \(A<B\) in a polynomial in \(H\) are odd,
+its derivative is
+\(X^{A-1}(1+X^{B-A})=X^{a-1}(1+X^m)M'(H)\).
+The orders at zero and one give
+\(A=a(j+1)\), \(2^{v_2(B-A)}=t(j+1)\), so \(j=0\) and \(A=a\).
+The divisibility \(1+X^m\mid 1+X^{B-A}\) gives \(B-A=mv\)
+with \(v\) odd. Hence \(M'(H)=R_v(X^m)\), forcing \(v=1\).
+Thus the odd part is exactly \(H\). Likewise if \(X^A+X^B\)
+belongs to \(\mathbb F_2[H]\) with \(0<A<B\), its orders at zero
+and one show \(A=aj\) and \(tj=2^{v_2(B-A)}\).
+Taking the \(j\)-th root yields a binomial whose two exponents are
+odd, since \(j\) is a power of two and \((B-A)/j\) is even.
+The preceding argument shows the original binomial is \(H^j\).
+
+Irreducibility gives \(F(0)=F(1)=1\), \(F'\ne0\) and \(F'(1)=0\).
+The number of odd exponents is two or four. In the former case,
+subtracting \(1+H\) leaves either zero or a binomial on two positive
+even exponents. For \(k>1\) this gives \(M=1+Y+Y^{2^i}\) with
+\(i\ge1\). Every root of this outer polynomial is fixed by
+\(2^{2i}\)-th powering, so irreducibility requires \(2^i\le 2i\),
+or \(k=2,4\). Four odd exponents force \(k\) odd.
+
+In that case split the positive powers of \(H\) by their exponents
+modulo \(m\). Each part supplies a polynomial supported on just one
+residue modulo \(m\); the residues are distinct since \(\gcd(a,m)=1\).
+Every nonempty part vanishes at one. Two parts would both be binomials,
+hence powers \(H^{2^i}\); only \(H\) has odd exponents. Consequently
+there is one part, and with \(c\) the least positive outer exponent,
+\[
+ F+1=X^{ac}Q(X^m),\qquad
+ Q(Z)=(1+Z)^c R(J(Z)),\quad J= Z^a(1+Z)^m,\quad R(0)=1.
+\]
+Here \(M(Y)=1+Y^c R(Y^m)\) and \(c\) is odd. The four-term polynomial
+\(Q\) has exact order \(c\) at one. The binary multiplicity bound
+in Section~\ref{sec:polylogarithmic-primitive-compositions} gives
+\(c=1+p\), where \(p=0\) or \(p\ge2\) is a power of two.
+Since \(k\) is odd, the two largest exponents of \(H^k\) are
+\(bk,bk-m\); lower powers have degree at most \(bk-b\).
+Thus \(Q=1+Z^v+Z^e+Z^{e+1}\), with \(0<v<e\), and
+\[
+                 R_v(Z)+Z^e=(1+Z)^p R(J(Z)).             \tag{*}
+\]
+The same geometric sum notation applies to even \(v\). Evaluation
+at one gives \(v\) even for \(p=0\), and odd otherwise.
+
+No odd repunit \(R_l\) with \(l>1\) belongs to \(\mathbb F_2[J]\).
+Its sum with one has order one at zero and odd order at one, whereas
+the corresponding orders for a polynomial in \(J\) are \(aj,mj\).
+The separability observation applies also to \(J\).
+If \(v=1\), equation (*) forces \(p=2^{v_2(e)}>0\); writing
+\(e=pl\) gives \(R(J)=R_l^p\), and hence \(l=1\).
+Then \(M=1+Y^c\) is reducible. If \(a>1\) and \(v>1\), the
+coefficient of \(Z\) on the left of (*) is one and that on the right
+is zero. This proves the assertion for all \(a>1\).
+
+It remains to take \(a=1\) and \(v\ge2\). Split (*) into its even
+and odd parts, taking square roots of the even exponents after
+removing the odd part's factor \(Z\). In residue \(i=0,1\), the
+right side becomes
+\((1+Z)^{(p+mi)/2} R_i(J)\), by writing
+\(R(Y)=R_0(Y)^2+Y R_1(Y)^2\).
+In the residue other than \(e\bmod2\), the left side is
+\(R_l\) with \(l=\lceil v/2\rceil\) at \(i=0\) and
+\(l=\lfloor v/2\rfloor\) at \(i=1\).
+Its constant term forces \(R_i(0)=1\).
+Since \(R_l=(1+Z)^{2^{v_2(l)}-1}R_{l/2^{v_2(l)}}^{2^{v_2(l)}}\),
+the order at one and the odd-repunit exclusion give exactly
+\[
+                l=1+(p+mi)/2,\qquad l\text{ a power of two}.       \tag{**}
+\]
+
+For odd \(e\), (**) gives \(p=0,v=2\) or \(p=2,v=3\).
+In the first case \(Z+Z^e\in\mathbb F_2[J]\), so its orders at
+zero and one give \(2^{v_2(e-1)}=m\). Then \(b=1+m\) is in the
+family of Theorem~\ref{thm:all-projective-five-term-compositions}.
+In the second case differentiate (*) and use \(J'=(1+Z)^m\):
+\[
+             (1+Z)^{m+2} R'(J)=1+Z^{e-1}.
+\]
+The constant term gives \(R'(0)=1\), whence \(m+2=2^{v_2(e-1)}\).
+Dividing and applying the odd-repunit exclusion gives \(e=m+3\).
+Now \(R(J)\) has degree \(m+1\), and \(R=1+Y\). Substitution into
+\(M(Y)=1+Y^cR(Y^m)\) gives the displayed exceptional family.
+For odd \(d\), \(s+1\) is divisible by three, so this \(M\) is a
+polynomial in \(Y^3\) and is never primitive. The relative norm of
+a primitive root of \(M(H)\) is its outer root, which must be primitive.
+
+For even \(e\) put \(h_0=m+p+2\), a power of two by (**).
+If \(p=0\) then \(v=h_0\) and
+\(R(J)=(1+Z)^{m+1}+Z^e\). Differentiation gives \(R'=1\).
+Write \(R(Y)=Y+D(Y)^2\), so
+\(D(J)=(1+Z)^{m/2}+ Z^{e/2}\).
+For \(m>2\), \(m/2\) is odd and exceeds one. The derivative of this
+last identity has order \(m/2-1\) at one if \(e/2\) is even and order
+zero otherwise, contradicting divisibility by \(J'\).
+The case \(m=2\) is the classified cubic.
+
+If \(p>0\), then \(v=h_0+1\), and (*) gives
+\[
+ R(J)=(1+Z)^{m+1}+Z^{h_0}R_l^p,\qquad e=h_0+pl,\quad l\text{ odd}.
+\]
+Indeed the first term comes from \(R_{h_0}=(1+Z)^{h_0-1}\),
+and the exact order of \(Z^{h_0}+Z^e\) at one is \(p\), since
+\(R(J)(1)=1\). Again \(R'=1\) and
+\(D(J)=(1+Z)^{m/2}+Z^{h_0/2}R_l^{p/2}\).
+For \(p\ge4\) the second summand has zero derivative and \(m/2\)
+is odd, giving a derivative of order \(m/2-1<m\) at one.
+For \(p=2\), \(m=h_0-4\), \(h_0\ge8\).
+If \(l>1\), the derivative is
+\(Z^{h_0/2}R_{(l-1)/2}^2\). At zero its order forces
+\(D'(Y)\) to have order \(h_0/2\). The order at one then gives
+\(2^{v_2(l-1)}=2+m(1+h_0/2)\). The right side is greater than
+two and is two modulo four, a contradiction. If \(l=1\),
+\(R(J)\) has degree \(h_0=m+4\), indivisible by \(m+1\).
+This exhausts the cases.
+\end{proof}
+
+For the finite and density statements, write $M_d(Y)=1+Y^3+Y^{2^d+1}$
+and $F_d=M_d(X+X^{2^d-1})$ for $d\ge2$.
+If $P$ is irreducible of degree $j$, evaluation of either polynomial
+modulo $P$ depends only on $d\bmod j$. Indeed the $d$-fold squaring
+map on its residue field has period $j$ as a function of $d$, and
+the residue of $X$ is a unit for every divisor used here.
+A proper divisor of $M_d$ gives a proper divisor of $F_d$ by composition.
+The $35$ explicit polynomials in
+\path{data/odd-binomial-composition-divisors.csv} give a proper divisor
+for every even $d$ from $2$ through $42$. For example at $d=2$ and
+$d=4$, the factors of the compositions with respective masks
+$\mathtt{3d}$ and $\mathtt{2bd9f}$ have degrees $5$ and $17$.
+At $d=28$ the table gives a degree-$212$ factor of the outer polynomial.
+
+For the density, remove the listed progressions with modulus dividing
+$5\,405\,400$ from the even residues modulo that integer. For each listed
+prime $j$ coprime to it, multiply the surviving fraction by $1-h_j/j$,
+where $h_j$ counts its distinct listed residues. The Chinese remainder
+theorem makes this product exact for the progressions used in this
+calculation. Their union covers more than $90\%$ of the even integers.
+All listed divisors are proper once the degrees of the two polynomials
+exceed $212$. Including the odd-$d$ obstruction, primitivity is excluded
+for a set of parameters of natural density exceeding $95\%$.
+Every arithmetic progression of parameters also contains an infinite
+arithmetic subprogression of reducible examples. Choose any parameter
+$d_0\ge2$ in the progression, an irreducible divisor of $M_{d_0}$ of
+degree $j$, and write $v$ for the step of the progression. The same
+divisor is proper in $M_{d_0+t\operatorname{lcm}(v,j)}$ for every $t\ge1$.
+The verifier \path{scripts/check_odd_binomial_compositions.py} replays
+all divisions, degree comparisons, density counts and primitive examples.

@@ -1,0 +1,305 @@
+\clearpage
+\section{Three levels of descent for two degree-1229 pentanomials}
+\label{sec:1229-q256-dyadic}
+In the binary $q=256$ model of Section~\ref{sec:1229-cubic-constant-descent},
+let $x$ denote the field coordinate and let $r$ denote the indicated
+pentanomial root in that model. The following table gives the complete
+factorization degrees of the reduced binary representative of $x^i r^{2^j}$.
+The table lists repeated degrees according to multiplicity.
+\[
+\begin{array}{c|r|r|l}
+\text{interior exponents of }r\text{'s polynomial} &j&i&\text{degrees}\\ \hline
+ 2,6,15  &253&2332&1,3,3,3,192,1024\\
+ 27,50,77&165&3180&12,192,1024
+\end{array}
+\]
+For each root, both large factors have explicit multiplicative
+reductions. The factors of degree $1024$ reduce in two levels to
+values of binary polynomials with irreducible degrees dividing $256$.
+The factors of degree $192$ reduce to degrees dividing $48$.
+The remaining starting factors split over $\mathbb F_{2^{24}}$.
+All identities hold in the original multiplicative group of order $2^{1229}-1$.
+
+For a first-level parent $P$ of degree $2m$, the archive gives
+two products $A,B$ of distinct monic irreducibles of degree $m$.
+It verifies directly in the binary field that
+\[
+        (P(x)B(x))^{256}=x^{512m}A(x).
+\]
+The $257$ source factors in $A$ and the five residual factors in $B$
+are all different. This leaves $262$ degree-$512$ parents and $262$
+degree-$96$ parents for each candidate. Each has the following
+second-level certificate.
+
+Write $2m$ for the degree of a second-level parent $P$, take
+$z=T\bmod P$ and put $Q=(T+z)(T+z^{2^m})$.
+The archive gives $a,b,c,d\in\mathbb F_{2^m}$ with $ad+bc\ne0$.
+Let $H_0=T^6+T^5+T^2+T+1$, $H_1=T^2$ and
+\[
+ J=(aH_0+bH_1)(c^q T+d^q)+(cH_0+dH_1)(a^q T+b^q).
+\]
+For every archived matrix the polynomial $Q$ divides $J$, and
+the monic associate of $J/Q$ divides $T^{2^m}+T$.
+The polynomial
+\[
+ S=(aT+b)(cT+d)^q+(cT+d)(aT+b)^q
+\]
+splits over $\mathbb F_{2^m}$, since the associated projectivity
+takes its roots into $\mathbb P^1(\mathbb F_q)$ and $8\mid m$.
+The model equation $x=H_0(x^q)/H_1(x^q)$ gives
+$J(x^q)=H_1(x^q)S(x)$.
+Take the norm of the coefficients down to the binary constants,
+meaning the product over all $m$ conjugate polynomials, fixing $T$.
+The norm of $Q$ is $P$. A linear factor at a point of binary degree
+$e\mid m$ has norm equal to its binary minimal polynomial to the
+power $m/e$, and nonzero constants have norm one. This proves the
+second-level reduction. All evaluated factors are nonzero by their
+degrees. Raising to $q$ and raising to $2^j$ are invertible in the
+multiplicative group, so the two levels give expressions for $r$ itself.
+
+\paragraph{Ratios in the original coordinate.}
+Each of the two sparse roots also satisfies $r=U(x)/V(x)$, with
+$U,V$ binary irreducibles of degrees $1024$ and $256$, respectively.
+Each root also admits the three-factor representation
+\[
+           r=\frac{P_{256}(x)P_{512}(x)}{D_{512}(x)},
+\]
+where subscripts give the degrees. All three factors have first-level
+identities of the form above. For each root the $786$ distinct children have
+second-level pencils, reducing the whole root to values of irreducibles
+of degrees dividing $128$, including the coordinate $x$ itself.
+
+To find the last ratio, write $D$ for a binary polynomial of degree
+at most $512$ and impose that the reduced representative of $rD(x)$
+has degree at most $768$. These are binary linear conditions on the
+coefficients of $D$. Prescribing the leading coefficients and the
+values at zero and one for both polynomials leaves a $47$-dimensional
+affine solution space for each of these two roots. Test its elements for $D$
+irreducible and $rD(x)$ having one irreducible factor of each of
+degrees $256,512$. The certificate needs only the successful
+denominator and the descent data.
+
+The data are in \nolinkurl{data/degree-1229-q256-dyadic.json.gz}.
+Run \nolinkurl{scripts/check_1229_q256_dyadic.py} with the compiled
+companion C++ verifier. It checks both sparse-root embeddings,
+factors the starting representatives, checks the ratios and first-level
+identities, and verifies the field and polynomial conditions at every
+second-level parent. With \texttt{--expand} it reconstructs each
+final product and checks its value against $r^{65536}$. Each product
+uses $137288$ distinct irreducibles of degree $128$, $68644$ of
+degree $64$, and the coordinate $x$. The numerical logarithms needed for a full-order
+test remain undetermined.
+
+\paragraph{Third-level certificates for every degree-128 factor.}
+For both pentanomials the entire root has an explicit expression using
+irreducible polynomial values of degrees dividing $64$. Each of the
+$137288$ degree-$128$ factors at the second level of each expression has
+a split projectivity over $k=\mathbb F_{2^{64}}$. The following
+encoding reconstructs such a projectivity from one positive integer
+per factor. The largest integer used is $3692$ for the Seroussi
+polynomial and $4145$ for the pentanomial with taps $(27,50,77)$.
+
+For a degree-$128$ parent $P$, compute in $K=\mathbb F_2[T]/P$ with
+$z=T\bmod P$, $q=256$, and $\bar t=t^{2^{64}}$. Put
+$\gamma=z^{2^{120}}$ (so $\gamma^q=z$), $\beta=R(z)$, and
+\[
+ I=\frac{(\gamma+\beta)(\bar\gamma+\bar\beta)}
+          {(\gamma+\bar\gamma)(\beta+\bar\beta)} .
+\]
+The verifier checks that these four input points are distinct. A
+projectivity over $k$ sending $(\gamma,\bar\gamma,\beta)$ to
+$(t,\bar t,t^q)$ also sends $\bar\beta$ to $\bar t^q$. Cross-ratio
+invariance gives the same $I$ on the output quadruple. Set
+$B=t+\bar t$ and $D=t+t^q$. If $B+B^q=\delta$, the cross-ratio
+condition becomes the second of the two binary-linear equations
+\[
+       B+B^q=\delta,\qquad D^2+\delta D=I(B^2+\delta B).
+\]
+To decode an archived index $j$, choose the first
+$e=z^i+\bar z^i$, $i=1,2,\ldots$, with $e^{2^{32}}\ne e$, and
+use $\delta=e^j+(e^j)^q$. This $e$ exists since the powers of $z$
+span $K$ and the relative trace maps $K$ onto $k$.
+Binary elimination gives one solution and a basis of the kernel.
+Quotient the kernel by the translations $t\mapsto t+a$,
+$a\in\mathbb F_q$, using the map $t\mapsto t+t^q$.
+Translation on the image leaves the source subline and the split
+condition unchanged.
+
+For each representative with distinct output points, the ordered triples
+give a unique projectivity. Direct substitution checks that its
+normalized matrix lies in $k$, that its determinant is nonzero, and
+that its compact polynomial contains $(T+z)(T+\bar z)$ with residual
+dividing $T^{2^{64}}+T$. This test succeeded for all $274576$ parents
+counted across the two roots. The norm identity proved above expresses
+each parent using only degrees dividing $64$. The factors of degrees
+one and $64$ already present at the preceding level remain admissible.
+The option \texttt{--third} checks the full second-level products,
+orders their degree-$128$ factors by binary coefficient mask, and
+decodes and checks each corresponding entry of \texttt{third\_indices}.
+
+
+\paragraph{Expanded field identities.}
+Writing $h$ for a monic binary irreducible, the third round gives
+\[
+ r^{16777216}=x^{-4286578688}\prod_{h\in S_r}h(x)^{e_h}
+    \quad\text{in }\mathbb F_{2^{1229}}^\times .
+\]
+For each root $S_r$ consists of exactly $36{,}038{,}100$ distinct
+irreducibles of degree $64$, all with nonzero signed exponent $e_h$.
+The two sets $S_r$ are disjoint. Each of the $137288$ new projectivities
+contributes $257$ source points and five residual points, and the
+preceding expression already had $68644$ degree-$64$ factors.
+The option \texttt{--multiply-third} constructs the binary minimal
+polynomial of each point, combines the signed multiplicities, multiplies
+out both identities in the original field, and compares the ordered
+coefficient masks from the two computations.
+
+\paragraph{Coincidences among the four input points.}
+For every $d=2m>2$ dividing $3072$ with $8\mid m$, let $z$ have binary
+degree $d$, $\bar z=z^{2^m}$, and $\gamma^q=z$. Then $R(z)$ differs
+from both $\gamma$ and $\bar\gamma$. To see this, put
+$F(T)=R(T^q)$ and write $R(R(T))=A(T)/B(T)$ in lowest terms.
+Either coincidence would give $F(z)=z$ or $F(z)=\bar z$.
+Since $F$ commutes with conjugation, each implies $F(F(z))=z$.
+The exact polynomial gcd over $\mathbb F_2$ is
+\[
+ \gcd\bigl(A(T^{65536})+T B(T^{65536}),\ T^{2^{3072}}+T\bigr)
+          = T^3+1 .
+\]
+Its three roots all lie in $\mathbb F_4$, whereas $z$ has degree $d>2$.
+The checker \nolinkurl{scripts/check_1229_q256_pencil_collisions.cpp}
+computes the gcd by modular squaring with the degree-$2359296$
+polynomial displayed as its first argument.
+
+The only remaining coincidence is $R(z)=R(\bar z)$.
+Writing $u=z+\bar z$ and $v=z\bar z$ gives the exact criterion
+\[
+                 v^3+(u^3+u^2)v^2+v+u=0 .
+\]
+Indeed $R(z)=z^4+z^3+1+z^{-1}+z^{-2}$. Adding its conjugate and
+multiplying by $v^2/u$ gives the cubic. For each $u\ne0$ there are
+at most three possible $v$. Hence at most $3(2^m-1)/m$ binary
+irreducibles of degree $2m$ have a coincidence. Each such irreducible
+contributes exactly $m$ distinct pairs $(u,v)$, one for each
+conjugate quadratic over $\mathbb F_{2^m}$.
+
+The exact counts are ten degree-$16$ and $2080$ degree-$32$ inputs.
+For each monic irreducible $L$ of degree $e\mid m$, factor the binary
+fibre $W_L=h_1^e L(h_0/h_1)$. Its degree-$2m$ factors comprise
+the inputs with $L(R(z))=0$, and no input occurs in two fibres.
+The model identity gives
+\[
+                         W_L(x)^q=x^{2qe}L(x).
+\]
+For one of the ten degree-$16$ inputs and 90 of the $2080$ degree-$32$
+inputs, every other irreducible factor of the fibre has degree
+dividing $m$. The displayed formula isolates each such input in
+degrees dividing $m$, since its multiplicity is at most $6m$ and
+is a unit modulo $2^{1229}-1$. The same checker factors all the fibres
+for $m=8,16$ and verifies these counts.
+
+\paragraph{A quadratic-cover obstruction at degree $32$.}
+Put $k=\mathbb F_{q^2}$, $q=256$. For any of the $2080$ inputs
+with $\beta=R(z)\in k$, no rational function $f\in k(W)$ of degree
+one or two can satisfy $f(\gamma)^q=f(\beta)$ when every geometric
+preimage of each finite $\mathbb F_q$ value is $k$-rational.
+This includes arbitrary projective changes of source and target.
+
+For a separable $f$ of degree two, the extension $k(W)/k(f)$
+is Galois. Its involution is a projectivity with one $k$-rational
+fixed point in characteristic two. A projective choice of input
+coordinate $v$ puts the involution in the form $v\mapsto v+1$.
+Its fixed field is $k(v^2+v)$, so $f=M(v^2+v)$ for a projectivity
+$M$ over $k$. The image of the rational points under $v^2+v$ is
+infinity together with the absolute-trace-zero hyperplane of $k$.
+
+The branch value $M(\infty)$ must lie in $\mathbb P^1(\mathbb F_q)$.
+Otherwise $M^{-1}(\mathbb P^1(\mathbb F_q))$ is an affine norm
+circle $h+\rho\langle\lambda\rangle$, where $\rho\ne0$ and
+$\lambda$ has order $q+1=257$. Indeed the equation
+$M(w)^q=M(w)$, written projectively and cleared of denominators,
+has a nonzero $w^{q+1}$ coefficient in this case. Translating and
+scaling gives the norm-one equation. All but at most one of its
+$257$ points must have trace zero. In cyclic order at least $256$
+consecutive points have the same trace, so
+$\operatorname{Tr}(\rho(1+\lambda)\lambda^j)=0$ for $255$
+consecutive indices. Any $16$ consecutive powers of $\lambda$
+form a binary basis of $k$, since $2$ has order $16$ modulo $257$.
+This contradicts nondegeneracy of the absolute trace pairing.
+
+Now send the branch value to infinity by a projectivity over
+$\mathbb F_q$, which commutes with $q$-powering. In these target
+coordinates the finite rational image is an affine trace hyperplane
+$\operatorname{Tr}_{k/\mathbb F_2}(e s)=c$ for $e\ne0$.
+It contains at least $q-1$ elements of $\mathbb F_q$, since at most
+one projective value was omitted. A binary affine hyperplane on
+$\mathbb F_q$ contains at most $q/2$ elements unless it is the
+whole field. Thus $c=0$ and
+$\operatorname{Tr}_{k/\mathbb F_q}(e)=0$, giving $e^q=e$.
+The rational image is consequently stable under $q$-powering, and
+all geometric preimages of each of its points are rational by the
+quadratic normal form. The incidence with $\beta\in k$ forces
+$\gamma\in k$, contradicting its binary degree $32$. For a
+projectivity or an inseparable quadratic, the unique geometric
+preimage of any rational value is rational, giving the same
+contradiction directly.
+
+\paragraph{Split rational covers through separable degree nine.}
+In fact, for every nonconstant $f\in k(W)$ of separable degree at most
+nine with all geometric preimages of finite $\mathbb F_q$ values in
+$\mathbb P^1(k)$, every preimage of $f(\beta)^q$ lies in
+$\mathbb P^1(k)$ whenever $\beta\in\mathbb P^1(k)$.
+This rules out the required incidence on all $2080$ degree-$32$ inputs
+even for cubic through nonic covers. Over the perfect field $k$, write
+$f=h^{2^s}$ with $h$ separable. Powering permutes $\mathbb F_q$ and
+commutes with conjugation, so it suffices to prove the assertion for
+separable $f$ of degree $d\le9$.
+
+Write $f^{(q)}$ for coefficient conjugation. Over the algebraic closure
+consider the projective fibre product
+$C:\ f(X)=f^{(q)}(Y)$ in $\mathbb P^1\times\mathbb P^1$.
+It descends to $\mathbb F_q$ by the Frobenius action
+$(X,Y)\mapsto(Y^q,X^q)$. Its rational points are the pairs
+$(x,x^q)$ with $x\in\mathbb P^1(k)$ and
+$f(x)\in\mathbb P^1(\mathbb F_q)$.
+Separability makes the fibre product generically reduced, and the
+bidegrees of its geometric components are $(h_j,h_j)$ with
+$\sum h_j=d$: the two projections have equal degree because their
+composites to the common target agree and $\deg f=\deg f^{(q)}$.
+Over the finite rational values there are $qd$ preimages with
+multiplicity. Omitting ramified preimages costs at most $4d-4$,
+since $e\le2(e-1)$ for a ramification index $e\ge2$, and
+Riemann--Hurwitz bounds the sum of $e-1$ by $2d-2$, also in the wild
+case. Each remaining point is smooth on $C$, so lies on exactly one
+Frobenius-fixed geometric component and lifts to its normalization.
+
+If $c$ geometric components are fixed, Hasse--Weil on their
+normalizations and the arithmetic genus $(h_j-1)^2$ give
+\[
+  256d-4d+4\ \le\ 257c+32\sum_{j\ \mathrm{fixed}}(h_j-1)^2
+       \ \le\ 257c+32(d-c)^2 .
+\]
+There is at least one fixed component. For $2\le d\le8$, the last
+expression on $1\le c\le d-1$ is maximized at an endpoint, and both
+endpoint values fall below the left side. At $d=9$, the same comparison
+excludes $2\le c\le8$. If $c=1$ and its bidegree is at most $(8,8)$,
+its bound is only $1825$, below $2272$. Thus the sole remaining case
+is a geometrically irreducible $(9,9)$ curve of arithmetic genus 64.
+
+Its normalization has at least $2272$ rational points, forcing genus
+$g\ge63$ by Hasse--Weil. Lauter's bound
+$N_{256}(g)\le254+32g$ applies for $225/4<g<120$
+(\href{https://arxiv.org/pdf/math/0104247}{Corollary~2}).
+At $g=63$ it gives at most $2270$ points. At $g=64$ the curve is
+smooth. Any ramified $x$ over a finite rational value would make
+$(x,x^q)$ singular, since both local maps to the target have zero
+differential there. Consequently all $9\cdot256=2304$ finite-fibre
+points are distinct, exceeding Lauter's bound of $2302$.
+
+We have proved $c=d$. Hence every component is the graph of a
+projectivity. Each graph is defined over $k$ since it is fixed by
+the square of the displayed Frobenius. For $f(x)=f(\beta)^q$,
+the point $(x,\beta^q)$ lies on one of these graphs, so
+$x\in\mathbb P^1(k)$. In particular $f(\gamma)^q=f(\beta)$ for
+$\beta\in k$ would force $\gamma\in k$, as $q$-powering on $k$ is
+its own inverse.

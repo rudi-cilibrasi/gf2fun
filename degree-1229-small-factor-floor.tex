@@ -1,0 +1,169 @@
+\clearpage
+\section{A local lower bound for every prime divisor in degree 1229}
+\label{sec:1229-small-factor-floor}
+Let $2^{1229}-1=KC$, where $K$ is the product of the four primes
+of Section~\ref{sec:1229-fourteen}. Every prime divisor of $C$ exceeds
+\[
+ B_4=19\,621\,448\,704\,786\,087\,825>2^{64}.
+\]
+Across all $639166$ irreducible pentanomials of degree $1229$, every
+root has order exceeding $2^{335}$. Across the $639144$ passing all
+four known prime tests, every root has order exceeding $2^{350}$.
+
+For $p\mid C$ with $p\le 2^{73}$, Section~\ref{sec:1229-cofactor-shapes}
+gives $p=1+2458tq$ with $q>10^{15}$ prime and $1\le t\le3842$.
+Take $e=\operatorname{lcm}(1,\ldots,3842)$ and $z=3^{2458e}\bmod C$.
+Since $t\mid e$, we have $z^q=1\bmod p$. The computed gcd
+$\gcd(z-1,C)=1$ makes the order exactly $q$ for every such $p$.
+Four fast $P-1$ stage-two windows with this same $z$ extend the
+prime-order exclusion through $U_4=7\,982\,688\,651\,255\,528$.
+Their requested endpoints, in units of $10^{14}$, are $10,27,44,61,78$.
+The transform geometry gives overlapping effective intervals and the
+larger final endpoint $U_4$. Every odd prime from $10^{15}$ through
+$U_4$ lies in a window and is coprime to its wheel. If $z$ had that
+prime order modulo $p$, a factor of a stage-two evaluation product
+would vanish modulo $p$. All $72$ evaluation products have gcd one
+with $C$. Thus $q>U_4$, $t\le481$ and $p>1+2458U_4=B_4$.
+For $p>2^{73}$ the bound follows directly.
+
+The root order bounds follow from $KB_4/46703>2^{335}$ and
+$KB_4>2^{350}$ by Section~\ref{sec:1229-fourteen}. If $C$ has
+fourteen prime factors counted with multiplicity, at least nine
+are below $2^{73}$, since $(B_4+1)^8(2^{73}+1)^6>C$.
+Its smallest prime is at most $\lfloor C^{1/14}\rfloor$, so its
+coefficient $t$ is at most nine. The odd order of $2$ modulo $p$
+gives $p\equiv1,7\pmod8$, leaving $t\in\{1,3,4,5,7,8,9\}$.
+
+The geometry and residues are in \nolinkurl{data/degree-1229-small-factor-floor.json}.
+
+Run \nolinkurl{scripts/check_1229_small_factor_floor.py}
+with \texttt{--checkpoint} to check these four windows and their
+consequences. Adding \texttt{--replay} recomputes their products with
+GMP-ECM 7.0.5. The initial order exclusion has a separate replay
+in Section~\ref{sec:1229-cofactor-shapes}.
+
+\paragraph{A selective thirteen-prime certificate.}
+A fifth complete window extends the exclusion for all $q$ through
+$U_5=30\,675\,118\,144\,630\,650$. Its $54$ products also have gcd
+one with $C$. Four larger windows suffice to exclude $t=1$ through
+$V=124\,724\,492\,279\,140\,068$ using only $21,21,21,30$ of their
+$56,56,56,60$ products, respectively.
+
+For a wheel $P$, GMP-ECM partitions its unit classes as a sum of
+sets $S_1+S_2$ modulo $P$, each symmetric about zero. In the block
+indexed by $s\in S_2$ it tests exponents
+\[
+  q=2s+(2m+1)P-2a,\qquad a\in S_1.
+\]
+If some prime $r\mid P$ divides $1+4916(s-a)$ for every $a\in S_1$,
+then $r\mid1+2458q$ throughout this block. Such a number exceeds
+$r$ in these intervals and cannot be the prime $p$. The archive lists
+one such $r$ for every discarded block and gives the gcd-one product
+for every retained block. The verifier reconstructs the CRT sets,
+checks their exact coverage modulo each prime power, sorts $S_2$ in
+the native evaluation order, and verifies all four effective intervals.
+
+The surviving cases have either $t=1$ and $q>V$, or $t\ge3$ and
+$q>U_5$, since $t=2$ would give $p\equiv5\pmod8$. Consequently
+every prime divisor of $C$ exceeds
+\[
+ B_{\rm sel}=1+2458\min(V,3U_5)=226\,198\,321\,198\,506\,413\,101.
+\]
+Now $(B_{\rm sel}+1)^{14}>C$ gives at most thirteen prime factors
+with multiplicity. Every irreducible pentanomial root has order
+exceeding $2^{338}$, and every four-test survivor exceeds $2^{354}$.
+This supplies local arithmetic evidence for the thirteen-prime
+consequences of Section~\ref{sec:thirteen-record}.
+\nolinkurl{data/degree-1229-selective-floor.json} records the fifth
+window, four partial sets and their product residues. Run
+\nolinkurl{scripts/check_1229_selective_floor.py} to check the receipt.
+The five-window selective certificate uses $219$ unit residues. With
+\texttt{--five-window --replay} the checker recomputes the five complete
+windows and reads the four larger windows through products $39,39,39,40$,
+respectively.
+
+The sixth complete window reaches $U_6=53\,614\,531\,456\,552\,146$.
+It supplies all $56$ unit products in that window, including the $21$
+already used above. Since $3U_6>V$, either $t\ge3$ and $tq>3U_6>V$,
+or $t=1$ and the selected blocks in the last three windows give $q>V$.
+Thus every prime divisor of $C$ exceeds
+\[
+ B_9=1+2458V=306\,572\,802\,022\,126\,287\,145>2^{68}.
+\]
+All $639166$ irreducible pentanomials now have root orders exceeding
+$KB_9/46703>2^{339}$, and the four-test survivors exceed $2^{354}$.
+The selective checker uses the sixth complete window by default.
+Its \texttt{--five-window} option reproduces the earlier, smaller receipt.
+
+\paragraph{Prime orders throughout the nine complete windows.}
+The four windows following the fifth have requested upper endpoints
+$530,760,990,1240$ in units of $10^{14}$. Across all nine complete
+windows, all 354 evaluation products have gcd one with $C$.
+The full interval through $V=124\,724\,492\,279\,140\,068$ therefore excludes
+$q\le V$ for every $p\mid C$ with $p\le2^{73}$, including $t>1$.
+This gives $t\le30$. The congruence $t\not\equiv2\pmod4$ leaves
+$22$ possible coefficients, and $q>V$ gives a second verification
+of the floor $B_9=1+2458V$.
+
+If $C$ has thirteen prime factors with multiplicity, at least two
+are below $2^{73}$, since $(B_9+1)(2^{73}+1)^{12}>C$.
+The smallest satisfies
+$p\le\lfloor C^{1/13}\rfloor=6\,686\,380\,298\,756\,693\,994\,461$,
+so $t\le21$. Excluding $t\equiv2\pmod4$ leaves at most $16$ possibilities.
+\nolinkurl{scripts/check_1229_small_factor_floor.py} verifies all nine
+complete windows by default. Its \texttt{--replay} option recomputes
+their products.
+
+\paragraph{Orders modulo the largest prime in a small divisor minus one.}
+For each prime $p\mid C$ with $p\le2^{73}$, write $p=1+2458tq$
+as above. Then
+\[
+  \operatorname{ord}_q(2)>134\,217\,728,\qquad
+  \operatorname{ord}_q(C/p)>131\,072 .
+\]
+In particular $q$ divides none of $|\mathrm{GL}(j,2)|$ for
+$1\le j\le 134\,217\,728$. To check the bounds, take the same
+residue $z$ of prime order $q$ modulo $p$. For $b=2,C$ set
+$x_0=z$ and $x_j=x_{j-1}^{b}\bmod C$. At $p$ the equality
+$x_j=z$ is equivalent to $b^j=1\bmod q$.
+The products $\prod_{j=1}^{J}(x_j-z)\bmod C$ have gcd one with $C$
+at the two displayed endpoints $J$. Finally $p\equiv1\pmod q$ gives
+$C/p\equiv C\pmod q$, and
+$q\le(2^{73}-1)/2458<B_9$ already implies $q\nmid C$.
+The two residues can be recomputed with
+\nolinkurl{scripts/check_1229_secondary_orders.py} and \texttt{--replay}.
+
+\paragraph{Prime factors on both sides of an unknown cofactor prime.}
+For each $p\mid C$ put $\chi_p=\bigl(\frac{-23}{p}\bigr)$.
+The product with multiplicity of the prime factors $r$ of $p-\chi_p$ satisfying
+$r>10^6$ and $\operatorname{ord}_r(2)>1229$ exceeds
+$W=159\,416\,421\,930\,130$.
+For $p\le 2^{73}$ this remains true with cutoff $10^8$.
+Quadratic reciprocity gives $\chi_p=\bigl(\frac{p}{23}\bigr)$.
+Since $C\equiv11\pmod{23}$ and $11$ is a quadratic nonresidue
+modulo $23$, some prime divisor of $C$ with odd multiplicity has $\chi_p=-1$. For this same prime, the analogous product on the $p-1$
+side exceeds $10^{14}$ with cutoff $10^7$ by
+Section~\ref{sec:1229-cofactor-shapes}.
+
+Take $A=-11/6$, so $A^2-4=-23/36$. Let $u$ be a
+root of $T^2-AT+1$ in $\mathbb F_{p^2}$. The other root is $u^{-1}$. Frobenius fixes each root
+when $\chi_p=1$ and interchanges them when $\chi_p=-1$, giving $u^p=u^{\chi_p}$. Thus $u^{p-\chi_p}=1$. Form $E$ from the largest power of
+each prime $r\le10^6$ up to $C+1$, and the largest power of each prime
+$10^6<r\le10^8$ up to $2^{73}+1$. Put
+$G=\prod_{j=1}^{1229}(2^j-1)$ and $m=EG^{47}$.
+The inequality $(10^6+1)^{48}>C+1$ ensures that no prime divisor of
+$G$ survives in the order of $u^m$. The archive gives the Lucas
+trace $V_m(A,1)=u^m+u^{-m}$ modulo $C$. Its difference from two has
+gcd one with $C$, so $u^m\ne1\bmod p$. Every prime factor of the
+order of $u^m$ exceeds $10^6$. A Williams $P+1$ stage-two computation
+with this trace checks every odd index in $[10^6,W]$ coprime
+to its wheel. All wheel primes are at most $10^6$, and all 96
+evaluation products have gcd one with $C$. Thus the order of $u^m$
+exceeds $W$. It divides $(p-\chi_p)/\gcd(p-\chi_p,m)$, proving both bounds.
+For $p\le2^{73}$ with $\chi_p=1$, its order is exactly the prime $q>V$
+from the nine windows, since $p-1=2458tq$ with $t\le30$
+and $2458t\mid E$.
+The replay in \nolinkurl{scripts/check_1229_quadratic_torus.py}
+with \texttt{--replay} recomputes the Lucas trace and all stage-two products.
+Its \texttt{--controls} option recovers prescribed factors in two quick
+positive controls of orders $100000007$ and $101\cdot103$.

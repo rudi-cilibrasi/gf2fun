@@ -1,0 +1,88 @@
+\section{Quadratic factors for a quintic in the Seroussi equation}
+\label{sec:1229-quintic-terminal-factors}
+Let $D=\mathtt{1870125a1afc83ee92029a5f71}$ denote the binary
+degree-$100$ polynomial from Section~\ref{sec:1229-seroussi-quintic-pencil}.
+Write $q=1024$, $G=2^{1229}-1$, and let $C$ be the remaining composite
+cofactor of $G$. For a nonzero field value $v$, define $L(v)$ by
+$v^{G/C}=(g^{G/C})^{L(v)}$ with $L(v)\in\mathbb Z/C\mathbb Z$.
+Two independent signed equations have the form
+\[
+ q^2 L(D(g))=b_i+\sum_{P\in\mathcal U_i}e_{i,P} L(P(g))\pmod C,
+ \qquad (|\mathcal U_1|,|\mathcal U_2|)=(448235,172730).
+\]
+The $b_i$ are known. Every $P$ in these sums is a binary irreducible of degree $40$,
+or relative degree two over $\mathbb F_{2^{20}}$. Since $q$ is a power
+of two and $C$ is odd, these logarithms suffice to determine $L(D(g))$.
+
+Start with the first quintic equation of the preceding section,
+whose residual factors include $263$ relative quartics and $344$
+relative cubics. For each quartic, a half-degree pencil splits the
+source into linear factors over $\mathbb F_{2^{40}}$ and has a
+fully split compact cofactor over the same field. The largest recorded
+line index is $684$. Substitute all these equations, taking a further
+$q$th power to clear the denominators in the exponents.
+After cancellation, $272489$ distinct binary polynomials occur.
+Of these, $1016$ have base-table logarithms, $271129$ have relative
+degree two, and $344$ have relative degree three.
+
+For each of the $344$ cubics a rank-two Hermitian pencil gives a
+$q$th-power identity with all factors of relative degree at most two.
+Each cubic exponent is divisible by $q$. Substitution therefore gives
+an integer-exponent identity directly in the degree-$1229$ field,
+\[
+                    D(g)^{q^2}=\prod_P P(g)^{e_P}.
+\]
+After collecting equal factors there are $500675$ distinct masks.
+The linear table provides $52418$ logarithms. Exactly $22$ of the
+other $448257$ masks occur in the two single-quadratic pencil
+catalogues. For each of those $22$ we reconstruct its projected
+logarithm, check the defining field power, verify coprimality with
+$C$, and test all four known prime indices. Each of the $22$ field
+values is primitive. Accumulating the $52440$ numerical contributions
+gives $b_1$. Independently, their signed product, raised to $G/C$,
+is $(g^{G/C})^{b_1}$ in the original field.
+
+The quartic indices appear in
+\path{data/degree-1229-seroussi-quartic-halves.json}. The cubic matrices are in
+\path{data/degree-1229-quintic-quadratic-frontier.json.gz}.
+The verifier \path{scripts/check_1229_quintic_quadratic_frontier.py}
+reconstructs the signed product and optionally exports its masks and
+exponents. The numerical contributions and terminal logarithms are in
+\path{data/degree-1229-quintic-terminal-logs.json}.
+The catalogue and aggregate are checked by
+\path{scripts/check_1229_quintic_terminal_logs.py}.
+
+\paragraph{A shorter equation and a primitive quotient.}
+Apply the same cubic substitution to all $343$ cubics in the
+direct degree-three equation of Section~\ref{sec:1229-seroussi-quintic-pencil}.
+There are $225186$ distinct factors after collection. The linear table
+supplies $52449$ logarithms, and the catalogues supply seven more.
+Each of those seven values passes the full-order tests. This gives the
+second equation with $172730$ remaining quadratics. The option
+\texttt{--direct} selects its $343$ archived Hermitian matrices in the
+frontier verifier.
+
+Write the two exact equations as $D(g)^{q^2}=K_1U_1=K_2U_2$, where
+$K_i$ is the product of terms with known logarithms and $U_i$ is the
+signed product of the others. The quantities $b_1,b_2,b_1-b_2$ are
+units modulo $C$. Direct powering at each of the four known prime
+indices proves that $K_1,K_2$ and $K_1/K_2$ all have exact order $G$.
+Consequently $U_2/U_1=K_1/K_2$ is primitive. The two supports share
+exactly the masks $\mathtt{1602f250285}$ and $\mathtt{1ab70b92273}$,
+each with the same exponent in both equations. After cancellation,
+this quotient contains $620961$ distinct unknown quadratics. The
+option \texttt{--compare} checks both products and their quotient.
+
+\paragraph{Alternative equations for three of the cubics.}
+The compact cofactor of the initial quintic pencil supplies three
+particular cubics. In ascending binary-mask order their Hermitian
+determinant planes give $10,16,3$ rank-two pencils with residual
+degree at most two. Selected equations leave $486,489,488$ unknown
+quadratic logarithms, respectively. Two pencils for the middle cubic
+include the binary degree-$40$ masks $\mathtt{185acc5fb55}$ and
+$\mathtt{1191f209cb9}$, respectively. Their projected logarithms and
+all four prime-index tests again certify both values as primitive.
+\path{scripts/check_1229_quintic_residual_cubics.py} replays the
+field products and, with \texttt{--census}, the three complete plane
+counts. These alternative equations need not select the same quadratic
+factors as the combined equation above.

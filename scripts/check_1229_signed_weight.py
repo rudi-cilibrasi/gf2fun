@@ -45,7 +45,7 @@ def factor_capacities(max_degree):
     return capacities
 
 
-def tail_bound(d, observed, free, frequency, level, start, *, joint=False):
+def tail_bound(d, observed, free, frequency, level, start, *, joint=False, memory_step=4):
     """Bound the signed tail by coding the additive characters of the divisor sieve."""
     mass = autocorrelation(d, frequency, 0)
     b = len(frequency)-1
@@ -66,8 +66,8 @@ def tail_bound(d, observed, free, frequency, level, start, *, joint=False):
                  for f, (old, k) in enumerate(zip(local, capacity, strict=True))]
     weighted = density*tails[0]
     # Each character has a unique shortest recurrence. Its degree may include T+1.
-    for lower in range(observed//2+1, maximum_memory+1, 4):
-        upper = min(lower+3, maximum_memory)
+    for lower in range(observed//2+1, maximum_memory+1, memory_step):
+        upper = min(lower+memory_step-1, maximum_memory)
         coefficient = max(local[lower-1:upper+1])
         blocks = d//(2*upper)
         extra = max(0, 2*upper-d-observed//2)
@@ -90,9 +90,8 @@ def tail_bound(d, observed, free, frequency, level, start, *, joint=False):
     return weighted / (2 << free)
 
 
-def capped_lower(frequency, cutoff, threshold, score):
+def capped_lower(frequency, cutoff, threshold, score, *, d=FIXED):
     """Convert the signed score to an ordinary count by bounding the excess above a cap."""
-    d = FIXED
     free = N-1-2*d
     # A prefix of length k includes free weights 0 through k-1 of the given parity.
     prefixes = []

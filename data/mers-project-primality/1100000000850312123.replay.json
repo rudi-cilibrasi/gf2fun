@@ -1,0 +1,74 @@
+{
+  "degree": 66981,
+  "order_factor_index_zero_based": 13,
+  "certificate": "1100000000850312123.cert.gz",
+  "archive_sha256": "e4584f421492858f39886c8bfb34b7f33b0e84456f92eff782eabf013d0a07f4",
+  "uncompressed_sha256": "7ccb7630b612067fd59151bed1462c4c7500c5844c88a899ea8f5d2999f71337",
+  "primo_format": 4,
+  "elliptic_records": 725,
+  "terminal_prime": "151464805363313251",
+  "first_complete_local_replay": {
+    "pari_count": 501,
+    "gpu_count": 261,
+    "checked_by_both": 37
+  },
+  "sufficient_local_checks": [
+    {
+      "checker": "independent CUDA Jacobian arithmetic",
+      "first_record": 1,
+      "last_record": 28,
+      "receipt_set_sha256": "998b2745d5ec4f43d2b4ae64f038d1b8daa4559dc10a708df25bdb40de88fe8b"
+    },
+    {
+      "checker": "independent CUDA Jacobian arithmetic",
+      "first_record": 29,
+      "last_record": 252,
+      "receipt_set_sha256": "4a2191cee931ec9ec831681835bb9f0d8c7edc81bbd622da093bf63150e413ae"
+    },
+    {
+      "checker": "PARI/GP 2.15.4",
+      "first_record": 253,
+      "last_record": 725,
+      "receipt_set_sha256": "cd60b26cf4b5c8699b578cfcfa461459bf6b18f8880462e944f2fad359475b3d"
+    }
+  ],
+  "portable_pari_replay": {
+    "script": "scripts/replay_primo_steps.py",
+    "table": "data/degree-66981-orders.json",
+    "degree": 66981,
+    "index": 13,
+    "gp_check_sha256": "798411e81d1ca10209730eabc245ebd6ed9b3f5a777bbd288e29e8eda586c8ea",
+    "sha256_of_concatenated_32_byte_step_program_hashes": "702a3caad11afab4765db217d47665ea39fecbe0e8cdde6386caedc5dded4b66"
+  },
+  "negative_control": {
+    "record": 700,
+    "scalar_used": "q-2",
+    "expected_endpoint": "-Q",
+    "actual_result": "rejected with gcd(Z,n)=1"
+  },
+  "complete_independent_replays": [
+    {
+      "checker": "CUDA Jacobian arithmetic",
+      "record_count": 725,
+      "record_ranges": [
+        {
+          "first_record": 1,
+          "last_record": 28,
+          "receipt_set_sha256": "998b2745d5ec4f43d2b4ae64f038d1b8daa4559dc10a708df25bdb40de88fe8b"
+        },
+        {
+          "first_record": 29,
+          "last_record": 725,
+          "receipt_set_sha256": "4a2191cee931ec9ec831681835bb9f0d8c7edc81bbd622da093bf63150e413ae"
+        }
+      ]
+    },
+    {
+      "checker": "PARI/GP 2.15.4",
+      "record_count": 725,
+      "first_record": 1,
+      "last_record": 725,
+      "receipt_set_sha256": "cd60b26cf4b5c8699b578cfcfa461459bf6b18f8880462e944f2fad359475b3d"
+    }
+  ]
+}

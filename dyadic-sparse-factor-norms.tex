@@ -1,0 +1,194 @@
+\clearpage
+\section{Five-term factors over every intermediate field of degree above four}
+\label{sec:dyadic-sparse-factor-norms}
+
+\begin{theorem}
+Let \(F\) be a primitive binary polynomial of degree \(dm\) and
+weight at most five. If \(d>1\), \(d\notin\{2,4\}\), and its monic minimal factor over
+\(\mathbb F_{2^d}\) has \(t\le5\) terms, then
+\[
+                           m\le d^{\,t-2}.
+\]
+Thus once \(m>d^3\), every factor over this intermediate field
+has at least six terms. Both omitted values admit primitive examples
+with \(t=3,\ m=13>d\), by Section~\ref{sec:odd-binomial-five}.
+For \(d=5\) the exact largest binary
+degrees at relative weights at most three and four are respectively
+\(15\) and \(25\).
+\end{theorem}
+
+\begin{proof}
+Section~\ref{sec:sparse-factor-norm-classification} proves the bound
+when \(d\) has an odd prime divisor. Assume \(d=2^k\) with \(k\ge3\).
+Use the same rational quotient of the exponent lattice by all
+relations between sums of \(d\) support points. In this quotient the
+weight of the coefficient norm of the lifted factor remains the
+weight of \(F\). If the quotient has dimension one, the maximal-minor
+bound of that section gives \(m\le d^{t-2}\). Suppose its dimension
+is at least two. Write \(P\) for the convex hull of the lifted
+factor's support, so the lifted norm has Newton polytope \(dP\).
+The linear functional giving the original exponents has unique
+minimum and maximum vertices. Their coefficient ratio is primitive
+in \(\mathbb F_{2^d}\), since the original constant is the field norm
+of a primitive root and the leading coefficient is one.
+
+On an edge of \(P\) containing only its two endpoints of the support,
+let \(v\) be the ratio of their coefficients. The corresponding norm
+edge polynomial, after extracting a monomial and choosing its lattice
+direction, is \(M_v(T^a)^{d/e}\) for some \(a>0\), where \(M_v\)
+is the minimal polynomial of \(v\) and \(e=\deg M_v\mid d\).
+A third vertex requires a term off the edge, so this polynomial
+has at most four terms. For \(v\ne1\), \(M_v(1)=1\), and since
+\(d/e\) is a power of two, \(M_v\) must be a trinomial.
+Swan's exclusion of irreducible binary trinomials in degrees
+divisible by eight gives \(e\le4\). Thus the endpoint coefficient
+ratios of all such edges lie in \(\mathbb F_{16}^{\times}\).
+See \href{https://msp.org/pjm/1962/12-3/pjm-v12-n3-p27-p.pdf}
+{Swan, Corollary~5}.
+
+Those edges cannot form a connected graph on the vertices, as that
+would put the primitive ratio between the extremal vertices in
+\(\mathbb F_{16}\). The graph of a polytope of dimension at least
+two is connected and each of its edges lies on a polygonal face, so
+deleting one edge preserves connectivity. At most five support points
+are available. Therefore \(P\) is a triangle, and each of two different
+sides has one additional support point. Call their common endpoint
+\(A\). The other two vertices have coefficient ratio in
+\(\mathbb F_{16}\), so \(A\) is one of the two extremal vertices.
+By taking the normalized reciprocal if necessary, let \(A\) be the
+minimum. The normalized factor has primitive constant \(b\) there.
+
+Take \(U,V\) along the two sides through \(A\). In the lattice generated
+by the support differences the positive exponents on these axes are
+\(i<l\) and \(j<h\), with \(\gcd(i,l)=\gcd(j,h)=1\). In fact
+\(l,h\le d\). An equality of two \(d\)-term sums with a nonzero
+difference in the multiplicities of the two \(U\)-points must change
+them by a nonzero multiple of \((l,-i)\). Such an equality exists,
+since the relation space has rank two and the relations involving
+only the \(V\)-points have rank one. This gives \(l\le d\), and
+similarly \(h\le d\).
+
+One of the two outer vertex coefficients is one, and the other
+belongs to \(\mathbb F_{16}^\times\). The ratio of \(b\) to either
+therefore has order at least \((2^d-1)/15>d\). If the norm along the
+\(U\)-axis had only two terms, it would be \(1+U^{dl}\). Every root
+of the edge factor would have order dividing \(l\), since \(d\) is
+a power of two. Their product, the endpoint coefficient ratio, would
+also have order dividing \(l\). The same argument applies on the
+\(V\)-axis. Both axes must therefore contain one interior norm term
+each, using the full five-term budget. The edge between the outer
+vertices has no interior norm term. Evaluation at \(1\) of its
+two-term edge norm forces its endpoint coefficients to agree. Thus
+both are one. The lifted factor and its coefficient norm are
+\[
+ \begin{split}
+ H&=b+U^l+aU^i+V^h+cV^j,\\
+ D&=1+U^{dl}+U^s+V^{dh}+V^t
+ \end{split}
+\]
+for \(a,c\ne0\), \(0<s<dl\), \(0<t<dh\).
+
+\paragraph{The two coordinate derivatives.}
+At least one of \(s,t\) is odd, since otherwise the original binary
+polynomial would be a square. The product rule, applied to \(H\mid D\),
+gives \(H\mid D_U H_V+D_V H_U\). If \(s\) is even and \(t\) odd,
+this gives \(H\mid V^{t-1}H_U\), impossible since \(H\) is coprime
+to \(V\) and \(H_U\ne0\) has degree zero in \(V\). Interchanging
+the variables shows both \(s,t\) are odd.
+
+In fact \(s\) is the least odd exponent amongst \(i,l\), and similarly
+\(t\) is the least odd exponent amongst \(j,h\). To see this, every
+root of \(b+V^h+cV^j\) is nonzero and simple. If both positive
+exponents are odd, a nonzero root of its derivative satisfies
+\(V^{h-j}=c\) and leaves constant \(b\) in the trinomial; otherwise
+the derivative is a monomial. Lift such a root to \(V(U)\) at
+\(U=0\) by the formal implicit-function theorem. In the tangent
+identity above, \(V(U)\) and \(H_V\) are units. Comparing orders
+of \(U\) gives \(s-1=\operatorname{ord}_0 H_U\). The other axis
+gives the claim about \(t\).
+
+The affine curve \(D=0\) is smooth over the algebraic closure: its
+partials are \(U^{s-1}\) and \(V^{t-1}\), and the origin is off
+the curve. In particular \(H\) and its coefficient-square conjugate
+\(H^{(2)}\) have no common affine point, since both are factors of
+\(D\).
+
+\paragraph{Eliminating the two subdivided sides.}
+If \(a=c=1\), put \(S=U^l+U^i,\ T=V^h+V^j\). Then \(D=M_b(S+T)\).
+The displayed separated form of \(D\) gives
+\(M_b(S+T)=M_b(S)+M_b(T)+1\). The two polynomials \(S,T\) are
+algebraically independent, so \(M_b+1\) is additive. Its roots form
+a \(k\)-dimensional binary vector space, and the roots of \(M_b\)
+form a translate. Frobenius acts on the translate as a single
+\(2^k\)-cycle by irreducibility of \(M_b\). This is impossible:
+an affine automorphism of a \(k\)-space embeds in
+\(\operatorname{GL}_{k+1}(\mathbb F_2)\), where an element of
+power-of-two order is unipotent and its \(2^{k-1}\)-st power is
+the identity because \(2^{k-1}\ge k+1\).
+
+If just one of \(a,c\) differs from one, \(H+H^{(2)}\) is a
+nonconstant monomial plus a nonzero constant in one variable.
+Choose a root, and then solve \(H=0\) in the other variable,
+contradicting disjointness. Hence \(a,c\ne1\). Write
+\(\alpha=a^2+a,\ \gamma=c^2+c,\ \delta=b^2+b\), all nonzero.
+For any fixed \(U\), the two equations \(H=H^{(2)}=0\) become
+\[
+ V^j=L(U)=(\alpha U^i+\delta)/\gamma,\qquad
+ V^h=T(U)=U^l+aU^i+cL(U)+b .
+\]
+They are compatible precisely when \(T(U)^j=L(U)^h\), by
+\(\gcd(j,h)=1\), including the case where both sides are zero.
+Disjointness forces \(T^j+L^h\) to be a nonzero constant. Its
+two terms must therefore have equal degrees, so \(lj=ih\), hence
+\(l=h,\ i=j\). The derivative calculation gives \(s=t\).
+Setting \(U=V\) now gives \(D(U,U)=1\), so
+\(\operatorname{Norm}((a+c)U^i+b)=1\) and \(a=c\).
+
+Thus a common point would satisfy
+\(U^i+V^i=k_0=(b^2+b)/(a^2+a)\ne0\) and
+\(U^l+V^l=z=b+ak_0\). Consequently
+\((U^l+z)^i+(U^i+k_0)^l\) is a nonzero constant.
+When \(z\ne0\), the lowest positive exponents of the two summands
+must agree, giving \(l2^{v_2(i)}=i2^{v_2(l)}\).
+Coprimality forces \(i=1\) and \(l\) a power of two. Writing
+\(Z=U+V\), \(H=Z^l+aZ+b\). Its norm as a polynomial in \(Z\)
+is the trinomial \(1+Z+Z^{dl}\), obtained by setting \(V=0\).
+Its degree is divisible by eight, so it is reducible by Swan.
+The original specialization takes \(U,V\) to distinct positive
+powers of \(X\): equality would identify the two vertices
+\(U^l,V^l\). A nonconstant substitution in this reducible
+trinomial contradicts primitivity of \(F\).
+
+When \(z=0\), the same constant-polynomial identity implies \(l\)
+is a power of two, and \(b=ak_0\) implies \(a=b\).
+We have \(s=i\) since \(l\) is even and \(i\) odd. Taking the
+normalized reciprocal on the \(U\)-axis yields
+\[
+    M_{b^{-1}}(U^l+U^{l-i})=1+U^{dl-i}+U^{dl}.
+\]
+The order at zero after adding one is at most \(d(l-i)\) on the
+left and exactly \(dl-i\) on the right, a contradiction. This
+excludes the last possible lifted dimension above one.
+
+\paragraph{The exact \(\mathbb F_{32}\) cutoffs.}
+For \(t=2,3,4\) the degree bound gives respectively \(m\le1,5,25\).
+Enumerate every increasing support beginning at zero up to these
+bounds and having gcd one. Use each primitive constant up to
+Frobenius conjugacy and all nonzero interior coefficients. The numbers
+of primitive outputs, counting reciprocal orientations separately, are
+\[
+\begin{array}{c|r|r|l}
+t&\text{trinomials}&\text{pentanomials}&\text{binary degrees (counts)}\\ \hline
+2&2&4&5(6)\\
+3&6&24&10(22),\,15(8)\\
+4&2&96&15(80),\,20(14),\,25(4).
+\end{array}
+\]
+The four degree-\(25\) pentanomials have interior exponent triples
+\((1,15,21)\), \((4,10,24)\), \((4,18,22)\) and \((3,7,21)\).
+\end{proof}
+
+The complete witnesses in \nolinkurl{data/f32-sparse-factor-norms.json}
+use the power basis of \(w^5+w^2+1=0\).
+The enumeration and direct univariate norm and order checks are in
+\nolinkurl{scripts/check_f32_sparse_factor_norms.py}.

@@ -1,0 +1,90 @@
+\clearpage
+\section{Artin--Schreier lifts of the sparse degree-1229 roots}
+\label{sec:1229-artin-schreier-frobenius}
+
+For each root $r$ of an irreducible binary degree-1229 pentanomial, let
+$c=\operatorname{Tr}(r)$ and let $w$ be either solution in
+$F=\mathbb F_{2^{1229}}$ of $w^2+w=r+c$. If $c=0$ then
+$r=w(w+1)$. If $c=1$ then $r=(w+\omega)(w+\omega^2)$ in
+$F(\omega)$ for $\omega^2+\omega+1=0$. These factorizations make
+$w$ a candidate coordinate for a Frobenius relation on $r$.
+
+\paragraph{Optimal rational coordinates.}
+For any monic irreducible binary polynomial $f$ of odd degree
+$n=2m+1\ge3$, either lift of a root has a reduced expression
+$w=U(r)/V(r)$ of height exactly $m$. Indeed the minimal polynomial
+$g$ of $w$ has degree $n$ since $\mathbb F_2(w)$ contains $r$.
+For $S=W^2+W+c$, the polynomials $1,W$ form a basis of
+$\mathbb F_2[W]$ over $\mathbb F_2[S]$, by successive elimination
+of the leading monomial using $S^k$ and $WS^k$. Hence
+\[
+ g(W)=U(S)+W V(S),\qquad \deg U\le m,\quad\deg V=m .
+\]
+Multiplying the two factors for $W$ and $W+1$ gives
+\[
+ U(T)^2+U(T)V(T)+(T+c)V(T)^2=f(T).
+\]
+The left side is monic of degree $n$ and vanishes at $r$.
+Thus $U,V$ are coprime. Any smaller-height expression yields a
+polynomial of degree at most $2m-1$ divisible by $f$.
+This polynomial is nonzero since a rational function $h^2+h$ has
+even pole order at every pole, whereas $T+c$ has a simple pole.
+For two height-$m$ expressions, the cross product $U_1V+UV_1$
+vanishes at $r$ and has degree at most $2m<n$. It is therefore
+identically zero, giving uniqueness of the reduced fraction.
+
+At $m=614$ exactly six oriented pentanomials admit a lift for which
+this optimal quotient has just three monomials in the numerator and
+denominator together. For $a\in\{17,59,95\}$ their taps are
+$\{a,2a+1,614\}$ and $(U,V)=(1,T^a+T^{614})$. For
+$a\in\{79,501,589\}$ their taps are $\{2a,614,614+a\}$ and
+$(U,V)=(1+T^a,T^{614})$. In all six cases $c=0$.
+For exhaustiveness, if $U$ is a monomial and $V=T^a+T^m$ with
+$a<m$, coprimality forces $U=1$ or $a=0$. If $V=T^m$ and $U$
+is a binomial, the constant term of $U$ must be one. The checker
+substitutes each pair into the norm identity for both choices of $c$
+and checks the sparse support catalogue. If $U,V$ are both monomials,
+the norm has at most four terms. Thus three is the minimum.
+
+For $(17,35,614)$ the canonical lift has minimal polynomial
+\[
+  1+W\bigl((W^2+W)^{17}+(W^2+W)^{614}\bigr).
+\]
+Its weight is 37. This is the unique minimum over the canonical
+lifts of all $639\,166$ oriented sparse polynomials. None of the six
+sparse roots fails any of the four known prime tests.
+
+\paragraph{Frobenius equations.}
+For all $639\,166$ oriented sparse polynomials, every identity
+$w^{2^j}=R(w)$ with $R\in\mathbb F_2(T)$ separable and
+$\deg R\le5$ has $R=T$ and $j\equiv0\pmod{1229}$.
+The assertion also applies in every binary fractional linear coordinate
+of $w$, by conjugating $R$. In particular it covers both choices of
+the Artin--Schreier lift.
+
+To choose a representative put $H(r)=\sum_{i=0}^{614}r^{4^i}$.
+Then $H(r)^2+H(r)=r+c$ and $\operatorname{Tr}(H(r))=c$.
+Consequently $w=H(r)+c$ is the unique trace-zero choice.
+For its binary minimal polynomial $g$ and the sparse minimal
+polynomial $f$ of $r$, the independent polynomial-ring checks are
+\[
+ \deg g=1229,\qquad [T^{1228}]g=0,\qquad
+ g(T)g(T+1)=f(T^2+T+c).
+\]
+Indeed $\mathbb F_2(w)$ contains $r$ and hence equals $F$.
+The second factor accounts for the other degree-1229 orbit, whose
+absolute trace is one.
+
+For every reduced separable fraction $R=U/V$ the Frobenius identity
+implies equality of the minimal polynomials of $w$ and $U(w)/V(w)$.
+The resultant test evaluates this necessary equality at split fibers
+over $\mathbb F_{2^{12}}$ and $\mathbb F_{2^{16}}$.
+The respective numbers of nonidentity maps in degrees one through
+five are $5,18,96,360,1536$. The only surviving pair in the
+augmented table was a dense control. For the certified $q=1024$
+generator $x$ of trace zero, the checker starts with the minimal
+polynomial of $x^2+x$ and recovers the minimal polynomial of $x$
+through the same Artin--Schreier lift. It then verifies
+$x^{2^{1219}}=(x^5+x^2+1)/(x^3+x)$ in that field.
+The checker is \nolinkurl{scripts/check_1229_artin_schreier_relations.py}
+with its C++ backend.

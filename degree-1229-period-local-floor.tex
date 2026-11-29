@@ -1,0 +1,67 @@
+\section{A 3,340-input Gauss-period criterion in degree 1229}
+\label{sec:1229-period-local-floor}
+
+\begin{theorem}
+For any one of the $639,144$ degree-1229 pentanomials passing the four
+known prime-index tests in Theorem~\ref{thm:1229-all-orders}, the
+same 3,340 Gauss-period logarithms suffice to prove full root order.
+The inputs may all be given after projection
+to the subgroup of order $C$.
+\end{theorem}
+\begin{proof}
+Let $r$ be the sparse root, $a$ its Gauss-period coordinate from
+Section~\ref{sec:period-logs}, and $2^{1229}-1=KC$, where $K$ is
+the product of the four known primes. Their tests give
+$K\mid \operatorname{ord}(r)$, so a proper index of $\langle r\rangle$
+is a nontrivial divisor of $C$. The nine-window bound of
+Section~\ref{sec:1229-small-factor-floor} makes every such index at least
+$J=306\,572\,802\,022\,126\,287\,146$.
+
+The input masks are listed in \nolinkurl{data/degree-1229-period-local.csv}.
+For an integer mask $p$, let $B_p$ be the binary polynomial whose
+coefficient bits are those of $p$. The new list omits forty
+degree-thirteen masks from the earlier $3,380$-row list. Substituting
+the remaining values in the $2,345$ archived period identities and
+$8,684$ further unit pivots from the Dickson factorizations gives
+$6,660$ polynomial values in $\langle r\rangle$. The nonzero counts
+by degree are
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+d&1&2&3&4&5&6&7&8&9&10&11&12&13\\
+\#&2&1&2&3&6&9&18&30&56&99&186&335&406\\
+d&14&15&16&18&20&21&22&24&26&27&28&30\\
+\#&1161&1091&2033&31&57&7&93&182&190&19&603&40
+\end{array}
+\]
+Use the symmetric $L=152$ weights from
+Section~\ref{sec:seroussi-direct-moment}. With the displayed counts,
+the score in Theorem~\ref{thm:factor-moments} is exactly
+\[
+ Q=\frac{572269512369724804232324847705287675346949175881254959}
+         {466305718300960084641691245682573129005818236108800}
+   >1227.2410>1229-2 .
+\]
+This excludes every proper index. A projected input checks
+$B_p(a)^K=(r^K)^e$ with $0\le e<C$. Since the kernel of the $K$-th
+power map has order $K$ and lies in $\langle r\rangle$, this suffices
+for membership of $B_p(a)$. All pivots are units modulo $KC$ and
+remain units modulo $C$.
+
+For this list, triangular system and moment, every remaining input is
+necessary. Associate to each pivot the union of the input labels on
+which its right-hand side depends. Deleting an input loses precisely
+the rows whose sets contain its label. The moment is affine in the
+degree counts, so summing these rows' individual contributions computes
+the exact loss. The best score after a single deletion is
+$1226.954232\ldots$, achieved only by deleting mask $13941$ or $16061$.
+
+The option \texttt{--local-floor} in
+\nolinkurl{scripts/check_period_relations.py} checks the nine archived
+windows, the identity system, the exact score and all single-deletion
+losses. Add \texttt{--list-targets} to emit the CSV. For actual
+submissions, supply \texttt{--taps A B C --logs FILE} and optionally
+\texttt{--projected}. The checker exponentiates each submitted and
+each recovered value in the selected field, then recomputes the score
+from those values. Numerical logarithms for a complete sparse-root
+certificate are still required.
+\end{proof}

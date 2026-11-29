@@ -1,0 +1,280 @@
+\clearpage
+\section{Translated elliptic pencils for all nineteen degree-48 inputs}
+\label{sec:q256-translated-elliptic-pencils}
+
+Each of the nineteen degree-$48$ Seroussi factors left unresolved
+in Section~\ref{sec:q256-elliptic-constant-cover}
+occurs as a simple factor in an elliptic pencil whose compact
+cofactor splits into factors of degrees at most three over
+$k=\mathbb F_{2^{24}}$. All nineteen projective sources split in $k$.
+Writing $Q$ for the monic quadratic factor over $k$ representing the
+binary input and $J_M$ for the degree-$21$ compact polynomial,
+the recorded factorizations are of $J_M/Q$, of degree $19$.
+
+Use the elliptic curve $E:y^2+y=x_E^3$, the point $S=(1,\omega)$
+and $q=256$ from Section~\ref{sec:q256-elliptic-constant-cover}.
+Take $P_0=(s,y_0)$ with $s\in k$, $\operatorname{Tr}_{k/\mathbb F_2}(s^3)=1$,
+and $\bar y_0=y_0+1$ in the quadratic extension of $k$.
+For $H\in E(k)$ put $P=P_0+H$. To evaluate both
+$y(P+S)$ and $y(P)^q$, write, for $J=(h,b)\in E(k)$,
+\[
+ d=s+h,\qquad e=h/d,\qquad A=d^{-3}+e^2,\qquad
+             y(P_0+J)=A y_0+b(1+A)+e+e^2 .
+\]
+This follows from the chord slope $(y_0+b)/d$ and the two curve
+equations. The denominator is nonzero since $s=h$ would imply
+$\operatorname{Tr}(s^3)=0$. Addition by the identity leaves $y_0$
+unchanged. The identity
+$y_0^q=y_0+\sum_{i=0}^7 s^{3\cdot 2^i}$ expresses the two
+required ordinates as $A y_0+B$ and $C y_0+D$ over $k$.
+Their cross-ratio with their conjugates is consequently
+\[
+  \frac{(B+D)^2+(A+C)(B+D)+(A+C)^2s^3}{AC},
+\]
+whenever $AC\ne0$. Matching it to the cross-ratio of the two input
+points and their conjugates supplies a projectivity over $k$.
+The search includes all $24$ coefficient conjugates of $Q$.
+Transporting an odd conjugate back to $Q$ sends $S$ to $-S$.
+Negating both elliptic points then adds one to both output ordinates
+and restores the chosen $S$.
+
+For each input the certificate gives $P_0$, $H$ and a normalized
+matrix $M$ for the canonical quadratic $Q$. The checker computes the
+two elliptic additions directly. It verifies the prescribed images
+under $M$, that $Q$ divides $J_M$ exactly once, that every finite
+source point lies in $k$, and the coefficient norm identity in
+$\mathbb F_{2^{1229}}^\times$. Substitution thus expresses each
+degree-$48$ target in terms of the cubic linear base and the
+evaluations of the binary coefficient norms of its quadratic and
+cubic cofactor factors. Among the nineteen primary certificates,
+one has a single cubic cofactor factor, eight have two, nine have
+three and one has four, counted with multiplicity. Four targets
+also admit a pencil with no remaining quadratic. For
+$\mathtt{12b085e070661}$ and $\mathtt{14870cb165e95}$ its residual
+has four linear and five cubic factors. For $\mathtt{180459f656905}$
+and $\mathtt{1c0f620e14a6f}$ it has one linear and six cubic factors.
+These identities leave the indicated cofactor evaluations to be
+determined.
+The certificates are in
+\nolinkurl{data/degree-1229-translated-elliptic-pencils.json}.
+The replay is
+\nolinkurl{scripts/check_1229_translated_elliptic_pencils.py}.
+
+The split Artin--Schreier covers give a second
+set of identities for the same nineteen inputs. Twelve have a
+one-row expression in the cubic linear base and one other binary
+degree-$48$ evaluation. Seven have such an expression with two
+other degree-$48$ evaluations. All displayed target and auxiliary
+multiplicities are one, and none of the auxiliaries is one of the
+nineteen inputs. These nineteen field products are included in the
+companion replay below.
+
+\paragraph{Complete reductions through auxiliary degree-48 factors.}
+The Seroussi factor $P=\mathtt{1c0f620e14a6f}$ at Frobenius
+index $1104$ has an expression entirely in the cubic linear base.
+Use the split Artin--Schreier covers of
+Section~\ref{sec:1229-all-degree-sixteen}.  In the following table,
+each entry lists all binary degree-$48$ factors in the coefficient norm
+of the compact polynomial of that row.  Every displayed factor has
+multiplicity one.
+\[
+\begin{array}{c|ll}
+ &\multicolumn{2}{c}{\text{degree-48 factors}}\\\hline
+1&\mathtt{1456daaf445db}&\\
+2&\mathtt{1456daaf445db}&\mathtt{142423daa01dd}\\
+3&\mathtt{142423daa01dd}&\mathtt{17efaed006b31}\\
+4&\mathtt{17efaed006b31}&\mathtt{1c0f620e14a6f}
+\end{array}
+\]
+The four sources split over $k$. The remaining compact factors are
+twelve linear factors in the first row and ten linear factors in
+each subsequent row. Each row determines
+the $256$th power of the new factor from preceding ones. This
+power is invertible in the group of order $2^{1229}-1$.
+At index $322$, the factor $\mathtt{1445893da1c85}$ reduces through a
+second chain. The first cover isolates $\mathtt{1e13d29178421}$.
+An ordinary projectivity then determines $\mathtt{1cb0eca6ad7e7}$.
+Three more quadratic covers determine $\mathtt{12ea3483c7133}$,
+$\mathtt{1262ea28b3897}$ and the target, in that order.
+At index $1111$, four ordinary pencils first isolate
+$\mathtt{1187403b46b6b}$, $\mathtt{1c0e36915b4c9}$,
+$\mathtt{11819a2f54bc5}$ and $\mathtt{13e3628c530bf}$.
+Three quadratic covers then successively isolate
+$\mathtt{1e60831559fe5}$, $\mathtt{10b641c397033}$ and the target
+$\mathtt{14870cb165e95}$. Direct multiplication expresses the target's
+$256$th power with $2604$ cubic-base norms.
+At index $284$, a quadratic cover with pole $3535199$ isolates
+$\mathtt{175838afd46d5}$. Two ordinary pencils independently isolate
+$\mathtt{15d37c3afdec9}$ and $\mathtt{1de00644f0cd1}$. A cover
+using the latter and $\mathtt{175838afd46d5}$ determines
+$\mathtt{1cd5249c369ef}$. An ordinary pencil and three more covers
+then determine $\mathtt{1837037f947ab}$, $\mathtt{1df10edcc6517}$,
+$\mathtt{16ed2dbe22401}$ and the target $\mathtt{193fb31ebfc8b}$.
+The signed product for the target's $256$th power has $3389$ distinct
+cubic-base norms.
+At index $736$, three quadratic covers successively determine
+$\mathtt{1bec74c8e57bf}$, $\mathtt{196b73dee54eb}$ and
+$\mathtt{19520fa034bab}$. An ordinary pencil determines
+$\mathtt{1945e1d2a8ea7}$. The final quadratic cover uses the last
+two values to determine $\mathtt{1bdd1d9f589a3}$, whose $256$th power
+has a signed product of $2349$ cubic-base norms.
+At index $665$, the cover with pole $10164263$ isolates
+$\mathtt{14c4c99cd9a67}$. Two ordinary pencils isolate
+$\mathtt{18e4f257d81b1}$ and $\mathtt{181b75b2c93a3}$. Five further
+quadratic covers give the target $\mathtt{160138c76142f}$. Its
+$256$th power has a signed product with $3633$ distinct cubic-base norms.
+A second proof uses six quadratic covers. The first, at pole $13529155$,
+isolates $\mathtt{1c26068610f13}$. Each later cover uses just its
+predecessor. Multiplication gives a second expression for the same
+$256$th power with $3123$ distinct cubic-base norms.
+Three further chains begin with split quadratic covers whose compact
+cofactors have twelve distinct linear factors. The last
+column counts the distinct cubic-base norms.
+\[
+\begin{array}{r|l|r|r}
+j&\text{Seroussi factor}&\text{identities}&\text{Norms}
+\\ \hline
+786&\mathtt{12b085e070661}&12&5201\\
+948&\mathtt{18ce6341d2f87}&13&4936\\
+1056&\mathtt{18f64e0de416b}&10&4431
+\end{array}
+\]
+Together with the seven previously reduced degree-$48$ Seroussi
+factors these nine certificates give sixteen of the twenty-six. The parameter
+tuples and their exact field products are checked by
+\nolinkurl{scripts/check_1229_companion_closures.py} from
+\nolinkurl{data/degree-1229-companion-closures.json}. Its
+\texttt{--expand} option multiplies the resulting signed products
+directly in the original field. The $256$th powers at indices $322$
+and $1104$ use $2354$ and $2090$ distinct cubic linear-base norms,
+respectively. At $1104$ the four explicit powers of $x$ cancel.
+
+The signed successor in
+\nolinkurl{data/degree-1229-companion-after-212.json} uses $235$
+original-field identities and $64$ auxiliary substitutions. Of the ten
+remaining Seroussi factors, indices $215,413,1072$ have respectively
+$3,58,19$ fresh single auxiliaries. For each of the other seven it gives
+a relation requiring two fresh auxiliaries. The parameter tuples and
+the $80$ one-auxiliary paths are verified by
+\nolinkurl{scripts/check_1229_companion_frontier.py}.
+
+
+For the product pentanomial with taps $(27,50,77)$, the factor
+$\mathtt{141d72310c829}$ divides the reduced Frobenius
+representative at index $10$ in the same coordinate. The ordinary
+projectivity with coefficients $(1,11142247,15213667,3248752)$
+isolates its value. The companion replay also checks the resulting
+product of $263$ cubic-base norms for its $256$th power.
+The product orbit has $86$ distinct degree-$16$ factors and $19$
+distinct degree-$48$ factors. With the universal degree-$16$ reduction,
+at least $87$ of its $105$ relative quadratics have cubic-base
+expressions.
+
+\paragraph{Further degree-48 reductions conditional on auxiliary values.}
+Before the index-$1111$ substitution, nine of the seventeen remaining
+Seroussi factors had companion
+relations with $87$ candidate auxiliaries in total. Knowing
+any one of the listed values for its target suffices to determine that
+target in the cubic base. Each edge of its recorded tree has just two
+undetermined factors with unit coefficients modulo $2^{1229}-1$.
+For each of the other eight Seroussi factors the certificate gives
+an identity in which two specified auxiliary values together suffice.
+The tree edges and the preceding substitutions are in
+\nolinkurl{data/degree-1229-companion-first-frontier.json}.
+The independent replay
+\nolinkurl{scripts/check_1229_companion_frontier.py} checks all
+$209$ field products and the conditional paths. The ensuing search
+over these $87$ auxiliaries gave the index-$1111$ reduction above.
+The next list, recorded before the index-$284$ and index-$736$ reductions, has $165$
+single auxiliaries for eight of the sixteen inputs then remaining, and
+a pair for each of the other eight.
+The same replay checks its $416$ field identities from
+\nolinkurl{data/degree-1229-companion-next-frontier.json}.
+
+The scan of these $165$ auxiliaries found four compact cofactors with twelve distinct linear factors. They give the signed products above for indices $284$, $665$ and $736$, including both products for index $665$. The subsequent frontier has $134$ fresh single auxiliaries for five of the thirteen Seroussi factors then remaining. For indices $413$, $786$, $948$, $1056$ and $1072$, the counts are $12$, $33$, $60$, $22$ and $7$, respectively. Each of the other eight factors has a two-auxiliary transfer. The replay checks $398$ field identities and $104$ initial substitutions in the new frontier data file \nolinkurl{data/degree-1229-companion-third-frontier.json}.
+
+For the index-$55$ pair, the quadratic cover with pole $921494$
+isolates $\mathtt{185b954cfde67}$. Its compact
+cofactor has twelve distinct linear factors. A second quadratic cover,
+with pole $13405945$, therefore expresses the $256$th power of
+\[
+  \mathtt{17aa0d74dcae3}(x)\,
+  \mathtt{10e2621f1dc17}(x)
+\]
+as a signed product of $1045$ cubic-base norms. Here the first
+polynomial is the Seroussi factor at index $55$. The companion
+checker multiplies this conditional product in the original field.
+
+At index $215$ the pencil and cover also determine $\mathtt{104e0e6f4243f}$. The product of the
+Seroussi factor $\mathtt{1ce8b0e88b5cb}$ and
+$\mathtt{12a435ca71d6d}$ has a $256$th power
+expressible as a signed product of $1301$ cubic-base norms.
+The subsequent search of the $134$ single auxiliaries and
+the $16$ operands of the eight pairs gave $245$ fresh
+single auxiliaries for six target indices. The
+replay checks $728$ field identities and $188$ initial
+substitutions from
+\nolinkurl{data/degree-1229-companion-fourth-frontier.json}.
+
+\paragraph{All exceptional poles of a quadratic cover.}
+Write $B=\mathbb F_q$, $k=\mathbb F_{q^3}$ and $L=\mathbb F_{q^6}$ in characteristic two. Use a bar for the involution of $L/k$. For a degree-two input $z\in L\setminus k$, put
+$\beta=R(z)$, $\gamma=z^{q^2}$,
+$b=\beta+\bar\beta$, $g=\gamma+\bar\gamma$ and
+$n_b=\beta\bar\beta$, $n_g=\gamma\bar\gamma$.
+Assume $bg(b+g)\ne0$. For a finite pole $p\in k$ define
+\[
+ r=(\beta+p)^{-1},\qquad s=(\gamma+p)^{-1}.
+\]
+At the polynomial pole $p=\infty$ use $r=\beta$ and $s=\gamma$ instead. In the quadratic Artin--Schreier search the six coordinates of the two unknown coefficients over $B$ satisfy four homogeneous linear constraints. Their kernel has dimension two generically.
+
+Define $p_*,u\in k$ and $I\in k$ by
+\[
+ \begin{gathered}
+ p_*^2=\frac{b n_g+g n_b}{b+g},\qquad
+ u=\frac{p_*^2+b p_*+n_b}{b},\\
+ \lambda_b=\frac{\beta+p_*+u}{b}+1,\qquad
+ \lambda_g=\frac{\gamma+p_*+u}{g}+1,\qquad
+ I=\lambda_g+\lambda_b^{q^2}.
+ \end{gathered}
+\]
+The pole $p_*$ always has a three-dimensional kernel. If
+$\operatorname{Tr}_{k/B}(I)\ne0$ it is the only one. If this trace vanishes there are $q$ additional such poles, indexed by $Z=I^{q^2}+v$ for $v\in B$.
+For $Z\ne0$ the pole is $p_*+u/\sqrt{Z}$. The value $Z=0$ corresponds to $\infty$.
+At every remaining projective pole the kernel has dimension two.
+
+Indeed, the additive coefficient incidence is taken modulo the two-dimensional $B$-space $W=\{c^q+c:c\in k\}\subset L$. By the nondegenerate total trace pairing, a dependence of its four equations is specified by $\lambda\in L$ with $t=\lambda+\bar\lambda\in B$. Orthogonality to the columns of the linear and quadratic coefficients says
+\[
+ \operatorname{Tr}_{L/k}(\lambda r^j)=
+ \operatorname{Tr}_{L/k}(\lambda^{q^2}s^j)\qquad (j=1,2).
+\]
+Here the adjoint of $q$-Frobenius on the $k$-coefficients applies $q^2$ to the point on the other side.
+Let $A=r+\bar r$, $D=s+\bar s$ and
+$N_r=r\bar r$, $N_s=s\bar s$. If $K$ is the common value for $j=1$, the respective quadratic equations for $r$ and $s$ give
+$(A+D)K=(N_r+N_s)t$.
+At $p=p_*$ one has $A=D\ne0$ and $N_r\ne N_s$. Thus $t=0$ and the multipliers are exactly $\lambda\in B$. At other poles $A\ne D$, and $t=0$ implies $\lambda=0$. A nonzero dependence can therefore be normalized to $t=1$.
+
+For this normalization $K=(N_r+N_s)/(A+D)$ and
+$\lambda=(K+\bar r)/A$, $\lambda^{q^2}=(K+\bar s)/D$.
+At a finite pole $p=p_*+w$, $w\ne0$, substitution gives
+$K=w^{-1}+u w^{-2}$ and
+\[
+ (K+\bar r)/A=\lambda_b+Z,\qquad
+ (K+\bar s)/D=\lambda_g+Z,\qquad
+ Z=u^2/w^2.
+\]
+At infinity the same formulas hold with $Z=0$.
+The inputs $\beta,\gamma$ lie outside $k$, so $u\ne0$.
+The variable $Z$ thus parametrizes all projective poles except $p_*$.
+The two expressions are compatible exactly when $Z^{q^2}+Z=I$.
+Both $\lambda_b$ and $\lambda_g$ have trace one to $k$, so $I\in k$. The image of $Z\mapsto Z^{q^2}+Z$ on $k$ is the trace-zero plane over $B$. A solution gives exactly one normalized dependence and hence a three-dimensional kernel.
+
+Both completed searches meet the stated generic assumptions. For each of
+their $148$ labels the trace invariant is nonzero and the formula
+reproduces the exceptional pole found in the full search. The auxiliary
+$\mathtt{1faa3d00c31e1}$ has zero trace invariant.
+\nolinkurl{scripts/check_1229_companion_exceptional_poles.py}
+checks the recorded irreducible quadratics over $k$ and independently
+computes the binary ranks of the incidence constraints at all $405$
+predicted exceptional poles and at an ordinary control for each input.
+The recorded inputs are in
+\nolinkurl{data/degree-1229-companion-exceptional-poles.json}.

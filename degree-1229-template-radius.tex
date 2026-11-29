@@ -1,0 +1,34 @@
+\clearpage
+\section{Primitive polynomials near every degree-1229 coefficient template}
+\label{sec:1229-template-radius}
+The signed coefficient count of Section~\ref{sec:weight-297} also gives the following uniform bound.
+
+\begin{corollary}\label{cor:1229-radius-296}
+For every monic, constant-one binary template of degree 1229, more than
+$2^{650}$ primitive polynomials agree with at least one end of the
+template in 520 interior coefficients and differ from the template
+in at most 296 coefficients. If the template has even weight,
+the distance is at most 295. Each specified end alone admits
+more than $2^{649}$ such polynomials.
+\end{corollary}
+\begin{proof}
+First take an even-weight template and prescribe its low end.
+Use the same score on the middle and central \emph{differences}
+from this template. On the prescribed coset, the template introduces
+an invertible linear change of the middle frequency and changes
+Fourier coefficients by unit phases as in
+Theorem~\ref{thm:weight-entropy-rate}. The absolute Fourier masses in
+the field estimate and the failed-subgroup estimate are therefore
+unchanged. In the divisor sieve the additive character of a translated
+coefficient word gains only a sign, so every absolute bound on its
+middle and central frequencies still applies. The condition $f(1)=1$
+gives $i+y$ odd because the template has even weight. All binomial
+counts of supports and the final cap apply to difference words
+verbatim. This yields the claimed counts at $i+y\le295$. Applying
+the result to the reciprocal gives the other end, and at most
+$2^{188}$ polynomials realize both prescribed ends.
+
+For an odd-weight template flip a coefficient strictly between the
+two prescribed end blocks. This makes the weight even, preserves both
+blocks, and changes each resulting distance by at most one.
+\end{proof}

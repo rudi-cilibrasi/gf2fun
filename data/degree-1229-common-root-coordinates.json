@@ -1,0 +1,61 @@
+{
+  "count": 639166,
+  "sha256": "2d205fd74ef2d2d4b52900e571785818211366d16fc72e672718d73900a46ba0",
+  "degree": {
+    "minimum": 1194,
+    "witnesses": [
+      [
+        239224,
+        1,
+        [
+          631,
+          769,
+          1007
+        ],
+        432
+      ]
+    ],
+    "polynomial_hex": "0x49a951e40245a1da94aa121fd7963c130efca0092ed7c98fe05e15e18db88a704212ca73e80052a2551fa3719d719133477c9570c86e4ca1417f0466062899e4bcf7655a3bb0b87a6879a15e1667485c184d099dca8a311c4088443c3f300abb51e9d7b6065159e9c18427a8050989470f6bb0bda40882db7e62afce71f31b7f27ed1d4d93f0959ec30c67d6d43a3b3c1b7998b6e0f"
+  },
+  "weight": {
+    "minimum": 510,
+    "witnesses": [
+      [
+        303781,
+        1,
+        [
+          508,
+          602,
+          843
+        ],
+        395
+      ]
+    ],
+    "polynomial_hex": "0x1dc38f24804aef000192a638b6811224528f94b5e042b31a2c309f236c108956aaa41123bb2080b679061c5e1223928aaa4400e88c9208346c0d17d2aa60c32f65a90c810d203a1d72c9a42d8eea832c157f00d1ceaba026dbbc5d76be10400609a2d4c3fb10d318964207244234ac34200604b0e24ea88c443c516780c2498f0f01c0295b3524416c2a28fd7fe08aa1fd0a011977b6c71a8da1"
+  },
+  "normal": {
+    "minimum": 532,
+    "witnesses": [
+      [
+        87434,
+        0,
+        [
+          59,
+          450,
+          663
+        ],
+        null
+      ],
+      [
+        219116,
+        0,
+        [
+          192,
+          338,
+          562
+        ],
+        null
+      ]
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+\clearpage
+\section{The largest proper primitive factor in degree 1229}
+\label{sec:1229-near-primitive}
+\begin{theorem}
+Each of the binary polynomials
+\[
+ T=X^{1229}+X^{133}+1,\qquad
+ F=X^{1229}+X^{27}+X^9+X+1
+\]
+is the product of \(Q=X^2+X+1\) and a primitive polynomial of degree
+1227. Only \(T\) and its reciprocal attain root order \(2^{1227}-1\)
+among degree-1229 constant-one trinomials. Among degree-1229
+constant-one pentanomials admitting a primitive factor of degree
+1227, the minimum largest interior exponent is 27, attained only by
+\(F\) in that orientation.
+\end{theorem}
+\begin{proof}
+Every constant-one binary trinomial or pentanomial takes the value
+one at both zero and one. Thus a proper irreducible factor has degree
+at most 1227. At equality its complementary factor must be \(Q\),
+the only monic irreducible quadratic over \(\mathbb F_2\).
+Reciprocation replaces each nonzero root with its inverse.
+For trinomials it therefore suffices to take interior exponents
+from 1 through 614. For pentanomials with largest interior exponent
+at most 27 there are \(\binom{27}{3}=2925\) triples to test.
+
+In each case divide by \(Q\) and test each exact quotient for
+irreducibility. Of the 614 trinomials, 205 are divisible by
+\(Q\), and only tap 133 gives an irreducible quotient. Of the 2925
+pentanomials, 732 are divisible by \(Q\), and exactly the triples
+\((1,9,27)\) and \((3,15,16)\) give irreducible quotients.
+Put \(M=2^{1227}-1\). For each of these three quotients \(g\),
+the verifier checks \(X^M=1\bmod g\) and computes
+\(X^{M/p}\bmod g\) for every distinct prime divisor \(p\mid M\).
+The trinomial quotient and the first pentanomial quotient pass all
+six tests. The second pentanomial quotient fails exactly the test
+for seven and has order \(M/7\), since \(7^2\nmid M\).
+The verifier checks primality and the exact product of the six
+integers in \nolinkurl{data/mersenne-1207-1228-factors.json}.
+It also replays the proper-factor certificates for all degree-1229
+trinomials, completing the trinomial maximum claim.
+\end{proof}
+
+These are almost primitive polynomials of exponent 1227 and
+increment two in the terminology of
+\href{https://maths-people.anu.edu.au/~brent/pd/rpb212.pdf}
+{Brent and Zimmermann, Definition~3.1}.
+Each has 1227 distinct roots of order \(M\) and two of order three.
+The order of \(X\) modulo the whole polynomial is therefore \(3M\),
+since \(M\equiv1\pmod3\).
+
+\begin{corollary}
+The maximum individual root order among all degree-1229 binary
+constant-one trinomials and pentanomials is exactly \(2^{1227}-1\)
+or \(2^{1229}-1\). The larger value occurs precisely when a
+degree-1229 primitive pentanomial exists.
+\end{corollary}
+\begin{proof}
+The theorem attains the maximum permitted to a root of degree at
+most 1227. A root of degree 1229 has order dividing
+\(G=2^{1229}-1\), which is coprime to six. Each proper divisor of
+\(G\) is therefore at most \(G/5<2^{1227}-1\).
+An irreducible polynomial attaining \(G\) must be a pentanomial
+since every degree-1229 trinomial is reducible.
+\end{proof}
+
+Run the exhaustive verifier from the repository root.
+\begin{verbatim}
+uv run --no-project --with python-flint==0.9.0 --with sympy \
+    python scripts/check_1229_near_primitive.py
+\end{verbatim}
+
+\subsection{The exact maximum trinomial period}
+The two largest quotient-ring periods among all degree-1229 binary
+constant-one trinomials are
+\[
+\begin{array}{c|c|c}
+\text{tap}&\text{factor degrees}&\text{quotient-ring period}\\\hline
+392,\ 837 &568,\ 661 &(2^{568}-1)(2^{661}-1)\\
+464,\ 765 &549,\ 680 &(2^{549}-1)(2^{680}-1).
+\end{array}
+\]
+Each row is one reciprocal pair. Both factors in each split are
+primitive. In particular the tap attaining the largest individual
+root order, 133 up to reciprocation, differs from the one attaining
+the largest quotient-ring period.
+
+For the upper bound every \(f=X^{1229}+X^k+1\) is squarefree. For
+even \(k\) its derivative is \(X^{1228}\), and for odd \(k\) one has
+\(f+Xf'=1\). For each \(1\le k\le614\) use the divisor \(h\) listed in
+\nolinkurl{data/degree-1229-trinomial-factors.csv},
+and put \(s=\min(\deg h,1229-\deg h)\). The Chinese remainder
+theorem expresses the period as the lcm of the orders modulo
+\(h\) and \(f/h\). A constant-one polynomial of positive degree
+\(j\) has at most \(2^j-1\) invertible residues. Thus the period is
+at most \((2^s-1)(2^{1229-s}-1)\), strictly increasing with \(s\)
+through 614. The largest three values of \(s\) in the archive
+are 568, 549 and 483, occurring once each at taps 392, 464 and
+584, respectively. For the first two trinomials the verifier checks
+the indicated irreducible factorizations and the full order of each
+factor using every prime divisor of its field order. The degrees
+in each split are coprime, so its field orders are coprime and
+the upper bound is attained.
+
+The verifier also factors all 614 trinomials and computes the sharper
+bound \(\operatorname{lcm}_i(2^{d_i}-1)\) from the complete list
+of irreducible factor degrees \(d_i\). Their 3865 degrees, counted
+over all taps, agree with an independent NTL factorization.
+\nolinkurl{scripts/check_1229_trinomial_periods.py} prints the two
+exact periods. Its \texttt{--bounds} option emits every tap, factor
+degree list and period upper bound in decreasing bound order.

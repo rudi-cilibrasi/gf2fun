@@ -57,8 +57,10 @@ std::vector<TrialFactor> trial_factors(long n, long high) {
 }
 
 int search(int argc, char** argv) {
+    const bool all = argc > 1 && std::string_view(argv[argc-1]) == "--all";
+    if (all) --argc;
     if (argc != 4 && argc != 5)
-        throw std::invalid_argument("usage: search_low_pentanomials DEGREE FIRST_HIGH LAST_HIGH [MIDDLE]");
+        throw std::invalid_argument("usage: search_low_pentanomials DEGREE FIRST_HIGH LAST_HIGH [MIDDLE] [--all]");
     long n = positive_integer(argv[1]);
     long first = positive_integer(argv[2]), last = positive_integer(argv[3]);
     long middle = argc == 5 ? positive_integer(argv[4]) : 0;
@@ -77,11 +79,12 @@ int search(int argc, char** argv) {
                 for (long tap : {0L, a, b, c, n}) NTL::SetCoeff(candidate, tap);
                 if (NTL::IterIrredTest(candidate)) {
                     std::cout << n << ',' << a << ',' << b << ',' << c << '\n';
-                    return 0;
+                    if (!all) return 0;
                 }
             }
         }
     }
+    if (all) return 0;
     std::cerr << "No irreducible pentanomial in the requested tap range.\n";
     return 1;
 }

@@ -1,0 +1,109 @@
+\section{A weight-295 root whose six conjugates span a primitive space}
+\label{sec:1229-weight-295-primitive-space}
+
+More than $2^{645}$ monic binary polynomials of degree $1229$ and weight
+at most $295$ have a root $z$ for which all $63$ nonzero elements of
+\[
+       \langle z,z^2,z^4,z^8,z^{16},z^{32}\rangle_{\mathbb F_2}
+\]
+are primitive in $\mathbb F_{2^{1229}}$. More than $2^{644}$ such
+polynomials have $516$ zero interior coefficients at either specified end.
+The six generators are linearly independent since a nonzero linearized
+polynomial of degree at most $32$ cannot vanish at $z$.
+
+More generally, prescribe any list of at most $32$ nonconstant binary
+rational functions of height at most $32$ (the maximum degree of their
+coprime numerator and denominator). For more than $2^{644}$ irreducible
+polynomials of the same degree and weight, all the prescribed values at a
+root are primitive. More than $2^{643}$ polynomials meet this condition
+at either specified end. Including $T$ in the list ensures that the
+polynomials themselves are primitive.
+
+\begin{proof}
+Keep the score $F(i)$, normalization, and heavy-tail sieve from
+Section~\ref{sec:weight-295}. Write $d=516$, $u=196$, $q=2^{1229}$,
+$G=q-1$, $P=1229\,2^{1228}/G$ and $S=1+\lfloor\sqrt G\rfloor$.
+The normalized main term, less the field error and all heavy charges,
+exceeds
+\[
+           1-0.150469-0.774845-0.001972-10^{-9}.
+\]
+The heavy estimate applies to every degree-$1229$ irreducible.
+All field elements in the prescribed coset have degree $1229$,
+since the sole proper subfield is $\mathbb F_2$ and $(T+1)^{1229}$
+has nonzero linear coefficient. No listed value has a zero or pole there.
+
+For a listed function $R$ and a prime $p\mid G$, consider the field
+elements with $R(z)$ in the index-$p$ subgroup. For a middle score
+$V(i)=\sum v_jK_j(i;d)$ on the coset with $v_0>0$, the normalized
+sum over this set is at most
+\[
+          v_0/p+ E_b\sum_j\binom dj|v_j|,\qquad
+          E_b=2^d S(2d+b)/G,
+\]
+where $b=65$ suffices. Indeed expand the subgroup indicator using
+the $p$ multiplicative characters of order dividing $p$ and use the
+coefficient-norm lift of Section~\ref{sec:weight-entropy-rate}.
+Over the field of size $q$, the twist by a character $\lambda$ at
+$R(z)$ is a Dirichlet character on monic polynomials $h$:
+for $R=A/B$ take
+$\lambda(\operatorname{Res}(h,A)/\operatorname{Res}(h,B))$.
+At $h=T-z$ this is the required value. Its finite modulus divides
+$\operatorname{rad}(AB)$ and is tame. Every nontrivial $\lambda$ gives
+nontrivial geometric monodromy at a zero or pole of $R$, because
+its order $p$ exceeds all nonzero divisor multiplicities.
+The coefficient character has $2$-power order and cannot cancel this
+odd-order part. When $\lambda$ is trivial, a nontrivial coefficient
+character remains nontrivial under the coefficient norm since its
+restriction to binary units is the odd $1229$th power map.
+The degree-one Hayes character bound gives the stated conductor
+allowance, including omitted zeros and poles. Equivalently one adds
+at most $64$ finite geometric points and infinity to the one-ended
+bound of Section~\ref{sec:weight-295}.
+For the Frobenius space it suffices to test the $32$ linearized
+polynomials with coefficient of $T$ equal to one: every nonzero
+linearized combination is a power of two of one of these.
+They have degree at most $32$, so $b=33$ suffices, also after $T\mapsto1/T$.
+
+A shorter divisor sieve controls the error in majorizing the positive
+part $F_+$ on failed subgroups. After fixing the middle word the last
+$196$ free bits occupy consecutive positions. Modulo every odd monic
+polynomial of degree at most $196$ they run uniformly, since the
+initial power of $T$ is a unit. Use the Selberg square at level $98$
+over squarefree odd divisors, including $T+1$. Every pair of sieve
+divisors has least common multiple of degree at most $196$, so its
+mean square is exactly $1/G_{98}$. Also $G_{98}\ge1+98/2=50$:
+group monic odd polynomials of degree at most $98$ by their radical,
+using $\sum_{a\ge1}2^{-a\deg Q}=1/(2^{\deg Q}-1)$ at each prime $Q$.
+Consequently any nonnegative error $D(i)$ summed over irreducible
+roots costs at most $(P/50)\mathbb E D(i)$ in the field normalization.
+
+Use $m=32$ as an upper bound on the number of functions.
+Put $s_1=1/36871+1/46703$, and let $s_2$ be the sum of the reciprocals
+of the other two known primes plus $13/B_{\rm sel}$ with the local
+floor from Section~\ref{sec:1229-small-factor-floor}. For the two
+small primes use the archived score $V$. For the other at most
+fifteen primes use the positive constant $H=2^{47}$. The combined
+deduction is at most
+\[
+\begin{split}
+ m\bigl(v_0s_1+2E_b\|v\|_1+H(s_2+15E_b)\bigr)
+ +\frac P{50}\mathbb E\left[
+ (F_+-V)_++(2m-1)(-V)_++(F_+-H)_+\right].
+\end{split}
+\]
+This follows by testing a point in $h\ge1$ failed small-prime
+subgroups against $hV$, or in $h\ge1$ failed large-prime subgroups
+against $hH$. Thus the normalized light score exceeds $0.002$ for
+the linearized list and $0.001$ for the general list.
+Apply the pointwise cap argument of Section~\ref{sec:weight-295}
+with caps $14\cdot2^{45}$ and $9\cdot2^{46}$, respectively.
+For the opposite end apply the proof to the functions $R(1/T)$
+and reciprocate. In the linearized case their finite zeros and poles
+still occupy at most $32$ locations. At most $2^{196}$ polynomials
+have the specified zeros at both ends, giving the asserted joint counts.
+\end{proof}
+
+Run \path{scripts/check_1229_weight_295_primitive_space.py} for the
+integer and rational comparisons, or use \texttt{--replay-heavy} to
+repeat the original heavy-tail sieve as well.

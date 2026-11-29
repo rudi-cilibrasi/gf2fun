@@ -1,0 +1,123 @@
+\section{Primitive affine spaces through the degree-1781 pentanomial}
+\label{sec:1781-primitive-lines}
+
+Let $r$ be a root of $X^{1781}+X^{889}+X^{669}+X^{446}+1$.
+Write $E=\mathbb F_{2^{1781}}$, $A=\mathbb F_{2^{13}}$,
+$B=\mathbb F_{2^{137}}$, $q=8192$ and $G=|E^\times|$. In the additive
+coset $r+A$, precisely $8191$ elements are primitive. The largest binary
+affine subspace of $r+A$ consisting entirely of primitive elements and
+containing both $r$ and $r+1$ has dimension $12$. In the larger plane
+$A+Ar$, a binary affine space of dimension $18$ consists entirely of
+primitive elements and contains both roots. There are also complete
+$A$-lines of primitive elements passing through $r$, including
+$r+r^{-3}A$ and $r+r^{-127}A$.
+
+For the computations fix $u=N_{E/A}(r)$ and encode $\sum_{i=0}^{12}c_i u^i$
+as the integer $\sum c_i2^i$. The binary minimal polynomial of $u$ has
+coefficient mask $\mathtt{0x365b}$. The four distinct primes dividing $G$
+are $p_0=8191$, $p_1=32032215596496435569$,
+$p_2=5439042183600204290159$, and the $1632$-bit prime
+$P=G/((q-1)(2^{137}-1))$.
+For each prime $p$, put $\pi_p(t)=t^{G/p}$. The exact field computation
+gives the following results for the $q$ elements $r+c$.
+\begin{itemize}
+\item At $p_0$, the relative norm $N=N_{E/A}=\pi_{p_0}$ takes the
+value $1$ precisely at $c=\mathtt{0x1eb9}$. Its image has $5118$ elements.
+\item For each of $p_1,p_2,P$, the $q$ values of $\pi_p(r+c)$ are
+distinct and none equals $1$.
+\end{itemize}
+Thus the unique exceptional point has index $8191$. Requiring bit $3$
+of $c$ to vanish gives a $12$-dimensional affine space through $r,r+1$.
+A $13$-dimensional affine subspace of this coset is the whole coset,
+which contains the exception.
+
+Every point in $A+Ar$ outside $A$ has the unique form $a(r+c)$ with
+$a\in A^\times$, $c\in A$. Scaling by $a$ preserves the three larger
+projections, and $N(a)=a^{137}$. Since $137$ is coprime to $8191$,
+each $c$ gives exactly one nonprimitive point. Thus the plane contains
+$q(q-2)=67\,092\,480$ primitive elements. To describe an explicit space
+inside it, identify $z\in\mathbb F_2^6$ with its six-bit mask, and set
+\[
+ (v_0,\ldots,v_5)=(429,7522,3780,587,6344,6953),\qquad
+ a(z)=1+\sum_{i=0}^5 z_i v_i .
+\]
+Here the sum uses addition in $A$. If $\langle m,t\rangle$ denotes the
+binary dot product of the masks, take the points
+\[
+ a(z)r+b,\qquad b\in A,\qquad
+ \langle1254,b\rangle=\langle20,z\rangle .
+\]
+The six $v_i$ are binary independent, no $a(z)$ vanishes, and the
+intercept condition has rank one. This is a binary affine space with
+$2^{18}=262\,144$ points. At $z=0$ both intercepts $0,1$ occur. To certify
+primitivity it suffices to compute for every $c\in A$ the bad slope and
+intercept
+\[
+ a_c=u^{-137^{-1}\log_u N(r+c)},\qquad b_c=a_c c
+ \quad\text{(exponent modulo $8191$)}.
+\]
+Whenever $a_c=a(z)$ the two recorded parities at $(z,b_c)$ differ.
+
+To enumerate whole lines through $r$, test Frobenius images of the
+same translates. For $0\le i<1781$, multiply $(r+A)^{2^i}$ by $r^{1-2^i}$.
+A prime $p$ fails at one of the resulting points exactly if
+$\pi_p(r)^{1-2^{-i}}$ occurs among the $q$ projections $\pi_p(r+c)$,
+where $2^{-i}$ is taken modulo $p$. There are no matches for the
+three larger primes for any $i$. The line is wholly primitive precisely
+when $i\equiv 2,7,9,12\pmod {13}$, giving $548$ distinct lines.
+Indeed, equality of two directions with indices $i>j$ would force
+$G/(q-1)$ to divide $2^{i-j}-1$, whereas
+$\gcd(G,2^{i-j}-1)=2^{\gcd(1781,i-j)}-1\le 2^{137}-1$.
+The full census uses one recurrence per prime: for $C=\pi_p(r)$
+the target at $i=-j$ is $T_j=C^{1-2^j}$, with
+$T_0=1$ and $T_{j+1}=T_j^2/C$.
+
+The three larger projections also determine the entire projective orbit.
+Every element of $\mathrm{PGL}_2(A)r$ has a unique representation
+$h(r+a)/(r+b)$ with $h\in A^\times$ and distinct
+$a,b\in A\cup\{\infty\}$, where $r+\infty$ denotes $1$. Indeed, an
+element of $E$ of degree $137$ over $A$ cannot be fixed by a nonidentity
+fractional linear map over $A$. The distinct nonidentity entries in each
+of the three larger columns ensure that every such quotient passes
+those three tests. For each ordered pair $(a,b)$ precisely one $h$
+fails the remaining test. Thus exactly $549\,688\,688\,640$ of the
+$549\,755\,805\,696$ orbit elements are primitive.
+
+Partition this orbit into additive $A$-cosets. The $q^2-1$ cosets
+are the nonzero scalar multiples of $r+A$ and of $(r+a)^{-1}+A$ for
+$a\in A$. If $t\ne0$, their norms are given before scaling by
+\[
+ N((r+a)^{-1}+t)=t^{137}\frac{N(r+a+t^{-1})}{N(r+a)} .
+\]
+At $t=0$ the norm is $N(r+a)^{-1}$. The number of scalars giving a wholly
+primitive coset is $q-1$ minus the norm-image cardinality. Summing these
+counts yields $24\,684\,183$ wholly primitive cosets. For example,
+$3073$ scalar multiples of $r+A$ and $2977$ of $r^{-1}+A$ qualify.
+Among the $q+1$ unscaled choices, $3032$ are wholly primitive, including
+$(r+1)^{-1}+A$.
+
+There is also a single-power test for the largest prime on any line
+$y+A$, $y\notin A$. Put $H=A^\times B^\times$, of order $h=G/P$,
+and $D=y^q+y\ne0$. If $y+c=ab$ for $a\in A^\times,b\in B^\times$,
+then $D=a(b^q+b)\in H$. Conversely suppose $D=ab\in H$. Taking the
+trace to $A$ gives $\operatorname{Tr}_{B/\mathbb F_2}(b)=0$,
+since the $q$-power map generates $\mathrm{Gal}(B/\mathbb F_2)$.
+Exactly two elements $t,t+1\in B$ then satisfy $t^q+t=b$, so
+$at,a(t+1)\in y+A$. These are the only points in $H$ on that coset:
+the $A^\times$ factor in the decomposition of $D\in H$ is unique,
+as $A^\times\cap B^\times=\{1\}$. In particular $(y^q+y)^h\ne1$ certifies
+the largest prime on the whole line. This inequality was independently
+checked in $E$ for both $y=r$ and $y=r^{-1}$.
+
+\begin{sloppypar}
+The replay uses \path{scripts/check_1781_primitive_lines.cpp},
+\path{scripts/check_1781_primitive_lines.py}, and
+\path{data/degree-1781-primitive-lines.json}. The NTL backend checks
+irreducibility and computes all $32768$ projections in the pentanomial
+basis. It evaluates $N_{E/A}$ and $N_{E/B}$ as products of conjugates,
+and evaluates the largest-prime projection by
+$y^h=y^{2^{150}}y/(y^{2^{137}}y^{2^{13}})$. Selected rows are also
+checked by ordinary exponentiation. The Python replay verifies the
+prime factorization, the projection digest, the affine-space witnesses,
+and the norm-image counts for every projective coset.
+\end{sloppypar}

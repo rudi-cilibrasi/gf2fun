@@ -1,0 +1,85 @@
+\clearpage
+\section{Eight sparse-root factors eliminated in height-two models}
+\label{sec:1229-height-two-sparse-pencils}
+
+Let $q=1024$, $B=\mathbb F_q$, $k=\mathbb F_{q^2}$ and
+$H=\mathbb F_{2^{1229}}$. Use the five embeddings of
+Section~\ref{sec:height-two-models}, with $E=BH$, $L=kH$,
+$y=x^q$, $h(T)=T^2+T+v$ and $x h(y)=u$. For each Product and
+Seroussi root $r$, consider the degree-below-$1229$ representative
+of $r^{2^j}$ over $B$ for $0\le j<1229$. These representatives
+have $4{,}003$ irreducible cubic and $3{,}029$ irreducible quartic
+incidences across the five models, counting each place once in its
+representative. Exactly the following eight places divide a compact
+numerator of a nonsingular projective $\mathbb F_q$-subline over $k$
+after passage to a factor over $k$. Each place norm reduces entirely
+to linear norms from Section~\ref{sec:linear-pullback}.
+\[
+\begin{array}{c|c|c|l}
+ (u,v)&r&\deg P& j\\\hline
+ (3,1019)&\mathrm{Product}&4&660\\
+ (3,1019)&\mathrm{Seroussi}&4&160,\ 952\\
+ (6,246)&\mathrm{Seroussi}&4&643\\
+ (6,285)&\mathrm{Seroussi}&3&945\\
+ (7,88)&\mathrm{Product}&4&1079\\
+ (7,88)&\mathrm{Seroussi}&3&737\\
+ (7,88)&\mathrm{Seroussi}&4&497
+\end{array}
+\]
+The Product quartic at $j=660$ has low-to-high coefficients
+$(1005,469,767,528,1)$.
+
+Write $\bar b=b^q$ and take the Hermitian form
+$S(X)=aX^{q+1}+bX+\bar bX^q+c$, where $a,c\in B$,
+$b\in k$, and $ac\ne b\bar b$. Clearing the denominator gives
+\[
+    D(T)=u(aT+b)+(\bar bT+c)h(T),\qquad D(y)=h(y)S(x).
+\]
+For a quartic $P$, take $t$ to be the residue of $T$ in
+$B[T]/P$. Choose $\eta\in k\setminus B$ inside this field
+and write $b=b_0+b_1\eta$. The equation $D(t)=0$ gives a four-column
+matrix over $B$, with columns the coordinates of
+\[
+   ut,\quad u+t h(t),\quad u\eta+\bar\eta t h(t),\quad h(t).
+\]
+All matrices have rank at least three. Testing the one-dimensional
+kernels gives the six quartic incidences. For a cubic $P$ the entire
+compact numerator must be proportional to $P$ over $k$. Its leading
+coefficient is $\bar b\ne0$. Comparing the quadratic and constant
+coefficients gives $c/\bar b,b/\bar b\in B$, so $b=\bar b$.
+After scaling to $b=1$, the test becomes
+$c=P_2+1$, $P_0=u+cv$, $a=(P_1+v+c)/u$ and $ac\ne1$.
+It gives the two cubic incidences.
+
+Every recorded form has $a\ne0$ and can be scaled to $a=1$.
+Its $q+1$ distinct finite roots form a norm circle in $k$.
+Write $D\bar D=\lambda P^m U$ with $P,U$ monic and
+$\lambda\in B^\times$. For the quartics, $m=1$ and $U$ is
+quadratic. For the cubics, $m=2$ and $U=1$. Both $h$ and $U$
+split over $k$. For $s\in k$ put $W_s=N_{L/H}(x+s)$. Taking
+norms of the compact identity gives
+\[
+ N_{E/H}(P(x))^{2mq}
+ =\prod_{S(s)=0} W_s^2\;
+   \frac{\displaystyle\prod_{h(t)=0} W_t^{2q}}
+        {\displaystyle\prod_{U(t)=0} W_t^{q}},
+\]
+with roots counted with multiplicity. Scalar norms from $B^\times$
+are one. The exponent $2mq$ is invertible modulo $2^{1229}-1$.
+Each of these eight place norms passes the four known prime-index tests
+and has a nontrivial projection to the unfactored cofactor. Their full
+numerical logarithms still depend on the height-two linear norm base.
+
+\begin{sloppypar}
+The witnesses are in \path{data/degree-1229-height-two-sparse-pencils.json}.
+Run \path{scripts/check_1229_height_two_sparse_pencils.py} to reconstruct
+each source circle, check divisibility in the named sparse conjugate and
+evaluate the unsimplified product identity in its original field.
+The optional \texttt{--census} and \texttt{--orders} switches take the
+executable built from \path{scripts/check_1229_height_two_sparse_pencils.cpp}.
+The census first takes the binary coefficient norm of each representative.
+Intersecting with $T^{2^{30}}+T$ and $T^{2^{40}}+T$ captures all cubic
+and quartic places, since an absolute place of degree $d$ has
+$B$-degree $d/\gcd(d,10)$. The verifier intersects each lifted binary
+factor with the original representative before testing the Hermitian form.
+\end{sloppypar}

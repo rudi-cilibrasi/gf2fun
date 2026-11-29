@@ -1,0 +1,103 @@
+\subsection{The exact exceptional fields and norms}
+\label{sec:prescribed-norm-projective-orbit-fields}
+The three order conditions of Section~\ref{sec:prescribed-norm-projective-orbits}
+have a solution for every $r\in\mathbb F_{2^n}\setminus\{0,1\}$ if
+$n=5$ or $n\ge7$. For $n=4,6$ the two primitive cube roots are
+exactly the failing norms. For $n=2,3$ every admissible norm fails,
+and for $n=1$ the admissible set is empty.
+
+The remaining nonzero norm $r=1$ always succeeds. Choose a primitive
+$v\in E$ of relative trace one by the primitive prescribed-trace theorem,
+and set $w=v^{q-1}=(v+1)/v$. Then $w$ has order $Q$,
+$1+w=1/v$ and $w/(1+w)=v^q$. See
+\href{https://arxiv.org/pdf/2108.08066}{Cohen and Kapetanakis, Theorem 1.1}.
+
+Write $C(r)$ for the count in the preceding section, $a=\omega(G)$
+and $b=\omega(Q)$. For $r\ne0,1$ the sharper uniform estimate is
+\[
+ \left|C(r)-(q+1)D(r)\right|
+ \le 2\sqrt q\,D(r)\bigl(3^a6^b-1\bigr).
+\]
+Indeed the order indicator is invariant under simultaneous multiplication
+of the two quadratic residues by any $c\in H^\times$. Thus every
+character occurring in its Fourier expansion is even. For a primitive
+even character of the degree-four modulus, $L(u,\chi)/(1-u)$ has degree
+two and both inverse roots have absolute value $\sqrt q$. If the
+conductor is a single quadratic, the even primitive $L$-function is
+$1-u$, and omitting the other quadratic prime does not affect its linear
+coefficient. Thus the degree-one sum plus one is bounded by $2\sqrt q$
+for every nonprincipal character in the expansion. The added one for
+each character evaluates its residue at $(1,1)$, the infinite parameter
+in the projective count. The principal character now contributes $q+1$.
+This argument also applies to Fourier expansions of partial sieves when
+the infinite parameter is included. See
+\href{https://www.math.tau.ac.il/~rudnick/papers/KeatingRudnickIMRNfinal.pdf}
+{Keating and Rudnick, equations (3.28)--(3.36)}.
+
+At a circle prime $\ell$, the indicator on $\mathbb F_\ell^2$ is
+$1-\sum_L1_L+2\,1_{\{0\}}$, where $L$ ranges over the three forbidden
+lines. Its normalized Fourier coefficients are its mean $D_\ell$,
+$-(\ell-2)/\ell^2$ on the three dual lines away from zero, and
+$2/\ell^2$ elsewhere. Their absolute sum is $6D_\ell$.
+At a norm prime $p$, a single forbidden value has Fourier mass $2D_p$.
+With two forbidden values, the nonconstant absolute mass is at most
+$\sqrt{(p-1)(2p-4)}/p$ by Cauchy--Schwarz and orthogonality applied to
+$1+\exp(2\pi ik/p)$ for $1\le k<p$. Thus the total mass is at most
+$D_p(1+\sqrt{2(p-1)/(p-2)})\le3D_p$. These bounds also apply after
+the constant norm translation in the parametrization. Multiplication
+over the independent local residues and subtraction of the principal
+coefficient give the estimate.
+
+\paragraph{Effective positivity.}
+For $n\ge1400$, bound $11a\le n+u_G$, $11b\le n+1+u_Q$, where
+$u_G+u_Q\le\sum_{3\le p<2048}(11-\lfloor\log_2 p\rfloor)=694$
+with the sum over primes. This follows by charging the small primes
+dividing each of the coprime $G,Q$ to that integer.
+Since $3^5<2^8$ and $6^5<2^{13}$,
+$55\log_2(3^a6^b)<21n+13+13\cdot694<55(n/2-1)$.
+The displayed count is therefore positive.
+
+For $19\le n<1400$ the verifier first divides both group orders by all
+primes below $2048$. A residual integer $M$ has at most
+$\lfloor\log_2(M)/11\rfloor$ distinct prime divisors. Where the
+full bound is insufficient, keep the conditions at a subset $S$ of the
+primes up to $11$, and multiply their indicator by
+$1-\sum_{j\notin S}(1-I_j)$, a pointwise minorant of the full indicator.
+Put $\delta=1-\sum_{j\notin S}(1-D_j)$,
+let $R$ bound the mass-to-mean ratio of the product on $S$, and let
+$\Lambda$ bound the sum of the nonconstant Fourier masses of the
+omitted local indicators. Their nonconstant spectra lie on separate
+prime coordinates. For $\delta>0$, the minorant has mean
+$\delta\prod_{j\in S}D_j$ and its mass divided by its mean is at most
+$R(1+\Lambda/\delta)$. Hence the rational test
+\[
+ (q+1)^2\delta^2
+ >4q\bigl((R-1)\delta+R\Lambda\bigr)^2
+\]
+suffices. Use the smaller norm density $1-2/p$, and bound the
+nonconstant mass at any omitted norm prime by $3/2$ and at any
+omitted circle prime by $5D_\ell$. For an unidentified circle prime
+use $5$ for the mass and $\ell\ge 2048$ for its density.
+The code finds a positive certificate at every degree in the interval.
+
+\paragraph{Exact small fields.}
+For $2\le n\le18$ the check runs through every admissible $r$. Write
+$b$ for $N(1+w)$ and $t=1+r+b$. It suffices to test $b$ with both
+$b,r/b$ primitive in $H$. For $t\ne0$, the necessary and sufficient
+additional condition is that
+\[
+ t^2/r,\qquad t^2/b,\qquad t^2/(rb)
+\]
+all occur among $\xi+\xi^{-1}$ for generators $\xi$ of $\mu_Q$.
+The first trace ensures $W^2+tW+r$ is irreducible over $H$: a split
+quadratic would put the two reciprocal roots of
+$Z^2+(t^2/r)Z+1$ in $H^\times$, disjoint from the nonidentity elements
+of $\mu_Q$. The three displayed values then recover the circle
+orders as in the preceding section. Starting from one generator trace,
+the Dickson recurrence lists every primitive trace. The binary
+modulus is verified by enumerating the $q-1$ distinct nonzero powers
+of its residue class. At $2\le n\le6$ a second, direct check enumerates
+every $w\in\mathbb F_{2^{2n}}\setminus\{0,1\}$ using its full
+multiplicative logarithm. Both checks give the exceptions stated above.
+The full replay uses only the Python standard library:
+\path{scripts/check_prescribed_norm_fields.py}.

@@ -1,0 +1,69 @@
+\section{A restriction on the degree-1229 weight comparison}
+\label{sec:weight-293-obstruction}
+
+Keep the 516 prescribed zeros, the block weights $(i,y)$ of lengths
+$(d,u)=(516,196)$, and the field error constant $E$ and polynomial
+normalization $P$ from Section~\ref{sec:weight-295}. For a weight bound
+of 293 the heavy set is $\mathcal H=\{i+y\ge293,\ i+y\text{ odd}\}$.
+Let $F(i)=\sum_{j=0}^d f_jK_j(i;d)$ be any real score with $f_0=1$.
+Use any finite collection of comparison amplitudes $A_r(i,y)$ of
+bidegree at most $(34,18)$. Give each Walsh block $(p,q)$ a divisor level
+at most $z_{pq}=330-\lceil\tfrac12\log_2 M_{pq}\rceil$, where
+$M_{pq}=\binom dp\binom uq$.
+
+\begin{theorem}
+The sum of the field error allowance, the principal sieve charge, and
+the pointwise heavy defect in the 295-term proof exceeds $1.014558$
+for every such choice. If each middle-weight parity has its own
+collection of amplitudes and its own half of the principal charge,
+the sum exceeds $1.0078$. The normalized field main term is one.
+\end{theorem}
+
+\begin{proof}
+Write $p_{iy}=2^{-d-u}\binom di\binom uy$ and put
+$e_{pq}=K_p(i;d)K_q(y;u)/\sqrt{M_{pq}}$. In this orthonormal basis
+the coefficient vector $b_r$ of $A_r$ has principal charge at least
+$(P/2)b_r^tD^{-1}b_r$, where $D$ is diagonal with entries $G_{z_{pq}}$.
+The pointwise charge is
+$P\sum_{\mathcal H}p_{iy}(F(i)-\sum_r A_r(i,y)^2)_+$.
+
+Each of ten positive quadratures first integrates $y$ through degree
+36 against its binomial law, then $i$ through degree 68 conditionally
+on $y$ against its binomial law. Retain the archived subset
+$S\subset\mathcal H$ and let $\nu_{iy}$ be the retained masses.
+The matrix $R=\sum_S\nu_{iy}e(i,y)e(i,y)^t$ satisfies $0\le R\le I$
+by exact integration of each squared amplitude. For upward bounds
+$\bar G_z\ge G_z$ and the archived choice $g=\bar G_{z_0}$, put
+\[
+ L=g+\sum_{pq}(\bar G_{z_{pq}}-g)_+ R_{pq,pq}.
+\]
+The largest eigenvalue of $R^{1/2}DR^{1/2}$ is at most $L$.
+Indeed its constant diagonal part is bounded by $gR$, and the
+remaining positive diagonal terms give rank-one matrices with the
+indicated traces. Consequently
+$\sum_S\nu_{iy}A_r(i,y)^2\le L b_r^tD^{-1} b_r$.
+Thus the sum of the principal and pointwise charges dominates
+$\sum_S P\min(p_{iy},\nu_{iy}/(2L))F(i)_+$.
+
+The archived convex mixture of these ten bounds dominates
+$\sum_i\mu_i F(i)_+$ for a nonnegative measure on 123 middle weights.
+Its exact data satisfy
+\[
+ \sum_i\mu_i>1.0145588,\qquad
+ \left|\sum_i\mu_i K_j(i;d)\right|\le E\binom dj
+             \quad(1\le j\le516).
+\]
+Adding the field allowance $E\sum_j\binom dj|f_j|$ proves the first
+claim. All cells in each quadrature have one middle parity. The larger
+total mixture coefficient on one parity is $503342712/10^9$. Scaling the
+mixture and $\mu$ by $10^9/(2\cdot503342712)$ assigns at most half of
+the charge to either parity and leaves mass above $1.0078$.
+
+Run \nolinkurl{python scripts/check_1229_weight_293_obstruction.py}.
+The 8,617-byte archive
+\nolinkurl{data/degree-1229-weight-293-obstruction.json.gz}
+supplies the quadrature nodes, mixture, and dyadic measure. The replay
+integrates the Lagrange cardinal polynomials exactly, bounds the sieve
+masses by upward-rounded Euler products, and checks every field moment
+and pointwise capacity with rational arithmetic.
+\end{proof}

@@ -1,0 +1,103 @@
+\section{A degree-five elimination inside the Seroussi equation}
+\label{sec:1229-seroussi-quintic-pencil}
+
+In the Seroussi descent of Section~\ref{sec:1229-cubic-pencil-descent},
+the degree-$100$ polynomial
+\[
+                 D=\mathtt{1870125a1afc83ee92029a5f71}
+\]
+has source multiplicity one and compact multiplicity zero.
+The following equation reduces its logarithm from relative degree five to
+at most four over $k=\mathbb F_{2^{20}}$. It uses the same $q=1024$,
+generator $g$, and rational function $h=H_0/H_1$ as the preceding
+descent, with $g=h(g^q)$.
+
+Encode $k$ in the binary basis with modulus $Z^{20}+Z^3+1$. The rows
+below give coefficients in ascending order, in decimal.
+\[
+\begin{array}{c|rrrrrr}
+P&58276&487548&796347&470074&688290&1\\
+A&209799&827909&332625&286665&845163&\\
+B&1&912018&295162&&&
+\end{array}
+\]
+The monic irreducible quintic $P$ has coefficient norm $D$. For a
+polynomial $F$ write $\bar F$ for its coefficientwise $q$th power.
+Set
+\[
+ S(W)=A(W)B(W)^q+B(W)A(W)^q,\qquad
+ J(Y)=H_1(Y)^4\bigl(A(h(Y))\bar B(Y)+B(h(Y))\bar A(Y)\bigr).
+\]
+The source is $B\prod_{s\in\mathbb F_q}(A+sB)$, so every source
+factor has degree at most four over $k$. Division gives $J=P E$,
+where $E$ has six irreducible factors of degrees $2,2,3,3,3,4$,
+each with multiplicity one. With $N$ denoting coefficient norm to
+$\mathbb F_2$, substitution and conjugation give the exact identity
+\[
+  \bigl(D(g)N(E)(g)\bigr)^{1024}
+  = H_1(g)^{80\cdot1024}\,N(S)(g).
+\]
+The $1025$ source polynomials give $2118$ distinct binary masks.
+After including the six compact masks and the denominator, the signed
+equation contains $2126$ masks. The original linear table supplies
+$1016$ numerical logarithms. The remaining $1110$ masks have binary
+degrees $40,60,80$, with counts $503,344,263$, respectively. None
+occurs in the larger fixed catalogue of Section~\ref{sec:1229-targeted-norms}.
+The archive records the combined numerical contribution to $1024L(D(g))$.
+
+\paragraph{Finding the pencil.}
+We used the fixed-denominator method of Granger, Kleinjung, Lenstra,
+Wesolowski and Zumbr\"agel, Section~8.2 of
+\href{https://arxiv.org/abs/2008.02717}{their binary-field discrete
+logarithm computation}. For fixed $B$ the condition $P\mid J$ is a
+linear system over $\mathbb F_q$ in the ten scalar coordinates of $A$.
+The choice $A=B$ gives a solution. Normalize the real coordinate of
+$B(0)$ to one and set the corresponding coordinate of $A$ to zero.
+A second, independent solution exists exactly when the resulting
+$10$-by-$9$ matrix has rank at most eight.
+On an affine $\mathbb F_q$-plane of quadratic denominators its entries
+are linear, so its $9$-by-$9$ minors have degree at most nine.
+We interpolated two minors on a $10$-by-$10$ grid. For each first
+coordinate, a univariate gcd of the interpolated polynomials supplies
+the possible second coordinates. Direct linear algebra and compact
+factorization then test each candidate. The proof uses only the
+displayed witness.
+
+The witness is in \path{data/degree-1229-seroussi-quintic-pencil.json}.
+Its verifier checks all 100 conjugates for the claimed occurrence in the
+preceding pencil. It reconstructs every signed mask and verifies both
+the unprojected field identity and the aggregated numerical logarithm.
+See \path{scripts/check_1229_seroussi_quintic_pencil.py}.
+
+\paragraph{A direct reduction to cubics.}
+The same $D$ also satisfies a separate relation with maximum relative
+degree three. Its $1025$ source polynomials are cubics or lower, and
+its compact cofactor has degrees $1,2,2,2,3,3$.
+The signed equation has $1881$ distinct binary masks. The original
+linear table supplies $1032$ logarithms. The remaining $849$ consist
+of $506$ binary degree-$40$ masks and $343$ binary degree-$60$ masks.
+The larger fixed catalogue contains none of these $849$.
+
+For this construction take a $4$-by-$4$ Hermitian matrix
+$M=(m_{ij})$ over $k$, with $m_{ji}=m_{ij}^q$, and set
+\[
+ S_M(W)=\sum_{i,j=0}^3m_{ij}W^{i+qj},\qquad
+ J_M(Y)=\sum_{i,j=0}^3m_{ij}H_0(Y)^iH_1(Y)^{3-i}Y^j.
+\]
+The condition $P\mid J_M$ for the specified quintic $P$ consists
+of ten scalar linear equations over $\mathbb F_q$ in the sixteen
+Hermitian coordinates. For this target their kernel has dimension six.
+We searched for rank-two matrices in it by setting the $3$-by-$3$
+minors to zero on affine slices. A rank-two Hermitian form factors
+into the $q+1$ lines of its isotropic pencil, as in
+Section~\ref{sec:split-quadratic-pencils}. Substituting
+$(1,W,W^2,W^3)$ gives the required factors of $S_M$.
+The archived matrix satisfies these identities directly.
+Writing $J_M=P E_M$ gives
+\[
+  \bigl(D(g)N(E_M)(g)\bigr)^{1024}
+  = H_1(g)^{60\cdot1024}N(S_M)(g).
+\]
+The verifier multiplies all $1025$ source polynomials, checks their
+product against $S_M$ up to its leading scalar, and replays the
+signed field equation and its numerical contribution.

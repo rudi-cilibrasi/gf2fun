@@ -1,0 +1,66 @@
+\section{A logarithm between the quaternary norm anchor and the binary Gauss generator}
+\label{sec:1229-quaternary-anchor-bridge}
+Let $g$ be the primitive element in the binary $q=1024$ model of
+Section~\ref{sec:1229-three-prime-logarithms}, and let
+$w=x^{2^{1229}+1}$ be the norm anchor in quaternary model $21149$.
+In the common Gauss-period embedding their logarithms satisfy
+\[
+\begin{aligned}
+ M&=36871\cdot46703\cdot10543179280661916121033,\\
+ k=\log_g w&\equiv9484914070673915719093596690775\pmod M,\\
+ k^{-1}=\log_w g&\equiv9934001040021639097095594976216\pmod M.
+\end{aligned}
+\]
+The three residues of $k$, in order, are
+$9678$, $40382$, and $55436786264282477711$.
+For the largest prime the collision of
+Section~\ref{sec:1229-three-prime-logarithms} has baby index
+$426664559$, giant index $239297018$, twist $8$, Frobenius shift
+$1200$ and positive sign. The two smaller residues follow from ordinary
+baby-step--giant-step in the respective prime-order groups.
+
+The change of coordinates expresses both generators in
+$\mathbb F_2[Z]/(\Phi_{2459})$ using the period $Z+Z^{-1}$.
+Inverting the power basis of $g$ gives $w$ in the native binary model.
+Independently, inverting the power basis of $w$ gives $g$ in the native
+quaternary model. In each field direct powering gives
+$w^{G/M}=g^{kG/M}$, where $G=2^{1229}-1$.
+Multiplying each full norm logarithm by $k$ therefore gives its
+base-$g$ logarithm modulo $M$ for all $245974$ norm polynomials.
+Conversely, multiplying by $k^{-1}$ puts the six sparse roots in the
+norm coordinates. For the fixed roots in the binary Gauss-model
+certificates this gives
+\[
+\begin{array}{r|r}
+(a,b,c)&\log_w r\bmod M\\ \hline
+(27,50,77)&14411551148135975454894366569764\\
+(2,6,15)&4417378148214111410854958568535\\
+(77,646,861)&8965823207401472195506454248847\\
+(166,249,332)&880107279968197925061100444063\\
+(332,726,1089)&1297627832265393613908237898860\\
+(136,683,819)&600067029004842094441901570836
+\end{array}
+\]
+Here $r$ is a root of $X^{1229}+X^c+X^b+X^a+1$. Each row was
+verified by direct powering in both field representations.
+
+The signed Frobenius orbits of the $245974$ norms are disjoint from
+the signed Frobenius orbits of all $52488$ binary factor-base elements.
+Indeed let $p=10543179280661916121033$. The subgroup
+$\{\pm2^j:0\le j<1229\}$ of $\mathbb F_p^\times$ has order $2458$,
+so two nonzero exponents $e,f$ represent the same signed Frobenius
+orbit modulo $p$ exactly when $e^{2458}=f^{2458}\pmod p$.
+The two sets of power residues are disjoint, which also excludes
+equality in the full field.
+
+\begin{sloppypar}
+The certificate in \path{data/degree-1229-quaternary-anchor-bridge.json}
+gives the coordinate masks, both bases for the six sparse roots and
+the collision witness. The archive
+\path{data/degree-1229-quaternary-norm-gauss-residues.bin.gz}
+gives the norm residues in increasing order of the monic quaternary
+polynomial mask. The verifier
+\path{scripts/check_1229_quaternary_anchor_bridge.py} checks the
+coordinate maps and field powers. With the \texttt{--fibres} option it
+regenerates all source logarithms and checks every translated residue.
+\end{sloppypar}

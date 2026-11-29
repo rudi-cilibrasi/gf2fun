@@ -1,0 +1,49 @@
+\subsection*{The cost of the weight-299 shell}
+\label{sec:weight-299-shell}
+Keep the weight \(W_i=A_i^2/m\), the 520 prescribed zeros and the
+Selberg level \(z=226\) from Section~\ref{sec:weight-299}.
+Increasing the cutoff in the signed score \(W(H-w)\) from 299 to
+\(H>299\) increases the normalized score by less than
+\(1.00215(H-299)\), where \(w\) is the total weight.
+To establish weight at most 297 from the increased cutoff, one must
+charge \(W(H-299)\) on the first unwanted shell \(w=299\).
+If the charge is bounded by \(W p(w)\), where \(p\) is a nonnegative
+polynomial of degree at most 60 on the odd shells and \(p(299)\ge H-299\),
+its principal Selberg contribution alone exceeds \(1.152(H-299)\).
+
+\begin{proof}
+The sum of \(W\) over primitive roots is bounded by its sum over the
+whole field group. In the normalization of Section~\ref{sec:weight-299}
+this is at most \(1+2^d(1+\lfloor\sqrt G\rfloor)(2d)P/G<1.00215\),
+where \(G=2^{1229}-1\) and \(P\) is the peak of \(W\).
+For the shell charge let \(\nu\) be the probability on odd weights
+proportional to
+\[
+        B_w=\sum_{i+j=w-2}\binom{520}{i} A_i^2\binom{188}{j}.
+\]
+Use the 61 distinct odd nodes \(S\) listed in
+\nolinkurl{scripts/check_1229_shell_quadrature.py}. Put
+\[
+  \lambda_t=\sum_w\nu_w\prod_{s\in S\setminus\{t\}}
+                             \frac{w-s}{t-s}.
+\]
+Lagrange interpolation gives \(\sum_w\nu_w p(w)=
+\sum_{t\in S}\lambda_t p(t)\). The verifier checks in rational
+arithmetic that all \(\lambda_t>0\) and \(\lambda_{299}>0.215015\).
+The resulting lower bound on the mean is \(0.215015(H-299)\).
+
+Write \(G_z=\sum_D1/\phi(D)\) with the sieve divisors of
+Section~\ref{sec:1229-signed-weight}. The principal contribution
+on the parity-conditioned cube is
+\[
+    \frac{1229\cdot 2^{1228}}{G}\,\frac{1}{2G_z}\sum_w\nu_w p(w).
+\]
+To bound \(G_z\), let \(I_d\) be the number of monic binary
+irreducibles of degree \(d\). The sum through degree \(z\) of the
+coefficients of
+\(\prod_{d=2}^z (1+X^d/(2^d-1))^{I_d}\) is \(G_z\).
+The verifier multiplies the truncated factors with each positive
+contribution rounded upwards to a multiple of \(2^{-80}\), giving
+\(G_z<57.346\). Since \(1229\cdot0.215015/(4\cdot57.346)>1.152\),
+the shell charge exceeds the asserted bound.
+\end{proof}

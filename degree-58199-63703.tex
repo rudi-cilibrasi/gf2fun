@@ -1,0 +1,52 @@
+\clearpage
+\section{Primitive trinomials and shortest pentanomials in degrees 58,199 and 63,703}
+\label{sec:58199-63703-orders}
+\begin{theorem}
+The minimum primitive weight is three in both degrees. In degree $58199$,
+the complete list of primitive trinomials $X^n+X^k+1$ up to reciprocity is
+\[
+ k=2393,\ 5805,\ 10122,\ 12944,\ 14627,\ 15906,\ 25365 .
+\]
+In degree $63703$, the only such tap is $k=24048$. Both lists also exhaust
+the irreducible trinomials. The following primitive pentanomials each have
+the least possible largest interior exponent among irreducible pentanomials
+of the indicated degree, and uniquely attain it.
+\[
+ X^{58199}+X^{45}+X^{38}+X^{15}+1,
+ \qquad X^{63703}+X^{24}+X^{13}+X^{10}+1 .
+\]
+\end{theorem}
+\begin{proof}
+In both cases $2^n-1=pP$. The smaller prime $p$ is
+$237604901713907577052391$ for $n=58199$ and $42808417$ for $n=63703$. The quotients $P$ are the
+17,497-digit and 19,169-digit primes certified by the original
+\href{https://factordb.com/index.php?id=1100000000013091876}{first}
+and \href{https://factordb.com/index.php?id=1100000000013096896}{second
+PRIMO certificate}. Their archived chains have 1824 and 2028 records
+and end at $70703850591677$ and $33748648020961$, respectively.
+For every displayed support independent NTL and CUDA calculations give
+$X^{P}\ne 1$ and $X^p\ne 1$ modulo its irreducible polynomial. Thus every root has order
+$2^n-1$. A polynomial of even weight vanishes at one, so three is minimal.
+
+For the trinomial census take $1\le k\le \lfloor n/2\rfloor$. In every
+binary field of degree $2$ through $21$, enumerate the conjugacy classes
+of nonzero $z$ and solve $z^k=1+z^n$ by discrete logarithms in that field.
+Removing any tap thus detected leaves $2451$ of $29099$ and $2623$ of
+$31851$ candidates. For the pentanomial census enumerate all interior
+triples $1\le a<b<c\le45$ or $c\le24$, respectively. Testing monic
+divisors of degrees two through eight leaves $3664$ of $14190$ triples
+and $538$ of $2024$. For every surviving polynomial $f$ test
+$X^{2^n}=X\pmod f$. The two degrees $n$ are prime, so the squarefree
+polynomial $X^{2^n}+X$ has irreducible factors of degrees one and $n$
+only. Neither zero nor one is a root of $f$. The test is therefore
+equivalent to irreducibility, and only the listed supports pass.
+\end{proof}
+The table is \path{data/degrees-58199-63703-orders.json}.
+The portable verifier \path{scripts/check_58199_63703_tap_spans.py}
+also accepts \texttt{--cuda} or \texttt{--ntl} with an executable built from
+\path{scripts/check_large_prime_degree_supports.cpp}.
+For a fresh parallel PARI/GP primality replay, pass the table, the
+degree, \texttt{--index 1} and a checkpoint directory to
+\path{scripts/replay_primo_steps.py}. Both original chains have
+been matched record by record to their stated quotients and terminal
+primes. Independent local replays of the individual records are in progress.

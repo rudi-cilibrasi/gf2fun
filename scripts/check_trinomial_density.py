@@ -36,7 +36,7 @@ def field_polynomials():
     with (DATA / "product-witnesses-5-1206.csv").open() as source:
         for row in csv.DictReader(source):
             d, u, v = (int(row[s]) for s in ("degree", "u", "v"))
-            if d <= 25:
+            if d <= 34:
                 moduli[d] = (1 << d) | (1 << (u + v)) | (1 << u) | (1 << v) | 1
     return moduli
 

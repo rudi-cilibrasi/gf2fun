@@ -1,0 +1,195 @@
+\clearpage
+\section{Common primitive factors in degrees one below a power of two}
+\label{sec:mersenne-degree-primitive-pencils}
+\begin{theorem}
+For every \(m\ge3\), put \(Q=2^{m-1}\) and \(N=2^m-1\). The
+squarefree pentanomial
+\[
+             X^N+X^{Q+1}+X^{Q-1}+X^2+1
+\]
+has a primitive factor of degree \(2m-2\), whose roots have
+exact order \(Q^2-1=(N+1)^2/4-1\). It has another irreducible
+factor of degree at least \((m-1)(m-2)+1\). Its exponent gcd is one.
+\end{theorem}
+\begin{proof}
+The displayed polynomial is
+\[
+       (X^Q+X+1)(X^{Q-1}+X+1).
+\]
+The first factor vanishes precisely on the elements of
+\(\mathbb F_{Q^2}\) of relative trace one.
+\href{https://doi.org/10.1016/0012-365X(90)90215-4}
+{Cohen's prescribed-trace theorem} gives a primitive element with
+this nonzero quadratic trace for every \(Q\). Moreover the trace
+fiber is a line over \(\mathbb F_Q\) with a generating offset.
+Katz's estimate gives
+\[
+       Q\,\frac{\varphi(Q^2-1)}{Q^2-1}+O(Q^{1/2+o(1)})
+\]
+primitive roots there, by the primitive-element character formula
+and \(2^{\omega(Q^2-1)}=Q^{o(1)}\).
+
+Write \(d=m-1\), \(T(Z)=Z^d+Z+1\), and let \(h\) be the order of
+\(Z\bmod T\). Then \(T\mid Z^h+1\). For binary Frobenius \(\sigma\),
+the normal basis of \(\mathbb F_{2^h}\) identifies its Frobenius
+module with \(\mathbb F_2[Z]/(Z^h+1)\). The class of
+\((Z^h+1)/T\) has annihilator exactly \(T\), and the corresponding
+nonzero field element has binary degree exactly \(h\).
+It is a root of \(X^Q+X^2+X\), hence of the second factor above.
+The normalized trinomial period bound of
+Section~\ref{sec:trinomial-quotient-period} gives \(h\ge d(d-1)+1\).
+The two factors are coprime since their sum is \(X^{Q-1}(X+1)\)
+and the first vanishes at neither zero nor one.
+For their product \(F\), one has \(F+XF'=X^2+1\) and \(F(1)=1\),
+so it is squarefree. The exponents \(2\) and \(N\) are coprime.
+\end{proof}
+
+\begin{corollary}
+With the same \(Q\), the adjacent degree \(2Q+1\) has the normalized
+squarefree pentanomial
+\[
+ X^{2Q+1}+X^{2Q}+X^{Q+2}+X+1
+       =(X^Q+X+1)(X^{Q+1}+X^Q+1).
+\]
+For every \(m\ge4\) its roots attain both exact orders
+\(Q^2-1\) and \(Q^2+Q+1\), in binary degrees \(2(m-1)\)
+and \(3(m-1)\), respectively. For every \(m\ge3\) its quotient-ring
+period is exactly
+\[
+                \frac{(Q^2-1)(Q^2+Q+1)}{\gcd(3,Q-1)} .
+\]
+\end{corollary}
+\begin{proof}
+The first factor supplies the primitive roots of degree \(2(m-1)\)
+above. The reciprocal of the second factor is \(Y^{Q+1}+Y+1\).
+Each of its roots satisfies \(y^Q=1+y^{-1}\), hence
+\(y^{Q^2}=1/(y+1)\) and \(y^{Q^2+Q+1}=1\).
+For \(Q>4\), Cohen's same theorem supplies a primitive
+\(\beta\in\mathbb F_{Q^3}\) of relative trace zero.
+Then \(y=\beta^{Q-1}\) has exact order \(Q^2+Q+1\), and dividing
+\(\beta^{Q^2}+\beta^Q+\beta=0\) by \(\beta\) gives its equation.
+Its binary degree is \(3(m-1)\) since the order exceeds the unit
+group size of every proper subfield. At \(Q=4\), the reciprocal
+factors as \((Y^2+Y+1)(Y^3+Y^2+1)\); their root orders \(3,7\)
+still have lcm \(21\).
+Both displayed trinomials are squarefree by their derivatives, and
+at a root of the first the second evaluates to \(X^2\ne0\).
+Taking the lcm of the two factor periods proves the formula.
+\end{proof}
+
+\begin{theorem}
+Let \(m=ab\), where \(a,b\ge2\) are coprime and \(a\) is odd.
+Put \(N=2^m-1\). For all sufficiently large \(m\) there are
+\[
+              \frac{(a-1)(b-1)(2m-a-b+5)}{12}
+\]
+distinct squarefree degree-\(N\) binary pentanomials of exponent
+gcd one sharing \(\gg 2^{a+b}/(m\log m)\) distinct primitive
+factors of degree \(2m\). The roots of those factors have exact
+order \(N(N+2)\). The construction applies to every sufficiently
+large \(m\) with at least two distinct prime divisors, hence to a
+density-one set of exponents \(m\). It gives at least \(m^2/48\)
+different pentanomials for each such \(m\).
+\end{theorem}
+\begin{proof}
+In \(\mathbb F_{2^{2m}}\) write \(\sigma(x)=x^2\). Choose
+\(\delta\in\mathbb F_{2^{2b}}\) with
+\(\sigma^b\delta=\delta+1\), possible by surjectivity of the relative
+trace to \(\mathbb F_{2^b}\). Put
+\[
+     U=\delta+\mathbb F_{2^a}+\mathbb F_{2^b},\qquad
+     |U|=2^{a+b-1}.
+\]
+Since \(a\) is odd, \(\sigma^m z=z+1\) for every \(z\in U\).
+For all positive multiples \(u\) of \(a\) and \(v\) of \(b\),
+\[
+                  (\sigma^u+1)(\sigma^v+1)z=0\qquad (z\in U).
+\]
+Indeed the first operator kills the degree-\(a\) subfield, the second
+kills the degree-\(b\) subfield, and \((\sigma^v+1)\delta\in\mathbb F_2\).
+
+Let \(h=\max(a,b)\) and put \(M=2^{2m}-1\). At least half of \(U\)
+is covered by disjoint lines parallel to \(\mathbb F_{2^h}\) whose
+offsets generate \(\mathbb F_{2^{2m}}\) over that subfield.
+If \(h=a\), use offsets \(d\in\delta+\mathbb F_{2^b}\) modulo
+\(\mathbb F_2\). At most half have binary degree smaller than \(2b\).
+Every such \(d\) lies in a maximal proper subfield of degree
+\(2b/p\) for an odd prime \(p\mid b\), since it is not in the
+degree-\(b\) field. In that subfield the trace equation has
+\(2^{b/p}\) solutions. Their total is at most
+\(\sum_{j=1}^{\lfloor b/3\rfloor}2^j\le 2^{b-1}\).
+Adding one preserves the degree. The full-degree offsets generate
+over the chosen subfield since \(\gcd(a,2b)=1\).
+
+If \(h=b\), take offsets \(\delta+\alpha\) for
+\(\alpha\in\mathbb F_{2^a}\) modulo \(\mathbb F_2\).
+At least half of these \(\alpha\) have full degree \(a\), by the
+same subfield bound since \(a\) is odd. If \(\sigma^{bi}\) fixes the
+offset then \(\sigma^{bi}\alpha+\alpha\) equals zero or one according
+to the parity of \(i\). The latter value is impossible because the
+automorphism on \(\mathbb F_{2^a}\) has odd order. Thus \(i\) is
+even and \(a\mid i\). The offset has relative degree \(2a\), as required.
+
+On each generating line the character estimate and truncated
+inclusion--exclusion from Section~\ref{sec:power-of-two-primitive-factors}
+give
+\[
+           2^h\,\frac{\varphi(M)}{M}+O(2^{(1-\epsilon)h})
+\]
+primitive elements, uniformly for some absolute \(\epsilon>0\).
+Indeed the relative degree is \(2m/h\le2h\) and
+\(\omega(M)\le2m\le2h^2\), so the same truncation at
+\(\lfloor\lambda h/\log h\rfloor\) gives the two exponential savings.
+The totient bound \(\varphi(M)/M\gg1/\log m\) now gives
+\(\gg 2^{a+b}/\log m\) primitive elements in \(U\).
+
+For \(u,v\) as above and \(t\ge0\) with \(u+v+t\le m\), put
+\[
+  e_t(d)=2^t(2^d-1)-1,\qquad
+  S_{u,v,t}(Z)= Z^N+Z^{e_t(u+v)}+Z^{e_t(u)}+Z^{e_t(v)}+1.
+\]
+Raising the four-term Frobenius relation to the \(2^t\)-th power
+and adding \(Z^{2^t}(Z^{2^m}+Z+1)\) cancels the \(Z^{2^t}\) term.
+Dividing by \(Z^{2^t+1}\) gives \(S_{u,v,t}\), which therefore
+vanishes on \(U\). The three interior exponents are positive and
+less than \(N\). Since \(u,v<m\), they cannot be equal: a common
+positive multiple of \(a,b\) is at least \(m\).
+At \(t=0\) only the leading exponent is odd, so the derivative is
+\(Z^{N-1}\). At \(t\ge1\) all positive exponents are odd, so
+\(S_{u,v,t}+ZS'_{u,v,t}=1\). Both cases give squarefreeness.
+Any common exponent divisor is odd and forces
+\(2^u,2^v,2^{u+v}\) all congruent to \(1+2^{-t}\) modulo that
+divisor. The common unit equals its square, so equals one. This
+forces the divisor to be one.
+
+Adding one to any interior exponent recovers \(t\) as its
+two-adic valuation. The three taps then recover \(\{u,v,u+v\}\);
+the divisibilities by \(a\) and \(b\) determine the ordering.
+To count the polynomials, write \(u=ar,v=bs\). The integers
+\(g=m-ar-bs>0\), for \(r,s\ge1\), are exactly the positive
+integers outside \(\{ai+bj:i,j\ge0\}\), each attained once.
+Indeed, write any positive integer uniquely as \(ai+bj\) with
+\(0\le i<b\) and \(j\) an integer. It is outside the semigroup
+exactly when \(j<0\), giving \(r=b-i,\ s=-j\).
+The case \(g=0\) has no such representation with \(r,s>0\).
+The generating polynomial of the gaps is
+\[
+   G(T)=\frac1{1-T}-\frac{1-T^{ab}}{(1-T^a)(1-T^b)}.
+\]
+Each gap permits \(g+1\) choices of \(t\). Expanding at one gives
+\(G(1)=(a-1)(b-1)/2\) and
+\(G'(1)=(a-1)(b-1)(2ab-a-b-1)/12\). Their sum is the stated count.
+The lower bound follows from \((a-1)(b-1)\ge m/4\) and \(a+b\le m\).
+Each primitive factor accounts for at most \(2m\) of the primitive
+elements found above, and \(M=N(N+2)\). Finally, any integer with
+two distinct prime factors has a coprime splitting as required;
+prime powers form a set of natural density zero.
+\end{proof}
+
+For \(m=15\) the construction gives 18 distinct degree-32767
+pentanomials sharing a primitive degree-30 factor. For \(m=30\)
+it gives 90 degree-1073741823 pentanomials sharing all seven
+primitive degree-60 factors from the upper coset of
+Section~\ref{sec:power-of-two-primitive-norms}.
+\nolinkurl{scripts/check_mersenne_degree_primitive_factors.py} evaluates
+every support at every one of these factors.

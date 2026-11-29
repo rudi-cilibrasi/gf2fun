@@ -1,0 +1,85 @@
+\clearpage
+\section{Two signed monomial choices lift every degree-1229 pentanomial}
+\label{sec:1229-monomial-circle-lifts}
+Set $H=\mathbb F_{2^{1229}}$, $L=\mathbb F_{2^{2458}}$,
+$G=2^{1229}-1$, $Q=2^{1229}+1$, and let $\mu_Q$ be the norm-one
+group of $L/H$. For any root $r$ of any of the $639\,166$ irreducible
+binary degree-$1229$ pentanomials, the following rule gives a quadratic
+over $H$ whose two roots have order exactly $Q\operatorname{ord}(r)$.
+Choose $p=36\,871$ if $r^{G/36871}\ne1$, and $p=46\,703$ otherwise.
+For some $m\in\{13,-13,31,-31\}$ let
+\[
+         2a\equiv 1+mG/p\pmod G,\qquad W^2+r^aW+r=0 .
+\]
+Both its norm $r$ and its trace $r^a$ have order $\operatorname{ord}(r)$.
+The roots have degree $2458$ over $\mathbb F_2$, and are primitive in $L$
+precisely when $r$ is primitive in $H$. This extends the two fixed
+quadratics of Section~\ref{sec:1229-reciprocal-lifts} to every candidate.
+
+\paragraph{Trace orders of circle generators.}
+The three least orders in $H^\times$ attained by $z+z^{-1}$ for
+$z$ of order $Q$ are, in order,
+\[
+           36\,871,\qquad 46\,703,\qquad 1\,721\,986\,313 .
+\]
+Exactly $29\,496$ circle generators attain the first order and
+$22\,122$ attain the second. The largest trace order is $G$.
+In particular the least order of $1+z$ for a generator of $\mu_Q$ is
+$36\,871 Q$, with the same $29\,496$ minimizers.
+
+To see this, use the primitive $g$ of
+Section~\ref{sec:1229-q1024-primitivity}. For each prime $p$ in the table,
+enumerate the nonzero residues $j\bmod p$ up to doubling and set
+$t=(g^{G/p})^j$. When $\operatorname{Tr}_{H/\mathbb F_2}(1/t)=0$,
+the polynomial $Z^2+tZ+1$ splits in $H$.
+Otherwise its two roots $z,z^{-1}$ lie in $\mu_Q$ and
+$D_d(t)=0$ exactly when $z^d=1$. Using the complete factorization of
+$Q$ as in Section~\ref{sec:1229-reciprocal-lifts} gives the counts
+of degree-$1229$ Frobenius orbits of $t$:
+\[
+\begin{array}{r|rrr|rr}
+ p&\text{split in } H&\operatorname{ord}(z)=Q/3&
+ \operatorname{ord}(z)=Q&
+ \text{positive multipliers}&\text{signed multipliers}\\\hline
+ 36\,871&15&3&12&4&2\\
+ 46\,703&23&6&9&6&4
+\end{array}
+\]
+Each order-$Q$ orbit gives $2\cdot1229$ values of $z$. Every prime
+dividing $G$ is $1\bmod2458$, since $1229$ is prime and is the
+multiplicative order of $2$ at such a prime. Direct division at numbers
+$1\bmod2458$ up to $36\,871\cdot46\,703$ gives exactly four divisors, namely $1$ and the three displayed orders. At trace $1$ the circle order is $3$.
+The trace $g^{3G/(36871\cdot46703)}$ gives the third order and
+$g^{21}$ the maximum; both pass all four circle tests.
+Finally $(1+z)^Q=z+z^{-1}$ and $(1+z)^G=z^{-1}$, so their
+orders multiply since $G$ and $Q$ are coprime.
+
+\paragraph{The four exponents.}
+For each multiplicative Frobenius class $j$ let $U$ consist of the
+classes giving circle order $Q$. A multiplier $m$ succeeds on $j$
+if $mj\in U$. The last two columns give the minimum numbers of
+multipliers needed to cover every class, allowing $m$ alone or both
+$m$ and $-m$, respectively. They follow by exact finite set cover on
+$30$ and $38$ classes. For the first prime the two signed choices
+$13,31$ cover every class.
+Just five reciprocal pairs miss this prime, with canonical taps
+\[
+ (159,934,947),\ (162,170,604),\ (168,655,787),\ (208,833,838),\ (339,481,560).
+\]
+Their projections at the second prime all have full order $46\,703$.
+Matching binary power traces against the $38$ reference classes shows
+that the same signed choices $13,31$ cover those five pairs.
+No single signed multiplier covers all five classes at that prime.
+Inversion exchanges the two signs, so the statement includes both
+orientations. These computations are replayed by
+\path{scripts/check_1229_monomial_circle_lifts.py}.
+
+For a successful choice put $t=r^{mG/p}=r^{2a-1}$. The trace test
+for the displayed quadratic in $W$ is
+$\operatorname{Tr}_{H/\mathbb F_2}(r^{1-2a})=1$.
+For either root $w$, put $z=w^G=\bar w/w$. Then $w^Q=r$ and
+$z+z^{-1}=t$. It follows that $\operatorname{ord}(w)=
+Q\operatorname{ord}(r)$. In each of the eight cases $(p,m)$ the
+integer $1+mG/p$ is coprime to $G$, which proves the trace-order
+assertion. The norm generates $H$ as a field and $w\notin H$,
+so $w$ has degree $2458$.

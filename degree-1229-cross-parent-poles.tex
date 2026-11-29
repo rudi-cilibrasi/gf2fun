@@ -1,0 +1,56 @@
+\section{Cancelling source factors across the Seroussi descent}
+\label{sec:1229-cross-parent-poles}
+In the signed equation of Section~\ref{sec:1229-real-quintic-frontier},
+one can eliminate $2593$ further unknown degree-$50$ logarithms from
+the branch of Seroussi's root. Write $q=1024$, $g$ for the certified
+generator, and $P$ for the distinguished degree-$300$ polynomial in
+that section. There is an exact equation
+\[
+    P(g)^{q^2}=g^{a}\prod_{F\in\mathcal U}F(g)^{e_F},
+    \qquad |\mathcal U|=5285228,
+\]
+where each $F$ is a distinct binary irreducible of degree $50$ and
+each $e_F$ is a nonzero integer. In the resulting equation for the
+actual sparse root $r$, the known scalar is $g^{b}$ and the left
+side is $r^{2^{186}q^3}$. Its unknowns are the indicated $5285228$
+and the $2057$ unchanged degree-$300$ places, hence $5287285$ in all.
+Both $a$ and $b$ are given modulo $G=2^{1229}-1$ and are units.
+
+Retain the $210$ previously chosen numerical-pole lines.
+For a degree-$100$ parent $D$ with incoming weight $w_D$,
+the source terms in its split halving have weight $w_D$ and the
+four compact terms have weight $-q w_D$. Choose an unresolved
+source pole from a retained parent $D_0$, and prescribe that same
+pole on a new split line for $D$, using the norm and trace equations
+of Section~\ref{sec:1229-seroussi-prescribed-poles}. The two contributions
+to this pole now have sum $w_{D_0}+w_D$. The archive gives $1697$
+distinct replacement parents and $1697$ distinct prescribed masks.
+For $896$ the two weights cancel, removing two formerly distinct
+terms. For $801$ they merge into one term. Collecting the complete
+signed factors gives a decrease of precisely $2\cdot896+801=2593$.
+All $209$ numerical pole terms and their exponents are unchanged.
+
+For the known multiplier, let $\mathcal N$ consist of those $209$
+terms together with $T,T+1$, including the $H_1(g)^{314521600}$
+contribution. With their final weights $e_F$,
+\[
+  a=\sum_{F\in\mathcal N}e_F\log_g F(g),\qquad
+  b=a+q^3\log_g(U(g)/V(g))\pmod G ,
+\]
+where $U,V$ have binary masks \texttt{1f1bbb}, \texttt{12f96} from
+Section~\ref{sec:1229-sieved-quotients}. Direct powering verifies
+$g^a=\prod_{F\in\mathcal N}F(g)^{e_F}$ and $g^b=g^a(U(g)/V(g))^{q^3}$
+using the complete individual table. Euclidean division gives
+$\gcd(a,G)=\gcd(b,G)=1$.
+The remaining logarithms still contribute to the order of $r$.
+
+\begin{sloppypar}
+\path{data/degree-1229-cross-parent-poles.json.gz} records the
+replacement parents, their roots, the specified poles, their retained
+parents, both full exponents, and the SHA-256 digest of the signed
+product. \path{scripts/check_1229_cross_parent_poles.py} regenerates
+the removed and added equations, checks each in the original field
+and reconstructs the complete sparse-root identity. Its
+\texttt{--full-product} option directly multiplies the final signed
+factors in the degree-$1229$ field.
+\end{sloppypar}

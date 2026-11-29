@@ -1,0 +1,103 @@
+\clearpage
+\section{Complete split subline equations in the two quintic models}
+\label{sec:1229-quintic-subline-relations}
+
+Continue with $q=256$, $k=\mathbb F_{q^2}$, $E=\mathbb F_{4^{1229}}$,
+$H=\mathbb F_{2^{1229}}$, $y=x^q$ and $x=R(y)=A(y)/B(y)$ from
+Section~\ref{sec:1229-q256-quintic-models}. For $c\in k$ put
+$L_c=N_{kE/H}(x+c)$. Every nonzero constant in $k$ has norm one to $H$.
+In particular a split compact numerator with finite roots $t_i$ and
+multiplicities $m_i$ contributes $\prod_i L_{t_i}^{q m_i}$, since
+$c$ and $c^q$ belong to the same fourth-power orbit.
+
+Every projective $\mathbb F_q$-subline of $\mathbb P^1(k)$ is either
+a norm circle or an affine trace line with infinity adjoined. The circles
+have the compact numerator from Section~\ref{sec:1229-q256-quintic-models}.
+For the affine lines choose $u^{q+1}=1$ and $v\in\mathbb F_q$.
+The source $ux+u^qx^q+v$ gives the compact numerator
+$uA(Y)+(u^qY+v)B(Y)$. These $q(q+1)$ parameters give each affine line
+once, since the norm-one scalars represent $k^\times/\mathbb F_q^\times$.
+The finite fibres $x+t$, $t\in k$, give $A+tB$.
+In every case the denominator is $B(y)$ and splits over $\mathbb F_2$.
+Allowing all pole centres, finite multiplicities and degree drops gives
+the following counts of fourth-power coefficient orbits. A smooth
+numerator factors entirely into linear polynomials over $k$.
+\[
+\begin{array}{rr|rrrr|r|r}
+ A&B&\substack{\text{ordinary}\\\text{circles}}&\substack{\text{extra}\\\text{circles}}&\text{affine lines}
+ &\text{finite fibres}&\text{smooth total}&\text{one quadratic}\\ \hline
+ 2935&320&4619&125&94&152&4990&44549\\
+ 1730&1028&5228&77&22&78&5405&50611
+\end{array}
+\]
+In the final column the numerator consists of linear factors and a
+single irreducible quadratic. Each of those quadratic labels occurs
+in just one coefficient orbit of equations. The rows in the table
+are counted before linear elimination.
+
+Indeed a subline is given by a nonsingular Hermitian bilinear equation
+on $\mathbb P^1\times\mathbb P^1$ with the two factors exchanged by
+$q$-power Frobenius. Two distinct such curves have intersection degree
+two. All points of intersection are therefore defined over
+$\mathbb F_{q^2}=k$ on the descended surface, whose two coordinates are
+then both in $k$. A compact common factor of degree above one would
+give an intersection point $(z,R(z))$ with $z\notin k$. The same
+argument applies after conjugating coefficients by fourth powers.
+For a finite fibre $R(z)=t\in k$, substituting $t$ into an irreducible
+bilinear curve gives a single point of $\mathbb P^1(k)$. Distinct
+finite fibres are disjoint. Consequently nonsplit compact factors
+cannot cancel between different orbits of these equations in formal
+factor arithmetic. After coefficient conjugates are identified,
+the positive multiplicities within one compact numerator sum to at most
+six, and these integers are units modulo the unresolved cofactor.
+
+\paragraph{Quadratic covers and squarefree sources.}
+Every separable degree-two rational map over $k$ is projectively
+equivalent over $k$ to $Z^2+Z$. Its deck involution is conjugate to
+translation by one, which has invariant field $k(Z^2+Z)$.
+The image on finite $k$-points is the absolute trace-zero hyperplane.
+A non-affine subline has the shape $b+u\mu_{257}$ with $u\ne0$.
+No nonzero absolute trace functional is constant on this set. The
+sixteen residues $2^i\bmod257$, $0\le i<16$, are nonzero and
+distinct, so reduction modulo $T^{257}-1$ of
+$\operatorname{Tr}_{k/\mathbb F_2}(auT)$, written as a trace polynomial,
+has sixteen nonzero terms for $a\ne0$.
+Thus a subline with completely split inverse image must become an
+affine line under this normalization. Trace duality forces its
+direction to be $\mathbb F_q$; after translating, the condition
+$Z^2+Z\in\mathbb F_q$ is $Z^q+Z\in\{0,1\}$. The inverse image
+is two affine sublines meeting at the ramification point at infinity.
+A purely inseparable quadratic map pulls a subline back to a double
+subline.
+
+More generally, suppose $F(U,V)$ has bidegree at most $(9,9)$
+and its projective specialization on $(X,X^q)$ has distinct roots,
+all in $k$. For an absolutely irreducible component of bidegree
+$(a,b)$ with $ab>0$, its intersection with the graph consists of
+$a+qb$ such points. If it differs from its coefficient-conjugated,
+factor-exchanged curve, their intersection degree is
+$a^2+b^2<a+qb$, which is impossible since both contain all these
+points. Otherwise $a=b=e$ and the component descends to
+$\mathbb F_q$ on the twisted surface. Its arithmetic genus is
+$(e-1)^2$. The Weil bound on its normalization, allowing at most
+the arithmetic minus geometric genus in additional rational singular
+points, bounds its rational points by $257+32(e-1)^2$. This is
+strictly less than $257e$ for $2\le e\le9$. The remaining mixed
+components are nonsingular bilinear curves, each giving a subline.
+Unmixed factors contribute individual linear roots, with
+inseparable multiplicities excluded by the hypothesis.
+
+The verifier \path{scripts/check_1229_quintic_subline_relations.py}
+and its C++ backend enumerate these parameters, divide out all finite
+linear factors with multiplicity and check the distinct quadratic
+labels. The default field replay multiplies the source linear norms,
+the pole denominator and compact factors for all $548$ supplementary
+rows in the two models. With \verb|--all-products| the original-field
+check passed for all $10\,395$ smooth equations, including every ordinary circle.
+The Python iterator \verb|model_rows(backend,A,B)| exposes the family
+\verb|kind| (circle \verb|C|, affine line \verb|A|, or finite fibre
+\verb|V|), the two parameters \verb|b| and \verb|s|, and the finite
+compact \verb|factors| as root and multiplicity pairs. Select
+\verb|residual_degree| equal to zero for a smooth equation. Constants
+use the binary polynomial modulus \verb|0x1100b|. The verifier checks
+SHA-256 digests of the two sorted smooth parameter and factor lists.

@@ -1,0 +1,77 @@
+\section{Two degree halvings for the root with taps 27, 50 and 77}
+\label{sec:1229-q256-quintic-halving}
+
+Use the model $(2935,320)$ of
+Section~\ref{sec:1229-q256-quintic-models}. Write
+$K=\mathbb F_{2^{2458}}$, $H=\mathbb F_{2^{1229}}$,
+$k=\mathbb F_{2^{16}}$, and $q=256$.
+The model root $x$ satisfies $x=A(x^q)/B(x^q)$, where
+$B(T)=T^3(T+1)$. For $D\in\mathbb F_4[T]$ set
+$\nu(D)=N_{K/H}(D(x))=D(x)^{1+2^{1229}}$.
+
+For the specified root $r$ of $X^{1229}+X^{77}+X^{50}+X^{27}+1$
+in $H$, two rounds yield the field identity
+\[
+ r^{2^{1198}}=\nu(S)^{65536}\nu(B)^{-19845120}
+    \prod_{D\in U}\nu(D)
+    \prod_{D\in V}\nu(D)^{-256}
+    \prod_{D\in W}\nu(D)^{65536}.
+\]
+The three sets contain $66049$, $2056$, and $16$ polynomials.
+All $68121$ are distinct monic irreducibles of degree $304$ over
+$\mathbb F_4$. Each splits into eight degree-$38$ factors over $k$.
+For any one such factor $D_1$,
+$N_{kK/K}(D_1(x))=D(x)$, since the eight coefficient conjugates
+are transitive and fix $x$. Consequently the displayed formula
+contains one norm of a degree-$38$ factor per member of $U,V,W$.
+The four irreducible factors of $S$ have degrees $1,1,2,8$ over
+$\mathbb F_4$ and split into linear factors over $k$.
+
+\paragraph{The starting factor.}
+Write each quaternary polynomial as $P_0+\omega P_1$ and encode
+the two binary polynomials by hexadecimal masks. The four factors
+of $S$ have masks $(\mathtt2,\mathtt1)$, $(\mathtt3,\mathtt1)$,
+$(\mathtt7,\mathtt3)$, and $(\mathtt{159},\mathtt{f6})$.
+The archive specifies $r$ and a monic quaternary irreducible $P$
+of degree $1216$ and verifies
+$r^{2^{1181}}=\omega S(x)P(x)$ in $K$.
+Since $r\in H$ and $\nu(\omega)=1$ (here viewing $\omega$ as
+a constant polynomial), taking the norm gives
+$r^{2^{1182}}=\nu(S)\nu(P)$.
+
+\paragraph{The halving identity.}
+For a parent $D$ of quaternary degree $v=1216$ or $608$, represent
+a root $e$ in its binary coefficient-norm field $\mathbb F_{2^{2v}}$.
+The certificate gives an invertible matrix
+$\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ over
+$\mathbb F_{2^v}$ such that
+\[
+ (aA+bB)(c^qT+d^q)+(cA+dB)(a^qT+b^q)
+\]
+is divisible by $(T+e)(T+e^{2^v})$. The quotient has four distinct
+roots in $\mathbb F_{2^v}$. Their minimal polynomials over
+$\mathbb F_4$ form a set $V_D$. The inverse images of
+$\mathbb P^1(\mathbb F_q)$ under $z\mapsto(az+b)/(cz+d)$
+are $257$ finite points. Their quaternary minimal polynomials
+form a set $U_D$. All $261$ polynomials have degree $v/2$.
+Direct multiplication verifies in $H$ the equation
+\[
+ \nu(D)^q=\nu(B)^{qv/2}
+       \prod_{E\in U_D}\nu(E)
+       \prod_{E\in V_D}\nu(E)^{-q}.
+\]
+Apply it first to $P$, then to each of its $261$ children. The
+weights at the second round are $1,-256,65536$ with multiplicities
+$257^2,2\cdot257\cdot4,4^2$, respectively. The combined exponent
+of $\nu(B)$ is $256^2\cdot608+256\cdot304(257-4\cdot256)
+=-19845120$.
+
+\begin{sloppypar}
+The root, starting factors and all $262$ matrices are in
+\path{data/degree-1229-q256-quintic-halving.json.gz}.
+The C++ backend of \path{scripts/check_1229_q256_quintic_halving.py}
+regenerates the finite projective lines and the quartic roots and
+computes their minimal polynomials. The Python verifier checks every
+one-parent identity, distinctness of the final factors, and the
+displayed product against the sparse root in the original field.
+\end{sloppypar}

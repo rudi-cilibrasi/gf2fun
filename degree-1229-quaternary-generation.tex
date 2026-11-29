@@ -1,0 +1,91 @@
+\clearpage
+\section{Primitivity of the quartic norm from 9,061 additional places}
+\label{sec:quaternary-norm-generation}
+
+In quaternary model \(21149\) of Section~\ref{sec:quaternary-logs},
+write \(x\) for the polynomial coordinate,
+\(E=\mathbb F_{4^{1229}}\), \(H=\mathbb F_{2^{1229}}\), and
+\(a=N_{E/H}(x)\). The coefficient masks \(669,20\) encode exactly
+the numerator and denominator of this model.
+\begin{theorem}
+The four known prime-index tests, the \(29{,}144\) degree-dividing-nine
+place identities and \(9{,}061\) further projected field identities
+certify that \(a\) and \(a^9\) have order \(2^{1229}-1\).
+The certificate uses only field powers and a rational inequality.
+\end{theorem}
+
+\begin{proof}
+Write \(2^{1229}-1=KC\) as in Section~\ref{sec:1229}. If \(a\) has
+proper order, choose a prime \(p\) dividing its index. The four tests
+\(a^{(2^{1229}-1)/\ell}\ne1\), for \(\ell\mid K\) prime, give
+\(p\mid C\). Section~\ref{sec:1229-small-factor-floor} gives
+\(p>J=3\cdot10^{20}\). Let \(\chi\) be a character of order \(p\)
+of \(H^\times\) killing \(a\). For a monic irreducible \(P\) over
+\(\mathbb F_4\) with \(P(x)\ne0\), set \(v_P=N_{E/H}(P(x))\). For the following numbers
+of distinct places of degree \(d\), the archived exponents give
+\[
+  (a^{mK})^{e_P}=v_P^{K m/d},\qquad
+  \begin{array}{c|rrr}
+  m&\multicolumn{3}{c}{d\,:\,N_d}\\ \hline
+   9&1:4&3:20&9:29120\\
+  10&2:6&5:204&10:8851
+  \end{array}
+\]
+Here \(m=9,10\) means the place is represented by a fourth-power
+orbit in \(\mathbb F_{4^m}\). As \(\gcd(90,2^{1229}-1)=1\) and
+\(\gcd(K,C)=1\), the identities imply \(\chi(v_P)=1\)
+at all \(38{,}205\) places. This implication only requires checking
+the displayed identities; the exponents can be supplied by any means.
+
+The pullback of \(\chi\) by \(N_{E/H}\) is nontrivial, since the
+norm is onto, and is even, since this norm sends
+\(\mathbb F_4^\times\) to \(1\). Evaluation at \(x\) gives a primitive
+Dirichlet character over \(\mathbb F_4[T]\) with irreducible conductor
+of degree \(1229\). Its \(L\)-polynomial has the factor \(1-T\)
+and \(1227\) other inverse roots of absolute value \(2\).
+These statements hold for each of the \(p-1\) nontrivial powers of
+\(\chi\). Apply the argument of Theorem~\ref{thm:factor-moments}
+over \(\mathbb F_4\), averaging over these powers. If
+\(b_j=\sum_{d\mid j}dN_d\), the mean prime-power sum is at least
+\(b_j-(4^j-b_j)/(J-1)\): a trivial local value contributes \(1\);
+the mean for a nontrivial \(p\)-th root of unity is \(-1/(p-1)\).
+
+Put \(c_i=(i+3)(80-i)\) for \(0\le i\le77\) and
+\(W_j=\sum_{i=0}^{77-j}c_i c_{i+j}\). The nonnegative square
+\(\left|\sum c_i z^i\right|^2\) for each normalized inverse root
+implies an upper bound of \(1227\) on the following expression.
+Its exact value is
+\[
+ \begin{aligned}
+ Q&=\frac{2}{W_0}\sum_{j=1}^{77}\frac{W_j}{2^j}
+  \left(1+b_j-\frac{4^j-b_j}{J-1}\right)\\
+ &=\frac{1096765186673342475736066365156992146236266887532227}
+        {893858264255559754889044690052481467483693252608}
+ >1227 .
+ \end{aligned}
+\]
+This contradiction proves \(a\) primitive, and \(9\) is a unit
+modulo its order.
+\end{proof}
+
+Using only the degrees \(1,3,9\), increasing the length of this
+particular moment test cannot suffice. Cauchy--Schwarz gives
+\(W_j\le W_0\). Dropping the index penalty and summing all positive
+terms to infinity bounds the result by
+\[
+ 2\left(1+\sum_{d=1,3,9}\frac{dN_d}{2^d-1}\right)
+       =\frac{538030}{511}<1227 .
+\]
+With all degree-two and degree-five places added, the same ceiling
+is \(17848098/15841\). Each additional degree-ten place raises that
+ceiling by \(20/1023\), so this class of estimates needs at least
+\(5{,}131\) of them.
+
+The checker \nolinkurl{scripts/check_1229_quaternary_norm_generation.py}
+takes the compiled binary from \nolinkurl{scripts/degree_1229_quaternary_logs.cpp}
+as its argument. It selects the first \(8{,}851\) degree-ten labels
+in numerical order, checks distinct Frobenius orbits and verifies
+every field identity against the two published projected logarithm
+tables of Sections~\ref{sec:quaternary-logs} and
+\ref{sec:quaternary-large-logs}. It also verifies the four prime
+tests and the rational inequality.

@@ -1,0 +1,71 @@
+\clearpage
+\section{Testing signed quotients against every pentanomial root}
+\label{sec:1229-signed-quotient-search}
+Use the classes $Q_{23}$ and $Q_{32}$ of Section~\ref{sec:1229-quotient-classes}.
+Let $g$ be the certified generator of Theorem~\ref{thm:1229-q1024-primitive}.
+For every root $r$ of every one of the $639166$ irreducible degree-1229
+pentanomials, every $m\in\{1,3,5,7\}$, and every signed Frobenius
+representative $e$ in these two sets,
+\[
+                         (r^K)^m\ne(g^K)^e.
+\]
+Here both signs and all $1229$ binary Frobenius shifts are included in
+each class of exponents modulo $C$. All members of $Q_{23}\cup Q_{32}$
+are units modulo $C$. For a root passing the four known prime tests a
+single equality of this form would give full order.
+
+\paragraph{Computing the projected powers.}
+The reference table comprises $319583$ reciprocal representatives,
+each at the eight exponents $\pm1,\pm3,\pm5,\pm7$ after projection
+by $K$. Its signature is the vector of binary field traces at the $64$
+odd powers through $127$. Such traces are constant on a Frobenius orbit.
+To speed up computations, write the archived Seroussi root in the
+original power basis of $g$. Inverting its power-basis matrix transports
+$g$ into the quotient by Seroussi's pentanomial. Evaluating both defining
+polynomials checks this coordinate change.
+
+For a denominator $d$, form $u=(g^K)^{1/d\bmod C}$ using a table
+of powers with nine-bit windows. For a two-digit numerator the required
+values are $u^{2^i}u^{\pm1}$. For three digits they are
+$(u^{\pm1})^{2^j}(u\,u^{\pm2^i})$.
+For each fixed pair of factors, the traces of one-sided shifts of
+each odd power are cyclic correlations of its two binary normal-basis
+coordinate vectors, one taken in the dual basis. One product modulo
+$X^{1229}+1$ gives all shifts at that odd power. The first $32$ such
+traces suffice to look up a potential match. The replay computes the
+whole signature for every retained candidate.
+
+Each orientation tested $1\,228\,014\,729$ ordered pairs of exponent
+labels. The forward pass retained $729287$ candidates at $32$ bits
+and the inverse orientation retained $729877$. None matched at $64$ bits.
+The two rectangles contain $2\,454\,523\,929$ ordered pairs after removal
+of their common $1227^2$ pairs. The exact union in
+Section~\ref{sec:1229-quotient-classes} comprises $2\,454\,436\,775$
+signed Frobenius classes, or $6\,033\,005\,592\,950$ distinct projected
+powers of $g$. A planted exponent in each direction
+recovers the actual Seroussi cofactor projection cubed and checks its
+minimal polynomial in the original field. The two executables are
+\nolinkurl{scripts/check_1229_signed_quotients.cpp} and
+\nolinkurl{scripts/check_1229_reverse_signed_quotients.cpp}.
+Use \nolinkurl{scripts/check_1229_signed_quotients.py} to replay the first
+orientation or its \texttt{--reverse} option with the second executable.
+
+Each of these projected powers has exactly $\varphi(K)$ primitive
+lifts, since $\gcd(K,C)=1$. The lifts form complete Frobenius orbits
+of length $1229$. Thus this specified family contains
+$4\,908\,873\,550\,\varphi(K)$ distinct primitive minimal polynomials.
+The comparison at $m=1$ proves that every one has at least seven terms,
+using the exclusion of degree-$1229$ trinomials.
+
+\paragraph{An explicit primitive example.}
+The minimal polynomial of
+\[
+             g^{(2^{236}+1)/(2^{193}+7)}
+\]
+has degree $1229$ and weight $521$, where division is modulo
+$2^{1229}-1$. The two integers in the fraction are coprime to that
+order. Hence the element is primitive. The full coefficient mask in
+\nolinkurl{data/degree-1229-quotient-primitive.json} is verified by
+composing the recorded monic polynomial with this element in the
+original generator field and counting its coefficients. This standalone
+check is available with \texttt{--witness}.

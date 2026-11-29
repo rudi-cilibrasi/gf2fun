@@ -1,0 +1,275 @@
+\section{Large irreducible factors of pentanomials in every sufficiently large degree}
+\label{sec:large-factor-every-degree}
+\begin{theorem}\label{thm:large-factor-every-degree}
+In every sufficiently large degree \(n\) there is an explicit
+squarefree binary pentanomial with exponent gcd one having an
+irreducible factor of degree at least
+\[
+              n\exp\!\left(-O\!\left(\frac{\log n}{\log\log n}
+                                         \right)\right).
+\]
+For every fixed \(A>0\) the denominator \(\log\log n\) in this
+bound can be replaced by \((\log\log n)^A\), with an implied
+constant depending on \(A\).
+Without the exponent-gcd condition a squarefree pentanomial can
+always be chosen with an irreducible factor of degree greater than
+\(2n/9\) for \(n\ge9\), and one of degree at least
+\((300/707-o(1))n\) as \(n\to\infty\). The latter pentanomial
+also has exponent gcd one whenever \(\gcd(n,707)=1\).
+\end{theorem}
+\begin{proof}
+For an odd positive \(k\) with \(7k<n\), put
+\[
+       F_{n,k}=X^n+X^{n-3k}+X^{4k}+X^{2k}+1 .
+\]
+The five exponents are distinct. Exactly one is odd, making the
+derivative a monomial and \(F_{n,k}\) squarefree. The exponent gcd
+is \(\gcd(n,k)\), since \(\gcd(3k,4k,2k)=k\). Every primitive
+\(3k\)-th root of unity \(x\) is a root: its powers at the two
+largest exponents agree, and \(x^{2k}\) is a primitive cube root.
+Thus \(F_{n,k}\) has a factor of degree \(\ord_{3k}(2)\) and all
+roots of this factor have exact order \(3k\).
+
+To enforce the gcd, choose the smallest integer \(S\ge7\) with
+\(\prod_{3\le s\le S,\ s\ne6}(s+1)>n\). This gives
+\(S=O(\log n/\log\log n)\) by the factorial bound.
+By the \href{https://zenodo.org/records/2131326}{Bang--Zsigmondy
+primitive divisor theorem}, for each such \(s\) there is a prime \(p_s\)
+of binary order exactly \(s\). These primes are distinct and
+\(p_s\ge s+1\). At least one of them does not divide \(n\).
+Take such a prime \(p=p_s\) and the largest power \(k=p^j\) with
+\(7k<n\). Then \(k\ge n/(7p)\) and \(\gcd(n,k)=1\).
+These choices are finite searches on the input \(n\).
+
+Write \(w=v_p(2^s-1)\), so \(p^w<2^s\). For sufficiently large
+\(n\), one has \(k\ge n/(7p)>2^S\ge p^w\) since
+\(p<2^s\le2^S=n^{o(1)}\). Binomial lifting at the odd
+prime \(p\) gives \(\ord_{p^j}(2)=s p^{j-w}\). In particular
+\[
+ \ord_{3k}(2)\ \ge\ s\frac{k}{p^w}
+      \ >\ \frac{ns}{7p\,2^s}
+      \ >\ \frac{n}{7\cdot 4^S}.
+\]
+This proves the normalized degree bound.
+One may also take \(S=\omega(n)+6\), since the primitive primes
+indexed by \(s\) are distinct. Thus the construction gives
+\(\gg n/4^{\omega(n)}\), and in particular a linear-size factor for
+every family of degrees with a bounded number of distinct prime
+divisors.
+For any prescribed \(w(n)\to\infty\), the normalized factor degree
+is at least \(n/w(n)\) for almost every \(n\). Indeed each fixed
+\(p_s\nmid n\) gives a positive constant times \(n\) by the same
+lifting formula. For any fixed finite list of the distinct primes
+\(p_s\), the degrees divisible by every member have density the
+reciprocal of their product. Let that product tend to infinity.
+
+For the stronger uniform estimate take the least odd prime
+\(p\nmid n\), which satisfies \(p\ll\log n\) by the lower
+Chebyshev bound on the product of primes up to \(p\). Put
+\(s=\ord_p(2)\) and \(w=v_p(2^s-1)=v_p(2^{p-1}-1)\).
+For all sufficiently large primes,
+\href{https://doi.org/10.1007/s11511-013-0105-y}{Stewart,
+\emph{On divisors of Lucas and Lehmer numbers}, Theorem~1.2}
+gives
+\[
+          w<p(\log 2)\exp\!\left(-\frac{\log p}{52\log\log p}\right).
+\]
+Consequently, for each fixed \(A>0\),
+\((w+1)\log p\ll_A p/(\log p)^A\ll_A
+\log n/(\log\log n)^A\), with the finitely many small primes
+absorbed into the constant. For the largest \(k=p^j<n/7\),
+this gives \(k\ge n/(7p)>p^w\) for all sufficiently large \(n\).
+The normalized pentanomial above therefore has a factor of degree
+at least \(s k/p^w\ge ns/(7p^{w+1})\), as claimed.
+
+For the explicit linear bound take the largest power \(k=3^j\)
+with \(3k\le n\), so \(3k\le n<9k\) and \(k\ge3\). The polynomial
+\(G=1+X^k+X^{2k}=\Phi_{3k}\) is irreducible of degree \(2k>2n/9\),
+since \(\ord_{3^{j+1}}(2)=2\cdot3^j\). Write \(e=n-3k\).
+Except for \(e=0,k,2k,4k\), use
+\[
+ G(1+X^e+X^{e+k})=1+X^k+X^{2k}+X^e+X^n.
+\]
+The second factor has monomial derivative, since \(k\) is odd.
+At a root \(x\) of \(G\) it vanishes precisely if \(x^e=x^k\),
+since \(1+x^k=x^{2k}\). Thus the factors are coprime when
+\(e\not\equiv k\bmod 3k\). At the four excluded degrees use
+\[
+\begin{array}{c|l}
+ n&\text{pentanomial}\\ \hline
+ 3k&G(1+X+X^k)\\
+ 4k&1+X+X^{2k}+X^{3k+1}+X^{4k}\\
+ 5k&1+X^2+X^k+X^{3k+2}+X^{5k}\\
+ 7k&1+X^2+X^{5k}+X^{3k+2}+X^{7k}.
+\end{array}
+\]
+The first expands to \(1+X+X^{k+1}+X^{2k+1}+X^{3k}\);
+its second factor is squarefree and has degree less than \(2k\).
+In the later rows, reducing exponents modulo \(3k\) leaves
+the three terms of \(G\). The degree-\(4k\) polynomial has monomial
+derivative, and the last two have \(F+XF'=1+X^2\) and \(F(1)=1\).
+The degree threshold \(3k\) is optimal for this particular factor:
+in a multiple of \(G\) of degree below \(3k\), each residue class
+modulo \(k\) has either zero or three terms. Indeed \(G\) is a
+polynomial in \(X^k\), and in each class the coefficient polynomial
+of degree at most two must be divisible by \(1+Y+Y^2\).
+
+For the asymptotic linear bound, take \(k=7^a101^b\) with
+\(a\ge0,b\ge1\) so that \(m=7k<n\) and \(m/n\to1\).
+Such choices exist for every sufficiently large \(n\). For any
+fixed \(\eta>0\), irrationality of \(\log_7 101\) supplies a
+finite \(\eta\)-dense set of its positive multiples modulo one.
+Choose \(b\) from this set and adjust \(a\) so that
+\(0<\log_7(n/m)<3\eta\); a small positive offset ensures the
+strict inequalities. For large \(n\) the resulting \(a\) is nonnegative.
+
+Choose \(x\) of order \(m\) so that \(x^k\) is a root of
+\(Y^3+Y+1\). Raising generators of the cyclic group of order \(m\)
+to their \(k\)-th powers gives all generators of order seven.
+The pentanomial
+\[
+             X^n+X^{n-m}+X^{6k}+X^{2k}+1
+\]
+vanishes at \(x\), since the first two terms cancel and the last
+three sum to \((1+x^k+x^{3k})^2\). For sufficiently large \(n\)
+one has \(0<n-m<2k\); all terms are distinct and exactly one
+exponent is odd. The exponent gcd is \(\gcd(n,k)\).
+Modulo 101, the powers \(2^{20},2^{50}\) are respectively 95
+and 100, and \(2^{100}=9293\bmod101^2\). Thus the orders lift to
+\(100\cdot101^{b-1}\) at \(101^b\); at \(7^{a+1}\) the order is
+\(3\cdot7^a\). These two orders are coprime. Hence
+\(\ord_m(2)=300\cdot7^a101^{b-1}=(300/707)m\), giving the claim.
+Indeed exactly half of the \(\varphi(m)=600\cdot7^a101^{b-1}\)
+generators have \(x^k\) among the three roots of \(Y^3+Y+1\).
+Thus \(\gcd(F,\Phi_m)\) is precisely one irreducible polynomial
+of this degree.
+\end{proof}
+
+The constant \(300/707\) can be brought within \(10^{-9}\) of
+\(3/7\) with exactly the same proof. Replace 101 by
+\(p=1000000403\), where \(p\) and \((p-1)/2=500000201\) are
+prime (trial division through their square roots suffices).
+Since \(p\equiv3\bmod8\), Euler's criterion gives
+\(\ord_p(2)=p-1\); the only smaller divisor of \(p-1\)
+which does not divide \((p-1)/2\) is two. Repeated squaring gives
+\(2^{p-1}\equiv101916808072457102\not\equiv1\pmod{p^2}\).
+Also \(p-1\) is coprime to 21. The resulting factor degree
+is \(\big(3(p-1)/(7p)-o(1)\big)n\); in particular it exceeds
+\((3/7-10^{-9})n\) for every sufficiently large \(n\).
+
+\begin{theorem}\label{thm:large-factor-small-order-barrier}
+Let \(n\ge260\), and suppose a normalized binary pentanomial of
+degree \(n\) has a root of order \(m\le n\) and degree
+\(d>n/3\). Then \(m\) is a power of three, a power of seven, or
+\(7^a p^b\) where \(a,b\ge1\) and 2 is a primitive root modulo
+the prime \(p\ne7\). If \(d>3n/7\), only powers of three occur.
+Consequently a normalized factor of order at most \(n\) and
+degree greater than \(n/3\) in every sufficiently large degree
+would imply that 2 is a primitive root modulo infinitely many primes.
+\end{theorem}
+\begin{proof}
+Let \(x\) be the root and \(E\) the support. If no proper
+subsum of \(\sum_{e\in E}x^e\) vanishes, the proof of
+Theorem~\ref{thm:sparse-extension-span} applies directly to
+\(x,E\): every coefficient obtained by grouping exponents in a
+single residue class is nonzero when at least two classes occur.
+The lattice packing of Corollary~\ref{cor:pentanomial-packing},
+using \(\gcd(E)=1\), then gives \(5d^4\le16m^3\).
+This contradicts \(d>n/3\), \(m\le n\), \(n\ge260\).
+
+The five terms must therefore split into a vanishing pair and a
+vanishing triple. Divide the triple by one term and write
+\(u+v=1\). Put \(h=|\langle u,v\rangle|\), \(f=\ord_h(2)\).
+The Frobenius orbit of a generator \(z\) of this group has
+\(f(f-1)\) distinct off-diagonal quotients. Indeed \(u,v\) are
+powers of \(z\); equal products of two conjugates of \(z\) give
+equal products of the corresponding \(u\)'s and of their translates
+\(v=1+u\). The products and sums of the two \(u\)'s agree, so the
+unordered pairs agree. A conjugate of \(u\) determines the
+corresponding conjugate of \(z\), since \(z\) is a product of
+powers of \(u,v\). This proves the quotient count, hence
+\(f(f-1)+1\le h\).
+
+Reduction modulo \(h\mid m\) gives \(d/f\le\varphi(m)/\varphi(h)
+\le m/h\). Thus \(f/h\ge d/m>1/3\). The quotient count forces
+\(f\le3\), and \(h\mid 2^f-1\) leaves exactly \(h=3,7\):
+the trivial group cannot supply \(u+v=1\). For \(h=3\), a
+second prime divisor of \(m\) would give \(d\le\varphi(m)/2<m/3\),
+since both prime-power unit groups have even order. For \(h=7\),
+write \(m=7^a r\) with \(7\nmid r\). Then
+\[
+     \frac dm\le\frac37\frac{\ord_r(2)}r.
+\]
+If \(r>1\), this forces \(\ord_r(2)/r>7/9\). Two distinct
+prime divisors of \(r\) would give \(\ord_r(2)\le\varphi(r)/2\).
+Hence \(r=p^b\); a proper subgroup generated by 2 modulo \(p\)
+also gives \(\ord_{p^b}(2)\le\varphi(p^b)/2\). This proves the
+classification and the claim for \(d>3n/7\).
+
+If there were only finitely many primes with primitive root 2,
+let \(D\) be their product together with 3 and 7, taken without
+repetitions. Consider \(n=D(1+jD)\). For the vanishing triple
+above, all exponents are in one class modulo \(L=m/h\); the pair
+is in one class modulo \(m\). If \(L\nmid n\), the endpoints
+0 and \(n\) occupy different classes modulo \(L\). These are the
+only two occupied classes. Every prime of \(L\) divides \(D\)
+by the classification, and hence divides all support exponents,
+contradicting normalization. If \(L\mid n\), its primes all
+divide the squarefree \(D\) exactly once in \(n\), so \(L\mid D\).
+Then \(m\le7D\) cannot give \(d>n/3\) as \(j\to\infty\).
+\end{proof}
+The restriction on the order is essential to this obstruction.
+Even among prime degrees there are infinitely many in which no
+factor of order at most \(n\) has degree above \(3n/7\): choose
+a prime \(4\cdot3^j/5<n<3^j\), using the prime number theorem.
+All supports are normalized, and every power of three at most
+\(n\) has binary order at most \(2\cdot3^{j-2}<3n/7\).
+
+Attaining \((3/7-o(1))n\) in all degrees with orders at most
+\(n\) would already require infinitely many primes with primitive
+root 2, even without imposing the exponent gcd. To see this,
+choose a prime \(n\) between \(2\cdot3^j\) and
+\((5/2)3^j\) whose quotient by the preceding power of seven
+is at least \(1.01\). Removing the intervals
+\([7^i,1.01\cdot7^i]\) leaves a subinterval of length
+\(\gg3^j\), which contains a prime for large \(j\).
+Here powers of three give \(d/n\le1/3\), and powers of seven
+give \(d/n\le3/(7\cdot1.01)\). For the remaining orders the
+classification gives \(d/n\le(3/7)(1-1/p)\), which is uniformly
+below \(3/7\) if only finitely many such primes \(p\) exist.
+
+\paragraph{Orders exceeding the support span.}
+Let a binary polynomial of degree \(n\), constant term one, exponent
+gcd one and at most five terms have a root of odd order \(m>n\)
+and degree \(d\). Then the minimal polynomial of this root has exponent
+gcd one, and
+\[
+                   d=\ord_{\operatorname{rad}(m)}(2).
+\]
+In particular the distinct prime divisors of \(m\) have product at
+least \(d+1\). If each occurs with multiplicity at least two, then
+\(m\ge(d+1)^2\). A prime-power order \(p^e>n\) with \(e>1\)
+requires \(p^e\mid2^{\ord_p(2)}-1\). In particular \(p\) must be a
+base-two Wieferich prime.
+
+Indeed, if the minimal polynomial were \(g(X^p)\) for a prime \(p\),
+then in the decomposition \(f=\sum_{r=0}^{p-1}X^rf_r(X^p)\) every
+nonzero \(f_r\) would be divisible by \(g\). This follows by reducing
+each \(f_r\) modulo \(g\), because the remainders occupy disjoint
+exponent classes and have total degree below \(\deg(g(X^p))\).
+At least two classes occur by the exponent gcd. One contains at
+most two terms, so it gives either a monomial or a binomial vanishing
+at the root. The first is impossible and the second forces the order
+to divide a positive difference of exponents at most \(n\).
+
+Now suppose a prime \(p\) has higher valuation in \(\ord_m(2)\)
+than in \(\ord_{\operatorname{rad}(m)}(2)\). In the least common
+multiple of the prime-power orders for \(m\), only the factor
+\(\ord_{p^e}(2)\) can supply this extra power of \(p\), by binomial
+lifting at odd primes. One has \(e\ge2\), and removing one factor
+of \(p\) gives \(\ord_{m/p}(2)=d/p\). If the root is \(z\), the
+degree of \(z^p\) is thus \(d/p\). Its minimal polynomial \(g\)
+makes \(g(X^p)\) a degree-\(d\) polynomial vanishing at \(z\), a
+contradiction to the preceding paragraph. Finally
+\(d\le\varphi(\operatorname{rad}(m))<\operatorname{rad}(m)\),
+and the other conclusions follow.

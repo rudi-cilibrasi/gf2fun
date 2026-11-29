@@ -1,0 +1,80 @@
+\section{Exact numerator degrees for denominators of degree at most twenty}
+\label{sec:1229-bounded-denominators}
+Let $g$ be the certified primitive generator with binary minimal polynomial
+$F$ of degree $n=1229$. Over all $785535014$ roots $r$ of the irreducible
+binary degree-$1229$ pentanomials, consider reduced quotients
+$r=A(g)/B(g)$, with $A,B\in\mathbb F_2[T]$, $\deg A<n$, and
+$0\ne B$ of degree at most $20$. The minimum possible numerator degree
+is \textbf{1175}. When every irreducible divisor of $B$ must have degree
+dividing $20$, the minimum is \textbf{1182}. Requiring $B$ itself to be
+one of these irreducibles gives \textbf{1183}. All three minima are
+attained uniquely in the fixed coordinate field. The two restricted
+denominators have primitive values and known full logarithms.
+\[
+\begin{array}{r|c|c|l}
+ \deg A & \text{interior taps of }r & B\text{ (hex)} &
+    \text{degrees of irreducible factors of }B\\ \hline
+ 1175 &(266,428,1089)&\mathtt{1a2e41}&2,5,13\\
+ 1182 &(785,852,994)&\mathtt{c10fb}&1,4,4,10\\
+ 1183 &(327,774,1028)&\mathtt{13f3b7}&20
+\end{array}
+\]
+In particular the complete linear factor base of
+Section~\ref{sec:1229-complete-factor-base-logs} contains no denominator
+for a numerator of degree at most $1182$. The degree-$19$ composite
+denominator in the second row shows the effect of permitting its products.
+
+To make the search exhaustive, let $R$ denote the representative of $r$
+of degree less than $n$. Write
+\[
+  R/F=\sum_{k\ge0}s_kT^{-k-1}, \qquad S=\sum_{k=0}^{63}s_k T^{63-k}.
+\]
+Here $s_k$ is the coefficient of $T^{n-1}$ in $T^kR\bmod F$. For each
+$k$, take this binary linear functional on the $1229$ normal-basis
+elements of the common coordinate census. Cyclic convolution with the
+reversed normal coordinates gives its values on every conjugate of $r$.
+Thus $64$ binary convolutions per oriented polynomial supply all the
+Laurent prefixes.
+
+For $b=\deg B\le20$, the first $64-b$ coefficients of the fractional
+part of $BR/F$ are exactly the high coefficients of $BS\bmod T^{64}$,
+read from degree $63$ down. Let $(t_i,B_i)$ be the consecutive
+extended Euclidean remainders and multipliers for $(T^{64},S)$, so
+$t_i=B_iS-Q_iT^{64}$. The last pair with $\deg B_i\le20$ minimizes
+the remainder degree at this denominator bound: the next denominator
+has degree $64-\deg t_i$. This follows also from the determinant
+of two consecutive pairs and the strict decrease of remainder degrees.
+The zero prefix is handled by $(t_i,B_i)=(0,1)$.
+
+We retain the last pair when the remainder has at least $\deg B_i+22$
+leading zero bits. To see that no extremizer is lost, suppose a
+representation with $\deg B\le k\le20$ has $\deg A\le1228-k-22$.
+Its truncated remainder $t$ has at least $k+22$ leading zero bits,
+since $k+22\le64-k$. Both $t$ and $t_i$ then have degree at most
+$63-k-22$. The polynomial $Bt_i-B_it$ is divisible by $T^{64}$
+and has degree below $64$, hence vanishes. It follows that
+$BQ_i=B_iQ$, where $Q=(BS-t)/T^{64}$; the equality is over
+$\mathbb F_2[T]$. Consecutive Euclidean cofactors have determinant
+one, so $\gcd(B_i,Q_i)=1$ and $B_i\mid B$. In particular the pair
+was retained. Moreover $B=DB_i$, $t=Dt_i$, and the first
+$64-\deg B_i$ Laurent coefficients give
+$\deg((RB_i)\bmod F)\le1228-k-22$. Thus multiplication by $D$
+causes no wrap modulo $F$, and $D$ divides the full numerator as
+well. Since the quotient was reduced, $B=B_i$. This proves
+completeness throughout the indicated range.
+
+There are exactly $2084$ retained approximants. For each one the
+verifier independently reconstructs the root from its normal
+coordinates, checks all $64$ Laurent coefficients and multiplies
+$R B_i\bmod F$ to compute the exact numerator. The minimum for each
+denominator class and degree bound lies within the completeness range
+(the irreducible class is empty at bound zero).
+\begin{sloppypar}
+\path{data/degree-1229-bounded-denominators.json} records all $21$
+bounds and the three degree-$20$-bound witnesses.
+\path{scripts/check_1229_bounded_denominators.py} checks the witnesses
+in the original field. Its \texttt{--backend} and \texttt{--coordinates}
+options regenerate the entire shortlist with
+\path{scripts/check_1229_bounded_denominators.cpp}, using the raw
+coordinate file from \path{scripts/check_1229_common_roots.py}.
+\end{sloppypar}

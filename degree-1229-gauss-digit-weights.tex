@@ -1,0 +1,117 @@
+\section{Signed powers of the Gauss period and all six projective images}
+\label{sec:1229-gauss-digit-weights}
+
+Put $n=1229$ and $p=2459$. For $z$ of order $p$ write
+$a_s=z^s+z^{-s}$ and $a=a_1$. Every $a_s$ with $s\not\equiv0\pmod p$
+is a Frobenius conjugate of $a$. Let $\mathcal R$ contain every root of
+every irreducible degree-$n$ pentanomial over $\mathbf F_2$, and put
+\[
+ \mathcal S=\mathcal R\ \cup\ (1+\mathcal R)\ \cup\ (1+\mathcal R)^{-1}.
+\]
+Reciprocal pentanomials make $\mathcal R$ closed under inversion, so
+$\mathcal S$ contains all six binary fractional linear images.
+
+\begin{theorem}
+No element of $\mathcal S$ equals $a^{\pm e}$ in either of the following
+two cases.
+\begin{enumerate}
+\item $e$ is a sum of at most eleven powers of two.
+\item $e$ is a sum of at most ten powers of two minus one power of two.
+\end{enumerate}
+The least degree of a polynomial $f\in\mathbf F_2[X]$ such that
+$f(a)\in\mathcal R$ is $1199$. It is also $1199$ for $1+\mathcal R$,
+and $1196$ for $(1+\mathcal R)^{-1}$.
+\end{theorem}
+
+\begin{proof}
+Write $w(v)$ for the number of nonzero coefficients in the normal basis
+of conjugates of $a$. A product of $k\ge1$ basis elements has weight
+at most $2^{k-1}$. Indeed, expanding the Laurent product gives one
+term for each signed sum of the $k$ indices. Pairing opposite sign
+vectors gives an $a_s$ for each pair, with $a_0=0$.
+
+For each of the $639166$ root representatives in
+Section~\ref{sec:1229-common-roots}, the test used every
+$1\le s\le1229$. This covers $785\,535\,014$ pairs in each row
+of the table and accounts for all conjugates by Frobenius symmetry.
+The last two columns count pairs of representatives and indices.
+\[
+\begin{array}{c|r|r|r}
+ v & \min w(v) & \#\{(v,s):w(va_s)\le512\}
+                & \#\{(v,s):w(v/a_s)\le512\} \\ \hline
+ r         &532&1&4\\
+ 1+r       &533&0&4\\
+ (1+r)^{-1}&537&1&1
+\end{array}
+\]
+No representative has two quotients of weight at most $512$.
+The two retained multiples $u=va_s$ both have weight $512$. Their
+respective minima of $w(u/a_t)$ over all $1\le t\le1229$ are $548$
+and $558$, in the order of the table.
+
+These minimum weights exclude products of up to ten basis elements.
+For an eleven-factor product, repeated factors can be combined using
+$a_s^2=a_{2s}$. If all eleven factors are distinct, removing each
+must give a quotient of weight at most $512$, which the census excludes.
+For the signed case, multiply $v$ by the conjugate corresponding to
+the negative digit. If the resulting value is a product of one to nine
+conjugates its weight is at most $256$. A ten-factor product must have
+weight at most $512$ and must admit a further quotient of weight at
+most $256$. Neither case occurs. The empty sum gives either $1$ or
+the inverse of a conjugate. The former has degree one and the latter
+is excluded by inversion, since $\mathcal S^{-1}=\mathcal S$.
+This closure also gives the two overall signs.
+
+In particular $a^e$ misses all six charts whenever
+$1\le |e|<2\,143\,963$. Remove powers of two from $|e|$ by Frobenius
+and write $L$ for its bit length and $h$ for its binary weight.
+Its complement $2^L-|e|$ has weight $L-h+1$ for an odd exponent.
+Thus $L\le21$ is covered by $h\le11$ or $L-h+1\le10$.
+At $L=22$ only $h=12$ needs another test. Any run of at least three
+ones can be replaced by a positive power minus one power, producing
+at most ten positive digits in total. The smallest odd $22$-bit
+integer of weight $12$ without three consecutive ones is
+$2\,143\,963$, with binary expansion $1000001011011011011011$.
+
+For the coordinate computation extend the normal coefficients to a
+symmetric function $c_u=c_{-u}$ on $\mathbf Z/p\mathbf Z$, with $c_0=0$.
+The Laurent representative is $\sum_u c_u z^u$.
+Put $b_j=c_{(2j-1)s}$ for $1\le j\le n$ and $b_{n+1}=0$.
+The coefficients of $va_s$ and $v/a_s$ at $2js$ are, respectively,
+\[
+                b_j+b_{j+1},\qquad \sum_{i=1}^{j}b_i .
+\]
+Multiplication by $z^s+z^{-s}$ gives the first formula. For the second,
+the equation for consecutive coefficients of the quotient is
+$d_{j-1}+d_j=b_j$ with $d_0=0$. Paired rows for $r,r^{-1}$
+supply $1+r,1+r^{-1}$ by complementing every coefficient.
+Inverting $1+r$ in the Laurent field modulo $\Phi_{2459}$ supplies
+the remaining images, since $(1+r^{-1})^{-1}=1+(1+r)^{-1}$.
+Both inverse products are checked directly.
+
+Finally $a_{iv}=D_i(a_v)$, where $D_i$ is the monic binary Dickson
+polynomial of degree $i$ for $i\ge1$. Since
+$\sum_{i=1}^n D_i(a_v)=1$, the ordinary coordinate polynomial of
+an element with Dickson coefficients $h_i=c_{iv}$ is
+\[
+            h_n+\sum_{i=1}^{n-1}(h_i+h_n)D_i(X).
+\]
+The degree equals $n-L$ when the last $L$ consecutive coefficients
+are equal and the next coefficient differs. For $v=2s$, these
+coefficients in decreasing order are $b_1,b_2,\ldots$.
+The longest runs in the three charts are $30,30,33$.
+In the first two charts the reciprocal of the representative with taps
+$(183,674,942)$ realizes the bound at $a_{1484}=a^{2^{403}}$,
+with the translation applied in the second chart. In the third chart
+the representative with taps $(57,145,1150)$ realizes it at
+$a_{710}=a^{2^{301}}$ after reciprocal translation. Frobenius
+conjugation gives the same minimum degrees at $a$.
+
+The script \nolinkurl{scripts/check_1229_gauss_digit_weights.py}
+replays the complete census and verifies the coordinate polynomials
+of the recorded witnesses by Horner evaluation. Its C++ backend computes
+the counts in groups of $256$ inputs and checks each exceptional weight
+in scalar arithmetic. A planted eleven-factor product and a ten-factor
+quotient test both operations. The individual exceptions and extrema are
+recorded in \nolinkurl{data/degree-1229-gauss-digit-weights.json}.
+\end{proof}

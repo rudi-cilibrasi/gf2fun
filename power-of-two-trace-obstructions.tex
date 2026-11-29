@@ -1,0 +1,100 @@
+\subsection{Prime powers in the trace-one construction}
+\label{sec:prime-power-trace-obstructions}
+For an odd prime \(p\), let \(d=\operatorname{ord}_p(2)\) and let
+\(H\) be the subgroup of order \(p\) in \(\mathbb F_{2^d}^\times\).
+Suppose four distinct elements of \(H\) sum to zero.
+This holds whenever \(\binom p2>2^d-1\), by counting unordered
+pair sums, which are nonzero. It covers every Mersenne prime
+\(p\ge7\), and also \(p=73,89\) with \(d=9,11\).
+\begin{theorem}
+For each such fixed \(p\), every sufficiently large multiple \(m=ps\),
+including the powers of \(p\), gives a squarefree pentanomial of
+degree \(N=2^m-1\) and exponent gcd one with
+\(\gg_p 2^{(d+1)s}/\log m\) roots of exact order \(N(N+2)\).
+In particular, for \(m=7s\) one may take \(q=2^s\) and
+\[
+            X^{q^7-1}+X^{q^5-2}+X^{q^2-2}+X^{q-2}+1.
+\]
+\end{theorem}
+\begin{proof}
+Write the four elements as powers of a generator \(\zeta\) of \(H\).
+Rotate their exponents modulo \(p\) until the sum of the representatives
+in \([0,p-1]\) is even. As the shift increases by one, the parity
+flips whenever one exponent wraps, and all four wraps are distinct.
+Subtracting the smallest representative leaves
+\(0<i<j<h<p\) with
+\[
+     A(Z)=1+Z^i+Z^j+Z^h,\qquad A(\zeta)=0,\qquad (Z+1)^2\mid A .
+\]
+The double root follows from the even exponent sum. For \(p=7\)
+one may use \(A=(Z+1)^2(Z^3+Z+1)=Z^5+Z^2+Z+1\).
+
+Put \(q=2^s\), \(\tau(x)=x^q\), and let \(H_0(Z)\) be the binary
+minimal polynomial of \(\zeta\). The normal basis of
+\(\mathbb F_{q^p}/\mathbb F_q\) identifies its Frobenius module with
+\(\mathbb F_q[Z]/(Z^p-1)\). Since \(H_0\mid Z^p-1\), the space
+\(U=\ker H_0(\tau)\) in that field has dimension \(d\) over
+\(\mathbb F_q\). It meets \(\mathbb F_q\) only in zero since
+\(H_0(1)=1\). Choose \(\delta\in\mathbb F_{q^2}\) with
+\(\delta^q=\delta+1\). For \(w\in U\setminus\{0\}\), every
+\(z=\delta+w+t\), \(t\in\mathbb F_q\), satisfies \(A(\tau)z=0\)
+and \(z^{q^p}=z+1\). The base point \(\delta+w\) generates
+\(\mathbb F_{q^{2p}}/\mathbb F_q\): it is outside the degree-two
+subfield since \(w\) has degree \(p\), and outside the degree-\(p\)
+subfield by the trace-one identity.
+
+These \(q^d-1\) lines are disjoint since \(U\cap\mathbb F_q=0\).
+On each line Katz's estimate from
+Section~\ref{sec:power-of-two-primitive-factors} bounds each
+nonprincipal multiplicative character sum by \((2p-1)\sqrt q\).
+For \(M=q^{2p}-1\) the primitive-element character formula
+therefore gives \(q\varphi(M)/M+O_p(2^{\omega(M)}\sqrt q)\)
+primitive elements on each line. As \(p\) is fixed,
+\(2^{\omega(M)}=q^{o(1)}\) and
+\(\varphi(M)/M\gg1/\log m\).
+For every one of these roots divide \(A(\tau)z=0\) by \(z\), add
+\(z^{q^p}+z+1=0\), and divide by \(z\) again. The resulting
+pentanomial has interior exponents \(q^i-2,q^j-2,q^h-2\).
+Its leading exponent \(q^p-1\) is odd and the three taps are even.
+Their common gcd with the leading exponent divides
+\(2^{\gcd(ps,si-1,sj-1,sh-1)}-1\).
+A prime divisor of the inner gcd would divide \(ps\) and be coprime
+to \(s\), hence would be \(p\); but \(i,j,h\) are distinct
+modulo \(p\). Thus the support is normalized. The degree and
+order follow since \(M=N(N+2)\).
+\end{proof}
+
+At the prime-power exponent \(m=49\), a primitive degree-98 factor
+of the displayed \(p=7\) construction has binary coefficient mask
+\(\mathtt{779e1e6f21546464ea6c9c79d}\) in hexadecimal.
+The divisibility, trace-one equation and exact order \(2^{98}-1\)
+are checked by \nolinkurl{scripts/check_power_of_two_primitive_norms.py}.
+
+There is an obstruction to this same four-term Frobenius relation
+on the quadratic trace-one elements. Let \(m\) be a power of two,
+or let \(m=p^e\) for an odd prime \(p\) for which
+\(\operatorname{ord}_p(2)\) is even. If \(z\) has binary degree
+\(2m\) and \(z^{2^m}=z+1\), then no
+\[
+            0<i<j<h<m
+\]
+can satisfy \(z+z^{2^i}+z^{2^j}+z^{2^h}=0\).
+Indeed, for binary Frobenius \(\sigma\) the least annihilator
+of \(z\) divides \((Z+1)(Z^m+1)\) and does not divide \(Z^m+1\).
+For \(m\) a power of two the least annihilator is exactly
+\((Z+1)^{m+1}\).
+
+For odd \(m=p^e\), some eigenvalue of the least annihilator has
+order \(m\). Otherwise the annihilator divides
+\((Z+1)(Z^{m/p}+1)\), which divides \(Z^{2m/p}+1\), contradicting
+the degree of \(z\). Write \(d_e=\operatorname{ord}_{m}(2)\).
+It is even, and \(2^{d_e/2}\equiv-1\pmod m\) by uniqueness of
+the element of order two modulo an odd prime power.
+Thus for \(m\)-th roots of unity the indicated Frobenius power acts
+by inversion. An equality \(u+v=w+t\ne0\) between two pairs of
+such roots also gives \(u^{-1}+v^{-1}=w^{-1}+t^{-1}\).
+Dividing the two equations yields \(uv=wt\), so the pairs coincide.
+An annihilating tetranomial of span less than \(m\), evaluated at an
+eigenvalue of order \(m\), would give four distinct roots with sum zero.
+This proves the obstruction for the trace-one method in
+Section~\ref{sec:mersenne-degree-primitive-pencils}.

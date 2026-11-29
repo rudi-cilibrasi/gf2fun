@@ -1,0 +1,269 @@
+\clearpage
+\section{Sublinear primitive weight on a positive proportion of all degrees}
+\label{sec:positive-density-primitive-compositions}
+
+Write $W(n)$ for the minimum weight of a primitive binary polynomial of
+degree $n$, and let $\gamma=\log_2 3$. The following construction also
+makes the translate by one of every selected root primitive.
+
+\begin{theorem}\label{thm:positive-density-primitive-compositions}
+Fix $\gamma/2<c<1$, put $a=1-c/\gamma$ and
+$L=\log((1-a)/a)$, with natural logarithm. The degrees $n$ for which a
+primitive binary polynomial $F$ satisfies
+\[
+    \operatorname{wt}(F)\le n^c,\qquad F(X+1)\ \text{primitive},
+\]
+have lower natural density at least $L-L^2/2$.
+In particular this density exceeds $1.87\%$ for $c=4/5$ and
+$23.57\%$ for $c=9/10$.
+
+More precisely, let $d\ge3$ be odd, $k\to\infty$, $n=kd$, and assume
+$\limsup\log_2(d!)/k<1/2$. There are
+$\gg 2^k/(n(1+\log n)^2)$ distinct primitive polynomials
+\[
+              F(X)=M(X^d+X^2),\qquad \deg M=k,
+\]
+with $F(X+1)$ primitive. Each has weight at most
+$\sum_{j=0}^k2^{\operatorname{popcount}(j)}\le 3(k+1)^\gamma$.
+For each such $F$, the outer polynomial $M$ is itself primitive.
+\end{theorem}
+
+\paragraph{The splitting curve.}
+Over the algebraic closure of $\mathbb F_2$ consider
+$h(X)=X^d+X^2=T$. Its derivative is $X^{d-1}$, its only finite
+ramified point is zero, and the ramification index there is two.
+The other $d-2$ points above zero are distinct. In the geometric
+completion at $T=0$ all these simple roots lift. The remaining quadratic
+extension is separable and Galois, so the inertia on the $d$ roots is
+one transposition. Its different exponent is $d-1$ by the local derivative.
+At infinity the extension is totally and tamely ramified of index $d$.
+
+The geometric permutation group is primitive. Otherwise the intermediate
+rational function field supplied by a block system is rational by
+L\"uroth's theorem. The unique pole of $h$ lets us choose its coordinate
+so that $h=A\circ B$ for two polynomials of degrees greater than one.
+Their degrees are odd. Since $A'$ has positive degree, choose a zero
+$z$ of $A'$. Every root of $B(X)=z$ must then be zero, forcing
+ramification of index $\deg B$ there before the additional ramification
+of $A$. This contradicts the known local index two. The edges of the
+conjugates of the transposition form an invariant graph. Its connected
+components would be blocks, so the graph is connected and its edge
+transpositions generate $S_d$. Thus the geometric group is $S_d$.
+The arithmetic group acts faithfully on the same $d$ roots and also
+equals $S_d$, giving a regular splitting cover over $\mathbb F_2$.
+
+Let $q=2^k$, $E=\mathbb F_{q^d}$. Over $\mathbb F_q$ twist the
+smooth projective splitting curve by a $d$-cycle in its deck group.
+This is ordinary finite-field descent, sending the Frobenius generator
+to the chosen cycle. Over $E$ the twist splits and has root functions
+$x_0,\ldots,x_{d-1}$ cyclically permuted under coefficient Frobenius
+(up to reversing the numbering). On an unramified rational point $P$
+their values are the $q$-conjugates of $x_0(P)$ and $h(x_0(P))=T(P)$.
+The labels distinguish the points of a geometric unramified fibre.
+In particular $P\mapsto x_0(P)$ is injective on such rational points,
+since one value recovers $T(P)$ and all the ordered roots by Frobenius.
+Riemann--Hurwitz for the splitting cover gives
+\[
+  2g-2=d!\bigl((d-3)/2-1/d\bigr),\qquad
+  b=d!/2+d!/d,\qquad 2g-2+b=d!(d-2)/2,
+\]
+where $b$ is the number of geometric points above zero and infinity.
+Remove these points to form the open curve $U$.
+
+\paragraph{Character sums on the twist.}
+For a character $\chi$ of $E^\times$ the tensor induction to
+$\mathbb F_q$ of the Kummer sheaf for $\chi(x_0)$ has trace
+$\chi(x_0(P))$ at $P\in U(\mathbb F_q)$. Geometrically it is the
+Kummer sheaf of the product of all conjugate root functions with
+exponents $1,q,\ldots,q^{d-1}$ in their cyclic order. The same formula
+applies to $x_0+1$. This follows by tensoring the conjugate rank-one
+characters in Proposition~1.2 and the Kummer pullback calculation in
+Section~2 of \href{https://arxiv.org/abs/1303.3650}{Fu and Wan,
+\emph{A Class of Incomplete Character Sums}}. Their Theorem~4.2 applies
+on a smooth geometrically connected curve. Each Kummer character is
+tame, including after pullback; hence any geometrically nonconstant
+product here has complete sum bounded in absolute value by
+$(2g-2+b)\sqrt q$.
+
+For one nonprincipal character of order $m$, at a point over zero
+exactly two root functions vanish to order one: the downstairs
+ramification index there is already two. All pairs of labels occur
+by $S_d$. Trivial geometric monodromy would require $m\mid q^i+q^j$
+for every $i\ne j$. Three labels force $m\mid2$, whereas $m$ is odd.
+In particular every one-character test has the stated uniform error.
+
+For $d\ge5$ the primitive-pair sieve needs products of characters of
+$x_0$ and $x_0+1$. Their relative norms agree:
+\[
+       N_{E/\mathbb F_q}(x_0(P))
+       =N_{E/\mathbb F_q}(x_0(P)+1)=T(P),
+\]
+by $h(0)=h(1)=0$. The two index-$p$ failure events are identical
+when $p\mid q-1$, and we retain only the first. At each other prime
+$p\mid q^d-1$ retain both. In a character term from these tests,
+take any prime $p$ with nonzero character component. Write $u,v$ for
+the two character exponents modulo $p$ after projecting to the
+order-$p$ component. If the induced product were geometrically trivial,
+its valuations at points over zero would give
+\[
+            u(q^i+q^j)+2v q^l=0\pmod p
+            \qquad(i,j,l\ \text{distinct}).
+\]
+Indeed the member with label $l$ takes value one there, a simple root
+downstairs, so $x_l+1$ vanishes to order two in the splitting cover.
+All assignments occur. If $p\mid q-1$, then $v=0$ by construction
+and $2u=0$ is impossible. Otherwise choose $i,j$ outside $\{0,1\}$
+and compare $l=0,1$, forcing $v=0$. The pair condition then forces
+$u=0$. Thus every nonprincipal term has the same error bound. For
+$d=3$, a single primitive value suffices: if its conjugates are
+$z,z^q,z^{q^2}$, the cubic's first two elementary symmetric functions
+are $1,0$. Hence $z+1=z^{q+q^2-1}$. This exponent is a unit modulo
+both $q-1$ and $q^2+q+1$.
+
+\paragraph{The sieve and the weight.}
+In the independent comparison model give each retained event probability
+$1/p$. The Fourier expansion of each subgroup indicator has coefficient
+absolute sum one. Thus the count of an intersection of any selection
+of retained events differs from $q$ times its independent probability
+by $O(d!d\sqrt q)$: use the preceding character bound for the nontrivial
+terms and the curve point bound for the trivial term. For $d=3$ use
+just the single list. There are at most $2n$ events, since $2^n-1$
+has at most $n$ distinct prime divisors. The sum of their probabilities
+is at most $2\log\log(3n)+O(1)$, and the independent probability
+of avoiding all of them is $\gg(1+\log n)^{-2}$ by the prime reciprocal
+and product estimates of Mertens (the first $n$ primes give the worst case).
+
+Truncate the lower Bonferroni bound after an odd number
+$R\asymp\log\log(3n)$, with sufficiently large absolute constant.
+For $S$ the sum of the individual probabilities, the omitted
+independent tail is at most $\sum_{j>R} S^j/j!\ll(1+\log n)^{-3}$.
+The total field error is at most
+$d!d\sqrt q\exp(O(\log(3n)\log\log(3n)))$. The factorial hypothesis
+implies $d=O(k)$; it leaves a fixed exponential saving in $k$ over
+this error. The result is $\gg q/(1+\log n)^2$ primitive pairs.
+For such a point put $z=x_0(P)$. Its binary degree is $n$, and
+$h(z)\in\mathbb F_q$. The binary minimal polynomial $M$ of $h(z)$
+therefore has degree exactly $k$, since $M(h(X))$ vanishes at $z$
+and has degree at most $kd$. This composition is the minimal polynomial
+of $z$, and its translate is the minimal polynomial of $z+1$.
+The norm identity makes $h(z)$ primitive in $\mathbb F_q$.
+At most $n$ distinct points can give the same binary polynomial.
+Finally $h^j=X^{2j}(1+X^{d-2})^j$ has $2^{\operatorname{popcount}(j)}$
+terms. Summing through the next binary block proves the weight bound.
+
+\paragraph{How many degrees qualify.}
+For $X$ large fix small $\delta,\eta>0$ and $\eta X\le n\le X$.
+Select prime divisors $p$ in either of the exponent windows
+\[
+ \frac{\log p}{\log X}\in
+ [a+\delta,1/2-\delta]\ \cup\ [1/2+\delta,1-a-\delta].
+\]
+Discard integers with $2^{v_2(n)}>X^{\delta/2}$, only $o(X)$ integers.
+In the lower window take $d=p$ and $k=n/p$. In the upper window take
+$d=n/(2^{v_2(n)}p)$ and $k=2^{v_2(n)}p$.
+In both cases $d$ is odd, $d\ge3$ for all sufficiently large $X$,
+and $d\log d=o(k)$ uniformly. Moreover $k\ll_{\eta} n^{1-a-\delta/2}$,
+so $3(k+1)^\gamma\le n^c$ eventually.
+
+Let $L_\delta$ be the sum of the logarithms of the endpoint ratios of
+the two windows. The sum of $1/p$ in those windows tends to
+$L_\delta$ by Mertens. Up to $X$ the total of the single-divisor
+counts is $(L_\delta+o(1))X$ by the floor estimate, and the sum of
+all two-divisor counts is at most $(L_\delta^2/2+o(1))X$.
+Removing $n<\eta X$ costs at most $\eta X$. The two-term
+inclusion--exclusion lower bound, followed by $\eta,\delta\downarrow0$,
+gives $L-L^2/2$ as claimed.
+
+\paragraph{Balanced divisors give a majority bound.}
+First the pair count in the preceding argument only uses primes with
+product at most $X$. The stronger lower bound is
+\[
+ D(a)=\log\frac{1-a}{a}
+    -\frac12\int_a^{1-a}\frac{1}{u}\log\frac{1-u}{a}\,du .
+\]
+Indeed the measures $\sum_p p^{-1}\delta_{\log p/\log X}$ converge
+on compact intervals inside $(0,1)$ to $du/u$, by Mertens. The product
+measures converge on the triangle $u+v\le1$, whose boundary has
+measure zero. The diagonal contributes $o(1)$. The upper bound
+$X/(pq)$ for the count of multiples of $pq$ suffices.
+
+Put $b=1-a$ and $s=1-2a$. An independent lower bound is
+\[
+                   1+\log b-\frac16\left(\log\frac{a}{s}\right)^3 .
+                   \tag{1}
+\]
+Take $a'$ slightly larger than $a$, $b'=1-a'$ and $s'=1-2a'$.
+Normalize the prime factors of $n$ by their sizes $\log p/\log n$,
+counted with multiplicity, so their sum is one. A subset with sum in
+$[a',b']$ gives a divisor in $[n^{a'},n^{b'}]$. A prime in that
+interval suffices. Otherwise, unless a prime exceeds $n^{b'}$, all
+items have size less than $a'$. If at most two items exceed $s'$,
+start with the largest item and add all the other items of size at
+most $s'$. The available total exceeds $a'$ since at most one other
+item of size below $a'$ was omitted. At the first crossing the total
+is at most $a'+s'=b'$. Failure therefore requires either a prime
+exceeding $n^{b'}$ or three prime factors with sizes in $(s',a')$.
+
+The upper densities of these two cases are at most $-\log b'$ and
+$(\log(a'/s'))^3/6$, respectively. Sum the single-prime counts or
+the counts of triples of distinct primes, using $X/(p_1p_2p_3)$,
+then apply Mertens. A repeated prime exceeding a fixed positive power
+of $X$ divides $o(X)$ integers to the second power. In replacing
+$n$ by $X$ in the endpoints, first restrict to $n\ge\eta X$, then
+send $\eta$ to zero.
+
+Almost every integer with a balanced divisor qualifies for the
+construction. Fix $0<\xi<\min(a'-a,1/2-a)/4$. Outside $o(X)$
+integers one has $2^{v_2(n)}\le n^\xi$ and a prime factor
+$(\log n)^5<p<n^\xi$. For the latter assertion restrict to
+$n\ge\eta X$ and count prime factors between $(\log X)^6$ and
+$X^{\min(\xi/2,1/8)}$. Their mean tends to infinity by Mertens.
+Their variance is at most the mean plus $o(1)$ by expansion of the
+second moment and summation of the floor errors. For a balanced
+factorization take its smaller factor if it is at most
+$\sqrt n/(\log n)^2$. Otherwise both factors lie between
+$\sqrt n/(\log n)^2$ and $\sqrt n(\log n)^2$; take a factor
+divisible by $p$ and divide it by $p$. Remove the power of two from
+the chosen divisor to obtain $d$. In both cases
+$n^{a+\xi}\le d\le\sqrt n/(\log n)^2$ eventually. Thus
+$k=n/d$ satisfies $d\log d=o(k)$ and $3(k+1)^\gamma\le n^c$.
+Letting $a'\downarrow a$ proves (1).
+
+For example $D(a)>0.0188$ at $c=0.80$ and $D(a)>0.2527$ at $c=0.90$.
+At $c=0.98$, (1) exceeds $0.5010$. Thus more than half of all degrees
+in lower density admit $n^{0.98}$ terms with a primitive translate.
+Taking $c\uparrow1$ gives lower density greater than $0.5327$ for the
+bound $n/\log n$, since $n^c\le n/\log n$ eventually for each fixed $c<1$.
+
+A finite example in degree $1230$ is
+\[
+ h=X^{15}+X^2,\qquad M=Y^{82}+Y^{24}+Y^{11}+Y+1 .
+\]
+The composition has $19$ terms. Full prime-index tests certify that
+its root and its translate by one both have order $2^{1230}-1$.
+\path{scripts/check_positive_density_compositions.py} verifies the two
+orders and the numerical density bounds.
+
+
+There is also a five-term example with a binary affine space of dimension four.
+For $x=X\bmod (X^{1230}+X^{572}+X^{501}+X^{71}+1)$ let
+$\omega=x^{(2^{1230}-1)/7}$, which has order seven. All sixteen values
+\[
+            a x+b,\qquad a\in\{1,\omega^2\},\quad b\in\mathbb F_8,
+\]
+are primitive, by the same full group-order tests. They form the translate
+by $x$ of $\mathbb F_8+\mathbb F_2(1+\omega^2)x$. Among all $56$ values
+with $a\in\mathbb F_8^\times$ and $b\in\mathbb F_8$, exactly $48$ are
+primitive. Indeed for fixed $b/a$ the base value $x+b/a$ is primitive.
+Scaling by $a$ preserves each prime component except possibly seven,
+and exactly one scalar kills the order-seven component because
+$7$ occurs only once in $2^{1230}-1$.
+All $56$ values have distinct binary minimal polynomials of degree
+$1230$: none of the $1229$ nonidentity conjugates of $x$ lies among the
+$56$, as direct squaring verifies. Thus $48$ of these polynomials are
+primitive and the other eight have root order $(2^{1230}-1)/7$. Only
+$x$ gives a pentanomial: the minimal polynomial of $x+1$ has weight
+$189$, and the remaining $54$ weights range from $575$ to $649$.
+The verifier obtains these polynomials by applying the affine
+substitutions to the degree-$410$ minimal polynomial over $\mathbb F_8$
+and multiplying its three coefficient conjugates after substitution.

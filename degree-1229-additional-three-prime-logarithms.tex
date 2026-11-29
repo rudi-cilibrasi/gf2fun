@@ -1,0 +1,40 @@
+\section{Three further sparse-root logarithms in the fixed Gauss coordinates}
+\label{sec:1229-additional-three-prime-logarithms}
+
+Use the generator $g$ and the divisor
+$M=18155210416805005140772877421329$ of
+Section~\ref{sec:1229-three-prime-logarithms}. For a row $(a,b,c)$
+let $r$ be the fixed Gauss-coordinate root of
+$X^{1229}+X^c+X^b+X^a+1$. The first row is the root used in
+the three-place quotient of Section~\ref{sec:1229-three-place-quotients}.
+Its numerical logarithm and those of the two seventh-power examples are
+\[
+\begin{array}{c|r}
+ (a,b,c)&\log_g r\bmod M\\ \hline
+ (77,646,861)&7601370159804101047314739412476\\
+ (166,249,332)&2408808599505945786603771120613\\
+ (332,726,1089)&17191198251367054762885699141596
+\end{array}
+\]
+The corresponding residues modulo $36871$, $46703$, and
+$p=10543179280661916121033$ are
+\[
+\begin{array}{c|rrr}
+ (a,b,c)&36871&46703&p\\ \hline
+ (77,646,861)&31000&36810&1883776779284715292856\\
+ (166,249,332)&26794&35759&5252872561560380905246\\
+ (332,726,1089)&3492&472&5556105707516734739542 .
+\end{array}
+\]
+
+The same baby-step table recovered the three residues modulo $p$
+from independent searches at giant indices $316228202$, $209577993$
+and $882000519$, respectively.
+If the last two roots are denoted by $s$ and $t$ in that order, then
+$s^7=t^{2^{284}}$ in the original field. Consequently their logarithms
+satisfy $7\log_g s\equiv 2^{284}\log_g t\pmod M$.
+The verifier \path{check_1229_additional_three_prime_logarithms.py}
+reconstructs all three roots from their normal-basis coefficients,
+identifies their embeddings by evaluating the Gauss-period
+polynomials, and checks the three prime components, the combined
+field powers and the seventh-power identity.

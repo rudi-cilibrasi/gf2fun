@@ -1,0 +1,109 @@
+\section{Two sparse roots with three dyadic places and primitive numerical multipliers}
+\label{sec:1229-dyadic-numerator}
+One root $r$ of $X^{1229}+X^{964}+X^{555}+X^5+1$ has a canonical
+representative of degree $1227$ in the certified generator $g$.
+Its complete factorization in $\mathbb F_2[T]$, evaluated at $g$, is
+\[
+ r=g^5(g^2+g+1)(g^4+g^3+g^2+g+1)
+       P_{64}(g) P_{128}(g) P_{1024}(g).
+\]
+Each $P_d$ is irreducible of binary degree $d$. All six irreducibles
+split over $\mathbb F_{2^{1024}}$. The three displayed small factors
+combine to $g^a$, where $a$ is known modulo $G=2^{1229}-1$ and
+$\gcd(a,G)=1$. Relative to $\mathbb F_{2^{20}}$, the three large
+places have degrees $16,32,256$, respectively.
+
+Each of these places admits a halving with \emph{213} distinct binary
+factors. Put $q=1024$, $m=d/2$ and $H=\mathbb F_{2^m}$. Taking a
+root $\alpha$ of $P_d$ in $\mathbb F_{2^d}$, the corresponding
+relative quadratic over $H$ has roots $\alpha,\alpha^{2^m}$.
+The projectivities with successive search indices $140,105,76$ have
+coefficients in $H$ and satisfy the incidence from
+Section~\ref{sec:dyadic-1229}. In each case the compact cofactor
+has four distinct roots in $H$. The projective source is the inverse
+image of $\mathbb P^1(\mathbb F_q)$ under the projectivity. Since
+$H\cap\mathbb F_q=\mathbb F_4$, the $2^m$-power automorphism acts on
+the slopes with five fixed points and $(1025-5)/5=204$ orbits of
+length five. All these preimages are finite. The five fixed source
+points and the four compact roots have binary degree $m$, and the
+$204$ other orbits give $204$ binary irreducibles of degree $5m$.
+Taking the coefficient norm from $H$ gives the unprojected equation
+\[
+ P_d(g)^q=(g^3+g)^{mq}
+     \frac{\prod_{S\in\mathcal S_d} S(g)}
+          {\prod_{D\in\mathcal D_d}D(g)^q},\qquad
+ |\mathcal S_d|=209,\quad |\mathcal D_d|=4 .
+\]
+For example, an orbit of length five has a relative quintic over $H$.
+Since its root has binary degree $5m$, the norm of this quintic is its
+binary minimal polynomial, with multiplicity one.
+
+The $639$ factors for the three parents are all different. Writing
+$L$ for the logarithm to base $g$, their substitution gives
+\[
+ \begin{aligned}
+ r^q&=g^b\prod_{F\in\mathcal U}F(g)^{e_F}, && e_F\in\{1,-q\},\\
+ b&=q\{a+608[L(g)+2L(g+1)]\}\pmod G .
+ \end{aligned}
+\]
+Here $608=32+64+512$, $\gcd(b,G)=1$, and the relative degrees over
+$\mathbb F_{2^{20}}$ of the new places are $8,16,128$.
+Halving only $P_{1024}$ gives another equation for $r^q$ with
+$213+2=215$ distinct places. Its scalar exponent is
+$q\{a+512[L(g)+2L(g+1)]\}\bmod G$ and is also a unit.
+The two retained places have relative degrees $16,32$ and all $213$
+new places have relative degree $128$.
+
+There is also a reduced quotient with a nonconstant, fully logged
+denominator. For a root $s$ with taps $(7,575,1030)$ put
+$B=T^{20}+T^3+1$ and let $V$ have binary mask $\mathtt{78d}$.
+The exact equation is
+\[
+ B(g)s=(g+1)V(g)\,Q_{32}(g)Q_{160}(g)Q_{1024}(g).
+\]
+The numerator has degree $1227$ and is coprime to $B$.
+The polynomials $V,B,Q_d$ are binary irreducibles of degrees $10,20,d$.
+Both $B(g)$ and the scalar $g^{a'}=(g+1)V(g)/B(g)$ have full order.
+The three unknowns have relative degrees $8,8,256$. The two-power
+parents $Q_{32},Q_{1024}$ give the degree-five source construction
+above at indices $188,138$. For $Q_{160}$ the half field is
+$\mathbb F_{2^{80}}$, which contains $\mathbb F_{1024}$. Its ordinary
+pencil at index $19$ gives $1025$ source and four compact factors,
+all of binary degree $80$.
+Halving only $Q_{1024}$ therefore gives $215$ distinct places of
+relative degree $8$ or $128$. Halving all three gives
+$213+1029+213=1455$ distinct places of relative degree $4$ or $128$.
+The scalar exponents are
+$q\{a'+m[L(g)+2L(g+1)]\}\bmod G$ with $m=512$ or $608$,
+respectively. Both are units modulo $G$.
+There is a full-order consequence for each sparse root $z$. Take the four
+elements consisting of $z$, the unscaled three-factor product, and the
+unscaled $215$- and full first-wave products after taking their inverse
+$q$-power Frobenius. Each has the form $z g^{-c}$, with offsets
+\[
+ c\in\{0,a_z,a_z+512L(g^3+g),a_z+608L(g^3+g)\}
+       \pmod G ,
+\]
+where $a_z=a$ or $a'$. Every difference of two offsets is a unit.
+For pairs involving zero this follows from the multiplier tests above.
+The other differences are $96$, $512$ or $608$ times $L(g^3+g)$
+up to sign, and their gcds with $G$ are all $1$. Thus every quotient
+between these four elements is primitive, and any two generate the
+full multiplicative group. The orders of the sparse roots themselves
+remain undetermined. Both roots pass the four known prime-index tests
+and have nontrivial projection to the remaining cofactor.
+
+\begin{sloppypar}
+\path{data/degree-1229-dyadic-numerator.json.gz} records the original
+factorization, the full logarithms of the known multipliers, and the
+signed factors of each halving. \path{scripts/check_1229_dyadic_numerator.py}
+checks irreducibility, all six parent identities, and the four
+composed products in the original field. Its optional backend
+\path{scripts/check_1229_dyadic_quinary_sources.cpp} reconstructs all
+six projectivities and their binary norms. For the length-five orbits it
+uses an explicit degree-five extension of $H$: choose $\eta$ of full
+binary degree $m$ that is not a fifth power in $H$. If $\rho$ is its
+minimal polynomial, $\rho(T^5)$ is irreducible of degree $5m$ and
+$\eta$ maps to $T^5$ in this field. This realizes the compositum
+$H\mathbb F_q$ used for the nonrational source points.
+\end{sloppypar}

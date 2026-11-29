@@ -1,0 +1,55 @@
+{
+  "switchable_parents": 210,
+  "block_parents": 16,
+  "prime_fibres": [
+    [
+      36871,
+      31374,
+      8,
+      0,
+      1,
+      2,
+      2
+    ],
+    [
+      46703,
+      35941,
+      7,
+      2,
+      2,
+      1,
+      0
+    ],
+    [
+      10543179280661916121033,
+      65536,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      9536289355314392579996071515160583098298616686033085857,
+      65536,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "baseline_known_failures": [
+    2,
+    3,
+    3,
+    2
+  ],
+  "cofactor_prime_limit": 13,
+  "projected_subset_matches": {
+    "component": 0,
+    "product": 0,
+    "seroussi": 0,
+    "control": 1
+  }
+}

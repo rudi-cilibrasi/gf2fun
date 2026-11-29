@@ -1,0 +1,195 @@
+\section{Prescribed primitive factors above the three-halves power in almost every degree}
+\label{sec:prescribed-factors-density-one}
+\begin{theorem}\label{thm:prescribed-factors-density-one}
+Fix \(3/2\le s<8/5\), let \(N\to\infty\), and choose a power of two
+\(N^s\le q\le 8N^s\) and a primitive \(\alpha\in\mathbb F_q\).
+For all but \(O_s(N^{1-\delta_s})\) integers \(N\le n<2N\),
+there are \(\gg N^3/q\) distinct squarefree binary pentanomials of
+degree \(n\) divisible by the minimal polynomial of \(\alpha\),
+for some \(\delta_s>0\). If \(s<17/11\), these pentanomials can also
+be required to have exponent gcd one. The exceptional-set bounds
+are uniform in the choice of the primitive element. For all
+\(s<8/5\) in the stated range the exponent gcd is automatically one
+in prime degrees, so the first conclusion holds in a proportion tending
+to one of the prime degrees as well.
+\end{theorem}
+\begin{proof}
+Put \(J_i=[2iN/10,(2i+1)N/10)\) for \(i=1,2,3\), rounding endpoints
+to integers. Let \(u\) be even with \(0\le u<N/10\). Use triples
+of exponents \(b_i\in J_i\). For even \(n\), require \(b_1\) odd
+and \(b_2,b_3\) even. For odd \(n\), require all three odd.
+A representation
+\[
+  \alpha^{b_1}+\alpha^{b_2}+\alpha^{b_3}
+       =v_{n,u}:=\alpha^u+\alpha^{u+n}
+\]
+gives interior taps \(b_i-u\) in strictly increasing order between
+zero and \(n\). In the first parity pattern the derivative is a
+monomial, and in the second \(f+Xf'=1\). Thus each resulting
+pentanomial is squarefree. At a fixed \(u\) the representations
+give distinct polynomials.
+
+For a progression of \(h\) exponents whose powers constitute a set
+\(B\), every nontrivial additive Fourier coefficient of \(1_B\) has
+modulus \(O(\sqrt q\log(2q))\). To see this, expand \(1_B\) in
+multiplicative characters exactly as in
+Theorem~\ref{thm:jacobi-primitive-factor}. The sum of the absolute
+coefficients is \(O(\log(2q))\), and the complete Gauss sums are
+bounded by \(\sqrt q\), including the principal multiplicative
+character at a nonzero additive frequency. All progressions below
+have distinct field elements because their exponent span is less
+than \(q-1\).
+
+Write \(R(v)\) for the number of triples representing \(v\) in
+one parity pattern, and put \(H=\prod_i |\{b_i\in J_i\}|\asymp N^3\),
+where the cardinalities include the parity conditions.
+With unnormalized additive Fourier coefficients, Parseval and the
+preceding bound applied to two of the three sets give
+\[
+  \|R-H/q\|_2\ll q\sqrt N\log^2(2q).
+\]
+Here and below norms over field elements use counting measure.
+Consequently the set \(E\) on which \(R(v)<H/(2q)\) satisfies
+\( |E|\ll q^4N^{-5}\log^4(2q)\).
+
+If a given \(n\) has fewer than \(H/(2q)\) qualifying pentanomials,
+then \(v_{n,u}\in E\) for every permitted \(u\).
+All \(\alpha^u,\alpha^{n+u}\) are in the progression
+\(A=\{\alpha^i:0\le i<3N\}\), and each ordered pair identifies
+\(n,u\) uniquely. Its additive energy, the number of ordered
+quadruples of elements of \(A\) with equal pair sums, satisfies
+\[
+  \mathcal E(A)=q^{-1}\sum_{\xi}|\widehat{1_A}(\xi)|^4
+       \ll N^4/q+qN\log^2(2q)\ll qN\log^2(2q),
+\]
+using \(q\ge N^{3/2}\). By Cauchy--Schwarz, if \(B_N\) counts these
+degrees in the given parity pattern, then
+\[
+ B_N N\ll \sum_{v\in E}(1_A*1_A)(v)
+   \le |E|^{1/2}\mathcal E(A)^{1/2}.
+\]
+This gives \(B_N\ll q^{5/2}N^{-3}\log^3(2q)\), a power saving
+against \(N\) for \(s<8/5\).
+
+For the normalized conclusion require that no odd prime divide both
+\(b_2-b_1\) and \(b_3-b_1\). This implies that no odd prime divides
+all three shifted taps. Their parity already rules out an even gcd.
+Let \(R_d(v)\) count triples having all three exponents congruent
+modulo the odd positive integer \(d\), and let \(H_d=\sum_v R_d(v)\).
+For \(d\le D\le N\), splitting into the \(d\) residue classes makes
+each set in a given class a progression of step \(2d\) and
+length \(O(N/d)\). As above,
+\[
+ \big\| R_d-H_d/q\big\|_2\ll q\sqrt{Nd}\log^2(2q).
+\]
+For each fixed odd \(d\), \(H_d/H\to d^{-2}\), and
+\(H_d\ll N(N/d+1)^2\) for every \(d\le N\).
+The disjoint tap windows ensure that \(H_d=0\) for \(d>N\).
+Thus, as \(D\to\infty\) with \(D\le N\),
+\[
+ \sum_{\substack{d\le D\\d\text{ odd}}}\mu(d)H_d
+   \sim H\prod_{p>2}(1-p^{-2}),\qquad
+ \sum_{d>D}H_d\ll N^3/D .
+\]
+The tail bound follows from \(N/d+1\le2N/d\) for \(d\le N\);
+it also justifies the Euler-product limit by dominated convergence.
+The centered truncated M\"obius sum has \(L^2\) norm
+\(\ll q\sqrt N D^{3/2}\log^2(2q)\) by the triangle inequality.
+Chebyshev's inequality for this sum and Markov's inequality for
+\(\sum_{d>D} R_d\) show that the normalized count is
+\(\gg N^3/q\) except on a field set of size
+\[
+ |E|\ll q^4 D^3 N^{-5}\log^4(2q)+q/D.
+\]
+Take \(D=\lfloor N^{5/4}q^{-3/4}\rfloor\), which tends to infinity
+in the required range. The same shifted-pair estimate now gives
+\(B_N\ll q^{11/8}N^{-9/8}\log^3(2q)\), a power saving for
+\(s<17/11\). For a prime \(n\) every integer strictly between zero
+and \(n\) is coprime to \(n\), and the prime number theorem transfers
+the first power saving to relative density one among the primes.
+\end{proof}
+
+Taking \(q\) to be the least power of two above \((2N)^t+1\) for
+\(3/2<t<8/5\) gives an individual root of order greater than \(n^t\)
+in a density-one set of degrees by summing over dyadic intervals.
+The normalized statement applies for \(t<17/11\).
+
+\begin{theorem}\label{prop:prescribed-fejer-endpoint}
+There is an absolute \(c>0\) such that in every sufficiently large
+degree \(n\), every primitive element of a binary field with
+\[
+                    n<q-1,\qquad q\le c n^{3/2}
+\]
+is a root of \(\gg n^3/q\) distinct squarefree degree-\(n\) binary
+pentanomials. If \(\omega(n)\) is the number of distinct prime
+divisors of \(n\), the pentanomials can be required to have exponent
+gcd one throughout the range
+\(q\le c n^{3/2}/\sqrt{1+\omega(n)}\).
+In particular the individual order in the normalized construction
+is \(\gg n^{3/2}\sqrt{\log\log n/\log n}\) in every large degree.
+\end{theorem}
+\begin{proof}
+Let \(h=\lfloor n/32\rfloor\), and take integer centers \(r_1,r_2,r_3\)
+within two of \(n/4,n/2,3n/4\), respectively, with the parity
+pattern used above. Weight a tap \(e=r_i+2t\) by
+\(w(t)=\max(1-|t|/h,0)\). The three supports are strictly ordered
+inside \((0,n)\), the weights have height one, and each has mass \(h\).
+On the multiplicative group the resulting translated triangular
+weight has Fourier coefficient absolute sum at most one. Indeed,
+\(h w(t)\) counts pairs \(a,b\in I=\{1,\ldots,h\}\) with \(t=a-b\);
+the normalized Fourier coefficients of the untranslated autocorrelation
+are nonnegative, and their sum equals its value one at the identity.
+
+The same bound holds if only multiples of an odd prime \(p\) are
+retained. For this restriction write \(I_j=\{a\in I:a\equiv j\pmod p\}\).
+For each \(j\) just one residue class \(k\) for \(b\) gives
+\(p\mid r_i+2(a-b)\), and \(j\mapsto k\) permutes the residues.
+The restricted weight is the sum, divided by \(h\), of the translated
+cross-correlations of \(\{\alpha^{2a}:a\in I_j\}\) and
+\(\{\alpha^{2b}:b\in I_k\}\). Cauchy--Schwarz and Parseval on
+the multiplicative group bound the Fourier coefficient absolute sum
+of each cross-correlation by \(\sqrt{|I_j||I_k|}\).
+Their total is at most \(h\). The mass of the restricted weight is
+\(h^{-1}\sum_j |I_j||I_k|\le h/p+1\).
+
+Since \(1+\alpha^n\ne0\), the three-character Jacobi bound in
+Theorem~\ref{thm:jacobi-primitive-factor} now bounds the absolute
+error in each weighted representation count by \(q\). Its principal
+term is \(\kappa_q\) times the product of the three masses, where
+\(\kappa_q=(q^2-3q+3)/(q-1)^3=q^{-1}(1+(q-1)^{-3})\).
+Thus the unrestricted count is at least \(\kappa_q h^3-q\).
+For exponent gcd one discard the solutions in which an odd prime
+\(p\mid n\) divides every tap. Their total weight is at most
+\[
+ \kappa_q\sum_{p\mid n,\ p>2}(h/p+1)^3+\omega(n)q
+ \le \kappa_q\left(h^3\sum_{j\ge3}j^{-3}+O(n^2)\right)+\omega(n)q .
+\]
+The convergent sum is less than one. Taking \(c\) sufficiently small
+leaves \(\gg n^3/q\) in the respective ranges. Each unit of weight
+requires a distinct support, and the parity construction gives
+squarefreeness. Choosing a power of two within a factor of two
+of the normalized upper endpoint and using
+\(\omega(n)\ll\log n/\log\log n\) proves the final assertion.
+\end{proof}
+
+The exponent \(3/2\) is the ceiling for estimating these complete
+Jacobi terms separately by absolute value. Indeed, consider any
+three nonnegative one-variable weights of height one, each supported
+on at most \(n\) distinct nonzero field elements. Write \(S_i\) for
+the absolute sum of its normalized multiplicative Fourier coefficients.
+Then \(S_i\ge1\) by evaluation at a maximum, and each individual
+coefficient has modulus at most \(n/(q-1)\).
+Among the triples of characters, the fraction of the product
+absolute mass for which a particular character is principal is at
+most \(n/(q-1)\). The same holds for the event that the product
+character is principal, since the first two characters determine
+the third on this event. For every remaining triple the absolute
+Jacobi sum at the nonzero target is exactly \(q\) by the Gauss
+sum formula. Hence the sum of the absolute values of the
+nonprincipal terms is at least
+\[
+             q\bigl(1-4n/(q-1)\bigr) S_1 S_2 S_3 .
+\]
+The principal term is \(O(n^3/q)\). Thus for \(q/n^{3/2}\to\infty\)
+any improvement using these three one-variable weights and these
+complete sums requires cancellation among different character triples.

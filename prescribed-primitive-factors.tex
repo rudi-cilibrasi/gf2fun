@@ -1,0 +1,338 @@
+\section{Prescribed primitive factors of order up to the three-halves power}
+\label{sec:jacobi-primitive-factors}
+\begin{theorem}\label{thm:jacobi-primitive-factor}
+Fix \(0<\epsilon<1/2\). For every sufficiently large \(n\), every binary
+field \(\mathbb F_q\) with \(n<q-1\) and \(q\le n^{3/2-\epsilon}\), and
+every \(\alpha\in\mathbb F_q^\times\) of order greater than \(n\), there are
+\(\gg n^3/q\) distinct squarefree degree-\(n\) binary pentanomials
+of exponent gcd one with root \(\alpha\). The five support exponents
+can be required to have fifteen distinct unordered pair sums,
+including doubles. In particular, choosing a power of two \(q\)
+with \(n^s<q-1\le 3n^s\) gives such a family for every fixed
+\(1<s<3/2\). Taking \(\alpha\) primitive gives its prescribed
+minimal polynomial as a factor of degree \(\log_2q\) and roots of
+exact order \(q-1\). Among all the permitted roots in the same
+field, at least \(\gg n^2\) distinct supports have a root of order
+at least \((q-1)/(2\tau(q-1))\) whenever \(q\ge n^{1+\epsilon'}\)
+for fixed \(\epsilon'>0\).
+\end{theorem}
+\begin{proof}
+Write \(Q=q-1\) and \(v=1+\alpha^n\ne0\). Over \(\mathbb F_q\)
+we count solutions of \(A+B+C=v\), with \(A=\alpha^a\),
+\(B=\alpha^b\), \(C=\alpha^c\) and \(1\le a,b,c<n\).
+For even \(n\) require \(a\) odd and \(b,c\) even, so the
+polynomial derivative is a monomial. For odd \(n\) require all
+three taps odd, so \(f+Xf'=1\). Either choice gives squarefreeness.
+
+For an exponent progression of length \(h\) and step \(e\), let
+\(S=\{\alpha^{r+ej}:0\le j<h\}\) with distinct entries. Extend
+multiplicative characters by zero at zero, including the principal
+character. Expand \(1_S=\sum_{\chi}c_\chi\chi\), where
+\(c_\chi=Q^{-1}\sum_{x\in S}\overline{\chi(x)}\). Then
+\(\sum_\chi |c_\chi|\ll\log(2q)\). Indeed, \(\chi(\alpha^e)\)
+runs through the roots of unity of order
+\(L=\operatorname{ord}(\alpha)/\gcd(e,\operatorname{ord}(\alpha))\), each
+with the same multiplicity. The geometric progression sum at frequency
+\(k\) has size at most \(1/|\sin(\pi k/L)|\) for \(k\ne0\), and its
+zero-frequency contribution to the average is \(h/L\le1\).
+This proves the bound also when the step shares factors with \(Q\).
+
+The complete three-character sum with \(A+B+C=v\) is
+\(q^2-3q+3\) for three principal characters. Its absolute value
+is at most \(q\) for any other triple. To see this, insert additive
+character orthogonality. Frequency zero vanishes when at least one
+multiplicative character is nonprincipal. At every nonzero frequency
+one gets the product of the three Gauss sums, multiplied by the
+inverse product character at that frequency. Summing over these
+frequencies gives one further Gauss sum because \(v\ne0\), and
+the expression has a factor \(1/q\). A nonprincipal Gauss sum has
+modulus \(\sqrt q\), and the principal one at nonzero additive
+frequency equals \(-1\). These identities also follow from the
+\href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf}{Gauss and Jacobi sum formulas}.
+Consequently for three such progressions of sizes \(h_1,h_2,h_3\)
+the count is
+\[
+ \frac{q^2-3q+3}{Q^3}h_1h_2h_3+O(q\log^3(2q)).
+\]
+
+Impose exponent gcd one by M\"obius inversion over the odd divisors
+\(j\mid n\) common to the three interior taps. For each \(j\) the
+three progression lengths are \(n/(2j)+O(1)\), with step \(2j\).
+The principal terms sum to
+\[
+ \frac{n^3}{8q}\left(1+Q^{-3}\right)
+ \prod_{\substack{p\mid n\\p>2}}(1-p^{-3}) + O(n^2/q),
+\]
+using \(\sum j^{-2}=O(1)\). The total character-sum error is
+\(O(\tau(n)q\log^3(2q))\). Since \(\tau(n)=n^{o(1)}\) and
+\(q\le n^{3/2-\epsilon}\), this is \(o(n^3/q)\) uniformly. Repeated
+taps cost \(O(n)\), since the third field element must equal \(v\).
+Each unordered support arises at most six times.
+
+A collision between two different unordered pair sums imposes a
+nontrivial integer linear equation in \(n,a,b,c\) with coefficients
+of absolute value at most two. A constraint involving a single
+interior tap fixes it, and then one of the other taps determines the
+last by the field equation. Otherwise fix one tap so that at least
+one coefficient on the remaining two is nonzero. Their integer
+solutions lie in a one-parameter progression. Substitution into the
+field equation gives a Laurent polynomial in \(\alpha^t\) with two
+variable monomials at most, and span at most four, since the two
+slopes after dividing by their gcd have absolute value at most two.
+The parameter runs through fewer than \(\operatorname{ord}(\alpha)\) consecutive integers.
+If the slopes agree, their coefficients cannot cancel for distinct
+taps of difference less than \(\operatorname{ord}(\alpha)\). When just one tap is free its
+power is uniquely determined. Hence at most four solutions remain
+per value of the fixed tap, and each of the finitely many pair-sum
+collisions costs \(O(n)\).
+
+At least \(Q/2\) elements of \(\mathbb F_q^\times\) have order at
+least \(Q/(2\tau(Q))\), since each of the \(\tau(Q)\) possible smaller
+orders accounts for at most its own value in elements. This threshold
+exceeds \(n\) for \(q\ge n^{1+\epsilon'}\) and large \(n\). Summing
+the support counts over these roots gives \(\gg n^3\) incidences,
+and a polynomial of degree \(n\) accounts for at most \(n\) of them.
+\end{proof}
+
+\begin{corollary}\label{cor:jacobi-simultaneous-factors}
+Fix \(B\ge1\) and \(1<s<3/2\). For every sufficiently large \(n\)
+there are squarefree degree-\(n\) pentanomials with exponent gcd one,
+fifteen distinct unordered pair sums and all irreducible factors of
+degree greater than \(B\), which have both a primitive factor of
+order greater than \(n^s\) and
+\(\gg_s\sqrt{\log n/\log\log n}\) further primitive factors of
+distinct prime degrees.
+\end{corollary}
+\begin{proof}
+Put \(q=2^d\) with \(n^s<q-1\le3n^s\) and choose a primitive
+\(\alpha\in\mathbb F_q\). Fix \(0<\gamma<(3-2s)/3\) and write
+\(L_0=\operatorname{lcm}_{1\le b\le B}(2^b-1)\). Take the primes
+\(\ell\in[z/2,z]\) that exceed \(B\) and do not divide \(d\), where
+\(z=c_s\sqrt{\log n\log\log n}\). There are \(\gg_s z/\log z\) such
+primes by the prime number theorem and \(d=O(\log n)\). Put
+\(L=L_0\prod_\ell(2^\ell-1)\). Since \(\sum_{\ell\le z}\ell\ll
+z^2/\log z\), a sufficiently small \(c_s>0\) gives \(L\le n^\gamma\).
+The added moduli are pairwise coprime and coprime to \(L_0\).
+
+Impose \(a\equiv1\pmod L\), \(b\equiv1\pmod{L_0}\) and
+\(c\equiv0\pmod{L_0}\). For each \(\ell\) choose a primitive
+\(\beta\in\mathbb F_{2^\ell}\) and prescribe \(b,c\) modulo
+\(2^\ell-1\) so that
+\(\beta^b+\beta^c=1+\beta^n+\beta\). Every target is a sum of
+two nonzero elements in this field, including zero. The Chinese
+remainder theorem now specifies each tap modulo \(L\). At every
+root \(x\) of an irreducible polynomial of degree at most \(B\)
+with nonzero constant term, the chosen residues give \(f(x)=x^n\).
+At each \(\beta\) they give \(f(\beta)=0\).
+
+In the preceding count the step becomes \(2Lj\) for odd
+\(j\mid n\) coprime to \(L\). Terms with \(\gcd(j,L)>1\) vanish
+because \(a\equiv1\pmod L\). The length of each progression is
+\(n/(2Lj)+O(1)\), giving the same positive Euler product with
+primes dividing \(L\) omitted. The main term has order
+\(n^3/(qL^3)\), and the errors are
+\(O(n^2/(qL^2)+\tau(n)/q+\tau(n)q\log^3(2q)+n)\).
+They are smaller than the main term by the choice of \(\gamma\).
+The minimal polynomials of \(\alpha\) and the chosen \(\beta\)'s have
+distinct degrees because \(d\) exceeds \(z\) for large \(n\).
+\end{proof}
+
+The eight small-degree rows below give the minimum and maximum number
+of qualifying supports over every primitive generator of the indicated
+field. They are computed by \nolinkurl{scripts/check_sparse_prescribed_factors.py}.
+\[
+\begin{array}{c|rrrrrrrr}
+ n&31&32&61&62&127&128&251&252\\
+ \log_2q&6&6&7&7&8&8&9&9\\
+ \min&7&22&25&97&144&471&585&1789\\
+ \max&10&27&36&112&166&508&658&1868
+\end{array}
+\]
+The table counts squarefree supports with exponent gcd one in the stated
+parity classes. In degree 1229, the 887 such supports with a root of
+\(X^{15}+X+1\) include
+\(X^{1229}+X^{205}+X^{107}+X+1\), which has two primitive factors
+of degree 15 and one of degree 18.
+
+\subsection{Simultaneous prescription at a product of field orders}
+\label{sec:balanced-prescribed-factors}
+\begin{theorem}\label{thm:balanced-prescribed-factors}
+Fix $0<\epsilon<1/2$. Let $d_1,\ldots,d_m\ge2$ be pairwise coprime,
+$q_i=2^{d_i}$, $Q_i=q_i-1$ and $V=\prod_iQ_i$. If
+\[
+                    n<V\le n^{3/2-\epsilon},
+\]
+then for all sufficiently large $n$, every choice of a primitive element
+$\alpha_i\in\mathbb F_{q_i}$ gives $\gg n^3/V$ distinct squarefree binary
+pentanomials of degree $n$ divisible by all the minimal polynomials of the
+$\alpha_i$. Their exponent gcd is one and their five exponents have fifteen
+distinct unordered pair sums, counting doubles. The estimate is uniform
+in the fields and primitive elements, including when $Q_i\mid n$.
+\end{theorem}
+
+For example, two prescribed primitive factors can both have orders
+$n^{3/4-\eta+o(1)}$ for any fixed $0<\eta<1/4$, by using two consecutive
+field degrees near $(3/4-\eta)\log_2n$. The available range depends on
+the product of the orders. In Corollary~\ref{cor:jacobi-simultaneous-factors}
+the further orders enter through congruences imposed separately on all
+three taps.
+
+\begin{proof}
+The $Q_i$ are pairwise coprime, so $\alpha=(\alpha_1,\ldots,\alpha_m)$
+generates the multiplicative group $G=\prod_i\mathbb F_{q_i}^\times$.
+Write $v_i=1+\alpha_i^n$ and $v=(v_i)_i$. For even $n$ take $a$ odd
+and $b,c$ even. Then $f'=X^{a-1}$ and $f(0)=1$. For odd $n$ take
+$a,b,c$ odd, giving $f+Xf'=1$. Both patterns force squarefreeness
+and exclude two from the exponent gcd. We count ordered triples
+of interior taps with $\alpha^a+\alpha^b+\alpha^c=v$, with addition
+in the product of the fields. For $j=1$ or an odd prime dividing $n$,
+require that each tap be divisible by $j$. Each of the three exponent
+progressions has step $2j$ and length $h_t=n/(2j)+O(1)$. Set
+$H_j=\langle\alpha^j\rangle$ and
+\[
+ D_j=|H_j|^{-3}\#\{(u,w,y)\in H_j^3:u+w+y=v\}.
+\]
+We will show that the number of triples is
+\[
+             h_1h_2h_3D_j+O\bigl(2^m n^{3/2}\log^3(2V)\bigr).
+ \tag{*}
+\]
+
+Expand each progression indicator in multiplicative characters of $G$.
+The coefficient of $\chi$ is a geometric sum of length $h_t$, divided
+by $V$, with frequency $\chi(\alpha^{2j})$, up to a phase.
+On any coset of a character subgroup of size $A\mid V$ the sum of the
+absolute coefficients is $O((g h_t+A\log(2V))/V)$, where
+$g=\gcd(2j,A)$. Indeed the frequencies form a rotated grid of
+$A/g$ points, each repeated $g$ times. The nearest point to frequency
+zero costs at most $h_t$, and the geometric-sum bound on the rest
+gives the harmonic sum. On the subgroup itself, omitting frequency
+zero removes the $g h_t$ term. In particular $g h_t=O(n)$.
+If all three characters are trivial on $H_j$, their total contribution
+is $h_1h_2h_3D_j$ by subgroup orthogonality, since the taps are
+multiples of $j$ and $\langle\alpha^{2j}\rangle=H_j$.
+
+For the other terms let $I$ be the coordinates where at least one of
+the three characters is nonprincipal, put $A=\prod_{i\in I}Q_i$, and set
+$Z=\prod_{i\in I,\ v_i=0}Q_i$. In particular $Z\mid n$. The complete
+three-character sum factors by coordinates. At a coordinate outside
+$I$ it is at most $Q_i^2$. At $i\in I$ with $v_i\ne0$ it is at most
+$q_i$ by the three-character bound above. At $i\in I$ with $v_i=0$
+it vanishes unless the local product character is principal, by
+simultaneous scaling of all three variables. In that case scaling
+the third variable to one gives $Q_i$ times a two-character Jacobi
+sum of absolute value at most $\sqrt{q_i}$. At least one of its
+two characters is nonprincipal, since the local triple is nontrivial
+and has principal product. As the $d_i$ are distinct and
+$\prod_{d\ge2}(1-2^{-d})>0$, the full bound is $O(V^2\sqrt Z/A)$.
+
+Choose one of the three characters that is nontrivial on $H_j$ and sum
+its absolute coefficients over the subgroup of characters supported
+on $I$. This costs $O(A\log(2V)/V)$. The second costs
+$O((n+A)\log(2V)/V)$. Once these are fixed, the local product
+conditions place the third in one coset of a subgroup of size $A/Z$.
+Its cost is $O((n+A/Z)\log(2V)/V)$. Thus the error for $I$ is
+\[
+ O\!\left(\frac{\sqrt Z}{V}(n+A)(n+A/Z)\log^3(2V)\right)
+            =O\bigl(n^{3/2}\log^3(2V)\bigr).
+\]
+The last estimate follows by expanding, using $1\le Z\le n$,
+$A\le V$ and $n<V\le n^{3/2}$. Summing over $I$ proves $(*)$.
+
+The local density $D_{1,i}$ equals $(Q_i^2-Q_i+1)/Q_i^3$ for
+$v_i\ne0$ and $(Q_i^2-Q_i)/Q_i^3$ for $v_i=0$. Consequently
+$D_1=\prod_iD_{1,i}\gg1/V$, using
+$\prod_{d\ge2}(1-1/(2^d-1))>0$. For an odd prime $p\mid n$,
+$D_p=D_1$ if $p\nmid V$. Otherwise $H_p$ changes only one
+coordinate, whose subgroup has size $Q_i/p$. Two local entries
+determine the third, giving density at most $p/Q_i$. Since
+$Q_iD_{1,i}\ge1-1/Q_i\ge2/3$, we have $D_p\le(3p/2)D_1$ in
+both cases. The union bound removes all triples with exponent gcd
+greater than one. Their principal terms cost at most
+\[
+  \frac{n^3}{8}D_1\frac32\sum_{p\ge3}p^{-2}
+             +O\bigl(D_1 n^2\log(2n)\bigr).
+\]
+Here the sum is over primes and is less than
+$\sum_{k\ge3}1/(k(k-1))=1/2$. A positive fraction of the unrestricted
+principal term therefore remains. There are $O(\log n)$ sieve terms,
+and $m=O(\sqrt{\log V})$ since the $d_i$ are distinct. Their total
+error is $n^{3/2+o(1)}=o(n^3/V)$.
+
+Repeated taps cost $O(n)$ since $\alpha$ has order $V>n$.
+For each possible nontrivial collision of pair sums, an integer
+linear equation in the taps has coefficients of absolute value
+at most two. If it fixes one tap, another determines the third
+through the field tuple, costing $O(n)$ solutions. Otherwise pin
+a tap $u$ and parametrize the remaining two along their integer
+line, with slopes of absolute value at most two and at least one
+nonzero. The parameter $t$ ranges over at most $n$ consecutive
+integers. In coordinate $i$ its field equation is a Laurent
+polynomial in $\alpha_i^t$ of span at most four. It can vanish
+identically only when the two nonzero slopes agree, their
+coefficients cancel, and $\alpha_i^u=v_i$.
+For any set $E$ of identically vanishing coordinates put
+$H=\prod_{i\in E}Q_i$. There are at most $1+n/H$ possible pinned
+values. At the other coordinates the nonzero polynomial has at
+most four roots, so there are at most $4^m(1+nH/V)$ parameters.
+Their product is $O(4^m n)$ since $H\le V$ and $n<V$. Summing over
+$E$ and the finitely many possible collisions costs $O(8^m n)$.
+The parity pattern gives squarefreeness, and unordered taps cost a
+factor of at most six.
+\end{proof}
+
+\paragraph{Fixed prescribed factors in every sufficiently large degree.}
+Fix primitive binary polynomials of pairwise coprime degrees
+$d_1,\ldots,d_m\ge2$ and let $V_0=\prod_i(2^{d_i}-1)$.
+For each fixed $1\le s<3/2$ and all sufficiently large $n$,
+choose the least $e\equiv1\pmod{\prod_i d_i}$ with
+$V_0(2^e-1)>n^s$. Then $e$ is coprime to every $d_i$ and
+$V_0(2^e-1)\asymp_{d_1,\ldots,d_m}n^s$.
+The theorem gives $\gg_{d_1,\ldots,d_m,s}n^{3-s}$ qualifying
+pentanomials divisible by every fixed input and by any one prescribed
+primitive polynomial of degree $e$. In particular, at $s=1$ the
+additional factor has root order comparable to $n$.
+
+\paragraph{Finite examples.}
+The entries give the minimum and maximum counts of qualifying supports
+over all choices of one primitive minimal polynomial in each indicated
+degree. The counts use the squarefreeness parity pattern in the proof.
+At $n=315$, two of the three target coordinates vanish.
+\[
+\begin{array}{c|rrr|rrr}
+(d_i)&\multicolumn{3}{c|}{n}&\multicolumn{3}{c}{\min\text{--}\max}\\\hline
+(3,4)&35&45&62&3\text{--}8&7\text{--}12&74\text{--}79\\
+(4,5)&93&120&155&22\text{--}32&169\text{--}182&131\text{--}141\\
+(3,4,5)&256&315&434&214\text{--}253&121\text{--}161&1152\text{--}1201
+\end{array}
+\]
+
+At degree $1229$, each of the $216$ prescriptions in degrees
+$(3,5,7)$ occurs on between $1033$ and $1272$ such supports. Each of
+the $288$ prescriptions in degrees $(7,8)$ occurs on between $1068$
+and $1272$. In particular the primitive product pentanomials
+$X^7+X^3+X^2+X+1$ and $X^8+X^5+X^3+X^2+1$ from
+\nolinkurl{data/product-witnesses-5-1206.csv} divide exactly $1170$
+of these degree-$1229$ polynomials simultaneously.
+One is $X^{1229}+X^{107}+X^{35}+X^3+1$. The quotient-ring period
+of each of the $1170$ multiples is divisible by $127\cdot255=32385$.
+
+At degree $1229$, the squarefree pentanomial
+$X^{1229}+X^{793}+X^{56}+X^{26}+1$ has fourteen primitive factors,
+with degrees
+\[
+            2,3,5,5,7,11,13,16,17,17,19,71,361,636 .
+\]
+Its only further factor has degree $46$ and root order $(2^{46}-1)/3$.
+The squarefree pentanomial $X^{1229}+X^{610}+X^{535}+X^{25}+1$
+has twelve factors, all primitive, of degrees
+\[
+                  2,3,5,7,11,13,17,19,26,136,271,719 .
+\]
+Both supports have exponent gcd one and fifteen distinct unordered pair
+sums. Both include primitive factors in all eight prime degrees through
+$19$. Their exact quotient-ring periods have $1178$ and $1196$ bits,
+respectively. The factor masks, individual orders and integer
+factorizations are in \nolinkurl{data/degree-1229-joint-primitive-factors.json}.
+The finite counts, field orders and product identities are checked by
+\nolinkurl{scripts/check_joint_prescribed_factors.py}.

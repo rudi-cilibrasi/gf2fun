@@ -1,0 +1,106 @@
+{
+  "projected_words_by_weight": [
+    1,
+    1228,
+    1004504,
+    615760952
+  ],
+  "interval_limit": 9671406556917033397649408,
+  "two_term_entries": 3020883,
+  "distinct_two_term_residues": 3015967,
+  "hash_collision": {
+    "key": 4234331766011612438,
+    "g": [
+      1,
+      150,
+      693,
+      910
+    ],
+    "seroussi": [
+      1,
+      65,
+      -383,
+      -522
+    ]
+  },
+  "ordered_pairs": [
+    {
+      "sparse_base": "g",
+      "integer_base": "product",
+      "projected_minimum": 83176836971759965287,
+      "signed_one_based_positions": [
+        184,
+        546,
+        -580,
+        -1038
+      ],
+      "interval_pairs": 4864850,
+      "field_checks": 807700
+    },
+    {
+      "sparse_base": "g",
+      "integer_base": "seroussi",
+      "projected_minimum": 9266190368582103903,
+      "signed_one_based_positions": [
+        -32,
+        153,
+        552,
+        -818
+      ],
+      "interval_pairs": 4848114,
+      "field_checks": 806663
+    },
+    {
+      "sparse_base": "product",
+      "integer_base": "g",
+      "projected_minimum": 10772407075642314199,
+      "signed_one_based_positions": [
+        151,
+        -905,
+        162,
+        519
+      ],
+      "interval_pairs": 4858645,
+      "field_checks": 807637
+    },
+    {
+      "sparse_base": "product",
+      "integer_base": "seroussi",
+      "projected_minimum": 11623379572623022361,
+      "signed_one_based_positions": [
+        3,
+        -22,
+        -521,
+        -945
+      ],
+      "interval_pairs": 4876891,
+      "field_checks": 807384
+    },
+    {
+      "sparse_base": "seroussi",
+      "integer_base": "g",
+      "projected_minimum": 5496837563353214069,
+      "signed_one_based_positions": [
+        -421,
+        -1191,
+        -102,
+        1153
+      ],
+      "interval_pairs": 4859104,
+      "field_checks": 808666
+    },
+    {
+      "sparse_base": "seroussi",
+      "integer_base": "product",
+      "projected_minimum": 26495988223115029821,
+      "signed_one_based_positions": [
+        -1007,
+        -1062,
+        -623,
+        -772
+      ],
+      "interval_pairs": 4869675,
+      "field_checks": 809428
+    }
+  ]
+}

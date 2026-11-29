@@ -1,0 +1,129 @@
+\clearpage
+\section{Multiplicative cosets of the degree-1229 pentanomial roots}
+\label{sec:1229-projection-classes}
+Let $F=\mathbb F_{2^{1229}}$, $G=2^{1229}-1=KC$, with $K$ the
+product of the four known prime divisors. Let $S\subset F^\times$
+be the set of all roots of all irreducible binary pentanomials of
+degree 1229. There are $639166$ such polynomials and $|S|=785535014$.
+
+\begin{theorem}
+Each multiplicative coset of $\mu_K$ contains at most one member of $S$.
+In particular, for every $r\in S$ and every nonidentity
+$\zeta\in\mu_K$, the minimal polynomial of $\zeta r$ over
+$\mathbb F_2$ has degree 1229 and at least seven terms.
+The set $\mu_K S$ has exactly $785535014K>2^{316}$ elements.
+\end{theorem}
+\begin{proof}
+For each irreducible pentanomial $f$ in the support census let
+$r=X\bmod f$. Compute the minimal polynomial of $r^K$. Its
+roots are exactly the orbit under squaring, so the unordered pair
+of this polynomial and its reciprocal determines the orbit
+of $r^K$ under squaring and inversion in $F^\times$. Encode the
+pair by the smaller binary coefficient mask. The 319583 reciprocal
+pairs give 319583 different masks, all of degree 1229.
+Each resulting orbit has size $2\cdot1229$ because inversion cannot occur
+as a nonidentity power of an odd-order Frobenius on one full orbit,
+and a nontrivial element of this odd-order group is distinct from its
+inverse. Thus $r\mapsto r^K$ is injective on $S$. Its fibers on
+$F^\times$ are exactly the cosets of $\mu_K$. This proves the
+cardinality claim. The product $\zeta r$ is different from $1$,
+since $r^K\ne1$, and therefore has degree 1229. Its minimal
+polynomial has odd weight, every trinomial in this degree is reducible,
+and the coset conclusion excludes weight five.
+\end{proof}
+
+Write $p=36871$, $q=46703$ and $D=pq=1721986313$.
+For comparison, applying the same orbit computation to $r^{G/D}$
+gives 256521 distinct masks for all 319583 pairs. The exact
+multiplicity distribution is
+\[
+\begin{array}{c|rrrrrrr}
+\text{pairs per mask}&1&2&3&4&5&6&8\\
+\hline
+\text{masks}&202340&46265&7050&777&81&7&1.
+\end{array}
+\]
+The two separate projections $r^{G/p}$ and $r^{G/q}$
+occupy all 15 and 19 nonidentity signed Frobenius orbits,
+respectively, as well as the identity.
+
+\begin{theorem}
+Let $f=X^{1229}+X^{15}+X^6+X^2+1$, and let $S_0$ consist of the
+roots of pentanomials passing all four known prime tests. For every
+$z\in\mu_D$ the equation
+\[
+                (ab)^{G/D}=z,\qquad f(a)=0,\quad b\in S_0
+\]
+has between $450$ and $3687$ ordered solutions. Both endpoints occur.
+The number of distinct first coordinates ranges from $364$ to $1229$,
+again with both endpoints attained.
+\end{theorem}
+\begin{proof}
+Use the certified generator $g$ of Theorem~\ref{thm:1229-q1024-primitive}
+and write elements of $\mu_D$ in additive coordinates
+$(a,b)$ for $(g^{G/p})^a(g^{G/q})^b$.
+Squaring and inversion give simultaneous doubling and negation.
+In each of the 15 nonzero signed doubling orbits modulo $p$, fix
+the smallest representative $a$. The $q$ possible second coordinates
+for each such $a$, together with the 20 orbits on $a=0$, give all
+700565 signed classes.
+Computing their minimal polynomials up to reciprocation identifies
+the class for each support. The 319572 surviving pairs occupy
+256511 classes, all of order $D$. Each such pair supplies exactly
+one root above each of the $2458$ projections in its class.
+
+Let $m(v)$ be the number of surviving pairs in the class of $v$,
+with zero for an unoccupied class. The class of $f$ has representative
+$u=(95,44274)$. For each target representative $v$ and each sign,
+compute the sums
+\[
+ \sum_{j=0}^{1228}m(v\mp 2^j u),\qquad
+ \sum_{j=0}^{1228}\mathbf 1_{m(v\mp 2^j u)>0}.
+\]
+The first sums count choices for both roots, the second distinct
+conjugates of the first root. The two signs cover all targets for
+either orientation of the fixed polynomial, since $m(-v)=m(v)$.
+The extrema are $450,3687$ and $364,1229$. The census and the
+complete finite-group count replay with
+\nolinkurl{scripts/check_1229_projection_classes.py} and
+\texttt{--atlas}. Certifying the $C$-component of a single sparse root remains open.
+\end{proof}
+
+\paragraph{Sparse signed powers and their inverses.}
+Let $E$ consist of the 1000827 signed rotation classes of exponents
+with at most three cyclically nonadjacent signed binary digits,
+as in Section~\ref{sec:1229-sparse-exponents}. Every representative
+is a unit modulo $C$. Exactly seven classes occur in both $E$ and
+$E^{-1}$ modulo $C$, with classes taken up to sign and multiplication
+by a power of two. Besides $1$, the three unordered pairs are
+\[
+\begin{array}{c|c|c}
+e & f & ef\pmod G\\ \hline
+1-2^{410}&1+2^{409}+2^{819}&-2^{409}\\
+1-2^{614}&1+2^{614}&2^{1228}\\
+1-4-2^{616}&1-4+2^{616}&1 .
+\end{array}
+\]
+Indeed, set $h_e=e^{2458}\bmod C$. A match requires
+$h_f=h_e^{-1}\bmod C$. The 1000827 $h_e$ are distinct.
+Looking up their inverses and testing $ef$ against the 2458
+signed powers of two modulo $C$ gives precisely the displayed
+pairs and the singleton. Direct multiplication shows that every
+identity also holds modulo $G$. This part replays with
+\nolinkurl{scripts/check_1229_sparse_exponents.py} and
+\texttt{--inverse-pairs}.
+
+For each $e\in E$ compute over the certified generator field the two
+minimal polynomials of $(g^K)^e$ and $(g^K)^{1/e\bmod C}$, taking
+each up to reciprocation. Neither column contains any of the 319583
+masks obtained from $S$ under $r\mapsto r^K$. The two columns
+have the seven common classes just classified. In particular the
+$2(1000827)-7$ classes consist of $4920048326$ distinct elements of
+$\mu_C$. None of their $4920048326K$ preimages under $x\mapsto x^K$
+has a five-term minimal polynomial. This field calculation replays
+with \nolinkurl{scripts/check_1229_projection_classes.py} and
+\texttt{--powers 3}. For the full-group powers $g^{1/e\bmod G}$
+over the 1000771 unit classes the exact minimum weight is 535,
+attained at $e=1-2^{256}+2^{692}$. The minimum and the example
+replay with \nolinkurl{scripts/check_1229_sparse_exponents.py},
+\texttt{--example --inverse} and its optional backend.

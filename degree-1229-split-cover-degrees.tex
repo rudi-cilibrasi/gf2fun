@@ -1,0 +1,145 @@
+\clearpage
+\section{Which split rational covers can reach the octic in the primitive coordinate?}
+\label{sec:1229-split-cover-degrees}
+Let $q=s^2$ with $s=16,32,64$, let $k=\mathbb F_{q^2}$ and let
+$\sigma$ denote the $q$-power automorphism of $k$. Suppose that
+$f\in k(W)$ is nonconstant of separable degree $d$ and that every
+geometric preimage of each finite $\mathbb F_q$ value belongs to
+$\mathbb P^1(k)$. For $d\le s/2+1$, the reduced correspondence
+\[
+                    f(U)=f^{(\sigma)}(V)
+\]
+is a union of $d$ graphs $V=M(U)$ over $k$, each with
+$M^{(\sigma)}M=1$ in $\mathrm{PGL}_2(k)$. In particular, substituting
+the Frobenius model into its bihomogeneous equation gives a product
+of ordinary projective-pencil equations, with the inseparable
+multiplicity if present. The possible separable degrees in this
+range are exactly the powers of two and the odd divisors of $q-1$
+or $q+1$.
+
+\begin{proof}
+A purely inseparable power on the target preserves the splitting
+condition and only repeats the factors. Assume $f$ is separable.
+Use the twisted Frobenius $(U,V)\mapsto(V^q,U^q)$ as in
+Section~\ref{sec:1229-q256-dyadic}. The $q$ finite fibres, after
+omitting all ramified preimages with multiplicity, give at least
+$q d-4(d-1)$ smooth rational points. Each lies on a fixed geometric
+component. The two projection degrees on any component are equal,
+since the compositions to the common target have the same degree.
+The sum of those bidegrees $(h,h)$ over all geometric components
+has $\sum h=d$. If $c$ components are fixed, Hasse--Weil on their
+normalizations gives
+\[
+          q d-4(d-1)\le c(q+1)+2s(d-c)^2 .
+\]
+For the three stated values of $s$ this excludes every $1\le c<d$,
+except $d=s/2+1$ and $c=1$. At that endpoint a sole fixed component
+of bidegree at most $(d-1,d-1)$ fails the bound already at genus
+$(d-2)^2$. Otherwise the curve is geometrically irreducible of
+arithmetic genus $g_0=(d-1)^2$. The same lower bound on its
+normalization forces genus at least $g_0-1$. For both possible genera,
+$(s-1)^2/4<g<(q-s)/2$, so Lauter's
+\href{https://arxiv.org/pdf/math/0104247}{Corollary~2} gives at
+most $q-2+2sg$ points. At $g=g_0-1$ this is below $qd-4(d-1)$.
+At $g=g_0$ the curve is smooth and ramification over any finite
+rational value would make the corresponding point singular on both
+local coordinates of the fibre product. Hence the $qd$ finite-fibre
+points are distinct, exceeding Lauter's bound. The integer comparisons
+are checked in \nolinkurl{scripts/check_1229_split_cover_degrees.py}.
+
+Thus $c=d$ and every component is the graph of a projectivity. Each
+graph is defined over $k$ by the square of the twisted Frobenius, and
+its invariance under that Frobenius gives $M^{(\sigma)}M=1$.
+Choose one $M_0$. The $d$ projectivities $M_0^{-1}M$ form the
+deck group of $f$. On this group the automorphism
+$g\mapsto M_0^{-1}g^{(\sigma)}M_0$ equals inversion. Therefore
+the group is abelian. If it contains an involution, conjugate that
+element to $W\mapsto W+1$ over the algebraic closure. Its
+centralizer consists of translations, so the group order is a power
+of two. Otherwise all nonidentity elements have odd order.
+Simultaneously diagonalizing the projectivities gives a cyclic group:
+the centralizer of an odd-order nonidentity element preserves its
+two eigenlines individually. For a generator with eigenvalue ratio
+$\lambda$ of order $d$, conjugacy of its $\sigma$-image to its inverse
+implies $\lambda^q\in\{\lambda,\lambda^{-1}\}$. Hence $d\mid q-1$
+or $d\mid q+1$.
+
+All listed degrees occur. For $d\mid q+1$, $W^d$ has all preimages
+of $\mathbb F_q$ in $k$. For $d\mid q-1$ take $a\in k\setminus
+\mathbb F_q$ and $M(W)=(W+a)/(W+a^q)$. The image under $M$ of the
+rational projective line is the group of order $q+1$. The $d$-power
+map permutes this group, and all $d$th roots of unity lie in $k$.
+Therefore $M^{-1}(M(W)^d)$ has the required splitting. For a power
+of two $d\le q$, take $V\subset\mathbb F_q$ an additive subgroup of
+size $d$ and $L(W)=\prod_{v\in V}(W+v)$. This is additive. If
+$L(w)\in\mathbb F_q$, then $w^q+w\in V$ and $w^{q^2}=w$.
+\end{proof}
+
+\paragraph{The actual degree-eight input.}
+For the primitive $q=1024$ coordinate, $R=(T^5+T^2+1)/(T^3+T)$.
+The possible separable degrees through $17$ are
+$1,2,3,4,5,8,11,16$. None of their split covers has a compact
+numerator through the octic $P=\mathtt{15f}$ from the descent of
+the pentanomial with taps $(136,683,819)$.
+Indeed any cocycle graph has an equation
+\[
+                a U V+bU+b^q V+c=0,\qquad
+                a,c\in\mathbb F_q,\quad b\in k .
+\]
+To see the coefficient normalization, interchange the two coordinates
+and apply coefficient conjugation. The resulting equation is a scalar
+multiple of the first, with scalar of norm one, which can be absorbed
+by rescaling the equation. At $z=T\bmod P$ insert $U=R(z),V=z$.
+Choose $\omega=\mathtt{84}$ in the polynomial basis, so
+$\omega^4+\omega=1$ and $\omega\in\mathbb F_{16}$. The possible
+coefficient directions give the four elements
+\[
+               1,\quad z R(z),\quad z+R(z),\quad
+                     \omega R(z)+\omega^4 z .
+\]
+Their Moore determinant over $\mathbb F_4$, taking powers $1,4,16,64$,
+is $\mathtt{1a}$. Independence persists over $\mathbb F_{1024}$ by
+linear disjointness over $\mathbb F_4$. Of the thirty binary
+irreducible octics, 23 have full rank in the same computation.
+The seven remaining ones have rank three.
+
+\paragraph{Projective transforms of additive covers of arbitrary degree.}
+The graph factorization holds without the degree cutoff whenever
+$f$ is obtained from a separable additive polynomial by projective
+changes of coordinates over $k$. Write the additive polynomial as
+$L(W)=\sum_{i=0}^h a_i W^{2^i}$, $a_0a_h\ne0$, and suppose $h>0$.
+A completely split unramified rational fibre puts $\ker L$ in $k$.
+Thus $L(k)$ is a proper additive subspace of $k$.
+The branch value of $f$ must be in $\mathbb P^1(\mathbb F_q)$.
+Otherwise the inverse of the target change sends that rational line
+to an affine norm circle, all but at most one of whose points belong
+to $L(k)$. A nonzero binary linear functional vanishing on $L(k)$
+would be constant at $q$ consecutive points of this circle in cyclic
+order. The consecutive differences contain a binary basis of $k$,
+by the norm-circle argument in Section~\ref{sec:1229-q256-dyadic}:
+a generator of order $q+1$ has binary degree
+$[k:\mathbb F_2]$. This is impossible.
+
+Send the rational branch to infinity over $\mathbb F_q$ and absorb
+the affine target scale into $L$. The resulting finite image
+$L(k)+c$ contains at least $q-1$ points of $\mathbb F_q$, hence all
+of $\mathbb F_q$. A rational input translation absorbs $c$. Write
+$n=\log_2 q$. We have $h\le n$ from $\mathbb F_q\subseteq L(k)$.
+For the absolute trace pairing of $k$, the adjoint kernel of $L$ is
+contained in $\mathbb F_q^\perp=\mathbb F_q$ and has dimension $h$.
+Raising the adjoint to $2^h$ gives on $k$ the polynomial
+\[
+             A(Y)=\sum_{i=0}^h a_i^{2^{h-i}}Y^{2^{h-i}}.
+\]
+All $2^h$ roots of $A$ lie in $\mathbb F_q$. Its monic associate
+therefore has coefficients in $\mathbb F_q$, giving
+$a_i/a_0^{2^i}\in\mathbb F_q$ for every $i$. Thus
+$L(W)=L_0(a_0W)$ with $L_0$ defined over $\mathbb F_q$.
+If $v\in\ker L_0$, choose $w$ with $w^q+w=v$.
+Then $L_0(w)\in\mathbb F_q$ puts $w$ in $k$, since each such value
+has a rational preimage and the entire kernel is rational over $k$.
+It follows that $v\in\mathbb F_q$. In the normalized coordinates the
+graphs of the correspondence are exactly
+$a_0 U+a_0^q V=v$ for $v\in\ker L_0$. Undoing the input change
+preserves their cocycle property. In particular, split covers of this
+form cannot reach $\mathtt{15f}$ at any degree.

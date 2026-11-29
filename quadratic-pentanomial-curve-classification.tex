@@ -1,0 +1,372 @@
+\section{Rational quadratic five-term curves and 33 degree-1229 pairs}
+\label{sec:quadratic-pentanomial-curve-classification}
+
+Consider the Laurent curves over $\mathbb F_2$
+\[
+    Y^2+(1+T^d)Y+T^s+T^t=0,\qquad d>0,\quad s<t.
+    \tag{\ref{sec:quadratic-pentanomial-curve-classification}.1}
+\]
+A monomial substitution $Y=r^u$, $T=r^v$ converts this equation to a
+five-term polynomial in $r$ whenever its five exponents are distinct.
+The following classification applies in arbitrary degree and permits
+unbounded positive and negative exponents. Genus refers to the smooth
+projective model of a geometrically connected curve.
+
+\begin{theorem}
+First divide $d,s,t$ by their common power of two. Up to replacing
+$(s,t)$ by $(2d-t,2d-s)$, the complete list of genus-zero cases is:
+\[
+\begin{array}{c|c|l}
+\text{parity of }s,t&d&(s,t)\\ \hline
+\text{opposite}&1&(-10,-5),\,(-8,-3),\,(-4,1),\,(-2,-1),\,(0,1)\\
+&3&(-12,1),\,(-12,5),\,(0,1),\,(0,5)\\[1mm]
+\text{same}&\text{any}&(-2^j,\,2d-2^j),\quad j\ge0\\
+&1&(-2,2),\,(-2,6)\\
+&2&(-1,1)\\
+&3&(-1,1),\,(-4,14)
+\end{array}
+\]
+In the unbounded row retain reduced triples, so $d$ is odd if $j>0$.
+\end{theorem}
+
+\begin{proof}
+Put $B=1+T^d$, $A=T^s+T^t$ and $H=A/B^2$. With $Z=Y/B$ the equation
+is $Z^2+Z=H$. Adding $L^2+L$ to $H$ preserves the cover. In particular
+$H$ and $H^2$ yield the same cover, giving the power-of-two reduction.
+Replacing $T$ by $1/T$ and $Y$ by $Y/T^d$ gives the stated inversion.
+After reduction, each pole has odd order $m$. The
+\href{https://slmath-production-assets.sfo3.digitaloceanspaces.com/system/paperclip/documents/data/000/020/172/original/2014.02.10.0915.Pries.pdf}{Artin--Schreier genus formula}
+gives $2g-2=-4+\sum(m+1)$ over the algebraic closure. Genus zero
+therefore requires exactly one simple pole. With no poles the cover is
+geometrically disconnected.
+
+\paragraph{Opposite parity.}
+Write $e$ for the even exponent and $o$ for the odd one. If
+$d=2^h m$ with $m$ odd and $h>0$, the pole at $1$ has odd order
+$2^{h+1}-1\ge3$, since $A$ vanishes simply there. Thus $d$ is odd.
+At $\alpha^d=1$ the denominator $B$ has a simple zero and
+$B'(\alpha)=\alpha^{-1}$. Remove the term of order two by an Artin--Schreier
+square. The remaining residue, divided by $\alpha$, from an exponent
+$i$ is
+\[
+       (i\bmod2)\alpha^i+\alpha^{\,i/2},
+\]
+where division by two in the exponent is modulo $d$. In particular
+the two exponents give a pole at $1$. To have no other finite nonzero
+pole, their residue polynomial modulo $T^d-1$ must equal
+$1+T+\cdots+T^{d-1}$, by evaluating at all $d$ distinct roots.
+The residue has at most three monomials. Hence $d=1$ or $3$.
+
+At infinity the polar monomials of $T^i/B^2$ have positive exponents
+$i-2d,i-4d,\ldots$. At zero their negative exponents are
+$i,i+2d,\ldots<0$. Replace each by its signed odd part and cancel
+equal terms in pairs. These operations give the reduced polar parts;
+in particular, the two positive lists and the two negative lists must
+cancel separately.
+
+There is a uniform bound on the exponents in this last test. Write
+$e=2d+2h$. When $h>0$, the positive contributions of the even term
+are the odd parts, with parity, of the integers $x$ in $[1,h]$
+congruent to $h$ modulo $d$. The positive contributions of the odd
+term form a single uninterrupted residue class modulo $2d$, beginning
+with its least positive member. If $h\ge8d$, choose odd
+$m_1\in(h/2,h]$ congruent to $h$ modulo $d$. Its contribution forces
+that class up to $m_1$. Then choose odd $m_2\in(h/4,h/2]$ with
+$2m_2\equiv h\pmod d$. Only $m_2$ and $2m_2$ can contribute to its
+odd part. When $m_2\equiv h$, both contribute and cancel, leaving a
+gap in the required class. Otherwise $2m_2$ contributes outside that
+class. Both intervals have length at least $2d$. Thus $e<18d$.
+Every surviving odd part is at most $\max(0,h)$, giving $o<10d$.
+Inverting at zero gives $e>-16d$ and $o>-8d$. The finite test over
+these intervals yields the nine mixed rows in the table.
+
+\paragraph{Equal parity with odd $d$.}
+There is no reduced pole at $1$. Any other nonzero finite pole
+occurs with at least one distinct Frobenius conjugate, so all
+nonzero finite poles must disappear. For even $s,t$ the residue
+formula gives $s\equiv t\pmod d$. For odd $s,t$ it says that
+$\alpha^s+\alpha^t$ equals its square at every $\alpha^d=1$.
+Thus either $s\equiv t\pmod d$, or doubling interchanges their
+two distinct residues. In the latter case $3\mid d$ and the
+residues are $d/3,2d/3$. Their odd polar progressions at zero and
+infinity have disjoint supports. A single reduced simple pole
+requires an exponent $-1$ or $2d+1$, with the other in $[0,2d]$.
+Since $d/3$ divides both, $d=3$. The pairs are $(-1,1)$ and its
+inverse $(5,7)$.
+
+In the congruent case, write $t=s+2dh$ with $h\ge1$. The quotient
+$H$ is the Laurent sum of $T^{s+2dj}$, $0\le j<h$. If $s$ is
+odd, its exponents are already reduced. There must be just one
+term, of exponent $1$ or $-1$. If $s=2k$, replace the square by the
+Laurent sum on the progression $k,k+d,\ldots,k+(h-1)d$.
+For $h=1$ the signed odd part has absolute value one exactly when
+$k=\pm2^a$. Together these give the unbounded row.
+
+For $h\ge2$ let $M$ be the maximum absolute exponent of that
+progression. If $M>2d$, one of the two entries nearest an endpoint
+of absolute value $M$ is odd, has absolute value above $M/2$ and
+exceeds one. No doubling multiple can cancel it. Thus $M\le2d$
+and $h\le5$. To leave one nonzero term after odd-part cancellation,
+the number of nonzero exponents must be odd. For $h=2$ or $4$ this
+requires a zero, hence $d=1$ since each odd part is divisible by $d$.
+Checking $[-2,2]$ gives starts $k=-1,0$ for $h=2$ and $k=-2,-1$
+for $h=4$. For $h=5$ the progression fills $[-2d,2d]$, including
+zero, which violates the parity requirement. For $h=3$ there is no
+zero. Two exponents of the same sign must have the same odd part and
+the third must be a signed power of two. Reverse signs to make the
+pair positive, say $a,2^j a$ with $j\ge1$. If these are endpoints,
+$(2^j-1)a=2d$, so their midpoint is an odd multiple of $1+2^j$ and
+cannot be a power of two. For adjacent entries, $a$ is odd and
+$d=(2^j-1)a$. A following third entry $(2^{j+1}-1)a$ is impossible.
+A preceding entry $(2-2^j)a$ has the required nonzero magnitude only
+for $a=1,j=2$. This gives $d=3,k=-2$ and its reversal $k=-4$.
+
+\paragraph{Equal parity with even $d$.}
+After the power-of-two reduction both exponents are odd.
+Write $d=2^h m$, $m$ odd, $h\ge1$. If $m\nmid t-s$, at some
+$\alpha^m=1$ the numerator is nonzero and the pole order is
+$2^{h+1}$. Locally $H=T^s$ times a square, so the next odd polar
+term, of order $2^{h+1}-1$, has a nonzero coefficient. Reducing an
+even pole of order $k\ge4$ cannot remove its term of order $k-1$.
+If $2d\mid t-s$, the Laurent sum above with odd $s$ again gives
+the unbounded row. Otherwise take $m\mid t-s$ and
+$a=\operatorname{ord}_2(t-s)\le h$. At each $\alpha^m=1$ the
+remaining pole order is $k=2^{h+1}-2^a$. The same next-term
+argument leaves only $k=2$, that is, $h=a=1$.
+
+Here $d=2m$ and $t-s=2mb$ with $b$ odd. Rewriting $H$ over
+$(1+T^m)^2$ gives numerator $\sum_{j=0}^{b-1}T^{s+2mj}$.
+Its value at $\alpha^m=1$ is $\alpha^s$ and its derivative there is
+$\alpha^{s-1}$. The reduced simple residue vanishes precisely when
+$\alpha^s=1$. The pole at $1$ disappears, so all finite nonzero
+poles must disappear and $m\mid s$. All zero and infinity
+exponents are then multiples of the odd $m$; a reduced simple pole
+forces $m=1$. With $d=2$ the two odd polar progressions are
+disjoint modulo four. This leaves $(-1,1)$ and its inverse $(3,5)$.
+Every listed case has exactly one simple pole by the same tests.
+\end{proof}
+
+\begin{theorem}
+As odd $n$ tends to infinity, the rational curves in the classification
+supply $\Theta(n\log n)$ distinct binary degree-$n$ pentanomial supports
+up to reciprocation. Among them, $\Theta(\varphi(n)\log n)$ have
+exponent gcd one, uniformly over odd $n$. In prime degree every
+support has this property. These counts include reducible polynomials.
+\end{theorem}
+
+\begin{proof}
+For each fixed shape the maximum minus the minimum of
+$2u,u,u+dv,sv,tv$ must equal $n$, with $v>0$. A fixed $v$ gives at
+most $16$ values of $u$ from ordered differences having nonzero
+$u$-coefficient. The other differences can equal $n$ at only two
+values of $v$, and $|u|\le n$. Thus the finitely many individual
+shapes contribute $O(n)$. In the unbounded family put $k=2^j$ and
+use $s=-k$, $t=2d-k$. The two parallel differences are $dv$ and
+$2dv$. Neither equals odd $n$, since $2dv\le n$. For $k=1$,
+summing the $16$ choices over $dv\le n/2$ gives $O(n\log n)$.
+
+For $k\ge2$ the exponents $2u,-kv,(2d-k)v$ are even. The exponent
+$u$ cannot be the minimum: that would require $0\le u\le-kv$.
+Thus $u+dv$ must be the maximum. The minimum is $2u$ or $-kv$.
+For $d<k$, there are at most two choices of $u$ for each $d,v$, and
+$v\le2n/k$, giving $O(n)$ choices at that $k$. For $d\ge k$,
+comparison with the other exponents gives $(d-k)v\le u\le dv$.
+The minimum is $-kv$, so $2dv\le n\le(2d+k)v$. Each
+$v\le n/(2k)$ allows at most $k/2+1$ values of $d$, and then
+$u=n-(d+k)v$. Summing over dyadic $k\le2n$ proves the upper bound.
+
+For the lower bound take every dyadic $64\le k\le n/64$, every odd
+$k/16\le d\le k/8$, and every integer
+$13n/(10k)\le v\le 7n/(5k)$. Set $u=dv-n$. Removing the exponent
+$2u$ gives the strictly increasing support
+\[
+       0,\quad 2n-(k+2d)v,\quad 2n-kv,\quad n-dv,\quad n.
+\]
+The last two interior positions recover $kv$ and $dv$.
+Since $d$ is odd, the difference between their $2$-adic valuations
+recovers $\log_2 k$, then $v$ and $d$ follow. Thus all the supports
+are distinct; reciprocating can identify at most two. The intervals
+give $\gg k$ choices of $d$ and $\gg n/k$ of $v$ per $k$, proving
+the lower bound.
+
+For the gcd-one count in the unbounded family, the width equation
+is $n=au+bv$ with $a\in\{\pm1,\pm2\}$. Since $n$ is odd, any
+prime common to $v$ and $n$ would divide $u$ and every translated
+exponent. Thus $(v,n)=1$ is necessary. For each fixed $v$ the
+$k=1$ case gives $O(n/v)$ choices. In either range of $d$ the
+$k\ge2$ count gives $O(k)$ choices per dyadic $k\le2n/v$.
+Altogether there are $O(n/v)$ choices at $v$.
+For $X=2n$, inclusion--exclusion in the harmonic sum gives
+\[
+\sum_{\substack{v\le X\\(v,n)=1}}\frac1v
+=\frac{\varphi(n)}n\left(\log X+\gamma+
+\sum_{p\mid n}\frac{\log p}{p-1}\right)
+ +O(2^{\omega(n)}/X).
+\]
+Here $\omega(n)$ counts distinct prime divisors and the prime sum
+is at most $\log n$. The $O(n)$ supports from the finite shapes
+are absorbed since $n/\varphi(n)\le\omega(n)+1\ll\log n$, by
+bounding the $i$th distinct prime below by $i+1$.
+
+For the lower bound use only $k\le\sqrt n$ in the displayed
+construction. Its exponent gcd is exactly $(v,n)$ since $d$ is odd
+and $k$ a power of two. The number of eligible $v$ in the interval is
+\[
+        \frac{n}{10k}\frac{\varphi(n)}n+O(2^{\omega(n)}).
+\]
+The interval has length at least $\sqrt n/10$. The main term
+dominates uniformly since $2^{\omega(n)}=n^{o(1)}$ (the distinct
+prime factors have product at least $(\omega(n)+1)!$).
+Each of the $\gg\log n$ dyadic choices thus gives
+$\gg\varphi(n)$ distinct gcd-one supports. In prime degree any
+common divisor would divide $n$ and a positive exponent smaller
+than $n$.
+\end{proof}
+
+\begin{corollary}
+For each fixed $B\ge1$, in every sufficiently large odd degree $n$,
+$\Theta_B(\varphi(n)\log n)$ of these distinct reciprocal supports
+are squarefree, have exponent gcd one, and have no irreducible factor
+of degree at most $B$.
+For fixed $0<c<\sqrt2$, at least $n^{1-c^2/2-o(1)}$ such supports
+have no irreducible factor of degree at most
+$\lfloor c\sqrt{\log_2 n}\rfloor$.
+\end{corollary}
+
+\begin{proof}
+Every support in the lower construction is squarefree. Its polynomial is
+\[
+  1+X^{n-dv}(1+X^{dv})+X^{2n-(k+2d)v}(1+X^{dv})^2 .
+\]
+For odd $v$ its derivative is $X^{n-1}$. For even $v$ its derivative
+is $X^{n-dv-1}(1+X^{dv})$, and the polynomial equals one at every
+root of $1+X^{dv}$. The constant coefficient is one in both cases.
+
+Set $L=\operatorname{lcm}_{1\le i\le B}(2^i-1)$. Restrict $d$ in the
+lower construction to odd multiples of $L$. At any nonzero root of
+degree at most $B$, the value $T=X^v$ satisfies $T^d=1$. Then the
+Laurent equation $Y^2+(1+T^d)Y+T^{-k}(1+T^{2d})$ evaluates to
+$Y^2\ne0$. The normalized support has constant coefficient one.
+For fixed $B$ and $64L\le k\le\sqrt n$ there are $\gg k/L$
+choices of $d$ per dyadic $k$, proving the first assertion.
+For the second take $B=\lfloor c\sqrt{\log_2 n}\rfloor$ and set
+$\beta=c^2/2$. Then $L\le 2^{B(B+1)/2}=n^{\beta+o(1)}$.
+Choose one dyadic $k$ between $n^{(1+\beta)/2}$ and twice that
+value. The $v$ interval still has length $n^{(1-\beta)/2+o(1)}$,
+so inclusion--exclusion gives $\gg \varphi(n)/k$ coprime choices.
+Multiplication by the $\gg k/L$ choices for $d$ gives the claim.
+\end{proof}
+
+\paragraph{The degree-1229 census.}
+Take $T=r^v$, $Y=r^u$, $v>0$. After removing a common monomial
+the five exponents are obtained by translating
+\[
+                    2u,\ u,\ u+dv,\ sv,\ tv
+\]
+so their minimum is zero. Their span must be $1229$. In particular
+$|u|\le1229$, $\max(d,t-s)v\le1229$, and $|s|,|t|\le2458$.
+Equating a difference of the five exponents to $1229$ enumerates all
+possible substitutions. The two inverse shapes give reciprocal
+supports under $(u,v)\mapsto(dv-u,v)$ and $r\mapsto r^{-1}$.
+A common factor of two in $d,s,t$ can be absorbed into $v$.
+Thus the table suffices for all monomial substitutions.
+The numbers below count supports up to reciprocation.
+\[
+\begin{array}{l|rr}
+ &\text{five distinct terms}&\text{irreducible}\\ \hline
+\text{mixed parity}&2729&5\\
+\text{unbounded family}&9813&28\\
+\text{other equal-parity shapes}&1149&0\\
+\text{union}&12970&33
+\end{array}
+\]
+All $33$ irreducible pairs pass the four known prime-index tests.
+Their full orders remain open. In the unbounded family take the
+representative $s=-2^j$ and let $w$ be the unique $2^j$-th root of
+$Y/(1+T^d)$ in the degree-$1229$ field. Then
+\[
+             w(w+1)=r^{-v},\qquad
+             (1+r^{dv})w^{2^j}=r^u .
+\]
+Every prime divisor of $2^{1229}-1$ is $1$ modulo $2458$, so the
+first product has exactly the order of $r$. For the five mixed pairs,
+the least reciprocal tap triples are
+\[
+ (29,58,400),\ (39,607,616),\ (125,271,604),\
+ (256,461,922),\ (310,609,919).
+\]
+Each mixed shape has an explicit Laurent polynomial $C$ satisfying
+$C^2+(1+T^d)C=A+(1+T^d)^2/(1+T)$. Hence
+$w=(Y+C)/(1+T^d)$ gives $(T+1)w(w+1)=1$ and also recovers $Y$.
+The checker \path{scripts/check_quadratic_pentanomial_curves.py}
+verifies the nine Laurent identities, the support census and every
+parameter in its original sparse field. Its \texttt{--direct} option
+tests irreducibility on all $12970$ supports. All substitutions for
+the irreducibles are in \path{data/degree-1229-quadratic-curve-census.json}.
+The independent local-pole verifier is
+\path{scripts/check_quadratic_laurent_genus.py}.
+
+
+\paragraph{Sparse rational images through height ten.}
+In each of the $34$ parameter presentations above take every nonconstant
+reduced fraction $A(w)/B(w)$ with binary coefficients and
+$\max(\deg A,\deg B)\le10$, up to inversion. There are $1{,}048{,}575$
+per presentation. Exactly $48$ of the $35{,}651{,}550$ tests give
+minimal-polynomial weight at most five. They come from the $16$
+presentations in which $v$ is a power of two. In the $15$ unbounded-family
+presentations the maps are $w^2+w$ and its second and fourth powers.
+In the mixed presentation they are $(w^2+w+1)/(w^2+w)$ and its
+second and fourth powers. In each case the minimal polynomial belongs
+to the original reciprocal pair.
+
+For a degree-$1229$ pentanomial with reciprocal $Q(z)$ the first
+$63$ power sums are the coefficients of $zQ'(z)/Q(z)$ at zero.
+Among the first $63$ nonconstant coefficients of $Q$ there are
+at most three ones. Enumerating their positions gives $13{,}379$
+possible words from the $32$ odd power sums. Both a sparse value and
+its inverse must pass this test. For the minimal polynomial $f$ of
+the parameter and any polynomial $C$, the generating series of the
+traces $\operatorname{Tr}(w^i C(w))$ is
+\[
+ \frac{\operatorname{rev}_{1228}(Cf'\bmod f)}
+      {\operatorname{rev}_{1229}(f)},\qquad
+ \operatorname{rev}_m(P)=z^mP(1/z).
+\]
+Indeed the partial fractions of $(Cf'\bmod f)/f$ at its simple roots
+have residues $C(w^{2^j})$. Applying the series to $C=B^{-e}\bmod f$
+and pairing its initial coefficients against $A^e$ gives the traces
+of $(A(w)/B(w))^e$. After both trace filters, direct minimal-polynomial
+computations on all $5{,}539$ surviving fractions give the stated
+list. Use \texttt{--images} with a build of
+\path{scripts/check_quadratic_curve_images.cpp}.
+
+\paragraph{Three further root logarithms.}
+In the Gauss-period orientation of
+Section~\ref{sec:1229-period-cubic-logarithms}, let $g$ be the certified
+primitive generator and $M=18155210416805005140772877421329$.
+For each root $r$ below, the entry $h$ satisfies
+$r^{(2^{1229}-1)/M}=g^{h(2^{1229}-1)/M}$.
+The taps specify the orientation used for $Y=r^u$ and $T=r^v$.
+\[
+\begin{array}{c|r r|r}
+\text{interior taps}&u&v& h\\ \hline
+(613,622,1190)&-613&3&11986604933284829823764665109624\\
+(625,958,1104)&-146&125&8082043179062260142636807520725\\
+(310,620,919)&310&919&15562685786296605865280083490978
+\end{array}
+\]
+The same coordinates give logarithms of $w$, $w+1$ and
+$Q=w^2+w+1$ in all three presentations. In row order one has
+\[
+ Y=\frac{w^2 P_{12}(w)}{(w+1)^3Q^6},\qquad
+ Y=\frac{w^6 P_4(w)}{(w+1)Q^5},\qquad
+ Y=\frac1{w+1}.
+\]
+Here $P_4(Z)=Z^4+Z^3+Z^2+Z+1$ and
+$P_{12}(Z)=Z^{12}+Z^{11}+Z^{10}+Z^9+Z^8+Z^4+Z^3+Z+1$ are
+irreducible, so the first two equations also determine the projected
+logarithms of their respective evaluations. The field verifier
+\path{scripts/check_1229_quadratic_curve_logarithms.py} checks
+the embedding, eight collision receipts, every projected power and
+these identities using
+\path{data/degree-1229-quadratic-curve-logarithms.json}.

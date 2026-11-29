@@ -1,25 +1,27 @@
-// Exact 943-bit modular Wiedemann solver (Phase 1 Krylov & Phase 3 Evaluation) for degree-1229 DLP!
-// Pure C++20 + AVX2 + OpenMP, ZERO external library dependencies.
-// Uses:
-//   - 15-limb 64-bit Montgomery arithmetic (960 bits > 943-bit C) for exact reductions & muls
-//   - 20-limb 48-bit redundant-radix AVX2 accumulation (5 YMM regs) for blazing-fast +1 SpMV!
-// Modes:
-//   ./wiedemann_943 --selftest          (tests the 943-bit arithmetic)
-//   ./wiedemann_943 --phase1 <rels.bin> <seq.bin> [threads]
-//   ./wiedemann_943 --phase3 <rels.bin> <poly.bin> <sol.bin> [threads]
+// Wiedemann phases 1 and 3 for the degree-1229 binary circle matrix.
+// The default build uses the 943-bit cofactor; add -DGF2_FACTOR_BASE_PRIME_183
+// to use the known 183-bit prime. Both builds use AVX2 and OpenMP.
 // Compile: g++ -O3 -march=native -fopenmp wiedemann_943.cpp -o wiedemann_943
+// Run: --selftest, --phase1 <rels.bin> <seq.bin> [threads], or
+//      --phase3 <rels.bin> <poly.bin> <sol.bin> [threads].
 #include <bits/stdc++.h>
 #include <immintrin.h>
 #include <omp.h>
 using namespace std;
 
-// Exact 943-bit cofactor C = (2^1229 - 1) / (36871 * 46703 * 10543179280661916121033 * 9536289355314392579996071515160583098298616686033085857)
-// Stored in 15 uint64_t limbs (little-endian), passed from Python or parsed from decimal string!
+#ifdef GF2_FACTOR_BASE_PRIME_183
+static const string COFACTOR_DEC = "9536289355314392579996071515160583098298616686033085857";
+static constexpr int modulus_bits = 183;
+#else
 static const string COFACTOR_DEC =
     "53392955842462906502525256206896237530607657681405452248628829538140335056019091833139309039691476989536595672486245741799613486059460767317912672601233477410458189253022780891585730123223883909898404934891596729489833819787859139386557550548823481244976333432522178629028656984007087";
 
-static constexpr int L64 = 15;       // 15 * 64 = 960 > 943
-static constexpr int L48 = 20;       // 20 * 48 = 960 > 943
+static constexpr int modulus_bits = 943;
+#endif
+static constexpr int L64 = (modulus_bits + 63) / 64;
+static constexpr int L48 = (64 * L64) / 48;
+static constexpr int top_bit = (modulus_bits - 1) % 64;
+static_assert(L64 % 3 == 0);
 static constexpr uint64_t MASK48 = (1ULL << 48) - 1;
 
 struct U960 {
@@ -30,7 +32,7 @@ struct alignas(32) R48 {
     uint64_t l[L48];
 };
 
-// Global modulus C and Montgomery constants (R = 2^960)
+// Montgomery radix R = 2^(64*L64).
 U960 MOD_C;
 uint64_t MONT_N0INV; // -C[0]^{-1} mod 2^64
 U960 MONT_R2;        // R^2 mod C
@@ -104,28 +106,8 @@ static inline U960 mont_mul(const U960 &a, const U960 &b) {
     return res;
 }
 
-// Fast exact reduction of a (L64 + 1)-limb value (top limb hi < 2^60) modulo C!
-// Wait: we can reduce ANY (L64 + 1)-limb value (lo[0..14], hi) by:
-//   res = lo_mod_C + hi * (2^960 mod C) mod C!
-// Notice 2^960 mod C is JUST MONT_ONE!!
-// And multiplying hi (a single uint64_t!) by MONT_ONE takes ONLY 15 muls!
-// Wait: hi * MONT_ONE gives a 16-limb number with top limb < hi < 2^60, wait — even better:
-//   Since C has 943 bits (top limb C[14] has 47 bits: 2^46 <= C[14] < 2^47),
-//   2^960 mod C < C has < 943 bits, so hi * (2^960 mod C) has at most 64 + 943 = 1007 bits!
-//   Then its top 64 bits (bits 960..1023) is < 2^47, multiply by MONT_ONE again -> < 990 bits,
-//   or simply do 2 steps of fold-by-2^960 (since 2^960 mod C < 2^943, each fold drops bits by 17 bits!!).
-//   WAIT A SECOND! Check: 1007 - 960 = 47 bits; fold once -> 47 + 943 = 990 bits -> top 30 bits;
-//   fold again -> 30 + 943 = 973 -> top 13 bits; fold again -> 13 + 943 = 956 < 960!!
-//   EVEN BETTER: Fold by 2^944 (16 bits below 960!!), where 2^944 mod C = 2^944 - 2*C (or -C) < C!
-//   Wait: C is 943 bits (bit 942 is 1: 2^942 < C < 2^943).
-//   If we have X = (lo[0..14], hi) up to 1024 bits, let q_approx = floor(X / 2^943) -> at most 81 bits!
-//   Even simpler & ZERO edge cases: JUST USE mont_mul(X_lo, MONT_R2) + ... NO, 15-limb fold by MONT_ONE is 3 lines!
-//   Wait: for our SpMV, what is the MAXIMUM value of (row_sum * diag[i])?!
-//   Row sum of +1 terms: <= 1030 * C < 2^11 * C < 2^954 (fits in 15 limbs with hi = 0!!).
-//   Wait: PLUS `other` terms (e.g. +40960 * v[j]): total < 2^17 * C = 2^960 (16 limbs, top limb hi < 2^17)!
-//   So let's write a rock-solid `reduce_16(uint64_t x[L64+1])` that works for ANY x[15] < 2^63!
+// Reduce a value with one extra limb by folding the high limb modulo C.
 static inline U960 reduce_16(uint64_t x[L64 + 1]) {
-    // Fold x[L64] using MONT_ONE = 2^960 mod C (which is < C < 2^943)
     while (x[L64] != 0) {
         uint64_t hi = x[L64];
         x[L64] = 0;
@@ -135,12 +117,9 @@ static inline U960 reduce_16(uint64_t x[L64 + 1]) {
             x[i] = (uint64_t)s;
             carry = s >> 64;
         }
-        x[L64] = (uint64_t)carry; // strictly decreases by >= 17 bits every iteration (at most 4 iters, usually 1-2!)
+        x[L64] = (uint64_t)carry;
     }
-    // Now x[0..14] < 2^960, while C > 2^942, so x / C < 2^18!
-    // One approximate quotient step: q = (x[14] >> 46) ? Wait: C[14] is 47 bits (bits 0..46), bit 46 is 1!
-    // Let top = (x[14] >> 46) — actually divide x[14] by (C[14] + 1)!!
-    // Since x[14] < 2^64 and C[14] >= 2^46, q = x[14] / (C[14] + 1) <= floor(x / C) with error at most 2!!
+    // Rounding the high limb of C up gives a lower bound on the full quotient.
     uint64_t q = x[L64 - 1] / (MOD_C.w[L64 - 1] + 1);
     if (q) {
         unsigned __int128 borrow = 0;
@@ -171,10 +150,9 @@ static inline U960 mod_mul_u64(const U960 &a, uint64_t s) {
     return reduce_16(t);
 }
 
-// Convert U960 (< C < 2^943) -> R48 (20 limbs of 48 bits, exact)
+// Convert each three 64-bit limbs to four 48-bit limbs.
 static inline void u960_to_r48(const U960 &a, R48 &r) {
-    // 3 uint64_t (192 bits) = 4 48-bit limbs! 15 uint64_t = 5 groups of 3 -> 20 48-bit limbs!
-    for (int g = 0; g < 5; ++g) {
+    for (int g = 0; g < L64 / 3; ++g) {
         uint64_t w0 = a.w[3 * g + 0];
         uint64_t w1 = a.w[3 * g + 1];
         uint64_t w2 = a.w[3 * g + 2];
@@ -185,7 +163,7 @@ static inline void u960_to_r48(const U960 &a, R48 &r) {
     }
 }
 
-// Carry-propagate R48 (after up to 65535 adds!) and convert to 16-limb 64-bit array for reduce_16
+// Carry-propagate up to 65535 additions, then reduce the packed integer.
 static inline U960 r48_to_u960_mod(const uint64_t l[L48]) {
     uint64_t norm[L48];
     uint64_t carry = 0;
@@ -195,7 +173,7 @@ static inline U960 r48_to_u960_mod(const uint64_t l[L48]) {
         carry = v >> 48;
     }
     uint64_t t[L64 + 1];
-    for (int g = 0; g < 5; ++g) {
+    for (int g = 0; g < L64 / 3; ++g) {
         uint64_t b0 = norm[4 * g + 0];
         uint64_t b1 = norm[4 * g + 1];
         uint64_t b2 = norm[4 * g + 2];
@@ -220,9 +198,8 @@ void init_modulus(const string &dec) {
         }
         assert(carry == 0);
     }
-    // Check MOD_C is odd and 943 bits (bit 942 set, bit 943 clear => MOD_C.w[14] in [2^46, 2^47))
     assert((MOD_C.w[0] & 1) == 1);
-    assert(MOD_C.w[L64 - 1] >= (1ULL << 46) && MOD_C.w[L64 - 1] < (1ULL << 47));
+    assert(MOD_C.w[L64 - 1] >= (1ULL << top_bit) && MOD_C.w[L64 - 1] < (1ULL << (top_bit + 1)));
 
     // Compute MONT_N0INV = -C[0]^{-1} mod 2^64 by Newton's method
     uint64_t inv = 1;
@@ -230,14 +207,13 @@ void init_modulus(const string &dec) {
     MONT_N0INV = -inv;
     assert(MOD_C.w[0] * MONT_N0INV == (uint64_t)-1);
 
-    // Compute MONT_ONE = 2^960 mod C by doubling 1 960 times!
+    // Repeated doubling gives R and then R^2 modulo C.
     memset(&MONT_ONE, 0, sizeof(MONT_ONE));
     MONT_ONE.w[0] = 1;
-    for (int i = 0; i < 960; ++i) mod_add(MONT_ONE, MONT_ONE, MONT_ONE);
+    for (int i = 0; i < 64 * L64; ++i) mod_add(MONT_ONE, MONT_ONE, MONT_ONE);
 
-    // Compute MONT_R2 = 2^1920 mod C by doubling MONT_ONE 960 times!
     MONT_R2 = MONT_ONE;
-    for (int i = 0; i < 960; ++i) mod_add(MONT_R2, MONT_R2, MONT_R2);
+    for (int i = 0; i < 64 * L64; ++i) mod_add(MONT_R2, MONT_R2, MONT_R2);
 }
 
 string u960_to_hex(const U960 &a) {
@@ -334,59 +310,31 @@ struct Matrix {
              << ", oth_nnz=" << oth_col.size() << "\n";
     }
 
-    // Compute nxt = D * A_sq * v (mod C), where v48 is the R48 copy of v!
+    U960 sum_columns(const vector<Column>& columns, uint32_t first, uint32_t end,
+                     const vector<R48>& values) const {
+        __m256i sums[L48 / 4] = {};
+        for (uint32_t j = first; j < end; ++j) {
+            if (j + 4 < end) _mm_prefetch((const char*)&values[columns[j + 4]], _MM_HINT_T0);
+            const uint64_t* limbs = values[columns[j]].l;
+            for (int block = 0; block < L48 / 4; ++block) {
+                const auto* src = (const __m256i*)(limbs + 4 * block);
+                sums[block] = _mm256_add_epi64(sums[block], _mm256_load_si256(src));
+            }
+        }
+        alignas(32) uint64_t total[L48];
+        for (int block = 0; block < L48 / 4; ++block)
+            _mm256_store_si256((__m256i*)(total + 4 * block), sums[block]);
+        return r48_to_u960_mod(total);
+    }
+
     void spmv(const vector<U960> &v, const vector<R48> &v48, vector<U960> &nxt, vector<R48> &nxt48) const {
         #pragma omp parallel for schedule(guided, 64)
         for (uint32_t i = 0; i < N - 1; ++i) {
-            uint32_t s1 = p1_off[i], e1 = p1_off[i + 1];
-            __m256i a0 = _mm256_setzero_si256();
-            __m256i a1 = _mm256_setzero_si256();
-            __m256i a2 = _mm256_setzero_si256();
-            __m256i a3 = _mm256_setzero_si256();
-            __m256i a4 = _mm256_setzero_si256();
-            for (uint32_t j = s1; j < e1; ++j) {
-                if (j + 4 < e1) _mm_prefetch((const char *)&v48[p1_col[j + 4]], _MM_HINT_T0);
-                const uint64_t *p = v48[p1_col[j]].l;
-                a0 = _mm256_add_epi64(a0, _mm256_load_si256((const __m256i *)(p + 0)));
-                a1 = _mm256_add_epi64(a1, _mm256_load_si256((const __m256i *)(p + 4)));
-                a2 = _mm256_add_epi64(a2, _mm256_load_si256((const __m256i *)(p + 8)));
-                a3 = _mm256_add_epi64(a3, _mm256_load_si256((const __m256i *)(p + 12)));
-                a4 = _mm256_add_epi64(a4, _mm256_load_si256((const __m256i *)(p + 16)));
+            U960 sum = sum_columns(p1_col, p1_off[i], p1_off[i + 1], v48);
+            if (n1024_off[i] < n1024_off[i + 1]) {
+                U960 negative = sum_columns(n1024_col, n1024_off[i], n1024_off[i + 1], v48);
+                mod_sub(sum, sum, mod_mul_u64(negative, 1024));
             }
-            alignas(32) uint64_t tmp[L48];
-            _mm256_store_si256((__m256i *)(tmp + 0), a0);
-            _mm256_store_si256((__m256i *)(tmp + 4), a1);
-            _mm256_store_si256((__m256i *)(tmp + 8), a2);
-            _mm256_store_si256((__m256i *)(tmp + 12), a3);
-            _mm256_store_si256((__m256i *)(tmp + 16), a4);
-            U960 sum = r48_to_u960_mod(tmp);
-
-            uint32_t sn = n1024_off[i], en = n1024_off[i + 1];
-            if (sn < en) {
-                __m256i n0 = _mm256_setzero_si256();
-                __m256i n1 = _mm256_setzero_si256();
-                __m256i n2 = _mm256_setzero_si256();
-                __m256i n3 = _mm256_setzero_si256();
-                __m256i n4 = _mm256_setzero_si256();
-                for (uint32_t j = sn; j < en; ++j) {
-                    const uint64_t *p = v48[n1024_col[j]].l;
-                    n0 = _mm256_add_epi64(n0, _mm256_load_si256((const __m256i *)(p + 0)));
-                    n1 = _mm256_add_epi64(n1, _mm256_load_si256((const __m256i *)(p + 4)));
-                    n2 = _mm256_add_epi64(n2, _mm256_load_si256((const __m256i *)(p + 8)));
-                    n3 = _mm256_add_epi64(n3, _mm256_load_si256((const __m256i *)(p + 12)));
-                    n4 = _mm256_add_epi64(n4, _mm256_load_si256((const __m256i *)(p + 16)));
-                }
-                alignas(32) uint64_t ntmp[L48];
-                _mm256_store_si256((__m256i *)(ntmp + 0), n0);
-                _mm256_store_si256((__m256i *)(ntmp + 4), n1);
-                _mm256_store_si256((__m256i *)(ntmp + 8), n2);
-                _mm256_store_si256((__m256i *)(ntmp + 12), n3);
-                _mm256_store_si256((__m256i *)(ntmp + 16), n4);
-                U960 nsum = r48_to_u960_mod(ntmp);
-                U960 term = mod_mul_u64(nsum, 1024ULL);
-                mod_sub(sum, sum, term);
-            }
-
             uint32_t s2 = oth_off[i], e2 = oth_off[i + 1];
             for (uint32_t j = s2; j < e2; ++j) {
                 Column col = oth_col[j].first;
@@ -442,8 +390,8 @@ void selftest() {
     for (int t = 0; t < 1000; ++t) {
         U960 a, b;
         for (int i = 0; i < L64; ++i) { a.w[i] = rng(); b.w[i] = rng(); }
-        a.w[L64 - 1] &= (1ULL << 46) - 1; // < C
-        b.w[L64 - 1] &= (1ULL << 46) - 1;
+        a.w[L64 - 1] &= (1ULL << top_bit) - 1; // < C
+        b.w[L64 - 1] &= (1ULL << top_bit) - 1;
         // Test r48 roundtrip + 1000 adds
         R48 ra;
         u960_to_r48(a, ra);
@@ -465,7 +413,7 @@ void selftest() {
         U960 p2 = mod_mul_u64(a, s);
         assert(memcmp(&p1, &p2, sizeof(U960)) == 0);
     }
-    cerr << "SELFTEST 1000 random 943-bit arithmetic identities PASSED!\n";
+    cerr << "SELFTEST 1000 random " << modulus_bits << "-bit arithmetic identities PASSED!\n";
 }
 
 template<class Column>
@@ -544,7 +492,7 @@ int run_solver(int argc, char **argv) {
         out.write((char *)&seq_len, 4);
         out.write((char *)seq.data(), seq_len * sizeof(U960));
         out.close();
-        cerr << "Phase 1 COMPLETE! Saved " << seq_len << " 943-bit terms to " << seq_path << "\n";
+        cerr << "Phase 1 COMPLETE! Saved " << seq_len << " " << modulus_bits << "-bit terms to " << seq_path << "\n";
         return 0;
     }
 

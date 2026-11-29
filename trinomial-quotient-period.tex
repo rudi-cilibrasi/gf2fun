@@ -1,0 +1,85 @@
+\section{A uniform period bound from the quotients of trinomial roots}
+\label{sec:trinomial-quotient-period}
+\begin{theorem}\label{thm:trinomial-quotient-period}
+Let \(T=X^n+X^a+1\), where \(0<a<n\) and \(\gcd(n,a)=1\).
+Put \(A=a(n-a)\). The order \(h\) of \(X\) modulo \(T\) satisfies
+\[
+ h\ \ge\ n(n-1)+1+n\left\lfloor\frac A n\right\rfloor .
+\]
+If \(2\le a\le n-2\), then also \(h\ge n^2+1\).
+For irreducible \(T\), these bounds hold for the order of each root.
+\end{theorem}
+\begin{proof}
+The trinomial has \(n\) simple nonzero roots, and their \(n(n-1)\)
+ordered quotients \(z=x/y\) with \(x\ne y\) are distinct by
+Theorem~\ref{thm:trinomial-root-quotients}.
+Set
+\[
+ H=(1+X^n)^n+X^A(1+X^a)^a(1+X^{n-a})^{n-a}.
+\]
+The equations at \(y,zy\) give
+\((z^n+z^a)y^a=1+z^n\) and
+\((z^n+z^a)y^n=1+z^a\). The common coefficient is nonzero,
+since its vanishing would give \(z^n=z^a=1\) and hence \(z=1\).
+Taking the \(n\)-th and \(a\)-th powers, respectively, proves \(H(z)=0\).
+Both summands of \(H\) are divisible by \((1+X)^n\). The first is
+monic of degree \(n^2\) and the second has degree \(n^2-A\).
+Thus \(R=H/(1+X)^n\) has exactly the stated ordered quotients as
+its roots, all simple.
+
+The period \(h\) is odd because it is the least common multiple of
+the root orders. All the quotients are \(h\)-th roots of unity, so
+\[
+ B=\frac{1+X^h}{(1+X)R}\in\F[X],\qquad
+ HB=(1+X)^{n-1}(1+X^h),\qquad B(1)=1.
+\]
+Here \(\deg B=h-n(n-1)-1\), and in particular \(h>A\).
+Put \(P=(1+X)^{n-1}\), \(Q=(1+X^n)^n\). In the formal series
+ring, \(P/Q\) and \(B\) agree below degree \(A\), and their
+coefficients at \(A\) differ. This follows since \(H-Q\) has
+lowest term \(X^A\) and \(H,Q,P\) have constant term one.
+If \([X^A]B=1\) then \(\deg B\ge A\). Otherwise \([X^A](P/Q)=1\).
+Write \(k=\lfloor A/n\rfloor\). Since \(1/Q\) has only powers of
+\(X^n\) and \(\deg P<n\), its coefficient at \(kn\) must be one.
+As \(P(0)=1\), the same holds for \(P/Q\). We have \(kn<A\)
+because \(\gcd(n,A)=1\), and hence \([X^{kn}]B=1\).
+This proves the first bound. At an interior tap \(A\ge n\).
+Then \(B\equiv P\pmod{X^n}\), so \(\deg B\ge n-1\).
+Equality would give \(B=P\), contradicting \(B(1)=1\).
+\end{proof}
+
+\begin{corollary}\label{cor:midpoint-quotient-period}
+In every degree \(n\ge6\) there are an explicit squarefree trinomial
+of period \(h\) and an explicit squarefree pentanomial of period
+\(h/\gcd(h,3)\), where
+\[
+ h\ \ge\ n(n-1)+1+
+ n\left\lfloor\frac n4-\frac{(n-2a)^2}{4n}\right\rfloor
+ \ >\ \frac{5n^2}4-2n-3 .
+\]
+\end{corollary}
+\begin{proof}
+Choose \(a=(n-1)/2\) for odd \(n\), \(a=n/2-1\) for \(4\mid n\),
+and \(a=n/2-2\) for \(n\equiv2\pmod4\). These are coprime to \(n\),
+and \(n-2a\) is \(1,2,4\), respectively.
+Theorem~\ref{thm:trinomial-quotient-period} gives the bound.
+Modulo three, if \(3\mid n\) the pair \(0,n\) agrees. Otherwise
+either \(a=0\) or \(a=n\) modulo three, because \(n-2a\ne0\)
+modulo three. In each case precisely two exponents agree. Write
+them as \(t,t+3u\) and the remaining exponent as \(b\). The
+polynomial \(F=X^b+X^t(1+X^u)^3\) has degree \(n\) and five terms.
+An interior block collision could occur only for the pair \(0,n\)
+with \(a=n/3\) or \(2n/3\), which would contradict coprimality
+for \(n>3\).
+
+Each root \(x\) of \(T\) gives a root \(x^3\) of \(F\), by cubing
+\(x^b=x^t(1+x^{3u})\). If \(x,wx\) were roots of \(T\) for a
+nontrivial cube root \(w\), their equations would imply \(w^b=w^t\),
+contrary to their distinct exponent classes. Hence these cubes are
+all distinct and account for every root of \(F\), which is squarefree.
+Taking the least common multiple of their orders gives the claimed
+period. In odd degree, if \(T\) is irreducible, then \(3\nmid h\)
+and each cubed root has the same order and degree as its source.
+\end{proof}
+The explicit polynomials and their quotient periods in small degrees
+are checked independently in \nolinkurl{scripts/check_trinomial_quotient_period.py}.

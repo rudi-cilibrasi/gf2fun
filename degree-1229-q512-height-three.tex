@@ -1,0 +1,115 @@
+\section{Minimal cubic Frobenius models with three rational poles}
+\label{sec:q512-height-three}
+Set $q=512$, $B=\mathbb F_q=\mathbb F_2[z]/(z^9+z^4+1)$,
+$k=\mathbb F_{q^2}$, and $H=\mathbb F_{2^{1229}}$. Integer masks
+encode coefficients in the power basis of $z$, constant term first.
+For each $(u,e)=(363,10),(208,12)$ put
+\[
+ h(T)=T(T+1)(T+e),\qquad R(T)=u/h(T).
+\]
+The polynomial $X^{1537}+(1+e)X^{1025}+eX^{513}+u$ has a
+simple irreducible factor $g$ of degree 1229 over $B$. In
+$E=B[X]/g$ the element $x=X\bmod g$ satisfies $x=R(x^q)$.
+Height three is minimal since a parent of height at most two has
+degree at most $2q+1=1025$. The models are inequivalent even after
+binary coefficient conjugation. Infinity is the unique point of local
+degree three since the finite critical point $\sqrt e$ would have local
+degree three only if $e^2+e+1=0$. Since $R(\infty)=0$, an
+intertwining projectivity must fix infinity and zero. A scaling
+preserves the ratio of the two nonzero poles up to inversion, and the
+two recorded ratios have disjoint binary Frobenius orbits up to inversion.
+
+\paragraph{Minimal fixed coefficient field.}
+All cubic rational maps over $\mathbb F_8$ fail at this degree.
+Write a map as $A/D$ in reduced form with $D$ monic. Conjugation by
+$M\in\mathrm{PGL}_2(8)$ acts on the parent roots by $M$, and squaring
+the coefficients preserves factor degrees. Translation, dilation by a
+primitive scalar and inversion generate the projective group.
+Enumerating the resulting orbits gives $1{,}396$ representatives of
+$2{,}064{,}384$ maps. For each, take the binary coefficient norm $J$ of
+$A(X^q)+XD(X^q)$. The checker finds that
+$\gcd(J,X^{2^{3\cdot1229}}+X)$ divides $X^8+X$ in every case.
+An irreducible relative factor of degree 1229 would have absolute
+degree 1229 or $3\cdot1229$, contradicting this test.
+The proper subfields of $B$ are contained in $\mathbb F_8$.
+Even after extending these constants to $B$, a degree-1229 factor
+would already occur over the smaller field, since the parent has
+degree at most 1537. Thus $B$ is the smallest fixed coefficient field
+for a cubic model at $q=512$. For the separate choice $\mathbb F_4$
+one uses $R\mapsto M\circ R\circ(M^{[q]})^{-1}$, where $[q]$ powers
+the coefficients. The corresponding 147 orbits cover all 15,360
+cubics, again with no target factor.
+
+\paragraph{Fibre equations.}
+For $s\in k$ let $U_s=N_{Ek/H}(x+s)$. The $q$-conjugate pair
+$s,s^q$ gives one label, for a total of 131,328. For $t\ne0$, factor
+$u+t h(T)$ over $k$. Since its value at $x^q$ is
+$(x+t)h(x^q)$, every split fibre gives the identity
+\[
+       U_t=\left(\frac{\prod_{R(s)=t}U_s^{m_s}}{U_0U_1U_e}\right)^q,
+\]
+where $m_s$ is the multiplicity. The following counts group the target orbits of either model by
+distinct finite fibre size.
+\[
+\begin{array}{c|rrrr}
+ &0&1&2&3\\\hline
+ t\in B^\times&171&0&1&339\\
+ \{t,t^q\},\ t\in k\setminus B&43605&65536&0&21675
+\end{array}
+\]
+The entries follow by evaluating $R$ at the $q^2-3$ finite nonpoles.
+The critical point $\sqrt e$ lies in $B$, so each one-point nonreal
+fibre has one simple linear factor and one irreducible quadratic over
+$k$. Taking its coefficient norm to $B$ gives an irreducible quartic.
+The empty nonreal fibres give irreducible sextics over $B$. The empty
+real fibres give irreducible cubics. In each case the norm to $H$ of
+the new polynomial value is isolated by its fibre equation. The target
+orbit is recovered by applying $R$ to any root, so all 109,312
+polynomials are distinct.
+
+The 22,015 nonzero split-fibre rows have disjoint sets of preimage
+orbits, with at least two such orbits in every row. None is a pole.
+In any nonempty subset of these rows some preimage label lies outside
+the subset of target labels. Its coefficient in that subset occurs
+once and is $q$ or $2q$ up to sign. Repeated elimination therefore
+gives a minor with unit determinant modulo $2^{1229}-1$, using
+only nonpole columns. The zero fibre adds the independent row
+$U_0(U_0U_1U_e)^q=1$ on the three pole columns. Thus the linear
+base carries 22,016 independent fibre rows, and the enlarged system
+including the cubic, quartic and sextic values has 131,328 unit pivots.
+The exponents arising from a doubled real factor are also units.
+
+\paragraph{Two quartics from the sparse roots.}
+Write $k=B(\omega)$ with $\omega^2+\omega+1=0$, set
+$b=b_0+b_1\omega$ and $\bar b=b^q$, and take
+\[
+ S(X)=X^{q+1}+bX+\bar bX^q+d,\qquad
+ D(T)=u(T+b)+(\bar bT+d)h(T).
+\]
+The nonzero radius $d+b\bar b$ gives 513 distinct source points in $k$.
+The following monic quartics over $B$, listed by their four lower
+coefficients, divide the reduced representative of $r^{2^j}$ in $E$
+for the indicated sparse root $r$.
+\[
+\begin{array}{c|c|r|c|c}
+(u,e)&r&j&(b_0,b_1,d)&\text{quartic coefficients}\\\hline
+(363,10)&\text{product}&751&(504,495,449)&(358,286,472,23)\\
+(208,12)&\text{Seroussi}&158&(24,296,116)&(139,63,208,134)
+\end{array}
+\]
+In each row the coefficient norm $D\bar D$ factors as the listed
+quartic times a scalar and two irreducible quadratics over $B$. For a
+root $z$ of either displayed quartic, $R(z)^{q^2}\ne R(z)$, so these
+pivots extend the fibre lists above. The residual
+quadratics split over $k$. Substitution gives the unprojected identity
+$(D\bar D)(x)^q=h(x^q)^2(S\bar S)(x)$, so the norm of the quartic
+value is expressed in the linear base. The embeddings of the
+certified primitive generator and both original pentanomial roots are
+checked in each model.
+
+The certificates are in
+\nolinkurl{data/degree-1229-q512-height-three-models.json.gz}.
+Replay the embeddings, fibres and sparse-root identities with
+\nolinkurl{scripts/check_1229_height_three_models.py}.
+\nolinkurl{scripts/check_1229_height_three_census.cpp} verifies the
+constant-field exclusions independently.

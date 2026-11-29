@@ -1,0 +1,175 @@
+\section{Simultaneous one-place quotients of the Product and Seroussi roots}
+\label{sec:1229-simultaneous-root-quotients}
+
+Let $r,s$ be the archived Product and Seroussi roots in the field of
+the certified $q=1024$ generator $g$. Write $G=2^{1229}-1=KC$ and
+$L(z)=\log_{g^K}(z^K)\bmod C$. Relative degrees are over
+$\mathbb F_{2^{20}}$.
+
+\paragraph{Three places for the whole Seroussi root.}
+There are three monic binary irreducibles $A,B,D$ such that
+\[
+ s^2=\frac{A(g)}{B(g)D(g)},\qquad
+ (\deg A,\deg B,\deg D)=(800,400,80).
+\]
+Their relative degrees are $40,20,4$. Indeed, a monic binary
+irreducible of degree $20d$ splits into twenty conjugate
+degree-$d$ factors over $\mathbb F_{2^{20}}$, each with coefficient
+norm equal to the original irreducible. The search used a polynomial
+Euclidean lattice for $A(g)=s^2E(g)$, tested $A$ for irreducibility,
+and split $E$ into factors of the prescribed degrees. The verifier
+checks the three irreducibles and the identity in the original field.
+
+The three places have split projective lines numbered $30,132,5$,
+respectively, in the notation of Section~\ref{sec:dyadic-1229}.
+Each line has $1025$ finite source factors and four compact factors.
+The original-field replay gives $1029$ distinct binary irreducibles at
+each of degrees $400,200,40$. In particular the complete first
+substitution has relative degrees $20,10,2$. The two higher starting degrees have odd part five.
+
+All $2058$ places of relative degree $20$ or $10$ also admit split
+lines. The greatest line index is $446$. Replaying all second-stage
+field identities gives $1029^2=1\,058\,841$ distinct places of each
+of relative degrees $10$ and $5$, together with the initial $1029$
+relative quadratics. The two higher-degree supports are disjoint.
+Write $H_1(T)=T^3+T$. In the equation for $s^{2q^2}$ their signed
+product carries the fixed factor $H_1(g)^{-146698240}$. Multiplying
+the $2\,118\,711$ distinct signed factors in the degree-$1229$ field
+also verifies this equality directly. The $2058$ line indices occupy
+$2668$ compressed bytes in
+\path{data/degree-1229-seroussi-five-second.bin.gz}.
+The checker \path{scripts/check_1229_seroussi_five_frontier.py}
+reconstructs both levels from the original three places.
+
+Every one of the $1\,058\,841$ remaining relative-degree-ten places
+has a successful line over $\mathbb F_{2^{100}}$. The largest line
+index is $904$. Each projective source has $1025$ finite points and
+each compact quartic has four distinct roots in this field.
+For a place $P$ with quadratic factor over $\mathbb F_{2^{100}}$,
+the line therefore expresses $P(g)^q$ using the known fixed $H_1$
+and evaluations of binary minimal polynomials of degrees dividing
+$100$. Those new places have relative degree one or five. Including
+the retained degree-two places, this is a complete descent of the
+Seroussi root to relative degree at most five in the certified model.
+
+The number of new finite occurrences before identifying equal binary
+minimal polynomials is $1029^3=1\,089\,547\,389$. Including the
+retained places gives at most $1\,090\,607\,259$ terms before
+combining repeats. The equation for $s^{2q^3}$ has fixed-factor
+exponent
+\[
+ q(-146698240)+100q(1025-4q)^2=815519600640.
+\]
+Here the sum of the weights on the degree-ten parents is
+$(1025-4q)^2$, from two successive source/compact substitutions in
+the degree-$800$ numerator branch. Thus the full sequence of
+eliminations is specified by the three starting polynomials and
+the line indices. The final indices occupy $1\,258\,858$ compressed
+bytes in \path{data/degree-1229-seroussi-five-last.bin.gz}.
+The same checker with \texttt{--last} reconstructs the fixed-field
+projectivities, divides by each designated quadratic and checks the
+quartic splitting by modular Frobenius. Its \texttt{--groups} option
+selects a half-open interval of the $1029$ parent groups.
+
+A second identity has only two unknown places,
+\[
+ s^{2^{784}}=\frac{U(g)P(g)}{V(g)Q(g)},\qquad
+ (\deg P,\deg Q)=(800,400),\qquad
+ (U,V)=(\mathtt{1f4d47},\mathtt{87af59}).
+\]
+The projected logarithm of $U(g)/V(g)$ is coprime to $C$ and the
+quotient passes all four other prime tests. Thus $s$ and $P(g)/Q(g)$
+generate the entire multiplicative group. There is a further pair
+$P',Q'$ of the same degrees such that
+\[
+ s^{2^{175}}=\frac{U'(g)P'(g)}{gV'(g)Q'(g)},\qquad
+ (U',V')=(\mathtt{133f41},\mathtt{1fe400f}).
+\]
+The fixed quotient $U'(g)/(gV'(g))$ is primitive. More strongly, put
+$T=P(g)/Q(g)$ and $T'=P'(g)/Q'(g)$. Eliminating $s$ shows that
+$T/(T')^{2^{609}}$ is numerically known on the cofactor.
+Its logarithm is a unit modulo $C$ and it passes all four other prime
+tests. Hence $\operatorname{lcm}(\operatorname{ord}T,
+\operatorname{ord}T')=G$.
+
+\paragraph{Two unknown logarithms for the two sparse roots.}
+Put $R_t=r^{2^t}/s$ for $0\le t<1229$. For the archived rows the
+checker constructs $P,U,B$ from two Frobenius indices, an exponent $h$
+and a binary denominator. In the generator field it obtains
+\[
+ \frac{r^{2^j}}{s^{2^k}}=P(g)\frac{U(g)}{g^hB(g)},\qquad
+ L(P(g))=2^jL(r)-2^kL(s)-c,\quad
+ c=L(U(g))-h-L(B(g)).
+\]
+Every factor of $U$ and $B$ has an independently checked numerical
+logarithm. The fixed quotient $U(g)/(g^hB(g))$ is primitive for
+every listed row. Consequently $R_{j-k}$ and its accompanying
+$P(g)$ together generate the full multiplicative group.
+For two different directions $j-k\bmod1229$ the two-by-two coefficient
+determinant is a power of two times $2^d-1$, up to sign, with
+$0<d<1229$. It is a unit even modulo $G$, since
+$\gcd(2^d-1,2^{1229}-1)=1$. The two individual place logarithms
+therefore suffice to determine both sparse-root logarithms modulo $C$.
+More generally a weighted sum of the place logarithms is known
+whenever $\sum_i w_i2^{j_i}=\sum_i w_i2^{k_i}=0\pmod C$.
+Its value is $-\sum_iw_i c_i$. The unit two-by-two minor makes the
+module of such weight vectors free of rank $136-2=134$. Indeed the
+other $134$ coordinates of $w$ may be chosen arbitrarily and the two
+pivot coordinates are then uniquely determined.
+
+\paragraph{Primitive values among the actual places.}
+For each row put $a=2^{j-k}$, $b=2^{-k}c$ modulo $C$. For a
+prime $p\mid C$, the place loses its full $p$-part precisely when
+$(L(r),L(s))$ lies on $aX-Y=b$ over $\mathbb F_p$. The checker
+takes a single gcd with $C$ of the product of the following integers.
+For two equal directions it uses the difference of the intercepts.
+For three distinct directions it uses
+\[
+ (a_1-a_3)(b_2-b_3)-(a_2-a_3)(b_1-b_3).
+\]
+The gcd is one. No two parallel lines meet, and no three distinct
+directions can meet at one point modulo any prime dividing $C$.
+Thus each such prime can exclude at most two of the archived places,
+or at most one within a fixed direction. Every place independently
+passes the four prime tests for $K$. Section~\ref{sec:1229-small-factor-floor}
+therefore leaves at most $26$ nonprimitive places in the full family
+and at most $13$ in any one direction.
+
+The archive has $136$ distinct places in $45$ directions. Eight have
+relative degree $59$ and $128$ have relative degree $60$.
+At least $110$ of their values at $g$ are primitive. These are
+distinct field elements since the binary polynomials are distinct and
+have degree below $1229$. For $(j,k)=(871,695)$ alone there are
+$72$ places, including all eight degree-$59$ places and $64$
+even-degree alternatives. At least $59$ of these $72$ are primitive,
+and at least $51$ of the even-degree alternatives are primitive.
+For two places in the same sparse-root equation their projected
+logarithm difference equals the difference of their two known
+offsets, with sign reversed. Of the $2585$ such unordered pairs,
+$2583$ give primitive quotients by direct tests at all four known
+primes and a unit difference modulo $C$. Both remaining quotients
+have exact order $G/46703$.
+
+\paragraph{Order of the sparse-root quotients.}
+Write $H=\langle r,s\rangle$. Any two $R_t$ with different $t$
+generate $H$, by the same unit determinant. As in
+Section~\ref{sec:pencil-product-orders}, for each prime $p\mid |H|$
+at most one $R_t$ loses the full $p$-part of $H$. Indeed, for a
+generator $v$ of $H$ write $r=v^u$, $s=v^w$.
+The pair $u,w$ cannot both vanish modulo $p$, and the $1229$ values
+$2^t$ are distinct modulo $p$. Direct computation with the four
+known primes gives the sole cancellation $(p,t)=(36871,1084)$.
+At least $1215$ of the $1229$ ratios therefore have exact order
+$|H|$. Their Frobenius orbits are distinct, as certified by their
+first $32$ odd power traces. For the monic defining polynomial $I$,
+the trace of a residue $v$ is the coefficient of $X^{1228}$ in
+$(I'v)\bmod I$ by Lagrange interpolation at the roots of $I$.
+These statements leave the value of $|H|$ open.
+
+The compact witnesses are in
+\path{data/degree-1229-simultaneous-root-quotients.json}.
+The verifier \path{scripts/check_1229_simultaneous_root_quotients.py}
+reconstructs the places, verifies the field powers and checks the
+determinants. Its optional \texttt{--dyadic} argument takes the compiled
+\path{scripts/degree_1229_dyadic.cpp} backend for the complete first
+halvings.

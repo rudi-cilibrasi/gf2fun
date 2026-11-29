@@ -1,0 +1,74 @@
+\section{A numerical factor in the first halving of six sparse-root quotients}
+\label{sec:1229-top-numerical-poles}
+Let $G=2^{1229}-1$, $q=1024$, and let $g$ denote the certified primitive
+generator. Write $r$ for the elliptic root with interior taps
+$(136,683,819)$ or the Seroussi root with taps $(2,6,15)$, in their
+fixed common-field coordinates. For each row below there are two
+distinct binary irreducibles $P,Q$ of degree $640$ with
+$g^s r^{2^j}=P(g)/Q(g)$. The first halving of this quotient gives
+\[
+  r^{2^{j+10}}=g^{a_j}\prod_{F\in\mathcal U_j}F(g)^{e_F},
+  \qquad |\mathcal U_j|=2057,\quad e_F\in\{-q,-1,1,q\}.
+\]
+Every $F\in\mathcal U_j$ is a distinct binary irreducible of degree
+$320$. The one factor of smaller degree is a primitive value $U(g)$
+of known full logarithm. The table gives the binary mask for $U$ and
+the side on which it occurs.
+\[
+\begin{array}{lrrrl}
+ r&j&s&\text{side}&U\\\hline
+ \text{elliptic}&16&0&P&\mathtt{1e4efd}\\
+ \text{elliptic}&17&1&P&\mathtt{1dd5a5}\\
+ \text{elliptic}&24&1&P&\mathtt{16f005}\\
+ \text{elliptic}&39&1&P&\mathtt{1ccdf1}\\
+ \text{Seroussi}&18&0&Q&\mathtt{1b5f79}\\
+ \text{Seroussi}&23&0&P&\mathtt{11ff01}
+\end{array}
+\]
+For the indicated side, prescribe a pole $u\in\mathbb F_{2^{20}}$
+in the projective source over $H=\mathbb F_{2^{320}}$. Its
+coefficient norm contributes $U^{[H:\mathbb F_{2^{20}}]}=U^{16}$.
+The other $1024$ source points and the four compact cofactor roots
+each yield a different degree-$320$ polynomial. The opposite side has
+$1025$ degree-$320$ source factors and four compact factors. Their
+masks are disjoint from the prescribed side. The common
+$(g^3+g)^{320q}$ cancels between the two halvings. Thus
+$a_j=16\epsilon\log_g U(g)-qs\pmod G$, where $\epsilon=1$ for $P$
+and $-1$ for $Q$. The full base of
+Section~\ref{sec:1229-complete-factor-base-logs} gives $\gcd(a_j,G)=1$
+in every row.
+
+Put $b_j=2^{-j-10}a_j\pmod G$ and take the same inverse Frobenius
+power of the unresolved product. The resulting element is $r g^{-b_j}$.
+For each fixed root all differences $b_i-b_j$, $i\ne j$, are units
+modulo $G$. Thus the six elliptic quotients between these products
+and the one Seroussi quotient are primitive. This leaves the absolute
+order of either sparse root open.
+
+\begin{sloppypar}
+\path{data/degree-1229-top-numerical-poles.json} contains the two
+parents, the prescribed projectivity, the opposite line index and
+the full scalar for each row. \path{scripts/check_1229_top_numerical_poles.py}
+uses \path{scripts/degree_1229_dyadic.cpp} to expand and verify both
+halvings, independently multiplies the signed factors in the
+degree-$1229$ field, and checks the seven differences.
+\end{sloppypar}
+
+There are $48$ more such equations for Seroussi's root, giving $50$
+in total. They represent $48$ different ordered pairs $(P,Q)$ at $47$
+different Frobenius indices. In this family index the equations by
+$i$, and put $b_i=2^{-j_i-10}a_i\bmod G$. All $50$ residues $b_i$
+and all $\binom{50}{2}=1225$ differences are units modulo $G$.
+At each of the four known primes $p\mid G$, direct powering gives
+$r^{G/p}\ne(g^{G/p})^{b_i}$ in every row. Thus all $50$ residual
+products pass all four tests. Their multiplicative indices are
+pairwise coprime, since a common prime divisor would divide
+$b_i-b_l$. The remaining cofactor $C$ has at most thirteen distinct
+prime divisors by Section~\ref{sec:1229-small-factor-floor}. Hence
+\emph{at least $37$ of these $50$ explicit products of $2057$
+degree-$320$ factors are primitive}. If $r$ is imprimitive, a prime
+dividing its index is unavailable to all $50$ products, since every
+$b_i$ is a unit and $r$ passes the four known-prime tests. In that
+case at least $38$ products are primitive. The same verifier checks
+each extra matrix and all index differences from
+\path{data/degree-1229-top-pole-family.json.gz}.

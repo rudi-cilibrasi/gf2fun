@@ -1,0 +1,341 @@
+[
+  {
+    "source": "l0",
+    "j": 840,
+    "p": [
+      459,
+      143,
+      907,
+      1
+    ],
+    "a": 684,
+    "b": 1,
+    "c": 906,
+    "log_to_anchor_mod_36871": 10067,
+    "factor_degrees": [
+      1,
+      1,
+      2,
+      3,
+      3,
+      6,
+      18,
+      26,
+      31,
+      79,
+      148,
+      149,
+      221,
+      540
+    ],
+    "small_factors": [
+      [
+        [
+          25,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          337,
+          491,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          712,
+          1
+        ],
+        1
+      ]
+    ],
+    "solved_block": [
+      93,
+      504,
+      764,
+      1020,
+      134,
+      708,
+      177,
+      1
+    ],
+    "solved_block_power_basis_hex": "0x66bfda6c00394d33d0ebbed8506051336b8f36b25d82e4ad2e884edf72d4a06bd1778eae3f4078652ef36a74937366f517fc6bf1b5fe0b324c80b293777edabae2471b327d6334ab666e1cf1ae305716204213f47a19c6faf42a802eff0f218e8d6311e24bd6d318fadeacc60d07201d07e3cb30eb0fa87ad3241bd7c67cb4648896e782d24267fc2489a462edd19250bebfe729330ba2bd55f"
+  },
+  {
+    "source": "period",
+    "j": 873,
+    "p": [
+      502,
+      538,
+      940,
+      1
+    ],
+    "a": 412,
+    "b": 1,
+    "c": 941,
+    "log_to_anchor_mod_36871": 26961,
+    "factor_degrees": [
+      1,
+      3,
+      3,
+      5,
+      6,
+      13,
+      88,
+      119,
+      153,
+      378,
+      459
+    ],
+    "small_factors": [
+      [
+        [
+          335,
+          1
+        ],
+        1
+      ]
+    ],
+    "solved_block": [
+      658,
+      585,
+      67,
+      739,
+      1
+    ],
+    "solved_block_power_basis_hex": "0x1e9ed313a5bb3fd6769a75e2830f9ef536200ce9b04f2c5ba0b13aeea64e4c1a3e63614541a0f99760f5b55751757b26fc8cf59f7ed039acfe6636795ca31d0ce2f57d0ad685531e490dadcfcf35aa48c2287a72533e81a74e4caed6663f3318bd10fa578787d18aa67e1f94f38f803710b87558e04c25ea179446c2dc54efa0b4e336ce265284da28bfe9b17e6885f7e40d089ee830e58a49a0"
+  },
+  {
+    "source": "q0",
+    "j": 175,
+    "p": [
+      568,
+      378,
+      651,
+      623,
+      1
+    ],
+    "a": 772,
+    "b": 488209,
+    "c": 1,
+    "log_to_anchor_mod_36871": 11244,
+    "factor_degrees": [
+      1,
+      1,
+      4,
+      5,
+      13,
+      18,
+      88,
+      476,
+      622
+    ],
+    "small_factors": [
+      [
+        [
+          492,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          505,
+          1
+        ],
+        1
+      ]
+    ],
+    "solved_block": [
+      861,
+      561,
+      507,
+      174,
+      508,
+      634,
+      1
+    ],
+    "solved_block_power_basis_hex": "0x1433e94365958b9d46f6b5d20d6f307d4436952d7bc93727d2ab45ce2be9e39f7eabf4bb842c721d2f63c2476223f3e0b3814db97cb7abb17fe75fd8a8b0e049b12b44e3eed29836339c6682e8d1e71026462561d441aa171a7882f445b9d6f2468ed66d43a778570747673c3d9cba4f21aecbb13803d7d89007a948c2355b7cca5a34a7844e465b187a531258f9fc98c9a21206148f9f037d83"
+  },
+  {
+    "source": "q0",
+    "j": 814,
+    "p": [
+      170,
+      867,
+      385,
+      376,
+      1
+    ],
+    "a": 483,
+    "b": 28425,
+    "c": 1,
+    "log_to_anchor_mod_36871": 6254,
+    "factor_degrees": [
+      1,
+      2,
+      4,
+      4,
+      5,
+      11,
+      29,
+      60,
+      72,
+      419,
+      621
+    ],
+    "small_factors": [
+      [
+        [
+          414,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          474,
+          69,
+          1
+        ],
+        1
+      ]
+    ],
+    "solved_block": [
+      133,
+      1023,
+      211,
+      167,
+      514,
+      580,
+      163,
+      1
+    ],
+    "solved_block_power_basis_hex": "0xe6d434baa39828637135f2be3b66eab6f12982c37c59812147123d92ddd6d354d55a894fd4f10f0173d5c63f10a2fb7be55ab2da942eac094986b338e31a452289752f69a74344af147878fddb1b8cf9b76bbb3c6b7724fcdc263b58f35a5ab1512f4186eea9a9e9b0988f09a4c5e76586c80c2357938462de85960aa8f456a750429727e650bdc54a09348b32dbbb5099459468869b4630c2b"
+  },
+  {
+    "source": "s1",
+    "j": 824,
+    "p": [
+      745,
+      906,
+      930,
+      494,
+      1
+    ],
+    "a": 51,
+    "b": 56690,
+    "c": 1,
+    "log_to_anchor_mod_36871": 15974,
+    "factor_degrees": [
+      1,
+      1,
+      1,
+      4,
+      9,
+      10,
+      20,
+      29,
+      58,
+      236,
+      859
+    ],
+    "small_factors": [
+      [
+        [
+          19,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          246,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          684,
+          1
+        ],
+        1
+      ]
+    ],
+    "solved_block": [
+      484,
+      823,
+      262,
+      899,
+      424,
+      218,
+      935,
+      1
+    ],
+    "solved_block_power_basis_hex": "0x1292fe594148d80fdab7b1142c31d4aec026533315e039a6d6879b7f6ac2935ba615fc6b7bb1c86ad551885341c86402e94a371fab78c208232a5751fa9ba2fe325d8c4c365968939c9e7a7887842867e9ab511ba62abb16c931eb90ef918308ab6e657bd7bbbf87f55448298e70158c65cbb71d85fd422abfe7852bc73bef28992e935becf9d24df37d7e08515da517293e1bf45d4bb8bb1a97"
+  },
+  {
+    "source": "w0",
+    "j": 840,
+    "p": [
+      555,
+      849,
+      216,
+      1
+    ],
+    "a": 149,
+    "b": 1,
+    "c": 217,
+    "log_to_anchor_mod_36871": 16353,
+    "factor_degrees": [
+      1,
+      1,
+      2,
+      3,
+      21,
+      48,
+      225,
+      426,
+      501
+    ],
+    "small_factors": [
+      [
+        [
+          568,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          680,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          963,
+          977,
+          1
+        ],
+        1
+      ]
+    ],
+    "solved_block": [
+      61,
+      947,
+      444,
+      659,
+      113,
+      772,
+      921,
+      1
+    ],
+    "solved_block_power_basis_hex": "0x1a9319f3838e0e82c59a4600798ac0b92447eac528469da99d9a91b2b2c4c4784320a1c56c8608648ccd85fa995874733379866ad1ffd229f36df077c3aa3e5eabaa0339831ecd924c416c7a316f383d8d30e088e191186a1ca52b3c900d122bc486b98c9301613bc053f77e5d09734d450e9eb1a6905bc6cabd6d2a0d8ca119fc0c39aa71c47ec8eeb81a25bfbe43ec1f3eb492d3036dc1923a"
+  }
+]

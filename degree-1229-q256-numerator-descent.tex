@@ -1,0 +1,169 @@
+\clearpage
+\section{Degree-32 expressions for both degree-256 numerator factors}
+\label{sec:1229-q256-numerator-descent}
+
+In the $q=256$ coordinate of Section~\ref{sec:1229-q256-dyadic},
+let $x$ be the model residue in $H=\mathbb F_{2^{1229}}$. For each
+of the product and Seroussi pentanomials the recorded root satisfies
+$r=A_{256}(x)A_{512}(x)/D_{512}(x)$, with the subscripts giving the
+binary irreducible degrees. Both $A_{256}(x)$ now have explicit
+multiplicative expressions in evaluations of binary irreducibles
+whose degrees divide $32$. The largest degree-64 label remaining
+after a first projectivity can be eliminated by a second one in every
+case. The counts refer to distinct polynomial masks.
+\[
+\begin{array}{l|r|r|r}
+ &\text{degree-64 inputs}&\text{direct splits}&
+   \text{one auxiliary quadratic}\\\hline
+ \text{product}&68{,}644&60{,}445&8{,}199\\
+ \text{Seroussi}&68{,}644&60{,}259&8{,}385
+\end{array}
+\]
+All $16{,}584$ auxiliary binary degree-64 masks are distinct from one
+another and from all $137{,}288$ original masks.
+
+For the starting product the verifier factors $rD_{512}(x)$ in the
+power basis, taking the degree-256 factor of its polynomial
+representative. Direct multiplication in $H$ then verifies
+\[
+ A_{256}(x)^{65536}
+   = x^{-16744448}\prod_{h}h(x)^{e_h}.
+\]
+The $68{,}644$ exponents comprise $66{,}049$ copies of $1$,
+$2{,}570$ of $-256$, and $25$ of $65{,}536$. The two preceding
+projectivities each have $257$ source and five residual points.
+They give the coordinate exponent
+$256^3+256\cdot128(257-256\cdot5)=-16744448$.
+
+Let $k=\mathbb F_{2^{32}}$, $h$ be a listed binary irreducible of
+degree $64$, and $z=T\bmod h$. With $\bar z=z^{2^{32}}$, the
+factor $Q_z=(T+z)(T+\bar z)$ over $k$ has binary coefficient norm
+$h$. Write $R=h_0/h_1$, where $h_0=T^6+T^5+T^2+T+1$ and $h_1=T^2$.
+Each witness gives one point $w\in\mathbb F_{2^{64}}$.
+For $\gamma=z^{2^{56}}$, the verifier recovers the projectivity
+$M(T)=(aT+b)/(cT+d)$ sending
+\[
+       (\gamma,\bar\gamma,R(z))\longmapsto
+       (w,\bar w,w^{256}).
+\]
+It checks that the normalized coefficients lie in $k$ and that
+$ad+bc\ne0$. The polynomial
+\[
+ S(T)=(aT+b)(cT+d)^q+(cT+d)(aT+b)^q
+\]
+has its projective zeros in $M^{-1}(\mathbb P^1(\mathbb F_q))$,
+so every finite root lies in $k$. Substitution of $x=R(x^q)$ gives
+$S(x)h_1(x^q)=D(x^q)$, where
+\[
+ D(T)=(ah_0+bh_1)(c^qT+d^q)+(ch_0+dh_1)(a^qT+b^q).
+\]
+The verifier divides $D$ by $Q_z$ and checks the residual directly
+against $T^{2^{32}}-T$. In a repaired row its nonlinear part is a
+single separable quadratic. Its two roots in $\mathbb F_{2^{64}}$
+are exchanged by the $2^{32}$-power map and have binary degree $64$.
+Their binary minimal polynomial is exactly the coefficient norm of
+that quadratic. Its separate witness has fully split residual.
+
+Writing $N$ for coefficient norm from $k$ to $\mathbb F_2$ yields
+\[
+   \bigl(h(x)N(D/Q_z)(x)\bigr)^q
+       =x^{2q\cdot32}N(S)(x).
+\]
+Finite roots on the right and split residual roots on the left have
+binary degrees dividing $32$. A second row removes the sole degree-64
+residual whenever present. Since $q$ is invertible modulo $2^{1229}-1$,
+these identities recover each input in the original multiplicative
+group. Substitution in the starting product gives the asserted
+expressions for the named numerator factors. The witness archive
+is \nolinkurl{data/degree-1229-q256-numerator-descent.json.gz}.
+The replay is \nolinkurl{scripts/check_1229_q256_numerator.py} with
+its NTL backend.
+
+\paragraph{Two actual source factors with half-field images.}
+Each numerator branch contains a source point whose binary minimal
+polynomial $P$ has degree $32$ and whose image under $R$ has degree
+$16$. The corresponding fibre from Section~\ref{sec:1229-q256-dyadic}
+nevertheless eliminates $P(x)$ completely in degree $16$.
+The row numbers are zero-based indices into the numerator archive.
+The point mask represents an element in the binary degree-$64$
+field of the specified row.
+\[
+\begin{array}{l|r|l|l|l}
+ &\text{row}&\text{point mask}&P&\text{image polynomial }L\\\hline
+ \text{Seroussi}&2827&\mathtt{1f07133f8fb4ea84}&\mathtt{1f663bdff}&\mathtt{19ff5}\\
+ \text{product}&6634&\mathtt{04e59f78e9a1e759}&\mathtt{181981bcb}&\mathtt{1846f}
+\end{array}
+\]
+Both rows have positive unit weight. The verifier evaluates the
+archived projectivity at the given point and checks that its image
+is $\mathbb F_{256}$-rational. It checks the two minimal polynomials
+and factors $h_1^{16}L(R)$ over $\mathbb F_2$. In each case the
+factorization consists of $P$ and four distinct degree-$16$
+polynomials. It also verifies the resulting power identity in the
+degree-$1229$ field. All the degree-$16$ values in this reduction
+have expressions in the cubic linear base by
+Section~\ref{sec:1229-all-degree-sixteen}.
+
+\paragraph{Expanded numerator products.}
+For each displayed numerator $A$ the archive gives an identity
+\[
+          A(x)^{16777216}=x^c\prod_h h(x)^{w_h}
+             \quad\text{in }H^\times .
+\]
+Here only nonzero exponents are retained, and the table excludes $x$
+from the counts by degree.
+\[
+\begin{array}{l|r|r|r|r|r|r}
+ &c&\deg h=8&\deg h=16&\deg h=32&\text{raw terms}&
+       \text{labels cancelled}\\\hline
+ \text{product}&11{,}921{,}178{,}624&1&281&18{,}458{,}527&
+ 20{,}116{,}468&221{,}363\\
+ \text{Seroussi}&8{,}650{,}637{,}312&0&317&18{,}496{,}062&
+ 20{,}164{,}828&226{,}423
+\end{array}
+\]
+There are no other noncoordinate degrees. A parent of signed weight
+$w$ gives source exponents $w\cdot32/e$ at points of binary degree
+$e$, and linear residual exponents $-256w\cdot32/e$.
+An auxiliary quadratic is replaced by a row of weight $-w$ after
+substituting its $256$th-power equation. The two coordinate corrections
+then cancel. Summing the remaining corrections with the previous
+coordinate exponent times $256$ gives the displayed $c$.
+
+Exactly 272 of the product numerator labels and 296 of the Seroussi
+numerator labels with nonzero exponent are among the $2080$ inputs
+with $R(z)\in\mathbb F_{2^{16}}$. These two subsets share 47 labels.
+One more exceptional label occurs with net exponent zero in the
+Seroussi calculation. The \texttt{--expand} option in
+\nolinkurl{scripts/check_1229_q256_numerator.py} reconstructs every
+source and residual point, combines like binary minimal polynomials,
+and multiplies the two full products in $H$. The exact signed
+exceptional exponents and raw occurrence counts are retained in
+\nolinkurl{data/degree-1229-q256-numerator-traps.json.gz}.
+
+\paragraph{Numerator expressions avoiding all half-field coincidences.}
+For both pentanomials one can choose the degree-$64$ projectivities
+so that \emph{every} degree-$32$ point $z$ in a source or a split
+residual satisfies $R(z)\notin\mathbb F_{2^{16}}$. This holds before
+combining terms with the same binary minimal polynomial, including
+the terms of every auxiliary row. Keeping the same degree-$64$ inputs
+and their signed weights, change 289 projectivities for the product
+numerator and 314 for Seroussi. Of the replacements, respectively
+167 and 171 have fully split residuals. The other 122 and 143 each
+use one auxiliary with fully split residual. The resulting identities
+$A(x)^{2^{24}}=x^c\prod_h h(x)^{w_h}$ have the following counts,
+excluding the coordinate from the columns by degree.
+\[
+\begin{array}{l|r|r|r|r|r}
+ &c&\deg h=8&\deg h=16&\deg h=32&\text{raw terms}\\\hline
+ \text{product}&11{,}932{,}696{,}576&1&282&18{,}472{,}191&20{,}134{,}148\\
+ \text{Seroussi}&8{,}657{,}879{,}040&0&317&18{,}510{,}361&20{,}183{,}548
+\end{array}
+\]
+The archive \nolinkurl{data/degree-1229-q256-numerator-replacements.json.gz}
+records each changed parent and its new projective witness or witnesses.
+With \texttt{--avoid-half-field} the same verifier constructs the
+$2080$ forbidden masks from the binary fibres, enumerates all finite
+points of every source subline and all split residual roots, and
+checks that none has a forbidden mask. It multiplies the signed
+products in $H$ and compares them to the specified numerator powers.

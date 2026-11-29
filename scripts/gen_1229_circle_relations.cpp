@@ -244,7 +244,93 @@ struct Rel {
     vector<pair<uint16_t, int32_t>> terms;
 };
 
+// A binary norm sends a linear factor with a degree-d constant to its
+// minimal polynomial raised to 20/d. The six numerator factors use x^1024.
+Rel norm_relation(uint32_t center, int radius_index, const uint32_t* roots, int nroots,
+                  const vector<pair<uint16_t, int>>& poles,
+                  vector<int32_t>& coefficients, vector<uint16_t>& columns) {
+    columns.clear();
+    auto add = [&](uint16_t id, int weight) {
+        if (!coefficients[id]) columns.push_back(id);
+        coefficients[id] += weight;
+    };
+    for (uint32_t k = 0; k <= q_val; ++k) {
+        uint32_t point = center ^ norm_roots[radius_index][k];
+        add(minpoly_id[point], TWO_S / minpoly_deg[point]);
+    }
+    for (auto [id, e] : poles) add(id, e * q_val * TWO_S);
+    for (int k = 0; k < nroots; ++k)
+        add(minpoly_id[roots[k]], -int(q_val * (TWO_S / minpoly_deg[roots[k]])));
+    Rel row;
+    row.terms.reserve(columns.size());
+    for (auto id : columns) {
+        if (coefficients[id]) row.terms.emplace_back(id, coefficients[id]);
+        coefficients[id] = 0;
+    }
+    sort(row.terms.begin(), row.terms.end());
+    return row;
+}
+
+void write_header(ostream& out, uint32_t rows) {
+    out.write((char*)&num_vars, sizeof(num_vars));
+    out.write((char*)&rows, sizeof(rows));
+    out.write((char*)var_masks.data(), num_vars * sizeof(uint32_t));
+}
+
+void write_row(ostream& out, const Rel& row) {
+    uint16_t length = row.terms.size();
+    out.write((char*)&length, sizeof(length));
+    for (const auto& [id, coefficient] : row.terms) {
+        out.write((const char*)&id, sizeof(id));
+        out.write((const char*)&coefficient, sizeof(coefficient));
+    }
+}
+
+void matrix_from_circles(const string& csv_path, const string& matrix_path) {
+    constexpr unsigned nrows = 92910;
+    ifstream in(csv_path);
+    string line;
+    if (!getline(in, line) || line != "center,norm_radius,root0,root1,root2,root3,root4,root5")
+        throw runtime_error("unexpected canonical circle CSV header");
+    ofstream out(matrix_path, ios::binary);
+    write_header(out, nrows);
+    vector<int32_t> coefficients(num_vars);
+    vector<uint16_t> columns;
+    vector<pair<uint16_t, int>> poles = {{minpoly_id[0], 1}, {minpoly_id[1], 2}};
+    unsigned count = 0;
+    while (getline(in, line)) {
+        replace(line.begin(), line.end(), ',', ' ');
+        istringstream row(line);
+        uint32_t center, radius, roots[6];
+        if (!(row >> center >> radius) || center >= Q || !radius || radius >= Q || Fq_idx[radius] < 0)
+            throw runtime_error("invalid center or norm radius");
+        for (auto& point : roots) {
+            if (!(row >> point) || point >= Q) throw runtime_error("invalid sextic root");
+            uint32_t square = frob2[point];
+            uint32_t cube = fmul(square, point);
+            uint32_t h0 = fmul(square, cube) ^ square ^ 1;
+            uint32_t h1 = cube ^ point;
+            // R=(T+B^q)(h0+B*h1)+rho*h1 for a circle of norm radius rho.
+            if (fmul(point ^ frobq[center], h0 ^ fmul(center, h1)) != fmul(radius, h1))
+                throw runtime_error("point is not a root of the circle numerator");
+        }
+        sort(roots, roots + 6);
+        if (adjacent_find(roots, roots + 6) != roots + 6) throw runtime_error("repeated sextic root");
+        string extra;
+        if (row >> extra) throw runtime_error("extra column in circle CSV");
+        write_row(out, norm_relation(center, Fq_idx[radius], roots, 6, poles, coefficients, columns));
+        ++count;
+    }
+    out.close();
+    if (!out || count != nrows) throw runtime_error("incomplete canonical circle matrix");
+}
+
 int main(int argc, char **argv) {
+    if (argc == 4 && string(argv[1]) == "--from-circle-csv") {
+        init_field();
+        matrix_from_circles(argv[2], argv[3]);
+        return 0;
+    }
     uint32_t h0_mask = (argc > 1) ? stoul(argv[1]) : 37u;
     uint32_t h1_mask = (argc > 2) ? stoul(argv[2]) : 10u;
     string out_path = (argc > 3) ? argv[3] : "rels_1229_f2.bin";
@@ -325,32 +411,7 @@ int main(int argc, char **argv) {
                 find_roots_rec(R, d, roots, rcnt, rng);
                 if (rcnt != d) continue;
 
-                // Build relation
-                touched.clear();
-                int ci = Fq_idx[c];
-                for (uint32_t k = 0; k <= q_val; ++k) {
-                    uint32_t gam = B ^ norm_roots[ci][k];
-                    uint16_t vid = (uint16_t)minpoly_id[gam];
-                    if (acc[vid] == 0) touched.push_back(vid);
-                    acc[vid] += (int32_t)(TWO_S / minpoly_deg[gam]);
-                }
-                for (auto [vid, e] : h1_facs) {
-                    if (acc[vid] == 0) touched.push_back(vid);
-                    acc[vid] += e * (int32_t)(q_val * TWO_S);
-                }
-                for (int k = 0; k < d; ++k) {
-                    uint32_t delta = roots[k];
-                    uint16_t vid = (uint16_t)minpoly_id[delta];
-                    if (acc[vid] == 0) touched.push_back(vid);
-                    acc[vid] -= (int32_t)(q_val * (TWO_S / minpoly_deg[delta]));
-                }
-                Rel rel;
-                rel.terms.reserve(touched.size());
-                for (uint16_t vid : touched) {
-                    if (acc[vid] != 0) rel.terms.push_back({vid, acc[vid]});
-                    acc[vid] = 0;
-                }
-                sort(rel.terms.begin(), rel.terms.end());
+                Rel rel = norm_relation(B, Fq_idx[c], roots, d, h1_facs, acc, touched);
                 if (!rel.terms.empty()) thread_rels[tid].push_back(move(rel));
             }
         }
@@ -361,19 +422,9 @@ int main(int argc, char **argv) {
 
     // Write binary file
     ofstream out(out_path, ios::binary);
-    out.write((char *)&num_vars, sizeof(num_vars));
-    out.write((char *)&total, sizeof(total));
-    out.write((char *)var_masks.data(), num_vars * sizeof(uint32_t));
-    for (auto &v : thread_rels) {
-        for (auto &rel : v) {
-            uint16_t nt = (uint16_t)rel.terms.size();
-            out.write((char *)&nt, sizeof(nt));
-            for (auto &[vid, coef] : rel.terms) {
-                out.write((char *)&vid, sizeof(vid));
-                out.write((char *)&coef, sizeof(coef));
-            }
-        }
-    }
+    write_header(out, total);
+    for (const auto& rows : thread_rels)
+        for (const auto& row : rows) write_row(out, row);
     out.close();
     cerr << "Saved to " << out_path << "\n";
     return 0;

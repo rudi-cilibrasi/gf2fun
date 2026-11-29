@@ -1,0 +1,144 @@
+\clearpage
+\section{Quadratic descent after an odd extension of the constants}
+\label{sec:1229-odd-extension}
+Use \(q=1024\), \(k=\mathbb F_{q^2}\), and \(R=H_0/H_1\)
+from Section~\ref{sec:dyadic-1229}. The fixed logarithms are the
+1,304,957 binary masks used in Section~\ref{sec:1229-targeted-norms}.
+The octic \(\mathtt{15f}\), its isogeny child
+\(\mathtt{1100c6d95f5}\), and the original Seroussi quadratic
+\(\mathtt{14175ff6b27}\) each admit a split quadratic elimination
+over \(H=\mathbb F_{2^{60}}\). In each case the 1025 source roots
+and the four residual roots have 1029 distinct binary minimal
+polynomials of degree 60, all outside the fixed logarithm table.
+
+Indeed take a root \(\alpha\) of the target \(P\) in
+\(\mathbb F_{2^{120}}\) and use the quadratic
+\((T+\alpha)(T+\alpha^{2^{60}})\) over \(H\).
+The matrices in \nolinkurl{scripts/check_1229_odd_extension.py}
+give the split projective pencils of Section~\ref{sec:dyadic-1229}.
+Their binary coefficient norms satisfy
+\[
+ (P(x)^{120/\deg P}B(x))^{1024}=H_1(x)^{60\cdot1024}A(x),
+\]
+where \(A,B\) are the products of the 1025 and four binary masks,
+respectively. The verifier reconstructs every finite preimage and
+residual root and checks the displayed equality in the degree-1229
+field. The multiplicities 15 and 3 of \(P\) are units modulo \(C\).
+These identities express actual terminal logarithms in terms of
+relative cubics.
+
+\begin{theorem}
+Let \(H/k\) be a finite extension of odd degree \(r\). Consider a
+linear projective pencil with source an \(\mathbb F_q\)-subline
+\(S=M(\mathbb P^1(\mathbb F_q))\subset\mathbb P^1(H)\) with
+\(S\not\subseteq\mathbb P^1(k)\). Suppose its compact numerator contains a
+relative-degree-two target over \(k\). At least one finite source
+point has binary minimal polynomial outside the fixed table.
+If the normalized source coefficients have binary field degree less
+than 523777 and \(C\nmid20r\), at least one such source logarithm has
+nonzero coefficient modulo \(C\) even after collecting the compact
+numerator with the source. In particular this single norm relation
+leaves an additional unknown whenever \(20r<523777\).
+\end{theorem}
+\begin{proof}
+Write \(h\) for the least binary field degree containing all the
+points of \(S\), and \(e\) for the length of the orbit of \(S\)
+under binary Frobenius. Then \(e\mid h\) and \(10\mid h\), the latter
+because cross-ratios of four points on \(S\) give all
+\(\mathbb F_q\setminus\{0,1\}\). The monic finite source polynomial
+has the form \(AT^{q+1}+BT+CT^q+D\). Its normalized coefficients lie
+in \(\mathbb F_{2^e}\), since they are determined by the subline and
+Frobenius acts on them by squaring. The four exponents are distinct,
+so the compact numerator \((AT+B)H_0+(CT+D)H_1\) is defined over
+the same field, and has degree at most six. Its target has binary
+degree 8 or 40, the two solutions to \(d/\gcd(d,20)=2\). If \(e\)
+were odd, the target would have degree at least eight over the
+coefficient field. Thus \(e\) is even.
+
+We first bound the number of source points \(w\) satisfying
+\(R^2(w)\in\mathbb P^1(k)\), where \(R^2\) here denotes composition.
+They give coincidences between \(R^2\circ M\) and
+\(R^2\circ M^{(2^{20})}\) on \(\mathbb P^1(\mathbb F_q)\), where
+the superscript acts on coefficients. These two rational maps of
+degree 25 have at most 50 coincidences unless they agree identically.
+Their equality would give a projective transformation preserving
+\(R^2\). This deck group has order dividing the odd degree 25.
+It fixes 1 and infinity separately, since these are the only two
+poles of multiplicity four. Indeed \(R\) has a simple pole at zero,
+double poles at 1 and infinity, and derivative \(1/T^2\).
+The five simple poles of \(R^2\) are the zeros of \(T^5+T^2+1\).
+In coordinate \(T+1\) their polynomial is \(T^5+T^4+T^2+T+1\);
+a scaling preserving its roots fixes its constant and linear
+coefficients and must be the identity. Thus \(M^{(2^{20})}=M\)
+as projectivities would put \(S\) inside \(\mathbb P^1(k)\).
+The bound 50 includes all the original linear factors and both
+isogeny pullbacks of Section~\ref{sec:quintic-descent}.
+
+Any two distinct \(\mathbb F_q\)-sublines meet in at most two points:
+three distinct points and all cross-ratios in \(\mathbb F_q\)
+determine the subline. For each prime \(p\mid h\), its intersection
+with the maximal proper subfield of degree \(h/p\) consequently has
+size at most two if \(10\mid h/p\). Indeed three such points would
+put the entire subline in that subfield. Otherwise, using the same
+three points, cross-ratios place the intersection inside a subline
+of size \(2^{\gcd(10,h/p)}+1\). Write \(I_p\) for these upper bounds.
+At least \(L=1025-50-\sum_{p\mid h}I_p\) points therefore have exact
+binary degree \(h\) outside the isogeny preimages.
+
+Suppose all source points have known logarithms, with infinity
+omitted. The integer \(h\) divides the lcm of the binary degrees
+in the fixed table, which has 30 distinct prime divisors by exact
+calculation. Only primes 2 and 5 can give \(10\nmid h/p\),
+so \(L>0\). Write \(n_h\) for the number of known degree-\(h\)
+masks after removing the isogeny table. The \(e\) conjugate sublines
+each contain at least \(L\) of these \(hn_h\) points.
+If \(b_u\) counts the lines containing \(u\), then
+\(\sum b_u\ge eL\) and \(\sum b_u(b_u-1)\le2e(e-1)\).
+Cauchy--Schwarz gives
+\[
+                  hn_h\bigl(L+2(e-1)\bigr)\ge eL^2.
+\]
+Moreover \(h/\operatorname{lcm}(10,e)\) is the order of an element
+of \(\mathrm{PGL}_2(\mathbb F_q)\). In fact the indicated Frobenius
+fixes the slopes in \(\mathbb P^1(\mathbb F_q)\) and permutes the
+points of \(S\) by a projectivity on those slopes. The smallest
+power fixing all points is determined by the minimal field degree
+\(h\). The element order is two or divides \(q-1\) or \(q+1\), by
+the repeated, split and nonsplit eigenvalue cases.
+
+Enumerating the tabulated degrees with \(10\mid h\), \(h\nmid20\)
+and \(h/\gcd(h,20)\) odd leaves only
+\[
+       (h,e,n_h)=(30,2,180),\quad(50,2,114),\quad(60,4,72).
+\]
+For each indicated mask the verifier computes binary rank \(4e\)
+for the four values \(1,w,w^q,w^{q+1}\) times a basis of
+\(\mathbb F_{2^e}\), taking \(w\) as the residue of \(T\) modulo
+the mask. Thus no such point satisfies a source equation, a
+contradiction.
+
+Finally allow cancellation in the norm, with \(C\nmid20r\).
+A missing source mask of degree \(d\mid20r\) occurs \(u\) times
+on the finite subline and \(v\) times among compact numerator roots,
+counting multiplicity. Its coefficient is
+\((20r/d)(u-1024v)\). The divisor
+\(C/\gcd(C,20r/d)>1\) exceeds 6144 by the certified prime floor
+of Section~\ref{sec:1229-fourteen}.
+Since \(1\le u\le1025,\ 0\le v\le6\), vanishing therefore forces
+\(u=1024,v=1\).
+The Frobenius of the coefficient field permutes the compact
+occurrences and hence fixes their unique root with this binary mask.
+Consequently \(d\mid e\). Applying the preceding incidence inequality
+to this single binary orbit and \(L=1024\) gives
+\[
+     e\ge d\ge\frac{e\cdot1024^2}{1024+2(e-1)},
+\]
+which forces \(e\ge523777\). Since \(e\mid20r\), this proves the
+stated extension bound as well.
+The target itself has no root in \(H\), because its relative
+degree over \(k\) is two and \(r\) is odd.
+\end{proof}
+The incidence and binary-rank checks use
+\nolinkurl{scripts/check_1229_odd_extension.py}. To replay the
+three field identities as well, pass the executable built from
+\nolinkurl{scripts/check_1229_odd_extension.cpp} with NTL.

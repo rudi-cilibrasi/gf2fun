@@ -1,0 +1,75 @@
+\section{Numerical logarithms of sparse roots modulo a 104-bit divisor}
+\label{sec:1229-three-prime-logarithms}
+
+Let $G=2^{1229}-1$, and let $g$ be the residue of $X$ in the
+$q=1024$ field of Theorem~\ref{thm:1229-q1024-primitive}. The archive
+\path{degree-1229-frobenius-models.json} specifies roots $r_{\rm P}$ and
+$r_{\rm S}$ of the product and Seroussi pentanomials, respectively,
+\[
+\begin{split}
+   P(X)&=X^{1229}+X^{77}+X^{50}+X^{27}+1,\\
+   S(X)&=X^{1229}+X^{15}+X^6+X^2+1.
+\end{split}
+\]
+Put $p=10543179280661916121033$ and
+\[
+ M=36871\cdot46703\cdot p=18155210416805005140772877421329.
+\]
+The two logarithms satisfy
+\[
+\begin{split}
+     \log_g r_{\rm P}&\equiv13465081249102419634202423233850\pmod M,\\
+     \log_g r_{\rm S}&\equiv10475666309274510333891648708906\pmod M.
+\end{split}
+\]
+Their residues at the three primes are
+\[
+\begin{array}{c|rrr}
+  &36871&46703&p\\ \hline
+  \log_g r_{\rm P}&29301&15854&2373589860399956417585\\
+  \log_g r_{\rm S}&2290&22545&3013651495529864377548 .
+\end{array}
+\]
+Multiplying the indicated logarithm by $\pm2^t\pmod M$ gives the
+logarithms of all reciprocal and direct conjugates of its root.
+Write $v_0=g^{G/M}$ and
+$v_i=r_i^{G/M}$ for $i\in\{\mathrm P,\mathrm S\}$. The projections satisfy
+\[
+       v_{\rm P}^{14825003305}v_0^{7851671285}=v_{\rm S}^{1168805533}.
+\]
+
+For the largest component, put $b=g^{G/p}$ and $h=r^{G/p}$.
+We compared $h b^{S_0j}$ to multiplicative powers of $b^{2i+1}$,
+with stride $S_0=7987861079288358465707$. In the group of nonzero exponents
+modulo $p$, $H=\langle-1,2\rangle$ has order $2458$.
+Let $\eta=7^{(p-1)/(24\cdot1229)}\bmod p=9595660204164799817883$.
+Direct modular exponentiation gives $\eta^{12}\in H$ while
+$\eta^4,\eta^6\notin H$, so there are twelve distinct cosets
+$H\eta^\ell$. On the subgroup of order $p$, the absolute traces
+\[
+ \operatorname{Tr}\bigl(z^{(1949+2a)\eta^t}+z^{-(1949+2a)\eta^t}\bigr),
+ \qquad 0\le a<7,\quad 0\le t<12,
+\]
+are constant under $H$ and form twelve cyclically permuted columns
+under the action of $\eta$. A key from the least cyclic rotation
+locates candidate collisions. Two full field equalities
+\[
+    hb^{S_0j}=b^{\epsilon 2^k\eta^\ell(2i+1)}
+\]
+hold for the parameters in this table.
+\[
+\begin{array}{c|rrrrr}
+ r&i&j&k&\ell&\epsilon\\ \hline
+ r_{\rm P}&21981320&132702150&890&2&1\\
+ r_{\rm S}&56672956&54530944&995&10&-1
+\end{array}
+\]
+Subtracting $S_0j$ in the exponent recovers the two residues modulo $p$.
+
+The two collision witnesses are in
+\path{degree-1229-three-prime-logarithms.json}. The script
+\path{check_1229_three_prime_logarithms.py} substitutes each
+archived root into its pentanomial, verifies the three prime-order
+exponentiations in the degree-$1229$ field, reconstructs the logarithm
+by the Chinese remainder theorem, and checks the combined equality
+$g^{(G/M)\log_g r}=r^{G/M}$ directly.

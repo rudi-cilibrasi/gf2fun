@@ -1,0 +1,132 @@
+\section{Three exterior tests in almost all prime and twice-prime degrees}
+\label{sec:trinomial-prime-norms}
+\begin{theorem}\label{thm:trinomial-prime-norms}
+There is an absolute \(c>0\) with the following property. For every
+\(K>0\), all but \(O_K(x/(\log x)^K)\) integers \(6\le n\le x\)
+with \(8\nmid n\) admit at least \(cn/(\log n)^2\) normalized
+trinomials \(T=X^n+X^a+1\) for which no product of one, two or three
+roots, including repetitions, equals one. The same exceptional bound
+applies to primes \(p\le x\) for which either degree \(p\) or
+degree \(2p\) lacks this supply. These exclusions are the first
+three necessary exterior-power tests for primitivity.
+\end{theorem}
+\begin{proof}
+First suppose the norm \(D=n^2-na+a^2\) is prime and congruent to
+3 or 5 modulo eight, with \(D>3\). Primality forces \(\gcd(n,a)=1\).
+The quadratic character of 2 modulo \(D\) is negative, so for
+\(q=2^{(D-1)/2}\) we have \(q\equiv-1\pmod D\).
+A product-one triple forces a root \(x\) of \(T\) with \(x^D=1\)
+by the proof of Theorem~\ref{thm:triple-orbits}, which allows
+repetitions. Set \(u=x^a\). Then both \(u\) and \(1+u=x^n\)
+are \(D\)-th roots of unity. Raising \(1+u\) to the
+\(q\)-th power yields \((1+u)^{-1}=1+u^{-1}\), whence
+\(u^2+u+1=0\), impossible since \(3\nmid D\). An inverse pair
+\(r,r^{-1}\) would give the triple \(r,r,r^{-2}\), and \(T(1)=1\).
+
+Apply \href{https://arxiv.org/abs/1809.10755}{Lam, Schindler and
+Xiao, \emph{On prime values of binary quadratic forms with a thin
+variable}, Theorem~1.1} to \(F(n,a)=n^2-na+a^2\), with fixed
+modulus eight and an indicator weight \(\lambda(n)\). There is a
+fixed squarefree product of small primes \(P_F\). For a fixed odd
+class \(b\bmod8\), the weighted sum of \(\Lambda(F(n,a))\) over
+\(F(n,a)\le Y^2\), \(F(n,a)\equiv b\bmod8\), equals a positive
+constant times the sum of \(\lambda(n)\) over the same pairs with
+\(\gcd(n,a)=\gcd(F(n,a),P_F)=1\), up to
+\(O_L(Y^2/(\log Y)^L)\) for every fixed \(L\).
+The form is primitive and positive definite, its last coefficient is
+one, and \(F(1,a)\) has no zero modulo two, so the theorem's
+constant is positive. Its error bound is uniform for
+\(0\le\lambda(n)\le1\).
+
+Restrict \(n\) to \(1.04Y<n\le1.10Y\) and one fixed nonzero
+residue modulo eight. Since
+\(F(n,a)=(a-n/2)^2+3n^2/4\), all eligible integers \(a\) lie
+strictly between 0 and \(n\), and the interval \(|a-n/2|<Y/5\)
+is eligible throughout. For odd \(n\) take \(a=4\bmod8\),
+giving \(b=5\). For \(n=2\bmod4\) take \(a=n/2\bmod4\),
+giving \(b=3\). For \(n=4\bmod8\) take \(a=1\bmod8\),
+giving \(b=5\). For each odd \(p\mid P_F\) impose \(a=0\bmod p\)
+if \(p\nmid n\), and \(a=1\bmod p\) otherwise. These local choices
+give a class of fixed modulus \(J=8\prod_{2<p\mid P_F}p\).
+Inclusion--exclusion on primes dividing \(n\) outside \(J\) gives
+at least
+\[
+ \frac{2Y}{5J}\prod_{p\mid n,\ p\nmid J}(1-1/p)-O(2^{\omega(n)})
+ \ \gg\ Y/\log Y
+\]
+eligible and coprime pairs for each \(n\). Indeed the product is
+at least \(1/(1+\omega(n))\), by listing the distinct primes in
+increasing order. Also \(2^{\omega(n)}\ll\sqrt n\), by bounding
+\(2\le\sqrt p\) for \(p\ge5\).
+
+Give weight one precisely to the degrees in this interval and class
+with fewer than \(cn/(\log n)^2\) prime values in the indicated
+output class, and let \(E\) count them. Their contribution from
+primes to the weighted von Mangoldt sum is
+\(O(cEY/\log Y)\). Prime powers with exponent at least two
+contribute \(O(Y(\log Y)^2)\) in total. In fact
+\(n+a\omega\) has norm \(F(n,a)\) in the Eisenstein integers,
+where \(\omega^2+\omega+1=0\). Unique factorization gives at most
+\(6(j+1)\) elements of norm \(p^j\). Thus prime squares contribute
+\(O(Y\log Y)\), and exponents \(3\le j\ll\log Y\) contribute
+\(O(Y^{2/3}(\log Y)^3)\).
+
+The main term is \(\gg EY/\log Y\). Choosing \(c\) sufficiently
+small and then \(L>K+1\) gives \(E\ll_K Y/(\log Y)^K\).
+Geometric intervals of ratio \(1.10/1.04\) cover the positive
+degrees and preserve this bound. For primes \(p\), both maps
+\(p\mapsto p,2p\) are injective and their values, for odd \(p\),
+fall among the seven residue classes just treated.
+\end{proof}
+
+\begin{corollary}\label{cor:trinomial-prime-norms-sieve}
+Fix \(B\ge1\) and \(0<\eta<1/2\). For each \(K>0\), all but
+\(O_{B,\eta,K}(x/(\log x)^K)\) primes \(p\le x\) have the following
+property in both degrees \(n=p,2p\). At least
+\(c_{B,\eta}n/(\log n)^2\) normalized trinomials satisfy all three
+exterior tests, have no irreducible factor of degree at most \(B\),
+and have \(|a-n/2|<\eta n\). Each has quotient period
+\[
+              h>(5/4-\eta^2)n^2-2n+1 .
+\]
+For \(n=p\equiv1,7\pmod8\), each has an odd number of irreducible
+factors. Thus in these prime degrees reducibility requires at least
+three factors above the prescribed cutoff.
+\end{corollary}
+\begin{proof}
+Put \(L=\operatorname{lcm}_{d\le B}(2^d-1)\) and apply the same
+thin-variable theorem to \(F_L(n,k)=n^2-Lnk+L^2k^2\).
+Its last coefficient is \(L^2\), so restrict to \(\gcd(n,L)=1\).
+Only finitely many prime seeds are lost. The new form is primitive
+and \(F_L(1,k)\) has no root modulo two. Choose fixed
+\(1<c_1<c_2<2/\sqrt3\) sufficiently close to \(2/\sqrt3\) that
+\(1/c_1^2-3/4<\eta^2\). For \(c_1Y<n\le c_2Y\) every eligible
+\(a=Lk\) is then within \(\eta n\) of \(n/2\); the eligible interval
+in \(k\) still has length \(\gg_{L,\eta}Y\). The modulo-eight
+choices transport to \(k\) since \(L\) is odd. At the finitely many
+odd primes of the local product choose \(k=0\bmod s\) when
+\(s\nmid n\), and \(k=1\bmod s\) when \(s\mid n\); in the latter case
+\(s\nmid L\). Inclusion--exclusion on the other prime divisors of
+\(n\) enforces \(\gcd(n,L^2 k)=1\). The prime-power error is bounded
+by the same representation count since \((n,k)\mapsto(n,Lk)\)
+is injective. The proof above now applies to the restricted intervals
+and form.
+
+At any nonzero element of degree at most \(B\), the \(a\)-th power
+is one, so the trinomial takes the nonzero value \(X^n\). The
+period bound follows from Theorem~\ref{thm:trinomial-quotient-period}
+with \(a(n-a)>(1/4-\eta^2)n^2\). At an odd degree use reciprocity
+to make the interior tap even. Both gaps tend to infinity. Once the
+even tap is at least four, the discriminant of the integer trinomial
+is \((-1)^{n(n-1)/2}n^n\bmod8\), by the trinomial discriminant
+formula. This is one when \(n\equiv1,7\pmod8\), so
+Stickelberger--Swan gives odd factor count.
+\end{proof}
+
+For every fixed \(1<s<106/105\), the same lower count in
+Corollary~\ref{cor:trinomial-prime-norms-sieve} holds with the
+additional requirement that \(n-O_s(n^{1-\kappa(s)})\) roots have
+order greater than \(n^s\). Indeed the exceptional support bound in
+Theorem~\ref{thm:sparse-individual-root-orders} is
+\(o(n/(\log n)^2)\). These are individual orders of roots of the
+same trinomials that satisfy the three exterior-power tests.

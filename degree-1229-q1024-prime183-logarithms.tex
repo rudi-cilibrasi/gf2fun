@@ -1,0 +1,93 @@
+\section{Factor-base logarithms at the 183-bit prime in degree 1229}
+\label{sec:1229-q1024-prime183-logarithms}
+
+Let $g$ denote the residue of $X$ in the binary $q=1024$ model of
+Theorem~\ref{thm:1229-q1024-primitive}, put $G=2^{1229}-1$, and let
+\[
+             p=9536289355314392579996071515160583098298616686033085857 .
+\]
+For each of the $52\,488$ binary monic irreducibles $P$ of degree
+dividing $20$, the archive \path{data/degree-1229-q1024-prime183-logs.bin.gz}
+gives the unique $0\le u_P<p$ satisfying
+\[
+                 (g^{G/p})^{u_P}=P(g)^{G/p}.
+\]
+The normalization is $u_X=1$. The primality of $p$ and its exact
+divisibility of $G$ are recorded with the four known primes.
+Since $g$ is primitive, $g^{G/p}$ has order $p$. Thus the displayed
+identities alone determine the claimed residues.
+
+Together with the projected exponents of
+Theorem~\ref{thm:1229-q1024-primitive}, these residues determine
+$\log_g P(g)$ modulo the $1126$-bit integer
+$G/(36871\cdot46703\cdot10543179280661916121033)$ by the Chinese
+remainder theorem. For example, the known multiplier $(g^3+1)^{-1}$
+in Seroussi's three-place quotient at $j=187$ has logarithm
+$-u_{X+1}-u_{X^2+X+1}$ modulo $p$. Its least nonnegative residue is
+\[
+            5576156495246943268731335261616092666178449606791799813.
+\]
+Using the full exponents $e_P$ of Section~\ref{sec:1229-complete-factor-base-logs},
+the residue $e=(-e_{X+1}-e_{X^2+X+1})\bmod G$ satisfies
+$\gcd(e,G)=1$ and $g^e(g^3+1)=1$. Hence this multiplier itself has
+order $G$. Its binary minimal polynomial has degree $1229$ and weight
+$607$, as verified by substitution in the field.
+The three other places in that
+quotient have degrees $400,400,440$ and require additional logarithms.
+
+\paragraph{Recovering the residues.}
+Use the $92\,910$ canonical split circles of
+Section~\ref{sec:1229-q1024-primitivity}. Each circle gives its original
+integer equation, with no reduction by the $943$-bit cofactor.
+For a circle center $B$ and norm radius $\rho$, gather the $1025$
+points $B+v$ with $v^{1025}=\rho$ in $\mathbb F_{2^{20}}$.
+A point of binary degree $d$ contributes $20/d$ to its factor-base
+coefficient. The matrix builder verifies the six distinct roots of every
+sextic numerator by direct substitution over $\mathbb F_{2^{20}}$. Each contributes
+$-1024(20/d)$, and the denominator $T(T+1)^2$ contributes
+$20480$ and $40960$ at $T$ and $T+1$. These coefficients follow by taking
+the coefficient norm in the circle identity, exactly as for the original
+binary table. The integer matrix has $89\,412\,675$ nonzero entries.
+Its SHA-256 digest starts with \texttt{a51a23dc7816fea7}; the full
+digest is checked during export.
+
+Select $52\,487$ equations and adjoin the row $u_X=1$. The selection
+and diagonal preconditioning use the original binary solver's fixed
+seed. The first Wiedemann pass supplies $104\,976$ moments modulo $p$.
+The half-GCD calculation verifies the full recurrence and a unit
+polynomial determinant. The monic recurrence has degree $52\,488$
+and constant coefficient
+\[
+            3486621237909639986418890706367559838134005570665277067.
+\]
+The second matrix pass evaluates the solution.
+The export checks the normalization and all $92\,910$ original
+equations. All $52\,488$ mask and residue pairs agree with the
+independent GPU reconstruction from a different row selection.
+The native verifier separately tests irreducibility of the
+field modulus and every $P$ and checks every displayed power equality.
+The number of distinct input masks is the full count
+$2+1+3+6+99+52377=52488$ in degrees $1,2,4,5,10,20$.
+
+\begin{sloppypar}
+To replay the matrix solve, use the CSV from
+\path{scripts/enumerate_1229_translated_circles.cpp} with its
+\texttt{--csv} option. Compile \path{scripts/gen_1229_circle_relations.cpp}
+and run it with \texttt{--from-circle-csv} followed by the CSV and the
+matrix output path. Compile \path{scripts/wiedemann_943.cpp} with
+\texttt{-O3 -march=native -fopenmp -DGF2\_FACTOR\_BASE\_PRIME\_183}
+and use its \texttt{--phase1} and \texttt{--phase3} commands. Between
+them run \path{scripts/phase2_minpoly.py} with \texttt{--prime183},
+\texttt{--certify-rank}, \texttt{--seq} and \texttt{--out}.
+The scalar moments are archived in
+\path{data/degree-1229-q1024-prime183-moments.bin.gz}, which can be
+passed directly after \texttt{--seq}. The checksums of the matrix,
+moments, coefficients and CPU solution are recorded in
+\path{data/degree-1229-q1024-prime183-recovery.json}.
+For a direct field replay, compile
+\path{scripts/verify_1229_q1024_prime183.cpp} with OpenMP and NTL and
+pass its path after \texttt{--backend} to
+\path{scripts/check_1229_q1024_prime183.py}. Add
+\texttt{--seroussi-scalar} to check the full exponent of the
+$j=187$ multiplier and its minimal polynomial.
+\end{sloppypar}

@@ -1,0 +1,333 @@
+\clearpage
+\section{Prescribing outer coefficients to reduce primitive weight}
+\label{sec:prescribed-popcount-primitive-compositions}
+
+Let $\gamma=\log_2 3$ and write
+$H(t)=-t\log_2t-(1-t)\log_2(1-t)$ for binary entropy.
+There is a unique $\theta\in(1/2,2/3)$ satisfying
+$\theta=(\gamma-1)H(\theta)$, since the left side increases and the
+right side decreases across this interval with opposite endpoint signs.
+Set
+\[
+ H_*=H(\theta),\qquad A=H_*+\theta=\gamma H_*,
+ \qquad c_*=\frac{A\gamma}{A+\gamma}
+           =\frac{A}{1+H_*}=0.7859121478\ldots .
+\]
+
+\begin{theorem}\label{thm:prescribed-popcount-primitive-compositions}
+For each fixed $c_*<c<1$, put $a=1-c/A$, $b=\min(1/2,c/\gamma)$ and
+$L_0=\log\!\bigl(b(1-a)/(a(1-b))\bigr)$, with natural logarithm.
+The set of degrees $n$ admitting a primitive binary polynomial $F$
+with $\operatorname{wt}(F)\le n^c$ and $F(X+1)$ primitive has lower
+natural density at least $L_0-L_0^2/2$. This exceeds $2.05\%$ for
+$c=0.79$, $5.13\%$ for $c=0.8$ and $26.32\%$ for $c=0.9$.
+The polynomials have the form $F=M(X^d+X^2)$ with $M$ primitive.
+\end{theorem}
+
+\paragraph{Scattered coefficients and the splitting curve.}
+Use the $d$-cycle twist $U$ from
+Section~\ref{sec:positive-density-primitive-compositions} for odd $d\ge3$,
+$q=2^k$ and $n=kd$. On a rational point $P$ write $t=T(P)$ and
+$z=x_0(P)$. The reciprocal of the binary characteristic polynomial
+of $t$ in $\mathbb F_q$ is
+\[
+       C_t(Y)=\prod_{i=0}^{k-1}(1-t^{2^i}Y).
+\]
+Choose $0\le v<k$, put $D=k-v$, and prescribe zero at any $r$ positions
+among the coefficients of $X^v,\ldots,X^{k-1}$ in $X^k C_t(1/X)$.
+The truncated reciprocal lies in the multiplicative group
+$B_D=(1+Y\mathbb F_2[[Y]])/(1+Y^{D+1}\mathbb F_2[[Y]])$.
+The admissible subset $S$ has size $2^{D-r}$. For Fourier coefficients
+normalized by $1/|B_D|$, Parseval and Cauchy--Schwarz give
+\[
+   \widehat{1_S}(1)=2^{-r},\qquad
+   \sum_{\lambda\in\widehat B_D}|\widehat{1_S}(\lambda)|
+       \le 2^{(D-r)/2}.
+\]
+
+For a character $\lambda$ of $B_D$, the Lang character sheaf on the
+truncated big Witt group pulled back by $t\mapsto1-tY$ is lisse of
+rank one and weight zero on the affine $t$-line. Its trace at $t$
+over $\mathbb F_q$ is $\lambda(C_t\bmod Y^{D+1})$, by the Lang norm
+formula (an inverse convention just replaces $\lambda$ by its inverse).
+For nontrivial $\lambda$ its Swan conductor at infinity is between
+$1$ and $D$ by \href{https://web.math.princeton.edu/~nmk/wittchar31.pdf}
+{Katz, \emph{Witt vectors and a question of Keating and Rudnick},
+Lemma~1.1}. Constant field extension preserves this geometric conductor.
+The map $T$ on the twist has tame index $d$ at every point above
+infinity, multiplying the conductor there by $d$. There are $d!/d$
+such geometric points. Consequently every nontrivial $\lambda$ stays
+wild after pullback and after tensoring with any of the tame rank-one
+Kummer sheaves for $z,z+1$ used in
+Theorem~\ref{thm:positive-density-primitive-compositions}. The total
+Swan conductor is at most $d!D$. The trace formula, the
+Grothendieck--Ogg--Shafarevich formula and the curve Riemann hypothesis
+therefore bound every such mixed sum by
+\[
+      \bigl(2g-2+\#\partial U+d!D\bigr)\sqrt q
+           = d!\bigl((d-2)/2+D\bigr)\sqrt q .
+\]
+When $\lambda=1$ the tame Kummer tests and the principal point count
+are those of the preceding theorem.
+
+Retain the same prime-index failure events for $z,z+1$ as in that
+theorem, using just $z$ at $d=3$. In the independent comparison let
+$p_J$ denote the product of the probabilities for a selected set $J$
+of events. The count of their intersection with the coefficient
+restriction is
+\[
+      2^{k-r}p_J+
+      O\!\left(d!(D+d)\,2^{k/2+(D-r)/2}\right)
+\]
+uniformly in $J$. Indeed each subgroup indicator has Fourier
+coefficient absolute sum one, and only the all-principal character term
+contributes the main term. Apply the same lower Bonferroni bound through
+an odd $O(\log\log(3n))$ terms. Its comparison main term is
+$\gg 2^{k-r}/(1+\log n)^2$ and the error relative to $2^{k-r}$ is at
+most
+\[
+    d!(D+d)\,2^{-(v-r)/2}\exp\!\bigl(O(\log(3n)\log\log(3n))\bigr).
+\]
+In particular, if $v-r\ge 2\log_2(d!)+(\log(3n))^2$ and $n$ is
+sufficiently large, there are $\gg 2^{k-r}/(n(1+\log n)^2)$ distinct
+primitive compositions satisfying all the prescribed zeros and the
+primitive-translate condition. Here primitivity of $z$ forces the
+binary degree of $t$ to equal $k$, its norm identity makes $t$
+primitive, and at most $n$ points give one polynomial. Thus
+$M=X^k C_t(1/X)$ is its actual primitive outer polynomial.
+
+\paragraph{Weight after the restriction.}
+Let $m=\lceil\log_2(k+1)\rceil$. Prescribe zero at every
+$v\le i<k$ having more than $\theta m$ ones in its binary expansion.
+The binomial entropy bound gives
+$r\le\sum_{j>\theta m}\binom mj\le 2^{mH_*}=O(k^{H_*})$.
+Take
+\[
+  v=\left\lceil 2^{mH_*}+2\log_2(d!)+(\log(3n))^2 \right\rceil .
+\]
+Whenever $d\log(3n)=o(k)$ this choice has $v<k$ for all large $n$.
+For each $i$ the power $(X^d+X^2)^i$ has exactly
+$2^{\operatorname{popcount}(i)}$ terms. For $v\le i<k$ the sum over
+the allowed indices is at most
+\[
+ \sum_{j\le\theta m}2^j\binom mj\le(m+1)2^{m(H_*+\theta)}.
+\]
+Here $H(t)+t$ increases up to $t=2/3$. The unrestricted indices below
+$v$ contribute at most $3(v+1)^\gamma$. The monic term costs at most
+$2^m$. Using $\gamma H_*=A$, we obtain uniformly
+\[
+     \operatorname{wt}(F)\ll
+        (k^A+d^\gamma)(1+\log n)^\gamma .
+\]
+Indeed $v\ll k^{H_*}+d\log(3n)+(\log(3n))^2$, and the last summand is
+$O(k^{H_*})$ in the stated range. This choice of $\theta$ balances
+the exponents $H(\theta)+\theta$ and $\gamma H(\theta)$ from the two
+parts of the support.
+
+\paragraph{Degree density.}
+The inequality $c>c_*$ gives $a<b$. For $n\in[\eta X,X]$ take
+prime divisors $p$ with $\log p/\log X$ in either of the intervals
+$(a+\delta,b-\delta)$ and $(1-b+\delta,1-a-\delta)$.
+In the first take $d=p$, and in the second take
+$d=n/(2^{v_2(n)}p)$, in each case with $k=n/d$. Discard the
+$o(X)$ multiples of a power of two exceeding $X^{\delta/2}$.
+For fixed sufficiently small $\delta,\eta>0$, both choices have odd
+$d\ge3$, $d\log(3n)=o(k)$,
+$k\ll_\eta n^{1-a-\delta/2}$ and $d\ll_\eta n^{b-\delta}$.
+Hence both terms in the weight bound are less than $n^c$ by a fixed
+power margin. The reciprocal prime sums in the two intervals tend,
+as $X\to\infty$ and then $\delta\downarrow0$, to
+$\log(b/a)+\log((1-a)/(1-b))=L_0$. As in
+Theorem~\ref{thm:positive-density-primitive-compositions}, the
+single prime-divisor counts up to $X$ have total $(L_0+o(1))X$ in
+these successive limits, and the pairwise intersections cost at most
+$(L_0^2/2+o(1))X$. Removing $n<\eta X$ and letting $\eta\downarrow0$
+proves the claim.
+
+\paragraph{A sharper majority estimate.}
+For $c>\gamma/2$ we can use every balanced divisor from the last
+paragraphs of Section~\ref{sec:positive-density-primitive-compositions},
+now with $a=1-c/A$. The adjustment there gives odd
+$n^{a+\xi}\le d\le\sqrt n/(\log n)^2$, for the fixed positive
+margin $\xi$ supplied by the slightly narrower initial interval.
+The two terms $k^A$ and $d^\gamma$ in the weight estimate both have
+a power saving against $n^c$.
+
+Suppose $1/3<a<2/5$, and put $b_0=1-a$, $s=1-2a$. Outside the
+integers with a prime exceeding $n^{b_0}$, failure of a balanced divisor
+requires at least three primes with logarithmic sizes in $(s,a)$, by
+the greedy argument of the preceding section. Four or more such primes
+already give a balanced divisor: the two smallest have sum at most
+$1/2$ and greater than $2s\ge a$. Thus a remaining failure has a unique
+triple with ordered sizes $u\ge v\ge w$, and $v+w>b_0$, since otherwise
+their product for the latter pair is balanced. Repeated large prime
+factors have density zero. Summing $X/(p_1p_2p_3)$ and using the product
+of the three prime reciprocal measures as in the preceding section
+gives the lower-density bound
+\[
+ 1+\log b_0-
+ \int_{b_0/2}^{a}\frac{dv}{v}
+ \int_{b_0-v}^{v}\frac{dw}{w}
+ \max\!\left(0,\log\frac{\min(a,1-v-w)}{v}\right).
+\]
+As before, apply the argument to $a'>a$ before shrinking the margin.
+The boundaries of the integration region have measure zero.
+
+At $c=0.95$ the resulting lower density exceeds $50.25\%$.
+Letting $c\uparrow1$ gives lower density exceeding $55.58\%$ for
+primitive weight at most $n/\log n$, with the translate still primitive.
+The numerical bounds are checked by enclosing the integral from
+above in \path{scripts/check_positive_density_compositions.py}.
+
+\paragraph{An affine space consisting entirely of primitive elements.}
+The same weight bound can hold for a root inside a large binary affine
+space of primitive elements. In the next statement only the
+distinguished root is required to have the improved weight bound.
+
+\begin{theorem}\label{thm:primitive-affine-space-low-weight}
+There are infinitely many $n$ with a primitive root $z$ whose minimal
+polynomial has weight at most $n^{c_*+o(1)}$, such that $z$ belongs
+to a binary affine space of primitive elements in $\mathbb F_{2^n}$
+of size $\asymp n^{2H_* /(1+H_*)}=n^{0.9917107\ldots+o(1)}$.
+On another infinite sequence the weight is
+$O((n\log n\log\log n)^{\gamma/2})$. There the affine space
+containing $z$ has size $\asymp n/(\log n\log\log n)$.
+On both sequences there is a two-dimensional $\mathbb F_s$-space
+$\mathbb F_sz+\mathbb F_s$ whose $s(s-1)$ elements outside
+$\mathbb F_s$ are primitive and have pairwise distinct binary minimal
+polynomials.
+
+For every fixed integer $j\ge1$, set $s=2^j$. For every $c_*<c<1$,
+the degrees $n$ admitting a primitive root $z$ of weight at most $n^c$
+in its minimal polynomial with all of $z+\mathbb F_s$ primitive have
+lower density at least $(L_0-L_0^2/2)/j$. The entire space
+$\mathbb F_sz+\mathbb F_s$ outside $\mathbb F_s$ can instead be
+required primitive with lower density at least
+$(L_0-L_0^2/2)/(j\,\operatorname{rad}(s-1))$.
+\end{theorem}
+
+\paragraph{Simultaneous translates.}
+Take $j\mid k$, $s=2^j$, and any odd $d\ge s+2$. For
+$\lambda\in\mathbb F_s$ the norm of $z+\lambda$ to $\mathbb F_q$ is
+$t+h(\lambda)$ by evaluating $h(X)+t$ at $\lambda$.
+Remove the fibres of $T$ over $h(\mathbb F_s)$ and infinity.
+At a prime $p\mid q-1$, shifts having the same $h(\lambda)$ have
+the same index-$p$ failure event by the norm. Keep a representative for
+each value, choosing $z$ at zero. At every other $p\mid q^d-1$ keep all
+$s$ events. We show that all nonprincipal products in an intersection
+of these tests still have geometrically nonconstant Kummer sheaf.
+
+Project to a prime-order component with some nonzero exponent.
+If $p\mid q-1$, the valuations at a point over a marked finite value
+$c$ see only its representative. For $c\ne0$ this gives its exponent
+times $q^i\equiv1\pmod p$, since the entire fibre is unramified.
+At $c=0$ one obtains twice its exponent, again a unit multiplier.
+If $p\nmid q-1$, take any marked $\lambda\ne0$.
+At $c=h(\lambda)\ne0$ there are $d$ distinct simple roots and at
+most $s$ marked ones. At $c=0$ there are $d-2$ simple roots and at most
+$s-1$ marked simple roots. In either case a simple root is unmarked.
+Assign labels $0,1$ to $\lambda$ and that root, and then interchange
+them. The full $S_d$ action allows both assignments with every other
+label fixed. Subtracting the valuation equations for geometric
+triviality gives the exponent of $\lambda$ times $1-q$, with an extra
+factor of two at $c=0$ from its ramification. This forces that exponent
+to vanish. The remaining exponent for $z$ vanishes by the two-label
+argument at zero. This proves the assertion for every prime component.
+
+The number of geometric punctures has increased by at most $s d!$.
+The mixed character sum bound from the coefficient argument is thus
+$O(d!(D+d+s)\sqrt q)$, including the curve point error for the
+principal term. There are at most $sn$ events, the sum of their
+probabilities is $O(s\log\log(3n))$, and the comparison probability of
+avoiding them all is at least $\exp(-O(s\log\log(3n)))$, by the same
+prime reciprocal bound. Take the lower Bonferroni truncation through
+an odd $R$ of size $C s\log\log(3n)$ for a sufficiently large
+absolute $C$. If $S$ denotes the sum of the probabilities, the tail
+$\sum_{i>R}S^i/i!$ is less than half that comparison probability.
+The number of intersections used is at most $(sn+1)^R$.
+Consequently the preceding coefficient proof with $r$ prescribed zeros
+still gives a positive count, uniformly for large $n$, provided
+\[
+ v-r\ge 2\log_2(d!)+C' s\log(3n)\log\log(3n)
+\]
+for a sufficiently large absolute $C'$. Without prescribed
+coefficients take $D=r=0$, $v=k$.
+For the popcount restriction take $v$ to be the ceiling of the
+right-hand side plus $2^{mH_*}$, whenever this is less than $k$.
+The support estimate then becomes
+\[
+  \operatorname{wt}(M(h))\ll
+     (k^A+d^\gamma)\bigl(\log(3n)\log\log(3n)\bigr)^\gamma ,
+\]
+using $s\le d$. The polynomial $M$ is again primitive.
+
+\paragraph{Scaling and choosing degrees.}
+Let $j\operatorname{rad}(s-1)\mid n$ with $j\mid k$. Each prime
+dividing $s-1$ divides $(2^n-1)/(s-1)$, since this geometric sum
+is $n/j$ modulo $s-1$. Every other prime dividing $2^n-1$ also
+divides the quotient. Thus every scalar in $\mathbb F_s^\times$
+is a $p$th power in $\mathbb F_{2^n}^\times$ for every prime
+$p\mid 2^n-1$. Multiplying by such a scalar preserves primitivity.
+It follows that $az+b$ is primitive for all $a\in\mathbb F_s^\times$
+and $b\in\mathbb F_s$. Choose a binary linear functional $f$ on
+$\mathbb F_s$ with $f(1)=1$. The condition $f(a)=1$ cuts out a
+binary affine space of size $s^2/2$ containing $z$.
+
+For the growing sequences take $d=3s-1$, so $h(\lambda)=0$ for
+every $\lambda\in\mathbb F_s$. Round $k$ up to a multiple of $j(s-1)$.
+First take $k\sim d^{1/H_*}$; the rounding costs $O(s\log s)=o(k)$.
+Here $v=O(d\log n\log\log n)=o(k)$, and $k^A\asymp d^\gamma
+\asymp n^{c_*}$. The relation $s\asymp n^{H_* /(1+H_*)}$ gives the
+first assertion. For the second take $k$ to be the first such multiple
+above $C''d\log d\log\log d$ with $C''$ sufficiently large. The sieve
+without coefficient restrictions applies, with weight $O(k^\gamma)$.
+Now $k\asymp d\log n\log\log n$.
+
+For these two sequences the norm of $az+b$ is $a^dt=a^2t$.
+If two such elements are binary conjugates under the $2^i$th power,
+then $t^{2^i-1}\in\mathbb F_s^\times$. Primitivity of $t$ forces
+$k\mid i$: otherwise the order of this power is
+$(2^k-1)/(2^{\gcd(k,i)}-1)\ge2^{k/2}+1>s-1$.
+The norm then forces the two $a$'s to agree. The $2^i$th power fixes
+the constants and has odd order dividing $d$. An equality
+$z^{2^i}=z+e$ with $e\in\mathbb F_s$ therefore forces $e=0$ by
+iteration, proving equality of the two $b$'s. In particular the
+$s-1$ choices with $b=0$ give distinct primitive polynomials all of
+weight $O(k^\gamma)$, since $h(az)=a^2h(z)\in\mathbb F_q$.
+
+Finally, for fixed $j$ apply the two prime windows of
+Theorem~\ref{thm:prescribed-popcount-primitive-compositions} to $N$
+and put $n=jN$, using the same odd divisor $d$ of $N$. The new $k$
+is $j$ times the old cofactor and eventually $d\ge s+2$.
+The fixed power margins absorb this factor and the extra logarithms
+in the weight bound. Multiplication by $j$ divides lower density by
+$j$. The same argument with $n=j\operatorname{rad}(s-1)N$
+gives the claimed density for the scaled space.
+
+For a finite example take $s=4$, $k=12$, $d=11$ and
+$M=X^{12}+X^{11}+X^{10}+X^4+1$. The composition has degree $132$
+and weight $19$. For its root $z$ the twelve elements
+$az+b$ with $a\in\mathbb F_4^\times$, $b\in\mathbb F_4$ all have
+order $2^{132}-1$ and have distinct binary minimal polynomials.
+The verifier \path{scripts/check_primitive_affine_composition.py}
+factors the group order, tests every prime index, and checks the twelve
+Frobenius orbits directly.
+
+In degree $1020$, take $s=16$, $k=60$, $d=17$ and
+$M=X^{60}+X^{18}+X^9+X^4+1$. Then $F=M(X^{17}+X^2)$ is irreducible
+of weight $27$. For its root $z$ all $240$ elements $az+b$,
+$a\in\mathbb F_{16}^\times$, $b\in\mathbb F_{16}$, are primitive
+and have pairwise distinct binary minimal polynomials. For example,
+choose a binary linear functional $\ell$ on $\mathbb F_{16}$ with
+$\ell(1)=1$. Restricting to $\ell(a)=1$ gives an affine space of $128$
+primitive elements containing $z$. This example has $d=s+1$, below
+the sufficient condition $d\ge s+2$ in the uniform sieve.
+
+The same verifier extracts the $45$ distinct prime factors of
+$2^{1020}-1$ from the archived factor list for $2^{3060}-1$, checks
+their primality and complete product with multiplicities, and tests all
+$16$ translates at every prime index. Each index exponent is divisible
+by $15$, so all scalars preserve these tests. Finally none of the
+$1019$ nonidentity binary conjugates of $z$ belongs to the set of $240$
+values. A conjugacy between two of those values would send $z$ back
+into that set, since Frobenius permutes the scalar field.

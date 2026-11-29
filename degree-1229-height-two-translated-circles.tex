@@ -1,0 +1,115 @@
+\clearpage
+\section{Translated circles eliminate 65,520 height-two leaf directions}
+\label{sec:1229-height-two-translated-circles}
+
+Use the height-two model $(u,v)=(6,246)$ and the leaf coordinates of
+Section~\ref{sec:linear-pullback}. Over $\mathbb Z/G\mathbb Z$, where
+$G=2^{1229}-1$, the split real-circle rows supply at least $65{,}520$
+independent constraints after the $262{,}656$ pullback equations.
+Consequently $196{,}624$ explicit elements generate the full multiplicative
+group. They consist of $131{,}104$ individual leaf norms and
+$65{,}520$ products of two leaf norms.
+
+Let $q=1024$, $B=\mathbb F_q$, $k=\mathbb F_{q^2}$, and use the
+unshifted logarithms $w_t$ of Section~\ref{sec:linear-pullback}.
+Write $[t]=\{t,t^q\}$. For exactly $65{,}520$ parents, the two
+distinct classes $[t],[t+1]$ are both leaves. They are disjoint
+pairs of nonreal classes. Perturb the two leaf logs in a pair by
+$+z,-z$ and leave all other coordinates fixed. This satisfies all
+pullbacks because the two classes have the same parent and neither
+is a pole. These perturbations vary one independent coordinate per
+pair while holding each pair sum fixed.
+
+For real $b,d\in B$ with $d\ne b^2$, the source and compact numerator are
+\[
+ S_{b,d}(X)=X^{q+1}+b(X^q+X)+d,\qquad
+ D_{b,d}(T)=u(T+b)+(bT+d)(T^2+T+v).
+\]
+Translation by one carries the source roots to those of $S_{b+1,d+1}$.
+Whenever both compact numerators split in $k$, add their signed rows.
+The source contributions cancel on every leaf perturbation just described.
+Each real compact has degree at most three, so it contains at most
+one nonreal conjugate pair. After division by the unit $-2q$,
+a paired equation has at most two nonzero entries. A single entry has
+absolute value one or two. Two entries both have absolute value one.
+
+Regard each two-entry equation as a signed edge. A one-entry row
+forces its vertex to zero, and an inconsistent cycle also forces zero
+because two is a unit. In every remaining connected component all
+coordinates equal one variable up to sign. This leaves exactly
+$8{,}447$ free components containing $9{,}581$ of the original
+$65{,}520$ coordinates. On these components, $8{,}447$ individual
+circle rows, divided by two, give a square matrix with $159{,}297$
+nonzero entries. A scalar Krylov certificate attains degree $8{,}447$
+with unit constant separately modulo the four known primes and modulo
+the unfactored cofactor $C$. Thus the minor is invertible modulo $G$.
+The free-component test and the signed graph together determine all
+$65{,}520$ variations, with no field assumption on $\mathbb Z/G\mathbb Z$.
+Taking each pair sum and one of the two entries as its coordinates is a
+unimodular change of leaf basis. The remaining coordinates are therefore
+precisely the single leaves and pair products counted above.
+
+The verifier constructs classes with coordinates
+$(s,n)=(t+t^q,t^{q+1})$. Real classes have $s=0$. For $s\ne0$ the
+criterion is $\operatorname{Tr}_{B/\mathbb F_2}(n/s^2)=1$. A real
+circle contributes weight one at the real point and weight two at
+each nonreal class on $n+bs=d$. The verifier builds every split
+compact by finding a real root of the cubic and solving its quadratic
+cofactor in $k$. It includes all split quadratics at $b=0$.
+The relation receipt is
+\path{data/degree-1229-height-two-translated-circles.json}.
+Run \path{scripts/check_1229_height_two_translated_circles.py}
+to reconstruct the graph, signed minor and full-group rank certificate.
+
+\paragraph{A complete numerical component and a Seroussi quartic.}
+Let $p=36{,}871$, let $W_t=N_{L/H}(x+t)$, and normalize the
+$p$-component by $w_0=1$. In this normalization all $524{,}800$
+values $w_t$ are uniquely determined. The computation uses a square
+matrix consisting of the $262{,}656$ finite split pullbacks,
+$262{,}143$ selected split real circles and the normalization row.
+For an input vector $w$ put $F(s,n)=0$ off the valid labels,
+and $F(s,n)=(1+\mathbf1_{s\ne0})w_{s,n}$ on them.
+A row with source $S_{b,d}$ uses the line sum $\sum_s F(s,d+bs)$.
+Writing $M_b$ for multiplication by $b$ in the binary coordinate
+basis of $B$, the additive Fourier transform of this line sum in $d$
+at $\lambda$ is $\widehat F(M_b^{\mathsf T}\lambda,\lambda)$.
+Thus a two-dimensional Walsh transform and one inverse transform per
+slope compute all the line sums in each matrix application.
+
+After diagonal row scaling, a scalar Krylov sequence of $1{,}049{,}600$
+terms has monic minimal recurrence of degree $524{,}800$ and constant
+$16{,}553\pmod p$. The full degree and nonzero constant certify
+invertibility over $\mathbb F_p$. Inverse polynomial evaluation gives
+the normalized solution. Direct substitution checks all $262{,}656$
+pullbacks, all $698{,}021$ split real circles and the anchor.
+
+For the Seroussi factor at $j=643$ in
+Section~\ref{sec:1229-height-two-sparse-pencils}, the monic quartic
+$P$ has coefficients $(611,994,214,226,1)$ in increasing order.
+The sums of the $w_t$ over the source, the poles and the roots of the
+quadratic $U$ are respectively $31{,}380$, $15{,}807$ and $17{,}425$
+modulo $p$, with multiplicities. Consequently the normalized exponent
+of $N_{E/H}P(x)$ is
+\[
+ (2\cdot31{,}380+2q\cdot15{,}807-q\cdot17{,}425)/(2q)
+   =27{,}433 \pmod p .
+\]
+In the archived original field, using its common primitive generator
+$g$, direct exponentiation gives
+\[
+ W_0^{G/p}=(g^{G/p})^{35{,}145},\qquad
+ (N_{E/H}P(x))^{G/p}=(g^{G/p})^{29{,}877}.
+\]
+Here $G=2^{1229}-1$ and $W_0=N_{E/H}(x)^2$. The first equality
+verifies the normalization is available. The second independently
+recovers $29{,}877/35{,}145=27{,}433\pmod p$.
+
+\begin{sloppypar}
+\path{scripts/check_1229_height_two_radon.py} verifies the archived
+normalized vector and quartic. With its NTL backend
+\path{scripts/check_1229_height_two_radon.cpp}, the verifier checks
+the original-field powers. Its \texttt{--rank} option reconstructs
+the scalar sequence on CUDA and checks the complete recurrence.
+The normalized vector and digest receipt have prefix
+\path{data/degree-1229-height-two-radon-36871}.
+\end{sloppypar}

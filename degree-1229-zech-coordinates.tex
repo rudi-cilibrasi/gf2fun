@@ -1,0 +1,311 @@
+\clearpage
+\section{A primitive quartic coordinate for two unresolved logarithms}
+\label{sec:1229-zech-coordinates}
+
+Let $H=\mathbb F_{2^{1229}}$ and let $g$ be the primitive binary
+coordinate of Section~\ref{sec:1229-q1024-primitivity}. Write
+$L(v)$ for the exponent modulo $C$ determined by
+$v^K=(g^K)^{L(v)}$. The cubic input $D=T^3+T^2+1$ of
+Section~\ref{sec:elliptic-eight} and the octic input
+$P=T^8+T^6+T^4+T^3+T^2+T+1$ of Section~\ref{sec:elliptic-seven}
+are governed by two translations of powers of a single primitive element.
+Put $B=T^4+T^3+T+1$, $b=B(g)$, and $Z_j=L(b^j+1)$ for $j=1,3$.
+Then
+\[
+ B=(T+1)^2(T^2+T+1),\qquad B+1=TD,\qquad
+ P=B^2+B+1,\qquad B^3+1=(B+1)P.
+\]
+The certified factor logarithms give $L(b)=2L(g+1)+L(g^2+g+1)$.
+Its gcd with $C$ is one, and $b^{(2^{1229}-1)/p}\ne1$ at each of
+the four primes dividing $K$. Thus $b$ is primitive and
+\[
+                  L(D(g))=Z_1-1,\qquad L(P(g))=Z_3-Z_1 .
+\]
+
+There is also an exact order certificate for a simple norm preimage.
+Take $E=H(\omega)$ with $\omega^2+\omega+1=0$, oriented as in
+quaternary model 21149. Put $Q=2^{1229}+1$, $z=b+\omega$, and
+$u=z/(z+1)$. The conjugate of $z$ is $z+1$, so $z^Q=P(g)$ and
+$u=z^{1-2^{1229}}$. Testing the four prime divisors of the squarefree
+integer $Q$ from Section~\ref{sec:2458-projective-orders} shows
+that the indices of $u,\omega u,\omega^2u$ in the norm-one group
+are respectively $1,3,1$. As $Q$ and $2^{1229}-1$ are coprime, this gives
+\[
+                   \operatorname{ord}_E(z)=Q\operatorname{ord}_H(P(g)).
+\]
+For $s(t)=t+t^{-1}$, direct substitution further gives
+\[
+ P(g)s(u)=1,\qquad P(g)s(\omega u)=b^2,\qquad
+ P(g)s(\omega^2u)=(b+1)^2.
+\]
+In particular $s(u)$ and $s(\omega u)$ together generate $H^\times$,
+since their ratio in one orientation is the primitive element $b^2$.
+In this orientation $u^{Q/3}=\omega$. Hence the Dickson polynomial of
+Section~\ref{sec:period-logs} gives the explicit primitive value
+$P(g)D_{1+Q/3}(P(g)^{-1})=b^2$.
+
+Degree four is the least possible degree of a polynomial $f$ with
+$N(f(g))=P(g)$. More generally suppose $N(f(g)/h(g))=P(g)$ for nonzero
+$f,h\in\mathbb F_4[T]$ with $\deg f\le614$ and $\deg h\le610$.
+Both sides of $f\bar f=P h\bar h$ have degree at most $1228$, where the
+bar acts on coefficients. Since $g$ has degree $1229$ over $\mathbb F_4$,
+equality at $g$ implies the polynomial identity. The binary irreducible
+octic $P$ factors over $\mathbb F_4$
+as the conjugate quartics $B+\omega$ and $B+\omega^2$. Consequently
+at least one divides $f$. At degree four these two, up to a nonzero
+scalar, are the only polynomial norm preimages.
+
+The additive coordinates are explicit as well. The order of $2$ modulo
+$1229$ is $1228$, so the binary factorization of $T^{1229}-1$ consists
+of $T+1$ and the irreducible cyclotomic polynomial of degree $1228$.
+The Frobenius orbit of a nonconstant trace-one element therefore forms
+a normal basis. Its annihilator divides $T^{1229}-1$, the cyclotomic
+factor acts by the nonzero trace, and $T+1$ does not annihilate it.
+Here $y=P(g)=b^2+b+1$ has trace one. In its normal basis the verified
+half-trace $\sum_{j=0}^{614} y^{4^j}=b$ is primitive. It also has trace
+one and hence is itself normal.
+
+\paragraph{Numerical logarithms of translated norms.}
+Let $k=\mathbb F_{2^{20}}$. Its elements have $52{,}488$ distinct
+binary minimal polynomials $F$. Factoring each $F(B(T))$ and using
+the logarithm table of the elliptic split verifier gives $2{,}202$
+values $F(b)$ for which every factor has a recorded logarithm.
+The counts at degrees $1,5,10,20$ are respectively $1,4,42,2{,}155$.
+The field replay verifies all projected exponents and all four
+prime-index powers. Exactly $2{,}201$ values are primitive. The
+exception, at the binary coefficient mask $F=\mathtt{0x1e7be9}$,
+has index $46{,}703$. At $F=T+1$ and $F=T^2+T+1$, factorization leaves
+precisely $D$ and $P$, respectively, as the unlisted factors.
+
+For $y=P(g)$ there are exactly $930$ scalars $c\in k$ for which
+$P(T)+c$ splits into eight distinct linear factors over $k$.
+They give $53$ binary conjugacy classes, with $4,7,42$ classes of
+degrees $5,10,20$. In every case $F(y)$ is primitive for the
+minimal polynomial $F$ of $c$. This also certifies the full translated
+norm $N_{Hk/H}(y+c)=F(y)^{20/\deg F}$, because $20$ is coprime to
+$2^{1229}-1$.
+
+To reproduce the split count, factor $F(S^2+S+1)$ and, for each
+irreducible factor $J(S)$, factor $J(B(T))$. All roots of $F(P(T))$
+lie in $k$ precisely when every final irreducible has degree dividing
+$20$. In that event every intermediate root also lies in $k$, since
+it is $B(t)$ for some final root $t$. Thus the first table supplies
+all intermediate factorizations required for the split fibres.
+A derivative test checks simplicity. Multiplying the certified
+factors gives the projected exponent, which the verifier also checks
+by field arithmetic. The counts, torus orders and two unresolved
+directions replay with \nolinkurl{scripts/check_1229_zech_coordinates.py}
+and the \texttt{--residues} mode of
+\nolinkurl{scripts/census_1229_factor_base.cpp}.
+
+\subsection{A cyclic cubic coordinate and quadratic norm quotients}
+\label{sec:1229-zech-transfers}
+The cubic $D$ and octic $P$ occur in the two certified order
+formulas for a root of $X^{1229}+X^{819}+X^{683}+X^{136}+1$
+from Sections~\ref{sec:elliptic-eight} and~\ref{sec:elliptic-seven}.
+The cubic has a primitive translated coordinate with more smooth
+fibres. Set
+\[
+           w=\frac{g^3+g+1}{g^2+g},\qquad
+           D(g)=(g^2+g)(w+1).
+\]
+Over $k=\mathbb F_{2^{20}}$ there are $349{,}526$ finite constants
+$c$ for which the complete fibre of $w(T)=c$ is rational.
+They give $17{,}496$ binary minimal polynomials $F$ of $c$.
+Among all $52{,}488$ constant classes, the fixed logarithm table
+also accounts for $F=T$, giving $17{,}497$ numerical logarithms
+$L(F(w))$. All $17{,}497$ are units modulo $C$. Exactly $17{,}496$
+values are primitive. The exception, at mask $F=\mathtt{0x197b7d}$,
+has index $46{,}703$.
+
+Indeed $w(T)$ is the sum of the orbit of $T$ under the projectivity
+$T\mapsto1/(T+1)$ of order three. Its degree is three, so it is a
+quotient by this group. Over $\mathbb F_{2^e}$ with $e\mid20$, the
+group has $h_e=2$ rational fixed points when $e$ is even and none
+when $e$ is odd. They are the primitive cube roots of unity.
+The remaining rational points occur in triples, and $0,1,\infty$
+are the fibre over infinity. Thus the number of finite split values,
+including ramification, is $(2^e+1-h_e)/3-1+h_e$.
+A nonsplit unramified fibre has constant extension degree three,
+which is coprime to $20/e$. It stays nonsplit in $k$.
+Subtracting proper subfield counts yields respectively $0,1,1,2,33,17459$
+binary classes in degrees $1,2,4,5,10,20$.
+The verifier factors each homogenized $F(g^3+g+1,g^2+g)$ and
+subtracts $\deg(F)L(g^2+g)$. The numerator of $w$ has a recorded
+logarithm and $w$ passes every prime-index test in $K$.
+
+A change of projective coordinate on the original $b$ permutes
+its translated norms up to one common denominator. In fact if
+$M=(aT+b_0)/(cT+d)$ has coefficients in $k$, then
+\[
+ N(M(b)+t)=
+ \frac{N((a+tc)b+b_0+td)}{N(cb+d)} \qquad(t\in k).
+\]
+Nonzero scalar norms are one. Each linear numerator corresponds to
+the projectively permuted direction, with a constant numerator at
+the pole. The cyclic cubic coordinate changes the rational function
+of $g$ itself.
+
+\paragraph{Frobenius heights.}
+For $z\in H$ define the height of a reduced map $U/V$ by
+$\max(\deg U,\deg V)$. The least height of a separable rational map
+sending $z$ to a nonidentity binary conjugate $z^{2^j}$ is
+\[
+\begin{array}{c|rrrrr}
+       z&g&b&w&D(g)&P(g)\\\hline
+       \text{height}&5&609&610&609&609\\
+       \text{one minimizing }j&1219&1109&15&735&146 .
+\end{array}
+\]
+These minima hold for any coefficient field of finite degree coprime
+to $1229$. After applying any projectivity over that field to $z$ or a binary conjugate of $z$,
+they hold for the same shifts $1\le j<1229$ and, equivalently, over
+all shifts $j\not\equiv0\pmod{1229}$. To verify the binary result let $f$ be the minimal
+polynomial of $z$ and $t=X^{2^j}\bmod f$. Run Euclid on $(f,t)$
+until the first remainder $U$ of degree $\le614$, retaining its
+coefficient $V$ on $t$. The Euclidean recurrence gives
+$\deg V=1229-\deg(\text{previous remainder})\le614$, including the
+initial row $U=t$, $V=1$ when $\deg t\le614$.
+Writing $U=Af+Vt$, consecutive Euclidean rows have determinant one,
+so $A,V$ are coprime. Any common factor of $U,V$ would then divide
+the irreducible $f$, which has greater degree. A second bounded
+fraction must agree by cross multiplication since $2\cdot614<1229$.
+The verifier checks coprimality and the congruence for every returned
+bounded row and excludes squares by formal differentiation.
+Over the stated constant extensions $f$ retains degree $1229$.
+Uniqueness of a bounded fraction with monic denominator forces its
+coefficients to be fixed by constant conjugation. For a projectivity
+$M$ the equation transforms by $M$ on the input and
+$M^{(2^j)}$ on the output, preserving height and separability.
+
+The pair $(X,Y)=(z,z^{1024})$ nevertheless gives a short rational
+expression for the primitive generator $g^{1024}$. For
+$z=w,D(g),b,P(g)$ the respective bidegree bounds for a numerator
+and denominator are $(2,6)$, $(1,7)$, $(3,11)$ and $(7,26)$.
+For example, write $[m](Y)$ for the binary polynomial with
+coefficient mask $m$ in hexadecimal. For $z=D(g)$ the quotient is
+\[
+  g^{1024}=
+   \frac{[96](Y)+X[27](Y)}{[40](Y)+X[0a](Y)}.
+\]
+For $z=w$ the numerator is $[74](Y)+X^2[06](Y)$ and the
+denominator $[1c](Y)+X[6a](Y)+X^2[1f](Y)$.
+These identities hold on the entire rational parameter curve:
+write $R(t)=(t^5+t^2+1)/(t^3+t)$ and write $z=U(g)$.
+Substituting $(X,Y)=(U(R(t)),U(t))$ in each displayed or archived
+quotient gives $t$ in $\mathbb F_2(t)$ by polynomial multiplication.
+The cleared denominators are nonzero of degree less than $1229$,
+so evaluation at $t=g^{1024}$ is valid. Thus each mixed quotient
+has full order $2^{1229}-1$.
+
+\paragraph{Quadratic translates through the octic.}
+In $\mathbb F_{16}$ take $v^4+v+1=0$, $s=v$ and $p=v^3+v^2+1$.
+The coefficient norm of $Q(T)=T^2+sT+p$ to $\mathbb F_2$ is $P$.
+The norm of $g^2+sg$ is the primitive element $g^4(g^4+g+1)$,
+as checked using the recorded logarithm and the four known primes.
+The quadratic $Q$ is irreducible over $\mathbb F_{16}$ and remains
+so in $k$, an extension of odd degree. For $a\in k$, put
+$d_a=a^2+sa+p$, $z=(g+a)^{-1}$ and $Y_a=z^2+(s/d_a)z$. Then
+\[
+       Y_a+d_a^{-1}=\frac{Q(g)}{d_a(g+a)^2}.
+\]
+For each $a$ precisely $2^{19}$ finite translates of this
+quadratic in $z$ split over $k$, since its additive map has kernel
+of size two. The inverse projectivity in $g$ preserves projective
+splitting, so each of these translates has a numerical norm
+logarithm from the linear-factor table. Taking the norm of the
+displayed target translate from $Hk$ to $H$ gives
+\[
+  V_{a,0}=\frac{P(g)^5}{F_a(g)^{2m_a}},\qquad
+ m_a=20/\deg F_a,
+\]
+where $F_a$ is the binary minimal polynomial of $a$. All $52{,}488$
+constant classes give distinct values.
+
+More generally replace the denominator by its $2^j$-th power and
+call the resulting quotient $V_{a,j}$, $0\le j<1229$.
+The $64{,}507{,}752$ values have pairwise coprime indices on the
+component of order $C$. To see this, set $e_a=m_a L(F_a(g))$.
+The verifier forms $S(X)=\prod_a(X-e_a^{1229})$ over
+$\mathbb Z/C\mathbb Z$, then evaluates $S'$ at its roots by
+monic remainders in the product tree. The product of all evaluations
+is a unit modulo $C$. Thus no two $e_a^{1229}$ coincide at a prime
+dividing $C$. The order of $2$ at each such prime is $1229$, and
+the $e_a$ are units, so the normalized offsets $2^{j+1}e_a$ are
+pairwise distinct at each prime. Subtracting them from $5L(P)$
+gives the projected logarithms in question.
+
+At most thirteen different quotients can lose order at a prime of $C$,
+by Section~\ref{sec:1229-small-factor-floor}. For a known prime $p\mid K$,
+the verifier stores the $1229$ distinct conjugates of
+$(P(g)^5)^{(2^{1229}-1)/p}$. For each $a$, a match with
+$F_a(g)^{2m_a(2^{1229}-1)/p}$ gives the unique failing shift at $p$;
+a denominator projection of one gives none. Thus even before counting
+matches, at least $64{,}507{,}752-4\cdot52{,}488-13=64{,}297{,}787$
+of the displayed quotients are primitive.
+
+The projective pole $a=\infty$ adds the initial target $P(g)^5$
+with offset zero. Every finite offset is a unit at each cofactor prime,
+and $P(g)$ passes the four known-prime tests. Consequently
+$P(g)$ and each individual $V_{a,j}$ generate $H^\times$.
+
+\paragraph{Cubic translates with every finite pole.}
+There is a corresponding family through $D$. For $a\in k$, write
+$z=1/(g+a)$, $A=a^2/D(a)$ and $B=(a+1)/D(a)$.
+The denominator $D(a)$ is nonzero since $3\nmid20$. Direct expansion
+gives the target
+\[
+      z^3+Az^2+Bz+1/D(a)=\frac{D(g)}{D(a)(g+a)^3}.
+\]
+Translation by $A$ depresses the left-hand cubic in $z$ to
+$u^3+\lambda u$ plus a constant, where
+$\lambda=(a^2+a+1)/D(a)^2$. For $\lambda\ne0$, every completely
+split unramified fibre has three roots $h,l,h+l$ and six orderings.
+Their coefficient condition is
+\[
+           (h+\omega l)(h+\omega^2 l)=h^2+hl+l^2=\lambda .
+\]
+The invertible linear change gives $|k|-1$ solutions. Exactly three
+have $h=0$, $l=0$ or $h=l$. Thus there are precisely
+$(|k|-4)/6=174{,}762$ fully split unramified translates. When
+$a=\omega,\omega^2$ one has $\lambda=0$, and there are
+$(|k|-1)/3=349{,}525$ such translates. Every one has a numerical
+linear-factor norm logarithm.
+
+Taking the norm of the target gives
+$W_{a,0}=D(g)^{20}/F_a(g)^{3m_a}$. Again twist the denominator by
+$2^j$ to define $W_{a,j}$, and adjoin $W_{\infty}=D(g)^{20}$.
+The very same discriminant proves that their cofactor indices are
+pairwise coprime, since $3$ is a unit modulo the group order.
+The cubic $D(g)$ passes all four known-prime tests. It therefore
+generates $H^\times$ together with each $W_{a,j}$. Including the
+projective pole, the cubic family has at least $64{,}297{,}788$
+primitive values by the uniform bound.
+
+\paragraph{Exact known-prime tests in the octic family.}
+Among the $64{,}507{,}753$ octic-family values, exactly $3155$ fail
+at a known prime. There are $1794$ failures at $36{,}871$ and $1361$
+at $46{,}703$, with disjoint supports, and none at the other two
+known primes. Only three of the failures are untwisted. The
+cofactor has at most thirteen prime factors counted with multiplicity,
+so at least $64{,}504{,}585$ of these explicit values are primitive.
+For each $a$ and prime $p\mid K$ the test compares the projection
+of $F_a(g)^{2m_a}$ against all $1229$ conjugates of the projection
+of $P(g)^5$ by the power $(2^{1229}-1)/p$. The matching orbit
+position gives precisely the failing twist.
+
+For each of the two target polynomials the $K$-th powers of all
+$64{,}507{,}752$ finite quotients were compared with $r^{Ke}$ for
+$e=\pm1,\pm3,\pm5,\pm7$ of all irreducible degree-$1229$
+pentanomial roots, up to conjugacy and reciprocity. The normal-basis
+correlation of Section~\ref{sec:1229-bivariate-partners} gives
+$38{,}434$ prefix hits for the octic family and $38{,}139$ for the
+cubic at 32 bits. Direct field traces leave none at 64 bits.
+Four prescribed shifts of the transported Seroussi root reproduce
+its full cache signature and its exact field element in each search.
+The Python driver takes the compiled C++ verifier. Its optional
+\texttt{--cache} argument replays both sparse comparisons.
+\begin{verbatim}
+scripts/check_1229_zech_transfers.py
+scripts/check_1229_zech_transfers.cpp
+\end{verbatim}

@@ -1,25 +1,33 @@
-// One field residue occupies 63 radix-2^32 words and one 31-bit top word.
+// The 64-word buffer holds a residue modulo 2^MERSENNE_BITS-1.
 // The host checks signed accumulator bounds before launching a matrix product.
+#ifndef MERSENNE_BITS
+#define MERSENNE_BITS 2047
+#endif
+static_assert(MERSENNE_BITS > 32 && MERSENNE_BITS < 2048 && MERSENNE_BITS % 32 != 0,
+              "the top word must be partially filled");
+constexpr int top_word = MERSENNE_BITS / 32;
+constexpr int top_bits = MERSENNE_BITS % 32;
+constexpr unsigned top_mask = (1U << top_bits) - 1;
 using Word = unsigned int;
 using U64 = unsigned long long;
 using I64 = long long;
 
 __device__ void normalize(I64 *digits) {
     I64 carry = 0;
-    for (int i = 0; i < 63; ++i) {
+    for (int i = 0; i < top_word; ++i) {
         I64 value = digits[i] + carry;
         digits[i] = static_cast<Word>(value);
         carry = value >> 32;
     }
-    I64 top = digits[63] + carry;
-    digits[63] = static_cast<Word>(top) & 0x7fffffffU;
-    carry = top >> 31;
-    // 2^2047 is one modulo the group order. This also handles negative carries.
+    I64 top = digits[top_word] + carry;
+    digits[top_word] = static_cast<Word>(top) & top_mask;
+    carry = top >> top_bits;
+    // End-around reduction also handles negative carries.
     while (carry) {
-        for (int i = 0; i < 64 && carry; ++i) {
+        for (int i = 0; i <= top_word && carry; ++i) {
             I64 value = digits[i] + carry;
-            digits[i] = static_cast<Word>(value) & (i == 63 ? 0x7fffffffU : 0xffffffffU);
-            carry = value >> (i == 63 ? 31 : 32);
+            digits[i] = static_cast<Word>(value) & (i == top_word ? top_mask : 0xffffffffU);
+            carry = value >> (i == top_word ? top_bits : 32);
         }
     }
 }

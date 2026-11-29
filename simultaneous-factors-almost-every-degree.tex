@@ -1,0 +1,220 @@
+\clearpage
+\section{Large degree and large order on one factor in almost every degree}
+\label{sec:density-simultaneous-factors}
+\begin{theorem}\label{thm:density-simultaneous-factors}
+Fix \(1<s<8/5\), \(\epsilon>0\), and any nondecreasing real
+function \(L(n)\to\infty\). In a set of degrees \(n\) of natural
+density one, at least \(n^{3-s-\epsilon}\) distinct squarefree binary
+pentanomials share an irreducible factor of degree greater than
+\(n^{1/L(n)}\) whose roots have order greater than \(n^s\).
+
+For a positive lower density of degrees, one may require degree
+greater than \(n^\gamma\) and order greater than \(n^s\) on one
+factor of a squarefree pentanomial whenever
+\[
+             0<\gamma<0.677\left(1-\frac{5(s-1)}3\right).
+\]
+In particular the degree and order can simultaneously exceed
+\(n^{1/9}\) and \(n^{3/2}\). Both constructions use support exponents
+with a common prime divisor.
+\end{theorem}
+\begin{proof}
+Choose \(s<t<8/5\). For each dyadic interval \([H,2H)\), take the
+least power of two \(q>(2H)^t+1\) and fix a primitive
+\(\beta\in\mathbb F_q\). Write \(R=q-1\). For all but
+\(O_t(H^{1-\eta})\) degrees \(h\in[H,2H)\), at least
+\(c_t h^{3-t}\) distinct squarefree pentanomials of degree \(h\)
+annihilate \(\beta\), for some \(\eta>0\). For \(t\ge3/2\) this
+is Theorem~\ref{thm:prescribed-factors-density-one}. For \(t<3/2\),
+Theorem~\ref{thm:jacobi-primitive-factor} applies in every
+sufficiently large degree, using an exponent strictly between \(t\)
+and \(3/2\) for its field-size condition. Call the exceptional
+degrees bad. Dyadic summation gives \(O_t(Y^{1-\eta})\) bad degrees
+up to \(Y\), decreasing \(\eta\) if necessary.
+
+Let \(p\) be an odd prime and \(h\) a good degree. Each of its
+selected polynomials \(f\) gives \(f(X^p)\) of degree \(n=ph\).
+It has five distinct terms and is squarefree since its roots are
+nonzero and \(X^p-\beta'\) is separable for every nonzero root
+\(\beta'\) of \(f\). Among the \(p\) preimages of \(\beta\) there
+is a common root \(z\) of exact order \(pR\). Indeed, the
+\(p\)-th power map from the cyclic group of order \(pR\) onto the
+one of order \(R\) maps generators onto generators. There are
+\(\varphi(pR)/\varphi(R)\ge p-1\) such preimages of \(\beta\).
+The degree of \(z\) is \(\ord_{pR}(2)\ge\ord_p(2)\), and
+\[
+                  pR>ph^t=n^t/p^{t-1}.
+\]
+
+For the density-one claim choose \(t\) close enough to \(s\) and
+\(0<b<1/3\) small enough that
+\[
+        t-b(t-1)>s,\qquad (1-b)(3-t)>3-s-\epsilon .
+\]
+Work on \([X,2X)\), and put
+\(H_X=\min(\sqrt{L(X)},\sqrt{\log X})\), for large \(X\).
+Consider prime divisors \(p\) between \(X^{1/H_X}\) and \(X^b\)
+with \(\ord_p(2)>p^{1/3}\).
+In \([U,2U]\) every excluded odd prime divides
+\(\prod_{j\le (2U)^{1/3}}(2^j-1)\). Its logarithm is
+\(O(U^{2/3})\), so the sum of reciprocals of excluded primes
+above the lower endpoint is \(o(1)\) by dyadic summation.
+By the prime harmonic sum the sum \(S\) of reciprocals of the
+remaining primes is \(\log(bH_X)+o(1)\to\infty\).
+For a uniformly sampled integer in \([X,2X)\), the number of its
+prime divisors in this set has mean \(S+O(X^{b-1})\) and variance
+\(O(S+X^{2b-1})\). To see the latter, expand the square and use
+\(1/(pq)+O(1/X)\) for the probability of divisibility by two
+distinct primes. Thus only \(o(X)\) integers in the interval
+have no such divisor.
+
+The number of pairs \((n,p)\) with \(p\le X^b\) and bad quotient
+\(h=n/p\) is at most
+\[
+        O_t\left(\sum_{p\le X^b}(2X/p)^{1-\eta}\right)
+        \ll_t X^{1-\eta(1-b)}=o(X).
+\]
+Hence almost every \(n\) in the interval has a suitable prime and
+good quotient. We have \(\ord_p(2)>X^{1/(3H_X)}>n^{1/L(n)}\)
+for large \(X\). The choices of \(b,t\) give the desired order
+and count, absorbing the fixed constant in \(c_t h^{3-t}\) by
+the strict exponent margin.
+
+For positive lower density write \(\kappa=0.677\).
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/82225}
+{Kurlberg--Pomerance, Lemma 20} gives
+\(\ord_p(2)>p^\kappa\) for a positive lower proportion of primes.
+Choose \(t<8/5\) close enough to \(8/5\) that there exist
+\[
+      \gamma/\kappa<a<b<(t-s)/(t-1).
+\]
+The reciprocals of these primes in \([X^a,X^b]\) sum to
+\(\gg_{a,b}1\). Indeed partial summation uses their counting
+function \(\gg x/\log x\), and the endpoint terms cost
+\(O(1/\log X)\). Counting multiples gives \(\gg X\) pairs
+in \([X,2X)\), and the preceding bad-quotient bound costs
+\(o(X)\) since \(b<1\). Each \(n\) is counted at most
+\(\log(2X)/(a\log X)\) times. On what remains the degree exceeds
+\(X^{a\kappa}>n^\gamma\) for large \(X\), and the order exceeds
+\(n^{t-b(t-1)}>n^s\).
+\end{proof}
+
+For a finite instance, substitute \(X^{1229}\) in the degree-1229
+pentanomial with taps \(1,107,205\) from
+Section~\ref{sec:jacobi-primitive-factors}. The new polynomial
+\[
+      X^{1510441}+X^{251945}+X^{131503}+X^{1229}+1
+\]
+has at least two irreducible factors of degree 11052 whose roots have
+exact order 322173747. Indeed its degree-18 seed factor is primitive,
+\(1229\) is prime, \(\ord_{1229}(2)=1228\), and \(1229\) is
+coprime to \(2^{18}-1\). Each of the 18 conjugates gives 1228
+preimages of order \(1229(2^{18}-1)\), all of degree
+\(\operatorname{lcm}(1228,18)=11052\).
+\nolinkurl{scripts/check_sparse_prescribed_factors.py} checks the
+seed and these order computations.
+
+\subsection*{Explicit proportions of degrees}
+\begin{corollary}
+Fix \(1<s<8/5\). For small fixed \(\gamma>0\) the lower natural
+density of degrees admitting a squarefree pentanomial with one factor
+of degree \(>n^\gamma\) and root order \(>n^s\) is
+\(1-O_s(\gamma)\). For \(s=3/2\), each row gives a lower density
+on which at least \(n^{7/6}\) such pentanomials share the same factor.
+\[
+\begin{array}{c|ccc}
+ \gamma&1/25&1/180&1/4800\\\hline
+ \text{lower density greater than}&52\%&93.33\%&99.74\%
+\end{array}
+\]
+Also, for \(0<\alpha<1\), all but
+\(O_{s,\alpha}(X/(\log X)^{1-\alpha})\) degrees \(n\le X\) admit a
+factor of degree \(>\exp((\log n)^\alpha)\) and root order \(>n^s\)
+in a squarefree pentanomial.
+\end{corollary}
+\begin{proof}
+Use the lifting construction of Theorem~\ref{thm:density-simultaneous-factors}
+on \([X,2X)\). Choose \(s<t<8/5\) and
+\(0<a<b<(t-s)/(t-1)\). A good quotient \(h=n/p\) with
+\(X^a\le p\le X^b\) gives the desired order and
+\(\gg_t n^{(1-b)(3-t)}\) distinct pentanomials with the same factor.
+The number of integers with a bad quotient for any such \(p\) is
+\(O_t(X^{1-\eta(1-b)})\), as above. For fixed \(\theta<1/2\),
+the primes in \([U,2U]\) with \(\ord_p(2)\le p^\theta\) divide
+\(\prod_{j\le(2U)^\theta}(2^j-1)\). They have reciprocal
+sum \(O_\theta(U^{2\theta-1})\). Dyadic summation therefore excludes
+only \(O_\theta(X(X^a)^{2\theta-1})\) multiples in \([X,2X)\).
+Any remaining prime in the interval gives degree \(>X^{a\theta}\).
+
+For the numerical bounds write \(Z\) for the number of distinct prime
+divisors in \([X^a,X^b]\) of an integer chosen uniformly in \([X,2X)\).
+Its binomial moments for fixed \(a,b,j\) satisfy
+\[
+ j!\,\mathbb E\binom Zj\longrightarrow
+ I_j(a,b)=\int_{\substack{a\le u_i\le b\\\sum_i u_i\le1}}
+                    \prod_{i=1}^j\frac{du_i}{u_i}.
+\]
+An ordered tuple of distinct primes with product \(P\le2X\)
+contributes \(1/P+O(1/X)\). There are \(O_{a,b,j}(X/\log X)\)
+such tuples, by fixing the first \(j-1\) primes and bounding the
+number of choices for the last by \(O(X/(p_1\cdots p_{j-1}a\log X))\).
+The reciprocal sums of the first primes are bounded. Thus rounding
+errors, products in \((X,2X]\), and repeated primes all contribute
+\(o(1)\); for repeats use \(\sum_{p\ge X^a}1/p^2=o(1)\).
+For each subinterval of \([a,b]\) the prime harmonic sum converges
+to the integral of \(du/u\). Taking products gives the displayed
+formula since the boundary of the simplex has measure zero.
+
+The Bonferroni lower bound for at least one qualifying prime is
+\[
+             \sum_{j=1}^{30}(-1)^{j+1}I_j(a,b)/j!.
+\]
+Take \(s=3/2\), \(t\) approaching \(8/5\) from below, \(b\)
+approaching \(1/6\) from below, and \(a\) approaching \(2\gamma\)
+from above, with \(b<(t-s)/(t-1)\) throughout. Take \(\theta<1/2\)
+with \(a\theta>\gamma\). The support-count exponent exceeds \(7/6\).
+The integrals are continuous in \(a,b>0\), so it suffices to prove
+strict inequalities at the limiting endpoints.
+
+Partition \([a,b]\) into cells \([i/Q,(i+1)/Q]\) with \(Q=7200\).
+Each cell has mass \(\log((i+1)/i)\). For the positive terms use
+only boxes with \(\sum i\le Q-j\), so every point in the box is
+admissible. For the negative terms use all boxes with \(\sum i\le Q\),
+which cover the simplex. Cell masses are bounded by rational numbers
+using the positive series
+\(2\sum_{h\ge0}(2i+1)^{-(2h+1)}/(2h+1)\) and its geometric tail.
+The coefficient of \(T^\ell\) in the \(j\)-th power of the cell-mass
+polynomial sums the boxes with lower endpoints totaling \(\ell/Q\).
+Outward integer rounding and these finite convolutions give lower
+bounds \(0.520000211,\ 0.933332600,\ 0.997471364\), respectively.
+\nolinkurl{scripts/check_lifted_factor_density.py} checks each one.
+
+For the uniform bound fix \(b,t\) in terms of \(s\) and write
+\(y=X^a\). An integer without a prime divisor in \([y,X^b]\)
+has the form \(uv\), with all primes of \(u\) below \(y\) and all
+primes of \(v\) above \(X^b\). For \(v=1\) the logarithm of the
+small-prime part is at least \(\log X\). Its mean is \(O(\log y)\),
+by summing \((\log p)/p^j\) for \(p<y,\ j\ge1\), using the elementary
+estimate \(\sum_{p<y}(\log p)/p=O(\log y)\). On \([X,2X)\) each
+prime power \(p^j\le2X\) divides at most \(2X/p^j\) integers.
+Hence this case costs \(O(X\log y/\log X)\).
+
+For \(X^b\le Y\le2X\) there are \(O_b(Y/\log X)\) integers
+\(1<v\le Y\) with all primes above \(X^b\). To see this, fix all
+prime factors with multiplicity except the largest. If their product
+is \(w\), the prime number theorem gives \(O(Y/(w b\log X))\) choices
+for the last prime. There are \(O_b(1)\) factors, and the sum of
+the reciprocals of all eligible \(w\) is bounded using
+\(\sum_{X^b<p\le2X}1/p=O_b(1)\). Sum the resulting bound at
+\(Y=2X/u\) and use
+\(\sum_u1/u\le\prod_{p<y}(1-1/p)^{-1}=O(\log y)\).
+Thus the complete interval test misses \(O_b(X\log y/\log X)\)
+integers, uniformly in \(2\le y<X^b\).
+
+For the first claim take \(a=3\gamma,\ \theta=2/5\).
+For the last claim keep \(\theta=2/5\) and take
+\(y=\exp(3(\log X)^\alpha)\). The small-order primes and bad
+quotients cost less than the stated exceptional bound, and
+\(y^\theta>\exp((\log(2X))^\alpha)\) for large \(X\).
+Dyadic summation gives the assertions up to \(X\).
+\end{proof}

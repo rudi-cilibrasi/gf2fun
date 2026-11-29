@@ -1,0 +1,78 @@
+\section{Exact orders of cyclotomic trace values at a Gauss period}
+\label{sec:1229-cyclotomic-trace-orders}
+Let $n$ and $p=2n+1$ be primes, with the signed powers of two exhausting
+$(\mathbb Z/p\mathbb Z)^\times$. Choose a primitive $p$th root $z$ in
+characteristic two and put $a=z+z^{-1}$ and $G=2^n-1$.
+For odd $t>1$ let $U_t(T)$ be the polynomial whose roots are
+$y+y^{-1}$ for primitive $t$th roots $y$, taken up to inversion.
+Write $\Phi_t$ for the ordinary cyclotomic polynomial reduced modulo two.
+For $p\nmid t$ there are just two possibilities:
+\[
+\begin{cases}
+ U_t(a)=1,&\text{some prime }\ell\mid t\text{ is }1\text{ or }-1\pmod p,\\
+ \langle U_t(a)\rangle=\langle a\rangle,&\text{otherwise.}
+\end{cases}
+\]
+For conductors divisible by $p$ the full classification is
+\[
+ U_p(a)=0,\qquad U_{ps}(a)=U_s(a)^{-1}\ (s>1,\ p\nmid s),
+ \qquad U_t(a)=1\ (p^2\mid t).
+\]
+
+To prove the first assertion let $k(d)$ be the exponent modulo $n$
+such that $2^{k(d)}\equiv\pm d\pmod p$. The Dickson factorization
+$D_t(T)=T\prod_{d\mid t,\ d>1}U_d(T)^2$ and
+$D_d(a)=a^{2^{k(d)}}$ give $U_t(a)=a^e$, where
+\[
+ 2e\equiv\sum_{d\mid t}\mu(t/d)2^{k(d)}
+ \equiv 2^{k(t/\operatorname{rad}t)}
+           \prod_{\ell\mid t\ {\rm prime}}(2^{k(\ell)}-1)\pmod G.
+\]
+The product follows from additivity of $k$ on the signed residue group.
+For $0<j<n$ we have $\gcd(2^j-1,G)=2^{\gcd(j,n)}-1=1$.
+Thus the exponent is zero in the first case and a unit modulo $G$ in
+the second. For conductors divisible by $p$, use the Laurent identity
+$Z^{\varphi(t)/2}U_t(Z+Z^{-1})=\Phi_t(Z)$ at $Z=z$.
+For odd $s>1$ the integer $\Phi_s(1)$ is odd, as it divides $s$.
+With $p\nmid s$, the identity
+$\Phi_{p^v s}(Z)=\Phi_s(Z^{p^v})/\Phi_s(Z^{p^{v-1}})$
+gives the asserted values, including the power of $z$ in the Laurent
+identity. When $s=1$ and $v\ge2$, the geometric sum for
+$\Phi_{p^v}(z)$ is $p=1$ in characteristic two and the same Laurent
+factor is one.
+
+In degree $1229$ there are precisely $1593$ odd conductors $t>1$ with
+$\deg U_t=\varphi(t)/2<1229$. Their largest is $5775$. Every prime
+dividing one of them is at most $2457$, so all $1593$ values have the
+same exact multiplicative order as $a$. They belong to $1230$ distinct
+Frobenius orbits. The least weight of their degree-$1229$ minimal
+polynomials is $109$, attained only by $U_{983}(a)$. The period passes
+all four known prime-index tests and $a^K\ne1$, where $K$ is the
+product of those four primes. Its exact order is open here.
+
+The enumeration recursively adjoins odd prime powers subject to
+$\prod_{\ell^v\parallel t}\ell^{v-1}(\ell-1)\le2456$.
+It constructs each $U_t$ by exact polynomial division from the Dickson
+recurrence, checks its value against the factored exponent, and
+computes its minimal polynomial in the period field. A separate
+composition evaluates the extremal polynomial at $U_{983}(a)$.
+See \nolinkurl{scripts/check_1229_period_units.py} and
+\nolinkurl{scripts/check_1229_period_units.cpp}.
+
+\paragraph{Two Frobenius differences.}
+Let $d_j=2^j-1$ for $1\le j<1229$. Every $d_j$ is a unit modulo
+$G$. The least weight of the minimal polynomial of $a^{d_jd_k}$
+is $85$. The same minimum holds for $a^{d_k/d_j}$, where division
+is taken modulo $G$. Both minima are attained by $a^3$. Indeed
+$d_{n-j}\equiv-2^{-j}d_j\pmod G$, so replacing a shift by its
+negative preserves the weight by reciprocal and Frobenius symmetry.
+The two searches therefore require $188805$ unordered pairs and
+$376996$ ordered pairs, respectively. The optional \texttt{--pairs}
+replay checks them all. For a direct construction write the minimal
+polynomial of $a$ as $A(T^3)+TB(T^3)+T^2C(T^3)$.
+The minimal polynomial of $a^3$ is
+\[
+            A(Y)^3+YB(Y)^3+Y^2C(Y)^3+YA(Y)B(Y)C(Y).
+\]
+This is the norm under $T^3=Y$. It is monic of degree $1229$ and
+vanishes at $a^3$, which has degree $1229$ and the same order as $a$.

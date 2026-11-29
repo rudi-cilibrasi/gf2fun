@@ -1,0 +1,46 @@
+\section{Numerical reduction of the Product denominator sector}
+\label{sec:1229-product-quadratic-sector}
+
+Take the original shift-$80$ pencils of
+Section~\ref{sec:1229-product-cubic-frontier}. The degree-$320$
+denominator contributes $1058841$ degree-$80$ parents at the second level.
+Let $U$ be the signed product of their third-level source and compact
+factors, with the fixed power of $H_1(g)$ accounted for separately. Then
+\[
+       U=g^b\prod_{m\in\mathcal U}m(g)^{e_m},
+       \qquad |\mathcal U|=1068169226,\qquad
+       \gcd(b,2^{1229}-1)=1.
+\]
+There are $1068169224$ binary degree-$40$ places and two binary octics,
+$\mathtt{12b}$ and $\mathtt{1d7}$, each of exponent $-5$. All are
+relative quadratics over $\mathbb F_{2^{20}}$.
+
+The original denominator pencils give $1089547368$ records after
+collecting equal binary places within each parent. Combining their
+signed weights leaves $1068232051$ distinct nonzero terms. Of these,
+$48225$ have individual full logarithms, including $47223$ degree-$40$ places
+and $1002$ of the $1004$ places of lower binary degree. An additional $9682$ exact numerical
+products involve disjoint sets of two or three quadratic places.
+Of these, $9640$ come from ordinary Hermitian pencils with relative
+compact factors of degrees one and two. The other $42$ come from
+factoring $H_1^{20}P(H_0/H_1)$ for a binary degree-$20$ base place $P$.
+These relations lower the remaining support by $14600$ further places.
+
+Specifically, if $\prod m(g)^{k_m}=g^\ell$, subtract $t k_m$ from
+each unknown exponent in the row and add
+$t(\ell-\sum_{m\text{ known}} k_m L(m))$ to the numerical exponent.
+The support change counts any newly introduced place as well as every
+vanishing exponent. The archived rows have disjoint quadratic supports,
+so the changes add without further cancellations between rows.
+Independent field powers verify the $48225$ individual logarithms and
+all $9682$ numerical products.
+
+\begin{sloppypar}
+The signed ledger and full exponents are in
+\path{data/degree-1229-product-quadratic-sector.json.gz}. The numerical
+replay is \path{scripts/check_1229_product_quadratic_sector.py}
+with \texttt{--power} pointing to the factor-base powering executable.
+The optional \texttt{--sector} and \texttt{--dyadic} arguments replay
+the entire original denominator, including the exceptional matrix
+and all signed incidences.
+\end{sloppypar}

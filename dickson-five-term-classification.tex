@@ -1,0 +1,99 @@
+\clearpage
+\section{Only two sparse irreducibles are Dickson compositions}
+\label{sec:dickson-five-term-classification}
+
+Let $D_d$ be the binary Dickson polynomial defined by
+$D_d(V+V^{-1})=V^d+V^{-d}$. For every odd $d\ge3$ and every
+nonconstant binary polynomial $M$ with $M(0)=1$,
+\[
+             \operatorname{wt}\bigl(M(D_d)\bigr)
+                    \ge 2+\lfloor\log_2d\rfloor .
+\]
+The bound is attained at every $d=2^u-1$, $u\ge2$, by $M(Y)=Y+1$.
+Across all integers $d>1$, the only irreducible binary trinomials
+or pentanomials of the form $M(D_d)$ are
+\[
+              X^3+X+1,\qquad X^9+X^7+X^5+X+1 .
+\]
+Both are primitive.  The degree-nine example occurs for $d=3$ and $d=9$.
+
+\paragraph{Forced coefficients at the leading end.}
+For odd $d$, $D_d$ is odd in its exponents and has linear coefficient
+one. Taking a square root of an inseparable outer polynomial preserves
+its weight after composition. We can therefore assume $M'\ne0$.
+The sum $G$ of the odd-exponent terms of $M(D_d)$ is itself in
+$\mathbb F_2[D_d]$. Write $n=dk$ for its degree. Both $n$ and $k$ are
+odd, and its outer polynomial has degree $k$ and only odd exponents.
+The monic polynomials $D_1,D_3,\ldots,D_k$ form a basis for the odd
+polynomials through degree $k$. Since $D_i(D_d)=D_{id}$, the
+coefficients of $G$ at degrees strictly above $n-2d$ coincide with
+those of $D_n$.
+
+For $0\le j<n$ the binary coefficient at $X^{n-2j}$ in $D_n$ is
+$\binom{n-1-j}{j}\bmod 2$, counting negative degrees as zero.
+This follows from $D_{h+1}=X D_h+D_{h-1}$ and Pascal's identity,
+or by writing the usual integral Dickson coefficient as
+$\binom{n-j}{j}+\binom{n-j-1}{j-1}$ before reduction modulo two.
+It equals one if every set bit of $j$ is set in $n-1-j$.
+
+In each complete interval $2^i\le j<2^{i+1}\le d$ such a $j$
+exists. Put $N=n-1$. If bit $i$ of $N$ is zero, take $j=2^i$.
+Otherwise put $c=N\bmod 2^i$ and take
+$j=2^i+(2^i+c)/2$. Here $i\ge1$ and $c$ is even with
+$c\le2^i-2$. Subtracting $j$ borrows across bit $i$, so $N-j$
+has bit $i$ set and its lower $i$ bits equal $(2^i+c)/2$.
+These intervals and $j=0$ give $1+\lfloor\log_2d\rfloor$
+distinct odd positive terms. The constant supplies the remaining term.
+At $d=2^u-1$ the same bit criterion selects exactly
+$j=2^h-1$, $0\le h<u$, showing sharpness. Indeed it requires
+$j\mathbin{\&}(j+1)=0$, and $j\le(d-1)/2$.
+
+\paragraph{Outer degree and the small right degrees.}
+An even $d$ gives only squares, since $D_{2e}=D_e^2$. Suppose now
+that $F=M(D_d)$ is irreducible of weight at most five, with odd
+$d\ge5$. The preceding argument gives at least three odd terms.
+Every positive-degree monomial in $\mathbb F_2[D_d]$ would be
+divisible by $D_d$, which has a nonzero root
+$\xi+\xi^{-1}$ for a primitive $d$th root of unity $\xi$.
+Consequently the even part of $F$ cannot consist of its constant
+and just one other term. Since $F(1)\ne0$, there are exactly four
+positive terms and all are odd. In particular $G=F+1$, $n=\deg F$
+and $k=\deg M$. The least exponent $a$ of $G$ is the order of
+vanishing of $M(Y)+1$ at zero because $D_d$ has linear coefficient one.
+Hence $a\le k$.
+
+If four terms are forced above $n-2d$, then
+$n-2(d-1)\le a\le n/d$, so $k\le2$. Its oddness gives $k=1$.
+Every $d\ge9$ forces four such terms, and every $d\ge17$ forces
+five. For $d=9,11,13,15$ it remains to test $D_d+1$.
+The polynomials for $d=11,13$ have the root one. For $d=15$,
+$D_{15}=D_5(D_3)$ and $D_5(1)=1$, so $D_3+1$ is a proper divisor.
+For $d=9$ the polynomial is the displayed primitive pentanomial.
+
+For $d=5$ take a root $t$ of $M$ over $\mathbb F_q$ with $q=2^k$.
+Irreducibility of $F$ requires $D_5(X)+t$ to be irreducible over
+this field. Write $t=v^5+v^{-5}$ in the algebraic closure and
+choose a primitive fifth root $\xi$. The five distinct roots, since
+$t\ne0$, are $\xi^i v+\xi^{-i}v^{-1}$. Frobenius permutes their
+indices by $i\mapsto \epsilon qi+c$ for some $\epsilon\in\{1,-1\}$
+and $c\bmod5$: it preserves or interchanges $v^5$ and $v^{-5}$.
+As $k$ is odd, $q\equiv\pm2\pmod5$, and this permutation has a
+fixed point. Thus $d=5$ is excluded.
+
+For $d=7$ the forced indices $j<7$ for
+$n\equiv1,3,5,7\pmod8$ are, respectively,
+\[
+ \{0,1,2,4\},\quad\{0,1,3,4,5\},\quad
+ \{0,1,2,5,6\},\quad\{0,1,3\}.
+\]
+Four or more indices would require $k=1$, whereas $D_7+1$ has the
+root one. In the remaining class $n\equiv7\pmod8$, the three upper terms are
+$X^{n-7}D_7$. A fourth term $X^a$ would give $D_7\mid X^a$,
+which is impossible.
+
+Finally $D_3=X^3+X$, so the classification of
+Theorem~\ref{thm:all-projective-five-term-compositions} gives exactly
+the two displayed polynomials at $d=3$. The verifier
+\path{scripts/check_dickson_five_term_classification.py}
+checks the small Dickson polynomials, the residue table and both full
+orders by integer arithmetic on binary coefficient masks.

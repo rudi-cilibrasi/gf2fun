@@ -1,0 +1,98 @@
+\clearpage
+\section{A Gauss-period bridge and six height-two sparse-factor logarithms}
+\label{sec:1229-height-two-gauss-bridge}
+
+Write $M=18155210416805005140772877421329$ for the product of the
+three smallest known prime divisors of $G=2^{1229}-1$. Use the
+height-two model $(u,v)=(6,246)$ of
+Section~\ref{sec:1229-height-two-translated-circles} and its anchor
+$W_0=N_{L/H}(x)$. Let $g$ be the common primitive generator and $a$
+the Gauss period of Section~\ref{sec:1229-period-cubic-logarithms}.
+Exponentiation in the two original coordinates and independent
+Frobenius collision certificates give
+\[
+ \log_g W_0=4216069019690577522870157215319\pmod M .
+\]
+This is a unit modulo $M$. Changing the base gives
+\[
+ \begin{aligned}
+ \log_{W_0}a&=754010620304469977993905086684 \pmod M,\\
+ \log_{W_0} N_{E/H}(P_{643}(x))&=15107532020702883600531075092008
+ \pmod M .
+ \end{aligned}
+\]
+Here $P_{643}$ is the Seroussi quartic from
+Section~\ref{sec:1229-height-two-sparse-pencils}. These exponents
+specify powers after raising both sides to $G/M$.
+
+Let $s_0,s_1$ be the respective sparse roots with taps $(29,58,400)$
+and $(256,461,922)$, and let $w_0,w_1$ be their parameters in
+Section~\ref{sec:1229-period-cubic-logarithms}. In particular
+$s_0^{29}=w_0^2(w_0+1)$. For a source $v$ in
+\[
+ \{a\}\cup\{s_i,w_i,w_i+1,w_i^2+w_i+1 : i=0,1\},
+\]
+search the $1{,}229$ degree-below-$1{,}229$ representatives of
+$v^{2^j}$ over $B=\mathbb F_{1024}$. They give $3{,}782$ cubic and
+$2{,}773$ quartic incidences. Six places divide the compact numerator
+of a nonsingular norm circle after factoring over
+$k=\mathbb F_{1024^2}$. Each place norm therefore reduces completely
+to the height-two linear norms by the identity of
+Section~\ref{sec:1229-height-two-sparse-pencils}. The last column
+gives its independently verified exponent to $W_0$ modulo $M$.
+\[
+\begin{array}{c|r|r|r}
+ v&j&\deg P&\log_{W_0}N_{E/H}(P(x))\\\hline
+w_0+1&840&3&6462730253961287751872763602250\\
+a&873&3&14153090668497983702824102108909\\
+w_0^2+w_0+1&175&4&10708143606663941235981094837690\\
+w_0^2+w_0+1&814&4&6098435527203023287355356867835\\
+s_1&824&4&3896086344432603132721109254709\\
+w_0&840&3&1906195052635848380905843363381\\
+\end{array}
+\]
+For each of these six factors the $36{,}871$ component computed from
+its circle agrees with direct discrete logarithms. All six pass the
+four known prime-index tests and have nontrivial $C$-projection.
+
+At $j=840$, the two complete representatives of $w_0^{2^j}$ and
+$(w_0+1)^{2^j}$ each have two linear factors and one quadratic
+in addition to the specified cubic. Let $B_0,B_1$ be the two
+degree-seven products of these four irreducibles. Their respective
+remaining relative factor degrees are
+\[
+ (21,48,225,426,501),\qquad(3,6,18,26,31,79,148,149,221,540).
+\]
+Norming $s_0^{29}=w_0^2(w_0+1)$ extracts the complete linear-norm
+expression $N_{E/H}(B_0(x)^2B_1(x))$ from
+$s_0^{290\cdot2^{840}}$. Likewise $s_1^{10\cdot2^{824}}$ has a
+degree-seven solved product consisting of three linears and the
+specified quartic. Its remaining relative degrees are
+$(9,10,20,29,58,236,859)$. Each of these two extracted products
+and its complementary product passes all four known prime-index tests
+and has nontrivial $C$-projection. Their logarithms to $g$ modulo
+$M$, in the order (extracted product, complementary product), are
+\[
+\begin{array}{c|r|r}
+ s_0 & 228572125642142372862603826015 & 3390341193946920950413580849526\\
+ s_1 & 8813278535138452591802831831085 & 2947743947782166695261818080079
+\end{array}
+\]
+Both extracted-product logarithms have independent 74-bit collisions.
+The complementary exponents also pass direct powering. The sparse
+roots' full orders remain open.
+
+\begin{sloppypar}
+\path{scripts/check_1229_height_two_gauss_bridge.py} verifies the
+shared period embedding, ten collision logarithms, the two complementary
+logarithms, fourteen original-field norms and the indicated order
+projections. Its optional NTL backend uses the matching C++ source.
+\path{scripts/check_1229_height_two_period_factors.py} verifies the
+six source identities in the field, including the recorded small
+factor multiplicities. The option \texttt{--profiles} factors the
+complete representatives. Supplying a completed height-two cofactor
+vector with \texttt{--cofactor} and an output path with
+\texttt{--export} verifies the six place exponents, the six extracted
+products and the two joint cubic or degree-seven products directly
+in the common field before writing them.
+\end{sloppypar}

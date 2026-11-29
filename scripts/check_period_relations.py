@@ -5,12 +5,14 @@ import csv
 import json
 import sys
 from collections import Counter
+from fractions import Fraction
 from functools import lru_cache
 from math import lcm
 from pathlib import Path
 
 from check_1229_wheel import EXTENDED_BOUND
-from check_degree_1229 import COFACTOR, KNOWN, check_known_order
+from check_1229_direct_moment import LOCAL_INDEX_FLOOR, LOCAL_WEIGHTS
+from check_degree_1229 import KNOWN, check_known_order
 from check_factor_base import DATA, irreducible, irreducible_counts, modulus, moment_bound, polynomial
 from find_factor_base_logs import insert, recover
 from period_coordinate import CANDIDATES, DEGREE, coordinate, frobenius_indices, mask_of, period_polynomial
@@ -21,9 +23,31 @@ RELATIONS = DATA / "degree-1229-period-relations.jsonl"
 TARGETS = DATA / "degree-1229-period-targets.csv"
 COMPACT_TARGETS = DATA / "degree-1229-period-compact.csv"
 WHEEL_TARGETS = DATA / "degree-1229-period-wheel.csv"
+LOCAL_TARGETS = DATA / "degree-1229-period-local.csv"
 INDEX_FLOOR = 86483186594349058
 ORIGINAL_MOMENT = (INDEX_FLOOR, 129, 3)
 WHEEL_MOMENT = (EXTENDED_BOUND + 1, 136, 3)
+LOCAL_MOMENT = (LOCAL_INDEX_FLOOR, len(LOCAL_WEIGHTS)-1)
+LOCAL_REMOVED = {
+    8357, 8381, 8825, 9045, 9733, 9773, 9905, 10265, 10373, 10413,
+    10445, 10505, 10805, 10829, 10857, 11237, 11545, 12037, 12041, 12133,
+    12197, 12481, 12549, 12597, 13377, 13637, 13801, 13905, 14305, 14365,
+    14845, 15061, 15205, 15545, 15881, 15937, 16069, 16121, 16189, 16225,
+}
+LOCAL_SCORE = Fraction(572269512369724804232324847705287675346949175881254959,
+                       466305718300960084641691245682573129005818236108800)
+
+
+def period_score(counts, moment):
+    weights = LOCAL_WEIGHTS if moment == LOCAL_MOMENT else None
+    return moment_bound(counts, *moment, weights=weights)
+
+
+@lru_cache(maxsize=1)
+def check_local_floor():
+    from check_1229_small_factor_floor import verify_archive
+    if verify_archive()+1 != LOCAL_INDEX_FLOOR:
+        raise ArithmeticError("the local index floor disagrees with the moment certificate")
 
 
 def small_irreducibles(limit=16):
@@ -171,14 +195,36 @@ def read_compact_targets(masks, pivots, path=COMPACT_TARGETS):
     return targets, closure(pivots, targets)
 
 
-def verify_submissions(name, paths, pivots, masks, moment=ORIGINAL_MOMENT, projected=False, taps=None):
-    taps = CANDIDATES[name] if taps is None else taps
-    f = modulus(DEGREE, taps)
+def check_local_minimality(targets, covered, pivots, counts, score):
+    """Compute all single-deletion losses in the verified triangular system."""
+    baseline = period_score({}, LOCAL_MOMENT)
+    gains = {d: period_score({d: 1}, LOCAL_MOMENT)-baseline for d in counts}
+    scale = lcm(*(gain.denominator for gain in gains.values()))
+    scaled = {d: int(scale*gain) for d,gain in gains.items()}
+    losses = dict.fromkeys(targets, 0)
+    dependencies = {}
+    for p in sorted(covered):
+        if p in targets:
+            sources = {p}
+        else:
+            sources = set().union(*(dependencies[q] for q in pivots[p] if q != p))
+        dependencies[p] = sources
+        for q in sources:
+            losses[q] += scaled[p.bit_length()-1]
+    least = min(losses.values())
+    best = score - Fraction(least, scale)
+    if best >= DEGREE-2 or {p for p in targets if losses[p] == least} != {13941, 16061}:
+        raise ArithmeticError("incorrect score after a further deletion")
+    return best
+
+
+def checked_period_logs(name, paths, pivots, masks, f, a, projection):
+    """Check submitted and derived powers directly in the specified period field."""
     r = polynomial(2)
-    a = coordinate(f)
-    check_known_order(f)
-    group_exponent = COFACTOR if projected else ORDER
-    projection = KNOWN if projected else 1
+    order = (1 << f.degree())-1
+    if projection < 1 or order % projection:
+        raise ValueError("projection must divide the field group order")
+    group_exponent = order // projection
     base = r.pow_mod(projection, f)
     logs = {}
 
@@ -204,19 +250,34 @@ def verify_submissions(name, paths, pivots, masks, moment=ORIGINAL_MOMENT, proje
         if p not in logs and row.keys()-{p} <= logs.keys():
             e = -sum(c * logs[q] for q, c in row.items() if q != p) % group_exponent
             check_log(p, e)
+    return logs, given
+
+
+def verify_submissions(name, paths, pivots, masks, moment=ORIGINAL_MOMENT, projected=False, taps=None):
+    taps = CANDIDATES[name] if taps is None else taps
+    f = modulus(DEGREE, taps)
+    a = coordinate(f)
+    check_known_order(f)
+    projection = KNOWN if projected else 1
+    logs, given = checked_period_logs(name, paths, pivots, masks, f, a, projection)
     counts = Counter(p.bit_length()-1 for p in logs)
     kind = "projected logarithms" if projected else "logarithms"
     print(f"{name}: {given} supplied and {len(logs)-given} derived {kind} checked.")
-    if moment_bound(counts, *moment) > DEGREE-2:
-        from batch_degree_1229 import verify_published
-        from check_1229_wheel import verify_extension
-        from check_degree_1229 import check as check_order
-        check_order(10**10, taps)
-        bound = verify_published()
-        if moment == WHEEL_MOMENT:
-            bound = verify_extension()
-        if bound + 1 != moment[0]:
-            raise ArithmeticError("the index hypothesis failed")
+    actual = period_score(counts, moment)
+    print(f"Actual moment score from the verified values: {actual}.")
+    if actual > DEGREE-2:
+        if moment == LOCAL_MOMENT:
+            check_local_floor()
+        else:
+            from batch_degree_1229 import verify_published
+            from check_1229_wheel import verify_extension
+            from check_degree_1229 import check as check_order
+            check_order(10**10, taps)
+            bound = verify_published()
+            if moment == WHEEL_MOMENT:
+                bound = verify_extension()
+            if bound + 1 != moment[0]:
+                raise ArithmeticError("the index hypothesis failed")
         print(f"Full order proved for the {name} candidate.")
 
 
@@ -253,6 +314,7 @@ if __name__ == "__main__":
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--compact", action="store_true", help="check the 3,399-target list")
     selection.add_argument("--wheel", action="store_true", help="use the sieved index bound and 3,380 targets")
+    selection.add_argument("--local-floor", action="store_true", help="use the nine-window index bound and 3,340 targets")
     parser.add_argument("--example-89", action="store_true", help="replay the complete one-logarithm example")
     candidate = parser.add_mutually_exclusive_group()
     candidate.add_argument("--candidate", choices=CANDIDATES, help="named modulus used for submitted exponents")
@@ -262,7 +324,8 @@ if __name__ == "__main__":
     parser.add_argument("--projected", action="store_true", help="verify logarithms after raising both sides to the known part of the order")
     args = parser.parse_args()
     if args.example_89:
-        if args.list_targets or args.compact or args.wheel or args.logs or args.candidate or args.taps or args.projected:
+        if any((args.list_targets, args.compact, args.wheel, args.local_floor, args.logs,
+                args.candidate, args.taps, args.projected)):
             parser.error("--example-89 is a standalone certificate")
         example89()
         sys.exit(0)
@@ -278,12 +341,23 @@ if __name__ == "__main__":
     masks = extend_dickson(small, pivots)
     target_path = WHEEL_TARGETS if args.wheel else COMPACT_TARGETS if args.compact else TARGETS
     moment = WHEEL_MOMENT if args.wheel else ORIGINAL_MOMENT
-    if target_path == TARGETS:
+    if args.local_floor:
+        target_path, moment = LOCAL_TARGETS, LOCAL_MOMENT
+        wheel, _ = read_compact_targets(masks, pivots, WHEEL_TARGETS)
+        if len(wheel) != 3380 or len(LOCAL_REMOVED) != 40 or not LOCAL_REMOVED <= wheel:
+            raise ArithmeticError("the forty deletions do not match the wheel target archive")
+        targets = wheel - LOCAL_REMOVED
+        covered = closure(pivots, targets)
+        if len(covered) != 6660 or any(p.bit_length() != 14 for p in LOCAL_REMOVED):
+            raise ArithmeticError("incorrect local closure or deletion degree")
+    elif target_path == TARGETS:
         targets, covered = select_targets(masks, pivots)
     else:
         targets, covered = read_compact_targets(masks, pivots, target_path)
     counts = Counter(p.bit_length()-1 for p in covered)
-    score = moment_bound(counts, *moment)
+    score = period_score(counts, moment)
+    if args.local_floor and score != LOCAL_SCORE:
+        raise ArithmeticError("the local score disagrees with the archived rational bound")
     if score <= DEGREE-2:
         raise ArithmeticError("covered degree counts fall short of the character bound")
     if args.list_targets:
@@ -293,6 +367,10 @@ if __name__ == "__main__":
             rows = list(csv.reader(source))
         if rows != [["mask", "degree"]] + [[str(p), str(p.bit_length()-1)] for p in sorted(targets)]:
             raise ArithmeticError("the published target list differs from reconstruction")
+        if args.local_floor:
+            check_local_floor()
+            runner_up = check_local_minimality(targets, covered, pivots, counts, score)
+            print(f"Best score after any additional single deletion: {runner_up} < {DEGREE-2}.")
         print(f"{raw_count} listed identities and {len(pivots)-raw_count} further unit pivots verified. "
               f"{len(targets)} inputs imply {len(covered)} polynomial logarithms.")
         print(f"Their conditional moment score is {score} > {DEGREE-2}.")

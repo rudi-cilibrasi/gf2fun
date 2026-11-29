@@ -1,0 +1,140 @@
+\clearpage
+\section{A reciprocal coefficient bound for trinomial quotient periods}
+\label{sec:reciprocal-trinomial-period}
+\begin{theorem}
+Let \(n\ge2\), \(0<a<n\), \(\gcd(a,n)=1\),
+\(A=a(n-a)\), and let \(h\) be the period of \(X\) modulo
+\(X^n+X^a+1\). Then
+\[
+ h\ \ge\ n(n-1)+1+2A-
+ \begin{cases}
+  2^{v_2(n)},&n\text{ even},\\
+  n+(A\bmod n),&n\text{ odd}.
+ \end{cases}
+\]
+In every degree \(n\ge6\), the explicit squarefree midpoint trinomial
+of Corollary~\ref{cor:midpoint-quotient-period} therefore has
+\(h\ge 3n^2/2-11n/4+3/4\). The explicit squarefree pentanomial in that
+corollary has period \(h/\gcd(3,h)\), at least
+\(n^2/2-11n/12+1/4\). For an irreducible input the period is the order
+of an individual root.
+\end{theorem}
+\begin{proof}
+Use the polynomial \(R\) of the \(n(n-1)\) ordered quotients of
+distinct trinomial roots from Theorem~\ref{thm:trinomial-quotient-period}.
+Its roots are closed under inversion, so \(R\) is reciprocal.
+The polynomial
+\[
+ B=(1+X^h)/((1+X)R)
+\]
+is also reciprocal. Its degree \(b=h-n(n-1)-1\) is even, and
+\(B(1)=1\) since \(h\) is odd and \(R(1)=1\).
+Thus its central coefficient, at \(m=b/2\), is one because the other
+coefficients cancel in reciprocal pairs at one.
+At every index less than \(A\), the coefficient of \(B\) coincides
+with that of the series
+\[
+ S=(1+X)^{n-1}/(1+X^n)^n .
+\]
+This congruence is proved in Theorem~\ref{thm:trinomial-quotient-period}.
+We extend the coefficients of both expressions by zeros at negative
+indices, so reflection about \(m\) is available on any symmetric
+interval lying below \(A\).
+
+Suppose first that \(n\) is even. Then \(S=(1+X)V(X^2)\), so
+each even position agrees with its successor. Write the coefficients
+of \(S\) in blocks of length \(n\). Every nonzero block is the
+coefficient word of \((1+X)^{n-1}\), and all odd-numbered blocks
+are zero, starting the numbering at zero. This follows since the
+denominator is a series in \(X^{2n}\).
+The longest run of ones in a nonzero block has length
+\(e=2^{v_2(n)}\). Indeed the coefficient at \(j\) is one precisely
+when the one bits of \(j\) are among those of \(n-1\). Its bottom
+\(v_2(n)\) bits are free, and the next bit is zero.
+If \(m+e/2<A\), the coefficients on \([m-e/2,m+e/2]\) are
+symmetric about \(m\). Every adjacent pair in this interval agrees, since reflection takes a pair
+starting at an odd position to one starting at an even position. The central one would then belong to
+a run of length \(e+1\), which is impossible. Hence \(b\ge2A-e\).
+
+For odd \(n\), set \(p=(1+X)^{n-1}\). Every nonzero length-\(n\)
+block of \(S\) has coefficient word \(p\). Both endpoints of this
+word are one, its odd positions are zero, and its middle position is
+zero because \(\binom{n-1}{(n-1)/2}\) is even. Write
+\(A=qn+s\), \(0\le s<n\), and \(m=jn+r\), \(0\le r<n\).
+If \(j\ge q\) then \(2m\ge2qn\ge2A-n-s\). Assume \(j<q\).
+Then \(m<A\), so its block is nonzero and \(r\ne(n-1)/2\).
+If \(r<(n-1)/2\), the right endpoint \((j+1)n-1<A\)
+reflects about \(m\) to position \(2r+1\) in the preceding block.
+This is an odd position and hence has coefficient zero, contradicting
+the one at the endpoint. If \(r>(n-1)/2\), the left endpoint \(jn\)
+reflects to position \(2r-n\) in the following block, also odd.
+Thus the reflected index \(jn+2r\) must be at least \(A\).
+As \(2r<2n\), this forces \(j=q-1\), whence
+\[
+              b=2jn+2r\ge(q-1)n+A=2A-n-s .
+\]
+
+For odd midpoint degrees, \(2A=(n^2-1)/2\) and \(s=(n-1)/4\)
+or \((3n-1)/4\) according as \(n\equiv1\) or \(3\pmod4\).
+For \(4\mid n\), one has \(2A=n^2/2-2\) and \(2^{v_2(n)}\le n\).
+For \(n\equiv2\pmod4\), one has \(2A=n^2/2-8\) and
+\(2^{v_2(n)}=2\). These substitutions give the uniform estimate for
+\(n\ge6\), and Corollary~\ref{cor:midpoint-quotient-period} gives the
+pentanomial period.
+\end{proof}
+
+\begin{theorem}\label{thm:mersenne-midpoint-iterate-period}
+For every \(k\ge3\), put \(n=2^k-1\), \(a=2^{k-1}-1\), and
+\(L=k-\lceil\log_2 k\rceil\).
+The squarefree trinomial \(T=X^n+X^a+1\) and its degree-\(n\)
+pentanomial cube image have the same period \(h\), with
+\[
+ h\ \ge\ \#\left\{(e_0,\ldots,e_{k-1})\in\mathbb Z_{\ge0}^k:
+                    \ \sum_{j=0}^{k-1}2^je_j<n\right\}
+       \ \ge\ 2^{L(L+1)/2}.
+\]
+In particular \(\log_2 h\ge\tfrac12 k^2-k\log_2 k-O(k)\).
+\end{theorem}
+\begin{proof}
+The linearized polynomial \(XT=X^{2^k}+X^{2^{k-1}}+X\)
+corresponds to \(U(Z)=Z^k+Z^{k-1}+1\). The derivative of \(U\) is
+a monomial and \(U(0)=1\). Hence \(U\mid Z^s+1\) for the odd least
+common multiple \(s\) of its root orders. Substitution of the binary
+Frobenius operator shows that all roots of \(XT\) lie in
+\(\mathbb F_{2^s}\). Consequently \(h\mid2^s-1\), so \(3\nmid h\)
+and the pentanomial retains the full period upon cubing.
+
+Write \(x=X\bmod T\), and put \(\psi(X)=X^2+X\).
+On the squarefree quotient, Frobenius \(F\) is an automorphism
+with \(F^s=1\). The identity \(F^{k-1}(\psi(x))=x\) gives
+\(\psi(x)=F^{-(k-1)}(x)\). Since \(\psi\) commutes with Frobenius,
+every iterate \(G_j(x)=\psi^{\circ j}(x)\) is a Frobenius power of
+\(x\), and belongs to \(\langle x\rangle\).
+
+We apply \href{https://www.math.clemson.edu/~sgao/papers/Gao99.pdf}
+{Gao's iterate method}. The polynomial \(G_0=X\) has root zero.
+The root sets of the \(G_j\) are nested since \(\psi(0)=0\).
+Their sizes are \(2^j\), since \(\deg G_j=2^j\) and \(G_j'=1\).
+Thus each \(G_j\) has a simple zero absent from every earlier
+iterate. In an equality of polynomial products, cancel equal powers
+and take such a zero for the largest index whose exponents differ.
+This proves multiplicative independence. Products of weighted degree
+\(\sum 2^je_j<n\) are therefore distinct as polynomials and remain
+distinct modulo \(T\). Their residues lie in \(\langle x\rangle\),
+which proves the first inequality. For the second, take
+\(0\le e_j<2^{L-j}\) for \(0\le j<L\), and \(e_j=0\) otherwise.
+Their weighted degrees are less than \(L2^L\le n\), giving the
+stated product count. For an individual root of binary degree
+\(d\), the same independence argument applies to products of degree
+less than \(d\). Its order is therefore at least the number of
+nonnegative exponent vectors with \(\sum 2^je_j<d\). Its cube has
+the same order and degree, since the order is coprime to three.
+\end{proof}
+The same \(h\) is the period of \(X^n+X+1\) and of its degree-\(n\)
+pentanomial cube image. Indeed the seed \(Z^k+Z+1\) is reciprocal
+to \(U\), so Theorem~\ref{thm:ore-reciprocal-orders} identifies the
+groups generated by their respective Ore roots. Since \(n\equiv0\)
+or \(1\pmod3\), exactly two of \(0,1,n\) are congruent modulo
+three, and the cube construction again applies. The forward iterate
+identity for this second trinomial also occurs in the proof of
+Theorem~\ref{thm:unbounded-ranks}.

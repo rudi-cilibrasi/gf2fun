@@ -1,0 +1,126 @@
+\clearpage
+\section{Rational maps between all sparse root orbits in degree 1229}
+\label{sec:1229-rational-transfers}
+
+Work in \(F=\mathbb F_{2^n}\), with \(n=1229\). A reduced fraction
+\(A/B\) has degree \(\max(\deg A,\deg B)\).
+Choose one polynomial from each of the 319,583 reciprocal pairs of
+irreducible binary pentanomials of degree \(n\).
+
+\begin{theorem}
+For each chosen polynomial \(f\) and each separable binary rational
+function \(R\) of degree at most three, form the minimal polynomial of
+\(R(r)\), where \(f(r)=0\). All 38,349,960 minimal polynomials are
+distinct. Their roots give 47,132,100,840 distinct elements of \(F\).
+None lies in a conjugacy orbit of the repository's 1,304,685 reference
+elements of known order.
+
+In either orientation, the only transfer between different reciprocal
+pairs by a binary rational function of degree at most seven is seventh
+powering, up to inversion of the input or output. The input pentanomial
+has interior taps \((166,249,332)\) and the output has taps
+\((332,726,1089)\). Within a reciprocal pair the only transfers in this
+range are squaring, inversion and their iterates of degree at most seven.
+The one-sided classification also holds for rational functions over
+\(\mathbb F_{2^m}\) when \(\gcd(m,n)=1\).
+
+In the reverse direction, no binary rational function of degree at most
+five sends any of the 1,304,685 reference elements to a pentanomial root.
+\end{theorem}
+
+\begin{proof}
+A nonconstant rational function of degree less than \(n\) sends \(r\)
+to a point outside \(\mathbb F_2\), because \(A\), \(B\) and \(A+B\)
+have smaller degree than the minimal polynomial of \(r\). Its image
+has degree \(n\), since \(n\) is prime. Its monic minimal polynomial
+\(h\) satisfies the binary resultant identity
+\[
+ h(Z)=\operatorname{Res}_X(f(X),A(X)+ZB(X)).
+\]
+Indeed the norm of \(B(r)\) belongs to \(\mathbb F_2^\times\) and
+equals one. This gives two exact sieves for coincidences.
+
+For a fixed rational map, choose auxiliary points \(z\) in binary
+extension fields where \(A+zB\) has \(d=\deg R\) distinct roots.
+Then \(h(z)=\ell(z)^n\prod_{A(x)+zB(x)=0} f(x)\), where \(\ell(z)\)
+is the leading coefficient. At three or four distinct closed points
+the checker compares these products with the target evaluations.
+In the two largest auxiliary fields it retains discrete logarithms
+modulo a divisor of the field order. Each reported collision is then
+tested by computing the target polynomial at \(A(r)/B(r)\) in the
+original degree-\(n\) field.
+
+The counts of reduced separable maps in degrees one through seven are
+\[
+ 6,\quad18,\quad96,\quad360,\quad1536,\quad6048,\quad24576 .
+\]
+After input and output inversion and the removal of the identity
+class, the 32,640 maps require 8,219 searches on the two orientations.
+Only two sparse matches occur for the representatives, both from
+\(1/X^7\). They are reciprocal orientations. The other nine
+matches are controls. An inseparable map is a square of a lower-degree
+map and squaring preserves a binary conjugacy orbit. For the assertion
+over larger constants, raise the coefficients to the \(2^n\)-th
+power. Both rational functions then have the same value at \(r\),
+because the specified output also belongs to \(F\). Cross multiplication
+gives a polynomial of degree at most fourteen over \(\mathbb F_{2^m}\).
+Here \(r\) still has degree \(n\) over that field. Thus the two
+rational functions are identical, and their normalized coefficients
+belong to \(\mathbb F_2\).
+
+For the comparison of two variable maps, use the same ten closed
+points for all 120 maps of degrees at most three. Four have degree
+seven, four degree six and two degree five. For a point \(z\) over
+\(k\), separate its preimages into orbits under the Frobenius of
+\(k\). An orbit of length \(e\) and representative \(x\) contributes
+\(N_{k_e/k}(f(x))\). The sum of the orbit lengths equals \(d\)
+at each probe, which verifies that all roots occur once. The resulting
+ten field values give a 62-bit signature. Sorting all signatures
+compares every pair. To test the full computation on known equalities,
+adjoin two translates \(f(X+1)\) as controls. They supply 240 equal
+image pairs, since \(R(X+1)\) runs through the same map list.
+
+The 250 candidate pairs involving an image comprise 240 planted
+identities, four exact comparisons between the certified dense generator's
+images and its reference catalogue, and six false matches. Exact
+minimal-polynomial computation resolves all six. There are no further
+coincidences. Each of the \(319583\cdot120\) distinct polynomials has
+\(1229\) distinct roots, giving the claimed element count.
+
+For the reverse search, construct all 1,304,685 reference minimal
+polynomials in the certified field model. Evaluate each at the roots of
+the split fibers using linearity on its coefficient bytes. Both sparse
+target orientations are included, so 1,008 maps modulo output inversion
+suffice through degree five. All twenty candidates are controls.
+A separate calculation covers all binary rational maps of degree at
+least two whose rational deck group has order equal to the degree.
+These comprise eighteen quadratics, six cubics and six sextics. For such a quotient, a target
+\(f\) for a reference polynomial \(h\) must satisfy
+\[
+ B(X)^n f(A(X)/B(X)) =
+ \prod_{M\in G}(c_M X+d_M)^n h(M(X)),
+ \qquad M=\frac{a_M X+b_M}{c_M X+d_M}.
+\]
+Indeed \(M\) permutes the preimages and its transforms of \(h\)
+are distinct. A stabilizer would act as a binary Frobenius on a
+root, with order dividing both \(n\) and six. A nonidentity
+fractional linear map fixes only points of degree at most two.
+Both sides are monic of degree \(n|G|\). This test also finds no
+sparse image and recovers all thirty planted quotient images.
+\end{proof}
+
+For example, let \(w^2+w=r+\operatorname{Tr}(r)\) for any sparse
+root \(r\). Neither of its two lifts can be a rational function of
+degree at most two of a reference element. Such a representation
+would give \(r=w^2+w+\operatorname{Tr}(r)\) as a rational function
+of degree at most four of that same element.
+
+The following replay programs check the sparse support table, the
+maps and the field computations. The two-sided verifier can rebuild
+the reference minimal polynomials from the checked public catalogue
+with its \verb|--build-references| option.
+\begin{verbatim}
+scripts/check_1229_rational_transfers.py
+scripts/check_1229_two_sided_maps.py
+scripts/check_1229_galois_transfers.py
+\end{verbatim}

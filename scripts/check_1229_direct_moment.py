@@ -1,7 +1,8 @@
-"""Verify the 4,944-input direct order criterion for Seroussi's degree-1229 pentanomial.
+"""Verify the direct order criteria for Seroussi's degree-1229 pentanomial.
 
 Use --targets to emit the requested masks. Pass one or more mask,exponent CSV
 files with --logs to verify full powers, or add --projected to check K-th powers.
+The default criterion has 4,944 inputs. Use --local-floor for the 4,856-input criterion.
 Requires python-flint and sympy.
 """
 
@@ -30,8 +31,22 @@ HALF_WEIGHTS = (
 )
 WEIGHTS = HALF_WEIGHTS + HALF_WEIGHTS[-2::-1]
 
+LOCAL_HALF = (
+    73, 159, 143, 238, 188, 290, 220, 329, 245, 364, 270, 402, 301, 452, 343,
+    527, 396, 589, 434, 637, 466, 680, 495, 720, 524, 763, 555, 809, 590, 860,
+    626, 908, 657, 949, 685, 987, 710, 1023, 736, 1059, 761, 1095, 787, 1131,
+    812, 1165, 835, 1195, 855, 1223, 874, 1248, 892, 1273, 909, 1296, 925,
+    1318, 939, 1338, 952, 1354, 963, 1369, 973, 1381, 981, 1392, 987, 1401,
+    993, 1407, 997, 1412, 999, 1414, 1000,
+)
+LOCAL_WEIGHTS = LOCAL_HALF + LOCAL_HALF[-2::-1]
+LOCAL_INDEX_FLOOR = 306572802022126287146
 
-def score(counts):
+
+def score(counts, local=False):
+    if local:
+        return moment_bound(counts, LOCAL_INDEX_FLOOR, len(LOCAL_WEIGHTS)-1,
+                            weights=LOCAL_WEIGHTS)
     return moment_bound(counts, EXTENDED_BOUND + 1, len(WEIGHTS) - 1, weights=WEIGHTS)
 
 
@@ -51,16 +66,20 @@ def requested_masks():
     return masks
 
 
-def verify_criterion(f, masks):
+def verify_criterion(f, masks, local=False):
     if not irreducible(f):
         raise ArithmeticError('reducible sparse modulus')
     check_known_order(f)
     counts = irreducible_counts(15)
-    counts[16] = 228
-    bound = score(counts)
-    expected = Fraction(356112683324172380993987964422215087730554819995787,
-                        290229303099191540429874230304885944987852734464)
-    if bound != expected or bound <= 1227:
+    counts[16] = 140 if local else 228
+    scored = counts | {18: 1} if local else counts
+    bound = score(scored, local)
+    if not local:
+        expected = Fraction(356112683324172380993987964422215087730554819995787,
+                            290229303099191540429874230304885944987852734464)
+        if bound != expected:
+            raise ArithmeticError('incorrect archived score')
+    if bound <= 1227:
         raise ArithmeticError('insufficient moment bound')
     # Conditional closure. No logarithm is assumed to have been computed here.
     have = {2, *masks}
@@ -84,24 +103,33 @@ def main():
     action.add_argument('--targets', action='store_true')
     action.add_argument('--logs', nargs='+', type=Path, help='verify one or more mask,exponent CSV files')
     parser.add_argument('--projected', action='store_true', help='verify powers projected by the known factor K')
+    parser.add_argument('--local-floor', action='store_true',
+                        help='use the stronger cofactor divisor bound and 4,856 inputs')
     args = parser.parse_args()
     if args.projected and not args.logs:
         parser.error('--projected applies to --logs')
     masks = requested_masks()
+    if args.local_floor:
+        # The list is sorted by binary mask, hence by degree. The folded
+        # identities recover the same four omitted values and the degree-18 one.
+        masks = [p for p in masks if p.bit_length() < 17] + [
+            p for p in masks if p.bit_length() == 17][:139]
+        if len(masks) != 4856:
+            raise ArithmeticError('incorrect local-floor certificate size')
     if args.targets:
         writer = csv.writer(sys.stdout, lineterminator='\n')
         writer.writerow(('mask', 'degree'))
         writer.writerows((p, p.bit_length() - 1) for p in masks)
         return
     f = modulus(1229, (2, 6, 15))
-    verify_criterion(f, masks)
+    verify_criterion(f, masks, args.local_floor)
     if args.logs:
         projection = KNOWN if args.projected else 1
         if gcd(KNOWN, COFACTOR) != 1:
             raise ArithmeticError('overlapping components of the group order')
         logs = verify_logs(args.logs, 1229, f, projection=projection)
         seroussi_relations(logs, f, projection=projection)
-        bound = score(Counter(p.bit_length() - 1 for p in logs))
+        bound = score(Counter(p.bit_length() - 1 for p in logs), args.local_floor)
         print(f'{len(logs)} verified values including derived powers. Actual moment bound {float(bound):.9f}.')
         if bound > 1227:
             print('The supplied powers prove that the pentanomial is primitive.')

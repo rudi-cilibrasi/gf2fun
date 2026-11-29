@@ -1,0 +1,98 @@
+\clearpage
+\section{Split Kummer sources through the degree-1229 octic}
+\label{sec:1229-kummer-partners}
+Use the certified primitive element $x$, the group order $G=KC$, the
+projected logarithm $L$, and $P=T^8+T^6+T^4+T^3+T^2+T+1$ from
+Section~\ref{sec:1229-bivariate-partners}. Splitting a power equation
+over the full field $k=\mathbb F_{2^{20}}$ gives 25 additional
+polynomial values $D(x)$ for which $P(x)^5D(x)$ is primitive.
+Including the previous 336 values gives 361 pairwise coprime
+indices in $\mathbb F_{2^{1229}}^\times$. At least 348 of
+these values are primitive by the local bound $\Omega(C)\le13$
+in Section~\ref{sec:1229-small-factor-floor}.
+
+Choose $n\mid(2^{20}-1)$, distinct $p,r\in k$, and
+$\gamma\in k^\times$. Set $U=T+p$, $V=T+r$, and
+$S=U^n+\gamma^n V^n$. The ratios $U/V=\gamma\zeta$
+for $\zeta\in\mu_n$ give all its projective roots in $k$.
+The finite roots are $(p+r\gamma\zeta)/(1+\gamma\zeta)$
+when $\gamma\zeta\ne1$. Consequently every factor of the binary
+coefficient norm $NS$ has a certified logarithm.
+
+Write $n=a2^j+b$ with $2^j\mid1024$, put $z=1024/2^j$, and
+use $H_0=T^5+T^2+1$, $H_1=T^3+T$, and $R=H_0/H_1$. For $s\in\{p,r\}$ define
+$A_s=T+s^{1024}$ and $B_s=H_0+sH_1$. The compact polynomial is
+\[
+ J=\begin{cases}
+ A_p^a B_p^{bz}+\gamma^{nz} A_r^a B_r^{bz},&b>0,\\
+ A_p^a B_r^{|b|z}+\gamma^{nz} A_r^a B_p^{|b|z},&b<0.
+ \end{cases}
+\]
+Indeed $H_0(x^{1024})/H_1(x^{1024})=x$. At $T=x^{1024}$ we
+therefore have
+\[
+ J(x^{1024})=H_1(x^{1024})^{|b|z}S(x)^z
+ \begin{cases}
+ 1,& b>0,\\
+ (U(x)V(x))^{|b|z},& b<0 .
+ \end{cases}
+\]
+To locate these rows, take a root $\alpha$ of $P$ in
+$\mathbb F_{2^{40}}$ and set
+$F_s=(\alpha+s^{1024})^a(R(\alpha)+s)^{bz}$ for $s\in k$.
+The condition $J(\alpha)=0$ requires $F_p/F_r=\gamma^{nz}$.
+Since $z$ is a power of two, such a $\gamma\in k^\times$ exists
+exactly when $F_p^{(|k|-1)/n}=F_r^{(|k|-1)/n}$, whenever
+both entries are nonzero. The pairs of equal entries give the
+candidate projectivities. The retained new partners have the following
+degrees, with superscripts denoting counts.
+\[
+\begin{array}{r|rrr|l}
+ n&j&a&b&\deg D\\\hline
+ 123&7&1&-5&3920^{(5)},\ 3960^{(11)}\\
+ 451&6&7&3&4880^{(4)}\\
+ 775&8&3&7&2760,\ 2800^{(3)}\\
+ 1271&8&5&-9&3640
+\end{array}
+\]
+The exponent $451$ also recovers the previously certified degree-976
+partner and its original failure residue.
+
+Taking all twenty conjugates of the coefficients gives an equality
+in the binary field. In every retained row the unknown part of
+$NJ$ is $P^5D$ for one monic binary irreducible $D$. All remaining
+factors have known logarithms. The checker reconstructs each source
+from its coset, factors $J$ over $k$, forms the binary norms, and
+checks the derived numerical logarithm $\lambda=L(P^5D)$ by powering
+in the degree-1229 field. The gcd of $\lambda$ with $C$ is one, and both $D(x)$
+and $P(x)^5D(x)$ pass the four known prime-index tests.
+
+For a prime $\ell\mid C$, the index of $D(x)$ is divisible by
+$\ell$ exactly when $L(P)\equiv\lambda/5\pmod\ell$. Each
+new failure residue is distinct modulo $\ell$ from all others in
+the combined family. In fact their $1229$-th powers have pairwise
+unit differences modulo $C$, and reduction modulo the field polynomial
+gives 361 distinct values. Among the new partners, each ratio
+$D_i(x)/D_j(x)$ for $i\ne j$ is primitive. Its projected logarithm
+is $\lambda_i-\lambda_j$, and the checker verifies distinct projections
+at each of the four known primes.
+
+The field parameters for all 25 witnesses and their expected partner
+degrees are in \nolinkurl{scripts/check_1229_kummer_partners.py}.
+The field $k$ uses polynomial-basis modulus $\mathtt{1c1989}$.
+Pass the offset CSV exported by
+\nolinkurl{scripts/check_1229_bivariate_partners.py} with
+\texttt{--combined} and \texttt{--export-laws}. The additional equations give
+certified products and ratios while leaving the individual numerical
+value of $L(P)$ open.
+
+The optional sparse comparison uses the eight projected powers
+$\pm1,\pm3,\pm5,\pm7$ of every one of the 319,583 irreducible
+reciprocal pentanomial representatives. Comparing each new $D(x)$
+and each primitive $P(x)^5D(x)$ through odd target multiplier 1229
+gives 15,375 comparisons for each family. The 300 new partner ratios
+give another 9,600 comparisons through odd multiplier 63.
+All nineteen planted pencil orbits are recovered, with no additional
+matches. The replay accepts the compiled partner-differences backend
+and its verified sparse cache through \texttt{--sparse-backend} and
+\texttt{--cache}.

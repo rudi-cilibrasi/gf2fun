@@ -33,12 +33,13 @@ def census():
     return supports, anchors, pencils
 
 
-def check(list_members):
+def check(list_members, capacity=CAPACITY):
     supports, anchors, pencils = census()
-    large = {k: group for k, group in pencils.items() if len(group) > CAPACITY}
+    large = {k: group for k, group in pencils.items() if len(group) > capacity}
     histogram = Counter(map(len, large.values()))
-    if histogram != {15: 15, 16: 6, 17: 4, 18: 2, 19: 1}:
-        raise ArithmeticError("incorrect distribution of pencils larger than fourteen")
+    sizes = {13: 86, 14: 32, 15: 15, 16: 6, 17: 4, 18: 2, 19: 1}
+    if histogram != {k: count for k, count in sizes.items() if k > capacity}:
+        raise ArithmeticError("incorrect distribution of large pencils")
     fixed = (263, 483)
     third_taps = []
     for i in large[fixed]:
@@ -51,13 +52,18 @@ def check(list_members):
                               792, 877, 916, 919, 985, 1077, 1089, 1196, 1216]:
         raise ArithmeticError("the 19 single-tap choices differ")
     incidences = Counter(i for group in large.values() for i in group)
-    shared, = (i for i, count in incidences.items() if count > 1)
-    if len(incidences) != 443 or incidences[shared] != 2 or supports[shared] != (284, 630, 914):
+    shared = {i for i, count in incidences.items() if count > 1}
+    vertex_count, shared_count, excess, pairs = {
+        12: (2005, 5, 258, 12936), 13: (889, 3, 112, 6228), 14: (443, 1, 52, 3316)
+    }[capacity]
+    if (len(incidences) != vertex_count or len(shared) != shared_count
+            or any(incidences[i] != 2 for i in shared)):
         raise ArithmeticError("unexpected overlap of the large pencils")
-    excess = sum((size - CAPACITY)*count for size, count in histogram.items())
-    pairs = sum(comb(size, 2)*count for size, count in histogram.items())
-    if (excess, pairs) != (52, 3316):
-        raise ArithmeticError("incorrect number of forced collisions or eligible pairs")
+    edges = {tuple(sorted(e)) for group in large.values() for e in combinations(group, 2)}
+    if (sum((size-capacity)*count for size, count in histogram.items()) != excess
+            or len(edges) != sum(comb(size, 2)*count for size, count in histogram.items())
+            or len(edges) != pairs):
+        raise ArithmeticError("incorrect number of forced collisions or distinct pairs")
     if list_members:
         print("anchor_a,anchor_b,representative_a,representative_b,representative_c")
         for key, group in sorted(large.items()):
@@ -69,40 +75,42 @@ def check(list_members):
         result.remove(i)
         return result
 
-    # Precolor the endpoints of all edges between different large pencils,
-    # and their one shared member. Distinct colors here prevent extra collisions.
+    # A proper precoloring on these endpoints leaves only within-pencil
+    # repetitions to arrange. Include every vertex that is in two large pencils.
     pinned = set(incidences)
-    special = {shared}
+    special = shared.copy()
     for i in pinned:
         for j in neighbors(i) & pinned:
-            if i < j and not any(k in large and k in anchors[j] for k in anchors[i]):
+            if i < j and (i, j) not in edges:
                 special.update((i, j))
-    if len(special) > CAPACITY:
-        raise ArithmeticError("too many endpoints to precolor distinctly")
+    boundary = {i: neighbors(i) & special for i in special}
+    palette = set(range(capacity))
     colors = [-1] * len(supports)
-    for color, i in enumerate(sorted(special)):
-        colors[i] = color
-    erased = {shared}
-    palette = set(range(CAPACITY))
+    for i in sorted(special, key=lambda i: (-len(boundary[i]), i)):
+        colors[i] = min(palette - {colors[j] for j in boundary[i]})
+    erased = shared.copy()
     for key, group in sorted(large.items()):
         seen = {colors[i] for i in group if colors[i] >= 0}
         free = iter(i for i in group if colors[i] < 0)
         for color in sorted(palette - seen):
             colors[next(free)] = color
-        # Give each surplus vertex a different second copy of a color.
-        # In both pencils containing the shared vertex, double its color first.
-        repeats = sorted(palette, key=lambda c: (c != colors[shared], c))
+        # Double the colors of all shared vertices first. Erasing such a
+        # vertex removes one repeated color from each of its two pencils.
+        shared_colors = {colors[i] for i in group if i in shared}
+        if len(shared_colors) > len(group)-capacity:
+            raise ArithmeticError("too many shared vertices to double in one pencil")
+        repeats = sorted(palette, key=lambda c: (c not in shared_colors, c))
         for i, color in zip(free, repeats):
             colors[i] = color
-            if shared not in group or color != colors[shared]:
+            if color not in shared_colors:
                 erased.add(i)
 
-    # A vertex removed with at most 13 remaining neighbors can always be
-    # colored when put back. Leave all 443 precolored vertices in place.
+    # A removed vertex with fewer than capacity neighbors can be colored
+    # on reinsertion. Keep all members of large pencils pinned.
     degree = [len(neighbors(i)) for i in range(len(supports))]
     if sum(degree) != 2*1496102:
         raise ArithmeticError("incorrect number of adjacent reciprocal pairs")
-    pending = deque(i for i, d in enumerate(degree) if i not in pinned and d < CAPACITY)
+    pending = deque(i for i, d in enumerate(degree) if i not in pinned and d < capacity)
     removed = []
     while pending:
         i = pending.popleft()
@@ -110,7 +118,7 @@ def check(list_members):
         for j in neighbors(i):
             if j not in pinned:
                 degree[j] -= 1
-                if degree[j] == CAPACITY - 1:
+                if degree[j] == capacity - 1:
                     pending.append(j)
     if len(removed) + len(pinned) != len(supports):
         raise ArithmeticError("uncolored vertices survive the deletion process")
@@ -120,21 +128,22 @@ def check(list_members):
         raise ArithmeticError("incomplete coloring")
     collisions = {(i, j) for i in range(len(supports)) for j in neighbors(i)
                   if i < j and colors[i] == colors[j]}
-    if len(collisions) != 52 or len(erased) != 51 or any(
+    if len(collisions) != excess or len(erased) != excess-shared_count or any(
             i not in erased and j not in erased for i, j in collisions):
         raise ArithmeticError("coloring or 51-vertex deletion does not attain the lower bound")
-    print("The 28 large pencils have 443 distinct members and 3,316 distinct pairs. "
-          "Every 14-coloring has at least 52 adjacent pairs of equal color. "
-          "A checked coloring of all 319,572 survivors attains 52, and deleting 51 vertices "
-          "removes every collision.")
+    print(f"The {len(large)} large pencils have {vertex_count:,} distinct members and {pairs:,} distinct pairs. "
+          f"Every {capacity}-coloring has at least {excess} adjacent pairs of equal color. "
+          f"A checked coloring of all {len(supports):,} survivors attains {excess}, "
+          f"and deleting {len(erased)} vertices removes every collision.")
     return {supports[i] for i in pinned}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--field", action="store_true", help="also replay all 443 field witnesses")
+    parser.add_argument("--field", action="store_true", help="also replay the field witnesses in all large pencils")
     parser.add_argument("--list-members", action="store_true", help="list the 28 families by tap pair")
+    parser.add_argument("--colors", type=int, choices=(12, 13, 14), default=CAPACITY)
     args = parser.parse_args()
-    members = check(args.list_members)
+    members = check(args.list_members, args.colors)
     if args.field:
         check_field_powers(members)

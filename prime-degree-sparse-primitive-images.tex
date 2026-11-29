@@ -1,0 +1,235 @@
+\section{Growing primitive spaces and rational-image lists at low weight}
+\label{sec:sparse-primitive-spaces-growing}
+
+\begin{theorem}
+For every sufficiently large degree $n$, more than $2^{0.5438n}$
+primitive binary polynomials of weight at most $0.219245n$ have a
+root $z$ whose first $k$ Frobenius conjugates span a $k$-dimensional
+binary space consisting entirely of primitive elements away from zero,
+where
+\[
+ k=1+\left\lfloor\log_2\frac{n}{\tau(n)^2(\log n)^8}\right\rfloor
+               =(1-o(1))\log_2 n,
+\]
+where $\tau(n)$ is the divisor count. For every sufficiently large prime $n$ one can take
+$k=1+\lfloor\log_2(n-1)\rfloor$.
+
+More generally, in sufficiently large prime degree prescribe any list
+of at most $n$ nonconstant binary rational functions of height at most
+$n$. More than $2^{0.5438n}$ irreducible polynomials with the same weight
+bound have all the prescribed values primitive at a root. Including
+$T$ requires the polynomial itself to be primitive. In particular all
+nonconstant rational functions of height at most
+$\lfloor\tfrac12\log_2 n\rfloor-1$ may be prescribed simultaneously.
+All the weight bounds also hold as bounds on the coefficient distance
+from any prescribed monic constant-one template, with the same counts.
+\end{theorem}
+
+\begin{proof}
+Write $q=2^n$, $G=q-1$, and let $m$ be the number of functions $R_j$.
+For the space conclusion use the $m=2^{k-1}$ binary linearized
+polynomials of degree at most $2^{k-1}$ whose coefficient of $T$ is one.
+Each has simple zeros, including zero. Every nonzero binary combination
+of the $k$ conjugates is a power of two of one of these values; if all
+are primitive, the generators are independent. The count of rational
+functions of height at most $h$ is bounded by $2^{2h+2}$, by counting
+the two polynomials representing each function.
+
+\paragraph{The independent model and its field error.}
+Give each monic irreducible $D$ in the numerators and denominators
+an independent uniform logarithm in $\mathbb Z/G\mathbb Z$.
+The formal logarithm of $R_j$ is the sum of the respective logarithms
+with their signed multiplicities. For $p\mid G$ a failure is its
+vanishing modulo $p$. In the actual field use the logarithms of
+$D(z)$, omitting all zeros and poles, and omit $z=0,1$.
+For a function $J$ on the formal logarithm group, write
+$\|J\|_{\mathcal F}$ for the sum of the absolute normalized Fourier
+coefficients. With any nonnegative weight $W$ on the binary coefficient
+group $U_{2d}$ of Section~\ref{sec:weight-entropy-rate}, the normalized
+field sum of $WJ$ differs from
+$\overline W\,\mathbb E_{\rm model}J$ by at most
+\[
+           O(n^2 q^{-1/2})\,\|W\|_{\mathcal F}\|J\|_{\mathcal F},
+\]
+where the field normalization is $1/(q-1)$ and $\overline W$ is the
+coefficient-group mean. The combined finite divisors have degree
+at most $2mn\le2n^2$. Every nontrivial character of the formal group
+gives a nontrivial tame character at a zero of some $D$, because its
+distinct labels have disjoint simple roots. It cannot cancel a
+$2$-primary coefficient character. The coefficient norm on jets is
+surjective by the successive trace lifting of
+Lemma~\ref{lem:weight-characters}, including in even degree.
+The degree-one Hayes character estimate used in
+Section~\ref{sec:1229-weight-295-primitive-space} now applies with
+conductor $O(n^2)$; deleting the exceptional points costs at most
+$O(n^2)$ before normalization.
+
+\paragraph{Local survival.}
+In the prime-degree case every $p\mid G$ has $p\equiv1\pmod{2n}$,
+so $p>2n$. A listed function has some nonzero divisor multiplicity
+of absolute value at most $n<p$. Its failure in the formal model
+has probability exactly $1/p$. Thus all $m$ tests survive at $p$
+with probability at least $1-m/p$. Distinct primes use independent
+coordinates, by the Chinese remainder theorem. Moreover,
+\[
+              \sum_{p\mid G}\frac1p\ll\frac{\log\log n}{n}.
+\]
+There are $O(n/\log n)$ primes by their product, so those above $n^2$
+contribute $O(1/(n\log n))$. On $[2^{j}(2n),2^{j+1}(2n))$ below
+$n^2$, the Brun--Titchmarsh inequality bounds the reciprocal
+contribution by $O(1/((n-1)(j+1)))$, using $\phi(2n)=n-1$.
+Summing proves the estimate
+(\href{https://doi.org/10.1112/S0025579300004708}{Montgomery and
+Vaughan, \emph{The large sieve}}). The formal survival probability
+is therefore at least $\exp(-O(\log\log n))$.
+
+In arbitrary degree there is a simultaneous surviving assignment
+at every $p\mid G$: give $T$ logarithm one and all other irreducibles
+logarithm zero. Each separable linearized polynomial has a simple
+zero at zero. More generally, any list of at most
+$n/(\tau(n)^2(\log n)^8)$ rational functions of height at most $n$
+for which such a surviving exponent assignment exists separately at
+each $p$ obeys the same weight and count conclusions for irreducibles
+if the list includes $T$. More than $2^{0.5438n}$ primitive
+polynomials then realize every listed order simultaneously.
+The local condition is necessary since the logarithms at an actual
+root give such assignments.
+
+For each $p$ the formal survival probability $\mu_p$ satisfies
+\[
+                         \mu_p\ge p^{-m/(p-1)} .
+\]
+Indeed the product of the $m$ logarithmic linear forms is nonzero
+at the surviving assignment. Reduce the polynomial using $x_i^p=x_i$.
+Its total degree is still at most $m$. A lexicographic leading
+monomial $\prod x_i^{e_i}$ gives a lower bound $\prod(p-e_i)$ on
+the number of nonzero evaluations: induct on the number of variables,
+first keeping the leading coefficient nonzero and then avoiding the
+roots of the remaining univariate polynomial. As $0\le e_i\le p-1$,
+concavity gives $\log(1-e_i/p)\ge-e_i\log(p)/(p-1)$.
+Thus $-\log\prod_p\mu_p=O(m(\log n)^2)$, by summing
+$\log t/(t-1)$ over integers up to $n^4$ and using at most $n$
+remaining primes.
+
+\paragraph{From formal densities to simultaneous field evaluations.}
+For a group of primes let $X$ count the failures of its $H$ individual
+tests. Each failure indicator is the indicator of a kernel, so
+$\|X/H\|_{\mathcal F}\le1$ when $H>0$. We give two polynomial bounds
+for approximating $I={\bf1}_{X=0}$ on $0,\ldots,H$.
+
+In prime degree combine all primes in one group. For $H\ge2$ put
+$t(x)=(H+1-2x)/(H-1)$. With $T_b$ the Chebyshev polynomial, set
+\[
+ L(x)=\frac{T_b(t(x))^2-1}{T_b(t(0))^2-1}.
+\]
+Then $L(0)=1$ and $-\epsilon\le L(x)\le0$ at the other integers
+if $b\ge C\sqrt H\log(2/\epsilon)$. Indeed $|T_b|\le1$ on
+$[-1,1]$ and $\operatorname{arcosh}(1+2/(H-1))\ge1/\sqrt H$.
+Since $\|t(X)\|_{\mathcal F}\le7$, the Chebyshev recurrence gives
+$\|L(X)\|_{\mathcal F}\le O(15^{2b})$. For $H=1$ take $1-X$.
+By the prime-degree density estimate we may choose
+$\log(2/\epsilon)=O(\log\log n)$ with
+$\mathbb E L(X)\ge\Pr(X=0)/2$. Here $H=O(n^2/\log n)$,
+so $b=O(n\log\log n/\sqrt{\log n})$.
+
+For arbitrary degree use groups of primes in dyadic intervals
+$[Y,2Y)$ below $n^4$, and a single group for the remaining primes.
+There are $B=O(\log n)$ nonempty groups. If $N_Y$ is the number of
+prime factors in a dyadic interval, then
+\[
+                         N_Y\le 2\tau(n)\sqrt Y .
+\]
+For any prescribed $s=\ord_p(2)\mid n$, all such primes divide
+$2^s-1$ and are $1\bmod s$. Their number is at most
+$\min(s,1+Y/s)\le2\sqrt Y$, since $s<2Y$ whenever any occur.
+
+For a group $g$ of $N_g$ primes write $H_g=mN_g$ and let
+$\mu_g$ be its formal survival probability. Put
+$\epsilon_g=\mu_g/(4B)$. There exists a polynomial $M_g(X_g)$
+equal to one at zero, between zero and $\epsilon_g$ at all other
+integers up to $H_g$, and satisfying
+\[
+ \log\|M_g\|_{\mathcal F}
+   \ll \sqrt{H_g\log(2/\epsilon_g)}\,\log(2H_g).
+\]
+To see this write $H=H_g$, $a=\lceil\log(2/\epsilon_g)\rceil$.
+If $H\le2a+2$, the polynomial $\prod_{j=1}^H(1-X_g/j)$ is exact
+on this integer range and has Fourier norm at most
+$\prod_{j=1}^H(1+H/j)=\binom{2H}H$. Otherwise take the square of
+\[
+ \left(\prod_{j=1}^a(1-X_g/j)\right)
+              \frac{T_b(t(X_g))}{T_b(t(0))},\qquad
+       t(x)=\frac{H+a+1-2x}{H-a-1},
+\]
+where $b=\lceil C\sqrt{Ha}\log(2H)\rceil$ with a sufficiently
+large absolute $C$. The product kills the first $a$ positive integers.
+On $[a+1,H]$ it has magnitude at most $(1+H)^a$ and $|T_b(t(x))|\le1$.
+The denominator grows at least as $\tfrac12\exp(b\sqrt{(a+1)/H})$.
+The asserted Fourier cost follows from the same Chebyshev recurrence,
+since $\|t(X_g)\|_{\mathcal F}$ is absolutely bounded and the product
+has norm at most $(1+H)^a$.
+
+For a dyadic group the local density bound gives
+$\log(2/\epsilon_g)\ll\log(2B)+mN_Y\log n/Y$. For the last group
+the ordinary union bound gives $\mu_g\ge1-mn/n^4$, since every
+individual logarithm is nonzero as a linear form and has failure
+probability $1/p$. Cauchy--Schwarz gives
+$\sum_g\sqrt{N_g}\le\sqrt{Bn}$. Consequently
+\[
+ \sum_g\log\|M_g\|_{\mathcal F}
+ \ll \log n\left(\sqrt{mnB\log(2B)}
+                +B m\tau(n)\sqrt{\log n}\right)
+       =O(n/(\log n)^2).
+\]
+Combine the majorants in the one-sided comparison
+\[
+ J=\prod_g M_g-\sum_g\epsilon_g\prod_{h\ne g}M_h
+              \le \prod_g {\bf1}_{X_g=0}.
+\]
+Indeed $0\le M_g-I_g\le\epsilon_g$, and the difference of the two
+products telescopes. Independence of prime groups in the formal
+model gives
+$\mathbb E J\ge\prod_g\mathbb E M_g
+(1-\sum_g\epsilon_g/\mathbb E M_g)\ge\frac34\prod_g\mu_g$.
+Take $J=L(X)$ in the prime-degree argument. In both cases
+$\log\|J\|_{\mathcal F}=o(n/(\log n)^{1/4})$ and
+$-\log\mathbb E J=O(n/(\log n)^6)$.
+The identity $\tau(n)=n^{o(1)}$ yields the claimed dimension
+asymptotic; for example, for any fixed $\eta>0$, each sufficiently
+large prime power $p^e$ satisfies $e+1\le p^{\eta e}$ for all $e$,
+and finitely many smaller primes cost only a constant depending on
+$\eta$.
+
+\paragraph{Retaining the low-weight window.}
+Take $r=1/36$, $u=n/(\log n)^{1/3}$ and
+$\Delta=n/(\log n)^{1/4}$. Use the nonnegative truncated squared
+Fourier weight of Theorem~\ref{thm:weight-entropy-rate} with
+truncation radius $\lfloor rd+u\rfloor$ and
+$d=\lfloor(n/2-2\Delta)/(1+h(r))\rfloor$, where $h$ is binary entropy.
+The same support and Parseval estimates there give
+\[
+ \frac{\|W\|_{\mathcal F}}{\overline W}
+       \le 2^{(1+h(r))d+u h'(r)}
+       \le 2^{n/2-2\Delta+o(\Delta)}.
+\]
+The field error relative to $\overline W$ is $O(2^{-\Delta})$;
+the minorant therefore leaves at least
+$\frac12\overline W\mathbb E J$ of normalized field mass.
+On the probability distribution of coefficient words weighted by $W$,
+the event has probability $\gg\mathbb E J/n$, since a polynomial
+has at most $n$ roots. All successful elements in the arbitrary-degree
+case are primitive themselves, and in prime degree the two subfield
+elements were omitted.
+
+Truncation changes the associated product distribution in total
+variation by $O(\exp(-c u^2/n))$ for a constant $c>0$, by the
+binomial tail and the squared-vector estimate in that theorem.
+The middle-weight and free-weight windows of width $u$ also miss
+at most $O(\exp(-c' u^2/n))$. Both errors are $o(\mathbb E J/n)$.
+The argument is uniform in the template because the coefficient weight
+and its norm bound are translated as in that theorem. The
+per-polynomial probability in the windows is
+$2^{-s n+o(n)}$ and their weight is at most $c_*n+o(n)$, with
+$s=0.5438379957\ldots$ and $c_*=0.2192447139\ldots$ as in
+Theorem~\ref{thm:weight-entropy-rate}. The strict slack in both
+constants proves the asserted counts.\end{proof}

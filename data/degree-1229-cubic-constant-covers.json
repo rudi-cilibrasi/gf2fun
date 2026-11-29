@@ -1,0 +1,168 @@
+[
+  {
+    "family": "line",
+    "target": "1be585a446597",
+    "parameters": [
+      1,
+      5042899,
+      4841602,
+      4458897
+    ]
+  },
+  {
+    "family": "cover",
+    "target": "145e5e2dc6dd1",
+    "parameters": [
+      10268700,
+      4296058,
+      6456248,
+      15096460
+    ],
+    "frobenius_index": 229
+  },
+  {
+    "family": "cover",
+    "target": "18347814cda23",
+    "parameters": [
+      10781556,
+      10266151,
+      11865539,
+      15809313
+    ]
+  },
+  {
+    "family": "cover",
+    "target": "1f398ffe8d6a5",
+    "parameters": [
+      2032762,
+      13883883,
+      11894815,
+      1844601
+    ],
+    "frobenius_index": 504
+  },
+  {
+    "family": "line",
+    "target": "14cb922bc9561",
+    "parameters": [
+      1,
+      14610290,
+      1956813,
+      12568252
+    ]
+  },
+  {
+    "family": "cover",
+    "target": "1ad9d3b248297",
+    "parameters": [
+      10994808,
+      12637791,
+      5140596,
+      1947167
+    ]
+  },
+  {
+    "family": "cover",
+    "target": "120113c991d6d",
+    "parameters": [
+      15989786,
+      3492138,
+      4814809,
+      5657089
+    ],
+    "frobenius_index": 682
+  },
+  {
+    "family": "cover",
+    "target": "1abfe9edd8201",
+    "parameters": [
+      4428508,
+      16639377,
+      6652945,
+      11070687
+    ]
+  },
+  {
+    "family": "cover",
+    "target": "12085c7bd0111",
+    "parameters": [
+      7289791,
+      6544005,
+      2488881,
+      1020343
+    ]
+  },
+  {
+    "family": "cover",
+    "target": "1e775a931b5d5",
+    "parameters": [
+      15271210,
+      2225179,
+      4118024,
+      12460418
+    ],
+    "frobenius_index": 687
+  },
+  {
+    "family": "line",
+    "target": "1f66629125667",
+    "parameters": [
+      1,
+      11321885,
+      9966032,
+      11300290
+    ]
+  },
+  {
+    "family": "cover",
+    "target": "1294be840c843",
+    "parameters": [
+      5887946,
+      1975045,
+      1319349,
+      15889122
+    ]
+  },
+  {
+    "family": "cover",
+    "target": "174b5379f0ff5",
+    "parameters": [
+      191569,
+      5612147,
+      16628761,
+      15311061
+    ],
+    "frobenius_index": 877
+  },
+  {
+    "family": "cover",
+    "target": "1c6072e4d0e2b",
+    "parameters": [
+      10942966,
+      6983261,
+      7781245,
+      15133113
+    ]
+  },
+  {
+    "family": "cover",
+    "target": "140950df3165d",
+    "parameters": [
+      6185734,
+      11725852,
+      6928874,
+      16310136
+    ]
+  },
+  {
+    "family": "cover",
+    "target": "1270c87778f3b",
+    "parameters": [
+      5057570,
+      206785,
+      12194884,
+      1355655
+    ],
+    "frobenius_index": 965
+  }
+]

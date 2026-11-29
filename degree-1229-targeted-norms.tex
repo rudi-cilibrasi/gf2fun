@@ -1,0 +1,173 @@
+\clearpage
+\section{Dickson and norm-circle equations through the unresolved octic}
+\label{sec:1229-targeted-norms}
+Retain the primitive element $x$, the octic $P=T^8+T^6+T^4+T^3+T^2+T+1$,
+and the projected logarithm $L(A)=\log_{x^K}(A(x)^K)\bmod C$ from
+Section~\ref{sec:1229-subspace-partners}. Write
+$H_0=T^5+T^2+1$, $H_1=T^3+T$, and $R=H_0/H_1$, so $R(x^{1024})=x$.
+
+\begin{theorem}
+There are 619 explicit Dickson norm identities with distinct pairs of binary
+norm polynomials and nonzero coefficient of $L(P)$.
+Among the $2^{24}-1$ nonzero-radius norm circles over $\mathbb F_{2^{24}}$
+through a fixed root of $P$, precisely 72 have a completely split degree-nine
+numerator in that field. They give 27 distinct projected equations
+after terms of known logarithm from $H_1$ are suppressed.
+
+Fix the published split logarithms, both terminal catalogues, and the
+173 additional linearized logarithms. Each of the 27 equations has
+between 612 and 3711 distinct degree-24 factors having unit coefficient,
+absent from all the other circle equations, the 619 Dickson equations,
+the fixed tables, and the 335 partner laws of
+Section~\ref{sec:1229-bivariate-partners}.
+All 646 equations admit a simultaneous homogeneous variation with
+$\Delta L(P)=1$ that preserves the fixed logarithms and the partner laws.
+In particular the possible values of $L(P)$ in this system of linear
+equations fill $\mathbb Z/C$.
+\end{theorem}
+
+\begin{proof}
+Let $D_i$ be the characteristic-two Dickson polynomial specified by
+$D_i(w+w^{-1})=w^i+w^{-i}$. The archive gives $q=2^j$, two positive
+integers $a,b$, an element $c\in\mathbb F_{16}$, and a fractional linear
+map $M=(\alpha T+\beta)/(\gamma T+\delta)$ over $\mathbb F_{16}$.
+Write $G=\gamma T+\delta$, $m=\max(aq,b)$, and set
+\[
+ (h,\Phi_c(u,v))=
+ \begin{cases}
+   (1,u+v),&c=0,\\
+   (2,(u+v)^2+cuv+c^2),&c\ne0.
+ \end{cases}
+ \qquad S=G^{hm}\Phi_c\bigl(D_a(M)^q,D_b(M)\bigr).
+\]
+The integer masks for the five coefficients use $v^4+v+1=0$.
+For $A=D_a(W)^q$, $B=D_b(W)$, the two Dickson polynomials of
+indices $m_+=aq+b$ and $m_-=|aq-b|$ have sum $AB$ and product
+$(A+B)^2$. If $c\ne0$, their translates by $c$ thus have product
+$\Phi_c(A,B)$. If $c=0$, their union of zeros is the zero set of $A+B$.
+For each index $m_\pm>0$ the verifier finds
+$n\in\{2^8-1,2^8+1,2^{20}-1,2^{20}+1\}$ with $m_\pm\mid n$ and
+$D_{n/m_\pm}(c)=0$. A zero $w+w^{-1}$ of $D_{m_\pm}+c$ then has
+$w^n=1$. Its trace coordinate belongs to $\mathbb F_{2^8}$ or
+$\mathbb F_{2^{20}}$, respectively. These fields contain the coefficients
+of $M$. Clearing denominators therefore leaves only binary source factors
+of degrees dividing 8 or 20, including any root at a pole of $M$.
+
+Let $d$ be the degree of the field of coefficients over $\mathbb F_2$
+and $N$ the coefficient norm from that field. Write
+$e=2^{\max(j-10,0)}$ and $z=2^{\max(10-j,0)}$. Put
+\[
+ U=\frac{\alpha^e H_0^z+\beta^e H_1^z}{\gamma^e H_0^z+\delta^e H_1^z},
+ \qquad
+ V=\frac{\alpha^{qe}T^e+\beta^{qe}}{\gamma^{qe}T^e+\delta^{qe}}.
+\]
+Denote the displayed denominators by $U_0,V_0$ and form
+$J=(U_0^bV_0^a)^h\Phi_{c^e}(D_b(U),D_a(V))$.
+At $y=x^q$ we have $U(y)=M(x)^e$, $V(y)=M(x)^{qe}$,
+$U_0(y)=H_1(y)^zG(x)^e$, and $V_0(y)=G(x)^{qe}$.
+Taking coefficient norms gives an ordinary identity
+\[
+ (NJ)(x)^q=
+ \bigl((NS)(x)\,(NG)(x)^{h\min(b,aq)}\bigr)^e
+ H_1(x)^{dqzhb}.
+\]
+The verifier constructs the polynomials, factors both binary norms and
+checks this identity at $x$ for each archived pencil. A nonzero scalar
+in the coefficient field has norm one.
+
+For the second family take $Q=4096$, $k=\mathbb F_{Q^2}$ and
+$\bar u=u^Q$. Fix a root $a_0$ of $P$ in $k$ and put $A=a_0^4$.
+For each $B\in k\setminus\{A\}$ there is precisely one circle with
+center $b=B^{1/4}$ through $a_0$. Set $r=(A+B)(\bar A+\bar B)$.
+Its source and numerator are
+\[
+ S_b(T)=(T+b)(T^Q+\bar b)+r^{1/4},\qquad
+ J_B(T)=(H_0+BH_1)(T^4+\bar B)+rH_1 .
+\]
+The source has $Q+1$ distinct roots in $k$, since its defining norm
+equation has nonzero right-hand side. With $d=[\mathbb F_2(B,r):\mathbb F_2]$,
+evaluation using $R(x^Q)=x^4$ gives
+\[
+ (NJ_B)(x)^Q=(NS_b)(x)^4 H_1(x)^{dQ}.
+\]
+Any other choice of octic root conjugates this census by binary Frobenius.
+
+To count the roots of all $J_B$, run through $t\in k$. Away from the
+poles $0,1$, write $v=t^4$ and $u=R(t)$. The centers for this root
+solve the $\mathbb F_Q$-linear equation
+\[
+ (v+\bar A)B+(u+A)\bar B=uv+A\bar A .
+\]
+The rank-two case has one solution. In rank one the verifier
+enumerates the affine line when consistent, and in rank zero it adds a
+common root to every center when consistent. The two poles are tested
+in the original numerator. The identity
+$H_0'H_1+H_0H_1'=T^4+1$ and $r\ne0$ show that all roots away
+from $0,1$ are simple. The root $0$ occurs simply at $B=0$, and
+the root $1$ occurs doubly at $B=1$, since $H_1$ vanishes there
+to order two. In order of increasing total root multiplicity $0$ through
+$9$, the center counts are
+\[
+ (6172679,6172780,3080385,1032270,256287,53120,7821,1801,0,72).
+\]
+For the 72 split numerators the verifier generates the $Q+1$ source
+roots, takes their binary minimal polynomials and collects
+multiplicities under the degree-$d$ coefficient norm. It does the same
+for the nine numerator roots, checks irreducibility and checks the
+ordinary identities by direct field multiplication and powering.
+The factor multiplicities of $NS_b$ minus 1024 times those of $NJ_B$
+give the 27 distinct rows.
+
+For the linear conclusion, prescribe $\Delta L(P)=1$, and assign zero
+variation to every fixed mask. Each partner equation has the form
+$L(D)+s_D L(P)=s_D\beta_D$ modulo $C$, so prescribe
+$\Delta L(D)=-s_D$. The factors of $H_1$ and $NG$ have fixed
+logarithms. The remaining homogeneous equations are formed from
+$v_p(NS)-(q/e)v_p(NJ)$ in the Dickson case and
+$v_p(NS_b)-1024v_p(NJ_B)$ in the circle case. Sorting masks numerically,
+elimination on the largest mask gives 629 pivots, each individually
+checked coprime to $C$. Back substitution with the remaining free
+variables set to zero gives a vector that the verifier substitutes
+in every row. Adding arbitrary multiples of this vector to the actual
+logarithms proves the stated linear freedom. Counting the degree-24
+columns unique to each circle row gives the bounds in the theorem.
+\end{proof}
+
+There is also a geometric restriction on possible further circle
+relations. Suppose that two distinct circles, with parameters
+$(B_i,r_i)$ and nonzero radii, have a common numerator root
+$t$ away from the poles. If their centers agree, their two equations
+$(u+B_i)(v+\bar B_i)=r_i$ force their radii to agree. Otherwise
+subtraction gives
+$(\bar B_1+\bar B_2)u+(B_1+B_2)v+\eta=0$ with $\eta\in k$.
+Eliminating $u$ gives a quadratic in $v$ over $k$ with nonzero leading
+coefficient. Thus $t^4=v\in\mathbb F_{Q^4}$, and $t$ lies in the same
+field. In particular, a numerator factor of relative degree at least
+three over $k$ can belong to only one circle; after taking binary
+norms, the same conclusion holds up to conjugacy of the circle.
+
+If both circles pass through the same geometric octic root $a_0$,
+the two equations in $(u,v)$ already have the common point
+$(A,\bar A)\in k^2$. The quadratic elimination allows at most two
+common affine points. A shared numerator root $t\notin k$ would give
+two more, with distinct fourth-power coordinates $t^4$ and
+$(t^{Q^2})^4$, by coefficient conjugation over $k$. Thus every
+nonlinear numerator factor over $k$ belongs to at most one circle in
+this fixed pencil. Allowing all eight conjugates of $a_0$, a given
+factor of relative degree two can occur in at most eight geometric
+circles. The same bound applies to distinct binary norm classes
+containing its binary minimal polynomial in the numerator, since a
+binary conjugate of each such circle contains a chosen root of the factor.
+
+The pencil parameters are in \path{data/degree-1229-dihedral-norms.csv.gz}.
+The circle census is regenerated from the field polynomial
+$T^{24}+T^4+T^3+T+1$. With NTL, OpenMP, and the Python dependencies
+used for the combined partner verifier, the replay commands are
+\begin{verbatim}
+c++ -O3 -fopenmp scripts/check_1229_dihedral_norms.cpp \
+    -lntl -lgmp -o pencils
+c++ -O3 scripts/check_1229_octic_norm_circles.cpp -o circles
+python scripts/check_1229_bivariate_partners.py --combined \
+    --export-laws laws.csv
+python scripts/check_1229_octic_norms.py ./pencils ./circles laws.csv
+\end{verbatim}

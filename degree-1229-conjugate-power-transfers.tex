@@ -1,0 +1,113 @@
+\clearpage
+\section{Products and quotients of sparse conjugates in degree 1229}
+\label{sec:1229-conjugate-power-transfers}
+
+Put \(n=1229\), \(G=2^n-1\), and let \(K\) be the product of the four
+known primes dividing \(G\). For a nonidentity element \(z\) of
+\(\mathbb F_{2^n}\), write
+\[
+  [z]=\{z^{\pm 2^i}:0\le i<n\}.
+\]
+Each such set has \(2n\) elements. Indeed the field degree is the prime
+\(n\), and inversion cannot induce an involution in the odd-order
+Frobenius group on a nonidentity orbit.
+
+\begin{theorem}
+Let \(r\) range over one root from each of the 319,583 reciprocal pairs
+of irreducible degree-1229 binary pentanomials. Form the classes
+\[
+ [r],\qquad [r^{2^j+1}],\quad [r^{2^j-1}]
+               \qquad (2\le j\le614).
+\]
+The 392,128,341 entries represent 392,128,339 distinct classes, comprising
+963,851,457,262 field elements. Write \(u\) for a root of the pentanomial
+with interior taps \((166,249,332)\). The two repeated classes are
+\([u^7]\) and \([u^{63}]\). They come from the reciprocal pair with taps
+\((332,726,1089)\), which has \(u^7\) as a root. No class meets the
+catalogue of 1,371,528 reference elements with known logarithm modulo
+\(G/K\).
+\end{theorem}
+
+The class count, the two identifications and the absence of reference matches also hold after replacing
+each sparse root and each reference element by its \(K\)-th power. The orders in the preceding section exceed
+\(K\), so each projected class still has \(2n\) elements. In the
+projected census one fingerprint repeats between two nonidentity-exponent
+entries, and one matches an identity-exponent entry. Direct field
+calculation certifies both as the same seventh-power identifications.
+In fact the classification holds for every common powering by an integer
+\(h\) coprime to \(C=G/K\). An equality after powering by \(h\)
+survives raising both sides to \(K\), and raising to \(h\) is
+invertible on the subgroup of order \(C\). Both listed equalities
+already hold before any powering. In particular all sixteen choices
+of which known prime components to discard give the same result.
+
+The exponents in the theorem preserve multiplicative order. A common
+divisor of \(2^j-1\) and \(G\) divides \(2^{\gcd(j,n)}-1=1\);
+for \(2^j+1\) apply the same argument with \(2j\). All products
+and quotients of two conjugates occur up to squaring and inversion,
+apart from the identity. Gaps \(j\) and \(n-j\) give the same classes.
+Equal exponents yield either a square or the identity. At gap one
+the difference gives the identity exponent \(1\), and the sum gives
+\(3=2^2-1\).
+
+\paragraph{Intersections of multiplicative translates.}
+For two different reciprocal pairs with roots \(r,s\), fix any
+\(t\in\mathbb F_{2^n}^{\times}\). Except for the linked pair in the
+theorem,
+\[
+                     |[r]\cap t[s]|\le 1 .
+\]
+Indeed two common elements would give a nonidentity quotient in both
+\([r]/[r]\) and \([s]/[s]\). The projected classes satisfy the same intersection bound. Thus each of these pairs gives exactly
+\(2458^2=6,041,764\) distinct products \(xy\) with \(x\in[r],y\in[s]\).
+For the linked pair the maximum intersection is two. There are
+6,017,184 products with one representation and 12,290 with two, both before and after projection.
+To check the latter figures, take \(r=u\), \(s=u^7\). Up to simultaneous
+squaring and inversion the input pairs have representatives with
+exponents \(1\pm7\cdot2^j\), \(0\le j<n\). Direct minimal-polynomial
+calculation gives 2,448 classes with one representative and five
+with two. Inversion permutes \([s]\), so the same counts apply to the
+translates.
+
+\paragraph{Exhaustive comparison.}
+The Frobenius and inverse invariant used for comparison is the 64-bit
+vector whose bit \(k\) is
+\[
+ B_k(v)=\operatorname{Tr}(v^h)+\operatorname{Tr}(v^{-h}),
+ \qquad h=1949+2k,\quad 0\le k<64.
+\]
+Let \(A(T),D(T)\) be the binary coordinate vectors of \(r^h,r^{-h}\)
+in the self-dual normal basis
+\(e_i=\zeta^{2^i}+\zeta^{-2^i}\), with \(\zeta\) of order 2459.
+Here \(\operatorname{Tr}(e_i)=1\), as the sum of all the nontrivial
+2459th roots is one. For \(i\ne j\), \(e_i e_j\) is a sum of two
+such basis elements and has trace zero, while \(e_i^2\) has trace one.
+In \(\mathbb F_2[T]/(T^n+1)\) put \(\bar A=A(T^{-1})\).
+The coefficient at \(j\) of \(A\bar A+D\bar D\) supplies the bit
+for \(2^j+1\). For \(2^j-1\) add the coefficients at \(j\) and
+\(-j\) of \(A\bar D\). This follows by taking the dot product of
+one coordinate vector with a cyclic shift of the other. The identity
+column uses the parity of \(A+D\). Multiplication of symmetric
+polynomials modulo \(Z^{2459}+1\) supplies consecutive odd powers.
+
+Independently, for a binary minimal polynomial \(f\) and its reciprocal
+\(f^*\), the bit for \(h\) is the coefficient of \(T^{h-1}\) in
+\[
+                          f'/f+(f^*)'/f^*.
+\]
+The two logarithmic derivatives sum the geometric series for the
+roots and their inverses. Unequal fingerprints exclude equality.
+For each possible match, compute the minimal polynomial in the
+original pentanomial quotient and compare it and its reciprocal
+exactly. In the ordinary census 24 fingerprint values repeat among
+the 391,808,758 nonidentity-exponent columns, and 408 occur both in
+those columns and among the original orbits. Exact comparison leaves
+the two coincidences stated above. The reference elements comprise the
+1,304,685 elements from Section~\ref{sec:1229-rational-transfers} and
+66,843 further elements from the real projective logarithm tables.
+
+The native calculation and independently reconstructed minimal-polynomial
+comparisons are in \path{scripts/check_1229_conjugate_power_transfers.cpp}
+and \path{scripts/check_1229_conjugate_power_transfers.py}.
+The archive \path{data/degree-1229-conjugate-power-transfers.json}
+records the fingerprint-array digests and comparison counts.

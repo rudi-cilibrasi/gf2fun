@@ -1,0 +1,104 @@
+{
+  "degree": 58199,
+  "order_factor_index_zero_based": 1,
+  "certificate": "1100000000013091876.cert.gz",
+  "archive_sha256": "8925364317bf064c3fb08cf25492574892d01e95cd19ec8e0fd71505af9c7b1e",
+  "uncompressed_sha256": "3646abb597278c36bcaf449c9254a07526d8a18ec5b107767a70d8c9fc72eb0d",
+  "primo_format": 3,
+  "records": 1824,
+  "record_types": {
+    "elliptic": 1804,
+    "Pocklington": 9,
+    "Lucas": 11
+  },
+  "terminal_prime": "70703850591677",
+  "local_verification_utc": "2026-11-29T02:17:08+00:00",
+  "records_checked": {
+    "PARI/GP": 1291,
+    "CUDA": 589,
+    "by_both": 56,
+    "distinct": 1824
+  },
+  "sufficient_disjoint_cover": {
+    "PARI/GP": [
+      [
+        532,
+        532
+      ],
+      [
+        535,
+        1824
+      ]
+    ],
+    "CUDA": [
+      [
+        1,
+        531
+      ],
+      [
+        533,
+        534
+      ]
+    ]
+  },
+  "all_receipts": {
+    "PARI/GP": [
+      [
+        532,
+        532
+      ],
+      [
+        535,
+        1824
+      ]
+    ],
+    "CUDA": [
+      [
+        1,
+        531
+      ],
+      [
+        533,
+        589
+      ],
+      [
+        1793,
+        1793
+      ]
+    ]
+  },
+  "receipt_bundle": {
+    "file": "1100000000013091876.replay-artifacts.tar.gz",
+    "sha256": "83f7b6f72fdfe832ef9dbdfa56f20dcc667b516a29abf80eb201cd24fda01a41",
+    "includes": "Original content-bound per-record PARI/GP and CUDA receipts, exact GPU sources, scalar-control driver, and audit source."
+  },
+  "software": {
+    "pari_gp_version": "2.15.4",
+    "pari_executable_sha256": "c9673623cad2eaa7cfe402e7b7d833f1f703689a09837026b6386aaafba6deec",
+    "pari_receipt_set_sha256": "802e25ceb7b6d28ff56f98a1dc4191e318a19977d405964384befd76cd46de77",
+    "cuda_receipt_set_sha256": "84cdcef5319aadebf7bd6111022e689bb83c99449d3bd0c215b7cf81d506a0b3",
+    "cuda_file_sha256": {
+      "ntt.cu": "e96a543121170283455fd285eb893baad11d1bf82877356ff23df3b0431f920b",
+      "mont.cu": "389418f192f2ebe8fbd50f124072a19a75f17e7a274b77048e6871c7db804b1c",
+      "curve.cu": "07d436ef9eec89b0e2b834a30fef56b46519cc6df7aa2e9de2e88ec9b2a73208",
+      "replay.py": "bc2adb6d439c42b69936154531b28519f88953f400f491bc7069038035430d00",
+      "montbench.py": "e9cd614f987bd1d375bc7ac01e02b151f92012232855c6298854e2bae985d1f4"
+    },
+    "gp_check_sha256": "798411e81d1ca10209730eabc245ebd6ed9b3f5a777bbd288e29e8eda586c8ea",
+    "primo_parser_file_sha256": "b72a481c290d897173cd30d91601c7e8682de323cb7801bc56c1c3852e61f6ae"
+  },
+  "portable_pari_replay": {
+    "script": "scripts/replay_primo_steps.py",
+    "table": "data/degrees-58199-63703-orders.json",
+    "degree": 58199,
+    "index": 1,
+    "sha256_of_concatenated_32_byte_step_program_hashes": "dd618e94491ee5a84ec610ed45f85ff3c5bbd12bf6cc07b4ca4384852730d349"
+  },
+  "controls": {
+    "small_positive_record": 1793,
+    "wrong_scalar_record": 1793,
+    "wrong_scalar": "q-2",
+    "expected_endpoint": "-Q",
+    "wrong_scalar_endpoint": "rejected with gcd(Z,n)=1"
+  }
+}

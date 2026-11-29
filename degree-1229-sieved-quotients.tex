@@ -1,0 +1,72 @@
+\section{Two relative-degree-30 places for each sparse root}
+\label{sec:1229-sieved-quotients}
+
+Let $g$ be the certified $q=1024$ generator and let $r$ be the Product
+or Seroussi root in its field. Define $L(v)$ by
+$v^K=(g^K)^{L(v)}$, with $L(v)$ taken modulo $C$.
+Over $k=\mathbb F_{2^{20}}$, two relative-degree-30 places suffice for
+each root once a known offset is included. Each place has a certified
+quadratic elimination over the degree-15 extension of $k$.
+
+More precisely, in the following rows $P,Q$ are distinct monic binary
+irreducibles of degree 600, one pair for each root. The hexadecimal words
+encode the coefficients of $U,V$ in ascending bit order.
+\[
+\begin{array}{c|r|cc|cc|cc}
+ r&j&U&V&\deg(UP)&\deg(VQ)&\text{line for }P&\text{line for }Q\\\hline
+ \mathrm{Product}&215&\mathtt{41fca1}&\mathtt{330652}&622&621&44&143\\
+ \mathrm{Seroussi}&186&\mathtt{1f1bbb}&\mathtt{12f96}&620&616&12&21
+\end{array}
+\]
+In both rows $\gcd(UP,VQ)=1$ and
+\[
+ r^{2^j}=\frac{U(g)P(g)}{V(g)Q(g)},\qquad
+ 2^j L(r)=L(P(g))-L(Q(g))+L(U(g))-L(V(g))\pmod C .
+\]
+All irreducible factors of $UV$ have degrees dividing 20.
+Thus the original linear-base table gives the complete offset.
+In each row $U(g)/V(g)$ is itself primitive. Its projected logarithm
+is coprime to $C$, and its powers with exponent $(2^{1229}-1)/p$
+are nonidentity at all four known primes $p\mid K$. Since
+$U(g)/V(g)=r^{2^j}Q(g)/P(g)$, the sparse root and its two-place
+quotient together generate the full group. In particular,
+\[
+ \operatorname{lcm}\bigl(\operatorname{ord}(r),
+                 \operatorname{ord}(P(g)/Q(g))\bigr)=2^{1229}-1.
+\]
+The archive supplies a monic degree-30 polynomial over $k$ for each
+place. Its coefficient norm to $\mathbb F_2$ equals the indicated
+binary irreducible. The earlier relative-degree-31 pair in
+Section~\ref{sec:1229-norm-height} uses a direct quotient of two
+coefficient norms. Here the small factors $U,V$ account for the
+reduction in the degrees of the unknown places.
+
+For the search, consecutive polynomial Euclidean remainders give a
+basis of pairs $(A,B)$ satisfying $A(g)=r^{2^j}B(g)$.
+Bounding both degrees makes their coefficients a short binary vector.
+For each small known irreducible $D$ and each power $D^i$ relevant to
+the degree bound, reduction of $A$ or $B$ modulo $D^i$ is a binary
+linear map on these vectors. Enumerating its kernel counts the
+multiplicity of $D$. A gcd with $T^{2^{20}}+T$ detects additional
+factors whose degrees divide 20. After removing them, the search
+tests the two surviving factors for irreducibility.
+
+For each of $P,Q$ take the listed split projective line of
+Section~\ref{sec:dyadic-1229} over $\mathbb F_{2^{300}}$.
+Reconstruction gives 1025 finite source points and four compact
+cofactor points for each parent. Every point has binary degree 300.
+Within each sparse-root equation all 2058 binary minimal polynomials
+are distinct. The denominator contributes the negative of its parent
+equation. The two terms $300L(H_1(g))$ therefore cancel.
+This expresses each sparse-root logarithm in terms of the known offset
+and 2058 logarithms of relative degree exactly 15. The fixed numerical
+logarithm catalogue of Section~\ref{sec:1229-targeted-norms} has no
+binary degree-300 entries.
+
+The witnesses are in \path{data/degree-1229-sieved-quotients.json}.
+The verifier \path{scripts/check_1229_sieved_quotients.py} checks the
+irreducible coefficient norms, exact quotients and projected powers.
+Passing \texttt{--dyadic} and the compiled
+\path{scripts/degree_1229_dyadic.cpp} backend also regenerates the
+four complete eliminations, checks the unprojected identities in the
+generator field and collects all signed child multiplicities.

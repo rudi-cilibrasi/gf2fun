@@ -1,0 +1,116 @@
+\clearpage
+\section{A degree-26 test for quaternary norm quotients}
+\label{sec:1229-quaternary-norm-quotients}
+
+Let \(x\) be the coordinate of quaternary model \(21149\) from
+Section~\ref{sec:1229-hermitian-transfer}, and write
+\(E=\mathbb F_{4^{1229}}\), \(H=\mathbb F_{2^{1229}}\),
+\(\bar v=v^{2^{1229}}\) and \(N(v)=v\bar v\).
+For a Hermitian matrix \(A\) of size \(D+1\) over \(\mathbb F_4\), set
+\[
+ L_D(A)=\sum_{i,j=0}^D A_{ij}x^i\bar x^j,\qquad
+ W_D=\{L_D(A): A=A^*\}\subset H .
+\]
+Take the 26 sparse polynomials in Section~\ref{sec:1229-hermitian-transfer}
+and the three with interior taps \((77,646,861)\), \((5,555,964)\)
+and \((7,575,1030)\).
+
+\begin{theorem}
+For every root \(r\) of each of these 29 pentanomials,
+\[
+ rW_{26}\ \cap\ \{N(B(x)):B\in\mathbb F_4[T],\ \deg B\le26\}
+   =\{0\},
+\]
+where the zero polynomial is included. In particular none of these
+\(35\,641\) roots or their reciprocals is a quotient of the norms of
+two nonzero quaternary polynomials of degree at most \(26\).
+\end{theorem}
+
+\begin{proof}
+For the coefficient column \(b\) of \(B\), one has
+\(N(B(x))=L_D(bb^*)\). The map \(L_{26}\) is injective on its
+\(729\)-dimensional binary domain, as the field-column elimination checks.
+For each \(r\) the binary map
+\((A,A')\mapsto L_{26}(A)+rL_{26}(A')\)
+has a kernel of dimension \(2\cdot729-1229=229\).
+
+The first six coordinates of \(b\), if nonzero, determine a direction
+\(v\in\mathbb P^5(\mathbb F_4)\). Normalize its first nonzero entry
+\(v_p\) to one. Throughout the entire matrix \(A=bb^*\) we must have
+\[
+             A_{ij}=v_i A_{pj}\qquad(0\le i<6,\ 0\le j\le26).
+\]
+If all six coordinates vanish, these equations hold for every direction.
+They are binary linear equations in the 229 kernel parameters. Each
+direction restricts the Hermitian numerator to a space of dimension
+\(22^2\), since its columns lie in a fixed quaternary subspace of
+dimension \(27-5=22\). The denominator retains its full dimension
+\(27^2\). Thus each of the \((4^6-1)/3=1365\) tests has combined
+dimension \(1213\) before the two field evaluations are equated.
+
+Binary elimination gives a basis for each surviving restricted kernel.
+Of the \(48\,649\,965\) restricted kernels on the actual conjugates,
+exactly 752 are nonzero, each of dimension one. Every nonzero vector
+therein is tested. A nonzero rank-one Hermitian
+matrix has some diagonal entry \(A_{jj}=1\).
+Its \(j\)-th column \(a\) then satisfies \(A=aa^*\). Conversely this
+single equality certifies rank one. No numerator from an actual target
+passes this test. The calculation uses equality in \(H\).
+
+The original positive control of
+Section~\ref{sec:1229-hermitian-transfer} has two factors of degree 24.
+Multiplying both by any monic quaternary polynomial of degree at most
+two produces 21 distinct normalized solutions. The checker recovers all
+21. For a second control use
+\[
+  r_*=\frac{N(x^{26}+x+1)}
+       {N(x^{26}+x^2+\omega)+N(x^7+\omega x+1)} ,
+  \qquad \omega^2+\omega+1=0 .
+\]
+Its denominator matrix has rank two since the two coefficient vectors
+are independent. The checker recovers the numerator, recognizes the
+denominator rank exceeds one, and verifies the product in the original field.
+\end{proof}
+
+For a direct two-sided comparison at height 25, restricting the first
+three numerator coordinates and the first two denominator coordinates
+gives \(21\cdot5\) projective pairs. Each restricted kernel was zero
+on the \(35\,641\) actual conjugates. At height 26 the analogous
+\(85\cdot21\) pairs also have zero kernel for all \(7\,374\) conjugates
+of the six principal candidates. The one-sided test permits every
+denominator in \(W_{26}\), including sums of norms.
+
+\paragraph{Unequal degrees.}
+For each numerator degree \(a\) from 27 through 34, take the largest
+\(b\) with \((a+1)^2+(b+1)^2\le1229\). None of the 29 sparse polynomials
+has a root that is a norm quotient with these degree bounds, in either
+orientation. The table gives the number and maximum dimension of
+nonzero kernels among the \(71\,282\) oriented conjugates:
+\[
+\begin{array}{c|rrrrrrrr}
+ a&27&28&29&30&31&32&33&34\\
+ b&20&18&17&15&13&10&7&1\\ \hline
+ \#\text{ nonzero}&4264&0&2212&26&113&0&116&49539\\
+ \text{maximum dimension}&2&0&2&1&1&0&1&4
+\end{array}
+\]
+To compute these kernels, complete the 1225 independent columns of
+\(W_{34}\) to a binary basis of \(H\), keeping the columns nested by
+degree. In this basis, membership of \(rL(B)\) in \(W_a\) requires
+the vanishing of its coordinates above the first \((a+1)^2\). Elimination
+on these high coordinates gives every relation, retaining its
+coefficients on both Hermitian matrices. No nonzero relation has rank one
+on both sides. For each pair \((a,b)\) the planted quotient
+\(N(x^a)/N(x^b+1)\) recovers the two indicated polynomials.
+The same basis check gives \(W_{35}=H\), so height 35 is the least height
+at which the Hermitian forms span the field.
+
+The portable verifier
+\nolinkurl{scripts/check_1229_quaternary_norm_quotients.py} takes
+the executable built from
+\nolinkurl{scripts/check_1229_quaternary_norm_quotients.cpp}.
+It reconstructs the 29 roots in the common binary field and compares
+the reconstructed control polynomials coefficient by coefficient.
+For the unequal degrees, pass the executable from
+\nolinkurl{scripts/check_1229_quaternary_norm_boundary.cpp} with
+\texttt{--asymmetric}.

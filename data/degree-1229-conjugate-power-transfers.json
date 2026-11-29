@@ -1,0 +1,39 @@
+{
+  "reference_element_sha256": "8a2f36a45491300bf0a890b57c895059bfebb2f1c31b0196b503045333facdfc",
+  "ordinary": {
+    "sha256": {
+      "images": "54116834064b426ac6674964fe9b2066eb65811b95ecf44161b63209f5e6cc50",
+      "direct": "7d3e3f238a34c2ed1d6851112a32dbd72e6c56853bffbc4618d2a5cabb46170c",
+      "refs": "b8bce2eb158fa6cc56a4a08f298195f553009e19cec5a53f2939fe864be19c8b"
+    },
+    "fingerprint_candidates": {
+      "image_duplicates": 24,
+      "image_to_direct": 408,
+      "image_to_reference": 0,
+      "direct_to_reference": 0,
+      "direct_duplicates_checked": 0
+    },
+    "mixed_orbit_multiplicities": {
+      "1": 2448,
+      "2": 5
+    }
+  },
+  "projected": {
+    "sha256": {
+      "images": "744e0c86882feeafbf359dc82973bbbea6077dcd479a6ce233c6d9ae04e9cdcf",
+      "direct": "9d3f6a137cb0f43acccc9bdd7e914752af4878f28b0f89dc6f62e127f56bee6b",
+      "refs": "d19a4fe0c0929e7beafc748fb8fcdb8c8fb0bc9d4288d1161d8025a2df55e241"
+    },
+    "fingerprint_candidates": {
+      "image_duplicates": 1,
+      "image_to_direct": 1,
+      "image_to_reference": 0,
+      "direct_to_reference": 0,
+      "direct_duplicates_checked": 0
+    },
+    "mixed_orbit_multiplicities": {
+      "1": 2448,
+      "2": 5
+    }
+  }
+}

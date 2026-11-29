@@ -1,0 +1,94 @@
+\section{Two sparse-root logarithms and the Gauss-period logarithm}
+\label{sec:1229-period-cubic-logarithms}
+
+Let $G=2^{1229}-1$ and $M=18155210416805005140772877421329$.
+Use the primitive generator $g$ of the $q=1024$ model and the fixed
+Gauss period $a=z+z^{-1}$ used to identify its embeddings.
+Write $\lambda(h)$ for the unique $0\le e<M$ with
+$h^{G/M}=(g^{G/M})^e$. The period has
+\[
+       \lambda(a)=5394824083853635574909808090455 .
+\]
+In the two pentanomial fields of Section~\ref{sec:rational-cubics}, choose
+the root $s$ that gives this same Gauss period. With $b=s^u$, $t=s^v$ and
+$w=(b+t)/(t^2+t+1)$, the projected logarithms are
+\[
+\begin{array}{c|r|r}
+(u,v)&\lambda(s)&\lambda(w)\\ \hline
+(29,400)&14354216072657945598668356699408&12841668346414751958445227108292\\
+(461,256)&16264786054072444526754117889365&2072053320286796821472267231399
+\end{array}
+\]
+The corresponding interior taps are $(29,58,400)$ and $(256,461,922)$.
+All five entries above come from separate collisions at the $74$-bit prime
+of Section~\ref{sec:1229-three-prime-logarithms} and direct checks in
+the subgroup of order $M$. The full orders of the two sparse roots and
+of the period remain open.
+
+Put $A=\lambda(w)$ and $B=\lambda(s)$. The inverse parametrization gives
+\[
+ \lambda(w+1)=uB-2A,\qquad
+ \lambda(w^2+w+1)=vB+A\pmod M.
+\]
+If $d$ is the largest power of two dividing $v$, then
+$d\lambda(1+s^{v/d})=2\lambda(w+1)-A$ since $1+s^v=(w+1)^2/w$.
+For the second row this gives $\lambda(1+s)=5278161922784378940779314118826$.
+For each row, an equality $s^{2^j}=a^e$ would force
+$e\equiv 2^jB/\lambda(a)\pmod M$. Minimizing the absolute residues over
+$0\le j<1229$ gives, respectively,
+\[
+ |e|\ge22572637905434234662576418843,\qquad
+ |e|\ge1951467851978684939135472459 .
+\]
+
+\paragraph{Cyclotomic trace values and translations.}
+Section~\ref{sec:1229-cyclotomic-trace-orders} gives
+$U_t(a)=a^{e_t}$ for $1593$ conductors with $\varphi(t)/2<1229$.
+Thus their logarithms to $g$ modulo $M$ are $e_t\lambda(a)$.
+For example $\lambda(U_{983}(a))=1952804556021352351969226289514$.
+The $74$-bit prime alone distinguishes the $1593$ values, all $1230$
+Frobenius orbits, and all $1147$ classes up to Frobenius and inversion.
+Indeed the counts obtained from $e_t$ modulo $G$ and modulo that prime
+agree for each equivalence. The order of $a$ is intermediate for these
+comparisons since it divides $G$ and contains the prime. In particular
+$83$ reciprocal pairs have both members represented among the $1230$
+minimal polynomials.
+
+Adjoin all inverses and conjugates to the $1593$ values. In the
+resulting $2294$ Frobenius orbits, the only pair $\{h,h+1\}$, up to
+simultaneous conjugacy, is $\{a,a+1\}$. To check this last assertion
+write $D_j(a)=z^j+z^{-j}=a^{2^{i(j)}}$ in the normal basis of $a$.
+The sum of the basis elements is one. The symmetric Laurent expansion
+of each $U_t(z+z^{-1})$, or of its inverse polynomial modulo the
+minimal polynomial of $a$, therefore gives a binary word of length
+$1229$. Frobenius rotates the word and translation by one complements
+it. Comparing the least rotations of the words and their complements
+gives the stated single pair. Here $U_3(a)=a+1$ and
+$U_{1229}(a)^{-4}=a$ by the exponent formula.
+
+For other safe primes this transfer of orders can fail even in the
+binary projective orbit. Suppose $n>3$ and $p=2n+1$ are primes with
+$n\equiv3\pmod4$. Then $p\equiv23\pmod{24}$. Both $2$ and $3$ are
+quadratic residues modulo $p$, by quadratic reciprocity, and
+$2$ generates the subgroup of squares of prime order $n$.
+Write $2^k\equiv3\pmod p$. The exponent formula for $U_3$ gives
+\[
+   \left(a/(a+1)\right)^2=a^{3-2^k}.
+\]
+Since $p\mid 3-2^k$ and $p\mid 2^n-1$, the projective image
+$a/(a+1)$ belongs to the subgroup of index $p$, even when $a$ is
+primitive. More generally, let every prime factor of an odd conductor
+$t>1$ be a nonzero square modulo this $p$. For these primes $\ell$,
+$2^{i(\ell)}\equiv\ell\pmod p$, since $-1$ is a nonsquare.
+Reducing the exponent formula modulo $p$ gives
+$e_t\equiv\varphi(t)/2=\deg U_t\pmod p$.
+For any ratio of products of these $U_t$ and $T$, evaluation at $a$
+therefore has exponent congruent to the numerator degree minus the
+denominator degree modulo $p$. Equal degrees force the value into
+the index-$p$ subgroup.
+
+The checker \path{scripts/check_1229_period_cubic_logarithms.py}
+reconstructs both Gauss embeddings, checks the collision exponents and
+the derived logarithms by field powering, and reproduces the trace
+counts and the translation search. The five collision receipts are in
+\path{data/degree-1229-period-cubic-logarithms.json}.

@@ -1,0 +1,129 @@
+\section{Minimum multiplier weights for two Frobenius residue classes}
+\label{sec:1229-frobenius-multipliers}
+
+Let $F$ range over the irreducible binary pentanomials of degree 1229.
+For a power of two $q\ge4$, seek a nonzero binary multiplier $D$ such that
+$D(X)F(X)$ has all its exponents in two classes of opposite parity modulo
+$q$. The least possible weight of $D$ is four for $q=4$ and eight for
+$q=8$. There are 72 reciprocal pairs of pentanomials attaining four in the
+first case and precisely one pair attaining eight in the second.
+For $q\ge16$ at least fourteen terms are necessary, rising to at
+least seventeen for $q\ge32$.
+These minima and lower bounds allow arbitrary degrees for $D$ and still
+hold if $F(X)$ is replaced by $F(X^t)$ for any positive odd $t$.
+Monomial shifts are immaterial throughout.
+
+The relation with the eighth power is attained by
+\[
+ F=1+X^{350}+X^{525}+X^{529}+X^{1229},\qquad
+ D=1+X^{350}+X^{525}+X^{700}+X^{704}+X^{879}+X^{1404}+X^{1579}.
+\]
+Writing $DF=A(X^8)+XB(X^8)$ gives the respective exponent sets
+\[
+ \operatorname{supp}(A)=\{0,88,176,263,351\},\qquad
+ \operatorname{supp}(B)=\{66,153,154,241,329\}.
+\]
+The two polynomials are coprime. Every root $r$ of $F$ thus satisfies
+$r=A(r^8)/B(r^8)$. It passes each of the four known prime-index tests
+and $r^K\ne1$. Its full multiplicative order remains open.
+
+The example belongs to a polynomial identity in two indeterminates.
+Let $U=X^u$ with $u$ odd and $V=X^v$ with $v\equiv4\bmod8$, $u,v>0$.
+Set
+\[
+ F_{u,v}=1+U^2+U^3+V(U^3+U^7),\qquad
+ D_{u,v}=1+U^2+U^3+U^4+V(U^4+U^5+U^8+U^9).
+\]
+Their product is
+\[
+ 1+U^7+V(U^3+U^4+U^{11}+U^{12})
+       +V^2(U^7+U^8+U^{15}+U^{16}).
+\]
+Every exponent is congruent to $0$ or $7u$ modulo eight, because
+$4u\equiv v\equiv4\bmod8$. The degree-1229 example has $(u,v)=(175,4)$.
+Two specializations give primitive pentanomials whose translates by
+one are also primitive. At $(u,v)=(97,572)$ and $(223,220)$ they are
+\[
+ X^{1251}+X^{863}+X^{291}+X^{194}+1,\qquad
+ X^{1781}+X^{889}+X^{669}+X^{446}+1.
+\]
+The translated polynomials have weights 301 and 401 respectively.
+The verifier checks irreducibility and every prime-index power for
+all four polynomials using the complete group factorizations.
+
+\paragraph{A finite search with no degree cutoff.}
+Normalize the constant term of $D$ to one.
+Maintain a set $S$ of shifts already selected, initially $\{0\}$.
+The current support is that of
+$P=F\sum_{s\in S}X^s$. Its constant term stays one. An even
+exponent $e$ outside class zero must eventually cancel. At least one
+of any two odd exponents in different classes must also cancel.
+To cancel a chosen $e$, one of the remaining shifts has to be
+$e-a>0$ with $a\in\operatorname{supp}(F)$. Branch over all those
+unused shifts, taking the union of the possibilities for a conflicting
+odd pair. Stop a branch when the support is admissible or the weight
+limit is reached. A one-class support is included as an admissible
+endpoint. The search finds every minimum-weight solution because,
+at each conflict, any solution extending $S$ contains one of the
+children. Every child shift is at most 1229 greater than the largest
+previous shift. This bounds the search even without a restriction on
+the degree of the proposed multiplier.
+
+Starting instead with $F(X^t)$, all shifts selected on a branch
+are multiples of $t$ by induction on the number of selected shifts.
+Dividing all exponents on that branch by $t$ preserves compatibility
+of their residues since $t$ is odd. Conversely any successful product
+can be dilated by $t$. Reciprocation also preserves compatibility, so the
+$319\,583$ reciprocal representatives suffice. At weight four modulo
+four, each of the 72 returned supports has just one normalized
+multiplier. Modulo eight the display above gives the sole normalized
+representative at weight eight. Neither search returned a one-class
+product. At $q=16$ and $32$ the searches through weights 13 and 16
+respectively were empty. Reducing residues modulo these powers gives
+the stated bounds for larger $q$.
+
+\paragraph{Sharp bounds for arbitrary degree.}
+If a binary polynomial of degree $n$ with constant term one has a
+nonzero root of order $R$, every such multiplier has weight
+\[
+                        w\ge\left\lceil\frac{\min(q,R)}{n}\right\rceil.
+\]
+Indeed a minimum-weight solution is reached by the branching argument,
+so its product has degree at most $wn$. If $wn<q$, two allowed classes
+contain at most two exponents in the product. A monomial cannot vanish
+at the root, and a binomial must have exponent difference at least $R$.
+Thus $wn<\min(q,R)$ is impossible. For the degree-1229 pentanomials
+the uniform order bound of Section~\ref{sec:1229-exception-order-relations}
+makes the required weight greater than $2^{330}$ for $q\ge2^{341}$.
+
+When the input has odd weight, the sharper parity bounds are
+\[
+  wn\ge q\quad(w\text{ odd}),\qquad
+  wn\ge\min(2q,R)\quad(w\text{ even}).
+\]
+Join two shifts in a proposed multiplier whenever the corresponding
+translates of the input share an exponent. The contribution of a
+connected component of $k$ shifts has span at most $kn$.
+Different components have disjoint supports, and each contribution is
+itself a multiple of the input, with weight congruent to $k$ modulo two.
+For odd $k$ it has at least three terms, forcing its span to be at
+least $q$. For even $k$ and span below $2q$, it is either a binomial
+or, after normalization, the four-term rectangle
+$(1+X^q)(1+X^b)$ with $0<b<q$. In either case a nonzero root has
+order at most the span, since the rectangle gives $R=1$ or $R\mid b$.
+An odd-weight multiplier has an odd component, and an even-weight
+one has either an even component or at least two odd ones. This proves
+both inequalities independently of the degrees of the shifts.
+
+Both constants are attained for every dyadic $q\ge4$ among binary
+polynomials. Choose $t$ of order $q+1$ in $\mathbb F_{q^2}$ and put
+$r=(1+t)^{-1}$. Then $r^q=r+1$, $r^{q-1}=t$, and
+$f=X^q+X+1$ has $r$ as a root. The order $R$ is an odd multiple of
+$q+1$. If $R=q+1$, then $r(r+1)=1$ would give $R=3$, impossible here.
+Thus $R\ge3(q+1)$. The multipliers $1$ and $1+X^q$ give equality
+in the odd and even bounds respectively, since $n=q$.
+
+The census, polynomial multiplications and field order tests can be
+replayed with \path{scripts/check_1229_frobenius_multipliers.py}
+and its C++ backend. The longer modulus-32 replay uses
+\texttt{--modulo32}.

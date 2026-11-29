@@ -1,4 +1,4 @@
-"""Recover individual projected logs from partly split binary norm-circle and trace-line equations."""
+"""Recover individual logarithms from partly split binary norm-circle and trace-line equations."""
 
 import argparse
 import csv
@@ -8,10 +8,11 @@ from pathlib import Path
 import numpy as np
 
 from check_1229_circle_relations import MAPS, homogeneous, pairs
+from check_1229_complete_factor_base_logs import full_logarithms, native_powers
 from check_1229_factor_base_orders import CIRCLE_LOGS, read_logs, read_table
 from check_1229_isogeny_logs import H0, H1, Q, verify_powers
 from check_1229_translated_circles import Constants, SIZE
-from check_degree_1229 import COFACTOR
+from check_degree_1229 import COFACTOR, GROUP
 from check_factor_base import polynomial
 from period_coordinate import mask_of
 
@@ -47,9 +48,9 @@ def left_logs(family, am, bm, field, reps, masks, table):
     return grouped
 
 
-def rational_equations(table, field, reps, masks):
+def rational_equations(table, field, reps, masks, group_order=COFACTOR):
     parameters = sorted(p for p in table if 10 % (p.bit_length()-1) == 0)
-    inverse_q = pow(Q, -1, COFACTOR)
+    inverse_q = pow(Q, -1, group_order)
     h1_log = table[2] + 2*table[3]
     for family, maps in MAPS.items():
         for am, bm in maps:
@@ -68,7 +69,7 @@ def rational_equations(table, field, reps, masks):
                     left += d*table[bm]
                 rhs = homogeneous(polynomial(p), u, v)
                 parts = {mask_of(t): int(e) for t, e in rhs.factor()[1]}
-                yield (inverse_q*left + d*h1_log) % COFACTOR, parts
+                yield (inverse_q*left + d*h1_log) % group_order, parts
 
 
 def binary_norm(poly, degree, field):
@@ -85,11 +86,11 @@ def binary_norm(poly, degree, field):
     return polynomial(sum(int(c) << i for i, c in enumerate(result)))
 
 
-def translated_equations(table, field, masks):
+def translated_equations(table, field, masks, group_order=COFACTOR):
     # Enumerate conjugacy classes whose coefficients lie together in F_16 or F_32.
     seen = set()
     h1_log = table[2] + 2*table[3]
-    inverse = pow(20*Q, -1, COFACTOR)
+    inverse = pow(20*Q, -1, group_order)
     for m in (4, 5):
         constants = np.flatnonzero(m % field.degree == 0)
         for b in constants:
@@ -111,14 +112,15 @@ def translated_equations(table, field, masks):
                 points = field.circle_points(b, radius)
                 counts = Counter(map(int, masks[field.rep[points]]))
                 full_norm = sum(n*(20//(p.bit_length()-1))*table[p] for p, n in counts.items())
-                yield e*(inverse*full_norm + h1_log) % COFACTOR, parts
+                yield e*(inverse*full_norm + h1_log) % group_order, parts
 
 
-def derive(table):
+def derive(table, group_order=COFACTOR):
     known = dict(table)
     field = Constants()
     reps, masks = binary_orbits(field, table)
-    pending = [*rational_equations(table, field, reps, masks), *translated_equations(table, field, masks)]
+    pending = [*rational_equations(table, field, reps, masks, group_order),
+               *translated_equations(table, field, masks, group_order)]
     total = len(pending)
     while True:
         next_round = []
@@ -127,10 +129,10 @@ def derive(table):
             if len(missing) > 1:
                 next_round.append((rhs, factors))
                 continue
-            residue = (rhs - sum(e*known[p] for p, e in factors.items() if p in known)) % COFACTOR
+            residue = (rhs - sum(e*known[p] for p, e in factors.items() if p in known)) % group_order
             if missing:
                 p, = missing
-                known[p] = residue * pow(factors[p], -1, COFACTOR) % COFACTOR
+                known[p] = residue * pow(factors[p], -1, group_order) % group_order
             elif residue:
                 raise ArithmeticError("inconsistent circle relation")
         if len(next_round) == len(pending):
@@ -141,18 +143,25 @@ def derive(table):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--full", action="store_true", help="recover exponents modulo the full group order")
     parser.add_argument("--export", type=Path, help="write the new mask,exponent rows in decimal")
     parser.add_argument("--verify-powers", type=Path, help="check every new field power with NTL")
     parser.add_argument("--isogeny-logs", type=Path, help="also count the union with an exported isogeny table")
     args = parser.parse_args()
     modulus, table = read_table()
-    count, extra = derive(table)
-    if sorted(extra.items()) != list(read_logs(CIRCLE_LOGS)):
-        raise ArithmeticError("the regenerated exponents differ from the published table")
-    print(f"{count} equations recover {len(extra)} additional projected logarithms.", flush=True)
+    order = GROUP if args.full else COFACTOR
+    if args.full:
+        table = full_logarithms()
+    count, extra = derive(table, order)
+    if sorted((p, e % COFACTOR) for p, e in extra.items()) != list(read_logs(CIRCLE_LOGS)):
+        raise ArithmeticError("the regenerated exponents differ from the published projection")
+    print(f"{count} equations recover {len(extra)} additional logarithms modulo the {order.bit_length()}-bit divisor.", flush=True)
     print(f"Counts by binary degree: {dict(sorted(Counter(p.bit_length()-1 for p in extra).items()))}.", flush=True)
     if args.verify_powers:
-        verify_powers(args.verify_powers, modulus, extra)
+        if args.full:
+            native_powers(args.verify_powers, modulus, extra.items(), jobs=4)
+        else:
+            verify_powers(args.verify_powers, modulus, extra)
     if args.isogeny_logs:
         masks = set(table) | extra.keys()
         for p, _ in read_logs(args.isogeny_logs):

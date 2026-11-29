@@ -1,0 +1,103 @@
+\subsection{Decomposable pencils on quintics in the split degree-300 equation}
+\label{sec:1229-decomposed-quintics}
+
+Put $q=1024$, $K=\mathbb F_{q^2}$, and
+$R=H_0/H_1=(T^5+T^2+1)/(T^3+T)$ as in
+Section~\ref{sec:1229-seroussi-quintic-pencil}. In the $5139$-quintic
+equation of Section~\ref{sec:1229-quadratic-source-counts}, consider the
+following binary places
+\[
+\begin{array}{c|l|r}
+ &\text{hexadecimal mask}&w_D\\\hline
+ D_1&\mathtt{1170e41c0b2245b97c21bd2167}&-1\\
+ D_2&\mathtt{10d38c2e86af94e831cb00f06f}&1\\
+ D_3&\mathtt{168373d7ba8818743b08912e05}&1\\
+ D_4&\mathtt{14810e4a781cb3eecdf9155f91}&-1
+\end{array}
+\]
+Each admits a pencil whose $1025$ source members split over
+$\mathbb F_{(q^2)^4}$. The first gives a signed equation for
+$D_1(g)^{q^4}$ involving $2999$ places in the linear norm table and
+$1325292$ distinct binary irreducibles of degree $40$. Exactly $63$
+of those occur in the numerical terminal catalogue, all with certified
+primitive values. Their substitution leaves $1325229$ unknown
+quadratic places and a certified sum of $3062$ logarithms.
+
+The fourth gives a signed equation for $D_4(g)^{q^3}$ with $2044$
+linear-base entries and $259811$ degree-$40$ places. Seven of those
+places have individually certified primitive values. This leaves
+$259804$ unresolved quadratics and $2051$ known entries. Substituting
+the $D_1$ and $D_4$ equations into the degree-$300$ parent equation
+and collecting equal masks gives an identity for $P(g)^{q^5}$ with
+$4951$ known factors, $1585015$ unresolved degree-$40$ factors and
+$5137$ unresolved degree-$100$ factors. The verifier multiplies the
+entire signed product in the degree-$1229$ field.
+
+\paragraph{The ordinary quadratic-source obstruction.}
+For every one of the $5139$ masks, take a root $z$ of its degree-$100$
+polynomial and put $r=R(z)$. The map
+\[
+ H\longmapsto \sum_{i,j=0}^2 H_{ij}r^i z^j
+\]
+on Hermitian matrices over $K$ has rank nine over $\mathbb F_q$.
+Consequently its kernel contains only the zero matrix, even before
+imposing the rank-two condition. To check this simultaneously in the
+binary coordinates, choose $u\in K\setminus\mathbb F_q$ such that
+$v=u^{q+1}$ has degree ten over $\mathbb F_2$. For each off-diagonal
+pair use coefficients $1,1$ and $u,u^q$. Multiplying each of the nine
+resulting columns by $1,v,\ldots,v^9$ gives binary rank $90$ in every
+case.
+
+\paragraph{Composing two quadratic maps.}
+For a quadratic rational map $N/D$ over $K$ define
+$F_i=N^i D^{2-i}$ for $0\le i\le2$ and
+$F_i^*=H_1^4F_i(R)$. Given a rank-two Hermitian matrix $H$, the
+source and compact polynomials are respectively
+\[
+ S=\sum H_{ij}F_i F_j^q,\qquad J=\sum H_{ij}F_i^*\overline{F_j}.
+\]
+Here the bar raises coefficients to $q$. The outer quadratic pencil
+splits into $q+1$ polynomials of degree at most two over $K$.
+After the quadratic substitution, every geometric root of every
+member lies in a tower of at most two quadratic extensions of $K$.
+The values at poles and infinity are included by homogenizing every
+member to degree two. In the original field, $R(g^q)=g$ gives
+$J(g^q)=H_1(g^q)^4 S(g)$. Taking coefficient norms and removing
+a target quintic from $J$ therefore gives a signed equation for
+the $q$th power of its binary norm, including the multiplier
+$H_1(g)^{80q}$.
+
+For $D_1$, the source irreducibles of relative degrees $1,2,4$
+have total multiplicities $986,1045,256$. After removing the target
+once, the compact degrees are $1,3,3,4,8$. Two cubic eliminations
+leave $2031$ relative quadratics (absolute degree $40$),
+$257$ relative quartics, and one relative octic, besides known norms.
+One halving of the octic and $1286$ subsequent quartic halvings give
+the stated final equation. For $D_2$ the compact degrees are $1,2,16$
+and the source multiplicities are $1080,1032,239$. This pencil
+has exclusively power-of-two relative degrees on both sides.
+
+\paragraph{An additive pencil.}
+For any relative quintic with root $z$, look for
+$A(T)=a_0+\sum_{i=0}^4 a_{2^i}T^{2^i}$ satisfying
+$A(R(z))=\overline A(z)$. The five nonconstant coefficients give ten
+parameters over $\mathbb F_q$ and the trace of $a_0$ gives one more.
+The target field has dimension ten over $\mathbb F_q$, so there is a
+nonzero solution. A nonzero constant trace alone cannot satisfy the
+equation, hence some nonconstant coefficient is nonzero. On $D_3$
+the archived degree-$16$ solution gives the $1024$ members $A+s$,
+$s\in\mathbb F_q$, and the constant member $1$. Their factor
+multiplicities in degrees $1,2,4$ are $1024,1536,3072$, and the
+compact cofactor has relative degrees $1,2,4,4,64$.
+The linear argument guarantees divisibility for any target. The
+factor degrees are verified for this specified solution.
+
+\begin{sloppypar}
+\path{scripts/check_1229_decomposed_quintics.py} reconstructs the
+pencils from \path{data/degree-1229-decomposed-quintics.json.gz}
+and checks signed products in the original binary field. Its
+\texttt{--quadratics} option also replays every archived halving.
+Pass the existing dyadic executable with \texttt{--backend}; the
+optional \texttt{--rank-backend} takes the NTL executable built from
+\path{scripts/check_1229_quintic_quadratic_ranks.cpp}.
+\end{sloppypar}

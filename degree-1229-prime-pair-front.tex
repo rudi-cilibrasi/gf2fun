@@ -1,0 +1,102 @@
+\section{A prime-pair divisor bound and two simultaneous orders}
+\label{sec:1229-prime-pair-front}
+
+Every prime divisor of the unresolved cofactor $C$ of $2^{1229}-1$ exceeds
+\[
+ B=306\,778\,565\,127\,438\,235\,945.
+\]
+If $p\mid C$ and $p\le 2^{73}$, write $p=1+2458tq$ with $q$ prime as in
+Section~\ref{sec:1229-small-factor-floor}. Then
+\[
+ \bigl|\langle 2,C/p\rangle\bigr|
+   =\operatorname{lcm}\!\left(\operatorname{ord}_q(2),
+                               \operatorname{ord}_q(C/p)\right)
+   \ \ge\ 4\,295\,131\,137
+ \qquad\text{in }\mathbf F_q^\times.
+\]
+More precisely, $2^a\ne(C/p)^b\pmod q$ for every $|a|\le 131072$ and
+$1\le b\le32768$. In particular, each of the eight residues
+$2^a(C/p)$ with $1\le |a|\le4$ has order greater than $32768$ modulo $q$.
+
+\begin{proof}
+Write $V=124\,724\,492\,279\,140\,068$ and $B_9=1+2458V$.
+The nine-window certificate gives $p>B_9$ and $q>V$ for the small $p$.
+Since $2$ has odd order modulo $p$, it is a square, so $p\equiv1,7\pmod 8$.
+In particular $t=2$ is impossible. If $p\le B$, then
+$B<\min(2^{73},1+3\cdot2458V)$ forces $t=1$, and $q\equiv3\pmod4$.
+Both $q$ and $1+2458q$ are prime.
+
+Put $W=4\cdot3\cdot5\cdot7\cdot11=4620$. Keep the residues
+$q\equiv3\pmod4$ for which
+$\gcd(q(1+2458q),W/4)=1$. Each odd wheel prime $r$ excludes two
+different residues, leaving exactly $(3-2)(5-2)(7-2)(11-2)=135$ classes.
+Starting after $V$, take two consecutive intervals each of length
+$H=W\cdot135\cdot4^{13}=41\,855\,798\,476\,800$.
+In each interval the product of $1+2458q$ over all retained integers $q$
+has gcd one with $C$. Since $B=1+2458(V+2H)$, these products exclude
+every possible new prime through $B$.
+
+For each left endpoint $s$, take the admissible offsets $R$ from $s$
+in $\{1,\ldots,W\}$.
+The degree-$135$ polynomial
+\[
+ F_0(X)=\prod_{j\in R}\bigl(1+2458(s+j+WX)\bigr)
+\]
+gives the product for a single wheel. The recursion
+$F_{h+1}(X)=F_h(2X)F_h(2X+1)$ concatenates adjacent blocks.
+With $d=135\cdot2^{13}$ the required residue is
+$\prod_{i=0}^{d-1} F_{13}(i)\bmod C$. Consecutive-point interpolation
+recovers each new sample array. Its factorial denominators are units
+modulo $C$ by the earlier bound $B_9$.
+
+For the order restriction, let
+$z=3^{2458\operatorname{lcm}(1,\ldots,3842)}\bmod C$.
+Section~\ref{sec:1229-small-factor-floor} gives
+$\operatorname{ord}_p(z)=q$ and $\operatorname{ord}_q(2)>2^{27}$.
+Also $q\le(2^{73}-1)/2458<B_9$, so $q\nmid C$.
+Put $I=2^{17}$ and $J=2^{15}$. The following product has gcd one with $C$:
+\[
+ \prod_{i=0}^{2I}\prod_{j=1}^{J}
+ \left(z^{2^i}-z^{2^I C^j}\right)\pmod C.
+\]
+For any such $p$, a zero difference is equivalent to
+$2^{i-I}=C^j\pmod q$. Coprimality therefore gives the mixed-relation exclusion,
+since $C/p\equiv C\pmod q$.
+The $(I+1)(J+1)$ elements $2^a(C/p)^b$ for $0\le a\le I$ and
+$0\le b\le J$ are distinct. A collision at unequal $b$ would give
+one of the excluded mixed relations, and equal $b$ uses the known order of $2$.
+The displayed subgroup-order equality follows from cyclicity. For
+$1\le |a|\le4$ and $1\le j\le J$ we have $|aj|\le I$, so
+$(2^a C/p)^j\ne1\pmod q$ by the same mixed-relation exclusion.
+
+The verifier checks the stored residues and recovers planted
+factors at both endpoints $a=\pm3$ of a smaller mixed test. Its
+\texttt{--replay} option recomputes the three products. The mixed test
+uses a polynomial with the $J$ values $z^{2^I C^j}$ as roots and evaluates
+it at the $2I+1$ points $z^{2^i}$.
+The files are \path{scripts/check_1229_prime_pair_front.py}
+and \path{data/degree-1229-prime-pair-front.json}.
+\end{proof}
+
+\paragraph{Six further consecutive divisor intervals.}
+Every prime divisor of $C$ exceeds
+\[
+ B_{\rm ext}=306\,915\,609\,028\,624\,514\,345.
+\]
+Start at $q_0=(B-1)/2458=124\,808\,203\,876\,093\,668$.
+Throughout the extension $p\le B_{\rm ext}<\min(2^{73},1+3\cdot2458V)$,
+so the argument above forces $t=1$ and $q\equiv3\pmod4$.
+First take $q_0<q\le q_0+10^9$. Among its $250000000$ eligible
+integers, discard $q$ whenever some odd prime $r\le8191$ divides $q$
+or $1+2458q$. Both candidate primes exceed the cutoff. The product
+of $1+2458q$ over the $2560394$ remaining integers has gcd one with $C$.
+A segmented sieve computes this product directly.
+
+Starting at $q_0+10^9$, take five consecutive intervals of lengths
+$4620\cdot135\cdot4^h$ for $h=9,10,11,12,13$, in this order.
+The same wheel and polynomial recursion as above give five further
+products coprime to $C$. The last endpoint is
+$124\,863\,958\,107\,658\,468$, giving the asserted $B_{\rm ext}$.
+The six residues are stored under \texttt{extension} in the same JSON
+certificate. The option \texttt{--replay-extension} independently
+recomputes the segmented product and the five interpolated products.

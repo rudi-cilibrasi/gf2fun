@@ -1,0 +1,113 @@
+\clearpage
+\section{Primitive products, quotients and translates of the complete factor base}
+\label{sec:1229-factor-base-pairs}
+
+In the binary $q=1024$ model, let $g$ be the certified primitive
+element of $H=\mathbb F_{2^{1229}}$, let $G=2^{1229}-1$ and let
+$\mathcal B$ be the $n=52\,488$ monic irreducibles over $\mathbb F_2$
+of degrees dividing $20$. The full logarithm $e_P=\log_g P(g)$
+is given by Section~\ref{sec:1229-complete-factor-base-logs}.
+For $p_1=36871$, $p_2=46703$, the exact distributions of multiplicative
+indices in $H^\times$ are
+\[
+\begin{array}{r|r|r}
+\text{index}&P(g)Q(g),\ P\le Q&P(g)/Q(g),\ P\ne Q\\\hline
+1&1\,377\,454\,693&2\,754\,803\,806\\
+p_1&37\,162&74\,642\\
+p_2&29\,459&59\,208\\
+p_1p_2&2&0
+\end{array}
+\]
+The product column includes all $52\,488$ squares. Exactly $52\,487$ are
+primitive; the square at mask $\mathtt{16fec7}$ has index $p_2$.
+The $52\,488$ diagonal ordered
+quotients all give the identity of index $G$. The two products of index
+$p_1p_2$ have masks $(\mathtt{10ac05},\mathtt{1386f1})$ and
+$(\mathtt{11cf45},\mathtt{19032d})$ in hexadecimal.
+All $4\,132\,258\,499$ primitive entries are distinct field elements.
+Indeed, cross-multiplying any proposed equality between these products
+or nondiagonal quotients gives a polynomial identity of degree at most
+$60<1229$. Unique factorization distinguishes the unordered products,
+the ordered reduced fractions and the two families.
+
+\paragraph{Separation at the unresolved cofactor.}
+Write $G=p_1p_2p_3p_4 C$, with $p_3,p_4$ the remaining known prime
+factors. Put $F(T)=\prod_P(T-e_P)$ over $\mathbb Z/C\mathbb Z$.
+The two numbers
+\[
+       \prod_P F'(e_P),\qquad\prod_P F(-e_P)
+\]
+are units modulo $C$. A monic product tree followed by multipoint
+evaluation checks both gcds without factoring $C$. The first product
+contains every difference of distinct exponents, and the second
+contains every sum including $2e_P$. Thus only the four known
+prime factors can occur in the displayed indices. Each known prime
+divides $G$ to the first power.
+
+For a product $d$ of any subset of the four primes let
+$h(r)=\#\{P:e_P\equiv r\pmod d\}$. The counts of indices divisible by
+$d$ are respectively
+\[
+ \frac{\sum_r h(r)h(-r)+h(0)}2,\qquad\sum_r h(r)(h(r)-1).
+\]
+The diagonal correction uses oddness of $d$. Inclusion--exclusion
+on the sixteen subsets gives the table.
+
+\paragraph{Uniform translates.}
+For $z\in H^\times$ let $T(z)$ count the $P\in\mathcal B$ for which
+$zP(g)$ is primitive. Then
+\[
+ \min_{z\in H^\times}T(z)=52\,469-\omega(C)\ \ge\ 52\,456,
+ \qquad T(g^3)=52\,488,
+\]
+where $\omega$ counts distinct prime divisors. For $z=0$ the count
+is zero. For a prime $p\mid G$, the failed masks lie in the residue
+class $e_P\equiv-\log_g z\pmod p$. At $p_1,p_2$ the largest classes
+have sizes $9,8$, at residues $18584,18012$ respectively, and their
+sets of masks are disjoint. The $p_3,p_4$ residues are each pairwise
+distinct, as are the residues at each $p\mid C$ by the derivative
+test. Thus each of these latter primes can exclude at most one
+further mask. Equality in the formula for the minimum is attainable:
+take the two displayed classes and assign a distinct remaining mask
+to each of $p_3,p_4$ and the distinct prime divisors of $C$.
+The Chinese remainder theorem supplies a single exponent $\log_g z$.
+The prime floor of Section~\ref{sec:1229-prime-pair-front} implies
+$\omega(C)\le13$.
+
+Every integer from this minimum through $n$ occurs. In fact, let
+$D_k$ count the pairs of residues at $p_1,p_2$ whose union of failed
+masks has size $k$. Convolve the two histograms of class sizes,
+including empty classes. For each nonempty intersection of size $h$
+between classes of sizes $a,b$, move one count from $a+b$ to $a+b-h$.
+The receipt gives all eighteen positive counts, with $D_0=135252488$
+and $D_{17}=1$. For each remaining distinct prime $p\mid G$, update
+\[
+ D'_k=(p-n+k)D_k+(n-k+1)D_{k-1},
+\]
+taking unlisted counts as zero. There are $n-k$ possible fresh masks
+and one residue for each. At the end, dividing the counts by
+$\prod_{p\mid G}p$ gives the exact distribution for a uniform $z\in H^\times$.
+
+There are $27995$ and $31465$ occupied residue classes at $p_1$ and
+$p_2$. Consequently the exact proportion of $z\in H^\times$ with
+$T(z)=n$ is
+\[
+ \left(1-\frac{27995}{p_1}\right)
+ \left(1-\frac{31465}{p_2}\right)
+ \prod_{p\mid p_3p_4 C}\left(1-\frac{n}{p}\right)>7.8544\%.
+\]
+For the inequality the factors from $C$ have product at least
+$1-13n/306778565127438235945$. Direct gcds with $G$ show that $3$
+is the least nonnegative $j$ with $T(g^j)=n$.
+
+For the six sparse roots of Section~\ref{sec:1229-seven-integer-relations},
+in the same order and fixed embeddings, respectively
+$52483,52485,52485,52485,52486,52487$ translates pass all four known
+prime tests. The first three projections use the specified CRT logs.
+For the fourth, the replay directly compares each inverse root
+projection with $(g^{G/p_4})^{e_P}$ in $H$; there are no matches.
+At least $52470,52472,52472,52472,52473,52474$, respectively, are
+therefore primitive. The verifier
+\path{scripts/check_1229_factor_base_pairs.py} replays the counts,
+both cofactor products, the two extremal classes and the field tests
+against \path{data/degree-1229-factor-base-pairs.json}.

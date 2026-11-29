@@ -1,0 +1,51 @@
+{
+  "degree": 1781,
+  "taps": [
+    446,
+    669,
+    889
+  ],
+  "subfield_modulus_hex": "0x365b",
+  "projection_sha256": "9d6ad0e01279178134f66a865630985f8fd8904bbbdb5a1b6a9a7aedea98a842",
+  "root_exceptions": [
+    7865
+  ],
+  "entire_unscaled_lines": 3032,
+  "coset_failures_histogram": {
+    "0": 24684183,
+    "1": 24689187,
+    "2": 12344190,
+    "3": 4116577,
+    "4": 1029576,
+    "5": 205651,
+    "6": 34085,
+    "7": 4736,
+    "8": 584,
+    "9": 78,
+    "10": 13,
+    "11": 3
+  },
+  "reciprocal_census_sha256": "e79c0fcc064ba9cc3663852a4db68cd2a13c9bdd63fba520e80c39bf3d71ab31",
+  "frobenius_line_parameters": [
+    2,
+    7
+  ],
+  "dimension_18": {
+    "slope_generators": [
+      429,
+      7522,
+      3780,
+      587,
+      6344,
+      6953
+    ],
+    "intercept_functional": 1254,
+    "parameter_functional": 20
+  },
+  "frobenius_good_residues_modulo_13": [
+    2,
+    7,
+    9,
+    12
+  ]
+}

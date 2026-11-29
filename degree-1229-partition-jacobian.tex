@@ -1,0 +1,96 @@
+\clearpage
+\section{The genus-six Kummer curve for taps 5, 6 and 1221}
+\label{sec:1229-partition-jacobian}
+Let $r$ be a root of the irreducible
+$X^{1229}+X^{1221}+X^6+X^5+1$, put $n=1229$, $G=2^n-1$,
+and let $C$ be the unresolved cofactor of $G$ from
+Theorem~\ref{thm:1229-all-orders}. The partition identity is
+\[
+       r^{1221}(1+r)^8=A(r),\qquad A(X)=X^6+X^5+1.
+\]
+\begin{theorem}
+The least positive genus among the reduced tame Kummer covers from this
+identity is six. Its cubic cover is the smooth projective completion
+of $W^3=X^7+X^5+X+1$ with the specified point
+$(r,r^{407}(r+1)^3)$. Its Jacobian $J$ is geometrically simple,
+and its Frobenius polynomial is $T^{12}+10T^6+64$. Moreover
+\[
+ \gcd(\#J(\mathbb F_{2^n}),G)=46703,\qquad
+ \gcd(\#J(\mathbb F_{2^{ne}}),C)=1
+                    \quad(1\le e\le2^{32}).
+\]
+In particular a homomorphism from any of these rational point groups
+to the multiplicative group of order $C$ is trivial.
+\end{theorem}
+
+\begin{proof}
+Write $S=A(X)/(X^{1221}(X+1)^8)$, so $S(r)=1$. Precisely, for odd
+$m>1$ consider $Y^m=S(X)^b H(X)^m$, where $H$ is a nonzero rational
+function and $\gcd(b,m)=1$. This includes rewriting a Frobenius power
+of a monomial in $r$ and $r+1$ by the partition identity. Multiplication
+by an $m$-th power and replacing $S$ by its $b$-th power preserve
+its Kummer function field; the latter follows from B\'ezout.
+A fractional linear change of either projective coordinate also
+preserves genus. The polynomial $A$ is irreducible and has six simple
+roots. The valuations of $S$ at those roots, at $0,1,\infty$ are
+respectively $1,-1221,-8,1223$. Each valuation $v$ contributes
+$m-\gcd(m,v)$ to tame Riemann--Hurwitz over the algebraic closure.
+Thus
+\[
+          2g-2=7m-7-\gcd(m,1221)-\gcd(m,1223).
+\]
+At $m=3$ this gives $g=6$. At every odd $m\ge5$ the right side
+is at least $5m-7>10$. Multiplying $Y$ on $Y^3=S(X)$ by
+$X^{407}(X+1)^3$ gives $W^3=(X+1)A(X)$ and the stated point.
+
+The right side is squarefree and of degree seven, so the affine curve
+is smooth and has a unique point at infinity on its smooth completion.
+Its counts over the binary extensions of degrees one through twelve are
+\[
+           3,5,9,17,33,125,129,257,513,1025,2049,4265 .
+\]
+For odd degrees cubing permutes the field. For even degrees each
+nonzero cubic residue has three cube roots. Newton's identities applied
+to the counts yield the Frobenius polynomial in the theorem. Its
+normalized $2$-adic slopes are $1/6$ and $5/6$, each with multiplicity
+six. An abelian isogeny factor has symmetric slopes, each with
+multiplicity divisible by its reduced denominator, also after extension
+of constants. Hence every nonzero geometric isogeny factor has dimension
+at least six. See \href{https://www.claymath.org/wp-content/uploads/2022/03/cmip08c.pdf}
+{Chai and Oort, \emph{Moduli of abelian varieties and $p$-divisible groups}}.
+
+Let $\beta,\gamma$ be the roots of $T^2+10T+64$. For any positive
+integer $k$ put $s_k=\beta^k+\gamma^k$ and $a=\gcd(k,6)$.
+The six sixth roots of each quadratic root give
+\[
+          \#J(\mathbb F_{2^k})
+                  =\big(1+64^{k/a}-s_{k/a}\big)^a .
+\]
+Indeed the $k$-th powers of the six sixth roots of $\beta$ run with
+multiplicity $a$ through all $(6/a)$-th roots of $\beta^{k/a}$.
+Here $s_0=2$, $s_1=-10$ and $s_{k+2}=-10s_{k+1}-64s_k$.
+At $k=n$ this gives $\gcd(2-s_n,G)=46703$.
+
+For the extension bound compute modulo $M=46703C$. Put $T_j=s_{nj}$.
+Since $64^n=1\bmod M$ these traces start at $T_0=2$, $T_1=s_n$
+and satisfy $T_{j+2}=T_1T_{j+1}-T_j\bmod M$.
+For $w=65536$ the following integer gcd is exact:
+\[
+       \gcd\!\left(M,\prod_{j=1}^w\prod_{i=0}^{w-1}
+                               (T_{jw}-T_i)\right)=46703 .
+\]
+If a prime $p\mid C$ divides $\#J(\mathbb F_{2^{ne}})$,
+set $t=e/\gcd(e,6)$. In an algebraic closure modulo $p$,
+$\beta^n\gamma^n=1$. The point count forces $T_t=2\bmod p$,
+hence $(\beta^n)^t=1$. For $e\le w^2$ write $t=jw-i$ with
+$1\le j\le w$ and $0\le i<w$. Then $T_{jw}=T_i\bmod p$,
+contradicting the gcd since $46703\nmid C$.
+The positive control $46703$ already divides the base-field order.
+\end{proof}
+
+The point counts, polynomial and scalar gcd replay with
+\nolinkurl{scripts/check_1229_partition_jacobian.py --curve-only}.
+Omit \texttt{--curve-only} to recompute the full product by multipoint
+evaluation over $\mathbb Z/M\mathbb Z$ with python-flint 0.9.0.
+The result concerns the Jacobian point groups. The multiplicative
+order of $r$ remains open.

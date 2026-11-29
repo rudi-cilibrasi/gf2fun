@@ -1,0 +1,94 @@
+\section{Signed powers of the two sparse roots and the generator}
+\label{sec:1229-signed-logarithm-relations}
+
+Retain the generator $g$, the product root $r_{\rm P}$, the Seroussi root
+$r_{\rm S}$ and the divisor $M$ of
+Section~\ref{sec:1229-three-prime-logarithms}. Write $h(e)$ for the
+least number of signed powers of two representing $e\bmod G$, where
+$G=2^{1229}-1$. Positions are cyclic modulo $1229$. Equal positions
+can be cancelled or carried, so it suffices to use distinct positions.
+For any two distinct $u,v\in\{g,r_{\rm P},r_{\rm S}\}$ and nonzero
+$a,b\bmod G$, the calculation gives
+\[
+    (u^a)^{G/M}\ne(v^b)^{G/M}
+    \quad\text{if}\quad h(a)+h(b)\le7
+       \quad\text{or}\quad \max(h(a),h(b))\le4 .
+\]
+The four-against-four exclusion allows independent integer
+multipliers on the two sides. More precisely, put
+\[
+ \mathcal E=\{a:h(a)\le4\}
+ \ \cup\ \{ca:h(a)\le3,\ 1\le c\le127\}
+ \ \cup\ \{ca:h(a)\le2,\ 1\le c\le65535\}.
+\]
+Then $(u^a)^{G/M}\ne(v^b)^{G/M}$ for all nonzero $a,b\in\mathcal E$.
+Any sign or power of two in a multiplier is absorbed into the word.
+It also gives a whole-field interval exclusion. For each ordered pair
+$u,v$ and every nonzero $a\bmod G$ with $h(a)\le4$,
+\[
+                u^a\ne v^m \qquad (|m|\le2^{83}).
+\]
+
+For the first assertion put $n=1229$ and let $\lambda_u=\log_g u\bmod
+M$. A signed support of size $k$ has a unique least rotation of its
+cyclic gap tuple, since $n$ is prime and $0<k<n$. An overall sign
+makes its first digit positive. Before accounting for different words
+with the same value, there are $2^{k-1}\binom{n-1}{k-1}/k$ such
+patterns. Through weight four the counts are $1$, $1228$, $1004504$
+and $615760952$. For the scaled sets add the
+$63$ odd multipliers from $3$ through $127$ acting on the first
+three weights, and the $32704$ remaining odd multipliers through
+$65535$ acting on the first two. This gives $103554395$ additional
+entries and $720321080$ per base. The three pairwise comparisons
+test the full set $\mathcal E$ on each side.
+
+
+For the other comparisons with at least four positions on one side,
+retain four of its terms as a single word. Move its remaining terms
+to the opposite side and divide by its logarithm. The opposite side
+now has at most three terms, at least one of which carries the other
+logarithm's ratio. Rotate and sign the latter term to put its positive
+coefficient at position zero. Enumerating the remaining terms allows
+coincident positions across different coefficient types.
+This tests all six oriented ratios. An orbit tag first normalizes
+the residue at $36871$ to the least positive element of its signed
+Frobenius orbit and applies the same signed rotation at the 74-bit
+prime $p$. When the first residue vanishes use $46703$ instead.
+When both vanish use $z^{2458}\bmod p$. Thus equal signed orbits
+always give equal tags. The mixed comparison gives no tag match.
+The scaled comparisons give one 64-bit collision between
+the generator word $1+2^{149}+2^{692}+2^{909}$ and the Seroussi word
+$1+2^{64}-2^{382}-2^{521}$. Direct modular exponentiation separates
+the two weighted words under every sign and rotation at each of the
+three primes.
+
+For the integer interval, take $\lambda=\lambda_u/\lambda_v\bmod M$
+and sort $\lambda t\bmod M$ with $t$ running through zero and all
+signed words of one or two positions. This gives $3020883$ entries
+and $3015967$ distinct residues. The exponent difference for every
+pair of consecutive equal residues vanishes modulo $G$. Thus a zero
+difference supplies no nonzero word of weight at most four. Every
+word $a$ of weight at most four
+is a difference of two such words. Its minimum possible positive
+$\lambda a\bmod M$ is therefore the smallest positive circular gap.
+The exact minima and the numbers of original-field checks are
+\[
+\begin{array}{cc|r|r}
+ u&v&\min (\lambda a\bmod M)>0&\text{field checks}\\ \hline
+ g&r_{\rm P}&83176836971759965287&807700\\
+ g&r_{\rm S}&9266190368582103903&806663\\
+ r_{\rm P}&g&10772407075642314199&807637\\
+ r_{\rm P}&r_{\rm S}&11623379572623022361&807384\\
+ r_{\rm S}&g&5496837563353214069&808666\\
+ r_{\rm S}&r_{\rm P}&26495988223115029821&809428
+\end{array}
+\]
+Scanning all positive circular differences at most $2^{83}$ gives
+$29177279$ pairs of entries. For a fixed signed support put its lowest
+two positions, or its single position, in the upper endpoint and the
+negatives of the remaining positions in the lower endpoint. This
+leaves $4847478$ checks. None satisfies $u^a=v^m$ in the original
+field. Negating $a$ covers negative $m$. The script
+\path{check_1229_signed_logarithm_relations.py} replays both scans,
+checks a planted mixed relation and plants a full-field equality at
+an attained projected minimum.

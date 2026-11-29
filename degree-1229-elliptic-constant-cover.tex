@@ -1,0 +1,106 @@
+\section{A split elliptic correspondence for the cubic constant base}
+\label{sec:q256-elliptic-constant-cover}
+
+Let $B=\mathbb F_{256}$, $k=\mathbb F_{256^3}$ and
+$q=256$.  Write $x=R(x^q)$, $R=h_0/h_1$ for the coordinate of
+Section~\ref{sec:1229-cubic-constant-descent}.  A correspondence of
+bidegree $(3,3)$ gives 771 distinct source points in $k$.  Its
+compact numerator has degree at most 21.  One such numerator
+expresses the degree-48 value with binary mask
+$\mathtt{130d2024fd63d}$ in the cubic linear base, although the
+ordinary projectivity pencil for this factor has no admissible member.
+
+\begin{proof}
+Choose $\omega^2+\omega+1=0$ in $B$. On $E:y^2+y=x_E^3$
+take $S=(1,\omega)$ and $\rho(x_E,y)=(\omega x_E,y)$. The tangent
+at $S$ has triple contact there, so $S$ has order three.
+The function $y$ is the quotient by $\langle\rho\rangle$.
+Set $u=y(P+S)$, $v=y(P)$.  At a generic point, the slope
+$m=(v+\omega)/(x_E(P)+1)$ gives $u=v+1+m^3+m$.  Substitution
+in the curve equation gives
+\[
+ m^3(v^2+v+1)+(v+\omega)m^2+(v+\omega)^2m+(v+\omega)^3=0 .
+\]
+Its resultant in $m$ with $m^3+m+u+v+1$ equals
+$(v+\omega)^3 F(u,v)$, where
+\[
+\begin{aligned}
+ F(u,v)={}&(u^3+1)(v^3+\omega^2v^2+\omega v+1)\\
+           &+\omega u^2(v^3+v+1)+\omega^2u(v^3+v^2+1).
+\end{aligned}
+\]
+For generic $P$, the three values $y(\rho^iP+S)$ are distinct:
+an identity between two implies $\rho^jS=S$ for $j=1$ or $2$.
+Thus $F$ has the required degree three as an equation for $u$ over
+$B(v)$. Its coefficients in $u$ have no common factor. The
+projective image of $E$ consequently gives the entire correspondence,
+and its normalization is $E$.  The independent points $S,\rho S$
+generate $E[3]$, since $\rho S\ne\pm S$.  Together with $\rho$, their
+translations generate $E[3]\rtimes\langle\rho\rangle$ of order 27.
+Every element in this group has cube one: for a nonidentity linear
+part, the sum of the three translated vectors is zero by
+$1+\rho+\rho^2=0$ in $\operatorname{End}(E)$.
+
+If $F(w^q,w)=0$, take a geometric point $P$ with $v=w$ and
+$u=w^q$. Since $y(P^{(q)})=y(P+S)$, there is some
+$i\in\{0,1,2\}$ for which $P^{(q)}=\rho^i(P+S)$.
+The third iterate of this map is the identity: for $i=0$ the
+translation is by $3S$, and for $i=1,2$ it is zero by
+$1+\rho+\rho^2=0$ in $\operatorname{End}(E)$. All maps and
+translations are defined over $B$. Hence $P^{(q^3)}=P$ and $w\in k$.
+The verifier checks that $F(T^q,T)$ has degree 771, divides
+$T^{q^3}+T$, and has no root in $B$.  It therefore consists of 257
+distinct irreducible cubics over $B$.
+
+There is also an elementary description of this split source.
+Set $\psi(W)=(W+\omega)/(W+\omega^2)$.  Clearing denominators in
+\[
+                 \psi(u)^3+\psi(v)^{-3}=1
+\]
+recovers $F(u,v)$ exactly.  Thus $s=\psi(w)$ satisfies
+$s^{3(q+1)}+s^3+1=0$. More generally, for every $e\mid q-1$ the
+trinomial $s^{e(q+1)}+s^e+1$ splits into $e(q+1)$ distinct linear
+factors over $k$. To see this, put $t=s^e$. The equation
+$t^{q+1}=t+1$ has $q+1$ distinct roots, all different from zero and
+one. They satisfy $t^q=(t+1)/t$, $t^{q^2}=1/(t+1)$ and $t^{q^3}=t$.
+Since $t\,t^q t^{q^2}=1$, each belongs to
+$(k^\times)^{q-1}\subseteq(k^\times)^e$.  Each yields $e$ distinct
+preimages. At $e=q-1$ the equation becomes
+$z^{q^2}+z^q+z=0$ after multiplication by $z$. Hence the source for
+general $e$ is the set of $(q-1)/e$-th powers of the nonzero points
+in this trace-zero plane. For $e=3$, the original correspondence is the
+bihomogeneous equation for the relation on $\psi(u),\psi(v)$.
+
+For a projectivity $M(W)=(aW+b)/(cW+d)$ over $k$, write $F_h$
+for the bihomogenization, using the argument order
+$F_h(u,v,U,V)=U^3V^3 F(u/U,v/V)$. Put
+\[
+\begin{aligned}
+ S_M(W)&=F_h(a^qW^q+b^q,\ aW+b,\ c^qW^q+d^q,\ cW+d),\\
+ J_M(T)&=F_h(a^qT+b^q,\ ah_0+bh_1,\ c^qT+d^q,\ ch_0+dh_1).
+\end{aligned}
+\]
+The projective source is the inverse image of the 771 points under
+$M$. The model identity gives
+$J_M(x^q)=h_1(x^q)^3 S_M(x)$.
+
+For the stated example take $M(W)=aW+b$ with $(a,b,\omega)$
+of masks $(\mathtt{07},\mathtt{58},\mathtt{bc})$ in the binary
+power basis with modulus $\mathtt{11b}$. The compact factor degrees
+over $B$ are $1,1,2,2,3,3,3,6$. The coefficient norm of the sextic is
+the displayed binary irreducible $P$ of degree 48 with multiplicity one.
+The remaining norms have irreducible degrees dividing 16 or 24.
+Taking all eight binary conjugates of the field identity gives
+\[
+             N(J_M)(x)^q=h_1(x)^{24q}\,N(S_M)(x).
+\]
+The right side and every other compact factor belong to the cubic
+linear base by Section~\ref{sec:1229-all-degree-sixteen}, and $q$
+is invertible modulo $2^{1229}-1$. The script
+\nolinkurl{scripts/check_1229_elliptic_constant_cover.py}
+multiplies out this identity and checks the ordinary pencil for $P$.
+\end{proof}
+
+Section~\ref{sec:q256-elliptic-incidences} gives projectivities
+over $k$ whose compact contains prescribed degree-48 factors from
+the Seroussi conjugates.

@@ -1,0 +1,82 @@
+\clearpage
+\section{Signed binary rotations in four individual order tests}
+\label{sec:1229-necklace-order-bounds}
+
+For each degree-$1229$ pentanomial with interior taps
+$(166,249,332)$, $(332,726,1089)$, $(77,646,861)$, or $(136,683,819)$, any root $r$
+satisfies
+\[
+  \operatorname{ord}(r^K)>90\,684\,193\,855\,799\,126\,130\,689,
+  \qquad \operatorname{ord}(r)>2^{362.7409}.
+\]
+The same holds for their reciprocals. Either a prime of $C$ above the
+displayed bound divides the root order, or its $C$-part has at least two
+prime factors counted with multiplicity. In the latter case the prime floor
+of Section~\ref{sec:1229-small-factor-floor} gives $\operatorname{ord}(r)>2^{422}$. Here $2^{1229}-1=KC$ as in
+Section~\ref{sec:1229-direct-order-interval}. The four known prime-index
+tests yield $\operatorname{ord}(r)=K\operatorname{ord}(r^K)$, and
+$\operatorname{ord}(r^K)=1+2458u$ since every prime divisor of $C$ is
+$1$ modulo $2458$. Write $s=r^K$ and $g=s^{2458}$.
+We exclude $s g^u=1$ throughout the closed interval $0\le u\le LJ$,
+where $L=2^{33}-1$ and $J=2^{32}$. A single computation covers both
+members of the seventh-power pair by Theorem~\ref{thm:seventh-pair}.
+
+\paragraph{Representatives for the signed rotations.}
+More generally let $L=2^b-1$, $H=\lceil b/2\rceil$ and $P=2^H$.
+Doubling modulo $L$ rotates a binary string of length $b$.
+For a residue $x$ let $|x|_L$ be its least absolute value modulo $L$.
+In each nonzero orbit under doubling and negation choose the smallest
+positive representative $c$. It is odd, as otherwise $c/2$ belongs to
+the same orbit. Also $c\le L/3$, since
+$\min(|x|_L,|2x|_L)\le L/3$ for all $x$.
+Choose a second representative
+\[
+ a=\min\bigl(|2^{\lfloor b/2\rfloor}c|_L,
+              |2^{\lfloor b/2\rfloor+1}c|_L\bigr)\le L/3 .
+\]
+Every position in the cyclic orbit lies at most $H$ forward doublings
+from one of these two positions, allowing either sign. Store the odd
+part of each of $c,a$ as a baby exponent $d$ and additionally store $0$.
+For every $0\le u\le LJ$ this gives an equality of integers
+\[
+   u=Lj+\epsilon 2^{k+h}d,\qquad
+   -P\le j\le J+P,\qquad 0\le k+h\le2b,\quad\epsilon\in\{-1,1\}.
+\]
+Indeed, if the raw representative is $2^h d$, use at most $k\le H$
+doublings. Its resulting absolute size is at most $PL/3$, and $h<b$.
+For $u\equiv0\pmod L$ take $d=0$. Thus a solution requires
+$s^{-1}g^{-Lj}=(g^d)^{\epsilon2^{k+h}}$ for a stored pair.
+
+\paragraph{Checking the field equalities.}
+The $64$ bits
+$\operatorname{Tr}(z^e+z^{-e})$, $e=1949,1951,\ldots,2075$,
+are invariant under squaring and inversion. For each of the three
+independent roots the replay computes $1\,431\,655\,765$ tags of
+successive odd baby exponents, retaining $260\,279\,317$ distinct
+positive anchors for $130\,150\,587$ signed orbits. It computes all
+$4\,295\,229\,441$ giant tags, starting at
+$s^{-1}g^{LP}$ and multiplying by $g^{-L}$ at each step in the field.
+For the $e$th bit each of the two giant trace sequences has its own
+initial multiplier $(s^{-1}g^{LP})^{\pm e}$ and recurrence polynomial
+given by its step $(g^{-L})^{\pm e}$. Together the giant indices require $64\cdot4\,295\,229\,441$ trace bits,
+or about $32$ GiB of tags, which the replay streams. The lookup table
+occupies $6$ GiB.
+The sums are generated in blocks by the trace-series method of Section~\ref{sec:1229-direct-order-interval}.
+For a baby step $w=g^e$, take the product $D$ of its minimal polynomial
+and the reciprocal polynomial. Writing $D=E^2+TO^2$, the successive
+odd bilateral traces have generating series $EO/D$. Indeed, $D'/D$
+generates the bilateral power sums and its even-index coefficients
+are the coefficients of $(EO/D)^2$. Direct field traces check both ends of each scan and intermediate
+blocks. Equal tags trigger a field test with both signs and all
+$0,\ldots,2b$ squarings. The $2^{29}$-slot table retains duplicate tags.
+
+All three complete field searches give zero equal tags. The run for the
+seventh-power pair took about eleven minutes and the run for taps
+$(77,646,861)$ took about fourteen minutes, with a peak resident
+size below $6.2$ GiB per run.
+The verifier \nolinkurl{scripts/check_1229_necklace_order_bounds.py}
+runs all three field searches with its NTL backend when invoked with
+\verb|--candidate all|. It independently
+checks all residues for $8\le b\le16$, counts the signed orbits by
+Burnside's lemma, and recovers a planted inverse at a nonzero rotation
+and interior giant position in each candidate field.

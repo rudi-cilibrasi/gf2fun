@@ -1,0 +1,93 @@
+\section{Rational maps between the quintic coordinates and binary pentanomial roots}
+\label{sec:1229-quintic-coordinate-maps}
+
+Let $H=\mathbb F_{2^{1229}}$, $E=H\mathbb F_4$, and choose any one
+of the $31$ quaternary quintic models of
+Section~\ref{sec:1229-q256-quintic-models}, with coordinate $x\in E$.
+For every $r\in H$ and every nonconstant $D\in\mathbb F_{2^{16}}(T)$
+of degree at most $34$, both $D(x)\ne r$ and $D(r)\ne x$.
+In particular the conclusion applies to every degree-$1229$ binary
+pentanomial root and its conjugates.
+
+It suffices to work over $\mathbb F_4$. Indeed a generator of
+$\operatorname{Gal}(E\mathbb F_{2^{16}}/E)$ acts on the coefficients
+with fixed field $\mathbb F_4$ and fixes $x,r$. If $D$ takes the
+prescribed value, so does its conjugate. Equating the fractions gives
+a polynomial of degree at most $68$ at a point of degree $1229$ over
+the constants. Thus the normalized fractions agree. In the direction
+with input $r$, the two rational inputs $r\in\mathbb F_2$ can be
+removed first since their values lie in the constant field.
+
+Write $\bar v=v^{2^{1229}}$ on $E$. Evaluate the $35^2$ monomials
+$U^iV^j$, $0\le i,j\le34$, at $(x,\bar x)$ over $\mathbb F_4$.
+For $26$ models these values have rank $1225$. Each of the five others
+has rank $1224$, so its relations are scalar multiples of a single
+polynomial $F$. With $F$ homogenized separately in both variables,
+the following are counts in $\mathbb P^1\times\mathbb P^1$ over
+$\mathbb F_{16}$. The matrix rank is that of the $35\times35$
+coefficient matrix of $F$.
+\[
+\begin{array}{rr|r|r|l}
+ A&B&\text{matrix rank}&\text{smooth points}&
+          \text{multiplicities at rational singular points}\\\hline
+1172&274&35&20&2,2,3\\
+2287&280&35&18&\varnothing\\
+1877&326&35&12&2\\
+1190&1024&33&19&\varnothing\\
+2303&1025&35&14&2
+\end{array}
+\]
+
+If $D=A_0/B_0$ gives $r=D(x)$, the nonzero polynomial
+$A_0(U)\bar B_0(V)-B_0(U)\bar A_0(V)$ vanishes at $(x,\bar x)$.
+Its coefficient matrix has rank at most two. The computed ranks
+exclude it in every model.
+
+If $D(r)=x$, the image of
+$t\mapsto (D(t),\bar D(t))$ is a geometrically integral curve
+over $\mathbb F_4$ through $(x,\bar x)$. Its degree in each variable
+is at most $\deg D$, since every fibre of either projection
+comes from a fibre of $D$ or $\bar D$. Its irreducible equation
+must therefore be one of the five listed relations. Each has exact
+bidegree $(34,34)$, since otherwise multiplication by one variable
+would give a second independent relation. The image has rational
+normalization by L\"uroth's theorem. Over $\mathbb F_{16}$ this
+normalization has exactly $17$ rational points. Every smooth rational
+point contributes one, and a singular rational point contributes
+between zero and its multiplicity, since each geometric branch has
+positive multiplicity. The allowed totals are respectively $20$--$27$,
+$18$, $12$--$14$, $19$, and $14$--$16$. None contains $17$.
+
+\paragraph{Norm quotients for the two sparse roots.}
+In the models $(2935,320)$ and $(1730,1028)$ with ranked linear-norm
+systems, take all the conjugates of the pentanomials with taps
+$(2,6,15)$ and $(27,50,77)$. None of the $4916$ root and model pairs
+satisfies
+\[
+       r=N_{E/H}(B(x))/N_{E/H}(D(x)),\qquad
+       B,D\in\mathbb F_4[T]\setminus\{0\},\quad
+       \deg B,\deg D\le24 .
+\]
+For each model the verifier uses $x+\bar x$ as a power basis of $H$,
+computes both roots in that basis by the common Gauss period, and
+checks their pentanomial equations. The Hermitian matrix test of
+Section~\ref{sec:1229-hermitian-transfer} gives a zero kernel at
+degree $23$ for all $4916$ pairs. At degree $24$ each kernel has
+dimension $21$; its principal minors have binary rank $231$ on the
+linear and squarefree quadratic monomials in the kernel parameters.
+The planted degree-$24$ norm quotient in each model gives rank $230$.
+
+\begin{sloppypar}
+The verifier \path{scripts/check_1229_quintic_coordinate_maps.cpp}
+recovers the degree-$2458$ model polynomial and its embedded
+quaternary constant and performs exact binary elimination on each
+quaternary coefficient pair. The companion script
+\path{scripts/check_1229_quintic_coordinate_maps.py} checks the
+matrix ranks and counts points in all four projective charts. It
+recovers the singular multiplicities from the first nonzero homogeneous
+terms of the local polynomials. The option \texttt{--catalogue} accepts
+the model census executable of Section~\ref{sec:1229-q256-quintic-models}.
+Pass the executable compiled from
+\path{scripts/check_1229_hermitian_relations.cpp} after
+\texttt{--norm-backend} to replay the two sparse-root searches.
+\end{sloppypar}
