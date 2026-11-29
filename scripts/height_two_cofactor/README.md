@@ -60,4 +60,6 @@ The first production prefix, at dimension 262,400, has SHA-256 `83e3dd1161962170
 
 The extended production prefix, at dimension 319,488, has moment SHA-256 `5658a241dd3d7374deb82cf0bb27ae5db3318f1af449ed63e8f5cd42d8039f3f`. Its 76,677,284-byte checkpoint has SHA-256 `d1eaf1b6b34e3c5ea0448263a41de87554496d2e116338dff7a5d298ace1e5f9`.
 
+The third prefix certifies dimension 393,216 from 786,432 moments. Use the same extension and check commands with `--dimension 393216`. The moment SHA-256 is `741ffcb0b63ee3a93a4169063b6493220eb80c90c5c9807d9bcc0c84bed7f204`. The 94,372,004-byte checkpoint has SHA-256 `9895395bd7584b3b7c6440f45603ca59a961630d75e5eff5da146c7d941b3bbd`.
+
 The snapshot's original live job is `gf2-height-two-cofactor.service`, with workspace `.lake/1229-height-two-radon`. To query its committed state, use `scripts/height_two_cofactor/run.sh status .lake/1229-height-two-radon`. Fresh replays use the independent directory above.
