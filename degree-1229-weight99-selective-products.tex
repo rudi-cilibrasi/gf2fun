@@ -1,0 +1,84 @@
+\clearpage
+\section{Primitive products from selective substitutions for taps 3, 9 and 768}
+\label{sec:1229-weight99-selective-products}
+Let $\beta$ be the root of Section~\ref{sec:1229-weight99-q256-halving},
+$G=2^{1229}-1$, $w=W(X)$, $b=1+\log_w W(X+1)$, and let $a$ be the
+known offset in the $528$-factor identity for $\beta^{2^{32}}$.
+Selecting which parents to expand gives $38860$ distinct signed products
+of nonpole norms of relative degrees $16$ and $32$. Between $38846$ and
+$38859$ are primitive. If $\beta$ is imprimitive, at least $38847$ are
+primitive.
+
+For a parent of quaternary degree $d\in\{320,288\}$ the mixed pencil of
+Section~\ref{sec:1229-weight99-mixed-second} expresses $W(P)^{512}$ as $w^{256db}$ times its nonpole product.
+Apply this substitution to the first $k,l,u,v$ parents in the
+$(d,e)=(320,1),(288,-1),(320,-256),(288,256)$ classes, respectively,
+retaining the $512$th powers of the other parents in the product.
+The choices are independent, with $0\le k,l\le257$ and $0\le u,v\le7$.
+The remaining signed product $Z_J$ satisfies
+\[
+ \beta^{2^{41}}=w^{512a+8192bJ}Z_J,\qquad
+ J=10k-9l-2560u+2304v .
+\]
+The attainable set has endpoints $L=-20233$, $H=18698$. Its only
+omissions are $L+i,H-i$ for the $36$ nonnegative integers $i$ outside
+$9\mathbb Z_{\ge0}+10\mathbb Z_{\ge0}$. Indeed the bounded sums
+$9j+10k$ with $j,k\le257$ contain $[72,4883-72]$: up to the midpoint
+choose $j\le9$ and apply the two-coin theorem, then reflect.
+The translates by $2560(7-u)+2304v$ overlap along a path from their
+minimum to their maximum with steps at most $2560$. The endpoint
+omissions, all at distance at most $71$, persist. In particular all
+$38788$ integers from $-20161$ to $18626$ occur.
+
+Since $\gcd(b,G)=1$, each quotient $Z_J/Z_I$ has index $\gcd(J-I,G)$.
+In this range the only nonzero differences sharing a divisor with $G$
+are $\pm36871$. All $36871$ residues occur, of which $1989$ occur twice.
+Thus exactly $755028381$ of the $\binom{38860}{2}=755030370$ pair
+quotients are primitive. The sparse power $\beta^{2^{41}}$ has a
+primitive quotient with every $Z_J$ except at $J=-1201,-13691$, of
+indices $36871,46703$, respectively. Both exceptional residues modulo
+$36871$ occur just once. Thus the largest family with pairwise primitive
+quotients has size $36871$, or $36870$ when it must include the sparse power.
+
+For each of the four known primes $p$, the replay solves
+\[
+ ((w^{G/p})^{8192b})^J
+     =(\beta^{G/p})^{2^{41}} (w^{G/p})^{-512a}
+\]
+on the full interval by exact baby-step giant-step in the original field.
+Only $J=13893$ fails a known prime test, at $p=36871$.
+Every prime of the remaining cofactor $C$ exceeds $H-L$, and there are
+at most thirteen by Section~\ref{sec:1229-small-factor-floor}.
+Each can divide the index of at most one member among the $38860$
+products and the sparse power, since their pair quotients have index
+prime to $C$. The sparse power passes all four known tests. This proves
+both primitive lower bounds.
+
+With the $528$ alternative certificates of
+Section~\ref{sec:1229-weight99-q256-second}, each alternative contributes
+$512db$ to the offset at parent power $512$. Choosing either pencil
+for every parent gives the same $J$ with $512a$ replaced by
+$512a-12574720b$. All $38860$ products now have relative degree-$16$
+factors alone, with the same primitive bounds and a single known-prime
+failure at $J=15428$. Allowing each parent to be retained as a third
+option doubles all four bounds on $k,l,u,v$ in the original formula.
+This yields $77791$ distinct products, at least $77774$ primitive.
+The four known-prime failures are $J=-22978,13893$ at $36871$ and
+$J=-25046,21657$ at $46703$. The interval $[-10000,26870]$, with
+$Z_{-1201}$ replaced by $\beta^{2^{41}}$, gives $36871$ members with
+pairwise primitive quotients. Dropping $Z_{13893}$ and replacing
+$Z_{21657}$ by $Z_{-15214}$ gives $36870$ such members all passing
+the four known tests. Both sizes are maximal by reduction modulo $36871$.
+
+The same interval search with $p=C$ finds no equality. The anchor
+component then has order $C$, and the test establishes that every
+one of the $77791$ products has order divisible by a prime of $C$.
+Writing $K=G/C$, the local divisor bound of
+Section~\ref{sec:1229-prime-pair-front} gives order greater than
+$2^{339}$ for all the products and greater than $2^{354}$ for the
+$77787$ that pass all four known prime tests. Indeed every prime of $C$
+exceeds $306915609028624514345$, and the known part is at least
+$K/46703$ in every case.
+The replay \path{scripts/check_1229_weight99_selective_products.py}
+checks the counts and cliques. Its \texttt{--select} option gives
+explicit class counts for any attainable $J$.
