@@ -2,6 +2,8 @@
 
 Compile the adjacent C++17 source with -O3 -fopenmp -lntl -lgmp and pass
 --backend PATH to replay all 2,912 circle orders and the degree-7,374 checks.
+The separate full interval replay is check_1229_order_interval_relations.py
+BACKEND --taps 3 9 768 --baby-bits 30 --giant-bits 34.
 """
 import argparse
 from collections import Counter
@@ -22,7 +24,7 @@ from check_1229_elliptic_primitive_lifts import half_trace
 from check_1229_sparse_frobenius import SUPPORTS, SUPPORT_DIGEST
 from check_1229_three_prime_logarithms import check_collision, require
 from check_1229_weighted_cubic_fibres import trisection_mask
-from check_degree_1229 import GROUP, N, PRIMES
+from check_degree_1229 import COFACTOR, GROUP, KNOWN, N, PRIMES, check_known_order
 from check_factor_base import DATA, modulus, polynomial
 from period_coordinate import coordinate, mask_of
 
@@ -33,6 +35,54 @@ TAPS = (3,9,768)
 
 def read(stem):
     return json.loads((DATA / f"degree-{stem}.json").read_text())
+
+
+def interval_bounds():
+    """Combine the independently replayable interval and cubic order tests."""
+    wheel_primes = (3,5,7,11,13,17)
+    period = 4*prod(wheel_primes)
+    residues = 2*prod(p-1 for p in wheel_primes)
+    width = period*((1<<30)//residues)
+    giants = 1<<34
+    endpoint = 1+2*N*width*giants
+    require(width == 5947441500 and width//period*residues == 1073664000
+            and endpoint == 251149264161853145088001 and gcd(COFACTOR,endpoint) == 1,
+            "incorrect projected-order endpoint")
+    check_known_order(modulus(N,TAPS))
+    table = read("1229-weighted-cubic-fibres")
+    winner, = [r for r in table["records"] if r["c"] == 0 and r["mode"] == 2]
+    require(winner["taps"] == [N-j for j in reversed(TAPS)] and winner["weight"] == 99,
+            "incorrect cubic input or orientation")
+    cubic,_ = field_context(3*N,int(winner["mask"],16))
+    z = cubic.gen()
+    q = GROUP+1
+    relative = q*q+q+1
+    norm = z**relative
+    beta = norm**((2*q-1)//3)
+    require(z**3+z == norm == beta**3 and 1+sum((beta**j for j in (*TAPS,N)),cubic.zero()) == 0,
+            "incorrect cubic norm or sparse root")
+    primes = table["relative_primes"]
+    known_relative = prod(primes)
+    residual,remainder = divmod(relative,known_relative)
+    require(not remainder and gcd(GROUP,relative) == gcd(known_relative,residual) == 1
+            and len(set(primes)) == len(primes) == 7 and all(fmpz(p).is_prime() for p in primes),
+            "incorrect relative factorization")
+    u = z**GROUP
+    projection = u**residual
+    require(projection**known_relative == 1 and
+            all(projection**(known_relative//p) != 1 for p in primes) and u**known_relative != 1,
+            "missing cubic relative-order component")
+    sieve = table["relative_progression"]
+    floor = 1+6*N*2**(2*sieve["log_block"])
+    require(floor == 506737421451265 and gcd(sieve["product"],residual) == 1,
+            "incorrect relative prime floor")
+    base_order = KNOWN*endpoint
+    cubic_order = base_order*known_relative*floor
+    limits = [base_order,cubic_order,Q*base_order,3*Q*cubic_order]
+    require([(v**1000).bit_length()-1 for v in limits] == [364210,753193,1593210,1983778],
+            "incorrect downstream order bounds")
+    print("Interval arithmetic and direct cubic powers give order bounds of "
+          "2^364.210, 2^753.193, 2^1593.210 and 2^1983.778.")
 
 
 def field_logs(data, relative):
@@ -158,6 +208,7 @@ def main():
     require(primes[:2] == [3,2459] and prod(set(primes)) == Q and all(fmpz(p).is_prime() for p in primes)
             and gcd(3*Q,(GROUP+1)**3-1)==1, "incorrect circle factorization")
     field_logs(data,primes)
+    interval_bounds()
     census(primes,args.backend.resolve() if args.backend else None)
 
 

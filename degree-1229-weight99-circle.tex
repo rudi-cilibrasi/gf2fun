@@ -36,13 +36,45 @@ This is the previous irreducible weight-$99$ polynomial for $Z$.
 The norm of $1+w$ down to $\mathbb F_{q^3}$ is $Z$, and
 $(1+w)^2/Z=w$. Since $\gcd(q^3-1,3Q)=1$,
 \[
-       \operatorname{ord}(1+w)=3Q\operatorname{ord}(Z)>2^{1973}.
+       \operatorname{ord}(1+w)=3Q\operatorname{ord}(Z).
 \]
 Over the quadratic field, $\mathrm N(1+t)=\beta^3$ and
 $(1+t)^2/\beta^3=t$. Consequently
 $\operatorname{ord}(1+t)=Q\operatorname{ord}(\beta)$.
 The degree-$2458$, weight-$289$ polynomial $F(X+1)$ is primitive
 if and only if the original pentanomial is primitive.
+
+\paragraph{A direct interval for the sparse root.}
+Let $K$ be the product of the four certified prime factors of $G$.
+The wheel search of Section~\ref{sec:1229-direct-order-interval}, applied
+to the taps $(3,9,768)$, gives
+\[
+  \operatorname{ord}(\beta^K)>1+2458\cdot5\,947\,441\,500\cdot2^{34}
+   =251\,149\,264\,161\,853\,145\,088\,001.
+\]
+The wheel retained $1\,073\,664\,000$ baby positions. Of $2^{34}$
+giants, $1\,397\,339$ passed the Bloom filter and one matched a full
+fingerprint. Direct field exponentiation ruled out that pair. The endpoint is coprime to $G/K$.
+Since $K\mid\operatorname{ord}(\beta)$, this proves
+$\operatorname{ord}(\beta)>2^{364.210}$.
+
+Put $N_3=q^2+q+1$, and let $L$ be the product of its seven known
+prime factors listed in Section~\ref{sec:1229-cubic-relative-orders}.
+For the weight-$99$ root $Z$, the original field powers verify
+$\mathrm N(Z)=Z^3+Z=\beta^3$. The order of $Z^{q-1}$ contains
+$L$ and a nontrivial factor coprime to $L$; every prime divisor of
+$N_3/L$ exceeds $506\,737\,421\,451\,265$. Since $\gcd(N_3,G)=1$,
+the orders of these norm and relative components multiply. Thus
+\[
+ \operatorname{ord}(Z)>2^{753.193},\qquad
+ \operatorname{ord}(1+t)>2^{1593.210},\qquad
+ \operatorname{ord}(1+w)>2^{1983.778}.
+\]
+For the interval, run \nolinkurl{scripts/check_1229_order_interval_relations.py}
+with its compiled backend followed by \verb|--taps 3 9 768|,
+\verb|--baby-bits 30| and \verb|--giant-bits 34|. The circle
+checker below verifies the cubic powers and all four decimal bounds
+by integer arithmetic.
 
 \paragraph{The 2912 translated supports.}
 Section~\ref{sec:1229-reciprocal-lifts} determined the distribution
