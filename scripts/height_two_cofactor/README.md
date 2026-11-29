@@ -1,0 +1,41 @@
+# Reconstruct the height-two cofactor calculation
+
+This calculation seeks 524,800 normalized linear-norm logarithms in the height-two model $(u,v)=(6,246)$ of degree 1,229. The modulus $C$ is the 943-bit unfactored cofactor defined in `scripts/check_degree_1229.py`. The full recurrence, inverse and field certificates modulo $C$ remain open. The completed prime-36,871 calibration is archived in `data/degree-1229-height-two-radon-36871.bin.gz`.
+
+## Run from a clean checkout
+
+Use Linux, a CUDA 12-compatible NVIDIA GPU, a C++17 compiler and the NTL development library. The full solve also uses FLINT's polynomial arithmetic on the CPU. From the repository root, choose a persistent directory with at least 1 GiB free beyond the software environment.
+
+```sh
+work="$PWD/.lake/height-two-cofactor"
+mkdir -p "$work"
+uv venv "$work/venv"
+uv pip install --python "$work/venv/bin/python" numpy sympy python-flint==0.9.0 \
+    cupy-cuda12x==14.2.0 nvidia-cuda-nvrtc-cu12==12.9.86 nvidia-cuda-runtime-cu12==12.9.79
+export PATH="$work/venv/bin:$PATH"
+runner="$PWD/scripts/height_two_cofactor/run.sh"
+"$runner" prepare "$work"
+"$runner" control "$work"
+"$runner" solve "$work"
+```
+
+`prepare` reconstructs the selected operator, field inclusion, first-prime calibration and 1,027-entry target from the public certificates. It verifies the SHA-256 of each input against the production run. The matrix ordering uses NumPy PCG64 seeds 660643 for row selection and diagonal scaling and 137 for scalar projection. The independent CPU control checks 262,656 pullbacks, 698,021 split circles and the Seroussi quartic exponent 27,433 modulo 36,871 by original-field exponentiation.
+
+For a job independent of a login session, the last command can run as a user service on a system with a persistent user manager.
+
+```sh
+systemd-run --user --unit=gf2-radon-independent --property=WorkingDirectory="$PWD" \
+    --property=StandardOutput=append:"$work/run.log" --property=StandardError=inherit \
+    --setenv=PATH="$PATH" "$runner" solve "$work"
+"$runner" status "$work"
+```
+
+Rerun `solve` on the same directory after interruption. An exclusive lock protects the pipeline. Every 1,024 moments the writer flushes both streams before atomically replacing the vector checkpoint. A restart discards any uncommitted tails. The inverse-Horner pass has its own checkpoint. For a bounded GPU calibration, use `RADON_STOP_AT=1024 "$runner" moments "$work"` in a fresh workspace, followed by `status`. The latter checks the first 1,024 full-cofactor moments and, once available, the first 1,024 quartic moments against separate production digests.
+
+## Certificates
+
+The scalar stream `cofactor/moments.bin` begins with the little-endian uint32 pair (524800,1049600) and has one 120-byte little-endian canonical residue per moment. The independent quartic projection uses the 524,800 consecutive vectors starting at index 34,816. Its stream `target-moments.bin` contains the same fixed-width residues without a header. The production RTX 3060 initially took approximately 17–19 ms per moment. At that rate the scalar phase uses approximately 5–5.5 hours and inverse-Horner approximately 2.5–2.8 hours. The intervening FLINT half-GCD also consumes CPU time.
+
+`phase2_minpoly.py --certify-rank` checks the degree, unit determinant and unit constant required for scalar inversion over $\mathbb Z/C\mathbb Z$. The shifted quartic inverse uses $F=P/P(0)$, $a=1/F\bmod X^{34817}$, and weights from $(1-Fa)/X^{34817}$. Original-field verification precedes `early-quartic.json`. The full inverse must satisfy the chosen 524,800 equations and normalize the anchor to one before the driver writes `logs-C.npz`. `verify` rechecks all split circles and pullbacks independently using NTL integers, then verifies 14 binary-field powers for the six additional cubic or quartic factors, their complete solved blocks and both joint products. Final receipts are `verified-quartic.json` and `verified-period-factors.json` under `cofactor/`.
+
+The snapshot's original live job is `gf2-height-two-cofactor.service`, with workspace `.lake/1229-height-two-radon`. To query its committed state, use `scripts/height_two_cofactor/run.sh status .lake/1229-height-two-radon`. Fresh replays use the independent directory above.
