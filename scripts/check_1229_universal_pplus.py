@@ -71,7 +71,7 @@ def power_trace(z,n,m,backend):
         data=f'{m} {z[0]} {z[1]} {n:x}\n'
         out=subprocess.run([backend],input=data,text=True,stdout=subprocess.PIPE,check=True)
         return tuple(map(int,out.stdout.split()))
-    return ladder(tuple(map(gmpy2.mpz,z)),n,gmpy2.mpz(m))
+    return tuple(map(int, ladder(tuple(map(gmpy2.mpz,z)),n,gmpy2.mpz(m))))
 
 
 def traces(z,m,length):
