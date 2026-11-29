@@ -1,0 +1,200 @@
+\clearpage
+\section{Primitive binary coefficients and prescribed norms on trace-zero cubic lines}
+\label{sec:primitive-cubic-trace-lines}
+Put $q=2^n$ with $n$ odd, $H=\mathbb F_q$, $L=\mathbb F_{q^3}$,
+$N=q^2+q+1$, and $M=q-1$. Write $\theta(m)=\varphi(m)/m$.
+The two group orders $M,N$ are coprime and neither is divisible by three.
+
+\begin{theorem}
+For every $a\in H^*$ there is a primitive cubic $X^3+aX+b$ over $H$.
+For $a=1$, let $B$ count the $\beta\in H^*$ for which
+$X^3+X+\beta^3$ is primitive over $H$. At $n=1229$,
+\[
+        0.28570008711981 < B/q < 0.28570008711985 .
+\]
+For every prescribed $\beta\in H^*$ the number of $a\in H^*$ for
+which $X^3+aX+\beta^3$ has a root of order $N\operatorname{ord}(\beta)$
+is independent of $\beta$. At $n=1229$ this number divided by $q$ is
+between $0.28571395364829$ and $0.28571395364833$.
+\end{theorem}
+
+\begin{proof}
+The two-dimensional $H$-space of trace-zero elements of $L$ has
+$q+1$ projective lines. For $y\ne0$ on such a line let $h(y)$
+be its second elementary symmetric function over $H$. It is nonzero:
+otherwise $y^3\in H$, and cubing is bijective in both $L$ and $H$.
+A nonzero trace-zero element cannot belong to $H$.
+There is exactly one $x=y/\sqrt{h(y)}$ on the line with subtrace one.
+Write $\alpha^3=\operatorname{Norm}(x)$, so $x^3+x=\alpha^3$.
+The three conjugates of $x$ occupy three different lines, since each
+line has a unique normalized element. Each $\alpha$ represented occurs
+exactly three times. The norm of $x+1$ is also $\alpha^3$, and
+$x(x+1)^2=\alpha^3$, so $x+1$ and $x$ have the same order.
+Multiplying $x$ by any base scalar retains its class in
+$T=L^*/H^*$. If $z=(\beta/\alpha)x$ then
+\[
+         z^3+a z=\beta^3,\qquad a=(\beta/\alpha)^2.
+\]
+Its order is $N\operatorname{ord}(\beta)$ exactly when $[y]$ generates $T$.
+For fixed $\beta$, distinct $\alpha$ give distinct $a$.
+
+Choose independent trace-zero vectors $e,f$. For $y=ue+f$ write
+$F(u)=\operatorname{Norm}(y)$ and $h(u)=h(y)$.
+These are nonzero scalar multiples of distinct irreducible polynomials
+of degrees three and two. Neither has a base-field root, and both have
+nonzero leading coefficient. Include $y=e$ at infinity. Put
+$w=\alpha^2$, so $w^3=F^2/h^3$. For any fixed $c\in H^*$ consider
+the pair $([y],cw)$ in $T\times H^*$. For a character $\xi$ of $T$
+and a character $\chi$ of $H^*$ write $\chi=\chi_0^3$.
+Apart from a constant of modulus one, their product on the finite
+lines is the value at $U+u$ of an even Dirichlet character over $H$.
+At the cubic place it is the character $\xi\cdot(\chi_0^2\circ
+\operatorname{Norm}_{L/H})$, viewing $\xi$ as trivial on $H^*$.
+At the quadratic place it is $\chi_0^{-3}\circ
+\operatorname{Norm}_{\mathbb F_{q^2}/H}$. On base scalars the
+two norm contributions cancel. If $\chi\ne1$, both components are
+nontrivial by coprimality and norm surjectivity. The conductor then
+has degree five. For $\chi=1$ and $\xi\ne1$ its degree is three.
+For the latter character one uses just the cubic modulus.
+The infinity value equals the same constant, by the leading coefficients
+of $F,h$. The trivial factor $1-u'$ of the even Dirichlet $L$-function
+in its series variable $u'$ cancels this infinity term. Thus the
+complete sum is bounded by $3\sqrt q$, or by $\sqrt q$ when only
+$\xi$ is nonprincipal, by the
+\href{https://www.math.tau.ac.il/~rudnick/papers/KeatingRudnickIMRNfinal.pdf}
+{Dirichlet character bound of Keating and Rudnick, Section 3.4}.
+
+Let $i=\omega(M)$, $j=\omega(N)$ and
+$D=3(2^i-1)2^j+2^j-1$. The standard primitive-element character
+formula gives the number of lines for which both components generate as
+\[
+       \theta(MN)(q+1+E),\quad |E|\le D\sqrt q .
+\]
+For generation of $T$ alone it gives $\theta(N)(q+1+E')$ with
+$|E'|\le(2^j-1)\sqrt q$. Divide by three when counting cubics.
+Prescribing $a$ fixes a scalar multiple of $x$, so the first formula
+applies with $c=a$ to its squared norm-cube-root $a\alpha^2$.
+Likewise, for fixed $\beta$, generation of $cw$ with $c=\beta^{-2}$
+is equivalent to primitivity of the coefficient $a$ above.
+
+For $n\ge449$ one has $\omega(MN)\le53+3n/8$: there are only
+$53$ odd primes below $256$, and every other prime costs at least
+eight bits. Hence $q+1>D\sqrt q$. For smaller odd $n$ trial division
+of $M,N$ by the primes below $2^{16}$ and the residual bit budgets
+give the same inequality except at $n=3,5,7$. Enumeration of the
+lines gives respectively $2,9,34$ as the minimum number of primitive
+cubics per prescribed nonzero $a$ at those degrees.
+At $n=1229$, the unresolved $M$-part has at most $13$ prime factors
+above $306915609028624514345$. The unresolved $N$-part has at most
+$43$ above $506737421451265$ by Section~\ref{sec:1229-weighted-cubic-fibres}.
+Multiplying the known totient factors, and bounding each residual
+totient loss by the sum of the prime reciprocals, gives the two intervals.
+\end{proof}
+
+\paragraph{Binary coefficients of low weight.}
+At $n=1229$, more than $2^{621}$ different primitive binary polynomials
+of weight at most $319$ have a root $\alpha$ for which $X^3+X+\alpha^3$
+is primitive over $H$. Their first $500$ interior coefficients from
+the leading end vanish. The binary minimal polynomials of both $x$
+and $x+1$ are primitive of degree $3687$. For each prescribed
+$\beta\in H^*$ there are more than $2^{620}$ distinct primitive
+degree-$1229$ binary polynomials of weight at most $321$ with a
+root $a$ for which $X^3+aX+\beta^3$ attains the order
+$N\operatorname{ord}(\beta)$. Here the $500$ zero coefficients may
+be taken at the constant end.
+
+For all sufficiently large odd $n$ the corresponding weight bound
+in both statements is $0.219245n$ with more than $2^{0.5438n}$
+binary polynomials. More generally one can use the same bound on
+coefficient distance to any monic constant-one template.
+
+\begin{proof}
+The projective curve $k^3=F(u)$ is a smooth plane cubic.
+Its map to the $u$-line has three geometric branch points, and
+cubing in $H$ is bijective, including the choice of the rational
+point at infinity above the base-field line $e$. Thus its rational
+points label exactly the lines above. On it $w=k^2/h$ has six
+simple geometric poles, the three points above each root of $h$.
+The norm and the two square roots used in defining $w$ give exactly
+$w=\alpha^2$ on rational points. Let $v=cw$, and form its binary
+coefficient word from the truncated reciprocal
+$C_v(Y)=\prod_{i=0}^{n-1}(1-v^{2^i}Y)\bmod Y^{D_0+1}$.
+For a nonprincipal character of this coefficient group, the
+corresponding sheaf on the affine line has Swan conductor between
+one and $D_0$ at infinity, as in
+Section~\ref{sec:prescribed-popcount-primitive-compositions}
+(\href{https://web.math.princeton.edu/~nmk/wittchar31.pdf}{Katz, Lemma 1.1}).
+It stays wildly ramified at all six simple poles, after tensoring
+with the pullback of either tame character above. Removing the three
+points over the cubic place, the six over the quadratic place and
+the three points at infinity leaves total Swan conductor at most
+$6D_0$. The curve trace formula and Riemann hypothesis bound the mixed
+character sum by $(6D_0+13)\sqrt q$, allowing for the one rational
+point removed. The same bound covers principal coefficient character
+and nonprincipal tame character by the line calculation.
+
+For the asymptotic assertion take the nonnegative squared Walsh weight
+of Theorem~\ref{thm:weight-entropy-rate}, with $r=1/36$ and middle
+bias $p=1/2-\sqrt{35}/36$. For clarity, write $u_0=\lceil
+4\sqrt{n\log n}\rceil$ and choose
+\[
+ d=\left\lfloor\frac{n/2-\omega(MN)-\sqrt n-u_0 h_2'(r)}
+                                {1+h_2(r)}\right\rfloor
+\]
+with $h_2$ binary entropy. For the coefficient weight $W$ on $2d$
+positions that theorem bounds $\|W\|_{\mathcal F}/\overline W$ by
+$2^{d(1+h_2(r))+u_0h_2'(r)}$. The full primitive indicator has Fourier
+mass at most $2^{\omega(MN)}$. The mixed bound just proved makes its
+weighted error $O(n2^{-\sqrt n})q\overline W$. The principal term
+is $(q+1)\theta(MN)\overline W$, with $\theta(MN)\ge1/(3n+1)$
+by ordering the distinct primes. Each successful degree-$n$ polynomial
+represents at most $3n$ lines. The resulting success probability on
+weighted coefficient words is $\gg n^{-2}$. The same truncation and
+binomial-tail argument as in that theorem gives the two weight windows
+and counts, since $\omega(MN)=o(n)$ and $u_0=o(n)$. For prescribed
+$\beta$ take $c=\beta^{-2}$ and reciprocate the polynomial of $v$
+to obtain that of $a$. For the normalized case take $c=1$ and use
+$C_{\alpha^2}=C_\alpha$. Reversing the template in the former case
+preserves coefficient distance.
+
+For the finite bound take $d=500$, $m=1228-2d$,
+and let $A(i)=\sum_j f_jK_j(i;d)$ use the integer Walsh coefficients in
+\path{data/degree-1229-primitive-cubic-weight.json}.
+On the coset with the first $d$ leading coefficients zero, give a
+middle word of weight $i$ score $A(i)^2$, and give other cosets score zero.
+Set $Q_0=\sum_j\binom dj f_j^2$ and $S=\sum_j\binom dj|f_j|$.
+The mean score is $\mu=2^{-d}Q_0$ and its Fourier mass and maximum
+are at most $S^2$, by Walsh orthogonality on the square-zero middle block.
+Subtracting the at most $67$ prime-index failure indicators from one
+gives a pointwise lower bound for simultaneous generation. Their
+Fourier masses are each one and their means are the respective prime
+reciprocals. Hence the weighted successful mass divided by $q\mu$
+is at least $0.8570931-0.112655$, using
+$68(12d+13)\sqrt q S^2/(q\mu)$ for the mixed error.
+
+To bound the weight lost to heavy polynomials, require odd interior
+weight and coprimality to $J=(T^2+T+1)(T^3+T+1)(T^3+T^2+1)$.
+For a block of $l$ free bits at any fixed offset, the number of
+weight-$k$ completions giving a unit modulo $J$ is bounded by
+\[
+ \sum_\lambda |\widehat {1_{(\mathbb F_2[T]/J)^*}}(\lambda)|
+                    \,|K_k(b_\lambda;l)|,
+\]
+where $b_\lambda$ counts the nonzero binary evaluations
+$\lambda(T^j)$, $0\le j<l$. This follows by additive Fourier expansion.
+Multiplication by an initial power of $T$ permutes the characters
+without affecting the unit Fourier masses, and fixed bits give signs.
+For the normalized case the inverse cube trace is one by the cubic
+resolvent in Section~\ref{sec:1229-weighted-cubic-fibres}. Thus the
+three lowest interior bits $i_1,i_2,i_3$ satisfy
+$i_1+i_1i_2+i_3=1$ in $\mathbb F_2$, leaving four low words with
+weights $1,1,2,3$. Sum the completion bound for $l=m-3$ and these
+words when the total weight exceeds $319$. For arbitrary $\beta$ use
+$l=m$ without the three-bit constraint and threshold $321$.
+Multiply by $\binom di A(i)^2$ and by the at most $3n$ lines per
+polynomial. The resulting normalized heavy charges are below
+$0.631953$ and $0.68072$, respectively. Dividing the remaining
+positive mass by $3n S^2$ gives the stated counts. The exact arithmetic
+and the small-field enumerations are in
+\path{scripts/check_primitive_cubic_lines.py}.
+\end{proof}

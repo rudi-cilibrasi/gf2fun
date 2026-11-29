@@ -1,0 +1,133 @@
+{
+  "field_rows_sha256": "a423b7a3951fa6987017b652d04043cac6b16e0fb37d32b7e8d656cbd7bd234c",
+  "class_key": [
+    "one",
+    "root of T^3+T+1",
+    "root of T^3+T^2+1"
+  ],
+  "classes_packed_little_2bit": "mGaUpZWEKpVmWaqlSVGoKaqWYhWlCqJVWZppGWVSpZFaGlpmWlmWoJWFkImJZZphpKZIaaGClWFKZVRRJaqVKmZgWGlaVIaWaWaYhapWRWYRIZYSqGRZYhqIEVlllpppVWVklGWCppVWapmqqIWZaaiRVGaWoppZVFlpVpqaKWoqphpphiEVWYilpQZZoplqoUWVWiZVkZlZpZFWWqlaZRqWZZJmgEmKYRpmiZaJlKVWZmaaimVpVmYFVRkmlVplqViYWilWkKaVqZRZoWqoamolmlZlmAkqRYVplWFllVVCZmlBKpqmZgJCZViIhViqVgmYkKVYqJmYomoFZiaqZBkYZipBmlWSilmmWZZqUVUWFiVUqopBRRplppaYZUlkplZVqZIamZWSaWqqlamaSpGVWVSmpFqIlkVilSFJplmqWllVYVpWUWkWgliWqVpmZWqplVoiKqpmCllqpYhCmkqhkmVJmlGqmWZqllohUGqllIipWKSqJVVEZVaFgaokkmmVgImpWlVpqkkGREVmhaWVmklRVWqWlqqZpaKFqmpWmlZGVlaWqUWWqVWlWmaVqqFoZhqYVhZhpopkRimShmiWJKESYVYqpKhYpGZZlZZlUWamSJhlWlWZSqaVIQallZiaRqpplloY",
+  "least_weight_logarithms_definition": "log base (1+U)^((q-1)*N/p) of U^(N/p), for p=7,884881,31118281; N=q^2+q+1",
+  "least_weight_logarithms_orientation": "taps of r=1/beta, with U^3+rU+1=0",
+  "least_weight_logarithms_selection": "four lightest Z polynomials in each of the two missing-prime-mask classes",
+  "least_weight_logs": [
+    {
+      "missing_mask": 0,
+      "weight": 99,
+      "r_taps": [
+        461,
+        1220,
+        1226
+      ],
+      "logs": [
+        4,
+        638311,
+        14207918
+      ]
+    },
+    {
+      "missing_mask": 0,
+      "weight": 113,
+      "r_taps": [
+        204,
+        1205,
+        1226
+      ],
+      "logs": [
+        3,
+        579176,
+        23863726
+      ]
+    },
+    {
+      "missing_mask": 0,
+      "weight": 119,
+      "r_taps": [
+        557,
+        749,
+        1226
+      ],
+      "logs": [
+        1,
+        447114,
+        3931878
+      ]
+    },
+    {
+      "missing_mask": 0,
+      "weight": 121,
+      "r_taps": [
+        749,
+        1037,
+        1226
+      ],
+      "logs": [
+        5,
+        220166,
+        4312007
+      ]
+    },
+    {
+      "missing_mask": 1,
+      "weight": 157,
+      "r_taps": [
+        715,
+        1164,
+        1226
+      ],
+      "logs": [
+        0,
+        125493,
+        26955052
+      ]
+    },
+    {
+      "missing_mask": 1,
+      "weight": 173,
+      "r_taps": [
+        413,
+        455,
+        1226
+      ],
+      "logs": [
+        0,
+        705541,
+        6553195
+      ]
+    },
+    {
+      "missing_mask": 1,
+      "weight": 203,
+      "r_taps": [
+        183,
+        779,
+        1226
+      ],
+      "logs": [
+        0,
+        566320,
+        13659228
+      ]
+    },
+    {
+      "missing_mask": 1,
+      "weight": 205,
+      "r_taps": [
+        174,
+        461,
+        1226
+      ],
+      "logs": [
+        0,
+        531243,
+        21255492
+      ]
+    }
+  ],
+  "normalized_lift_bytes_zlib_base64": "eNrFWFsSwiAMZPH+d9YZa8USks2DynT8aDHktZuE1q4LDa9nfnn+Vq2LNFI4rwMw2QXJWNjmsyf2FjZhfAn4fJjRudDhpiE/n5zRD9gY8MmosKjhSubxFUaYwskTs/38l6iYCIcZFLoQRpMVn+QhAPjAYqdZr0HKyreC/qd7A+nKk+H/dq6Il8xGEke1HKgw1aywrs8lvgYJhIrgiNDZDwxA3jHKpGKee3U5IrjyQReDEuh2ZIKVEvgQ3lv58im8oKNCT67cuK9XYdiDATUTTaWE4Q77PNhBLis295YmJeqeHynieOCBORyIrp1omNZo3KMI3DoC/IumSB5ecQ5fagMHebnlZ0PXLFUUY1xXkgYMVdaeZQ5QvBp8+danuWtR6JSXVoYoBuZZl5fAtKOmLbzrvF0THkbx+nZQKLsuoBqDHApM6hZvckoIfzd+UwPLHm+7SrkMge7rJ+VG5XM7ERis+LExfAd4Q5s6DpW7x0Y9QE/4bAIe",
+  "normalized_lift_columns": [
+    "missing mask for 1+U (7 known primes then residual)",
+    "j in a=r^j",
+    "k in scalar times U^k(U+a)"
+  ],
+  "normalized_lift_rows_sha256": "97a4697f90fffce54796e20f73d847f38fa23c817bf4b726670e5ee0ab2f07db"
+}

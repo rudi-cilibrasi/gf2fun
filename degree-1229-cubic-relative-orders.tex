@@ -1,0 +1,85 @@
+\subsection{Relative orders at all 1,955 irreducible cubic fibres}
+\label{sec:1229-cubic-relative-orders}
+Let $q=2^{1229}$, $N=q^2+q+1$, and let $L$ be the product of the seven
+known relative primes in Section~\ref{sec:1229-weighted-cubic-fibres}.
+For each of the $1,955$ oriented supports where $U^3+rU+1$ is irreducible,
+put $W=rU$ and $Z=U^2/r$. The six primes of $L/7$ divide every
+$\operatorname{ord}(U)$. Exactly $1,680$ supports also have
+$7\mid\operatorname{ord}(U)$, and the remaining $275$ omit this prime.
+Every $U$ has a nontrivial order component dividing $N/L$. All four
+known primes of $K$ divide each $\operatorname{ord}(r)$, and $r^K\ne1$
+throughout. These assertions hold for all three roots of each cubic,
+which are Frobenius conjugates over $\mathbb F_q$.
+
+In particular $\operatorname{ord}(r)>2^{354.533}$ on all $1,955$
+supports. Both $W$ and $Z$ have order $\operatorname{ord}(r)\operatorname{ord}(U)$, with
+\[
+ \operatorname{ord}(W)>
+ \begin{cases}2^{743.516}&\text{on the $1,680$ full seven-prime masks},\\
+               2^{740.709}&\text{on the $275$ remaining masks}.
+ \end{cases}
+\]
+Indeed the two coprime order components exceed $KB$ and $L'H$,
+where $B=306778565127438235945$ and $H=506737421451265$ are the
+certified residual prime floors from the preceding calculation, and
+$L'$ is respectively $L$ or $L/7$.
+
+For the field replay, construct the absolute $U$-polynomial as
+$U^{1229}f_r((U^3+1)/U)$ and the absolute $Z$-polynomial by the
+independent trisection formula of Section~\ref{sec:1229-weighted-cubic-fibres}.
+In each model take $v=U$ or $v=Z^{q-1}$, respectively. Since
+$Z^{q-1}=U^{2(q-1)}$ and $\gcd(2(q-1),N)=1$, the two values have
+the same order. Compute $s=v^{N/L}$, verify $s^L=1$ and $v^L\ne1$,
+and test $s^{L/p}$ for each $p\mid L$. The $U$-basis projection
+$U^{N/7}$ equals $1$ on $275$ supports, satisfies $T^3+T+1=0$
+on $844$, and satisfies $T^3+T^2+1=0$ on $836$. The $Z$-basis
+projection is its inverse since $2(q-1)\equiv-1\pmod7$.
+
+The two-bit classes and 24 numerical logarithms are recorded in the table
+below and checked by the listed script and its adjacent native backend.
+\begin{center}
+\path{data/degree-1229-cubic-relative-orders.json}\\
+\path{scripts/check_1229_cubic_relative_orders.py}
+\end{center}
+The numerical examples take the four smallest
+$Z$-weights in each mask class. For the weight-$99$ lift, in the order
+$p=7,884881,31118281$, the exponents are $4,638311,14207918$ in
+\[
+ U^{N/p}=\left((1+U)^{(q-1)N/p}\right)^{e_p}.
+\]
+In all 24 cases the displayed base has exact order $p$; the verifier
+checks each equality in the original $U$ field.
+
+\paragraph{Five explicit lifts of prescribed norm.}
+Every one of the $1,955$ sparse roots $r$ admits a degree-$3687$ element
+of norm exactly $r$ and multiplicative order exceeding $2^{743.516}$.
+For the row's indicated $(j,k)$, set
+\[
+ a=r^j,\qquad
+ A_{j,k}=\left(\frac{r}{a^3+ra+1}\right)^{(2q-1)/3}U^k(U+a).
+\]
+Indeed $\mathrm N(U+a)=a^3+ra+1\ne0$, and cubing the scalar recovers
+$r/(a^3+ra+1)$. The scalar equals one when $j=0$. The five choices
+and their counts are
+\[
+\begin{array}{c|rrrrr}
+ (j,k)&(0,0)&(0,1)&(1,0)&(2,0)&(3,0)\\\hline
+ \text{supports}&1689&213&45&7&1 .
+\end{array}
+\]
+All $1,955$ values $1+U$ contain the six larger relative primes and a
+nontrivial relative residual. Of the $266$ that miss seven, $213$ are
+repaired by multiplication by $U$. On the other $53$, both $U$ and
+$1+U$ have trivial seventh-root projection, so no $U^k(1+U)$ restores
+this prime. The last three columns give the first $j\ge1$ for which
+$U+r^j$ passes the seventh-root test. Only $(675,691,1226)$ needs $j=3$.
+The checker can list all $53$ supports with \texttt{--list-common-seven}.
+
+For independent verification in the $Z$ basis, recover
+$\beta=(Z^3+Z)^{(2q-1)/3}$, $r=1/\beta$, and $U=\beta/(Z+1)$.
+Exponentiating $A_{j,k}$ itself gives $A_{j,k}^N=r$ on every support.
+Every $A_{j,k}^{(q-1)N/p}$ for $p\mid L$ and every
+$A_{j,k}^{(q-1)L}$ is nontrivial. Its relative part therefore exceeds
+$LH$ and its base part has order $\operatorname{ord}(r)>KB$, since
+$\gcd(N,q-1)=1$. The norm generates the degree-$1229$ field and the
+relative part is nontrivial, giving absolute degree $3687$.

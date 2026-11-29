@@ -1,0 +1,115 @@
+\clearpage
+\section{Primitive translates of sparse Frobenius orbits}
+\label{sec:1229-primitive-additive-translates}
+Let $q=2^{1229}$, let $r$ be a root of any irreducible binary pentanomial
+of degree $1229$, and write $H=\langle r\rangle$ and
+$kH=\{h_1+\cdots+h_k:h_i\in H\}$. Thus the summands are powers of the
+specified sparse root. Its signed Frobenius orbit is
+\[
+  [r]=\{r^{\pm 2^j}:0\leq j<1229\}.
+\]
+The $2458$ elements are distinct, since $r$ has odd prime field degree
+and inversion has order two.
+
+\begin{theorem}
+For every one of the $639\,166$ pentanomials there are more than $2^{680}$
+distinct $a\in6H$ such that every element of $a+[r]$ is multiplicatively
+primitive. More than $42\%$ of $6H$ has this simultaneous property.
+For the $639\,144$ pentanomials passing the four known prime-index tests,
+the bounds improve to $2^{707}$ translates and $7/8$ of $6H$.
+For each such survivor there are also more than $2^{634}$ shifts
+$a\in5H$ for which $a+r$ and $a+r^{-1}$ are both primitive.
+\end{theorem}
+
+More generally, every prescribed set of at most $4261$ nonzero offsets
+in $\mathbb F_q$ has a common translate by an element of $6H$ into the
+primitive elements. For the survivors this capacity is $19\,766$,
+and any two nonzero offsets admit a common translate by an element of
+$5H$. These assertions concern multiplicative orders after addition.
+The original order of $r$ remains open.
+
+\paragraph{Growth of the sumsets.}
+Put $m=|H|$ and $D=(H+H)/(H+H)$, omitting zero denominators. We claim
+\[
+ |6H|\ \geq\ V(m):=\frac{m^2(q-1)}{q-1+(m-1)^2},
+ \qquad |5H|\geq m^{1/5}V(m)^{4/5}.
+\]
+The ratio-set argument is related to the sum-product bounds of
+\href{https://www.math.ksu.edu/~cochrane/research/sumprodwarq.pdf}{Cochrane and Cipra}.
+First suppose $D$ is proper. It is invariant under multiplication by $H$.
+If $D+1\subseteq D$, translation by every $h\in H$ preserves $D$.
+The powers $1,r,\ldots,r^{1228}$ span the field additively, so this
+would give $D=\mathbb F_q$. Choose $d=(a+b)/(c+e)\in D$ with
+$1+d\notin D$ and $a,b,c,e\in H$. The map
+$(x,y)\mapsto x+(1+d)y$ is injective on $H^2$. Multiplying its image
+by $c+e$ places it in $6H$, giving $|6H|\geq m^2$.
+
+If $D=\mathbb F_q$, the average over $\lambda\ne0$ of the number of
+solutions in $H^4$ to $x+\lambda y=x'+\lambda y'$ equals
+$m^2+m^2(m-1)^2/(q-1)$. Each diagonal quadruple works for every
+$\lambda$, and each quadruple with $x\ne x'$ and $y\ne y'$ works
+for exactly one. Cauchy--Schwarz gives $|H+\lambda H|\geq V(m)$
+for some $\lambda$. Writing $\lambda=(a+b)/(c+e)$ now places a
+nonzero scalar multiple of this sumset in $4H\subseteq6H$.
+
+For any nonempty $X\subseteq H$, the translates $hX$, $h\in H$, cover
+each element of $H$ exactly $|X|$ times. Every element of $H+iH$ is
+therefore covered at least $|X|$ times by the $hX+iH$, which all have
+size $|X+iH|$. Thus the $i$th magnification ratio of the addition
+graph starting at $H$ is exactly $|(i+1)H|/m$.
+\href{https://arxiv.org/abs/1101.2532}{Plünnecke's inequality} gives
+$(|5H|/m)^{1/4}\geq(|6H|/m)^{1/5}$, proving the second bound.
+
+\paragraph{Character sums after a prescribed translation.}
+Let $A$ be any nonempty $H$-invariant subset of the field,
+$c\in\mathbb F_q^\times$, and $\chi$ a multiplicative character of
+odd prime order, extended by zero at zero. Rescale $A$ by $h\in H$ and average over $h$. For Hölder's inequality set
+\[
+ M_4=\sum_{x\in\mathbb F_q}
+    \left|\sum_{h\in H}\overline{\chi(h)}\chi(x+ch)\right|^4 .
+\]
+Then
+\[
+ \frac{1}{|A|}\left|\sum_{a\in A}\chi(a+c)\right|
+ \leq\frac{M_4^{1/4}}{m|A|^{1/4}}
+ \leq E(A,m):=\left(\frac{2q/m^2+3\sqrt q}{|A|}\right)^{1/4}.
+\]
+Indeed, in the fourth moment the two positive and two negative labels have
+equal multisets in at most $2m^2$ tuples. Each costs at most $q$. For
+a character of order $p$, all other tuples give a polynomial with exponents
+$1,1,p-1,p-1$ at the four labeled translates. After coincident labels
+are grouped, at least one exponent is nonzero modulo $p$, since $p>2$.
+There are at most four different roots. The
+\href{https://doi.org/10.1073/pnas.34.5.204}{multiplicative Weil bound}
+is at most $3\sqrt q$ for the complete sum. The additional character
+weights have absolute value one.
+
+By averaging the $p$ characters of order dividing $p$, the fraction of
+$A+c$ consisting of nonzero $p$th powers is at most $1/p+E(A,m)$.
+Zero costs at most $1/|A|$. There are at most $17$ different primes
+dividing $q-1$, and each of its at most thirteen unknown prime divisors
+exceeds $B=306\,915\,609\,028\,624\,514\,345$
+(Section~\ref{sec:1229-prime-pair-front}). With $K$ the product of the
+four known primes, the fraction of nonprimitive elements is at most
+\[
+  \frac1{|A|}+\sum_{p\mid K}\frac1p+\frac{13}{B+1}+17E(A,m).
+\]
+For $s$ nonzero offsets the union bound multiplies this upper bound by
+$s$. Section~\ref{sec:1229-exception-order-relations} gives
+$m>2^{341}$ for every sparse root and $m>2^{354}$ for every survivor.
+The function $V(m)$ increases on this interval through $q-1$.
+The resulting single-offset bounds are
+\[
+\begin{array}{c|c|c}
+ m\text{ lower bound}&A&\text{nonprimitive fraction, upper bound}\\ \hline
+ 2^{341}&6H&0.00023467707\\
+ 2^{354}&6H&0.00005059011\\
+ 2^{354}&5H&0.43795767331 .
+\end{array}
+\]
+\begin{sloppypar}
+The exact rational replay
+\path{scripts/}\allowbreak\path{check_1229_primitive_additive_translates.py}
+checks the stated simultaneous proportions, capacities and absolute
+counts with outward rounding.
+\end{sloppypar}

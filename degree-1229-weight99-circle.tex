@@ -1,0 +1,105 @@
+\clearpage
+\section{The logarithm of the weight-99 candidate and its weight-81 circle generator}
+\label{sec:1229-weight99-circle}
+Put $q=2^{1229}$, $G=q-1$, $Q=q+1$. Let $\beta$ be the root of
+$X^{1229}+X^{768}+X^9+X^3+1$ in the common Gauss embedding. Its
+inverse $r$ is the oriented input to the weight-$99$ construction of
+Section~\ref{sec:1229-weighted-cubic-fibres}. Let $g$ denote the
+certified primitive element in the binary $q_0=1024$ model. Three
+collision certificates and direct field powers give the following
+logs modulo $M=18155210416805005140772877421329$.
+\[
+\begin{array}{l|r}
+\text{element}&\log_g\bmod M\\\hline
+\beta&3680018396181261172421577899697\\
+1+\beta&1358961003882781054927808123210\\
+1+\beta^3&9354924112920229936614575049820
+\end{array}
+\]
+In particular the three prime residues for $\beta$ are
+$31736$, $41277$ and $4088274668411788524887$.
+
+\paragraph{Exact circle and sextic orders.}
+Choose $t$ with $t+t^{-1}=\beta^3$. It has exact order $Q$, as
+verified using the four prime divisors of $Q$. Its binary minimal
+polynomial has degree $2458$ and weight $81$. If $w^3=t$, then
+$w$ has exact order $3Q$: the factor $3$ already divides $Q$, and
+cubing preserves all the other primary components. Its degree is
+$7374$. Indeed $\operatorname{ord}_Q(2)=2458$, while $9\mid3Q$,
+$\operatorname{ord}_9(2)=6$, and $3Q\mid q^3+1$. If $F$ is the
+minimal polynomial of $t$, then $F(X^3)$ is the minimal polynomial
+of $w$, again of weight $81$. Writing $Z=w+w^{-1}$ gives
+\[
+       Z^3+Z=w^3+w^{-3}=\beta^3 .
+\]
+This is the previous irreducible weight-$99$ polynomial for $Z$.
+The norm of $1+w$ down to $\mathbb F_{q^3}$ is $Z$, and
+$(1+w)^2/Z=w$. Since $\gcd(q^3-1,3Q)=1$,
+\[
+       \operatorname{ord}(1+w)=3Q\operatorname{ord}(Z)>2^{1973}.
+\]
+Over the quadratic field, $\mathrm N(1+t)=\beta^3$ and
+$(1+t)^2/\beta^3=t$. Consequently
+$\operatorname{ord}(1+t)=Q\operatorname{ord}(\beta)$.
+The degree-$2458$, weight-$289$ polynomial $F(X+1)$ is primitive
+if and only if the original pentanomial is primitive.
+
+\paragraph{The 2912 translated supports.}
+Section~\ref{sec:1229-reciprocal-lifts} determined the distribution
+of circle orders at trace $\beta^3$ using the quadratic with trace
+$\beta^2$ and norm $\beta$. Its root is $(1+t)/\beta$ in the present
+chart. We replay those orders and identify which of the cubic fibres
+are irreducible. The weights below refer to $t$ and $1+t$.
+For any of these supports let $g_3$ be the binary minimal polynomial
+of $\beta^3$, with $\beta=1/r$. Cubing is a bijection in the base
+field. Since the translated chart has
+$\operatorname{Tr}_{\mathbb F_q/\mathbb F_2}(\beta^{-3})=1$,
+the roots of $T^2+\beta^3T+1$ lie on the quadratic norm-one circle.
+Their binary polynomial is $F(X)=X^{1229}g_3(X+X^{-1})$.
+For a root $t$ use the recurrence $D_0=0$, $D_1=X$,
+$D_{2j}=D_j^2$, $D_{2j+1}=D_jD_{j+1}+X$.
+Then $D_j(\beta^3)=0$ precisely when $t^j=1$. Applying these four
+prime-index tests at every support gives the exact orders below.
+The two minima in each row are taken over all the indicated supports.
+\[
+\begin{array}{l|r|l|r|r}
+Z^3+Z+\beta^3\text{ over }\mathbb F_q&
+ \text{supports}&\operatorname{ord}(t)\text{ counts}&
+ \min\mathrm{wt}(F)&\min\mathrm{wt}(F(X+1))\\\hline
+\text{irreducible}&1955&1954\!:Q,\quad 1\!:Q/2459&81&119\\
+\text{split}&957&957\!:Q/3&113&101
+\end{array}
+\]
+The sole index-$2459$ support has $\beta$-taps $(3,406,1076)$.
+The two minima for the irreducible fibres occur uniquely at
+$(3,9,768)$ and $(3,1172,1205)$, respectively. In particular the
+weight-$119$ polynomial at the latter support provides another
+unconditional equivalence of primitivity between the two degrees.
+The split-fibre minima occur uniquely at $(3,198,384)$ and
+$(3,1211,1214)$. All $2912$ underlying pentanomials pass the four
+known prime-index tests for $G$.
+
+\paragraph{Two numerical quadratic logarithms.}
+Fix $\omega^2+\omega+1=0$. For $s=\beta^3$ take
+$t=s(\operatorname{HT}(1+s^{-2})+\omega)$, where
+$\operatorname{HT}(a)=\sum_{i=0}^{614}a^{4^i}$; define $t_0$ in
+the same way at $s=g^{21}$. The latter is the fixed circle generator
+of Section~\ref{sec:1229-monomial-circle-lifts}. The verified residue
+$\log_{t_0}t\equiv7121\pmod{7377}$ gives
+\[
+ \log_{g t_0}(1+t)\equiv24524131695489431334372403324354360
+ \pmod{7377M}.
+\]
+To the base $gt$, which generates the whole quadratic field group,
+the logarithm of $1+t$ is determined modulo $MQ$ by
+$2e\equiv3\log_g\beta\pmod M$ and $2e\equiv1\pmod Q$.
+The receipt contains its full decimal value, and the checker verifies
+both residues by exponentiating in the original quadratic field.
+The cofactor component of $\log_g\beta$ remains open.
+
+The replay is \nolinkurl{scripts/check_1229_weight99_circle.py}
+with its adjacent C++17 source and
+\nolinkurl{data/degree-1229-weight99-circle.json}. The native
+record check also tests irreducibility in degrees $2458$ and $7374$,
+recomputes the order $3Q$, and substitutes the trace into the archived
+weight-$99$ polynomial.

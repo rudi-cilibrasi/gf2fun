@@ -102,6 +102,7 @@ def verify_logs(record, field, full_export):
         require(len(inputs) == 178167 and both == 5437, 'incorrect exhaustive factor-log counts')
         print('Checked 178,167 masks. Exactly 5,437 give logs of both P and P+1, and 95 also give the quadratic.')
     print('Verified the full field identities for 95 distinct primitive beta values and 94 distinct primitive split parameters.')
+    return set(inputs)
 
 
 def supplemental_references(field):
@@ -127,7 +128,7 @@ def supplemental_references(field):
     return encoded
 
 
-def sparse_scan(args, record, model, work):
+def sparse_scan(args, record, model, work, inputs):
     taps_file = work/'targets.txt'
     support = gzip.decompress(SUPPORTS.read_bytes())
     require(hashlib.sha256(support).hexdigest() == SUPPORT_DIGEST, 'incorrect sparse supports')
@@ -163,6 +164,12 @@ def sparse_scan(args, record, model, work):
         with path.open('rb') as stream:
             require(hashlib.file_digest(stream,'sha256').hexdigest() == metadata['reference_element_sha256'],
                     'incorrect full reference catalogue')
+            stream.seek(0)
+            missing = set(inputs)
+            while block := stream.read(154*8192):
+                for i in range(0,len(block),154):
+                    missing.discard(int.from_bytes(block[i:i+154],'little'))
+            require(not missing, 'a tested logarithm input is missing from the reference catalogue')
         run(path,1371528,1304685)
 
 
@@ -179,10 +186,10 @@ def main():
         parser.error('positive --jobs and a --backend for reference scans are required')
     record = json.loads(RECEIPT.read_text())
     model = int(json.loads((DATA/'degree-1229-q1024-certificate.json').read_text())['modulus_hex'],16)
-    verify_logs(record,polynomial(model),args.factor_logs)
+    inputs = verify_logs(record,polynomial(model),args.factor_logs)
     if args.backend:
         with TemporaryDirectory() as tmp:
-            sparse_scan(args,record,model,Path(tmp))
+            sparse_scan(args,record,model,Path(tmp),inputs)
 
 
 if __name__ == '__main__':
