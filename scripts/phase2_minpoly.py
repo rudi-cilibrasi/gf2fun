@@ -3,6 +3,7 @@ import argparse, gzip, struct, time
 from pathlib import Path
 from flint import fmpz, fmpz_mod_poly_ctx
 
+from height_two_cofactor.prefix import apply, euclidean_step, half_gcd, resume
 from math import prod
 PRIMES = (36871, 46703, 10543179280661916121033, 9536289355314392579996071515160583098298616686033085857)
 COFACTOR = ((1 << 1229) - 1) // prod(PRIMES)
@@ -31,97 +32,20 @@ def read_moments(raw, modulus=COFACTOR, width=120):
     return n, seq
 
 def half_gcd_minpoly(seq, C, certify_rank=False):
-    """Compute minimal polynomial P(z) = sum_{j=0}^L p_j z^j (monic, p_L=1) of seq[0..2N-1] mod C
-    using FLINT's fast subquadratic fmpz_mod_poly.minpoly() or half-GCD!
-    Wait: check if fmpz_mod_poly has minpoly or use recursive Half-GCD (HGCD)!
-    """
+    """Recover the monic forward recurrence of a scalar sequence modulo C."""
     ctx = fmpz_mod_poly_ctx(fmpz(C))
-    two_N = len(seq)
-    N = two_N // 2
+    N = len(seq) // 2
     S = ctx([int(x) for x in seq])
-    X2N = ctx([0] * two_N + [1])
-    ONE = ctx([1])
-    ZERO = ctx([])
-
-    def mat_mul(M1, M2):
-        return (
-            (M1[0][0] * M2[0][0] + M1[0][1] * M2[1][0], M1[0][0] * M2[0][1] + M1[0][1] * M2[1][1]),
-            (M1[1][0] * M2[0][0] + M1[1][1] * M2[1][0], M1[1][0] * M2[0][1] + M1[1][1] * M2[1][1]),
-        )
-
-    def mat_apply(M, a, b):
-        return M[0][0] * a + M[0][1] * b, M[1][0] * a + M[1][1] * b
-
-    def poly_shift_right(p, k):
-        if p.degree() < k:
-            return ZERO
-        return p.right_shift(k)
-
-    def hgcd(a, b):
-        # Input: deg(a) > deg(b). Output: M such that (a', b') = M*(a, b) has deg(a') >= m > deg(b') where m = (deg(a)+1)//2
-        da = a.degree()
-        m = (da + 1) // 2
-        if b.degree() < m:
-            return ((ONE, ZERO), (ZERO, ONE))
-        # Split at m
-        a0 = poly_shift_right(a, m)
-        b0 = poly_shift_right(b, m)
-        R = hgcd(a0, b0)
-        a1, b1 = mat_apply(R, a, b)
-        if b1.degree() < m:
-            return R
-        q, c = divmod(a1, b1)
-        if c.degree() < m:
-            return mat_mul(((ZERO, ONE), (ONE, -q)), R)
-        l = 2 * m - b1.degree()
-        b1_hi = poly_shift_right(b1, l)
-        c_hi = poly_shift_right(c, l)
-        Smat = hgcd(b1_hi, c_hi)
-        return mat_mul(Smat, mat_mul(((ZERO, ONE), (ONE, -q)), R))
-
-    # Run Half-GCD steps on (X2N, S) until deg(b) < N!
-    # Track M such that (a, b) = M * (X2N, S), so b = M[1][0]*X2N + M[1][1]*S with deg(b) < N!
-    # Wait: if deg(a) > deg(b) >= N: we want the FIRST step where deg(b) < N!
-    a, b = X2N, S
-    u0, v0 = ONE, ZERO
-    u1, v1 = ZERO, ONE
-    while b.degree() >= N:
-        # Target degree is N. Shift by s = max(0, 2*N - a.degree() - 1)?
-        # Cleanest: if (a.degree() + 1)//2 >= N, call hgcd(a, b) directly!
-        # Otherwise shift by k = 2*N - a.degree()... wait: simpler!
-        # Let target = N. We want deg(r) < N.
-        # Shift a, b right by shift = max(0, 2*N - a.degree()) -> Wait:
-        # Standard Pade via HGCD: shift by k = max(0, 2*target - da) where da = a.degree():
-        # Wait: if da - k = 2*(da - target), then half of (da - k) is (da - target), so adding k gives target!!
-        da = a.degree()
-        if da - b.degree() > da - N:
-            # One divmod already drops below N!
-            q, c = divmod(a, b)
-            a, b = b, c
-            u0, u1 = u1, u0 - q * u1
-            v0, v1 = v1, v0 - q * v1
-            continue
-        k = max(0, 2 * N - da - 1)
-        if da - k <= 64:
-            # Base case: plain Euclidean step!
-            q, c = divmod(a, b)
-            a, b = b, c
-            u0, u1 = u1, u0 - q * u1
-            v0, v1 = v1, v0 - q * v1
-        else:
-            M = hgcd(poly_shift_right(a, k), poly_shift_right(b, k))
-            a, b = mat_apply(M, a, b)
-            u0, u1 = mat_apply(M, u0, u1)
-            v0, v1 = mat_apply(M, v0, v1)
-            if b.degree() >= N:
-                q, c = divmod(a, b)
-                a, b = b, c
-                u0, u1 = u1, u0 - q * u1
-                v0, v1 = v1, v0 - q * v1
-
-    # Now b = u1 * X2N + v1 * S with deg(b) < N and deg(v1) <= N!
-    # So v1(z) * S(z) == b(z) (mod z^{2N}) with deg(b) < N!
-    # Thus v1(z) = P^{rev}(z) = sum_{j=0}^L p_{L-j} z^j (up to a nonzero scalar)!
+    X2N = ctx.gen()**len(seq)
+    identity = (ctx.one(), ctx.zero(), ctx.zero(), ctx.one())
+    matrix = half_gcd(X2N, S, identity)
+    a, b = apply(matrix, X2N, S)
+    if b.degree() >= N:  # An odd-length input may leave a remainder of degree N.
+        quotient, remainder = divmod(a, b)
+        a, b = b, remainder
+        matrix = euclidean_step(matrix, quotient)
+    u0, v0, u1, v1 = matrix
+    # v1*S has degree below N modulo X^(2N), giving the reversed recurrence.
     L = v1.degree()
     # Check v1[0] is invertible mod C (else we factored C!!)
     v0_coeff = int(v1[0])
@@ -165,9 +89,30 @@ def main():
             val = (-sum(p_true[j] * seq[k - L_true + j] for j in range(L_true))) % modulus
             seq.append(val)
         t0 = time.time()
-        p_rec = half_gcd_minpoly(seq, modulus)
+        p_rec = half_gcd_minpoly(seq, modulus, args.certify_rank)
         print(f"Selftest L={L_true}: recovered deg={len(p_rec)-1} in {time.time()-t0:.3f}s, exact match={p_rec == p_true}")
         assert p_rec == p_true
+        if args.certify_rank:
+            from tempfile import TemporaryDirectory
+            from height_two_cofactor.prefix import prepare
+            with TemporaryDirectory() as directory:
+                source = Path(directory) / "moments.bin"
+                path = source.with_suffix(".bin.pade-prefix")
+                raw = struct.pack("<II", L_true, len(seq)) + b"".join(
+                    v.to_bytes(width, "little") for v in seq)
+                source.write_bytes(raw)
+                prepare(source, path, L_true//2, modulus, width)
+                prepare(source, path, L_true//2, modulus, width, check=True)
+                assert resume(seq, raw, path, width, modulus) == p_true
+                # A changed moment invalidates the saved prefix digest.
+                changed = bytearray(raw)
+                changed[8] ^= 1
+                try:
+                    resume(seq, changed, path, width, modulus)
+                except ValueError:
+                    pass
+                else:
+                    raise AssertionError("a different prefix was accepted")
         return
 
     if args.seq is None or args.out is None:
@@ -180,7 +125,16 @@ def main():
     print(f"Loaded sequence: N={N}, seq_len={seq_len}")
     print(f"Unpacked {len(seq)} {modulus.bit_length()}-bit integers in {time.time()-t0:.2f}s. Running FLINT Half-GCD...")
     t1 = time.time()
-    p = half_gcd_minpoly(seq, modulus, args.certify_rank)
+    checkpoint = args.seq.with_suffix(args.seq.suffix + ".pade-prefix")
+    if args.certify_rank and checkpoint.exists():
+        try:
+            p = resume(seq, raw, checkpoint, width, modulus)
+            print(f"Verified the full recurrence using {checkpoint}.")
+        except (ArithmeticError, OSError, ValueError) as error:
+            print(f"Could not use {checkpoint} ({error}). Recomputing from all moments.")
+            p = half_gcd_minpoly(seq, modulus, True)
+    else:
+        p = half_gcd_minpoly(seq, modulus, args.certify_rank)
     L = len(p) - 1
     print(f"Half-GCD DONE in {time.time()-t1:.2f}s! Minimal polynomial degree L = {L} / {N}")
 

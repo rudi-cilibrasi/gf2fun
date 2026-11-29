@@ -38,4 +38,16 @@ The scalar stream `cofactor/moments.bin` begins with the little-endian uint32 pa
 
 `phase2_minpoly.py --certify-rank` checks the degree, unit determinant and unit constant required for scalar inversion over $\mathbb Z/C\mathbb Z$. The shifted quartic inverse uses $F=P/P(0)$, $a=1/F\bmod X^{34817}$, and weights from $(1-Fa)/X^{34817}$. Original-field verification precedes `early-quartic.json`. The full inverse must satisfy the chosen 524,800 equations and normalize the anchor to one before the driver writes `logs-C.npz`. `verify` rechecks all split circles and pullbacks independently using NTL integers, then verifies 14 binary-field powers for the six additional cubic or quartic factors, their complete solved blocks and both joint products. Final receipts are `verified-quartic.json` and `verified-period-factors.json` under `cofactor/`.
 
+### Reuse the first half of the scalar stream
+
+Once the writer has committed 524,800 scalar moments, these CPU commands build and independently verify a Padé checkpoint while the GPU collects the remaining moments. The final recurrence solver automatically reads the adjacent checkpoint. It verifies the complete recurrence and recomputes from all the moments if the checkpoint fails.
+
+```sh
+seq="$work/cofactor/moments.bin"
+python scripts/height_two_cofactor/prefix.py "$seq" --dimension 262400 --threads 3
+python scripts/height_two_cofactor/prefix.py "$seq" --dimension 262400 --threads 3 --check
+```
+
+The verified production prefix has SHA-256 `83e3dd11619621705e37a3a5d5a5e8dd9dddc490056492eba83da99182d44b7c` over its moment bytes, excluding the header. The generated `moments.bin.pade-prefix` is 62,976,164 bytes with SHA-256 `c5348891d7933bb1cf2018fb6c35780ab457f89109656aeb15009f0017341eaa`. It certifies two invertible 262,400-by-262,400 Hankel matrices modulo the cofactor. The rank required for the full solve is 524,800. [Proof](../../degree-1229-cofactor-krylov-prefix.tex)
+
 The snapshot's original live job is `gf2-height-two-cofactor.service`, with workspace `.lake/1229-height-two-radon`. To query its committed state, use `scripts/height_two_cofactor/run.sh status .lake/1229-height-two-radon`. Fresh replays use the independent directory above.

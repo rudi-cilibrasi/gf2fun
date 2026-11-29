@@ -1,0 +1,48 @@
+\clearpage
+\section{Half-size Hankel minors for the degree-1229 cofactor}
+\label{sec:1229-cofactor-krylov-prefix}
+Let $C$ be the 943-bit cofactor of $2^{1229}-1$. Use the selected
+$524800$-dimensional, diagonally scaled operator $A$ of the height-two
+model $(6,246)$ and the scalar moments $s_i=u^{\mathsf T} A^i w$
+specified in \path{scripts/height_two_cofactor/README.md}.
+For $m=262400$ both Hankel matrices
+\[
+ H_h=(s_{i+j+h})_{0\le i,j<m},\qquad h=0,1,
+\]
+have unit determinant modulo $C$. In particular $A$ has rank at
+least $262400$ over the residue field of every prime divisor of $C$,
+since $H_1$ factors through $A$.
+
+To verify the claim, put $S=\sum_{j=0}^{2m-1}s_j X^{2m-1-j}$.
+Polynomial Euclidean reduction of $(X^{2m},S)$ gives two denominator
+rows $v,t$. Set $a=vS\bmod X^{2m}$ and $b=tS\bmod X^{2m}$.
+The verifier checks $\deg v<m$, $\deg t=m$, $\deg b<m$, that the
+leading and constant coefficients of $t$ are units, and
+\[
+                      ta-vb=cX^{2m},\qquad c\in(\mathbb Z/C)^\times.
+\]
+Over each residue field this gives $\gcd(t,b)=1$: a common divisor
+would divide $X^{2m}$, and $t(0)$ is a unit.
+If $d$ lies in the kernel of $H_0$, identify its coordinates with the
+coefficients of a polynomial of degree $<m$. Its kernel equations
+say $e=dS\bmod X^{2m}$ has degree $<m$. Now $te-db$ vanishes
+modulo $X^{2m}$ and has degree $<2m$, so $t$ divides $d$ and
+$d=0$. The polynomial $t$ gives the forward recurrence at offsets
+$0,\ldots,m-1$. Thus $H_1$ is $H_0$ times the shift companion
+matrix of $t$, whose determinant is a unit since both ends of $t$
+are units.
+
+The first $524800$ moment residues have SHA-256
+\begin{center}\small\ttfamily
+83e3dd11619621705e37a3a5d5a5e8dd9dddc490056492eba83da99182d44b7c.
+\end{center}
+The digest excludes the eight-byte sequence header.
+The two cached rows use 62,976,164 bytes. They can be regenerated
+from the published operator, then checked by multiplication alone.
+For a longer stream $S'$ of length $2n$, start with the remainders
+$vS'\bmod X^{2n}$ and $tS'\bmod X^{2n}$ and continue the Euclidean
+reduction. The final rows are subject to the same polynomial identities
+at dimension $n$. On the first $16384$ production moments, both
+the direct and resumed computations give byte-identical inverse
+coefficients at dimension $8192$. The full production dimension
+is $524800$.
