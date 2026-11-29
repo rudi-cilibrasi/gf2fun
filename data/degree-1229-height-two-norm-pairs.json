@@ -1,0 +1,60 @@
+{
+  "model": [
+    6,
+    246
+  ],
+  "norm_count": 524800,
+  "targets": {
+    "r": {
+      "taps": [
+        221,
+        442,
+        504
+      ],
+      "row": 238572,
+      "side": 0,
+      "gauss_normal_hex": "0x462ef8a4a8d9454987ed802ed39b21734ebffee587a188cee07f952ed31e100472af01ba5465862b4f5caa2741b69c67cbee1a6c3d5b3275b3a2bdb2d4ee212f3540818fc7cfd16d67153b82f30f64423a761d0cc51fa48f26b95b5ae01420463e16c658de98fa9261080465ea6754f1e6f7655ecb8adf78c045bb492f9dac9203314a9026f8acdf0fa2d2309752cd515f32b522bfc7dec6035"
+    },
+    "lift99": {
+      "taps": [
+        461,
+        1220,
+        1226
+      ],
+      "row": 3759,
+      "side": 1,
+      "gauss_normal_hex": "0x17fc075aa22f5700920d1986c8fc0e372279c83b84917ee31b134eb41283b76c5d03a8ce70dcbf9cbb2351c8bad488fe99b32641bd8b8db3a6ffce5235806e5559f1e7958c6ea72826f8e552e1236d46c8f337ed33fe0b775f419f230340a67caea85c32a78c331a48a9e5b696ccd92f4de174106185fe7f5faf180bad39c7ba85a49dd24ec737cf6505786d8bf56b055125ad7ed06ce8eff711"
+    }
+  },
+  "controls": [
+    [
+      "r",
+      876,
+      8191,
+      173
+    ],
+    [
+      "inverse-r",
+      1228,
+      518501,
+      777
+    ],
+    [
+      "lift99",
+      0,
+      255,
+      0
+    ],
+    [
+      "inverse-lift99",
+      1,
+      123456,
+      1
+    ]
+  ],
+  "sha256": {
+    "labels": "7537a323579798d2f9b777b2d0bae4a8ebb53b8bd2b9ff2a425a3fe51edd9284",
+    "positive": "927cfcb138f204b0e09671d93de82415e9430854ad60bb21a6547255512b4f28",
+    "signed": "ac11d91c448d732fcf480ecbc09e3250978ee7d5814b7ebbe22ca4bbb025fbe8"
+  }
+}

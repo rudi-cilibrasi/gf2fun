@@ -104,6 +104,15 @@ from the translated elliptic fibres. Thus every support outside the
 $1{,}955$ irreducible cases admits at least one same-field equation
 $\beta^3=Z(Z+1)^2$. Its rational parameter is
 $\beta=U/(U^3+1)$, $Z=U^3/(U^3+1)$.
+In a fully split fibre let $z=U_1/U_2$ for two distinct roots.
+The third is $U_1+U_2$, so the product of all three gives
+$U_2^3z(z+1)=1$. The second elementary symmetric function gives
+$r=U_2^2(z^2+z+1)$ and hence
+\[
+    r^3=\frac{(z^2+z+1)^3}{z^2(z+1)^2}.
+\]
+Thus full logarithms of $z,z+1,z^2+z+1$ would determine the full
+logarithm of $r$, since three is invertible modulo $q-1$.
 
 \paragraph{Preserving both weights in higher degrees.}
 Let $P$ denote the displayed degree-$3687$ polynomial and let $m$
@@ -145,3 +154,21 @@ annihilation. The checker is
 \nolinkurl{scripts/check_1229_weighted_cubic_fibres.py}
 with the adjacent C++17 backend. The option
 \texttt{--relative-sieve} recomputes the $2^{36}$-term product.
+
+\paragraph{Comparison with the height-two norm table.}
+For each of the roots with taps $(221,442,504)$ and $(461,1220,1226)$
+there is no identity
+\[
+ r^K=(N_i^K)^{\epsilon 2^a}(N_j^K)^{\eta 2^b},
+ \qquad \epsilon,\eta\in\{-1,1\},\qquad 0\le a,b<1229 ,
+\]
+where $N_i,N_j$ range independently over the $524{,}800$ norms of
+the $(6,246)$ model of Section~\ref{sec:1229-height-two-gauss-bridge}
+and $K$ is the four-prime part of $q-1$. The case
+$(\epsilon,\eta)=(1,-1)$ alone gives
+$524{,}800^2\cdot1229^2$ ordered descriptions per root.
+The search indexed all $644{,}979{,}200$ conjugates of the projected
+norms, used the Frobenius action to fix one endpoint, and tested both
+targets and their inverses. Four planted equalities were recovered.
+The norm construction and full search are reproducible with
+\path{scripts/check_1229_height_two_norm_pairs.py}.
