@@ -1,0 +1,48 @@
+\clearpage
+\section{A shorter reduction of the two factors for taps 3, 9 and 768}
+\label{sec:1229-weight99-q256-halving}
+For the $j=23$ quotient of Section~\ref{sec:1229-weight99-mixed-places},
+two projective lines over $\mathbb F_{256}$ reduce both places to
+relative degree $32$. The resulting equation has $528$ distinct
+factors, compared with $1545$ in Section~\ref{sec:1229-weight99-mixed-halving}.
+Use the same $W$, $w$, $o$ and $\ell$ as in that section. Then
+\[
+   \beta^{2^{32}}=w^{256o+16384(1+\ell)}\prod_U W(U)^{e_U},
+   \qquad
+   \begin{array}{r|r|r}
+   \deg_{\mathbb F_4}U&e_U&\text{number}\\\hline
+   320&1&257\\
+   320&-256&7\\
+   288&-1&257\\
+   288&256&7
+   \end{array}
+\]
+The degree-$320$ and degree-$288$ factors split into degree-$32$
+factors over $\mathbb F_{4^{10}}$ and $\mathbb F_{4^9}$, respectively.
+
+Put $q=256$, $y=x^q$, and $H_i(Y)=h_i(Y^2)$, where
+$x=h_0(x^{512})/h_1(x^{512})$ and $h_1(T)=T^2+T$.
+Consequently $x=H_0(y)/H_1(y)$. For a parent of quaternary degree
+$d\in\{640,576\}$ take the projective source $S$ from the preceding
+section over $K=\mathbb F_{2^d}$. Multiplying $S(x)$ by $H_1(y)$
+gives the value at $y$ of
+\[
+ (aH_0+bH_1)(c^qY+e^q)+(cH_0+eH_1)(a^qY+b^q).
+\]
+In each archived matrix this degree-nine polynomial factors over $K$
+as the prescribed irreducible quadratic and seven distinct linear
+factors. The source has $257$ distinct finite roots over $K$.
+Taking norms gives a source exponent of $1$ and a residual exponent
+of $-256$. As $H_1(Y)=(Y^2+Y)^2$, each rational pole contributes
+$2q(d/2)=256d$ to the exponent of its norm. On taking the ratio of
+the two equations these pole exponents become $256(640-576)=16384$.
+The left sides are the $q$th powers of the two parent norms, proving
+the stated identity.
+
+The two matrices and the signed product digest are in
+\path{data/degree-1229-weight99-q256-halving.json}. Run
+\path{scripts/check_1229_weight99_mixed_halving.py} with the compiled
+backend and \texttt{--q256} to regenerate every factor and verify the
+two parent equations and the combined product in the original field.
+The \texttt{--export} option writes the degrees, quaternary coefficient
+masks and signed exponents. The order of $\beta$ remains open.

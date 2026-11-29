@@ -33,9 +33,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("backend", type=Path)
     parser.add_argument("--export", type=Path)
+    parser.add_argument("--q256", action="store_true", help="use 256-element source lines for both parents")
     args = parser.parse_args()
     backend = args.backend.resolve()
-    data = load("weight99-mixed-halving")
+    data = load("weight99-q256-halving" if args.q256 else "weight99-mixed-halving")
     prior = load("weight99-mixed-places")
     row, = [r for r in prior["equations"] if r["j"] == 23]
     model, = [m for m in load("quaternary-models") if m["id"] == 21149]
@@ -45,12 +46,16 @@ def main():
     g = polynomial(int(load("quaternary-anchor-bridge")["g_in_quaternary_hex"], 16))
     beta = polynomial(int(load("weight99-circle")["beta_hex"], 16)).compose_mod(g, field)
     combined = Counter()
-    for degree, q, side, multiplier in ((640, 1024, "numerator", 1), (576, 512, "denominator", -2)):
+    # Each parent identity describes W(parent)^q. Use their least common
+    # exponent and take the signed ratio before separating the common poles.
+    q_num, q_den = (256, 256) if args.q256 else (1024, 512)
+    for degree, q, side, multiplier in ((640, q_num, "numerator", 1),
+                                         (576, q_den, "denominator", -(q_num//q_den))):
         witness = data[side]
         parent = int(row[side]["large"], 16)
         a, b = coefficient_pair(parent)
         matrix = [int(x, 16) for x in witness["matrix"]]
-        cmd = [backend, "--q1024"] if q == 1024 else [backend]
+        cmd = [backend] if q == 512 else [backend, f"--q{q}"]
         output = subprocess.check_output(cmd, input=line([a,b,*matrix]), text=True)
         counts = Counter()
         signs = Counter()
@@ -60,35 +65,39 @@ def main():
                     max(u.bit_length(), v.bit_length())-1 == degree//2,
                     "wrong sign, orbit length or quaternary child degree")
             signs[sign] += 1
-            counts[u,v] += q//512 if sign == 1 else -q
-        residual_degree = 4 if q == 1024 else 3
+            counts[u,v] += max(q//512, 1) if sign == 1 else -q
+        residual_degree = {256: 7, 512: 3, 1024: 4}[q]
         require(signs == {1:q+1, -1:residual_degree} and len(counts) == q+1+residual_degree,
                 "missing or duplicate large child")
         for pole in ((2,0),(3,0)):
-            counts[pole] += q*degree//2
+            counts[pole] += max(512, q)*degree//2
         require(sha256(signed_rows(counts).encode()).hexdigest() == witness["signed_sha256"],
                 "signed expansion digest mismatch")
         value = absolute_value(parent, omega, field)
         original_field_check(backend, field, omega, value.pow_mod(NORM*q, field), counts)
         for factor, exponent in counts.items():
             combined[factor] += multiplier*exponent
-    require(all(e % 2 == 0 for e in combined.values()), "combined equation is not even")
-    combined = {factor:e//2 for factor,e in combined.items() if e}
+    divisor = 1 if args.q256 else 2
+    require(all(e % divisor == 0 for e in combined.values()), "combined exponents do not divide")
+    combined = {factor:e//divisor for factor,e in combined.items() if e}
     pole_x, pole_x1 = combined.pop((2,0)), combined.pop((3,0))
     require(pole_x == pole_x1 == 16384, "incorrect pole powers")
     logs = prior["small_norm_logs"]
-    offset = (512*int(row["offset"]) + pole_x*int(logs["0x4"]) + pole_x1*int(logs["0x5"])) % GROUP
-    require(offset == int(data["known_log"]) and len(combined) == 1545,
+    q_power = q_num//divisor
+    offset = (q_power*int(row["offset"]) + pole_x*int(logs["0x4"]) + pole_x1*int(logs["0x5"])) % GROUP
+    require(offset == int(data["known_log"]) and len(combined) == (528 if args.q256 else 1545),
             "incorrect known multiplier or terminal count")
-    target = beta.pow_mod(1 << 33, field) * anchor.pow_mod(-offset % GROUP, field) % field
+    root_power = (1 << (row["j"]+1))*q_power
+    target = beta.pow_mod(root_power, field) * anchor.pow_mod(-offset % GROUP, field) % field
     original_field_check(backend, field, omega, target, combined)
     require(sha256(signed_rows(combined).encode()).hexdigest() == data["signed_terminal_sha256"],
             "combined signed digest mismatch")
     if args.export:
         args.export.write_text("".join(line((max(a.bit_length(), b.bit_length())-1, a, b, e))
                                for (a,b),e in sorted(combined.items())))
-    print("Verified both pencil expansions and the original-field signed product for beta^(2^33).")
-    print("The terminal has 1,029 distinct degree-320 labels and 516 distinct degree-288 labels.")
+    print(f"Verified both pencil expansions and the original-field product for beta^(2^{root_power.bit_length()-1}).")
+    degrees = Counter(max(a.bit_length(),b.bit_length())-1 for a,b in combined)
+    print(f"The terminal has {degrees[320]:,} distinct degree-320 labels and {degrees[288]:,} distinct degree-288 labels.")
 
 
 if __name__ == "__main__":
