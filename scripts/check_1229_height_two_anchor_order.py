@@ -15,6 +15,7 @@ import gzip
 import hashlib
 import json
 import subprocess
+from itertools import combinations
 from math import gcd
 from pathlib import Path
 
@@ -61,6 +62,31 @@ def complementary_polynomial(model, coefficients):
     return sum(bits(c) << (10 * i) for i, c in enumerate(quotient))
 
 
+def quartic_quotient_set(field, anchor, quartic, exponent):
+    """Check all relative signed Frobenius orbits for the fifteen generators."""
+    powers = (1, 5, 7, 15, 19, 21, 31, 33, 45, 89, 93, 95, 117, 217)
+    tags = [pow(k, 2 * N, GROUP) for k in powers]
+    require(all(gcd(tag, GROUP) == 1 for tag in tags), "nonprimitive anchor power")
+    require(all(gcd(a - b, GROUP) == 1 for a, b in combinations(tags, 2)),
+            "anchor powers share a signed orbit at an order prime")
+    quartic_tag = pow(exponent, 2 * N, COFACTOR)
+    require(all(gcd(tag - quartic_tag, COFACTOR) == 1 for tag in tags),
+            "cofactor collision with the quartic")
+    for prime in PRIMES:
+        w = anchor.pow_mod(GROUP // prime, field)
+        v = quartic.pow_mod(GROUP // prime, field)
+        seeds = [w.pow_mod(k, field) for k in powers]
+        forbidden = seeds + [seed.xgcd(field)[1] % field for seed in seeds]
+        conjugate = v
+        for _ in range(N):
+            require(conjugate not in forbidden, "known-prime collision with the quartic")
+            conjugate = conjugate * conjugate % field
+        require(conjugate == v and v != 1, "incorrect projected quartic orbit")
+    size = 1 + (1 + len(powers)) * 2 * N
+    require(size == min(PRIMES) == 36871, "incorrect size")
+    print(f"The maximum primitive-quotient set containing the quartic has {size:,} elements.")
+
+
 def signed_orbits(field, root, anchor, quartic, bridge, exponent=None):
     alpha = 10 << 643
     elements = [anchor, quartic, root.pow_mod(alpha, field) * quartic.xgcd(field)[1] % field]
@@ -75,6 +101,12 @@ def signed_orbits(field, root, anchor, quartic, bridge, exponent=None):
             require(conjugate not in forbidden, "failed signed prime-index test")
             conjugate = conjugate * conjugate % field
         require(conjugate == initial, "incomplete Frobenius orbit")
+        projected_quartic = values[1]
+        forbidden_anchor = (values[0], values[0].xgcd(field)[1] % field)
+        for _ in range(N):
+            require(projected_quartic not in forbidden_anchor, "anchor-quartic prime-index test")
+            projected_quartic = projected_quartic * projected_quartic % field
+        require(projected_quartic == values[1], "incomplete quartic orbit")
 
     p = PRIMES[2]
     root_records = json.loads((DATA / "degree-1229-three-prime-logarithms.json").read_text())
@@ -89,6 +121,9 @@ def signed_orbits(field, root, anchor, quartic, bridge, exponent=None):
               for z in logs for j in range(N) for sign in (-1, 1)}
     require(0 not in labels and len(labels) == 6 * N, "projected orbits collide")
     print(f"All {6 * N} signed Frobenius orbits pass all four known primes and are distinct.")
+    labels.update(pow(wlog + sign * vlog * pow(2, j, p), N, p)
+                  for j in range(N) for sign in (-1, 1))
+    require(0 not in labels and len(labels) == 8 * N, "anchor-quartic orbits collide")
 
     signed = {(sign << j) % COFACTOR for sign in (-1, 1) for j in range(N)}
     exceptions = {1 << 644, 1 << 646}
@@ -104,6 +139,10 @@ def signed_orbits(field, root, anchor, quartic, bridge, exponent=None):
             residue = residue * (pow(alpha - t, 2 * N, COFACTOR) - power) % COFACTOR
         require(gcd(residue, COFACTOR) == 1, "the anchor shares an exceptional shift")
         print("Both cross-family cofactor gcds equal one.")
+        require(all(gcd(1 + t * exponent, COFACTOR) == 1 for t in signed),
+                "nonprimitive anchor-quartic product")
+        print(f"All {2 * N} signed anchor-quartic products have exact group index one.")
+        quartic_quotient_set(field, anchor, quartic, exponent)
 
 
 def check(backend, quartic_receipt=None, show_powers=False):

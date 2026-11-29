@@ -1,0 +1,38 @@
+\subsection{Minimum polynomial weights in the four signed families}
+\label{sec:1229-height-two-signed-weights}
+For $A,B$ as in the table, take the binary minimal polynomial of
+$A B^{\varepsilon 2^j}$, $\varepsilon=\pm1$, $0\le j<1229$.
+All $9832$ polynomials obtained this way are distinct and have degree
+$1229$. The minimum in each row occurs just once.
+\[
+\begin{array}{c|c|r|r|r|r}
+A&B&\text{minimum weight}&\varepsilon&j&\text{maximum weight}\\\hline
+W_0&r&553&-1&199&675\\
+V  &r&557& 1&1084&673\\
+Y  &r&551&-1&597&675\\
+W_0&V&543&-1&677&683
+\end{array}
+\]
+The weight-$543$ polynomial of $W_0/V^{2^{677}}$ is primitive.
+Its four known prime-index powers are nonidentity, and
+$\gcd(1-2^{677}e,C)=1$ for the cofactor logarithm of $V$ to $W_0$.
+The weight-$551$ minimum for products with the sparse root has
+undetermined order. Fifteen such polynomials have weight at most $563$,
+and none lies in the two exceptional inverse pairs of
+Section~\ref{sec:1229-height-two-anchor-order}. Each prime dividing
+$C$ therefore spoils at most one of these fifteen. At least two are
+primitive.
+
+The first $7374$ weights have mean $615.8478$ and population variance
+$307.9918$. For comparison, a uniformly chosen monic, constant-one,
+odd-weight binary polynomial of degree $1229$ has mean $616$ and
+variance $307$. Each of its $1228$ interior bits is fair, and every
+pair is independent under the odd-parity constraint. This comparison
+uses no independence assumption about the measured orbits.
+
+\begin{sloppypar}
+\path{scripts/check_1229_height_two_signed_weights.py} and its NTL
+backend recompute the full minimal polynomials, check substitution
+at each input, and compare all their coefficient masks. The option
+\texttt{--show-minima} prints the four minimizing polynomials.
+\end{sloppypar}
