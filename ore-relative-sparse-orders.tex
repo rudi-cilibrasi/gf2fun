@@ -1,0 +1,163 @@
+\section{Large components of sparse Ore root orders outside proper subfields}
+\label{sec:ore-relative-sparse-orders}
+Let $P\in\mathbb F_2[Y]$ be primitive of degree $s$. Its Ore lift
+$O_P(X)=X^{-1}\sum_{P_i=1}X^{2^i}$ is irreducible of degree
+$n=2^s-1$ and has the same weight as $P$. Let $r$ be a root.
+The following bound applies to individual powers of $r$, including
+the image of $r$ modulo every proper multiplicative subfield.
+
+\begin{theorem}\label{thm:ore-relative-sparse-orders}
+Let $D=\sum_{j=1}^t\epsilon_j 2^{m_j}$, where $\epsilon_j=\pm1$ and
+the nonnegative $m_j$ are distinct modulo $n$. Put
+\[
+ c=\lceil s/t\rceil-\lceil\log_2t\rceil,\qquad
+ M=2^{\lfloor c/2\rfloor}.
+\]
+If $c\ge2$, then $\operatorname{ord}(r^D)\ge\binom{2M-1}{M}$.
+In particular for each fixed $t$ this is
+$2^{\Omega_t(n^{1/(2t)})}$. Taking $D=2^m-1$ bounds the order
+of $r$ modulo $\mathbb F_{2^m}^\times$ for every proper divisor $m$ of $n$.
+\end{theorem}
+\begin{proof}
+For a binary polynomial $a$ write $L_a(X)=\sum_i a_iX^{2^i}$.
+These additive polynomials commute, with $L_a\circ L_b=L_{ab}$.
+In $E=\mathbb F_2[Y]/P$ let $\theta=Y\bmod P$. The map
+$\ell:E\to\mathbb F_{2^n}$ defined by $\ell(a(\theta))=L_a(r)$ is
+well defined since $L_P(r)=0$. It intertwines multiplication by
+$\theta$ with squaring and is injective since its kernel is an ideal
+and $\ell(1)=r$. Hence its nonzero values are the conjugates of $r$.
+
+Put $b=s-\lceil s/t\rceil$. Some $v\in E^\times$ makes every
+$v\theta^{m_j}$ representable by $h_j$ of degree at most $b$.
+Indeed each of the $t$ multipliers imposes $s-b-1$ homogeneous
+binary linear conditions, with $t(s-b-1)<s$. The nonzero $h_j$
+are distinct. Write $h_j=Y^{e_j}h_j^*$ with $h_j^*(0)=1$.
+
+Use the monoid ring $\mathbb Z[\mathcal U]$, where $\mathcal U$
+is the multiplicative monoid of monic binary polynomials with constant
+one. This ring is a polynomial ring on the irreducibles other than
+$Y$, hence an integral domain. Its additive group maps injectively
+to rational functions modulo constants by $[a]\mapsto L_a(X)$,
+using multiplication on the target. Indeed $L_1=X$ and
+$L_a=X O_a$, and $X$ and the $O_a$ for $a\ne1$ are
+multiplicatively independent by Theorem~\ref{thm:ore-mixed-order}.
+For products of these functions, signed multiplication after
+substitution of the $L_{h_j}$ acts on exponent vectors by multiplication
+in the ring by
+\[
+                    \sum_{j=1}^t\epsilon_j 2^{e_j}[h_j^*].
+\]
+This is nonzero. For each $h_j^*$ occurring, the corresponding
+exponents $e_j$ are distinct and the largest power of two exceeds
+the sum of the smaller ones. Consequently distinct products retain
+distinct images as rational functions.
+
+There are $M$ monic $a$ with $a(0)=1$ and $\deg a\le\log_2 M$.
+Take products $U$ of at most $M-1$ of the $L_a$, allowing
+repetition. There are $\binom{2M-1}{M}$ such products.
+Their ordinary degrees are at most $M(M-1)$. For each $U$, form the
+signed product $\prod_j U(L_{h_j}(X))^{\epsilon_j}$.
+When comparing two such products, cross multiplication uses
+polynomials of degree at most
+$t2^b M(M-1)<2^s-1$. Their distinctness therefore survives
+evaluation at $r$. Every factor in every denominator is nonzero
+there, since $P\nmid ah_j$ for the indices used.
+Finally $L_{h_j}(r)=\ell(v)^{2^{m_j}}$, so the signed product
+evaluates to $U(\ell(v))^D$. The element $U(\ell(v))$ is a power
+of $r$, proving the bound.
+\end{proof}
+
+\begin{theorem}\label{thm:ore-relative-rank-orders}
+For each fixed $t$, under the same signed-exponent hypotheses,
+\[
+             \operatorname{ord}(r^D)\ge 2^{\Omega_t(n^{1/(t+1)})}.
+\]
+More precisely, choose $0\le b<s$ and let $K_0=t(b+1)-(t-1)s$ and
+$w=\max(\#\{j:\epsilon_j=1\},\#\{j:\epsilon_j=-1\})$. If $K_0\ge1$,
+then $\log_2\operatorname{ord}(r^D)$ is at least
+\[
+ \min\left(\left\lfloor\frac{2^{K_0-1}}{t}\right\rfloor,
+           \left\lfloor\frac{n-1}{w2^b}\right\rfloor\right).
+\]
+\end{theorem}
+\begin{proof}
+Let $V$ consist of all $v\in E$ such that $v\theta^{m_j}$ has representative
+$h_j(v)$ of degree at most $b$ for every $j$. As above
+$K=\dim V\ge K_0$. At a fixed $j$, consider the least coefficient
+position attained by a nonzero $h_j(v)$ in this $K$-dimensional
+image. Exactly $2^{K-1}$ vectors have a one there. They yield
+distinct cores $h_j^*(v)$, since that position is fixed.
+
+For each nonzero $v$ use the row
+$\sum_j\epsilon_j2^{e_j(v)}[h_j^*(v)]$ from the preceding proof.
+Every core appearing in a row gives a nonzero entry there by
+distinctness of the powers of two contributing at that core.
+Thus at least $2^{K-1}$ columns occur. Any basis of the row space
+must meet every such column, and each row meets at most $t$ columns,
+so the rank is at least $2^{K-1}/t$. Choose $H$ independent rows, with $H$ the minimum
+in the statement. Their $2^H$ subset products are distinct rational
+functions. On comparing any two subsets, cancel common rows.
+Each remaining row contributes degree at most $w2^b$ on either side
+of the cross multiplication. Thus $Hw2^b\le n-1$ makes all subset
+products distinct also at $r$; as before they are powers of $r^D$.
+Taking $b=\lfloor ts/(t+1)\rfloor$ gives the asymptotic bound.
+\end{proof}
+
+For distinct primes $p_1,\ldots,p_k\mid n$, the exponent
+$D=\prod_i(2^{n/p_i}-1)$ has $t=2^k$ signed terms with distinct
+indices modulo $n$, since reduction modulo the full $p_i$-power
+in $n$ detects inclusion of $n/p_i$. Theorem~\ref{thm:ore-primitive-component}
+already proves $r^D\ne1$ in its stated range. The new bound gives
+$\operatorname{ord}(r^D)\ge2^{\Omega_k(n^{1/(2^k+1)})}$ for fixed $k$.
+If these are all the prime divisors of $n$, the part of
+$\operatorname{ord}(r)$ supported on primes $\ell$ with
+$\operatorname{ord}_\ell(2)=n$ is at least
+$\operatorname{ord}(r^D)/\operatorname{rad}(n)$.
+In fact for every other $\ell\mid\operatorname{ord}(r)$, some
+$n/p_i$ is a multiple of $\operatorname{ord}_\ell(2)$. The valuation
+of $2^n-1$ at $\ell$ then exceeds that of $2^{n/p_i}-1$ by
+$v_\ell(p_i)$. Thus the remaining prime powers together divide
+$\operatorname{rad}(n)$. When $\gcd(s,n)=1$, this correction is one
+since any prime common to $n$ and $2^n-1$ would give a nontrivial
+order of two dividing both $s$ and $n$.
+
+\paragraph{Three irreducible pentanomials.}
+Take the three primitive seeds in Sections~\ref{sec:prime-cofactor-five-term-orders}
+and~\ref{sec:degree-173867}, and apply the Ore lift to their
+displayed taps. Thus the positive interior exponents in the new
+polynomial are $2^a-1$ for those same three taps $a$.
+Here $n=pP$ with $p$ and $P$ distinct primes and $s\nmid n$.
+Apply the two-term bound with $m=P$. Removing the factors of
+$2^p-1$ costs less than $p$ bits, and removes all remaining
+prime divisors of binary multiplicative degree below $n$.
+Indeed $\gcd(n,2^n-1)=1$, so the valuations of old primes do
+not increase in passing from the corresponding subfield.
+In these three actual pentanomial root orders the product of the
+prime powers of exact binary multiplicative degree $n$ exceeds
+$2^{2^a}$ with the following $a$:
+\[
+\begin{array}{r|r|r}
+ s &p&a\\\hline
+ 136883&536581361&45628\\
+ 173867&52536637502689&57956\\
+ 221509&292391881&73837
+\end{array}
+\]
+Write $s=3q+e$ with $e=1$ or $2$, choose $b=s-q$, and put
+$J=2^{q-1}-8$. The rank bound for the two opposite signs gives
+at least $2^{q+e}\ge4J$ independent rows.
+Choose $J$ of $4J$ rows, assigning exponent $+1$ to half and $-1$
+to half. Two disjoint choices can use $2J$ rows on either side after
+cross multiplication, and $2J2^b<n$. The resulting
+$\binom{4J}{J}\binom{J}{J/2}$ distinct elements have logarithmic
+count greater than $21J/5-5\log_2(J+1)$: split $4J$ into four blocks,
+choose $J/4$ per block, and use
+$\binom{J}{aJ}\ge (a^{-a}(1-a)^{-(1-a)})^J/(J+1)$ for
+$a=1/4,1/2$. This follows from the modal term of the binomial
+distribution and $(4(4/3)^3)^5>2^{16}$. In each row
+$21J-25q>5(2^{q+1}+p)$.
+The conclusion concerns the product
+of the full-degree prime powers. It does not identify any such prime
+or certify the complete order of the lifted root.
+\path{scripts/check_ore_relative_sparse_orders.py} checks the constants
+and exercises the signed products by direct field arithmetic.
