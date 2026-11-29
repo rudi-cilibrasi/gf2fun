@@ -170,9 +170,72 @@ def unit_completions(length):
     return [min(comb(length,k),v//width) for k,v in enumerate(upper)]
 
 
-def weight_bound(translated):
+def functional_weight_counts(length, degree):
+    """Upper cumulative counts of nonzero functionals with min(weight,length-weight) <= t."""
+    blocks = length // degree
+    population = (1 << degree)-1
+    binomial_prefix = [sum(comb(degree,j) for j in range(u+1)) for u in range(degree+1)]
+    counts = []
+    previous = 0
+    for t in range(length//2+1):
+        bound = population
+        if t < length//(degree+1):
+            bound = 0
+        else:
+            for u in range(t//blocks,degree+1):
+                required = blocks-t//(u+1)
+                # Each block is bijective on the e-bit functionals. The all-zero
+                # vector is excluded from the low tail and absent from the high tail.
+                count = blocks*(2*binomial_prefix[u]-1)//required
+                bound = min(bound,count)
+        require(bound >= previous, "nonmonotone weight distribution")
+        counts.append(bound-previous)
+        previous = bound
+    require(previous==population, "incomplete weight distribution")
+    return counts
+
+
+def bonferroni_completions(length):
+    """Cap each weight shell using all binary irreducibles of degrees 2 through 15."""
+    root_degree, order = 15, 6
+    irreducibles = {}
+    for d in range(1,root_degree+1):
+        irreducibles[d] = ((1 << d)-sum(e*c for e,c in irreducibles.items() if d%e==0))//d
+    histogram = {(0,0):1}
+    for d in range(2,root_degree+1):
+        expanded = Counter()
+        for (number,degree),count in histogram.items():
+            for j in range(min(order-number,irreducibles[d])+1):
+                expanded[number+j,degree+j*d] += count*comb(irreducibles[d],j)
+        histogram = expanded
+    scale = 1 << (order*root_degree)
+    mean = sum((-1)**j*count*(scale >> e) for (j,e),count in histogram.items())
+    # Count the possible nonprincipal additive characters by their modulus
+    # degree. The sign of their actual coset phase can be discarded.
+    multiplicities = Counter()
+    for (j,e),count in histogram.items():
+        if j:
+            multiplicities[e] += count*(scale >> e)
+    mass = Counter()
+    for e,mult in multiplicities.items():
+        for t,count in enumerate(functional_weight_counts(length,e)):
+            mass[t] += mult*count
+    envelope = [list(map(abs,krawtchouk(length,b,length))) for b in range(length//2+1)]
+    for b in range(len(envelope)-2,-1,-1):
+        envelope[b] = [max(x,y) for x,y in zip(envelope[b],envelope[b+1])]
+    upper = unit_completions(length)
+    for k,original in enumerate(upper):
+        cap = mean*comb(length,k)+sum(v*envelope[b][k] for b,v in mass.items())
+        upper[k] = min(original,cap//scale)
+    return upper
+
+
+def weight_bound(translated, tighter=False):
     cert = json.loads((DATA/'degree-1229-primitive-cubic-weight.json').read_text())
     n,d,w = 1229,cert['fixed'],cert['uniform_weight'] if translated else cert['weight']
+    if tighter:
+        w = cert['sieved_uniform_weight'] if translated else cert['sieved_weight']
+    cap = bonferroni_completions if tighter else unit_completions
     f = cert['coefficients']
     q = 1<<n
     m = n-1-2*d
@@ -182,11 +245,11 @@ def weight_bound(translated):
     error = Fraction(68*(12*d+13)*(isqrt(q)+1)*S*S,q*mean)
     if translated:
         low = [0]
-        completions = unit_completions(m)
+        completions = cap(m)
     else:
         low = [a+b+c for a in (0,1) for b in (0,1) for c in (0,1) if (a^(a*b)^c)==1]
         require(sorted(low)==[1,1,2,3], "incorrect inverse cube-trace condition")
-        completions = unit_completions(m-3)
+        completions = cap(m-3)
     heavy = 0
     for i in range(d+1):
         A = sum(a*k for a,k in zip(f,krawtchouk(d,i,len(f)-1)))
@@ -196,7 +259,7 @@ def weight_bound(translated):
     charge = Fraction(3*n*heavy, q*mean)
     success = exact_densities() - error - charge
     number = q*mean*success/(3*n*S*S)
-    required_bits = 620 if translated else 621
+    required_bits = ((621 if translated else 622) if tighter else (620 if translated else 621))
     require(number>1<<required_bits, "finite lower bound failed")
     print(f"Weight {w}, {d} specified leading coefficients. Normalized field error {float(error):.6f}, "
           f"heavy charge {float(charge):.6f}, verified count > 2^{(number.numerator//number.denominator).bit_length()-1}.")
@@ -210,3 +273,5 @@ if __name__ == '__main__':
     print("Both degree-1229 density intervals verified.", float(exact_densities()))
     weight_bound(False)
     weight_bound(True)
+    weight_bound(False, tighter=True)
+    weight_bound(True, tighter=True)

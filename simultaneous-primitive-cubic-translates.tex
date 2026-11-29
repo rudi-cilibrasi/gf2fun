@@ -1,0 +1,156 @@
+\clearpage
+\section{Simultaneously primitive cubics at prescribed additive offsets}
+\label{sec:simultaneous-primitive-cubic-translates}
+Let $q=2^n$, $n$ odd, $H=\mathbb F_q$, $M=q-1$ and $N=q^2+q+1$.
+For distinct $c_1,\ldots,c_s\in H$, let $B_s$ count the $b\in H$ for
+which all $s$ cubics
+\[
+                 X^3+X+(b+c_i)^3
+\]
+are primitive over $H$. Every $b+c_i$ counted here generates $H^*$ by
+the norm, and adding one to any of the cubic roots preserves its order
+by Section~\ref{sec:primitive-cubic-trace-lines}.
+
+\begin{theorem}
+At $n=1229$, every set of $169$ prescribed offsets admits more than
+$2^{917}$ distinct $b$ with this property. For $168$ offsets the
+count exceeds $2^{924}$. In particular a translate of
+every prescribed seven-dimensional binary subspace consists entirely
+of primitive coefficients $b+c$ giving primitive cubics.
+For fixed $s$ in all odd degrees, uniformly in the distinct offsets,
+\[
+ \left|\frac{B_s}{q}-\left(\frac{\theta(MN)}3\right)^s\right|
+ \le \left(\frac{\theta(MN)}3\right)^s
+         (3s+3)6^s\,2^{s\omega(MN)}q^{-1/2},
+ \qquad \theta(t)=\varphi(t)/t.
+\]
+The relative error is $q^{-1/2+o(1)}$ for fixed $s$.
+\end{theorem}
+
+\begin{proof}
+On the elliptic curve $E:k^3=F(u)$ of
+Section~\ref{sec:primitive-cubic-trace-lines}, use $w=k^2/h(u)$ as
+the map to the projective line. Its six simple poles give degree six.
+Over the algebraic closure the map is Galois with group $S_3$.
+Indeed, with $y_i=ue^{q^i}+f^{q^i}$ for $0\le i<3$, the three
+functions $z_i=y_i^2/h(u)$ are the roots of $Z^3+Z+w^3$.
+The ratio $z_0/z_1$ gives $u^2$ by an invertible fractional linear
+transformation, since $e/f$ has degree three. The extension is
+separable because $dw=k^2 h'(u)\,du/h(u)^2$ is nonzero.
+The splitting field therefore contains $u$, and then $k$ because
+$k^2=wh(u)$. It is the whole degree-six function field.
+Each of the three points above $w=0$ has ramification index two and
+different exponent four, so the cover is wildly ramified there. In fact $k$ is a local parameter there,
+$F$ has a simple root, $du$ has order two, and $dw$ has order four.
+These contributions exhaust the different by Riemann--Hurwitz.
+
+Form the smooth projective normalization $C$ of the product of the
+$s$ covers with $w_i=v+c_i^2$. The only branch value of each cover
+is its own $c_i^2$. Inductively the previous compositum and the next
+Galois extension have intersection unramified everywhere over the
+geometric projective line. That line has no nontrivial unramified
+connected cover, so $C$ is geometrically connected of degree $D=6^s$.
+Above each branch value the other factors are unramified, giving $D/2$
+points with different exponent four. Consequently
+$2g(C)-2=(2s-2)D$. Remove these points and the $D$ points at infinity
+to obtain $C^\circ$.
+
+On each factor use the characters $\xi_i$ of $T=\mathbb F_{q^3}^*/H^*$
+on the trace-zero line of the $i$th cover, and the characters $\chi_i$ of $H^*$ on $w_i$.
+A nonprincipal $\xi_i$ gives a tame Kummer character at each of
+the three geometric roots of $F$ on the $u$-line: the cubic residue
+character has conjugate local characters there, all of the same order.
+Pullback to $E$ raises them to the third power, preserving their
+order since $3\nmid N$. At each of these points $w_i$ has order two,
+preserving the order of the local character from $\chi_i$.
+These two orders are coprime. All characters from other factors are
+unramified there, and passing from the $i$th factor to $C$ is
+unramified there. Thus the product character is geometrically
+nonprincipal whenever any one of its components is nonprincipal.
+
+All ramification of these rank-one characters is tame and is among
+the removed points. For a nonprincipal product the trace formula
+bounds the absolute sum on $C^\circ(H)$ by
+$(2g-2+(1+s/2)D)\sqrt q$. For the principal product the
+Hasse--Weil bound gives error at most $2g\sqrt q+(1+s/2)D$
+from $q$. For $s\ge1$ both errors are at most $L_s\sqrt q$, where $L_s=(5s/2+2)D$
+(the principal estimate also allows the constant one).
+For a successful $v=b^2$, each factor has exactly three rational
+points representing the three normalized conjugate roots. Conversely
+each rational point of the open product gives one such tuple of
+irreducible cubics; generation of its $2s$ components is equivalent
+to primitivity at every site. The primitive-character indicator per
+site has mean $\theta(MN)$ and Fourier mass
+$\theta(MN)2^{\omega(MN)}$. Multiplication and division by $3^s$
+give the stated uniform estimate. Finally $\omega(MN)=o(n)$.
+
+For the finite assertions write $a=6/7$. The indicator of generation
+at the relative prime seven has mean $a$ and Fourier mass $2a$.
+All other primes together have reciprocal sum $\delta<0.000050$ and
+number at most $66$, by Section~\ref{sec:primitive-cubic-trace-lines}.
+For each of these other failures, majorize its contribution by testing
+it together with generation at seven on just $s-l$ sites. The resulting
+mean is $a^{s-l}/p$ and its Fourier mass at most $(2a)^{s-l}$,
+since the two prime orders are coprime.
+
+For $s=168$ keep the full seven test at every site. For $s=169$
+keep it at all but nine sites, where instead use the cubic Bonferroni
+lower bound $1-\sum I_i+\sum_{i<j}I_iI_j-\sum_{i<j<k}I_iI_jI_k$
+in the seventh-power failures $I_i$. Its Fourier coefficients depend
+only on the number $j$ of nonprincipal components. For $h$ relaxed
+sites and truncation order $d$, they are
+\[
+ b_j=\sum_{t=j}^d(-1)^t\binom{h-j}{t-j}7^{-t},\qquad
+ W=\sum_{j=0}^d\binom hj6^j|b_j|.
+\]
+Use $(h,d,l)=(0,0,19)$ or $(9,3,22)$, respectively. The seven-test
+minorant has mean $a^{s-h}b_0$ and Fourier mass $(2a)^{s-h}W$.
+Subtracting the other failure majorants gives
+\[
+ \frac{3^sB_s}{q a^s}\ge
+ \frac{b_0}{a^h}-s\delta a^{-l}-
+ \frac{L_s 2^s}{\sqrt q}
+ \left(\frac{W}{(2a)^h}+66s(2a)^{-l}\right).
+\]
+The exact comparisons and small-field controls are in
+\path{scripts/check_simultaneous_primitive_cubics.py}.
+A smaller offset set can be enlarged to $169$ distinct elements.
+\end{proof}
+
+\paragraph{Prescribing binary coefficients in the same tuple.}
+Suppose one offset is zero. For $n=1229$ and two distinct offsets,
+every choice of the first $592$ interior coefficients at the leading
+end occurs in more than $2^{621}$ distinct primitive binary minimal
+polynomials of successful $b$. With $128$ distinct offsets, every choice
+of the first $146$ coefficients occurs in more than $2^{838}$ such
+polynomials. For every fixed $s$ and all sufficiently large odd $n$,
+more than $2^{0.5438n}$ distinct primitive binary polynomials within
+$0.219245n$ coefficient changes of any given monic constant-one
+template have a root $b$ successful at all the prescribed offsets.
+
+Indeed $v=b^2$ has the same binary coefficient word as $b$. On $C$,
+$v$ has $D=6^s$ simple poles since the product cover is unramified at
+infinity. A nonprincipal character of its first $d$ coefficient bits
+contributes a sheaf with positive Swan conductor at every pole, at
+most $d$ per pole, as in Section~\ref{sec:primitive-cubic-trace-lines}.
+It stays nonprincipal after tensoring with any of the tame characters.
+Hence the trace bound, uniformly for all the nonprincipal mixed
+characters, is $(d+5s/2+2)D\sqrt q$. A specified prefix has mean
+$2^{-d}$ and Fourier mass one. In the preceding sieve with $h=0$
+one can therefore replace $L_s$ by $2^d(d+5s/2+2)D$ and divide the
+resulting count by $2^d$. The verifier uses $(s,d,l)=(2,592,2)$
+and $(128,146,20)$ and divides by $1229$ to count distinct polynomials.
+
+For the asymptotic statement use the squared Walsh weight of
+Theorem~\ref{thm:weight-entropy-rate} as in
+Section~\ref{sec:primitive-cubic-trace-lines}, with
+$s\omega(MN)$ in place of $\omega(MN)$ in the choice of $d$.
+Take the spectral cutoff and shell widths to be
+$\lceil4\sqrt{(s+2)n\log n}\rceil$, so the truncation and binomial-tail
+errors are $o(n^{-s-1})$.
+For fixed $s$, the new trace bound at depth $2d$ is $O_s(n\sqrt q)$,
+and the primitive-character factor has Fourier mass at most
+$2^{s\omega(MN)}$. Its mean $\theta(MN)^s\ge(3n+1)^{-s}$ is polynomially
+bounded below. Each polynomial represents at most $3^s n$ rational
+tuples. These polynomial factors leave the entropy and binomial-tail
+exponents unchanged, while $s\omega(MN)=o(n)$.

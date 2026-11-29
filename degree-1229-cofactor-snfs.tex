@@ -1,0 +1,53 @@
+\clearpage
+\section{A bounded special number field sieve pilot on the degree-1229 cofactor}
+\label{sec:1229-cofactor-snfs}
+The remaining cofactor $C=(2^{1229}-1)/K$ has $943$ bits and $284$
+decimal digits. A special number field sieve pilot produced $235$ distinct
+relations in three polynomial families. In every family, every row has a
+large prime of odd valuation unique to that row on its side. Consequently
+no nonempty subset of the collected rows gives squares on both sides.
+
+For $4\le d\le8$, put $t=\lceil1229/d\rceil$, $k=dt-1229$ and
+$m=2^t$. The polynomials $X-m$ and $X^d-2^k$ have common root $m$
+modulo $C$, since $m^d-2^k=2^k(2^{1229}-1)$. The binomial is
+irreducible over $\mathbb Q$: every root has $2$-adic valuation $k/d$ in
+lowest terms, so the constant coefficient of any monic rational factor
+of degree $e$ has valuation $ek/d\in\mathbb Z$ and $d\mid e$.
+The alternative binomial $2^{d-k}X^d-1$ has common root $m/2$.
+Changing $X$ to $2X$ in the first binomial gives $2^k$ times the
+second one. Thus a floor-coordinate pair $(a,b)$ is the ceiling pair
+$(2a,b)/\gcd(2,b)$, and only factors of $2$ change in the norms.
+
+The main pilot used the first $96$ rational special primes above $2^{24}$,
+ending at $16778929$. The two factor bases had bound $2{,}000{,}000$.
+The large-prime bounds were $38$ and $40$ bits and the cofactor limits
+were $110$ and $120$ bits. An initial eight-prime run on all five ceiling
+models used bound $300{,}000$ and $35$-bit large primes on both sides,
+and produced zero relations.
+\[
+\begin{array}{c|r|r|r|r|r}
+ d & k & \text{ceiling rows}&\text{floor rows}&\text{distinct rows}&
+ \text{ceiling sieve seconds}\\\hline
+4&3&0&\text{---}&0&6.20\\
+5&1&0&\text{---}&0&6.16\\
+6&1&9&\text{---}&9&12.30\\
+7&3&62&61&78&117.36\\
+8&3&124&124&148&197.96
+\end{array}
+\]
+The degree-eight model yielded the most rows in this prime interval.
+For example, its ceiling point $(1559431,641126)$ has largest prime
+factor $1214635379$ across its two norms. The floor pilot at degree eight
+resumed on the last $16$ special primes after a $200$-second timeout;
+the combined record covers the same $96$ primes, with duplicate rows
+removed. No factor of $C$ was obtained.
+
+The receipt \path{data/degree-1229-cofactor-snfs.json.gz} contains the
+complete prime lists for every row. The verifier
+\path{scripts/check_1229_cofactor_snfs.py} proves primality of all listed
+factors, multiplies them to $|a-mb|$ and $|a^d-2^k b^d|$, and checks the
+singletons above the factor-base bound. Run it with \texttt{--export DIR}
+to write the five ceiling polynomials and their separate CADO relation
+files. Adding \texttt{--makefb EXE} and \texttt{--las EXE} replays the
+bounded sieves with the recorded parameters. The runs used
+\href{https://github.com/cado-nfs/cado-nfs/commit/692ecb7e62f0f3bdab88ee44cc60b8ded0ea1a1b}{CADO-NFS revision \texttt{692ecb7}}.

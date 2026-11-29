@@ -195,7 +195,6 @@ int main(int argc,char** argv) {
         #pragma omp parallel for schedule(dynamic)
         for (size_t i=0;i<choices.size();++i) verify_normalized(choices[i],q,relative,L,primes);
         std::cout<<choices.size()<<'\n';
-        std::cout<<choices.size()<<'\n';
     } else if (mode=="lifts") {
         std::vector<Lift> result(rows.size());
         #pragma omp parallel for schedule(dynamic)

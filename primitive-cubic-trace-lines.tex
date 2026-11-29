@@ -103,6 +103,11 @@ root $a$ for which $X^3+aX+\beta^3$ attains the order
 $N\operatorname{ord}(\beta)$. Here the $500$ zero coefficients may
 be taken at the constant end.
 
+A finite sieve sharpens the normalized bound to weight $315$ with more
+than $2^{622}$ distinct primitive binary polynomials, and the
+prescribed-$\beta$ bound to weight $317$ with more than $2^{621}$.
+The same $500$ zero coefficients apply.
+
 For all sufficiently large odd $n$ the corresponding weight bound
 in both statements is $0.219245n$ with more than $2^{0.5438n}$
 binary polynomials. More generally one can use the same bound on
@@ -197,4 +202,41 @@ $0.631953$ and $0.68072$, respectively. Dividing the remaining
 positive mass by $3n S^2$ gives the stated counts. The exact arithmetic
 and the small-field enumerations are in
 \path{scripts/check_primitive_cubic_lines.py}.
+
+For the sharper weights, use the even Bonferroni upper bound of order
+six for avoidance of all monic binary irreducibles of degrees $2$
+through $15$. For a product $D$ of $j$ different such factors put
+$e=\deg D$. In the free block of $l=225$ or $228$ consecutive bits,
+a divisibility test has additive Fourier coefficients of absolute value
+$2^{-e}$, since $e\le90<l$ and the initial monomial is a unit.
+The principal terms contribute
+$\binom lk\sum_D(-1)^j2^{-e}$ to the shell of weight $k$, including
+$D=1$. For the remaining terms let $b$ be the weight of the binary
+word $(\lambda(T^i))_{0\le i<l}$ of a nonzero additive functional on
+$\mathbb F_2[T]/D$. Put
+$T_k(t)=\max_{t\le b\le l-t}|K_k(b;l)|$.
+
+Partition the first $s e$ positions into $s=\lfloor l/e\rfloor$
+disjoint $e$-blocks. Each is a basis, so its bit pattern parametrizes
+the functionals bijectively. For total word weight at most $t$,
+at least $s-\lfloor t/(u+1)\rfloor$ of these blocks have weight
+at most $u$. The same bound applies to zeros when $l-b\le t$.
+For $B_e(u)=\sum_{v=0}^u\binom ev$, the number of nonzero
+functionals with $\min(b,l-b)\le t$ is consequently at most
+\[
+ J_e(t)=\min\left(2^e-1,  \min_{\lfloor t/s\rfloor\le u\le e}
+  \left\lfloor\frac{s(2B_e(u)-1)}
+   {s-\lfloor t/(u+1)\rfloor}\right\rfloor\right).
+\]
+The subtracted one removes the all-zero functional in the low tail.
+Set $J_e(t)=0$ for $t<\lfloor l/(e+1)\rfloor$: a nonzero word
+cannot have $e$ consecutive zeros, and $e+1$ consecutive ones would
+contradict the recurrence $D$ since $D(1)=1$. Summation by parts with
+the decreasing $T_k$ bounds the error for $D$ by
+$2^{-e}\sum_t (J_e(t)-J_e(t-1))T_k(t)$, where $J_e(-1)=0$.
+The checker groups these bounds by $j,e$, counts the squarefree products
+by degree and takes the better of the two shell bounds. It obtains
+heavy charges below $0.552699$ and $0.578390$ for weights $315$ and
+$317$, respectively. The preceding line-mass and multiplicity bounds
+give the improved counts.
 \end{proof}

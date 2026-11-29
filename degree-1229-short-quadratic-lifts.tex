@@ -1,0 +1,113 @@
+\clearpage
+\section{Quadratic primitivity transfers at 6199 reciprocal pairs with small exponents}
+\label{sec:1229-short-quadratic-lifts}
+
+Let $q=2^{1229}$, $G=q-1$, $Q=q+1$, and let $\beta$ be an oriented
+degree-$1229$ pentanomial root. There are $6199$ distinct reciprocal
+pairs for which the following bounded constructions give a degree-$2458$
+element primitive exactly when $\beta$ is primitive. Every one of these
+pairs passes the four known prime-index tests on $G$. For the inverse
+orientation one takes the inverse of the lift. The unrestricted
+monomial construction for all supports is in
+Section~\ref{sec:1229-monomial-circle-lifts}.
+
+\paragraph{Five odd powers.}
+For $j=1,3,5,7,9$ take $t+t^{-1}=\beta^j$.
+The circle criterion is $\operatorname{Tr}(\beta^{-j})=1$, determined
+by the low coefficients of the pentanomial by Newton's identities.
+If it holds, form $V=1+t$, and take $Y$ satisfying
+\[
+       Y^2+\beta^{(j+1)/2}Y+\beta=0 .
+\]
+Indeed $Y=(1+t)/\beta^{(j-1)/2}$ is such a root. Both $V$ and $Y$ have
+order $\operatorname{ord}(\beta)\operatorname{ord}(t)$: their norms
+are $\beta^j$ and $\beta$, their conjugate ratios are $t^{-1}$, and
+$\gcd(j,G)=\gcd(Q,G)=1$. The four Dickson tests on $t$ give
+\[
+\begin{array}{c|r|r|r|r|r|r}
+ j & \text{eligible}&\multicolumn{4}{c|}{Q/\operatorname{ord}(t)}
+   &\text{cumulative full-circle pairs}\\
+ &&1&3&2459&7377&\\\hline
+ 1&1203&814&388&0&1&814\\
+ 3&2912&1954&957&1&0&2217\\
+ 5&2544&1706&837&1&0&3204\\
+ 7&2827&1871&955&1&0&4288\\
+ 9&4348&2889&1457&1&1&5624
+\end{array}
+\]
+The first two rows replay Section~\ref{sec:1229-reciprocal-lifts}.
+Among full-circle inputs the following are the least polynomial
+weights. Each minimum is attained uniquely in its column and row.
+\[
+\begin{array}{c|r|r|r|l|l}
+ j&\mathrm{wt}(t)&\mathrm{wt}(V)&\mathrm{wt}(Y)
+ &\text{taps at the }V\text{ minimum}&\text{taps at the }Y\text{ minimum}\\\hline
+ 5&133&153&199&(5,1163,1214)&(5,85,90)\\
+ 7&237&221&311&(7,554,1215)&(7,98,445)\\
+ 9&173&205&307&(9,68,1175)&(3,12,69)
+\end{array}
+\]
+
+\paragraph{Two genus-one charts.}
+For $a,b\in\{0,1\}$ set $L=\beta^2+a\beta+b$ and take
+$Y^2+LY+\beta=0$. The irreducibility test is
+$\operatorname{Tr}(\beta/L^2)=1$, and the circle trace of $Y^G$ is
+$L^2/\beta=\beta^3+a\beta+b/\beta$. The tests simplify as follows.
+For $(a,b)=(0,1)$ the absolute trace is that of
+$(\beta+1)^{-3}+(\beta+1)^{-1}$, since absolute trace is invariant
+under squaring. For $(1,0)$ it is that of $\beta^{-1}$; the extra
+terms $(\beta+1)^{-1}+(\beta+1)^{-2}$ cancel under the trace.
+The circle trace in this case is $D_3(\beta)$, so the circle
+element is a cube on the norm-one group and misses its factor three.
+
+For $(a,b)=(1,1)$ let $P$ be the sparse polynomial of $\beta$,
+$\omega^2+\omega+1=0$, and $s=P'(\omega)/P(\omega)$.
+The irreducibility test reduces to
+$\operatorname{Tr}_{\mathbb F_4/\mathbb F_2}(\omega s)=1$.
+Indeed the partial fractions of $X/(X^2+X+1)^2$ at $\omega$
+are $(X+\omega)^{-1}+\omega(X+\omega)^{-2}$, together with their
+conjugates at $\omega^2$. Summing over the roots of $P$ gives
+the stated trace. The two Artin--Schreier charts with $b=1$
+have genus one: after canceling even poles the first has one pole of
+order three, and the second has two simple poles. The $(1,0)$ chart
+has one simple pole and genus zero.
+
+To obtain the binary norm polynomial put $S=\beta Y$.
+Then $S^2+(1+aY)S=Y^3+bY^2$. Precompute
+$Y^{1229-e}S^e$ in this quadratic ring for each exponent $e$.
+Summing the five terms gives $AS+B$. The desired degree-$2458$
+polynomial is
+\[
+ Y^{-1229}\bigl(B^2+(1+aY)AB+(Y^3+bY^2)A^2\bigr).
+\]
+The genus-one charts have $373680$ and $302892$ irreducible inputs,
+respectively. Computing every weight and the exact circle order at
+every weight at most $850$ gives
+\[
+\begin{array}{c|r|r|r|r|r|l}
+ (a,b)&\mathrm{wt}\le850&\multicolumn{3}{c|}{Q/\operatorname{ord}(Y^G)}
+ & \text{minimum full weight}&\text{unique minimizing taps}\\
+ &&1&3&7377&&\\\hline
+ (0,1)&866&602&263&1&653&(2,1133,1149)\\
+ (1,1)&69&52&17&0&727&(256,288,1219)
+\end{array}
+\]
+These full-order circle components supply another $575$ reciprocal
+pairs beyond the five monomial rows, giving the asserted $6199$.
+
+\paragraph{A weight-$153$ equivalence at $(3,9,768)$.}
+For this candidate the polynomial of $Y$ at $j=3$ has weight
+$153$, and $\operatorname{ord}(Y)=Q\operatorname{ord}(\beta)$.
+Among all signed odd $|j|\le1023$, exactly $99$ give an irreducible
+quadratic $Y^2+\beta^{(j+1)/2}Y+\beta$; the weight-$153$ result is
+the unique minimum. Extending $Y^2+LY+\beta$ to all $6017$ nonempty
+Laurent polynomials $L$ with at most three terms and exponents
+between $-16$ and $16$ gives $2868$ irreducible inputs. The unique
+minimum remains $153$, at $L=\beta^2$.
+
+The receipt contains the twelve extremal binary polynomials. The
+verifier substitutes each into the original quadratic over
+$\mathbb F_q$ and checks its full circle component. The finite
+replay is \nolinkurl{scripts/check_1229_short_quadratic_lifts.py} with
+its adjacent C++17 backend and
+\nolinkurl{data/degree-1229-short-quadratic-lifts.json.gz}.
