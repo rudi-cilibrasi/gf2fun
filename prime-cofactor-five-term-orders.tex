@@ -1,0 +1,102 @@
+\clearpage
+\section{Primitive pentanomials in degrees 136883 and 221509}
+\label{sec:prime-cofactor-five-term-orders}
+\begin{theorem}
+The minimum primitive binary weight is five in degrees $136883$ and
+$221509$. The table gives a primitive polynomial
+$f=X^n+X^c+X^b+X^a+1$ in each degree.
+\[
+\begin{array}{r|rrr|rr}
+ n&a&b&c&\operatorname{wt}(X^P\bmod f)&\operatorname{wt}(X^p\bmod f)\\ \hline
+ 136883&197&267&464&68318&40451\\
+ 221509&13&21&74&111040&246
+\end{array}
+\]
+Here $(n,p)$ is $(136883,536581361)$ or $(221509,292391881)$.
+Every irreducible binary trinomial or pentanomial of degree $n$ has
+root order either $P=(2^n-1)/p$ or $2^n-1$.
+More generally, in characteristic two no nonempty sum of at most five
+distinct $p$th roots of unity vanishes. For $p=292391881$ the same
+holds with six terms. These respective sets of roots are linearly
+independent over every $\mathbb F_{2^b}$ with $n\nmid b$.
+\end{theorem}
+\begin{proof}
+For the displayed polynomials, independent packed-binary computations
+give $X^{2^n}=X\bmod f$ and the two displayed positive residue
+weights. Since $f(0)=1$, the first power makes the order divide
+$2^n-1=pP$; the two weights exclude both prime indices. All nonzero
+residues are therefore powers of $X$, proving irreducibility and
+primitivity together. In the second row $p=1320n+1$, so the smaller
+exponent even has the unreduced expression
+$X(1+X^{13}+X^{21}+X^{74})^{1320}$ of degree $97681<n$.
+For a prime $n\equiv3,5\pmod8$, Swan's criterion leaves only
+$X^n+X^2+1$ up to reciprocity. It has divisor $X^4+X+1$ in degree
+$136883$ and $X^2+X+1$ in degree $221509$. Thus five terms are
+necessary in both degrees.
+
+For an odd prime $p$, put $H=\langle2\rangle\subset\mathbb F_p^*$.
+Suppose there are $k$ row indices $u_i$ and $k$ column indices $v_j$
+in $\mathbb F_p$ and a generator $\lambda H$ of $\mathbb F_p^*/H$
+such that $u_i+v_j\in H$ for $i<j$ and $u_i+v_i\in\lambda H$.
+Let $f$ be a binary polynomial of weight less than $k$ vanishing
+at a primitive $p$th root $\zeta$. Its zeros include
+$\zeta^H=\{\zeta^a:a\in H\}$ by Frobenius. The matrix
+\[
+                 \bigl(f(\zeta^{u_i+v_j})\bigr)_{i,j}
+\]
+has rank less than $k$ because each monomial $X^e$ contributes
+the outer product of $(\zeta^{e u_i})_i$ and $(\zeta^{e v_j})_j$.
+Its strict upper triangle is zero, so some diagonal entry vanishes.
+Frobenius then gives all of $\zeta^{\lambda H}$ as zeros. Repeating
+the argument with $\zeta^\lambda$ in place of $\zeta$ gives every
+primitive $p$th root. This uses the matrix method for bounding
+cyclic-code distance of
+\href{https://doi.org/10.1109/TIT.1986.1057134}{van Lint and Wilson},
+with a single generating coset on the diagonal.
+
+Represent a sum of distinct $p$th roots by $f$ with distinct exponents
+between $0$ and $p-1$. The only nonzero such polynomial vanishing on
+all primitive $p$th roots is $1+X+\cdots+X^{p-1}$. It has weight
+$p$. The following integer certificates therefore bound the two minimum
+distances from below by $6$ and $7$, respectively. Each row lists $\lambda$ followed
+by the vectors $u$ and $v$.
+\begin{align*}
+p&=536581361,\quad \lambda=213845392,\\
+u&=(20585848,105872755,228614022,453209647,877286,213845392),\\
+v&=(193259544,524092121,521812731,270013587,1,0);\\[2pt]
+p&=292391881,\quad \lambda=239417710,\\
+u&=(127219277,159966927,41914841,77927805,\!291195912,250136,239417710),\\
+v&=(112198433,165847538,124932721,161489905,36407083,1,0).
+\end{align*}
+In both cases $n$ and $p$ are prime and $2^n\equiv1\pmod p$,
+so $H$ has order $n$. Raising the sums to power $n$ gives $1$
+above the diagonal and $\lambda^n$ on it. The latter has exact
+order $(p-1)/n$, respectively $3920$ and $1320$. The verifier checks
+each congruence by modular powering and optionally generates $H$
+by repeated doubling.
+
+The $41198$- and $66673$-digit cofactors $P$ have published ECPP
+proofs by
+\href{https://t5k.org/primes/page.php?id=141009}{Underwood} and
+\href{https://t5k.org/primes/page.php?id=136534}{Enge and Underwood},
+with the original
+\href{https://factordb.com/cert/1100000000013990132}{2066-link}
+and \href{https://factordb.com/cert/1100000000017384889}{3541-link}
+certificates available. A degree-$n$ irreducible root has order
+dividing $pP$. Order $1$ is impossible, and order $p$ contradicts
+the distance certificate since $n<p$. The remaining orders are
+$P$ and $pP$. Finally, for $n\nmid b$ the prime degree $n$ is coprime
+to $b$, so $\langle2^b\rangle=H$ and the matrix argument applies to
+arbitrary coefficients in $\mathbb F_{2^b}$. If $n\mid b$ the roots
+already lie in the coefficient field.
+\end{proof}
+\begin{sloppypar}
+Run \path{scripts/check_prime_cofactor_five_term_orders.py} with
+\texttt{--powers --enumerate} for the exact field and coset checks.
+The structural audit of the published ECPP chains verified all
+parent--child links, child-size inequalities and terminal primes
+$36436780189900859$ and $144162888478261693$.
+Use \texttt{--degree} and \texttt{--certificate} to replay
+this audit on either original file. The integer primality conclusions
+use the published curve calculations.
+\end{sloppypar}
