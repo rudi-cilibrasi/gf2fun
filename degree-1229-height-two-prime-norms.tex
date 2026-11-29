@@ -1,0 +1,91 @@
+\section{Prescribed products of prime norms in the height-two field}
+\label{sec:1229-height-two-prime-norms}
+Use the $(6,246)$ coordinate $x$ of Section~\ref{sec:height-two-models}.
+Put $Q=2^{20}$, $k=\mathbb F_Q$, $H=\mathbb F_{2^{1229}}$,
+$L=kH$ and $G=|H^\times|$. For a monic irreducible $P\in k[T]$ whose
+value at $x$ is nonzero, write $u(P)=N_{L/H}(P(x))$. The degree of
+$P$ below is over $k$. The assertions use this field norm at $x$.
+
+\begin{theorem}
+For every $a\in H^\times$ and every $d\ge124$, more than
+$2Q^d/(5dG)$ degree-$d$ primes satisfy $u(P)=a$.
+For each column below, every $a$ is a product of $t$ degree-$d$
+prime norms with any prescribed sequence of signs. With $A_d$ the
+number of eligible primes, the ordered representation count differs
+from $A_d^t/G$ by less than one half of one percent.
+\[
+\begin{array}{c|rrrrrrr}
+ d&2&4&8&16&32&63&64\\ \hline
+ t&127&42&18&9&4&2&2
+\end{array}
+\]
+For $d=63,64$, or any $d\ge65$, respectively, let
+$h=1335,36866,36870$. For any $a_1,\ldots,a_h\in H^\times$
+and signs $\epsilon_i$, some $z\in H^\times$ makes every
+$a_i z^{\epsilon_i}$ both primitive and a degree-$d$ prime norm.
+The threshold $36870$ is sharp. In particular every group element
+is a product, and also a quotient, of two primitive degree-$63$ norms.
+
+At least $538\,783\,603\,010$ of the $549\,755\,289\,600$ monic
+irreducible quadratics over $k$ have primitive norm. For any
+fifty $a_i\in H^\times$, at least $1\,170\,960\,076$ quadratics
+make all $a_i u(P)$ primitive.
+\end{theorem}
+
+\begin{proof}
+The degree-$1229$ minimal polynomial $F$ of $x$ over
+$\mathbb F_{1024}$ stays irreducible over $k$. A nonprincipal
+character $\chi$ of $H^\times$ pulls back by $N_{L/H}$ to a
+nonprincipal character modulo $F$, since the field norm is onto.
+It is primitive because $F$ is irreducible, and even because
+$N_{L/H}(k^\times)=\mathbb F_2^\times$. Its Dirichlet $L$-function
+has the factor $1-u$ and $1227$ remaining reciprocal roots of absolute
+value $\sqrt Q$. See
+\href{https://arxiv.org/pdf/1204.0708\#page=10}{Keating and Rudnick,
+equations (3.34)--(3.38)}.
+Write $\pi_d$ for the number of all degree-$d$ primes,
+$A_d=\pi_d-\mathbf1_{d=1229}$, $R=Q^{d/2}$, and
+$E_d=Q^d-d\pi_d$. Logarithmic differentiation and removal of
+proper prime powers give
+\begin{align*}
+ \left|\sum_{\deg P=d,\ P\ne F}\chi(u(P))\right|&\le
+ B_d=\frac{1227R+1+E_d}{d},\\
+ E_d&=\sum_{i\mid d,\ i<d}i\pi_i\le\frac{Q}{Q-1}R .
+\end{align*}
+Character orthogonality bounds the relative error for the signed
+tuple count by $(G-1)\beta_d^t$, with $\beta_d=B_d/A_d$.
+For $t=1$, after multiplication by $dG$, the lower bound is
+$Q^d-E_d-d\mathbf1_{d=1229}-(G-1)dB_d$. If $d\ge124$ then
+$R\ge2^{1240}$, so the total subtracted is less than
+$(1228+1/4)GR<3Q^d/5$. For the table, evaluate $E_d$ and
+$\pi_d$ exactly. Repetitions of a prime in a tuple are allowed.
+
+Let $m(v)$ count degree-$d$ primes of norm $v$. Parseval yields
+$\sum_v(m(v)-A_d/G)^2\le (G-1)B_d^2/G$, so at most a fraction
+$\eta_d=(G-1)\beta_d^2$ of $H^\times$ is missed. The two smallest
+prime divisors of $G$ are $p_1=36871,p_2=46703$,
+and there are at most fifteen others, each exceeding $2^{64}$,
+by Section~\ref{sec:1229-small-factor-floor}. For each $p\mid G$,
+primitivity of the $h$ shifts forbids at most $h$ exponent classes
+modulo $p$. By the Chinese remainder theorem the fraction of common
+multipliers satisfying the primitive conditions is at least
+\[
+ D(h)=(1-h/p_1)(1-h/p_2)(1-15h/2^{64})\qquad(0\le h<p_1).
+\]
+For each shift at most a fraction $\eta_d$ fails norm representation.
+The claimed rows satisfy $D(h)>h\eta_d$, using
+$\beta_d<1229Q^{-d/2}$ uniformly for $d\ge65$ from the displayed
+prime-power bound. Representatives of all $p_1$ cosets of the
+index-$p_1$ subgroup obstruct any larger universal threshold.
+
+Finally fix a shift $a$. The proportion of quadratic primes for which
+$a u(P)$ is a $p$th power is at most $1/p+(1-1/p)\beta_2$, by the
+order-$p$ character filter. With $b=1/p_1+1/p_2+15/2^{64}$,
+the total failure proportion is less than $b+(17-b)\beta_2$.
+Applying the union bound once or fifty times gives the stated counts.
+\end{proof}
+The simultaneous statement permits all $1229$ conjugates of any
+given sparse root in the degree-$63$ case. It asserts existence
+of representing primes without computing the root's logarithm.
+The exact integer and rational bounds are replayed by
+\path{scripts/check_1229_height_two_prime_norms.py}.
