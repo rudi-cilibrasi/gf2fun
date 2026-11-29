@@ -65,6 +65,69 @@ from Section~\ref{sec:1229-small-factor-floor}, this gives
 at the weight-$99$ support. The same bound holds for the
 untransformed $W$ at the other three supports.
 
+\paragraph{An explicit formula for the 99 terms.}
+Let $\beta$ have the reciprocal orientation, so
+$f(\beta)=\beta^{1229}+\beta^{768}+\beta^9+\beta^3+1=0$ and
+$\beta=1/r$. With $V=Z^3+Z$, the weight-$99$ polynomial is
+\[
+                    V^{1229}+(V^{256}+V^3+V+1)^3.
+\]
+Indeed $Z=U^2/r$ satisfies $Z^3+Z=\beta^3$, and cubing
+$\beta^{1229}=(\beta^3)^{256}+(\beta^3)^3+\beta^3+1$ gives
+the formula. It has degree $3687$, so it is the minimal polynomial.
+
+More generally write any irreducible binary polynomial of odd degree
+$n>1$ as $f(X)=A(X^3)+XB(X^3)+X^2C(X^3)$. The polynomial of the
+cube of a root is
+\[
+ G(V)=A^3+VB^3+V^2C^3+VABC,\qquad (A,B,C)=(A(V),B(V),C(V)).
+\]
+This follows by multiplying the three factors $f(X),f(\omega X)$,
+$f(\omega^2 X)$ for a primitive cube root $\omega$ and putting $V=X^3$.
+Cubing permutes the field $\mathbb F_{2^n}$, so $G$ remains
+irreducible of degree $n$. The degrees of the factors of $G(Z^3+Z)$
+are $n$ times the degrees of the factors of $Z^3+Z+\beta^3$ over
+the base field. Indeed $\beta^3=Z^3+Z$ generates that base field.
+The substitutions $Z=U^2/r$ and $U=\beta/(Z+1)$ identify the last
+cubic with $U^3+rU+1$, including its split and partially split cases.
+
+In degree $1229$ the resulting factor patterns $(3n)$, $(n,n,n)$
+and $(n,2n)$ occur at $1{,}955$, $957$ and $636{,}254$ oriented
+supports, respectively. To see the last count, the quadratic
+resolvent for $Z^3+Z+\beta^3$ is
+$D^2+D=1+\beta^{-6}$. Indeed if its cubic roots are $z_1,z_2,z_3$,
+take $D=(z_1^2z_2+z_2^2z_3+z_3^2z_1)/\beta^3$; expanding gives
+the stated equation and each transposition replaces $D$ by $D+1$.
+When $\operatorname{Tr}(r^3)=0$, the right side has trace one and
+Frobenius acts by a transposition. The two remaining counts follow
+from the translated elliptic fibres. Thus every support outside the
+$1{,}955$ irreducible cases admits at least one same-field equation
+$\beta^3=Z(Z+1)^2$. Its rational parameter is
+$\beta=U/(U^3+1)$, $Z=U^3/(U^3+1)$.
+
+\paragraph{Preserving both weights in higher degrees.}
+Let $P$ denote the displayed degree-$3687$ polynomial and let $m$
+be any product of powers of the four known primes of $2^{1229}-1$.
+Then $f(X^m)$ and $P(X^m)$ are irreducible, of weights five and
+$99$, and roots $\beta_m,Z_m$ can be chosen with
+\[
+    \operatorname{Norm}_{\mathbb F_{q^{3m}}/\mathbb F_{q^m}}(Z_m)
+           =\beta_m^3 .
+\]
+In fact take $Z_m^m=Z$. At each prime $p\mid m$, both $\beta$ and
+$Z$ have the full $p$-part of their field's multiplicative order
+by the preceding tests. For such a root $a$, any $m$th root has
+multiplicative order $m\operatorname{ord}(a)$. It has relative
+degree exactly $m$: if it belongs to an extension of degree $d$
+of a field of size $s$, then
+$\nu_p(s^d-1)=\nu_p(s-1)+\nu_p(d)$ forces $m\mid d$, and its
+defining binomial has degree $m$. Now $\gcd(3,m)=1$, so the norm
+of $Z$ from $\mathbb F_{q^{3m}}$ to $\mathbb F_{q^m}$ is its
+original cubic norm $\beta^3$. Take $\beta_m$ to be the unique
+cube root of the norm of $Z_m$ in $\mathbb F_{q^m}$; then
+$\beta_m^m=\beta$. In particular the multiplicative orders in these
+higher degrees grow by the explicit factor $m$.
+
 \paragraph{Finite census.}
 For each exponent $e$ precompute $W^e U^{1229-e}$ modulo
 $U^3+cU+W+1$. Summing the five contributions gives

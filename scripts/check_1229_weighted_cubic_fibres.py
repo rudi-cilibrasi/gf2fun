@@ -2,7 +2,8 @@
 
 Compile the adjacent C++17 source with -O3 -lntl -lgmp and pass --backend
 to replay the six minima and the known order components. Without a backend
-the six winning polynomials are independently rebuilt in the U basis.
+the six winning polynomials are independently rebuilt in the U basis, and
+the universal trisection is checked on all 1,955 irreducible specializations.
 """
 import argparse
 from collections import Counter
@@ -60,28 +61,96 @@ def krylov_minpoly(c, taps):
     return mask
 
 
-def weighted_minima(backend, records, digest):
+def trisection_mask(taps, powers):
+    """Evaluate the minimal polynomial of beta^3 at Z^3+Z, with beta=1/r.
+
+    If f(beta)=A(v)+beta B(v)+beta^2 C(v), v=beta^3, the determinant
+    over F2(v) is A^3 + v B^3 + v^2 C^3 + v A B C.
+    """
+    parts = [[], [], []]
+    for e in (0, *(N-i for i in reversed(taps)), N):
+        power, residue = divmod(e, 3)
+        parts[residue].append(power)
+    result = 0
+    for residue, exponents in enumerate(parts):
+        for i in exponents:
+            for j in exponents:
+                result ^= powers[residue+2*i+j]
+    for a in parts[0]:
+        for b in parts[1]:
+            for c in parts[2]:
+                result ^= powers[1+a+b+c]
+    return result
+
+
+def trisection_census(records):
     supports = gzip.decompress(SUPPORTS.read_bytes())
     classes = gzip.decompress(ARCHIVE.read_bytes())
     require(sha256(supports).hexdigest() == SUPPORT_DIGEST and sha256(classes).hexdigest() == DIGEST,
             "incorrect signed norm classes or sparse supports")
-    payload = bytearray()
+    powers = [1]
+    for _ in range(N):
+        powers.append((powers[-1] << 3) ^ (powers[-1] << 1))
+    # The keys are actual r supports; the reciprocal beta support enters trisection_mask.
+    record, = [r for r in records if r["c"] == 0 and r["mode"] == 2]
+    winner = tuple(record["taps"])
+    examples = {}
+    counts = Counter()
+    weights = {}
     selected = []
     for i, row in enumerate(csv.DictReader(io.StringIO(supports.decode("ascii")))):
         direct = tuple(int(row[k]) for k in "abc")
         for j, taps in enumerate((direct,tuple(N-e for e in reversed(direct)))):
             flag = classes[2*i+j]
-            if flag & 3:
-                c = 1-int(bool(flag & 4))
-                selected.append((c,*taps))
-                payload.extend(("%d %d %d %d\n" % (c,*taps)).encode())
-    require(Counter(t[0] for t in selected) == {0:1955,1:424320}, "incomplete nonsplit census")
+            require(flag in (0,1,2,4,5,6), "unknown signed-trace class")
+            translated = bool(flag & 4)
+            nonsplit = bool(flag & 3)
+            if nonsplit:
+                selected.append((int(not translated), *taps))
+            if not translated:
+                degrees = (N, 2*N)
+            elif nonsplit:
+                degrees = (3*N,)
+                mask = trisection_mask(taps,powers)
+                require(mask.bit_length() == 3*N+1 and mask&1, "invalid trisection")
+                weights[taps] = mask.bit_count()
+            else:
+                degrees = (N, N, N)
+            counts[degrees] += 1
+            if degrees not in examples or taps == winner:
+                examples[degrees] = taps
+    require(counts == {(N,2*N):636254,(N,N,N):957,(3*N,):1955},
+            "incorrect universal cubic splitting census")
+    require(Counter(t[0] for t in selected) == {0:1955,1:424320} and len(weights) == 1955,
+            "incomplete nonsplit census")
+    # Digest of little-endian uint16 mode-2 weights from the original NTL
+    # search in the native catalogue order. The backend also compares each row.
+    digest = sha256(b"".join(w.to_bytes(2,"little") for w in weights.values())).hexdigest()
+    require(digest == "3f09ababc6709be0c77a46a17c12673f73132562b7f6e2d2cc88a101883bbd0b",
+            "trisection differs from the independent weighted cubic norm scan")
+    require(min(weights.values()) == 99 and [t for t,w in weights.items() if w == 99] == [winner]
+            and trisection_mask(winner,powers) == int(record["mask"],16), "weight-99 record differs")
+    for degrees,taps in examples.items():
+        poly = polynomial(trisection_mask(taps,powers))
+        unit, factors = poly.factor()
+        require(int(unit) == 1 and sorted(f.degree() for f,e in factors) == list(degrees)
+                and all(e == 1 for f,e in factors) and prod((f for f,e in factors),start=polynomial(1)) == poly,
+                "incorrect independent absolute factorization")
+        print(f"Trisection at oriented r taps {taps} factors in binary degrees {degrees}.")
+    print("All 1,955 irreducible Z^3+Z=beta^3 weights agree with the weighted norm; the unique minimum is 99.")
+    return selected,weights
+
+
+def weighted_minima(backend, records, digest, selected, trisection_weights):
+    payload = "".join("%d %d %d %d\n" % row for row in selected).encode("ascii")
     scan = subprocess.run([backend],input=payload,stdout=subprocess.PIPE,check=True)
     require(sha256(scan.stdout).hexdigest() == digest, "full weight receipt differs")
     best = {}
     for (c,*taps), line in zip(selected,scan.stdout.splitlines(),strict=True):
         ws = list(map(int,line.split()))
         require(len(ws) == 3, "incomplete transformation orbit")
+        if c == 0:
+            require(ws[2] == trisection_weights[tuple(taps)], "independent trisection weight differs")
         for mode, weight in enumerate(ws):
             key = c,mode
             if key not in best or weight < best[key][0]:
@@ -122,9 +191,10 @@ def main():
     R, remainder = divmod(relative,L)
     require(remainder == 0 and gcd(GROUP,relative) == gcd(R,L) == 1 and len(set(ps)) == len(ps) == 7
             and all(fmpz(p).is_prime() for p in (*ps,*PRIMES)), "incorrect small primes")
+    selected, weights = trisection_census(records)
     if args.backend:
         backend = args.backend.resolve()
-        weighted_minima(backend,records,data["weight_output_sha256"])
+        weighted_minima(backend,records,data["weight_output_sha256"],selected,weights)
         actual = sorted((c,*taps) for c,taps in cache)
         rows = [" ".join(map(str,row)) for row in actual]
         source = [" ".join(map(str,(len(p),*p))) for p in (PRIMES,ps)]
