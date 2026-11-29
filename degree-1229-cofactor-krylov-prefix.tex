@@ -1,16 +1,16 @@
 \clearpage
-\section{Three certified Hankel prefixes for the degree-1229 cofactor}
+\section{Certified Hankel prefixes for the degree-1229 cofactor}
 \label{sec:1229-cofactor-krylov-prefix}
 Let $C$ be the 943-bit cofactor of $2^{1229}-1$. Use the selected
 $524800$-dimensional, diagonally scaled operator $A$ of the height-two
 model $(6,246)$ and the scalar moments $s_i=u^{\mathsf T} A^i w$
 specified in \path{scripts/height_two_cofactor/README.md}.
-For each $m\in\{262400,319488,393216\}$ the two Hankel matrices
+For each $m\in\{262400,319488,393216,458752\}$ the two Hankel matrices
 \[
  H_h=(s_{i+j+h})_{0\le i,j<m},\qquad h=0,1,
 \]
 have unit determinant modulo $C$. In particular $A$ has rank at
-least $393216$ over the residue field of every prime divisor of $C$,
+least $458752$ over the residue field of every prime divisor of $C$,
 since $H_1$ factors through $A$.
 
 To verify the claim, put $S=\sum_{j=0}^{2m-1}s_j X^{2m-1-j}$.
@@ -62,3 +62,10 @@ residues. Their digest is
 The two rows occupy 94,372,004 bytes. Their independently checked
 identities give the rank bound $393216$ for the selected operator
 modulo every prime divisor of $C$.
+
+At $m=458752$, the first $917504$ moments yield a 110,100,644-byte
+checkpoint. Independent multiplication verifies both Hankel minors.
+The SHA-256 of the moment residues is
+\begin{center}\small\ttfamily
+ec44629dc3709ef765c6b38572abd3b90b231f21a98822cff1842c035183bd8d.
+\end{center}

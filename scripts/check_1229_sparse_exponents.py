@@ -53,6 +53,10 @@ def check(weight):
     from flint import fmpz_mod_poly_ctx
 
     small = PRIMES[0]*PRIMES[1]
+    examples = (1, 1-(1 << 42)-(1 << 66), 1+(1 << 116)-(1 << 141),
+                1+(1 << 155)-(1 << 138)-(1 << 550))
+    if tuple(gcd(x, GROUP) for x in examples) != (1, PRIMES[0], PRIMES[1], small):
+        raise ArithmeticError("the examples did not attain all four proper gcds")
     modulus = GROUP//small
     if modulus != COFACTOR*PRIMES[2]*PRIMES[3]:
         raise ArithmeticError("order components differ from the degree-1229 certificate")
