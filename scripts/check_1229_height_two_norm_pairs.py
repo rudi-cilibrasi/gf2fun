@@ -1,4 +1,4 @@
-"""Check the (6,246) height-two norm pair search for two sparse roots.
+"""Check the (6,246) height-two norm pair search for selected targets.
 
 The default checks the targets in two fields and regenerates the scalar labels.
 For the complete replay, build the native generator and existing orbit matcher
@@ -10,6 +10,7 @@ from the repository root (NTL, GMP, GF2X and an x86-64 CPU with PCLMUL):
 
 With 8 CPU workers the scan takes several minutes and uses about 13 GiB RAM.
 The working directory needs about 0.8 GiB. Validated norm banks are reused.
+Pass --seroussi to search for the Seroussi root and its complementary norm.
 Python requires python-flint. No previously generated search inputs are needed.
 """
 
@@ -121,6 +122,36 @@ def targets(cert, field):
         require(image != 1 and image.pow_mod(COFACTOR, CYCLOTOMIC) == 1, "invalid projection")
         result[name] = image
         result["inverse-" + name] = image.xgcd(CYCLOTOMIC)[1] % CYCLOTOMIC
+    return result
+
+
+def seroussi_targets(field):
+    from check_1229_quartic_norm_logs import power_basis
+
+    f = polynomial(int(field["modulus_hex"], 16))
+    period = polynomial(int(field["period_hex"], 16))
+    convert, _ = power_basis(period, f)
+    cyclotomic_period = polynomial(2) + polynomial(1 << (CONDUCTOR - 1))
+    generator = polynomial(convert(2)).compose_mod(cyclotomic_period, CYCLOTOMIC)
+    require(f.compose_mod(generator, CYCLOTOMIC) == 0 and
+            period.compose_mod(generator, CYCLOTOMIC) == cyclotomic_period % CYCLOTOMIC,
+            "incorrect common-field embedding")
+    r = polynomial(int(field["sparse_root_hex"]["seroussi"], 16))
+    require(modulus(N, (2, 6, 15)).compose_mod(r, f) == 0, "incorrect sparse root")
+    bridge = load_json("degree-1229-height-two-gauss-bridge.json")
+    norms = {row["name"]: polynomial(int(row["power_basis_hex"], 16)) for row in bridge["elements"]}
+    exponent = int(load_json("degree-1229-height-two-quartic-cofactor.json")["cofactor_exponent_to_anchor"])
+    alpha = 10 << 643
+    complement = r.pow_mod(alpha, f) * norms["quartic"].xgcd(f)[1] % f
+    result = {}
+    for name, target in (("seroussi", r), ("complement", complement)):
+        projected = target.pow_mod(KNOWN, f).compose_mod(generator, CYCLOTOMIC)
+        require(projected != 1 and projected.pow_mod(COFACTOR, CYCLOTOMIC) == 1, "incorrect projection")
+        result[name] = projected
+        result["inverse-" + name] = projected.xgcd(CYCLOTOMIC)[1] % CYCLOTOMIC
+    w = norms["W0"].compose_mod(generator, CYCLOTOMIC).pow_mod(KNOWN, CYCLOTOMIC)
+    require(result["complement"] * w.pow_mod(exponent, CYCLOTOMIC) % CYCLOTOMIC ==
+            result["seroussi"].pow_mod(alpha, CYCLOTOMIC), "incorrect projected complement")
     return result
 
 
@@ -247,9 +278,7 @@ def scan(scanner, work, positive, signed, images, controls, env):
         pattern = rf"^{name} {(2 * SIZE + len(expected)) * N} probes 1 matches \d+ hash collisions in [0-9.]+ seconds$"
         require(re.search(pattern, native_log, re.MULTILINE), "incomplete signed-target scan")
     print(native_log, end="")
-    print(
-        "All four planted identities passed. Neither sparse target is a signed product of two independently conjugated endpoints after projection."
-    )
+    print(f"Verified all {len(expected)} planted identities. No genuine projected norm-pair matches.")
 
 
 def main():
@@ -260,6 +289,7 @@ def main():
     ap.add_argument("--scanner", type=Path)
     ap.add_argument("--work-dir", type=Path)
     ap.add_argument("--threads", type=int, default=8)
+    ap.add_argument("--seroussi", action="store_true", help="test the Seroussi root and complementary norm")
     args = ap.parse_args()
     requested = (args.generator, args.scanner, args.work_dir)
     if any(requested) and not all(requested):
@@ -272,15 +302,19 @@ def main():
         "incorrect model or projector",
     )
     (field,) = (r for r in load_json("degree-1229-frobenius-models.json") if r["q"] == Q)
-    images = targets(cert, field)
+    images = seroussi_targets(field) if args.seroussi else targets(cert, field)
+    controls = cert["controls"]
+    if args.seroussi:
+        names = dict(zip(("r", "inverse-r", "lift99", "inverse-lift99"), images, strict=True))
+        controls = [[names[key], *indices] for key, *indices in controls]
     data = labels()
     require(hashlib.sha256(data).hexdigest() == cert["sha256"]["labels"], "incorrect label ordering")
-    print(f"Checked both sparse targets in two fields and all {SIZE} scalar labels.", flush=True)
+    print(f"Checked the targets in two fields and all {SIZE} scalar labels.", flush=True)
     if args.generator:
         args.work_dir.mkdir(parents=True, exist_ok=True)
         env = dict(os.environ, OMP_NUM_THREADS=str(args.threads))
         positive, signed = norm_banks(args.generator.resolve(), args.work_dir, field, data, cert, env)
-        scan(args.scanner.resolve(), args.work_dir, positive, signed, images, cert["controls"], env)
+        scan(args.scanner.resolve(), args.work_dir, positive, signed, images, controls, env)
 
 
 if __name__ == "__main__":

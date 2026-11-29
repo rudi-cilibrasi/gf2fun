@@ -1,0 +1,94 @@
+\section{Additive separation and multiplicative recovery for sparse roots}
+\label{sec:1229-sparse-sibling-sums}
+
+Let $n=1229$, $F=\mathbb F_{2^n}$ and $G=2^n-1$. Take one root $r$
+of each of the $639{,}166$ oriented irreducible binary pentanomials.
+The following $393{,}087{,}090$ values represent distinct Frobenius
+orbits in the additive quotient $F/\mathbb F_2$:
+\[
+    r,\qquad r+r^{2^j}\quad (1\le j\le 614).
+\]
+Each orbit has size $1229$, giving $966{,}208{,}067{,}220$ distinct
+elements of $F$ after including both constant translates.
+
+For two different sparse-root orbits represented by $r,s$, all
+$1229^2=1{,}510{,}441$ mixed sums
+$r^{2^a}+s^{2^b}$ are distinct modulo $\mathbb F_2$.
+Indeed a coincidence involving a changed index on each side identifies
+a two-conjugate sum for $r$ with one for $s$ after a rotation and a
+constant translation. A change on just one side would make the
+corresponding two-conjugate sum constant. No such sum is constant.
+
+\paragraph{Checking every rotation.}
+Write the Gauss normal coordinates from Section~\ref{sec:1229-common-roots}
+as $v(Z)=\sum_{i=0}^{n-1}v_i Z^i$. Squaring in $F$ rotates the
+coefficients, and the all-ones vector represents $1$ because the trace of
+a normal element is nonzero. Reduction modulo
+$\Phi_n(Z)=1+Z+\cdots+Z^{n-1}$ therefore identifies $F/\mathbb F_2$
+linearly with $D=\mathbb F_2[Z]/\Phi_n$. This is a field because $2$
+has order $1228$ modulo $n$. Binary Frobenius on the original coordinates
+acts in $D$ by multiplication by $Z$. For $u,v\in D^\times$ one has
+$u^n=v^n$ precisely when $u=Z^a v$ for some $a$, since the $n$ powers
+of $Z$ are all the $n$th roots of unity. Every nonzero residue thus has
+a rotation orbit of size $n$. The two-conjugate sum has residue
+$(1+Z^j)v$, which is nonzero for $0<j<n$. Replacing $j$ by $n-j$
+only rotates it.
+
+For each $v$, the verifier computes $v^n$ in $D$. Its representative
+with even coefficient weight is unique among polynomials of degree
+less than $n$. Multiplication of these representatives is cyclic
+convolution modulo $Z^n-1$, since the product has even weight.
+The tag of a two-conjugate sum is $(1+Z^j)^nv^n$.
+The binary expansion $n=1024+128+64+8+4+1$ gives $64$ shifts in
+this product. The two endpoint shifts cancel, leaving $62$.
+Sorting the low $64$ coefficients of every tag finds all
+$393{,}087{,}090$ windows distinct. Unequal coefficients rule out
+equality of the full tags. Three additional inputs, constructed by
+rotation and constant translation, reproduce their prescribed windows.
+SHA-256 authenticates the catalogue supplied to the comparison.
+
+\paragraph{Two sibling evaluations recover a sparse root.}
+For a root $r$ of $f$, call $g$ a sibling if it is another irreducible
+pentanomial obtained by replacing one tap $t$ by $u$. Write
+$|t-u|=bd$ with $d$ odd and $b$ a power of two, and put $h=\min(t,u)$.
+For any root $s$ of $g$,
+\[
+    \prod_{i=0}^{n-1}(r+s^{2^i})=g(r)=r^h(1+r^d)^b.
+\]
+If two siblings $g_1,g_2$ have the same $d$, set $b=\min(b_1,b_2)$.
+Their products of mixed sums satisfy the short identity
+\[
+  \frac{g_1(r)^{b_2/b}}{g_2(r)^{b_1/b}}=r^e,\qquad
+  e=\frac{b_2h_1-b_1h_2}{b}.
+\]
+When $\gcd(e,G)=1$, their multiplicative subgroup contains $r$.
+Enumerating every replacement for each of the three interior taps
+gives such a pair for $111{,}089$ oriented supports in $55{,}560$
+reciprocal classes. All pass the four known prime-index tests.
+Exactly $116$ oriented supports admit $|e|=1$ in this formula,
+and $3{,}864$ admit siblings replacing the same tap by $t-d'$ and
+$t+d'$ for some $d'>0$.
+
+For example, change the tap $1$ in $(1,3,740)$ to $196$ or $391$.
+For these two siblings one has
+$g_1(r)=r(1+r^{195})$ and $g_2(r)=r(1+r^{195})^2$, giving
+$r=g_1(r)^2/g_2(r)$. Direct field multiplication over the actual
+conjugates of both sibling roots recovers the two evaluations.
+Both evaluations pass all four known prime-index tests.
+
+There is also a four-sum recovery for any two roots $r,s$ belonging
+to different reciprocal classes. Put
+\[
+ A=\frac{r+s}{r^{-1}+s^{-1}}=rs,\qquad
+ B=\frac{r^2+s}{r^{-2}+s^{-1}}=r^2s.
+\]
+Thus $r=B/A$ and $s=A^2/B$. All four mixed sums for the specified
+Seroussi and Product roots pass the four known prime-index tests.
+For the Seroussi root $r$ and its complementary norm $Y$ from
+Section~\ref{sec:1229-height-two-anchor-order}, the same quotient
+$(Y+t)/(Y^{-1}+t^{-1})=Yt$ shows that at least $2445$ of the $2458$
+pairs of sums indexed by $t=r^{\pm2^j}$ generate $F^\times$.
+The support sieve, original-field
+identities and full additive comparison are replayed by
+\path{scripts/check_1229_sparse_siblings.py} and
+\path{scripts/check_1229_sparse_additive_orbits.cpp}.

@@ -159,6 +159,15 @@ struct QuadraticTarget {
     GF2EX h0, h1, quadratic;
     ZZ cube_root_exponent;
 
+    QuadraticTarget(const GF2E& root, long half_degree, const GF2EX& numerator,
+                    const GF2EX& denominator)
+        : m(half_degree), q_bits(10), alpha(root), conjugate(frobenius(root, m)),
+          h0(numerator), h1(denominator) {
+        GF2EX x;
+        SetX(x);
+        quadratic = (x + alpha) * (x + conjugate);
+    }
+
     explicit QuadraticTarget(long degree, std::optional<GF2E> omega = std::nullopt)
         : m(degree / 2), q_bits(omega ? 8 : 10), alpha(to_GF2E(GF2X(1, 1))),
           conjugate(frobenius(alpha, m)) {
@@ -258,6 +267,7 @@ GF2E quaternary_walk(const QuadraticTarget& target) {
 
 long find_pencil(const QuadraticTarget& target, long start, long count, bool lines, Matrix& result) {
     const long m = target.m, q_bits = target.q_bits;
+    const long ambient_bits = GF2E::degree();
     const GF2E gamma = frobenius(target.alpha, 2*m-q_bits);
     const GF2E beta = eval(target.h0, target.alpha) / eval(target.h1, target.alpha);
     const GF2E gamma_bar = frobenius(gamma, m), beta_bar = frobenius(beta, m);
@@ -267,7 +277,7 @@ long find_pencil(const QuadraticTarget& target, long start, long count, bool lin
     const GF2E theta = gamma/step, eta = sqr(theta)+theta, xi = frobenius(theta, q_bits)+theta;
     const Matrix input = triple_coordinates(gamma, gamma_bar, beta);
 
-    LinearImage basis(2*m), artin_schreier(2*m), q_difference(2*m);
+    LinearImage basis(ambient_bits), artin_schreier(ambient_bits), q_difference(ambient_bits);
     GF2E a(1), ab(1);
     long rank = 0;
     for (long i = 0; i < 2*m; ++i, a *= target.alpha, ab *= target.conjugate) {
@@ -285,11 +295,11 @@ long find_pencil(const QuadraticTarget& target, long start, long count, bool lin
     std::vector<GF2E> scalars;
     std::unique_ptr<ReductionTable> lift_table, trace_table;
     if (lines) {
-        GF2E z = scalar_generator(2*m, q_bits), s(1);
+        GF2E z = scalar_generator(ambient_bits, q_bits), s(1);
         for (long i = 0; i < q_bits; ++i, s *= z) scalars.push_back(s);
-        if (count > 10 && 2*m <= 320) {
-            lift_table = std::make_unique<ReductionTable>(artin_schreier, 2*m, true);
-            trace_table = std::make_unique<ReductionTable>(q_difference, 2*m, false);
+        if (count > 10 && ambient_bits <= 320) {
+            lift_table = std::make_unique<ReductionTable>(artin_schreier, ambient_bits, true);
+            trace_table = std::make_unique<ReductionTable>(q_difference, ambient_bits, false);
         }
     }
     for (long i = 0; i < count; ++i) {
@@ -305,9 +315,9 @@ long find_pencil(const QuadraticTarget& target, long start, long count, bool lin
                 GF2X r = lift_table ? lift_table->apply(rep(b), &lift) : artin_schreier.remainder(rep(b), lift);
                 GF2E rhs = delta*lift + f;
                 GF2X s = trace_table ? trace_table->apply(rep(rhs), nullptr) : q_difference.remainder(rep(rhs), unused);
-                return r + (s << (2*m));
+                return r + (s << ambient_bits);
             };
-            LinearImage choices(4*m);
+            LinearImage choices(2*ambient_bits);
             for (const auto& s : scalars)
                 choices.insert(obstruction(weight*(sqr(s)+delta*s), s*xi), rep(s));
             if (!choices.solve(obstruction(eta+weight*v*vq, vq*xi), shift)) continue;
@@ -553,6 +563,7 @@ int run(int argc, char** argv) {
     return 0;
 }
 
+#ifndef DEGREE_1229_DYADIC_LIBRARY
 int main(int argc, char** argv) {
     try {
         return run(argc, argv);
@@ -561,3 +572,4 @@ int main(int argc, char** argv) {
         return 2;
     }
 }
+#endif

@@ -1,0 +1,67 @@
+\section{Halving two places in the literal Seroussi complement}
+\label{sec:1229-height-two-complement-halves}
+Use $q=1024$, $B=\mathbb F_q$, $H=\mathbb F_{2^{1229}}$,
+$E=BH$, $x=6/h(x^q)$ and $h(T)=T^2+T+v$ in model $(6,246)$.
+Let $Y=N_{E/H}(S(x))$ be the complementary norm of
+Section~\ref{sec:1229-height-two-anchor-order}. The degree-$1224$
+polynomial $S$ has factors of degrees $1,1,2,3,44,430,743$,
+each with multiplicity one. The degree-$44$ and degree-$430$ factors
+admit the following complete first steps over $B$.
+\[
+\begin{array}{c|r|r|r}
+\text{parent degree}&\text{source factors}&\text{compact factors}
+ &\text{degree of each child}\\\hline
+44&1025&1&22\\
+430&1025&1&215
+\end{array}
+\]
+Within each row all $1026$ children are distinct irreducibles.
+Each of the $1026$ degree-$22$ factors admits a second step.
+Together these give $1{,}052{,}676$ degree-$11$ terms before
+collecting repeats. The degree-$743$ factor and the numerical
+logarithms of the remaining terms are still needed in this equation.
+
+For an even-degree parent $P$ of degree $2m$, use the quadratic
+$Q=(T+\alpha)(T+\alpha^{q^m})$ in $\mathbb F_{q^m}[T]$,
+where $P(\alpha)=0$. Choose a projectivity
+$M=(aT+b)/(cT+d)$ over $\mathbb F_{q^m}$. Its source is the
+preimage of $\mathbb P^1(B)$. The bivariate form
+\[
+ L(X,Z)=(aX+b)(c^qZ+d^q)+(cX+d)(a^qZ+b^q)
+\]
+specializes at $Z=X^q$ to its source polynomial.
+Each recorded projectivity has $1025$ finite source points and
+$h(T)L(6/h(T),T)$ is a nonzero multiple of $Q$ times a linear
+polynomial. Taking coefficient norms down to $B$ gives source
+polynomials $A_i$ and one compact polynomial $D$, all monic.
+For some $c_0\in B^\times$ the resulting identity in $E$ is
+\[
+              (P(x)D(x))^q=c_0 h(x)^{mq}\prod_i A_i(x).
+\]
+The scalar disappears on applying $N_{E/H}$. Direct multiplication
+in the original field verifies each row of the table. The search of
+Section~\ref{sec:dyadic-1229} requires only its third line for the
+degree-$44$ parent, its first for the degree-$430$ parent and at
+most sixteen lines for any degree-$22$ child.
+
+For each second step, take the coefficient norm of the monic source
+form $L(X,Z)$ before setting $Z=X^q$. This gives a bivariate
+$J(X,Z)$ of bidegree at most $(11,11)$. Independently substituting
+$X=6/h(T), Z=T$ and clearing $h(T)^{11}$ gives a scalar times
+$P(T)D(T)$ in $B[T]$. The gcd of $J(T,T)D(T)$ with $T^q+T$ is
+one in every case. Since $11$ is prime, every source and compact
+point therefore has degree exactly $11$ over $B$.
+\path{scripts/check_1229_height_two_place_halves.py} reconstructs
+the pencils, checks the original factors against $S$ and verifies
+the signed products and all second-level polynomial identities.
+
+A separate search targets $r$ and $Y$ themselves. For either target,
+its projection to the subgroup of order $C$ lies outside all products
+of two signed, independently Frobenius-conjugated height-two linear
+norms. The two signs of each target were compared with an index of
+$644{,}979{,}200$ conjugates. Each scan checked
+$1{,}289{,}963{,}316$ probes including four planted entries and
+recovered its own planted equality. The option
+\texttt{--seroussi} of \path{scripts/check_1229_height_two_norm_pairs.py}
+reconstructs the two targets, checks their identity with the numerical
+quartic exponent and replays the comparisons.
