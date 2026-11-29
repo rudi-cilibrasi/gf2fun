@@ -6,7 +6,7 @@ Pass the NTL executable built from check_1229_q512_norm_root_descent.cpp.
 --check-parents also verifies each second-round identity in the original field.
 --export writes rows (degree, A, B, signed exponent) in decimal.
 --finder takes the executable built from degree_1229_dyadic.cpp and verifies
-two further substitutions from the q=256 terminal.
+further substitutions from the selected terminal.
 """
 import argparse
 from collections import Counter
@@ -61,13 +61,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("backend", type=Path)
     parser.add_argument("--jobs", type=int, default=4)
-    parser.add_argument("--finder", type=Path, help="reproduce two further reductions on the q=256 terminal")
+    parser.add_argument("--finder", type=Path, help="reproduce further reductions on the selected terminal")
     parser.add_argument("--mixed", action="store_true", help="use the 512- and 1024-element second-round lines")
     parser.add_argument("--check-parents", action="store_true")
     parser.add_argument("--export", type=Path)
     args = parser.parse_args()
     require(args.jobs > 0, "worker count must be positive")
-    require(not (args.mixed and args.finder), "third-round examples use the q=256 terminal")
     backend = args.backend.resolve()
     parents, first_offset, log_x1 = first_round(backend)
     family, magic = ("mixed", b"MIXDHAL2") if args.mixed else ("q256", b"Q256HAL2")
@@ -121,8 +120,12 @@ def main():
                      10684985429886100268904472805663745613834968, 30927),
                     (160, 1462738739601727595192592226279501814896302736489,
                      957540072929032402907926789907595838869821967557, 32016))
+        if args.mixed:
+            examples = ((144, 22300765499022518675421917350327235097508341,
+                         18715937504374131700978646316526155578151744, 9926),)
         for d, a, b, index in examples:
-            require((a,b) in combined, "third-round parent missing from terminal")
+            weight = 512 if args.mixed else {144:-1, 160:1}[d]
+            require(combined[a,b] == weight, "incorrect third-round parent or signed weight")
             out = subprocess.check_output([args.finder.resolve(), "find-quaternary-256", str(index-1), "1"],
                                           input=line((a,b)), text=True)
             ra, rb, recovered, *matrix = map(int, out.split())
