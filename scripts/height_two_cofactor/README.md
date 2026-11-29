@@ -48,6 +48,16 @@ python scripts/height_two_cofactor/prefix.py "$seq" --dimension 262400 --threads
 python scripts/height_two_cofactor/prefix.py "$seq" --dimension 262400 --threads 3 --check
 ```
 
-The verified production prefix has SHA-256 `83e3dd11619621705e37a3a5d5a5e8dd9dddc490056492eba83da99182d44b7c` over its moment bytes, excluding the header. The generated `moments.bin.pade-prefix` is 62,976,164 bytes with SHA-256 `c5348891d7933bb1cf2018fb6c35780ab457f89109656aeb15009f0017341eaa`. It certifies two invertible 262,400-by-262,400 Hankel matrices modulo the cofactor. The rank required for the full solve is 524,800. [Proof](../../degree-1229-cofactor-krylov-prefix.tex)
+A longer prefix can reuse the saved rows. For example, after 638,976 moments are committed, the commands below extend the checkpoint to dimension 319,488 and verify the result. Replacement is atomic, so the final solver can read the last completed checkpoint while an extension is running.
+
+```sh
+python scripts/height_two_cofactor/prefix.py "$seq" --dimension 319488 --threads 3 \
+    --from-checkpoint "$seq.pade-prefix"
+python scripts/height_two_cofactor/prefix.py "$seq" --dimension 319488 --threads 3 --check
+```
+
+The first production prefix, at dimension 262,400, has SHA-256 `83e3dd11619621705e37a3a5d5a5e8dd9dddc490056492eba83da99182d44b7c` over its moment bytes, excluding the header. The generated `moments.bin.pade-prefix` is 62,976,164 bytes with SHA-256 `c5348891d7933bb1cf2018fb6c35780ab457f89109656aeb15009f0017341eaa`. It certifies two invertible 262,400-by-262,400 Hankel matrices modulo the cofactor. The rank required for the full solve is 524,800. [Proof](../../degree-1229-cofactor-krylov-prefix.tex)
+
+The extended production prefix, at dimension 319,488, has moment SHA-256 `5658a241dd3d7374deb82cf0bb27ae5db3318f1af449ed63e8f5cd42d8039f3f`. Its 76,677,284-byte checkpoint has SHA-256 `d1eaf1b6b34e3c5ea0448263a41de87554496d2e116338dff7a5d298ace1e5f9`.
 
 The snapshot's original live job is `gf2-height-two-cofactor.service`, with workspace `.lake/1229-height-two-radon`. To query its committed state, use `scripts/height_two_cofactor/run.sh status .lake/1229-height-two-radon`. Fresh replays use the independent directory above.

@@ -103,6 +103,7 @@ def main():
                 source.write_bytes(raw)
                 prepare(source, path, L_true//2, modulus, width)
                 prepare(source, path, L_true//2, modulus, width, check=True)
+                prepare(source, path, 3*L_true//4, modulus, width, prior=path)
                 assert resume(seq, raw, path, width, modulus) == p_true
                 # A changed moment invalidates the saved prefix digest.
                 changed = bytearray(raw)

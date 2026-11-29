@@ -156,7 +156,7 @@ def resume(seq, raw, path, width, modulus):
     return [int(c)*inv % modulus for c in polynomial]
 
 
-def prepare(src, path, size, modulus, width=120, check=False):
+def prepare(src, path, size, modulus, width=120, check=False, prior=None):
     if src.resolve() == path.resolve():
         raise ValueError("the checkpoint and scalar stream must have separate paths")
     raw, digest = digest_moments(src, width, size)
@@ -171,7 +171,8 @@ def prepare(src, path, size, modulus, width=120, check=False):
         a, b = (stream*v).truncate(length), (stream*t).truncate(length)
         certify_rows(stream, ring.gen()**length, a, b, v, t, size, modulus)
     else:
-        write_checkpoint(path, size, digest, pade_rows(seq, modulus), width)
+        previous = read_checkpoint(prior, raw, width, modulus, size) if prior else None
+        write_checkpoint(path, size, digest, pade_rows(seq, modulus, previous), width)
     print(f"Verified offset-zero and offset-one Hankel minors of dimension {size} modulo {modulus}.")
     print(f"Moment prefix SHA-256 {digest.hex()}")
 
@@ -198,14 +199,16 @@ def main():
     parser.add_argument("--dimension", type=int, required=True)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--threads", type=int, default=1)
-    parser.add_argument("--check", action="store_true", help="verify the saved rows by polynomial identities")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--from-checkpoint", type=Path, help="extend verified rows from a smaller prefix")
+    mode.add_argument("--check", action="store_true", help="verify the saved rows by polynomial identities")
     args = parser.parse_args()
     from flint import ctx
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from phase2_minpoly import COFACTOR
     ctx.threads = args.threads
     prepare(args.seq, args.out or args.seq.with_suffix(args.seq.suffix+".pade-prefix"),
-            args.dimension, COFACTOR, check=args.check)
+            args.dimension, COFACTOR, check=args.check, prior=args.from_checkpoint)
 
 
 if __name__ == "__main__":

@@ -1,11 +1,11 @@
 \clearpage
-\section{Half-size Hankel minors for the degree-1229 cofactor}
+\section{Two certified Hankel prefixes for the degree-1229 cofactor}
 \label{sec:1229-cofactor-krylov-prefix}
 Let $C$ be the 943-bit cofactor of $2^{1229}-1$. Use the selected
 $524800$-dimensional, diagonally scaled operator $A$ of the height-two
 model $(6,246)$ and the scalar moments $s_i=u^{\mathsf T} A^i w$
 specified in \path{scripts/height_two_cofactor/README.md}.
-For $m=262400$ both Hankel matrices
+For both $m=262400$ and $m=319488$, the two Hankel matrices
 \[
  H_h=(s_{i+j+h})_{0\le i,j<m},\qquad h=0,1,
 \]
@@ -46,3 +46,11 @@ at dimension $n$. On the first $16384$ production moments, both
 the direct and resumed computations give byte-identical inverse
 coefficients at dimension $8192$. The full production dimension
 is $524800$.
+
+Extending the saved rows to $m=319488$ gives the second result using
+$638976$ scalar moments, whose digest is
+\begin{center}\small\ttfamily
+5658a241dd3d7374deb82cf0bb27ae5db3318f1af449ed63e8f5cd42d8039f3f.
+\end{center}
+The extended rows occupy 76,677,284 bytes. Each claimed rank is a
+lower bound for this particular selected square operator.
