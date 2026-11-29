@@ -1,0 +1,32 @@
+\section{Five terms in degree 173867}
+\label{sec:degree-173867}
+The polynomial
+\[
+       f(X)=X^{173867}+X^{77}+X^{76}+X^{73}+1
+\]
+is primitive over $\mathbb F_2$, and every binary trinomial of its
+degree is reducible. Put $n=173867$, $p=52536637502689$ and
+$P=(2^n-1)/p$. Both $n$ and $p$ are prime by trial division.
+Kruse and Underwood report an ECPP proof of the $52326$-digit
+prime $P$. Their \href{https://t5k.org/primes/page.php?id=142542}{PrimePages
+record 142542} links the
+\href{https://factordb.com/cert/1100000000014408919}{original CM certificate}.
+
+For $r=X\bmod f$, direct calculation gives $r^{2^n}=r$.
+The residues $r^P$ and $r^p$ have Hamming weights $86810$ and
+$86784$, respectively. Since $r$ is a unit, its order is exactly
+$pP=2^n-1$. Its powers exhaust the nonzero residue classes,
+so the quotient is a field. As $n$ is prime and $n\equiv3\pmod8$,
+Swan's criterion leaves only $X^n+X^2+1$ up to reciprocity.
+This trinomial is divisible by $X^6+X^5+X^2+X+1$.
+All irreducibles of degree greater than one have odd weight.
+
+Run \path{scripts/check_173867.py} for the polynomial powers and
+the trinomial divisor. Its optional \texttt{--certificate} argument
+checks the original file digest, the candidate, all $3115$ elliptic
+chain links, their Hasse size inequalities and the terminal prime
+$816236532060129629$. Three links, numbered $593$, $2198$ and
+$2666$, have a child larger than its parent. The implication from
+child primality to parent primality uses the Hasse lower bound on the
+child, so these links are valid in the same bottom-up induction.
+The elliptic scalar multiplications are supplied by the cited proof.
