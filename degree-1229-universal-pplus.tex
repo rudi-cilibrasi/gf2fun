@@ -1,0 +1,87 @@
+\clearpage
+\section{A restriction on $p+1$ for every small prime of the degree-1229 cofactor}
+\label{sec:1229-universal-pplus}
+Let $p\le2^{73}$ be any prime factor of the unresolved cofactor $C$ of
+$2^{1229}-1$. Put $S=2^{22}$ and
+\[
+ D(p)=\prod_{\substack{\ell^a\parallel p+1,\ \ell>S\\
+                         \operatorname{ord}_{\ell}(2)>1229}}\ell^a .
+\]
+Then $D(p)>173187394380$. In particular $p+1$ has either a prime
+factor exceeding this bound with binary order above $1229$, or at least
+two prime factors above $4194304$ with that binary order, counted with
+multiplicity. The complementary part $(p+1)/D(p)$ is at most
+$54534759873$. The earlier Williams test used the primes inert in
+$\mathbb Q(\sqrt{-23})$ to bound a divisor of $p+1$. The present
+congruence argument supplies a nonsplit torus for every $p$ in the stated range.
+If $C$ has thirteen prime factors with multiplicity, the nine-window bound
+places at least two of them in this range, so both their $p-1$ and their
+$p+1$ restrictions apply.
+
+Write $p-1=2458tq$ using the nine-window bound of
+Section~\ref{sec:1229-small-factor-floor}, so $t\le30$ and $q$ is prime
+and exceeds $10^{17}$. The order of $2$ modulo $p$ is odd, hence
+$p\equiv1,7\pmod8$. If $p\equiv3\pmod4$ use a root $u$ of
+$X^2-(6/5)X+1$, and if $p\equiv2\pmod3$ use instead the trace $11/7$.
+Their discriminants are $-(8/5)^2$ and $-3(5/7)^2$, respectively,
+so in each case Frobenius inverts $u$. For the remaining primes,
+$p\equiv1\pmod{24}$ forces $12\mid t$, hence $t=12$ or $24$.
+In particular $5\nmid p-1$. If $p\equiv2,3\pmod5$, use the trace $7$,
+whose discriminant is $45$. Finally, if $p\equiv-1\pmod5$, put
+\[
+ u=\frac{2+\zeta}{2+\zeta^{-1}},\qquad
+ u+u^{-1}=\frac{29+\sqrt5}{22},
+ \quad \sqrt5=1+2(\zeta+\zeta^{-1}),
+\]
+where $\zeta$ has order five in $\mathbb F_{p^2}$. Here also Frobenius
+inverts $u$, so all four choices have order dividing $p+1$. The two
+values of $\sqrt5$ in this last case are both covered by the computation.
+For the use of cyclotomic fields in factoring, see
+\href{https://doi.org/10.1090/S0025-5718-1989-0947467-1}{Bach and Shallit (1989)}.
+
+Set $H=2^{73}+1$ and
+\[
+ E=\left(\prod_{\ell\le S}\ell^{\lfloor\log_{\ell}H\rfloor}\right)
+   \left(\prod_{j=1}^{1229}(2^j-1)\right)^3,
+\]
+where the first product runs over primes. A prime $\ell>S$ has valuation
+at most three in $p+1$. Therefore $D(p)=(p+1)/\gcd(p+1,E)$, and the
+order of $y=u^E$ divides $D(p)$. Compute $z=y+y^{-1}$ by the Lucas
+recurrence $V_0=2$, $V_1=T$, $V_{k+1}=TV_k-V_{k-1}$ over
+$\mathbb Z/C$ or $(\mathbb Z/C)[\sqrt5]$ as appropriate.
+
+For the order test take $w=30030$, $h=22w$, and $J=2^{17}$. Compare
+$V_b(z)$ for $1\le b\le h$, $\gcd(b,w)=1$, with $V_{2hj}(z)$
+for $0\le j<J$. There are $126720$ baby traces and $131072$ giant traces.
+Every positive $s\le(2J-1)h$ coprime to $w$ equals
+$|2hj\pm b|$ for such indices, by rounding to the nearest multiple of
+$2h$ in this range. If $s=\operatorname{ord}(y)$, the two traces agree.
+For each rational branch the product of all differences is a unit
+modulo $C$. In the last branch encode each $a+b\sqrt5$ by the monic
+polynomial $X^2-2aX+a^2-5b^2$. The product of pairwise resultants
+between the two lists is again a unit modulo $C$, precluding equality
+for either specialization of $\sqrt5$. Since the order of $y$ is
+coprime to $w$, these tests give the stated bound. They found no divisor of $C$.
+
+For the same $z$ each branch also checks a unit product over
+$1\le j\le 2^{24}$, with factors $V_{2^j}(z)-z$ or their quadratic
+norms. It follows that $2^j\not\equiv\pm1\pmod{\operatorname{ord}(y)}$
+throughout this interval. If $D(p)$ is prime, the nontrivial order
+of $y$ equals $D(p)$, so this conclusion applies modulo $D(p)$ itself.
+In particular its binary multiplicative order exceeds $16777216$,
+and exceeds $33554432$ if it is even. If $D(p)$ is composite then
+$D(p)>S^2=2^{44}$. The secondary replay uses just the recurrence
+$V_{2k}=V_k^2-2$.
+
+{\sloppy
+The receipt is \path{data/degree-1229-universal-pplus.json}.
+It gives all four traces, wheel products and binary products. The verifier is
+\path{scripts/check_1229_universal_pplus.py}. It checks the congruence
+cover, exponent and planted divisors. The option \texttt{--replay}
+recomputes the traces and products, with an optional GMP backend for
+the quadratic trace. The positive tests split $67\cdot1009$, $101\cdot1009$
+and $109\cdot1009$, the last through both fifth-cyclotomic trace values. On the full
+Mersenne number the first trace gives
+$\gcd(V_E(6/5)-2,2^{1229}-1)=36871\cdot46703$, independently reproducing
+two known prime factors. Use \texttt{--full-control} for this direct
+full-modulus exponentiation.\par}
