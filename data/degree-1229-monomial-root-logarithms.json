@@ -1,0 +1,97 @@
+{
+  "primes": [
+    36871,
+    46703,
+    10543179280661916121033
+  ],
+  "modulus": 18155210416805005140772877421329,
+  "taps": [
+    26,
+    51,
+    615
+  ],
+  "root_hex": "0x7580e724c367f38a451db460017879a1abffc88cdccb7f67c1ea1393cf7eafa18eba54a5379df2ce31f411706ed7aeb0fe840e7ac5cae646e17a982260eb20ae3850fb62948b7ca089ddca2a760248b01319ca146851b6081d2e2212b8d5b6f2c84eeaa376069a0b35b144d613c841f15795bd8196476c0f9d1efadec887c963a3be83afaec916a61cd998c49b2fc482ba2f378c0449c12a06b",
+  "gauss_embedding_shift": 0,
+  "direct": {
+    "r": {
+      "logarithm": 2003933823890319101387302651339,
+      "log_to_height_two_anchor": 13845558460949311023014260343804,
+      "known_prime_order_tests": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "nontrivial_cofactor_projection": true,
+      "residues": [
+        9228,
+        25958,
+        3867464743204799231211
+      ],
+      "collision": {
+        "key": 5430325287179801231,
+        "baby_index": 255285919,
+        "giant_index": 191679320,
+        "frobenius": 459,
+        "sign": 1,
+        "stride": 7987861079288358465707,
+        "prime": 10543179280661916121033,
+        "eta": 9595660204164799817883,
+        "twist": 9,
+        "log": 3867464743204799231211
+      }
+    },
+    "W": {
+      "logarithm": 6551999767085888311458698880401,
+      "log_to_height_two_anchor": 2743751270331173548619751688374,
+      "known_prime_order_tests": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "nontrivial_cofactor_projection": true,
+      "residues": [
+        24015,
+        18864,
+        2749795122125354331069
+      ],
+      "collision": {
+        "key": 7184174439037260479,
+        "baby_index": 287095490,
+        "giant_index": 1118161688,
+        "frobenius": 579,
+        "sign": -1,
+        "stride": 7987861079288358465707,
+        "prime": 10543179280661916121033,
+        "eta": 9595660204164799817883,
+        "twist": 2,
+        "log": 2749795122125354331069
+      }
+    }
+  },
+  "derived": {
+    "W+1": {
+      "logarithm": 9599276825828797727926875889589,
+      "log_to_height_two_anchor": 1565900685524520569138865389151,
+      "known_prime_order_tests": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "nontrivial_cofactor_projection": true
+    },
+    "1+r^589": {
+      "logarithm": 13966562478985835615562941870101,
+      "log_to_height_two_anchor": 375937081086842668467027799302,
+      "known_prime_order_tests": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "nontrivial_cofactor_projection": true
+    }
+  }
+}
