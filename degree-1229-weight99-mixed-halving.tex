@@ -1,0 +1,65 @@
+\clearpage
+\section{Reducing both norm factors for the root with taps 3, 9 and 768}
+\label{sec:1229-weight99-mixed-halving}
+
+In the $j=23$ quotient of Section~\ref{sec:1229-weight99-mixed-places},
+let $P,Q$ denote the degree-$640$ numerator and degree-$576$ denominator
+places over $\mathbb F_4$, respectively. Write $W(U)=N(U(x))$ for the norm
+from the degree-$2458$ binary field of model $21149$ to
+$H=\mathbb F_{2^{1229}}$, and $w=W(X)$. There is an exact identity
+\[
+ \beta^{2^{33}}=w^a\prod_U W(U)^{e_U}
+\]
+with $a$ explicitly recorded. The $1545$ distinct monic irreducibles
+have signed exponents as follows.
+\[
+\begin{array}{r|r|r}
+\deg_{\mathbb F_4}U&e_U&\text{number}\\\hline
+320 &1&1025\\
+320 &-512&4\\
+288 &-1&513\\
+288 &512&3
+\end{array}
+\]
+Every terminal has relative degree $32$ over its respective constant
+field, $\mathbb F_{4^{10}}$ for degree $320$ and $\mathbb F_{4^9}$ for
+degree $288$.
+
+Put $d=\deg P$ or $\deg Q$, $K=\mathbb F_{2^d}$ and $y=x^q$, with
+$q=1024$ for $P$ and $q=512$ for $Q$. Write $x=R(x^{512})$ with
+$R=h_0/h_1$, $h_1(T)=T^2+T$. Put $s=q/512$ and let $h_0^{(s)}$
+raise the coefficients to $s$. Then $x^s=h_0^{(s)}(y)/h_1(y)$.
+For one recorded projectivity $(aX+b)/(cX+e)$ over $K$, the source
+\[
+ S(X)=(aX+b)(cX+e)^q+(cX+e)(aX+b)^q
+\]
+splits over $K$ on an image of the projective $\mathbb F_q$-line.
+Both witnesses have $q+1$ distinct finite roots. The compact
+polynomial whose evaluation at $y$ equals $h_1(y)S(x)^s$ is
+\[
+ (a^s h_0^{(s)}+b^s h_1)(c^qT+e^q)^s
+ +(c^s h_0^{(s)}+e^s h_1)(a^qT+b^q)^s .
+\]
+It contains one prescribed irreducible quadratic over $K$ and has
+four distinct linear residual factors for $P$, three for $Q$.
+The quadratic is chosen over the $q$-twist of the original quaternary
+place because it is evaluated at $y$.
+
+Norming the compact identity over the constants takes the quadratic
+to $W(P)^q$ or $W(Q)^q$. A source point or residual root of quaternary
+degree $d/2$ gives a single copy of its place, and each rational pole
+$X,X+1$ has weight $d/2$. Hence the source exponents before combining
+the equations are $s$, the residual exponents are $-q$, and the pole
+exponents are $qd/2$. To combine them use the numerator equation minus
+twice the denominator equation in exponent notation, then divide by two
+in the odd-order group $H^\times$. If $o$ is the previous $j=23$ offset
+and $\ell=\log_w W(X+1)$, the remaining known exponent is
+\[
+ a=512o+16384(1+\ell)\pmod {2^{1229}-1}.
+\]
+
+The two matrices are in \path{data/degree-1229-weight99-mixed-halving.json}.
+The verifier \path{scripts/check_1229_weight99_mixed_halving.py} recovers
+the factors from the matrices and checks both parent equations and the
+combined signed product in the original binary field. The backend is
+built from \path{scripts/check_1229_q512_norm_root_descent.cpp}.
