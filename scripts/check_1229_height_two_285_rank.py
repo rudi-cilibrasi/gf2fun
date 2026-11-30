@@ -2,7 +2,8 @@
 
 Run --prepare for CPU verification of every compact cubic and the two poles.
 Use --work-dir DIR to generate 1049600 scalar moments with CuPy and verify
-both full Hankel ranks with FLINT. A saved stream avoids repeating the GPU run.
+the full Hankel rank with FLINT and compare the moment and recurrence digests
+to the published receipt. A saved stream avoids repeating the GPU run.
 """
 import argparse
 import gzip
@@ -126,6 +127,8 @@ def certify(work):
     record.write_text(json.dumps(receipt,indent=2)+"\n")
     print(json.dumps(receipt),flush=True)
     require(full,"the chosen pilot did not certify full rank over 36871")
+    published=json.loads((DATA/"degree-1229-height-two-285-rank.json").read_text())
+    require(receipt==published,"the computed rank certificate differs from the published receipt")
 
 
 if __name__=="__main__":

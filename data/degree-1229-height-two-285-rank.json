@@ -1,0 +1,13 @@
+{
+  "model": [
+    6,
+    285
+  ],
+  "prime": 36871,
+  "dimension": 524800,
+  "moments": 1049600,
+  "moments_sha256": "dbd81b4460ede6e48ef501269984be15e7d2f90e0d3642ece25c39ccb8ad8155",
+  "degree": 524800,
+  "constant": 30362,
+  "recurrence_sha256": "72ff78771f9d1d6543853f6bdc38f4220a86ee8f503686fd7c891437f1cad434"
+}
