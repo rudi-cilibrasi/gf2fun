@@ -1,0 +1,115 @@
+\section{Two sextic pencils constrain the index of the Seroussi pentanomial}
+\label{sec:1229-seroussi-twin-sextics}
+
+Let $r$ be the root with taps $(2,6,15)$ in the $(6,246)$ coordinate.
+There are $2{,}016$ explicit equations
+\[
+       r^{10\cdot2^{928}}=M_i R_i
+\]
+in which each $M_i$ is primitive and the remaining place products $R_i$
+are distinct. All the $R_i$ pass the four known prime-index tests.
+In fact
+\[
+       \operatorname{ind}(r)\prod_{i=1}^{2016}\operatorname{ind}(R_i)
+       \mid C .
+\]
+At least $2{,}003$ of the products are primitive, increasing to
+$2{,}004$ if $r$ is imprimitive. The two equation families are obtained
+from different factors of the actual sparse-root representations in
+Sections~\ref{sec:1229-height-two-seroussi-complement}
+and~\ref{sec:1229-seroussi-sextic-frontier}.
+
+\paragraph{The literal shift $457$.}
+Write $q=1024$ and $w(P)=N_{E/H}(P(x))$ as before.
+Of the ten remaining factors of $r^{2^{457}}$, the sextic $P$ has
+ten-bit coefficient mask $\mathtt{14d254bbb8d376f5}$.
+Its cubic factors over $\mathbb F_{q^2}$ are conjugate. The rank-two
+divisibility plane through one of them has $1{,}026$ projective
+points. Each gives $w(P)^q=K_iD_i$. The signed primary quartic
+supports together contain $527{,}715$ distinct labels. The archived
+calibrations account for $496$ of them. Scalar circles supply $479$,
+the nonreal compact rows of the full quartic pencil supply $16$,
+and the global real compact catalogue supplies one. That last factor
+has mask $\mathtt{1d2a6e56e96}$ and signed multiplicity $+1$. Its
+real circle is row $627965$ (zero-based, with index $1024b+c$).
+All $496$ numerical logarithms are units modulo $C$.
+Independent evaluation in the original field and all four known-prime
+powers show that every one of these quartic norms is primitive.
+
+After these calibrations the minimum number of remaining places in an
+individual equation is $482$. Four rows have $482$ quartics, and a
+fifth has $481$ quartics and one auxiliary sextic. The signed
+identities for all five are checked by multiplying the remaining
+polynomials in $E$. To return to the actual pentanomial put
+$T=\prod_{\deg Q>6}w(Q)$ for the other nine factors from
+Section~\ref{sec:1229-seroussi-sextic-frontier}. Then
+\[
+       r^{10\cdot2^{467}}=K_{457}^{q} K_i\;T^qD_i .
+\]
+Raising this identity to $2^{461}$ puts it at the claimed common
+power. In each of the five displayed-size cases the remaining product
+uses $491$ distinct places: the nine original factors have degrees
+$9,27,34,39,62,100,205,253,487$.
+
+\paragraph{The denominator at shift $275$.}
+Write $r^{10\cdot 2^{643}}=VY$ as in
+Section~\ref{sec:1229-height-two-seroussi-complement}. For the
+shift-$275$ reconstruction let $S$ be the signed product of its small
+place norms. Its monic numerator masks are $1391,1419,1539565$ and
+its denominator mask is $1799393$. Thus
+\[
+    Y^{2^{275}}=S\,w(P_{448}P_{768})/w(P_6).
+\]
+The $990$ equations $w(P_6)^q=K'_jD'_j$ of
+Section~\ref{sec:1229-seroussi-sextic-frontier} now give the other
+multipliers $(V^{2^{275}}S)^q/K'_j$. In particular the minus sign
+on the sextic offset persists when comparing the two families.
+
+\paragraph{Direct ordinary halving into cubics is impossible for either sextic.}
+Let $B=\mathbb F_q$, $L=\mathbb F_{q^3}$ and $\bar z=z^{q^3}$ on
+$\mathbb F_{q^6}$. For a root $\alpha$ of either sextic set
+$\gamma^q=\alpha$, $\beta=[6]/(\alpha^2+\alpha+[246])$.
+An ordinary subline pencil over $L$ would give a projectivity
+$M\in\mathrm{PGL}_2(L)$ such that $M(\beta)=M(\gamma)^q$.
+The four inputs $\gamma,\bar\gamma,\beta,\bar\beta$ are distinct,
+so the four outputs are distinct and finite. Their cross ratio
+\[
+ I=\frac{(\gamma+\beta)(\bar\gamma+\bar\beta)}
+          {(\gamma+\bar\gamma)(\beta+\bar\beta)}
+\]
+is preserved. Writing $t=M(\gamma)$, $B_t=t+\bar t$, $D_t=t+t^q$,
+and $\delta=B_t+B_t^q$, this gives the binary-linear system
+\[
+ B_t+B_t^q=\delta,\qquad D_t^2+\delta D_t=I(B_t^2+\delta B_t).
+\]
+The possible $\delta$ form the trace-zero plane in $L/B$.
+Scaling $t$ by $c\in B^\times$ scales $\delta$ by $c$, hence it
+suffices to test its $q+1$ projective directions and zero. For both
+sextics each of the $1{,}025$ nonzero directions is inconsistent.
+At zero the system has rank $50$ on sixty binary coordinates, so its
+kernel is exactly $B$, whose members have coincident outputs. Thus
+neither sextic admits this degree-halving pencil. The replay also
+recovers an injected solution obtained by setting $\beta=\gamma^q$.
+
+\paragraph{Joint index test.}
+Take the $2{,}016$ cofactor exponents $e_i=\log_{W_0}M_i$ at the
+common power. The verifier reconstructs every exponent and coordinate
+and checks all four prime-index powers of the multipliers and their
+quotients into $r^{10\cdot2^{928}}$. It also checks
+\[
+ \gcd\!\left(C,\prod_i e_i\prod_{i<j}(e_i-e_j)\right)=1 .
+\]
+For each prime divisor of $C$ the vanishing of one of the $2{,}017$
+logarithms of $r$ and the $R_i$ therefore precludes the vanishing of
+every other one modulo that prime. The multiplying exponent
+$10\cdot2^{928}$ is coprime to $2^{1229}-1$. The index divisibility
+and the count follow because $C$ has at most thirteen distinct prime
+factors. The order of $r$ is still undetermined.
+
+\begin{sloppypar}
+The ordered decimal strings in the \texttt{exponents} entry of
+\path{data/degree-1229-seroussi-twin-sextics.json.gz} use the $990$
+shift-$275$ rows first. The original-field replay is
+\path{scripts/check_1229_seroussi_twin_sextics.py}. The exhaustive
+ordinary halving test is \path{scripts/check_1229_seroussi_sextic_subline.py}.
+\end{sloppypar}
