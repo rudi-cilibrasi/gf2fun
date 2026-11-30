@@ -39,14 +39,14 @@ def parameters(ring, scalars):
 
 
 def incidence(p, compact, scalars):
-    """All (b,c) with Ff+b(Fg+Gf)+cGg zero modulo p."""
+    """Solve the affine incidence and its real projective endpoint modulo p."""
     z,y,x = [f%p for f in compact]
     for i,j in ((0,1),(0,2),(1,2)):
         det = y[i]*x[j]+y[j]*x[i]
         if not det.is_zero():
             b = (z[i]*x[j]+z[j]*x[i])/det
             c = (y[i]*z[j]+y[j]*z[i])/det
-            return [(b,c)] if z==y*b+x*c and c!=b*b else []
+            return ([(b,c)] if z==y*b+x*c and c!=b*b else []),None
     pivot = next((i for i in range(3) if not x[i].is_zero()),None)
     require(pivot is not None,'zero Gg at cubic target')
     result = []
@@ -54,7 +54,8 @@ def incidence(p, compact, scalars):
         c = (z[pivot]+b*y[pivot])/x[pivot]
         if c!=b*b and z==y*b+x*c:
             result.append((b,c))
-    return result
+    endpoint = y[pivot]/x[pivot]
+    return result,(endpoint if y==endpoint*x else None)
 
 
 def calibrated(f,scalars):
@@ -62,7 +63,7 @@ def calibrated(f,scalars):
 
 
 def census(terms, ring, scalars, compact):
-    hits = []
+    hits, endpoints = [],[]
     profiles = Counter()
     total = 0
     for m,e in terms.items():
@@ -72,7 +73,15 @@ def census(terms, ring, scalars, compact):
         if calibrated(p,scalars):
             continue
         total += 1
-        for b,c in incidence(p,compact,scalars):
+        solutions,endpoint = incidence(p,compact,scalars)
+        if endpoint is not None:
+            quotient,rem = divmod(compact[1]+endpoint*compact[2],p)
+            require(rem.is_zero() and quotient.degree()==3 and quotient.is_irreducible(),
+                    'unexpected projective compact at infinity')
+            cofactor = quotient.monic()
+            require(not calibrated(cofactor,scalars),'unexpected calibrated projective cofactor')
+            endpoints.append((m,bits(endpoint),packed(cofactor)))
+        for b,c in solutions:
             J = compact[0]+b*compact[1]+c*compact[2]
             residual,rem = divmod(J,p)
             require(rem.is_zero() and residual.degree()==3,'incorrect compact factorization')
@@ -81,6 +90,7 @@ def census(terms, ring, scalars, compact):
             profiles[profile] += 1
             if all(calibrated(f,scalars) for f,k in factors):
                 hits.append((m,e,b,c,factors))
+    require(endpoints==[(0x69641678,534,0x6be33a81)],'wrong incidence from circles through infinity')
     require(total==72711 and profiles=={(1,1,1):12,(1,2):31,(3,):25}
             and len(hits)==43,'incorrect exhaustive real compact census')
     return hits
