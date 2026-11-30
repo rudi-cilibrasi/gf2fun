@@ -37,7 +37,7 @@ A coordinate or its inverse is primitive exactly when the middle
 entry is $U$ and the last entry generates $\mathbb F_q^\times$.
 Thus a single order component suffices for all six tests. For
 example if $a,b>0$, $\gcd(ab,U)=1$ and $M$ is primitive, then
-$x$ and $1+x$ are primitive simultaneously.
+$x$ is primitive if and only if $1+x$ is primitive.
 
 Indeed $z$ has degree $k$ and $A+zD$ is the relative minimal
 polynomial up to its leading coefficient. Its constant coefficient,
@@ -254,8 +254,8 @@ the original bound gives $d\le k$. More generally this replacement
 in the minor argument applies to any such relative factor containing
 four exponents with equal opposite pair sums.
 
-\paragraph{All irreducible outer seeds through degree nine.}
-There are $125$ monic irreducibles of degrees $2$ through $9$.
+\paragraph{All irreducible outer seeds through degree eleven.}
+There are $410$ monic irreducibles of degrees $2$ through $11$.
 The following census allows arbitrary signed tap sizes. By reciprocating
 the outer seed take $b>0$, and include all $a\ne0$ with at least one of
 $a,b$ odd. The case $b=0$ gives reciprocals of charts with $a+b=0$,
@@ -267,23 +267,26 @@ They all have at most five terms by direct expansion.
 For the remaining charts with $d>1$ the table counts parameter rows
 $(M,a,b)$ with at most five terms and classifies the resulting polynomial.
 \[
-\begin{array}{c|rrrrrrrr}
- k&2&3&4&5&6&7&8&9\\ \hline
- \text{sparse rows}&5&14&13&11&7&4&6&13\\
- \text{irreducible}&1&9&6&2&5&3&2&3\\
- \text{primitive}&1&4&5&0&2&0&0&0\\
- \max(kd)&8&21&20&15&18&28&32&81
+\begin{array}{c|rrrrrrrrrr}
+ k&2&3&4&5&6&7&8&9&10&11\\ \hline
+ \text{sparse rows}&5&14&13&11&7&4&6&13&5&2\\
+ \text{irreducible}&1&9&6&2&5&3&2&3&5&0\\
+ \text{primitive}&1&4&5&0&2&0&0&0&2&0\\
+ \max(kd)&8&21&20&15&18&28&32&81&20&22
 \end{array}
 \]
-In particular, for these $125$ outer seeds, every primitive five-term
+In particular, for these $410$ outer seeds, every primitive five-term
 pullback of relative degree above one and absolute degree above $20$
 comes from the four dyadic families, up to the stated reciprocals.
-When all three valuations are nonzero the sharp threshold is $12$.
-For the degree-$20$ exception take $M=Y^4+Y^3+1$,
+The threshold $20$ is sharp even with all three valuations nonzero.
+The outer masks $\mathtt{4f3},\mathtt{679}$ with $(a,b)=(-1,2),(1,1)$
+give the primitive degree-$20$ masks $\mathtt{124009},\mathtt{120049}$.
+For an example with a zero valuation take $M=Y^4+Y^3+1$,
 $a=-5$, $b=5$, giving the primitive mask $\mathtt{188011}$.
 The two primitive rows at $k=6$ have masks
 $\mathtt{1099},\mathtt{1321}$ of degree twelve. At $k=9$ the
-two irreducibles of degree $81$ both have index seven.
+two irreducibles of degree $81$ both have index seven. At $k=11$ both
+exceptional degree-$22$ rows factor as two irreducibles of degree eleven.
 
 Here is a finite algorithm for any fixed $M$ and weight cutoff.
 Put $A_0=|a|$, $B_0=b$, and $I=\operatorname{supp}(M)$.
