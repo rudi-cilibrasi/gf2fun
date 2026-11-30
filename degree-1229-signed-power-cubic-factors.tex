@@ -1,0 +1,120 @@
+\section{Calibrated cubic factors in signed powers of the Product and Seroussi roots}
+\label{sec:1229-signed-power-cubic-factors}
+
+Two powers of the reciprocal Product root have just two irreducible
+factors left after removing places of known logarithm. In the
+$(6,246)$ chart write $B=\mathbb F_{1024}$, $H=\mathbb F_{2^{1229}}$,
+$E=BH$ and $w(F)=N_{E/H}(F(x))$. Let $r$ be the Product root with
+taps $(27,50,77)$. The following equalities hold in $H$, with monic
+$B$-irreducibles $P_d$ of the indicated degrees and primitive
+multipliers $w(B_j)$.
+\[
+\begin{aligned}
+ r^{-10\cdot2^{901}}  &=w(B_{901})\,w(P_6)w(P_{1217}),\\
+ r^{-10\cdot2^{1068}} &=w(B_{1068})\,w(P_{448})w(P_{775}).
+\end{aligned}
+\]
+In hexadecimal ten-bit coefficient packing the respective $B_j$ are
+$\mathtt{6cacc127af4b7}$ and $\mathtt{7cb01d9b37535}$.
+The first consists of the three factors $\mathtt{4c8}$,
+$\mathtt{7e7}$ and $\mathtt{5e56a4ed}$. The second consists of
+$\mathtt{5e8}$, $\mathtt{69a}$ and $\mathtt{4b9eddd5}$.
+Each factor occurs once.
+
+\paragraph{The complete bounded search.}
+For each Product and Seroussi root take the unique representative
+of $r^{e2^j}$ of degree below $1229$ over $B$, for $0\le j<1229$ and
+$e\in\{-7,-5,-3,-1,3,5,7\}$. Among the $5{,}732$ cubic occurrences,
+exactly eleven belong to the $585{,}108$ individually calibrated cubics
+of Section~\ref{sec:1229-seroussi-cubic-relation-forest}. Each place is
+counted once per representative. Nine of the eleven occur in the
+original real scalar circles, and the other two occur as individual
+factors of real compact rows of the quadratic pencil.
+\[
+\begin{array}{lrrl@{\qquad}lrrl}
+r&e&j&\text{cubic mask}&r&e&j&\text{cubic mask}\\ \hline
+\mathrm{Product}&-1&727&\mathtt{70e2a10b}&
+\mathrm{Seroussi}&-1&282&\mathtt{63be0474}\\
+ &-1&901&\mathtt{5e56a4ed}&&-1&660&\mathtt{764e7c56}\\
+ &-1&1068&\mathtt{4b9eddd5}&&-3&531&\mathtt{6554faf1}\\
+ &-1&1165&\mathtt{7ebd0ac3}&&-5&89&\mathtt{4d6a2837}\\
+ &-3&405&\mathtt{5c65f708}&&-7&457&\mathtt{747a9fb3}\\
+ &&&&&5&323&\mathtt{50ae2ca9}
+\end{array}
+\]
+For the census, take the product of the ten coefficient conjugates of
+each representative. Intersect that binary polynomial with
+$X^{2^{30}}+X$. A binary irreducible of degree $d$ in the intersection
+splits over $B$ into places of degree $d/\gcd(d,10)$. Keep the cubics
+that divide the original representative and look up their masks in the
+closed catalogue. A separate factorization check multiplies the
+recorded monic irreducibles with their multiplicities and recovers
+the monic representative in each of the eleven cases.
+
+\paragraph{Norms and indices.}
+For each row let $B_j$ denote the product of the displayed cubic and
+all linear and quadratic factors of the representative, with
+multiplicity. The remaining product $J_j$ gives
+$r^{n_j}=w(B_j)w(J_j)$, where $n_j=10 e2^j$ is a unit modulo
+$G=2^{1229}-1$. The leading scalar in $B^\times$ has norm one.
+Original-field evaluation verifies the cofactor logarithms of all
+$47$ distinct individual small factors and aggregate norms taken
+together. Each logarithm is a unit modulo $C$ and each norm passes
+the four known prime-index tests, so all $47$ are primitive.
+
+For each root separately take $v_j=w(J_j)^{1/n_j}$ and
+$b_j=\ell(w(B_j))/n_j\pmod C$, with $\ell(W_0)=1$. Together with
+zero, all $b_j$ are pairwise distinct modulo every prime divisor of
+$C$, as verified by gcds. The known prime-index tests pass for $r$
+and every $v_j$. Since $\ell(v_j)=\ell(r)-b_j$, each prime divisor of
+$C$ divides at most one of these indices. Consequently
+\[
+    \operatorname{ind}(r)\prod_j\operatorname{ind}(w(J_j))\mid C
+\]
+for the five Product rows and separately for the six Seroussi rows.
+
+The four residual places also pass all four known prime-index tests
+individually. Each has a nonidentity projection to the cofactor.
+Their logarithms to $W_0$ at the two smallest primes are
+\[
+\begin{array}{c|rrrr}
+ d&6&1217&448&775\\ \hline
+ \bmod\ 36871&30132&3937&10672&28871\\
+ \bmod\ 46703&4274&29371&44515&36829
+\end{array}
+\]
+The norm calculation evaluates each of the four polynomials at all
+ten conjugates of the original chart coordinate and verifies the
+result in $H$.
+
+\paragraph{The sextic at shift 901.}
+$P_6=\mathtt{19631ba8543bb77e}$ misses the $350{,}088$ Hilbert--90
+sextics and the scalar and calibrated quadratic-pencil circles, both
+real and nonreal. It also misses the projective quartic-root sublines
+of Section~\ref{sec:1229-seroussi-quartic-root-lines} and their
+translation-fixed counterpart in the identity coordinate. In the
+latter chart the three conjugates over $\mathbb F_{q^2}$ of a sextic
+root $t$ determine any incident projectivity over $\mathbb F_{q^2}$ taking
+$R(t)$ to $t$, where $R=[6]/(X^2+X+[246])$. For a subline on the
+translation-fixed chart this projectivity $M$ must satisfy
+$M^{(q)}M=(X\mapsto X+1)$. Conjugating by coefficient Frobenius
+gives $MM^{(q)}=(X\mapsto X+1)$, so $M$ commutes with translation
+by one. Such a projectivity fixes infinity and has slope one.
+Thus $y=t+R(t)$ must satisfy $y^q+y=1$, which fails modulo $P_6$.
+The ordinary degree-halving test over $\mathbb F_{q^3}$ from
+Section~\ref{sec:1229-seroussi-twin-sextics} also fails in all
+$1{,}025$ nonzero projective directions, and the zero-direction
+kernel consists of the scalars. The logarithms of the four
+individual residual places in the two displayed equations remain open.
+
+\begin{sloppypar}
+The full packed factorizations, norm coordinates and logarithms are in
+\path{data/degree-1229-signed-power-cubic-factors.json.gz}.
+Run \path{scripts/check_1229_signed_power_cubic_factors.py} with
+the executable built from \path{scripts/check_1229_height_two_norm_bank.cpp}.
+Use \texttt{--sextic} for the additional geometric tests. The optional
+\texttt{--census} takes the executable built from
+\path{scripts/check_1229_height_two_sparse_pencils.cpp}, together with
+the \texttt{--real-dir} exported by
+\path{scripts/check_1229_seroussi_real_compact_catalogue.py}.
+\end{sloppypar}
