@@ -1,0 +1,56 @@
+\paragraph{One explicit prime for each dyadic norm.}
+Write $H=\mathbb F_{2^{1229}}$, $k=\mathbb F_{2^{20}}$ and let
+$g\in H$ be the certified generator. For $z=w(A),w(D)$ the table
+gives the degrees over $k$ of explicit monic irreducibles $P$ for which
+\[
+                     z=g^c N_{Hk/H}\bigl(P(g)\bigr).
+\]
+The receipt gives each exponent $c$ modulo $G$ and all coefficients
+of its corresponding $P$ in the basis with modulus $X^{20}+X^3+1$.
+Every scalar $g^c$ in these identities has order $G$.
+
+\[
+\begin{array}{c|l}
+  z & \deg_k P\ \text{(number of representatives)} \\ \hline
+  w(A)&60\ (16),\ 59\ (1)\\
+  w(D)&60\ (16),\ 59\ (1),\ 58\ (1)
+\end{array}
+\]
+
+To obtain a representative, take $s=919345j$ for successive
+nonnegative integers $j$ and solve for the binary
+polynomials $V$ of degree at most $29$ for which the reduced
+representative of $zg^sV(g)$ has degree at most $1209$ in $g$.
+The second search used the bound $1203$.
+These are linear equations in the coefficients of $V$. Retain a
+coprime numerator and denominator of the form $UQ,V$, where all
+irreducible factors of $U,V$ have degrees dividing $20$ and $Q$ is
+irreducible of degree $20d$. Their factor-base logarithms give
+\[
+   c=\log_g U(g)-\log_g V(g)-s\pmod G,\qquad z=g^cQ(g).
+\]
+The binary prime $Q$ splits over $k$ into twenty conjugates of one
+degree-$d$ prime $P$. As $\gcd(1229,20)=1$, the automorphisms of
+$Hk/H$ act on the coefficients through the full group of $k/\mathbb F_2$
+and fix $g$. Thus $N_{Hk/H}(P(g))=Q(g)$. Subtracting $c$ from the
+three-prime logarithm of $z$ gives a numerical residue for each
+remaining prime norm.
+
+For either target, the sixteen degree-$60$ prime norms include at least
+three primitive elements. In fact, all the displayed representatives for
+this target pass the four known prime-index tests, and their scalar
+exponents have pairwise differences coprime to $G$. Two different
+prime norms therefore have primitive quotient. For any prime $\ell$
+of the cofactor $C$, at most one of the listed norms can be an
+$\ell$-th power in $H$. The thirteen-prime bound of
+Section~\ref{sec:1229-small-factor-floor} proves the claim. Counting
+all the displayed degrees gives at least four primitive prime norms
+for $w(A)$ and five for $w(D)$. All $35$ binary primes are distinct
+and have degree below $1229$, so their values at $g$ are distinct as well.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_dyadic_one_place.py} checks the
+coefficient products, the full-field scalar identities and the
+three-prime projected powers from
+\path{data/degree-1229-seroussi-dyadic-one-place.json}.
+\end{sloppypar}
