@@ -9,16 +9,18 @@ import argparse
 from collections import Counter
 from fractions import Fraction
 from functools import cache
-from itertools import combinations, combinations_with_replacement, product
-from math import comb, gcd, isqrt
+from itertools import combinations, combinations_with_replacement, permutations, product
+from math import comb, gcd, isqrt, lcm
 
 from flint import fq_default_ctx
+from sympy import Matrix, factorint
 
 from check_1229_elliptic_monomial_graphs import (
     MAPS, N, ONE, R, X, abscissa, exponents, projective_images, specialize,
 )
 from check_1229_frobenius_height import read_supports
 from check_degree_1229 import GROUP, KNOWN, PRIMES
+from check_large_circle_orders import mersenne_prime
 from check_three_point_sparse_pullbacks import require
 
 
@@ -162,6 +164,69 @@ def sparse_points():
             require(count == expected, "incorrect zeta input")
 
 
+# The torus coordinates U,V are retained when comparing presentations.
+CURVES = (
+    ((0, 0), (1, 0), (2, 0), (1, 1), (1, 2)),
+    ((0, 0), (0, 1), (1, 2), (3, 0), (3, 1)),
+    ((0, 1), (1, 0), (1, 1), (1, 2), (3, 1)),
+)
+
+
+def normalized_positions(shape, u, v):
+    raw = sorted({i*u + j*v for i, j in shape})
+    return tuple(x-raw[0] for x in raw)
+
+
+def overlap(left, right):
+    supports = set()
+    for match in permutations(right):
+        x0, y0 = left[0]
+        a0, b0 = match[0]
+        matrix = Matrix([[x-x0, y-y0, a0-a, b0-b]
+                         for (x, y), (a, b) in zip(left[1:], match[1:])])
+        kernel = matrix.nullspace()
+        require(len(kernel) <= 1, "unexpected affine equivalence of two curves")
+        if not kernel:
+            continue
+        vector = kernel[0]
+        scale = lcm(*(int(z.q) for z in vector))
+        u, v, a, b = (int(z*scale) for z in vector)
+        if not all((u, v, a, b)):
+            continue
+        forward = normalized_positions(left, u, v)
+        require(forward == normalized_positions(right, a, b), "wrong correspondence")
+        if len(forward) == 5 and gcd(*forward) == 1:
+            supports.add(min(forward, tuple(forward[-1]-k for k in reversed(forward))))
+    return supports
+
+
+def whole_examples():
+    joint = []
+    for left, right in combinations(CURVES, 2):
+        supports = overlap(left, right)
+        primitive = set()
+        for taps in supports:
+            f = sum((X**k for k in taps), R.zero())
+            group = (1 << taps[-1])-1
+            if f.is_irreducible() and all(X.pow_mod(group//p, f) != 1 for p in factorint(group)):
+                primitive.add(taps)
+        joint.append((len(supports), primitive))
+    require(joint == [(0, set()), (2, set()), (2, {(0, 1, 3, 4, 6), (0, 1, 3, 6, 7)})],
+            "wrong joint primitive supports")
+    for n in (1279, 9941):
+        mersenne_prime(n)
+    for model, n, a, b, taps in (
+        (0, 1279, -47, 616, (47, 94, 663)),
+        (1, 9941, 319, 4811, (957, 4811, 5768)),
+        (2, 9941, -2707, 4527, (887, 5414, 8121)),
+    ):
+        group = (1 << n)-1
+        require(normalized_positions(CURVES[model], a, b) == (0, *taps, n)
+                and gcd(a*b, group) == 1 and (a-b) % group, "incorrect whole example")
+        require((X**n + sum((X**k for k in taps), ONE)).is_irreducible(),
+                "reducible whole example")
+
+
 def bounds():
     q = GROUP+1
     lower = 306915609028624514345
@@ -180,5 +245,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     census(args.direct)
     sparse_points()
+    whole_examples()
     bounds()
     print("15 shapes, 2,028 degree-1229 supports, four sparse curve points and both density bounds verified.")

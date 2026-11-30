@@ -88,6 +88,36 @@ and $V+V^{-1}$ differ in every odd extension degree, since their sum
 is $1+U^2+U$. In particular neither coordinate can be a signed
 Frobenius power of the other there.
 
+\paragraph{Whole primitive pentanomials on the three curves.}
+In degree $1279$ the elliptic equation has a whole primitive pentanomial
+with taps $(47,94,663)$ and exponents $(a,b)=(-47,616)$. In degree
+$9941$ each genus-two curve gives a whole primitive pentanomial:
+\[
+\begin{array}{c|c|r|r}
+ &\text{interior exponents}&a&b\\ \hline
+ C_0&(957,4811,5768)&319&4811\\
+ C_1&(887,5414,8121)&-2707&4527
+\end{array}
+\]
+All three examples have distinct primitive coordinates $r^a,r^b$.
+Direct irreducibility and Lucas--Lehmer tests suffice.
+
+Over \emph{all} degrees, up to reciprocity exactly two primitive
+pentanomials arise on more than one of these three displayed equations
+with these torus coordinates. Both occur on $C_0$ and $C_1$, with exponents
+$\{0,1,3,4,6\}$ and $\{0,1,3,6,7\}$. To exhaust the possibilities,
+match the five positions of the two planar supports in all $120$ ways.
+Subtract the first matched position from each of the others to get four
+homogeneous linear equations in the four signed specialization exponents.
+For each pair of distinct curves all kernels have dimension at most one.
+The exponent gcd of a primitive polynomial is one, since otherwise its
+root order would be at most $h(2^{n/h}-1)$ for some $h>1$ dividing $n$.
+Thus each one-dimensional kernel supplies only its primitive integer
+vector up to sign. After discarding coincidences, zeros among the four
+exponents, and nonsaturated supports, the three comparisons
+$(E,C_0),(E,C_1),(C_0,C_1)$ give respectively zero, two and two
+reciprocal pairs. Testing irreducibility and order gives the stated list.
+
 \paragraph{Primitive coordinates over all sufficiently large binary fields.}
 Let $q=2^n$, $M=q-1$, and $\theta=\varphi(M)/M$. On each of the three
 curves the number $H(q)$ of rational points for which $U,V$ both have
