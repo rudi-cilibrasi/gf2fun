@@ -1,0 +1,45 @@
+{
+  "odd_bound": 255,
+  "entries": 122719872,
+  "fingerprint_pairs": 18,
+  "distinct_signed_orbits": 122719854,
+  "distinct_field_values": 301645401132,
+  "projective_polynomials_sha256": "7cf80391ed28731cf0a37897ff243998282efb09ff8ecb3168f5838bbc6ae9b6",
+  "signatures_le64_sha256": "a341ce2de5f8ffd30054249129304558adf56e000ce2858fa23466de7e09d691",
+  "roots": [
+    {
+      "row": 176563,
+      "taps": [
+        140,
+        503,
+        897
+      ],
+      "coordinate": "0x5825f5ad1604372db4a39a179aed73a1a90473ac7d1610822d902fc6a88dc430d332ca7a0cb24ae222f48c79301f40f64c51cabf424b142ea2538aa6093ce67063b1d7ba1aeea3729cc2396579f8f14af5c70e45651fa34cbcc10dbcbc572a4d6cd4557574d2554ea3c6f24da03b819b6f7463d942e5ffbdb39ea4a0603a9f0ada1e925b06e25e564b44e8d4037265537eecc9b86b14043b684"
+    },
+    {
+      "row": 198840,
+      "taps": [
+        166,
+        249,
+        332
+      ],
+      "coordinate": "0xb4a828e3530a304707f87a47f8794d15c48cb0d91b6b1ffbe2e17e11b66bac041911f5360a54611368e5793b45652f40d6ac046505dd7679ba3e3dc8cdce17f0f1a55eadc2f8e3596779db7a194d514aaaed69e96dae00bf64d973aef6ec9fb51532c4d3220d2b55414306fae448160f6b47b06891078ae4709048408ae0ee7ddd3166f35314a4c01e7651406f3d0ac9f573c7683a641ed271c"
+    }
+  ],
+  "links": [
+    {
+      "left": [
+        176563,
+        0,
+        1
+      ],
+      "right": [
+        198840,
+        0,
+        7
+      ],
+      "sign": -1,
+      "shift": 945
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+\clearpage
+\section{Small powers of all sparse projective images}
+\label{sec:1229-projective-power-self}
+
+Let $K$ be the product of the four known prime divisors of
+$2^{1229}-1$, and put $C=(2^{1229}-1)/K$. For each of the $319{,}583$
+reciprocal pairs take its atlas representative $r$ and form
+\[
+                 X=r^K,\qquad Y=(1+r)^K,\qquad Z=Y/X .
+\]
+For each of the $958{,}749$ labels $U\in\{X,Y,Z\}$ and every positive
+odd $a\le255$, compare $U^a$ up to inversion and binary Frobenius.
+The $122{,}719{,}872$ inputs give $122{,}719{,}854$ distinct signed
+orbits, or $301{,}645{,}401{,}132$ distinct elements of the order-$C$
+subgroup. Each orbit has size $2458$: every projected label is
+nontrivial, all the exponents are units, and an odd Frobenius cycle of
+nonidentity elements cannot contain the inverse of one of its members.
+
+Exactly $18$ unordered input pairs have the same signed orbit. In the
+original common field their unique reduced relation is
+\[
+             r_{176563}=\bigl(r_{198840}^{\,7}\bigr)^{-2^{945}} .
+\]
+The supports are $(140,503,897)$ and $(166,249,332)$, respectively.
+The $18$ pairs multiply both exponents by an odd $m\le35$. In
+particular neither translated chart gives a further equality, within
+one sparse row or between two rows.
+
+For every pair of distinct labels $U,V$ except this single pair of
+original roots, take any independent signed conjugates $U',V'$.
+The $257^2=66{,}049$ values
+\[
+                   (U')^i(V')^j,\qquad 0\le i,j\le256,
+\]
+are distinct in the projected subgroup. Indeed a collision with both
+differences nonzero would equate two powers whose positive odd parts
+are at most $255$. The independent shifts absorb the powers of two,
+including the endpoint $256=2^8$, and inversion absorbs either sign.
+If just one difference is nonzero, it is smaller than the order of
+either label: every prime divisor of $2^{1229}-1$ has order of $2$
+equal to $1229$, hence is at least $2459$.
+Reciprocating a sparse representative sends $(X,Y,Z)$ to
+$(X^{-1},Z,Y)$, so the same assertion applies in both orientations.
+
+The checker \path{scripts/check_1229_projective_power_self.py} rebuilds
+the three projected minimal polynomials per row, compares the original
+chart to its earlier full bank by SHA-256, and independently checks
+all three polynomials in three local sparse fields. The signed-trace
+census of Section~\ref{sec:1229-sparse-power-self} gave $18$ matching
+fingerprint pairs. Exact minimal-polynomial comparisons confirmed all
+$18$, and the checker verifies the displayed lift by powering the two
+archived roots in the original field.

@@ -10,7 +10,7 @@
 namespace {
 using namespace projected_power_traces_1229;
 namespace fs = std::filesystem;
-constexpr size_t rows = 319583, block_rows = 2048, buckets = 65536;
+constexpr size_t sparse_rows = 319583, block_rows = 2048, buckets = 65536;
 using Word = uint64_t;
 struct Key { uint32_t high, low, index; };
 static_assert(sizeof(Key) == 12);
@@ -20,6 +20,7 @@ fs::path path(const fs::path& dir, int max, size_t first) {
 }
 
 void make_blocks(const std::vector<Record>& records, const fs::path& dir, int max, size_t width) {
+    const size_t rows = records.size();
     fs::create_directories(dir);
     #pragma omp parallel for schedule(dynamic,1)
     for (size_t first = 0; first < rows; first += block_rows) {
@@ -43,7 +44,7 @@ void make_blocks(const std::vector<Record>& records, const fs::path& dir, int ma
 }
 
 template<typename Action>
-void read_blocks(const fs::path& dir, int max, size_t width, Action action) {
+void read_blocks(const fs::path& dir, int max, size_t width, size_t rows, Action action) {
     for (size_t first = 0; first < rows; first += block_rows) {
         const auto count = width*std::min(rows-first,block_rows);
         std::vector<Word> data(count);
@@ -55,12 +56,13 @@ void read_blocks(const fs::path& dir, int max, size_t width, Action action) {
 }
 
 void scan(const std::vector<Record>& records, const fs::path& dir, int max, size_t width) {
+    const size_t rows = records.size();
     std::vector<size_t> offsets(buckets+1);
-    read_blocks(dir,max,width,[&](Word key,uint32_t){ ++offsets[1+(key>>48)]; });
+    read_blocks(dir,max,width,rows,[&](Word key,uint32_t){ ++offsets[1+(key>>48)]; });
     std::partial_sum(offsets.begin(),offsets.end(),offsets.begin());
     std::vector<size_t> cursor(offsets);
     std::vector<Key> data(rows*width);
-    read_blocks(dir,max,width,[&](Word key,uint32_t index) {
+    read_blocks(dir,max,width,rows,[&](Word key,uint32_t index) {
         data[cursor[key>>48]++] = {uint32_t(key>>32),uint32_t(key),index};
     });
     long candidates = 0;
@@ -97,7 +99,10 @@ void scan(const std::vector<Record>& records, const fs::path& dir, int max, size
 }
 
 int main(int argc,char** argv) {
-    if (argc != 4) throw std::invalid_argument("expected sparse.poly checkpoint-directory odd-bound");
+    const bool projective = argc == 5 && std::string(argv[4]) == "--three-charts";
+    if (argc != 4 && !projective)
+        throw std::invalid_argument("expected sparse.poly checkpoint-directory odd-bound [--three-charts]");
+    const size_t rows = projective ? 3*sparse_rows : sparse_rows;
     const int max = std::stoi(argv[3]);
     if (max<7 || max>2047 || !(max&1)) throw std::invalid_argument("invalid power bound");
     const size_t width = (max+1)/2;
