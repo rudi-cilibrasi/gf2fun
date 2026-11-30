@@ -1,0 +1,173 @@
+\section{Finiteness of the exceptional five-term three-point pullbacks}
+\label{sec:three-point-sparse-pullback-finiteness}
+
+Fix a monic binary polynomial $M$ of degree $k$, with constant
+coefficient one and at least three terms. Take $h=X^b(1+X)^a=A/D$
+in lowest terms with $b>0$, $a\ne0$, and at least one of $a,b$ odd.
+\emph{Only finitely many such charts give a polynomial
+$D^kM(A/D)$ of weight at most five in which the supports of two
+different outer summands intersect.} For irreducible $M$ of degree
+at least two, the only infinite families of five-term charts are
+therefore the four dyadic families of
+Section~\ref{sec:three-point-sparse-pullbacks}, up to finitely many
+exceptions. In particular every fixed irreducible seed of degree
+other than two or four gives a bounded degree for a primitive
+five-term pullback. This also covers signed $b$ by reciprocating the
+outer seed. Inversion of $X$ treats $b=0$ and $a\ne0$; when $a=0$
+a root has order at most $|b|(2^k-1)$.
+
+\paragraph{A five-term obstruction in two variables.}
+For nonzero binary Laurent polynomials $U(X),V(Y)$ vanishing at one
+and any binary $N$ with constant one and at least three terms,
+\[
+                         \operatorname{wt} N(U(X)V(Y))\ge7 .
+\]
+Indeed write $H=N(UV)+1$. Its coefficient matrix has rank
+$\operatorname{wt}(N)-1$ over $\mathbb F_2$. The distinct positive
+powers of $U$ indexed by the support of $N$ are linearly independent,
+as are the corresponding powers of $V$, and $H$ is the sum of their
+paired outer products. Its column space is exactly the span of those
+powers of $U$. Moreover $H(X,1)=H(1,Y)=0$. Make the exponents of $X$
+and $Y$ the two vertex sets of a simple bipartite graph with one
+edge per monomial of $H$. Each vertex has even degree. If $N(UV)$
+has at most five terms this graph has at most six edges. Its nonempty
+part is a single cycle of length four or six, since an even graph
+decomposes into edge-disjoint cycles. A four-cycle has matrix rank
+one. A six-cycle has three active rows and three columns and rank
+two: the three distinct nonzero rows sum to zero. Thus $N$ has
+exactly two positive exponents $i,j$. Each of $U^i,U^j$ is supported
+on at most three exponents and vanishes at one, so it is a binomial.
+The multiplicity at one of a Laurent binomial is a power of two;
+for $U^i$ it is $i\operatorname{ord}_1(U)$. Consequently $i,j$ are
+powers of two. Frobenius preserves the constant coefficient of a
+binary Laurent polynomial, so $(UV)^i+(UV)^j$ has constant coefficient
+zero. Adding one to its six terms gives seven. Finally $N(UV)$ has
+odd weight by evaluation at $(1,1)$, proving the bound. It is attained
+by $N=1+Z+Z^2$, $U=1+X$, $V=1+Y$.
+
+\paragraph{A repeated binary block with all output exponents recorded.}
+Write $C=|a|$, $I=\operatorname{supp}M$ and $j_i=i$ if $a>0$,
+$j_i=k-i$ if $a<0$. A support intersection implies
+$b\le kC$ and $2^{v_2(C)}\le k$ by the shift and congruence argument
+of Section~\ref{sec:three-point-sparse-pullbacks}. That part of the
+argument uses only the intersection and separability. We will in fact
+prove finiteness under these two necessary bounds alone.
+
+If there are infinitely many exceptions, fix the sign and the exact
+output weight $t\le5$ on an infinite subset. Consider the synchronous
+binary representations, most significant digits first, of the solutions to
+\[
+ \sum_{i\in I} X^{ib}(1+X)^{j_i C}
+                   =\sum_{l=1}^{t}X^{e_l},\qquad 0\le e_1<\cdots<e_t,
+ \qquad b,C>0,\quad b\le kC,\quad 2^{v_2(C)}\le k,
+\]
+with the separability condition and without a common leading zero
+column. These words form a regular language. For completeness, attach
+one binary polynomial $H_i$ to each left summand, initially one, and
+one $H'_l$ to each right monomial. On appending digits
+$(\delta_C,\delta_b,\delta_1,\ldots,\delta_t)$ to the integers,
+the even and odd coefficient sections of the new difference are
+the old exponent expressions with coefficient tuples replaced by
+\[
+     H_i\longmapsto\Lambda_e(H_iX^{i\delta_b}(1+X)^{j_i\delta_C}),
+      \qquad H'_l\longmapsto\Lambda_e(H'_l X^{\delta_l}),
+      \qquad e=0,1 .
+\]
+Here $\Lambda_e$ retains terms of parity $e$ and halves their exponents
+after removing $e$. The coefficient degrees stay at most $i+j_i$
+and one, respectively. Store a zero-test bit for each of the finitely
+many tuples; the new bit is the conjunction of the two child bits.
+For all input exponents zero the bit tests the sum of the coefficients.
+The remaining conditions are finite-state binary comparisons, multiplication
+by the fixed integer $k$, and tests of finitely many end digits.
+
+An infinite regular language contains words $P S^j Q$, $j\ge0$,
+with one fixed nonempty block $S$. Put $l=|S|$, $D_j=2^{lj}$,
+$n=2^l-1$. In every track the represented integer has the form
+$(u_1D_j+u_0)/n$ for fixed signed integers $u_1,u_0$, by the
+geometric series for the repeated block. In particular write
+$nC_j=c_1D_j+c_0$. Necessarily $C_j$ is unbounded: bounded $C_j$
+bounds $b_j$ and all the distinct output exponents, contrary to
+the unbounded canonical word lengths. Thus $c_1>0$.
+
+We also need $c_0>0$. Let $s=\min\{j_i:j_i>0\}$ and let $m$ be
+its odd part. Removing the unique $j_i=0$ monomial leaves a
+polynomial with weight at most six and multiplicity $sC_j$ at one.
+The end-gap lemma gives $\operatorname{popcount}(sC_j)\le2$.
+Pass to an infinite subsequence with $v_2(C_j)=u$, possible because
+$2^u\le k$. For large $j$ this implies
+$m C_j=2^u(1+2^{v_j})$: the alternative with only one bit bounds $C_j$.
+The numbers $2^{v_j-lj}$ converge to $mc_1/(2^u n)>0$.
+A convergent sequence of binary powers with positive limit is
+eventually constant. Comparing the two affine expressions in $D_j$
+now yields $c_0/n=2^u/m>0$.
+
+\paragraph{Separating the two Frobenius coordinates.}
+Over $\overline{\mathbb F}_2$ take two copies of the Fermat curve
+\[
+                       X^n+S^n=1,\qquad Y^n+T^n=1 .
+\]
+The projective curve is geometrically irreducible: for odd $n$ its
+plane model is smooth, and two distinct projective components would
+meet. This includes the line $n=1$. The graphs
+$(Y,T)=(X^{D_j},S^{D_j})$ for infinitely many $j$ are Zariski dense
+in the product. They are distinct irreducible curves (their
+$Y$-coordinates are different powers of the nonconstant $X$); a proper
+closed subset of this irreducible surface has only finitely many
+curve components.
+
+Let $nb_j=b_1D_j+b_0$ and similarly $ne_{l,j}=e_{l,1}D_j+e_{l,0}$.
+Substitute $X^n$ for the original indeterminate in each accepted
+identity. On the graph its two basic powers become
+$X^{b_0}Y^{b_1}$ and $S^{c_0}T^{c_1}$. Put $i_0=0$, $\epsilon=1$
+in the positive chart and $i_0=k$, $\epsilon=-1$ in the negative one,
+so $i=i_0+\epsilon j_i$. Divide by the monomial
+$X^{i_0b_0}Y^{i_0b_1}$. By density the following identity holds
+as rational functions on the product:
+\[
+  \sum_{i\in I} Z^{j_i}
+     =\sum_{l=1}^t X^{e_{l,0}-i_0b_0}Y^{e_{l,1}-i_0b_1},
+  \qquad
+  Z=X^{\epsilon b_0}Y^{\epsilon b_1}S^{c_0}T^{c_1}.
+\]
+Laurent monomials cause no difficulty since their denominators are
+nonzero on the dense open torus. For a primitive $n$th root $\zeta$,
+the automorphism $S\mapsto\zeta S$ fixes the right side, including
+all its denominators. The powers $Z^{j_i}$ are linearly independent
+over the constants since $Z$ is nonconstant (it vanishes at $S=0$
+for generic $(Y,T)$). Subtraction therefore gives $n\mid c_0 j_i$
+for every $i$. Independently twisting $T$ gives $n\mid c_1 j_i$.
+With $g=\gcd_i j_i$ we obtain the Laurent polynomial factorization
+\[
+ Z^g=U(X)V(Y),\qquad
+ U=X^{\epsilon g b_0}(1+X^n)^{g c_0/n},\quad
+ V=Y^{\epsilon g b_1}(1+Y^n)^{g c_1/n}.
+\]
+Both exponents on the binomials are positive integers. Now
+$N(H)=\sum_{i\in I}H^{j_i/g}$ has constant one and at least three
+terms, and $U,V$ vanish at one. The two-variable obstruction requires
+at least seven monomials; the displayed right side has at most five.
+Here $X,Y$ are algebraically independent on the product. This
+contradiction proves finiteness.
+
+For irreducible $M$, every remaining disjoint-support chart of weight
+at most five consists of a monomial and two binomials. As in
+Section~\ref{sec:three-point-sparse-pullbacks}, the two positive
+$j_i$ and $|a|$ are powers of two, and irreducibility leaves precisely
+the stated quadratic and quartic seeds and signs. Thus the finite
+Cartier enumeration outside the four families terminates for every
+irreducible seed.
+
+The hypothesis of three outer terms is sharp. For $M=1+Y^k$ and
+either sign of $a$, weight at most five holds exactly when
+$\operatorname{popcount}(k|a|)\le2$. One summand is a monomial and
+the other has $2^{\operatorname{popcount}(k|a|)}$ terms. In the
+negative chart $b=|a|$ always makes the two intersect. If $m$ is the
+odd part of $k$, infinitely many colliding separable charts exist
+exactly when $m=1$ or $2^v\equiv-1\pmod m$ is solvable. Indeed take
+$|a|=(2^v+1)/m$ odd in this congruence; necessity follows because an
+odd $m>1$ cannot divide one binary power. For $k$ a power of two one
+can also take $a=-(2^v+1)$, $b=1$ with all three valuations nonzero.
+The two-variable support and binary coefficient
+section checks can be replayed with
+\path{scripts/check_three_point_sparse_finiteness.py}.
