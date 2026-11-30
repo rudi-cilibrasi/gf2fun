@@ -1,0 +1,25 @@
+{
+  "factors_sha256": "fbeaac66044094b4026910f5ea63d57adbc1bb85bc6706018450229b91465637",
+  "logs_sha256": "0dde8c72600248e4fb155ca47a252b57cc3ca8c7ac88774cc50fb025eaf5586d",
+  "coordinates_sha256": "9a42a565ca41795289dc4ed0288e19e799c8c811340cf7cf2926662efc9e5954",
+  "flags_sha256": "2f15911f5eb3c1b649b0eea120858c6d4c89561d2b9a0ab010e2400e1c93d445",
+  "projected_sha256": "5674d92624ee6bd847154a661a64a778bbe751f78652e344222dfb228e1ade1b",
+  "sparse_scan": "source powers 327252992 reference powers 16777216 reduced trace candidates 1 exact matches 0 control passed",
+  "profile_orders": {
+    "12": [
+      87513,
+      2,
+      0
+    ],
+    "4+8": [
+      130688,
+      2,
+      5
+    ],
+    "4+4+4": [
+      43934,
+      0,
+      0
+    ]
+  }
+}

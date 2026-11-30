@@ -1,0 +1,105 @@
+\section{Orders in 11,349 equations for the original Seroussi root}
+\label{sec:1229-seroussi-quartic-root-residuals}
+
+Let $r$ be the degree-$1{,}229$ Seroussi pentanomial root with taps
+$(2,6,15)$, $G=2^{1229}-1$ and $C$ its remaining composite cofactor.
+There are $11{,}349$ explicit signed residual products $D_i$ in
+equations for $r$. At least $11{,}335$ of them are primitive in
+$H=\mathbb F_{2^{1229}}$. Moreover
+\[
+          \operatorname{ind}(r)\prod_i\operatorname{ind}(D_i)
+                 \mid 36{,}871\,C,
+\]
+and the displayed indices are pairwise coprime. If $r$ is imprimitive
+the lower bound for the residuals increases to $11{,}336$.
+
+\paragraph{Changing one quartic in the signed equation.}
+Start with the signed degree-eleven frontier of
+Section~\ref{sec:1229-seroussi-cubic-relation-forest}.
+Section~\ref{sec:1229-seroussi-quartic-root-incidence} gives one
+projective compact $U_i$ for each of $9{,}332$ of its quartics $P_i$.
+Every $P_i$ occurs once in its compact, and all the other irreducibles
+of that compact lie outside the signed support. The $9{,}332$ factor
+lists are pairwise disjoint. Of these, $4{,}732$ contain a quartic
+and an octic, and $4{,}600$ contain three quartics.
+Reconstructing every circle sum and multiplying the ten conjugates in
+the original extension gives $9{,}332$ primitive values $w(U_i)$.
+The projective logarithms are pairwise distinct. Nine rows also
+belong to the affine census of Section~\ref{sec:1229-seroussi-quartic-root-lines}.
+
+In the affine and signed banks together, subtract all available quartic
+logarithms from the scalar circles and translation-fixed test of
+Section~\ref{sec:1229-seroussi-eleven-circle-logs}, the original
+quartic pencil and the real compact table. This isolates a further
+$129$ irreducible octics and $149$ products of two quartics.
+Direct powering gives order $G$ for every one. The latter count
+includes eight pairs from the signed quartic frontier.
+
+Write $e_i$ for the integer weight of $P_i$ in the local signed
+product and $k$ for the logarithm of the whole-root multiplier
+after the cubic relation forest. The sign of the local product is
+reversed in the whole-root equation. Replacing $P_i$ by the other
+factors of $U_i$ therefore changes the whole-root multiplier from
+$K$ to $K_i=K w(U_i)^{-e_i}$. Put $v_i=e_i\ell(w(U_i))\bmod C$.
+Including the original equation gives $9{,}333$ multipliers with
+logarithms $k$ and $k-v_i$. Their residuals are the corresponding
+quotients of $r^{10\cdot2^{693}}$. Exact field arithmetic checks the
+four known prime powers of each multiplier and residual. There is a
+single index-$36{,}871$ failure on each side, at different rows.
+Every multiplier has a unit cofactor logarithm.
+
+\paragraph{Joining the two sextic branches.}
+Raise these $9{,}333$ equations to the power $2^{235}$ to put them
+in the $r^{10\cdot2^{928}}$ normalization of the $2{,}016$ sextic
+equations in Section~\ref{sec:1229-seroussi-twin-sextics}. The change
+preserves indices. Form the list $S$ of $11{,}349$ aligned
+multiplier logarithms and append zero. The verifier constructs
+$F(T)=\prod_{s\in S\cup\{0\}}(T-s)$ over $\mathbb Z/C$ and verifies
+\[
+              \gcd\!\left(C,\prod_{s\in S\cup\{0\}}F'(s)\right)=1.
+\]
+Thus the offsets are distinct modulo every prime dividing $C$.
+For any such prime at most one of the residuals or $r$ can have a
+nontrivial index at that prime. The root power used in both families
+is coprime to $G$. The known-prime tests and the upper bound of
+thirteen prime divisors of $C$ now prove the claims. The cofactor
+index of the original root remains undetermined.
+
+\paragraph{Independent changes in the same equation.}
+The disjoint factor lists give $2^{9332}$ distinct formal signed
+products by choosing any subset of the quartics to replace. For
+every such choice there are $9{,}333$ variants obtained by leaving
+it alone or changing exactly one decision. In at least $9{,}283$
+variants the numerical whole-root multiplier and its residual are
+both primitive. In particular the same fraction $9283/9333$ is a
+lower bound among all the formal products, by counting each choice
+in the $9{,}333$ neighborhoods containing it.
+
+For a prime $p\mid C$ the residues $0,\pm v_i$ are all distinct
+modulo $p$. The verifier proves this by the same derivative-product
+test on $0,v_1^2,\ldots,v_{9332}^2$. The multiplier logarithms in
+a neighborhood differ from the central one by $0$ or one signed
+change, so at most one lies in any fixed class modulo $p$.
+For a known prime $p$, compute each change in the order-$p$
+projection directly, identify a coordinate with its inverse, and
+include the identity for the central choice. The largest multiplicities
+among these $9{,}333$ entries are $5,5,1,1$ at the known primes in
+increasing order. Hence at most $13+5+5+1+1=25$ choices fail any
+prime test for the multiplier. The same bound holds for its residual
+because the target root power is fixed. Removing both sets gives the
+asserted $9{,}283$.
+
+\begin{sloppypar}
+The compressed incidence file is
+\path{data/degree-1229-seroussi-quartic-root-frontier.json.gz}.
+\path{scripts/check_1229_seroussi_quartic_root_residuals.py}
+recomputes each source and compact, both discriminants and the four
+known prime class counts. It takes the compiled NTL binaries
+\path{check_1229_seroussi_quartic_orders},
+\path{check_1229_seroussi_compact_orders} and
+\path{check_1229_seroussi_quartic_root_classes}.
+Pass \texttt{--affine DIR --real-dir DIR2} for the additional
+degree-eight check using the exports of the two catalogue replays.
+The derivative products and order digests are in
+\path{data/degree-1229-seroussi-quartic-root-residuals.json}.
+\end{sloppypar}

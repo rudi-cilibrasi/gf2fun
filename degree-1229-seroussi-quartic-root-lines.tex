@@ -1,0 +1,139 @@
+\section{A calibrated projective line of quartic roots}
+\label{sec:1229-seroussi-quartic-root-lines}
+
+In the Seroussi model $(6,246)$ the roots of the $262{,}144$ quartics
+in Section~\ref{sec:1229-seroussi-all-quartic-orders} form a projective
+line over $k=\mathbb F_{q^2}$ after adjoining one rational pole, where
+$q=1024$ and $B=\mathbb F_q$. Its $B$-sublines give
+$268{,}435{,}968$ equations up to coefficient Frobenius. Each has
+a computable cofactor logarithm. In the affine part, direct powering
+gives $87{,}513$ primitive individual norms of irreducible degree-$12$
+polynomials over $B$. Two others have exact index $36{,}871$.
+
+\paragraph{Coordinates and source values.}
+Let $f,g$ be the calibrated quadratic pencil, $h=X^2+X+[246]$,
+$u=[6]$ and $R=u/h$, so that $R(x^q)=x$. Set
+$\lambda=[284]$, $\sigma=[189]$ and $\psi(X)=\sigma/(X+\lambda)$.
+The nonidentity deck transformation of $f/g$ sends
+$\psi$ to $\psi+1$. Indeed the polynomial
+$(f(X)g(Z)+f(Z)g(X))/(X+Z)$ has the form $dXZ+a(X+Z)+b$, with
+$(a,b,d)=([959],[99],[88])$,
+$\lambda^2=b/d$ and $\sigma=a/d+\lambda$.
+The roots of the irreducible pencil quartics therefore satisfy
+$y^{q^2}=y+1$ for $y=\psi(X)$. Conversely each finite $y$ satisfying this
+equation has degree four over $B$, and its inverse image under $\psi$
+lies above a slope in $k$ with a nonsplit quadratic fibre.
+
+Write $k=B(\omega)$ with $\omega^2+\omega=\kappa$, taking the least
+packed $B$-element of absolute trace one as $\kappa$.
+Take $\tau^2+\tau=\eta=\kappa\omega$. Then $\tau^{q^2}=\tau+1$.
+The $q^2$ finite coordinates are $y=\tau+s$ with $s\in k$, and the
+projective point at infinity corresponds to $X=\lambda$.
+For $z=\eta+s^2+s$ the two roots over $k$ satisfy
+\[
+      z(X+\lambda)^2+\sigma(X+\lambda)+\sigma^2=0.
+\]
+Multiplying its monic associate by its coefficient conjugate gives
+a pencil quartic $P_s$. The replay recovers the four labels $s$
+of every published quartic and checks all masks. Put
+$L_s=\ell(w(P_s))$, where $w(P)=N_{B\mathbb F_{2^{1229}}/\mathbb F_{2^{1229}}}(P(x))$
+and $\ell$ denotes the logarithm in the component of order $C$ to
+the published base $W_0$.
+
+\paragraph{The full projective family.}
+A subline is described by $y^q=M(y)$ for a projectivity
+$M=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ over
+$B_4=\mathbb F_{q^4}$. It belongs to our calibrated line precisely
+when $M^{(q)}M$ is translation by one. Indeed on a subline the two
+projectivities agree at $q+1$ points. Conversely the Frobenius
+equation has $q+1$ distinct projective solutions by its degree and
+local derivative. Each satisfies $y^{q^2}=y+1$ projectively.
+Cross ratios of its points are fixed under $q$-power Frobenius,
+so they form a $B$-subline. There are
+$|\mathrm{PGL}_2(k)|/|\mathrm{PGL}_2(B)|=q(q^2+1)$ sublines.
+The square of coefficient Frobenius acts as translation by one on
+the ambient line. A stable $B$-subline must contain its unique fixed
+point, because $q+1$ is odd. It is therefore an affine $B$-line
+through infinity with direction $B$ in the $s$-coordinate.
+There are $q$ such lines. None is stable under first Frobenius, since
+it would induce an element of order four in $\mathrm{PGL}_2(B)$.
+Thus $512$ orbits have size two and $2^{28}$ have size four.
+
+Set $n_u=\sigma h$, $d_u=u+\lambda h$, $n_v=\sigma$,
+$d_v=X+\lambda$. To the projectivity associate the compact cubic
+and its coefficient norm, taken up to a scalar,
+\[
+       J=n_v(cn_u+dd_u)+d_v(an_u+bd_u),\qquad
+       U=\prod_{i=0}^3 J^{(q^i)} .
+\]
+If $S$ is the finite source set in the $s$-coordinate, then
+\[
+       q\ell(w(U))=\sum_{s\in S}L_s
+             +4\,\mathbf1_{\infty}\ell(w(X+\lambda))-2\pmod C.
+\]
+To prove this, homogenize the form
+$cy^{q+1}+dy^q+ay+b$ at $(\sigma,x+\lambda)$.
+Its value is $J(x^q)/h(x^q)$ by $R(x^q)=x$. Each finite
+factor on the source side is a constant times
+$x+\lambda+\sigma/(\tau+s)$. Its norm from $B_4\mathbb F_{2^{1229}}$
+is $w(P_s)$. The homogeneous factor at infinity has norm
+$w(X+\lambda)^4$. Constants of $B_4^\times$ have norm one
+to the binary field, and $w(h)^q=W_0^{-1/2}$. This gives the formula.
+
+\paragraph{Affine census.}
+Use the coordinates $s=i+j\omega$. For a direction $v=1+b\omega$
+and offset $s_0=c\omega$, the line $s\in s_0+Bv$ has
+$y^q=dy+e$ with $d=\bar v/v$ and
+$e=(1+d)\tau+\tau^q+\tau+\bar s_0+ds_0$. The square-stable
+direction $b=0$ reproduces the earlier real compact rows. Indeed
+the quotient coordinate is a fractional linear function of $y^2+y$,
+and $y^q+y=e$ implies $(y^2+y)^q+(y^2+y)=e^2+e$.
+In the other directions the $q$-action exchanges $b$ with $b/(1+b)$,
+exchanging $1$ with the vertical direction, and its square adds
+$b$ to $c$. These give $2^{18}$ distinct affine orbits of size four.
+
+The verifier constructs the compact coefficient norm through both
+quadratic extensions and factors it over $B$. All $480{,}707$
+irreducibles in the resulting rows are distinct. A two-dimensional
+Walsh transform of the source array evaluates all line sums as in
+Section~\ref{sec:1229-seroussi-real-compact-catalogue}.
+The $262{,}144$ cofactor logarithms are distinct units.
+Direct evaluation at the ten conjugates of $x$ in the original field
+checks every projected power and the four known prime indices.
+\[
+\begin{array}{lrrrr}
+ B\text{-factor degrees}&\text{rows}&\text{index }1&
+       \text{index }36{,}871&\text{index }46{,}703\\ \hline
+ 12&87{,}515&87{,}513&2&0\\
+ 4,8&130{,}695&130{,}688&2&5\\
+ 4,4,4&43{,}934&43{,}934&0&0
+\end{array}
+\]
+The last two rows give orders of products. The signed-Frobenius search
+of Section~\ref{sec:1229-norm-power-transfers} recovered its control
+and found no transfer from these $262{,}144$ values to an irreducible
+degree-$1{,}229$ pentanomial for the coprime odd exponents
+$a\le2047$, $b\le127$ and either sign.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_quartic_root_lines.py}
+regenerates all affine factors and logarithms with
+\texttt{--work-dir DIR --jobs 8}. Add \texttt{--orders BACKEND}
+with the binary compiled from \path{scripts/check_1229_seroussi_quartic_orders.cpp}
+to verify every order. The option
+\texttt{--sparse-search PROJECTOR SCANNER SPARSE\_POLY} replays the bounded
+power search using the two executables and sparse bank of
+Section~\ref{sec:1229-norm-power-transfers}. Degree-$12$ polynomial masks
+take $16$ little-endian bytes. The digests are in
+\path{data/degree-1229-seroussi-quartic-root-lines.json}.
+For a single irreducible of degree $6$, $8$ or $12$, use
+\texttt{--lookup MASK}. Section~\ref{sec:1229-seroussi-quartic-root-incidence}
+gives the projective membership test. A matching sextic or degree-$12$
+place has a computable individual logarithm. For an octic the equation
+gives the logarithm of its product with a quartic. The program also gives
+the individual octic logarithm when the companion quartic is calibrated.
+Adding \texttt{--orders BACKEND} verifies the reported logarithms in
+the original field and returns the corresponding full group indices.
+For example, mask \texttt{0x1b4930181b81d460c3ce82c3d1fc152} occurs on
+the circle $(0,1,602113,453632)$ and has index one.
+\end{sloppypar}

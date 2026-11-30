@@ -93,9 +93,10 @@ int main(int argc,char** argv) {
     if (A<7 || B<1 || !(A%2) || !(B%2) || A>65535 || B>65535) throw std::invalid_argument("invalid bounds");
     const bool quartics = std::string(argv[1]) == "--quartics";
     const bool compacts = std::string(argv[1]) == "--real-compacts";
-    const bool one_bank = quartics || compacts;
+    const bool root_lines = std::string(argv[1]) == "--quartic-root-lines";
+    const bool one_bank = quartics || compacts || root_lines;
     auto sparse=read_records(argv[one_bank ? 2 : 1],319583);
-    const size_t reference_count = compacts ? 937485 : (quartics ? 262144 : 524800);
+    const size_t reference_count = compacts ? 937485 : ((quartics || root_lines) ? 262144 : 524800);
     auto refs=read_records(argv[one_bank ? 3 : 2],reference_count);
     if (!one_bank) {
         auto cubic=read_records(argv[3],349867);
