@@ -135,3 +135,85 @@ from \path{scripts/check_1229_norm_power_transfers.cpp}. The final
 input is the verified \path{sparse.poly} produced by
 \path{scripts/check_1229_norm_power_transfers.py}.
 \end{sloppypar}
+
+\subsection{Cubing the slopes introduces two extra Frobenius equations}
+\label{sec:1229-seroussi-cubed-circle-slopes}
+
+Let $\omega\in B$ be a primitive cube root of unity and put
+$D(u)=\omega u$. For a nonsingular real circle write
+$H(u,v)=auv+b(u+v)+c$ and $\phi(u)=(bu+c)/(au+b)$.
+Its slopes satisfy $u^q=\phi(u)$. Cubing them gives a multiset of
+$q+1$ calibrated slopes, since $u\in\mathbb P^1(k)$.
+A compact of degree at most $18$ arises by eliminating two cube
+roots, but two further Frobenius equations enter its norm.
+
+Indeed, put $F=h^2 f([6]/h)$ and $G=h^2 g([6]/h)$, where
+$h=X^2+X+[246]$, and define
+\[
+ E=g^3G^3\prod_{u^3=f/g}\prod_{v^3=F/G}H(u,v).
+\]
+The product is invariant under independent rotations of the cube roots.
+Its numerator has degree at most three in each ratio $f/g,F/G$,
+so the displayed expression is a polynomial. For $0\le i<3$ put
+\[
+  S_i=\{u\in\mathbb P^1(\overline B):u^q=D^i\phi(u)\},\qquad
+  P_i=g^{\mathbf1_{\infty\in S_i}}
+         \prod_{u\in S_i\setminus\{\infty\}}(f+u^3g).
+\]
+Each $S_i$ consists of $q+1$ simple projective points: the graph of
+Frobenius meets a projectivity in $q+1$ points counted with
+multiplicity, and their derivatives differ in a local coordinate
+at every intersection. Each $P_i$ belongs to $B[X]$ because its
+multiset of slopes is Frobenius stable. In the original field,
+\[
+             w(E)^q=W_0^{-3}\prod_{i=0}^2 w(P_i).
+\]
+To see the normalization, $F(x^q)=h(x^q)^2f(x)$ and likewise for $G$.
+By symmetry of $H$, the nine factors in $E(x)^q$ can be indexed by
+$u^3=f(x)/g(x)$ and $v=\omega^{-i}u^q$. For each $i$ the projective
+form $H(u,\omega^{-i}u^q)$ has roots $S_i$. Multiplying over the
+three choices of $u$ replaces each finite root $t$ by $t^3$, with
+multiplicity. Homogenizing restores the member $g$ for a root at
+infinity. Thus $E(x)^q=h(x^q)^6\prod_iP_i(x)$ up to a factor in
+$B^\times$, whose norm is one. Since $h(x^q)=[6]/x$ and
+$w(X)^2=W_0$, its sixth power contributes $W_0^{-3}$. Only $S_0$
+is the original circle. For it, $2\ell(w(P_0))$ is the sum of the
+calibrated slope logarithms $v_{t^3}$, using $v_\infty$ at infinity.
+
+Suppose $b\ne0$ and $(a,c)\ne(0,0)$. For each $i=1,2$, at least
+$1{,}019$ of the $1{,}025$ lifts $u\in S_i$ give $u^3\notin k$.
+In fact these exterior cube values are distinct. To prove the bound,
+put $M=D^i\phi$. A lift with $u^3\in\mathbb P^1(k)$ satisfies
+$M^2(u)=u^{q^2}=D^j(u)$ for some $0\le j<3$.
+The trace of $M$ is $b(1+\omega^i)\ne0$, so $M$ is semisimple
+of odd order. It is nondiagonal, and no $M^2=D^j$ is possible:
+$M^2=1$ would force $M=1$, while the centralizer of a nonidentity
+$D^j$ in $\mathrm{PGL}_2(B)$ is diagonal. Each of the three
+pointwise equations therefore has at most two solutions.
+
+Moreover such an exterior cube is private even if all the real
+circles are pooled. If a second lift $D^j(u)$ gives the same cube
+in a twist $M'=D^{i'}\phi'$, then
+$M'=D^j M D^{-j}$: the two projectivities over $B$ agree at
+$D^j(u)\notin k$, whereas distinct projectivities can agree only
+at points of degree at most two over $B$. The ratio of the diagonal
+entries gives $i'=i$, hence $\phi'=D^j\phi D^{-j}$. These rotated
+circles already give identical cubed multisets in every twist.
+Within the same circle the equality forces $j=0$, since $M$ is
+nondiagonal. Thus one cannot cancel an exterior slope between
+distinct cubed-circle equations by identifying slope symbols. For
+example on $\phi(u)=u+1$ each unwanted twist has order three and
+one finite fixed point in $B$. All other $1{,}023$ finite slopes
+have distinct cubes of degree three over $B$: a cube in
+$k\cap\mathbb F_{q^3}=B$ would give $u^q=\omega^j u$, forcing
+$u\in B$ by the nonzero translation. This leaves $341$ cubic
+Frobenius orbits per twist.
+
+In the two exceptional cases the eliminant is already a cube of
+a compact of degree at most six. For $b=0$ it is
+$(a^3 fF+c^3 gG)^3$, and for $a=c=0$ it is
+$b^9(fG+gF)^3$. Both identities follow directly from the nine
+factors. Consequently the real circle and its known slope entries
+alone do not calibrate a degree-eleven factor by this elimination.
+An independent evaluation of the extra norm products could still
+supply the missing information.
