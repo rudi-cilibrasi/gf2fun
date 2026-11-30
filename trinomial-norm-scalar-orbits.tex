@@ -1,0 +1,230 @@
+\section{Scalar translates and product collisions of trinomial norm roots}
+\label{sec:trinomial-norm-scalar-orbits}
+
+A primitive trinomial over $\mathbb F_4$ of odd degree $b>2$ produces
+four distinct primitive binary pentanomials of degree $2b$, together with
+two of exact index three. We first give the polynomials and then determine
+the product collisions and subfield obstructions for arbitrary primitive
+outer seeds.
+
+\paragraph{Four primitive pentanomials.}
+For $0<a<b$ coprime with $b>2$ odd, put $S=\{0,2a,2b\}$. Write
+$P_a,Q_a,T_a$ for the polynomials with binary supports
+\[
+ S\cup\{a,b\},\qquad S\cup\{b,a+b\},\qquad S\cup\{a,a+b\},
+\]
+respectively. These are precisely the possible irreducible binary
+coefficient norms of trinomials over $\mathbb F_4$ on support
+$\{0,a,b\}$. More precisely, the list contains every possible irreducible
+norm, and each listed polynomial is a norm whether or not it is
+irreducible. Indeed the three diagonal terms always survive in the norm.
+Two terms contribute their cross term precisely when their nonzero
+coefficients differ. Equal coefficients throughout give a square, and
+three distinct coefficients give the root $1$.
+
+Suppose $a\equiv-b\ne0\pmod3$. The three polynomials are irreducible
+simultaneously, and in that case their root orders in the displayed
+order are
+\[
+                        3e,\quad 3e,\quad e,\qquad 3\nmid e.
+\]
+To see this, fix $\beta^2+\beta+1=0$ and take $\alpha$ with
+$\alpha^a+\alpha^b=\beta$. For $\rho\in\mathbb F_4^\times$ the root
+$\alpha/\rho$ has relative equation
+$\beta+\rho^a X^a+\rho^bX^b=0$. At $\rho=1$, $\rho^a=\beta$, and
+$\rho^b=\beta$ its norm is respectively $P_a,Q_a,T_a$. Scaling
+preserves relative irreducibility. Each relative polynomial has two
+distinct monic coefficient conjugates, so its binary norm is
+irreducible exactly when the relative polynomial is irreducible.
+The three roots have the same prime-to-three order. Their relative
+norms $\beta/\rho^b$ are respectively $\beta,\beta^2,1$, and
+$3\parallel 4^b-1$, proving the assertion.
+
+If $0,a,b$ fail to be distinct modulo three, exactly two exponents
+coincide modulo three. For two of the three possible coefficient
+patterns the coefficients at those exponents differ. Their sum is
+nonzero, so some $x\in\mathbb F_4^\times$ makes the trinomial vanish.
+In the remaining pattern the coefficients at the two congruent
+exponents agree. There is a nonidentity $\rho\in\mathbb F_4^\times$
+such that substituting $X/\rho$ makes all coefficients equal, up to
+a common scalar. The resulting binary trinomial is irreducible over
+$\mathbb F_4$ exactly when it is irreducible over $\mathbb F_2$,
+because $b$ is odd. In that event a root of the coefficient norm has
+order three times the binary trinomial root order, as $3\nmid 2^b-1$.
+This is strictly below $4^b-1$.
+
+The reciprocal triple of $P_a,Q_a,T_a$ is
+$Q_{b-a},P_{b-a},T_{b-a}$. In the irreducible case these six are
+distinct: factorization over $\mathbb F_4$ recovers the middle exponent
+and $a\ne b-a$. Conversely every primitive relative trinomial on three
+terms has coprime exponents, by the order bound in
+Section~\ref{sec:sparse-factor-norm-classification}. Its monic
+coefficient conjugates are distinct, since a binary polynomial of
+degree $b$ cannot contain a root of order $4^b-1$. The count of
+primitive binary polynomials arising this way is therefore a multiple
+of four in every odd relative degree $b>2$. At $b=127$ the four
+primitive polynomials have interior exponents
+\[
+ (17,34,127),\quad(34,127,144),\quad
+ (110,127,220),\quad(127,220,237).
+\]
+The remaining two members of this family have index three. Binary
+factorization and direct order tests on every coprime support at odd
+$b$ from $3$ through $127$ give $112$ primitive norm pentanomials in
+total.
+
+\paragraph{Scalar translates at the quartic seed.}
+Take $b>4$ odd, $\gcd(a,b)=1$, and $\alpha$ a primitive root of
+$1+H+H^4$, where $H=X^a+X^b$. Put $\beta=H(\alpha)$.
+The $15$ values $\alpha/\beta^j$, $0\le j<15$, have distinct binary
+minimal polynomials, all of degree $4b$. Exactly one has weight five.
+The index of $\alpha/\beta^j$ is $\gcd(1-bj,15)$. The table gives the
+number of primitive translates at each weight, with $(a,b)$ reduced
+modulo $15$ up to simultaneous multiplication by a unit.
+\[
+\begin{array}{c|rrrr|c}
+(a,b)\bmod15 &5&7&9&11&\text{example }(a,b)\\ \hline
+(1,4)  &1&1&5&1 &(7,13)\\
+(1,14) &1&1&4&2 &(11,19)\\
+(3,5)  &1&3&5&1 &(21,25)\\
+(5,3)  &1&3&5&3 &(5,21)
+\end{array}
+\]
+The necessary residue test from
+Section~\ref{sec:even-trinomial-binomial-lifts} gives just these
+$32$ pairs. The same section shows that a Frobenius power of $\alpha$
+can differ from $\alpha$ by a scalar in $\mathbb F_{16}^\times$
+only at the identity shift. This gives both the degrees and
+distinctness upon scaling. The relative norm is $\beta^{1-bj}$.
+Scaling only affects the $3$- and $5$-primary orders. For $p=3,5$
+with $p\nmid b$, we have $p\parallel16^b-1$ and the norm detects its
+component. When $p\mid b$, the norm remains a generator on the
+$p$-part of $\mathbb F_{16}^\times$, which also forces the full
+$p$-primary order in the extension.
+
+For the weight table multiply the four coefficient conjugates of
+$\beta+\beta^{aj} U+\beta^{bj}V$, with $\beta^4=\beta+1$.
+Under $U=X^a,V=X^b$ no terms coalesce: two sums $ia+lb$ with
+$i+l\le4$ can agree only if $b$ divides the difference of the two
+$i$'s, hence they are the same. Unit scaling of $(a,b)$ permutes $j$
+and preserves the joint weight and index counts. The product of the four
+conjugates for each $j$ gives the displayed finite table and gives weight
+five just at $j=0$ even when the primitivity test is omitted.
+
+\paragraph{Exact collisions for every primitive outer seed.}
+Let $M$ be any binary primitive polynomial of degree $k$, let $0<a<b$
+be coprime with $b>2$, and assume $M(X^a+X^b)$ irreducible. Its
+$n=kb$ conjugate roots form a multiplicative Sidon set precisely when
+\[
+ \tau=k,\qquad
+ \tau=\operatorname{ord}_{(2^k-1)/\gcd(2^k-1,b-a)}(2),
+ \quad\operatorname{ord}_1(2)=1.
+\]
+Here Sidon means all unordered pair products, including squares, are
+distinct. More generally put $m=k/\tau$. The exact numbers of distinct
+unordered pair products and of distinct ordered nonidentity quotients are
+\[
+ \frac{n(n+1)}2-\tau\binom b2\binom m2,\qquad
+ n(n-1)-\tau(b-1)(m-1)(b+m),
+\]
+respectively. In particular the second count plus one lower-bounds
+the multiplicative order of the root.
+
+For each root $x$ write $\beta_x=x^a+x^b=N_{\mathbb F_{2^n}/\mathbb
+F_{2^k}}(x)$ and $z_x=x^a/\beta_x$. Then $1+z_x=x^b/\beta_x$.
+Fix integers $c,d$ with $ac+bd=1$. We have the reconstruction
+\[
+                   x=\beta_x^{c+d}z_x^c(1+z_x)^d.
+\]
+Thus $z_x=z_y$ implies $x/y\in\mathbb F_{2^k}^\times$. Conversely if
+$x=\lambda y$ for such a scalar, distinct $\lambda^a,\lambda^b$
+would give two independent linear equations over $\mathbb F_{2^k}$
+for $y^a,y^b$, forcing $y$ into that field. Hence
+$\lambda^a=\lambda^b$ and $z_x=z_y$. The scalar-orbit theorem of
+Section~\ref{sec:even-trinomial-binomial-lifts} now gives
+$\deg(z_x)=b\tau$ and $\gcd(k,b\tau)=\tau$. The labels
+$(z_x,\beta_x)$ are precisely the pairs of Frobenius indices modulo
+$b\tau$ and $k$ agreeing modulo $\tau$. They form $\tau$ disjoint
+$b$ by $m$ arrays.
+
+If $xy=uv$, their norms give equal unordered pairs of $\beta$ labels.
+In fact the conjugates of a primitive element in $\mathbb F_{2^k}$
+are multiplicatively Sidon: the sums of two powers of two modulo
+$2^k-1$ are distinct for unordered index pairs, by their circular binary
+digits (also directly for $k=1,2$). Taking the $a$th and $b$th
+powers divided by the common norm also gives equal products of the
+two $z$ labels and of their two translates by $1$. Their sums agree,
+so their unordered $z$ pairs coincide. Conversely the reconstruction
+formula proves equality whenever both unordered label pairs agree.
+All unequal representations of one product are therefore the two
+diagonals of a rectangle in one array. Each such product has exactly
+two representations, proving the first count.
+
+In an ordered quotient $x/y$ with $x\ne y$, a common $z$ label permits
+$b$ representations, one in each row with the same ordered pair of
+$\beta$ labels. A common $\beta$ label permits $m$ representations,
+one in each column with the same ordered pair of $z$ labels. In every
+other case the quotient has just one representation, by the rectangle
+criterion applied after cross multiplication. The respective binary
+degrees are $k$, $b\tau$, and $n$, because a Frobenius shift fixing
+the quotient must fix those ordered labels. Summing these multiplicities
+gives the second count. At $\tau=k$ this extends the trinomial quotient
+statement of Theorem~\ref{thm:trinomial-root-quotients} to these
+irreducible compositions.
+
+\paragraph{Products of two subfields.}
+For $s,t\mid n$, a root $x$ belongs to
+$\mathbb F_{2^s}^\times\mathbb F_{2^t}^\times$ precisely when each of
+$k$ and $b\tau$ divides at least one of $s,t$. Indeed the subgroup
+generated by $x$ contains $\mathbb F_{2^k}^\times$ by its primitive
+norm. If $x$ lies in the product, so do $z_x$ and $1+z_x$.
+The additive-pair lemma of Section~\ref{sec:trinomial-subfield-pairs}
+puts $z_x$ in one of the two fields. At $k>1$ the same argument on
+$\beta_x,1+\beta_x$ puts $\beta_x$ in one of them as well.
+At $k=1$ this latter condition is automatic. The converse follows from
+the reconstruction formula.
+
+This identifies prime powers in the actual root order. For distinct
+primes $p,q\mid n$ put $P=p^{v_p(n)}$, $Q=q^{v_q(n)}$. Some
+prime-power divisor $v$ of $\operatorname{ord}(x)$ satisfies
+$PQ\mid\operatorname{ord}_v(2)$ if and only if $PQ\mid k$ or
+$PQ\mid b\tau$. In fact the subgroup product for $s=n/p,t=n/q$
+has order $\operatorname{lcm}(2^s-1,2^t-1)$. An order fails to
+divide this least common multiple exactly when one prime-power component
+has binary degree dividing neither $s$ nor $t$. In particular at
+$\tau=k$, if $n$ has at most two distinct prime factors, an individual
+prime-power divisor of the root order has binary degree $n$.
+For a prime-power $n$ this last conclusion already follows from
+$\deg(x)=n$.
+
+The normalization also reverses. In the same notation, drop the
+irreducibility assumption and take any root $\beta$ of $M$.
+Put $\delta=\beta^{a-b}$, of binary degree $\tau$. Then
+\[
+ M(X^a+X^b)\text{ irreducible over }\mathbb F_2
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+ \gcd(b,k/\tau)=1,\\
+ Z^b+\delta(1+Z)^a\text{ irreducible over }\mathbb F_{2^\tau}.
+ \end{cases}
+\]
+Indeed $x\mapsto z=x^a/\beta$ bijects the roots of $X^b+X^a+\beta$
+and $Z^b+\delta(1+Z)^a$, preserving the fields they generate over
+$\mathbb F_{2^k}$. For the inverse put $u=\beta z$, $v=\beta(1+z)$.
+They satisfy $u^b=v^a$ and $uv\ne0$, so $x=u^c v^d$ has $x^a=u$
+and $x^b=v$. An irreducible polynomial of degree $b$ over
+$\mathbb F_{2^\tau}$ stays irreducible in $\mathbb F_{2^k}$ exactly
+under the claimed coprimality condition. The original binary
+composition is the product of the $k$ distinct coefficient conjugates
+of its relative equation.
+
+\begin{sloppypar}
+\path{scripts/check_trinomial_norm_scalar_orbits.py} verifies the
+$3\,326$ coprime quaternary supports, every admissible quartic residue
+class, and all $60$ binary minimal polynomials and orders in the four
+quartic examples. In six fields of degrees $10,30,44,52,150,254$ it
+also checks the collision counts, quotient degrees and multiplicities,
+and every pair of subfield divisors against the root's actual order.
+It tests the smaller-field equivalence at all coprime taps with
+$3\le b\le16$ for the four primitive seeds $Y^k+Y+1$, $k=2,3,4,6$.
+\end{sloppypar}
