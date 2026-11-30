@@ -1,0 +1,150 @@
+\section{Constructing four primitive pentanomials from two independent cyclotomic gcds}
+\label{sec:quaternary-trinomial-circle-construction}
+Let $b\ge5$ be odd, $0<a<b$, $\gcd(a,b)=1$, and
+$a\equiv-b\not\equiv0\pmod3$. Put $q=2^b$, $W=(q+1)/3$,
+and choose $\omega^2+\omega+1=0$. Thus $3\nmid(q-1)W$.
+We give a construction in the two groups of orders $q-1$ and $W$.
+Their searches are independent: no matching of the two outputs is required.
+
+For an indeterminate $S$, take the two formal roots $z,z'$ of
+\[
+ Z^2+(1+S^a+S^b)Z+S^a=0
+\]
+and put
+\[
+ R(S)=z^b(1+z')^a+z'^b(1+z)^a+S^{ab}\in\mathbb F_2[S].
+\]
+For a second indeterminate $U$, put
+\[
+ D=\omega U^b+\omega^2 U^a,\qquad
+ H(U)=(1+U^b)^b+(\omega+\omega^2U^a)^aD^{b-a}
+        \in\mathbb F_4[U].
+\]
+Both polynomials are monic of degree $b^2$. Indeed, with
+$L_i=z^i+z'^i$, the first two terms of $R$ sum to
+$\sum_{j=0}^a\binom aj S^{aj}L_{b-j}$.
+Here $L_0=0$, $L_1=1+S^a+S^b$ and
+$L_{i+2}=L_1 L_{i+1}+S^a L_i$. Only $j=0$ contributes in degree
+$b^2$. In $H$ its second summand has degree $b^2-ab+a^2<b^2$.
+
+\begin{theorem}
+Write $\Phi_d$ for the ordinary cyclotomic polynomial reduced modulo two.
+The following two conditions suffice, and are necessary, for the two
+pentanomials of Section~\ref{sec:trinomial-norm-scalar-orbits} with supports
+\[
+ \{0,a,2a,b,2b\},\qquad \{0,2a,b,a+b,2b\}
+\]
+and their reciprocals to be primitive:
+\[
+ \deg\gcd(R,\Phi_{q-1})>0\quad\hbox{over }\mathbb F_2,
+ \qquad
+ \deg\gcd(H,\Phi_W)>0\quad\hbox{over }\mathbb F_4.
+\]
+Each of the two degrees is either $0$ or $b$. When $q-1$ is prime the angular test alone suffices. When $W$ is
+prime the radial test alone suffices. When both are prime it suffices to
+find any root of $R$ in $\mathbb F_q^*$.
+\end{theorem}
+
+\paragraph{The two projections.}
+Consider $f(Y)=Y^b+\omega Y^a+1$ over $\mathbb F_4$. For each
+$s\in\mathbb F_q^*$, there is a root $y$ of $f$ in $\mathbb F_{q^2}$ with
+$y^{q+1}=s$ exactly when $R(s)=0$. If it exists, it is unique. In fact for such a root put
+$z=\omega y^a$, so $1+z=y^b$. The norms of $z,1+z$ are $s^a,s^b$,
+giving the quadratic above with $z'=z^q$. The ratios
+$z^b/(1+z)^a$ and $z'^b/(1+z')^a$ have product one, by the same two
+norm identities. Their sum is one exactly when $R(s)=0$. They are then
+$\omega$ and $\omega^2$, so the two quadratic roots cannot lie in
+$\mathbb F_q$. Choose the unique orientation in which the ratio is
+$\omega^b$. Now $A=\omega^2 z$, $B=1+z$ satisfy $A^b=B^a$.
+For integers $c,d$ with $ac+bd=1$ the unique preimage is
+$y=A^c B^d$. Its $a$th and $b$th powers are $A$ and $B$, and its norm
+is $s$. This proves both directions.
+
+For $u\in\mu_W$ the denominator $D(u)$ is nonzero: vanishing would
+give $u^{b-a}=\omega$, whereas $3\nmid W$. Put
+\[
+       A=\frac{1+u^b}{D(u)},\qquad B=\frac{\omega+\omega^2u^a}{D(u)} .
+\]
+Then $H(u)=0$ is exactly $A^b=B^a$. The numerator of $B$ is
+nonzero, so $A$ is nonzero at each solution. Since $u^q=u^{-1}$,
+one obtains $A^q=u^a A$, $B^q=u^b B$, and $B=1+\omega A$.
+Thus $y=A^c B^d$ is the unique root of $f$ with $y^{q-1}=u$.
+Conversely, the equations $y^b=1+\omega y^a$ and its $q$th power
+give exactly the displayed $A=y^a$ and $B=y^b$.
+
+\paragraph{Why independent successes combine.}
+A primitive $s\in\mathbb F_q^*$ has degree $b$ over $\mathbb F_4$
+since $b$ is odd. It lies in $\mathbb F_4(y)$. A primitive
+$u\in\mu_W$ also has degree $b$ over $\mathbb F_4$: if its degree
+were a proper divisor $e\mid b$, then $u^{2^e}=u^{2^b}=u^{-1}$,
+so $W\le 2^e+1$, contrary to $e\le b/3$ and $b\ge5$.
+Either primitive projection therefore forces $f$ to be irreducible.
+Its $b$ roots form one orbit under fourth powering, and their norms to
+$\mathbb F_4$ are one by the constant coefficient. They belong to the
+subgroup of order $(q-1)W$. Each primitive projection runs through an
+orbit of length $b$. If both pass, every $y$ thus generates this subgroup,
+as its two projections have coprime orders $q-1,W$. Both $\omega y$
+and $\omega^2 y$ are primitive. Their binary minimal polynomials and
+reciprocals give exactly the four indicated supports by
+Section~\ref{sec:trinomial-norm-scalar-orbits}. Conversely, either
+primitive scalar translate gives a generator $y$ of the index-three
+subgroup, by the relative norm and the scalar calculation there.
+
+A root $y$ cannot have $y^{q-1}=1$, since $f$ has no nonzero root in
+$\mathbb F_q$. It cannot have $y^{q+1}=1$ either: conjugating $f(y)=0$
+and multiplying by $y^b$ would give $y^{b-2a}=\omega^2$.
+Here $3\mid b-2a$ and $\omega^2$ is not a cube in
+$\mathbb F_{q^2}^*$. These exclusions give the prime shortcuts as soon
+as the other primitive projection has forced irreducibility.
+
+\paragraph{The full product and quotient polynomials.}
+Over the algebraic closure let $y$ range over the roots of $f$, and let
+$v$ range independently over the roots of the coefficient conjugate
+$\bar f$. Then $R$ has exactly the $b^2$ distinct roots $yv$, and $H$
+has exactly the $b^2$ distinct roots $v/y$. This holds even when $f$
+is reducible. Indeed $f$ is squarefree: if $a$ is even its derivative
+is a monomial, and if $a$ is odd then $f+Yf'=1$. For a product
+$s=yv$ the unordered quadratic roots are $\omega y^a,\omega^2v^a$;
+the distinct ratios $\omega^b,\omega^{2b}$ distinguish the two
+orientations. The same B\'ezout formula recovers $y$. For a quotient
+$u=v/y$ the two trinomial equations give the same $A,B$ as above.
+Their elimination requires $D(u)y^a=1+u^b$, so $D(u)=0$ would force
+both $u^b=1$ and $u^{b-a}=\omega$, impossible since $3\nmid b$.
+The two monic polynomials have degree $b^2$, proving the assertion.
+
+When $f$ is irreducible, $R$ has one irreducible factor of degree $b$
+over $\mathbb F_2$ and $(b-1)/2$ of degree $2b$. In fact write its roots
+as $y_i y_j^q$, with $y_i=y_0^{4^i}$. Fourth powering advances both
+indices by one; $q$th powering swaps them. These operations generate
+binary Frobenius on the field in question. Since $b$ is odd, only the
+diagonal orbit is fixed by swapping. Over $\mathbb F_4$, $H$ has $b$
+irreducible factors of degree $b$, one for each index difference in
+$y_j^q/y_i$. Only the diagonal orbit belongs to $\mu_W$, by uniqueness
+of the angular lift.
+
+\paragraph{Exact computation.}
+To take a gcd with $\Phi_m$, first take the gcd with $X^m-1$ by modular
+powering. From that squarefree result discard its common roots with
+$X^{m/p}-1$ for each prime $p\mid m$. The first gcd already has degree
+at most $b$ for both tests, by uniqueness of the lifts above. This also
+bounds the degrees used in the subsequent prime filters.
+
+\begin{sloppypar}
+In degree $2558$, take $(a,b)=(89,1279)$. In degree $14834$, take
+$(2837,7417)$ and $(3080,7417)$. These three supports give twelve
+distinct primitive binary pentanomials. The binary checks independently
+test all four outputs for each pair, using the complete field-order
+factorizations in \path{data/mersenne-2417-2560.json} and
+Section~\ref{sec:mers-project-orders}. These degrees already had
+primitive witnesses. For small degrees the public verifier instead
+computes both cyclotomic gcds and checks their answers independently by
+direct field arithmetic. For $(a,b)=(17,145)$ the two gcd degrees are
+$145$ and $0$: the radial projection generates $\mathbb F_{2^{145}}^*$,
+whereas the circle projection misses a factor $59$. Existence in unboundedly
+many relative degrees remains open.
+\end{sloppypar}
+\begin{sloppypar}
+Run \path{scripts/check_quaternary_trinomial_circle_construction.py}.
+For the twelve larger field-order checks supply \texttt{--ntl} and
+a compiled copy of \path{scripts/check_large_prime_degree_supports.cpp}.
+\end{sloppypar}
