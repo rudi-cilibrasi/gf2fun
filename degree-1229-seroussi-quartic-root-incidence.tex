@@ -1,0 +1,131 @@
+\section{Projective circle incidence on the signed Seroussi quartics}
+\label{sec:1229-seroussi-quartic-root-incidence}
+
+Among the $9{,}707{,}505$ quartic places in the signed frontier of
+Section~\ref{sec:1229-seroussi-cubic-relation-forest}, exactly
+$9{,}332$ occur in compact norms of nonsingular circles on the quartic
+root line. They give $9{,}332$ different circle orbits, including nine
+affine lines. Their compact norms factor into degrees $4+8$ in
+$4{,}732$ cases and $4+4+4$ in $4{,}600$ cases.
+
+Put $q=1024$, $B=\mathbb F_q$, $k=\mathbb F_{q^2}$ and
+$L=\mathbb F_{q^4}$. In the polynomial basis of $B$ with modulus
+\texttt{0x409}, set
+\[
+ h=X^2+X+246,\qquad R=6/h,\qquad
+ \lambda=284,\quad \sigma=189,\quad \psi(X)=\sigma/(X+\lambda).
+\]
+Here and below decimal labels encode field elements. The quartic root
+line has coordinate $\tau+s$, where $s\in\mathbb P^1(k)$ and
+$\tau^{q^2}=\tau+1$. A nonsingular Hermitian circle in $s$ has equation
+$s^q=M'(s)$ for a projectivity $M'$ satisfying $M'^{(q)}M'=1$.
+Here the superscript $(q)$ acts on coefficients. Translating the two
+axes gives a graph $v=M(u)$ with $u=\tau+s$ and $v=\tau^q+s^q$.
+This graph is invariant under
+\[
+ T(u,v)=(1+v^q,u^q),\qquad
+ T^2(u,v)=(1+u^{q^2},1+v^{q^2}).
+\]
+Indeed its projectivity satisfies $M^{(q)}M=J$, where $J(u)=u+1$.
+For a root $z$ of a proposed quartic place, compact incidence amounts to
+a graph through $(u,v)=(\psi(R(z)),\psi(z))$, up to conjugating the
+graph. The four points $T^j(u,v)$, $0\le j<4$, must therefore belong
+to that same graph.
+
+\paragraph{Cross ratios.}
+Let $A=u+1+v^q$, $D=u^q+v$ and $N=N_{L/B}$. The consecutive differences
+of the four first coordinates, in cyclic order, are
+$A,D^q,A^{q^2},D^{q^3}$. Those of the second coordinates are
+$D,A^q,D^{q^2},A^{q^3}$. When each coordinate list has four distinct
+entries, equality of their cross ratios is exactly
+\[
+                       N(A)=N(D).
+\]
+The first three pairs then determine one projectivity, and the fourth
+pair lies on its graph. Applying $T$ permutes the four pairs, so the
+graph is invariant. Equivalently its matrix satisfies $M^{(q)}M=J$.
+The computation also constructs the translated Hermitian form, checks
+its nonsingularity and factors the coefficient norm of the compact.
+Explicitly, if $u=U/H$, $v=V/K$ at $X=z$ and
+$M=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$, the compact is
+the monic associate of
+\[
+                \prod_{j=0}^{3}
+           \bigl[V(cU+dH)+K(aU+bH)\bigr]^{(q^j)} .
+\]
+All its coefficients belong to $B$. Clearing the two denominators in
+$N(A)=N(D)$ preserves the test since $N(HK^q)=N(H^qK)$.
+The denominators have degree at most two, so they cannot vanish at
+a quartic place.
+
+\paragraph{Uniqueness and collisions.}
+Two distinct projectivities meet in at most two graph points over the
+algebraic closure. For two invariant graphs $T$ permutes their common
+points, so $T^2$ fixes each one. Put
+\[
+  E=\psi^{-1}J\psi,\qquad
+  E(X)=\frac{(\lambda+\sigma)X+\lambda^2}{X+\lambda+\sigma}.
+\]
+If $(\psi(R(z)),\psi(z))$ is fixed by $T^2$, then
+$z^{q^2}=E(z)$ and $R(z)^{q^2}=E(R(z))$, as projective equalities.
+Thus $R(E(z))=E(R(z))$. Its homogeneous cross product has degree four
+and four finite zeros counting multiplicity. The irreducible
+factor masks are \texttt{0x7ba}, \texttt{0x7ce}, \texttt{0x13ef1d},
+of degrees $1,1,2$. Hence $z\in k$, forcing $E(z)=z$, so $z=\lambda$.
+The same argument forces $R(\lambda)=\lambda$, which fails in $B$.
+Consequently distinct invariant graph projectivities share no geometric
+compact root. This also justifies discarding repeated coordinates in
+the quartic test. On an invariant projectivity graph, a repeated first
+or second coordinate repeats the entire pair. Its $T$-orbit then has
+size one or two and $T^2$ fixes it, which was just excluded.
+
+\paragraph{Lookup for prescribed sextics and degree-twelve places.}
+There are $q(q^2+1)$ circles, by the index of
+$\operatorname{PGL}_2(B)$ in $\operatorname{PGL}_2(k)$. From
+$M^{(q)}M=J$ one has $M^{(q^2)}=JMJ$. A projectivity commuting with
+$J$ must fix its sole fixed point $\infty$ and have slope one.
+Thus the projectivities fixed by $q^2$ are precisely the $q$
+translations $u\mapsto u+c$ with $c^q+c=1$. They pair into $512$
+orbits, and the other circles form $q^3/4=268{,}435{,}456$ orbits
+of length four. For a compact root $z$ of degree $d$, both $M$ and
+$M^{(q^d)}$ contain $(\psi(R(z)),\psi(z))$, hence coincide by
+uniqueness. A sextic can therefore occur only for a translation.
+A degree-twelve place can occur only in an orbit of length four, as
+its relative degree over $k$ is six and the oriented compact has
+degree at most three.
+
+One can test any monic irreducible $B$-place of degree six or twelve
+without enumerating the circles. Take one of its cubic factors over
+$L$. The four coefficients of the projectivity give the oriented
+compact $aKU+bKH+cVU+dVH$ linearly, where
+$K=X+\lambda$, $U=\sigma h$, $H=6+\lambda h$, $V=\sigma$.
+The four products form a basis of $L[X]_{\le3}$:
+$U,H$ span $h,1$, and $K,V$ span $K,1$, giving the four distinct
+degrees of $Kh,h,K,1$. Thus the chosen cubic determines a unique
+matrix up to scale. It gives a circle exactly when it is invertible
+and $M^{(q)}M=J$ projectively. In that case translation by $\tau$
+gives a nonsingular Hermitian equation defined over $k$ up to scale
+(the matrix after translation satisfies $M'^{(q)}M'=1$).
+All cubic factors of the input form one coefficient-conjugacy orbit,
+so testing one suffices. For instance the degree-twelve mask
+$2266823063907231014400483155804930386$ gives normalized circle
+$(0,1,602113,453632)$. The irreducible mask obtained by adding
+$24$ to this integer gives no circle. The sextic mask
+$2158179713173148181$ gives circle $(0,1,1,105)$ and occurs twice
+in its degree-four coefficient norm. The verifier exposes this test
+as \texttt{QuarticGeometry.lookup(mask)} and \texttt{--lookup}.
+
+\begin{sloppypar}
+The native resultant scan in
+\path{scripts/check_1229_seroussi_quartic_root_incidence.cpp} gives
+$9{,}339$ norm equalities. The independent extension-field reconstruction
+in \path{scripts/check_1229_seroussi_quartic_root_incidence.py} rejects
+seven repeated-coordinate cases and verifies each of the remaining
+projectivities, its circle coefficients and all its compact factors.
+The option \texttt{--frontier} accepts the signed relation-forest export
+together with the compiled \texttt{--backend}. The file
+\path{data/degree-1229-seroussi-quartic-root-frontier.json.gz} contains the
+resulting rows in increasing signed-place mask order, with their integer
+weights. It also supplies the numerical circle replay independently of
+rebuilding the signed frontier.
+\end{sloppypar}
