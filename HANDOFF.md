@@ -6,6 +6,8 @@ Updated 29 November 2026. Every positive degree through 1,228 has a verified pri
 
 For a direct test of the Seroussi root with taps $(2,6,15)$, the numerator and denominator can be assigned to different agents. Compute the two cofactor logarithms $a,d$ in the full-rank model. The root is primitive exactly when $\gcd(a-d,C)=1$. The verifier reconstructs the monic numerator and denominator with `--show-places`. With the native backend and `--second`, it replays two complete rounds on each side. The alternative complement target $Y$ also has an explicit signed equation in 2,058 binary factors of degree 320, with its product verified in the original field. [Direct root equation](degree-1229-height-two-dyadic-root.tex) · [Root verifier](scripts/check_1229_height_two_dyadic_root.py) · [Complement equation](degree-1229-height-two-seroussi-complement.tex)
 
+The binary coordinates for the two norms are also available directly. Both pass the four known prime-index tests. An alternative first step with 256-element lines gives just 263 factors per side. On each side 262 have half the original degree and one retains the original degree. The proof shows why a second quadratic over the halving field is unavoidable on these two lines. [Coordinate receipt](data/degree-1229-seroussi-two-norm-coordinates.json) · [Independent verification](scripts/check_1229_seroussi_norm_coordinates.py) · [Shorter lines and signed product](degree-1229-height-two-q256.tex)
+
 For example, these commands replay the denominator. Replacing `denominator` with `numerator` selects the other place. Leave off `--backend` and `--second` to export a place without compiling C++.
 
 ```sh

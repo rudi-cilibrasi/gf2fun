@@ -1,0 +1,150 @@
+\section{An alternating-group obstruction to degree halving at \texorpdfstring{\(q=256\)}{q=256}}
+\label{sec:1229-height-two-q256}
+
+In the \((6,246)\) model of Section~\ref{sec:1229-height-two-dyadic-root},
+write \(B=\mathbb F_{1024}\), \([i]\) for its element with binary
+mask \(i\), and \(x\) for the coordinate of degree 1229 over \(B\).
+For \(q=256\), \(Y=x^q\) satisfies \(x h(Y)=[6]\), where
+\(h(Y)=Y^8+Y^4+[246]\). The shorter projective line has an unavoidable
+cost when dividing a quadratic place over a field containing \(B\)
+and \(\mathbb F_q\).
+
+\begin{theorem}\label{thm:1229-height-two-even-splitting}
+For every finite binary coefficient field \(K\supset B\) and
+nonsingular projectivity over \(K\), its compact polynomial for
+this equation has degree nine or eight, is squarefree, and Frobenius
+permutes its roots evenly. If the compact polynomial contains a
+prescribed irreducible quadratic, the remaining roots cannot all
+belong to \(K\). In degree nine the largest possible number of
+roots in \(K\) is five under this constraint. The Seroussi numerator
+and denominator below both attain five.
+\end{theorem}
+\begin{proof}
+For a matrix with rows \((a,b),(c,d)\), put
+\[
+ A=ac^q+ca^q,\quad L=bc^q+da^q,\quad
+ C=ad^q+cb^q,\quad D=bd^q+db^q .
+\]
+The split source and compact numerator are
+\[
+ S(T)=T^q(AT+L)+CT+D,\qquad
+ J(Y)=(LY+D)h(Y)+[6](AY+C).
+\]
+Indeed \(S(x)h(Y)=J(Y)\) at \(Y=x^q\).
+The coefficient determinant is
+\(AD+LC=(ad+bc)^{q+1}\ne0\).
+If \(L\ne0\), divide by \(L\) and translate by \(D/L\).
+The result is
+\[
+                 Z^9+Z^5+b_1 Z+c_1,\qquad
+                 c_1=[6](ad+bc)^{q+1}/L^2\ne0 .
+\]
+It is separable because \(F+ZF'=c_1\) in characteristic two.
+Lift \(b_1,c_1\) to the unramified 2-adic integer ring with residue
+field \(K\) and use the same monic polynomial \(F\) over this ring.
+One has \(ZF'\equiv F-c_1+4Z^5\pmod8\).
+The fifth Newton sum of its nine roots is zero because the only
+nonzero coefficient at a distance at most five from the leading
+term is at distance four, and the first Newton sum is zero.
+Multiplying the derivative congruences at the roots and using
+their product \(-c_1\) gives
+\[
+                 \operatorname{disc}(F)\equiv c_1^8\pmod8 .
+\]
+This unit is a square in the local field since every element of
+\(1+8\mathcal O\) is a square by Hensel's lemma. The lifted roots
+lie in an unramified extension by separability of the reduction.
+The discriminant is the square of their Vandermonde determinant, so
+Frobenius acts evenly on the lifted roots and on their reductions.
+
+If \(L=0\) then both \(A,D\) are nonzero. The compact is a scalar
+times \(Y^8+Y^4+b_1Y+c_1\) with \(b_1\ne0\). Its eight distinct
+roots form a three-dimensional affine space over \(\mathbb F_2\).
+Frobenius acts affinely. Translations interchange four pairs,
+and elementary transvections interchange two pairs, so all these
+affine permutations are even. In either degree a single
+transposition with every other point fixed is impossible. After a
+quadratic is prescribed in degree nine, the remaining permutation
+on seven letters is odd and fixes at most five.
+\end{proof}
+
+The same sign obstruction applies to the smaller binary powers
+\(q=2^a\) with \(1\le a<8\) in this model. Indeed in place of eight
+and four use \(2^{t+1},2^t\), where \(t=10-a\ge3\).
+In the nondeficient case the translated exponents
+\(2^{t+1}+1,2^t+1,1\) are all one modulo eight, giving
+\(ZF'\equiv F-c_1\pmod8\) directly. The degree is one modulo eight
+and the discriminant is congruent to \(c_1^{2^{t+1}}\).
+In the deficient case the affine space has dimension \(t+1\ge4\),
+so its affine group again acts evenly.
+
+\paragraph{The two places in the Seroussi fraction.}
+Write \(P_N,P_D\) for the monic \(B\)-places of degrees 1024 and 256
+in \(r^{2^{20}}=[816]P_N(x)/P_D(x)\), where \(r\) is the Seroussi
+root with taps \((2,6,15)\). For each \(P\) put
+\(m=\deg(P)/2\) and \(K=\mathbb F_{1024^m}\).
+The archive supplies a nonsingular matrix over \(K\).
+In both cases its source is a projective \(\mathbb F_{256}\)-line
+with all 257 points finite. The compact contains the prescribed
+quadratic and has five further linear factors and one further
+irreducible quadratic over \(K\).
+For the source take the coefficient norms to \(B\) of its monic
+linear factors. For the compact first take the inverse
+256th power of every root, then take coefficient norms of its
+remaining monic factors to \(B\). Equivalently one can apply the fourth
+power to the final norm coefficients since this inverts the
+256th power on \(B\). These conventions target \(P(x)^{256}\).
+
+Write \(S_P\) for the product of the 257 source places so obtained,
+and \(R_P\) for the product of the six remaining compact places.
+All 257 source places and five compact places have exact \(B\)-degree
+\(m\), while the other compact place has degree \(2m\).
+The 526 places across the two matrices are distinct. In the original
+field of degree 1229 over \(B\), the exact identities are
+\[
+  x^m\bigl(P(x)R_P(x)\bigr)^{256}=u_P S_P(x),\qquad
+                u_{P_N}=[594],\quad u_{P_D}=[220].
+\]
+In particular, with subscripts \(N,D\) indicating the two parents,
+\[
+ r^{2^{28}}=[816]^{256}[594][220]^{-1} x^{-384}
+           \frac{S_N(x)}{S_D(x)}
+           \left(\frac{R_D(x)}{R_N(x)}\right)^{256}.
+\]
+Taking the norm to \(\mathbb F_{2^{1229}}\) removes the scalar in
+\(B^\times\) and sends the left side to \(r^{10\cdot 2^{28}}\).
+
+For these places no compact polynomial can contain a second
+quadratic giving the same \(B\)-place as the target. To check
+this for all projectivities, let \(z\) be the 256th power of
+a root of \(P\), let \(\bar z=z^{1024^m}\), and write
+\[
+ k=\frac{h(z)+h(\bar z)}{z+\bar z},\qquad
+ j=\frac{zh(z)+\bar z h(\bar z)}{z+\bar z}.
+\]
+Every compact through the pair is a scalar multiple of
+\(J_0+sJ_1\), \(s\in K\), or of \(J_1\), where
+\[
+ J_0(Y)=Yh(Y)+jY+zh(z)+jz,\quad
+ J_1(Y)=h(Y)+kY+h(z)+kz .
+\]
+These span the kernel of evaluation at the pair in
+\(\langle Yh,h,Y,1\rangle_K\), since evaluation of \(Y,1\) has
+rank two. For each \(z'=z^{1024^i}\), \(1\le i<m\), the verifier
+checks that the values of \(J_0,J_1\) at \(z',\bar z'\) have
+nonzero determinant. The unique deficient member \(J_1\) has
+four irreducible quadratic factors in both cases. A source through
+infinity has \(A=0\), forcing its compact to be
+\(J_0+(j/k)J_1\), since \(k\ne0\) for both targets. Its factor
+degrees are \((1,1,2,2,3)\) for the numerator and
+\((1,1,1,2,4)\) for the denominator. Consequently all pencils
+attaining five residual linear roots have 257 finite source points.
+
+\begin{sloppypar}
+\nolinkurl{data/degree-1229-height-two-q256.json} stores the two
+matrices and the hashes of the sorted individual norms.
+\nolinkurl{scripts/check_1229_height_two_q256.py} with the executable
+built from \nolinkurl{scripts/check_1229_height_two_q256.cpp} reconstructs
+both original places, checks the complete splitting and norm degrees,
+and multiplies out the two field equations and their signed quotient.
+\end{sloppypar}

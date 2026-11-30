@@ -1,0 +1,31 @@
+{
+  "model": [
+    6,
+    246
+  ],
+  "source": "seroussi",
+  "frobenius": 20,
+  "coefficient": 311,
+  "small_primes": [
+    36871,
+    46703
+  ],
+  "norms": {
+    "A": {
+      "relative_degree": 1024,
+      "g_coordinate": "0x5d3a14fc3fcc1fb57d90a4e9b53be1fed2d18e161893856bfe3d30087e7c7330840ef9cd9fbba76a7cd8fb909fde3851d79446adcf541d31d02bbab795a2c2e0e0234cd03c2b100660ea4f66b3a9dcac75d77893142b28600ffd8862163ef56be6345463d24b752316e265c21ccfd47965f333baba3a2f8e80cf90bbdd2b752e3e39c0753baea87d0b70d34d7edb24b437b239b9e4a5d1a048e",
+      "log_W0_small": [
+        14409,
+        9198
+      ]
+    },
+    "D": {
+      "relative_degree": 256,
+      "g_coordinate": "0x2d1145c7e339b69b4f9a2983aa9032c4b3da3819186a0bcc31a511a5acb0aee86fed670e5e6fc32dd07ca96556111a0caa77a79f6d1685fab13e13e091df19865bc9ae3b44a80301424c4ecbc882458f9bb1b11525123900086a4d391e895361f3ae7f71f4ddfd6f28c63027e35f8e6e841c7d3a21c6b9c4e7541156e4e2e2bb1f2d3624f1c94c27486bcee0a7698f0ae2c89d1b062ec26a78",
+      "log_W0_small": [
+        32911,
+        46346
+      ]
+    }
+  }
+}

@@ -32,6 +32,14 @@ as in Section~\ref{sec:1229-height-two-anchor-order}.
 Since $\gcd(10\cdot2^{20},2^{1229}-1)=1$ and $r$ passes the four known
 prime-index tests, it is primitive exactly when $\gcd(a-d,C)=1$.
 
+The two norms also have explicit coordinates in the binary power basis
+of the certified generator $g$. Both pass all four known prime-index
+tests. To base $W_0$, their logarithms modulo $36871$ and $46703$ are
+$(14409,9198)$ for $w(A)$ and $(32911,46346)$ for $w(D)$.
+\path{scripts/check_1229_seroussi_norm_coordinates.py} verifies the
+two embeddings and the quotient in the original binary field using
+\path{data/degree-1229-seroussi-two-norm-coordinates.json}.
+
 Both places have two complete rounds of the $q=1024$ descent of
 Section~\ref{sec:1229-height-two-complement-halves}.
 Degrees in the table are over $B$. Each chosen projectivity has

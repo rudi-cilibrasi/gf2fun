@@ -168,6 +168,7 @@ struct PlaceHalving {
 };
 }
 
+#ifndef HEIGHT_TWO_PLACE_HALVES_LIBRARY
 int main(int argc, char** argv) {
     try {
         if (argc != 3) throw std::invalid_argument("usage: place-halves LEVELS LINE_LIMIT");
@@ -197,3 +198,4 @@ int main(int argc, char** argv) {
         return 1;
     }
 }
+#endif
