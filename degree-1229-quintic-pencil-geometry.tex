@@ -1,0 +1,189 @@
+\section{An exact quartic-pencil test for quintic places}
+\label{sec:1229-quintic-pencil-geometry}
+
+Let $B=\mathbb F_q$, $q=1024$, $h=X^2+X+246$, and $R=6/h$ in the
+$(6,246)$ coordinate. At least $223858847328459$ of the
+$225179981368320$ monic irreducible quintics over $B$ admit descent by
+a real pencil of degree at most four. This exceeds $99.41\%$.
+Every one of the $37669$ quintics in the degree-eleven Seroussi
+reduction passes the test below. Exactly $37$ admit a cubic pencil,
+with compact residual of degree at most one. Each of the remaining
+$37632$ has at least $961$ distinct base-point-free quartic pencils.
+
+\paragraph{The two linear sections.}
+The geometric criterion works in characteristic two for any
+degree-two rational map $R$ defined over $B$. Let $P$ be a monic
+irreducible quintic with root $x_0$, put $y_0=R(x_0)$ and let
+$(x_i,y_i)=(x_0^{q^i},y_0^{q^i})$ for $0\le i<5$.
+Both entries have degree five, since the fibres of $R$ have degree two.
+A pencil is a two-dimensional $B$-space of binary forms of degree four,
+represented in the finite chart by $\langle A,D\rangle$. Its equation is
+$A(x_0)D(y_0)=D(x_0)A(y_0)$. Any common homogeneous factor, including a
+factor at infinity, can be cancelled. No nonzero member of the pencil
+vanishes at either entry. If $y_0=x_0^{q^j}$ with $0<j<5$, the common
+value of $A/D$ would be in $B$, impossible for a nonconstant fraction
+of degree below five. The equality $y_0=x_0$ is excluded by the cubic
+fixed divisor of $R$. Henceforth the ten entries are distinct.
+
+Set $v(t)=(1,t,t^2,t^3,t^4)$ and
+$e_i=v(x_i)\wedge v(y_i)/(x_i+y_i)$. Their span $W$ descends to $B$.
+Write $g_i=(Z+x_i)(Z+y_i)=Z^2+s_iZ+p_i$. The five points
+$[1:s_i:p_i]$ in the coefficient plane are distinct and no four are
+collinear. A line would give a cubic equation in $x_i$ by substituting
+$y_i=R(x_i)$, and an identically zero equation would make $R$ fractional
+linear. Conics separate these five points. Indeed, for any chosen point
+one can cover the other four by two lines missing it, since the
+forbidden pairings join disjoint pairs. The ten coordinates of $e_i$
+span the values of all polynomials in $s_i,p_i$ of degree at most three,
+since the coordinate with indices $j<k$ is
+$p_i^j(x_i^{k-j}+y_i^{k-j})/(x_i+y_i)$. Thus the five $e_i$ are
+independent.
+
+The primal section consists of the decomposable points of
+$\mathbb P(W^\perp)$, and the dual section consists of the decomposable
+points of $\mathbb P(W)$. They have exactly the same number of
+$B$-points, even for singular or improper sections.
+For the corresponding incidence construction for smooth elliptic
+quintics in characteristic zero, see
+\href{https://doi.org/10.1112/blms.12339}{Shinder and Zhang,
+Theorem~2.9}.
+To see this, count incidences between the $B$-points of
+$\operatorname{Gr}(2,5)$ and the hyperplanes indexed by $\mathbb P(W)(B)$.
+Write $H_r$ for the number of two-spaces isotropic for a fixed
+alternating form of rank $r$. Counting ordered independent vectors gives
+\[
+ H_r=
+ \frac{(q^{5-r}-1)(q^5-q)+(q^5-q^{5-r})(q^4-q)}
+      {(q^2-1)(q^2-q)} .
+\]
+In particular $H_2-H_4=q^4$. A primal solution belongs to every
+hyperplane, any other two-space to a projective three-space of them.
+Substitution of $|\operatorname{Gr}(2,5)(B)|=
+(q^5-1)(q^4-1)/((q^2-1)(q-1))$ gives the equality.
+
+\paragraph{A tangent test with no exceptional smoothness assumption.}
+Write $z_i=\operatorname{Res}(g_0,g_i)$ for $i\in I=\{1,2,3,4\}$.
+Let $m_i$ be the determinant of the other three coefficient vectors
+$[1,s_j,p_j]$, $j\in I\setminus\{i\}$. The $z_i$ are nonzero and the
+$m_i$ are not all zero. Form the quartic in $Z$
+\[
+ T=\sum_{\{i,j\}\subset I}
+     m_i m_j\!\prod_{k\in I\setminus\{i,j\}}\!z_k\,
+     \operatorname{Res}(g_i,g_j)\,g_i g_j .
+\]
+Then $P$ has a pencil exactly when $T\ne0$. In that case the primal
+section has at least $q+1-2\sqrt q$ rational points.
+
+Here is the tangent calculation. Under the usual identification of
+four-fold exterior products with coefficient vectors of quartics,
+$e_i\wedge e_j=\operatorname{Res}(g_i,g_j)g_i g_j$. Indeed, the four
+evaluation rows have as their annihilator the quartic with those four
+roots. The Vandermonde determinant, after the two within-pair
+differences are removed, gives the displayed resultant. The tangent
+condition at $e_0$ is $e_0\wedge D=0$. Modulo $e_0$ its unique
+solution is $D=\sum_{i\in I}(m_i/z_i)e_i$, since the four $g_i$
+span the space of quadratics. The five Pl\"ucker quadrics of $D$,
+viewed as a quartic coefficient vector and multiplied by
+$\prod_{i\in I}z_i$, give precisely $T$. This uses the cross terms
+of the Pfaffians in characteristic two. The projective tangent space
+is a line, and $e_0$ is a smooth point of a unique curve component,
+since the intersection has local dimension at least one by the projective
+dimension theorem and tangent dimension one.
+
+If $T\ne0$, this component is nonlinear, since its only possible line
+is the tangent line and $D$ is not decomposable. Frobenius permutes the
+component in an orbit of size one or five since $e_0$ is defined over
+$\mathbb F_{q^5}$. The sum of the degrees of the distinct geometric
+components of the section is at most $\deg\operatorname{Gr}(2,5)=5$.
+This bound also holds for improper intersections by cutting one
+hyperplane at a time and retaining any contained components. Thus the
+nonlinear component is defined over $B$ and contains all five $e_i$.
+It spans $\mathbb P^4$, so is an integral nondegenerate curve of degree
+four or five. Its normalization has genus at most one because its
+hyperplane bundle supplies five independent sections, and for genus at least two
+both Riemann--Roch in the nonspecial case and Clifford's bound in the
+special case exclude this. In genus one it is embedded by the complete
+degree-five system. In genus zero it is either a rational normal
+quartic or a projection of the rational normal quintic from a point
+off the curve. At most one pair is identified in the projection,
+since disjoint pairs span disjoint secants of the rational normal
+quintic. The Hasse--Weil bound in genus one and $q+1$ normalization
+points in genus zero now give at least $q+1-2\sqrt q$ distinct points.
+
+If $T=0$, the tangent line and its four conjugates belong to the dual
+section. They are distinct, since no line of the Grassmannian contains
+two $e_i$ (the corresponding two-spaces are disjoint). These five lines
+exhaust the section by the same degree bound. A rational point would
+belong to all five and would represent a $B$-line in $\mathbb P^4$
+meeting all five secants $\langle v(x_i),v(y_i)\rangle$. Project the
+rational normal quartic from this line to $\mathbb P^2$, cancelling
+any base points. None is an $x_i$ or $y_i$, since its five conjugates
+would span $\mathbb P^4$. The planar map identifies all five disjoint
+pairs. A birational image of degree at most four has arithmetic genus
+at most three and cannot identify five pairs on its normalization,
+since each singularity with $b$ distinct branches costs at least $b-1$ in genus.
+A nonbirational image must be a conic covered with degree two, since
+the image spans the plane. A parameter of the conic would give a
+degree-two function $f$ identifying the same pairs. But
+$f(X)=f(R(X))$ has total homogeneous degree six, with the cubic fixed
+divisor of $R$ already removed from consideration. The two functions
+have different degrees, so at most three further points can satisfy
+the equation. This rules out a common rational point on the five lines.
+
+\paragraph{Coverage and descent degrees.}
+For the numerical coverage bound, regard the five $x_i$ first as
+independent parameters and homogenize the coefficient vector of $g_i$
+as $(h(x_i),x_i h(x_i)+6,6x_i)$. Each summand in $T$ has degree four
+in each coefficient vector, by homogeneity of the determinants and
+resultants. Each coefficient of $T$ therefore has degree at most twelve
+in each $x_i$. For $1\le i<j\le4$ it is divisible by $(x_i-x_j)^2$.
+Indeed at a generic coincidence $x_i=x_j$ all $z_k$ are units, the two
+corresponding minors agree, and the other minors vanish. Thus the
+normalized tangent vector $D$ vanishes there, and each of its Pfaffians
+vanishes to order at least two. This argument for monic $g_i$ also
+applies after homogenization since the leading coefficients are units
+at that generic coincidence. Divide by the product of all six squared
+differences. Substitution $x_i=X^{q^i}$ then gives degree at most
+\[
+ M=12(1+q+q^2+q^3+q^4)-2(q^2+2q^3+3q^4).
+\]
+One checked quintic with $T\ne0$ ensures a nonzero coefficient
+polynomial. Its roots contain every exceptional degree-five element
+with disjoint orbits. For the remaining possibility compute
+$\gcd(\operatorname{num}(R^{\circ5}(X)-X),X^{q^5}-X)$.
+It is just $X+569$, so no degree-five Frobenius partner occurs.
+Thus at most $\lfloor M/5\rfloor$ of the $(q^5-q)/5$ quintics fail.
+
+For a reduced pencil of degree $k$, the cleared compact
+$h^k(A(R)D+D(R)A)$ has degree at most $3k$. It is nonzero by the
+degree of $R$, and the fixed cubic $Xh+6$ divides it. Hence $k\ge3$,
+a quintic occurs exactly once for $k\le4$, and the compact residual
+has degree at most $3k-8$. All $q+1$ projective source members have
+degree at most $k$. For $k=3$, the six Pl\"ucker columns at one pair,
+after division by $x_0+y_0$, are
+$1,s_0,s_0^2+p_0,p_0,s_0p_0,p_0^2$. The conics separate the five
+pairs, so the columns have just one possible relation up to scalar.
+It defines a cubic pencil exactly when its single Pl\"ucker quadric
+vanishes. In the absence of a cubic pencil the $961$ or more rational
+quartic pencils are all base-point-free. Multiplying a lower-degree
+pencil by a common factor is the only way a base point can occur.
+
+The same Frobenius obstruction occurs concretely in degree eleven.
+Among the factors of $\operatorname{num}(R^{\circ11}(X)-X)$ with
+degree dividing eleven, there is just $X+569$ and one irreducible
+degree-eleven polynomial with packed mask
+$\mathtt{69763bdf72c05cd5b8402fda265a}$. A root $a$ of this polynomial
+satisfies $R(a)=a^{q^3}$. Equality of pencil values would put
+$(A/D)(a)$ in $B$, which is impossible for any reduced nonconstant
+fraction of degree below eleven.
+
+\begin{sloppypar}
+\path{scripts/check_1229_quintic_pencil_geometry.py} checks the
+tangent lower bound and minimum pencil degree for every one of the
+$37669$ parents. It reads only their masks from the upstream pencil
+receipt. It also checks primal existence by exhaustive enumeration for
+all six binary irreducible quintics and all $24$ quadratic rational
+maps over $\mathbb F_2$. The $37$ cubic identities, including their
+compact residuals, are checked in the original relative field and archived in
+\path{data/degree-1229-quintic-tangent-cubics.json}.
+\end{sloppypar}
