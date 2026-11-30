@@ -1,0 +1,101 @@
+\section{Primitive additive triples from the literal Seroussi fibres}
+\label{sec:1229-seroussi-additive-fibres}
+
+Let $r$ be the root with taps $(2,6,15)$ in the certified binary
+coordinate, $q=1024$, $G=2^{1229}-1$ and $m=10\cdot2^{654}$.
+Use the literal cubic fibre system of
+Section~\ref{sec:1229-seroussi-cubic-fibre-system} in model $(6,246)$.
+There are $36{,}871$ explicitly specified positive subproducts $D_S$ of its
+scalar source factors, including $D_\varnothing=1$, with the following properties.
+Put $A_S=D_S^{-m^{-1}\bmod G}$. Every quotient of two different
+$A_S$ is primitive. In particular every nonempty $S$ gives a primitive
+$A_S$, with numerical logarithm modulo $C$.
+The family $\{rA_S\}$ includes $r$ and has the maximum possible size
+for a family with all pairwise quotients primitive.
+
+At least $36{,}840$ of the masks satisfy
+\[
+             A_S+rA_S=(1+r)A_S
+\]
+with all three terms primitive. Thus every one of the six binary
+projective images of the actual Seroussi root is a ratio of two
+members of each such triple. Each of the families $rA_S$ and
+$(1+r)A_S$ individually has at least $36{,}856$ primitive elements.
+For every nonempty $S$ the pair $r,rA_S$ generates the whole group.
+The $m$th power of $rA_S$ is the signed norm product that remains
+after extracting the selected genuine factors $D_S$ from $r^m$.
+
+\paragraph{The completely collected root equation.}
+For a $B$-prime $P$, write $w(P)=N_{E/H}(P(x))$.
+At Frobenius index $643$, the literal factor degrees of $r$ over $B$
+are $4,1,1,2,3,44,430,743$. Let $J$ be the product of $w(P)$
+for the first four factors, $U$ the cubic place norm, and $B_0$ the
+product for the last three factors. Let $Q_0$ be the product of the
+remaining 240 quartic fibre norms after the single known one is
+absorbed into the multiplier. The exact original-field equation is
+\[
+       r^m=L\,B_0^{2048}Q_0^2,\qquad
+       L=J^{2048} U^{2048}/Q_0^2 .
+\]
+Here $L$ is primitive. Its numerical cofactor logarithm is
+$2048\log_{W_0}J+a+2e_*$ modulo $C$, where $a$ is the verified
+primary cubic offset and $e_*$ the logarithm of the shared quartic.
+The two linear factors in $J$ use half their scalar logarithms, the
+quadratic uses its scalar logarithm, and the degree-four factor uses
+the published logarithm at $643$. The sum is coprime to $C$.
+The four remaining prime-index powers are nonidentity. In particular
+$r$ and $B_0^{2048}Q_0^2$ generate $H^\times$. The field check
+evaluates all three large primes and all 240 quartics before multiplying.
+
+\paragraph{Selecting the source divisors.}
+Of the $1025$ members of the primary pencil exactly $543$ split.
+They supply $1086$ scalar norm factors with multiplicities. Take one
+occurrence from each of the twenty lowest distinct scalar label
+indices. In their ascending order these are
+\[
+\begin{gathered}
+259,694,3048,3952,4018,4219,4544,\\
+4619,5441,7428,8527,8984,9601,12660,\\
+15984,17929,17987,19655,19692,20385 .
+\end{gathered}
+\]
+Bit $j$ of a mask selects the $j$th label, starting at zero.
+Write $p=36871$, $q'=46703$ and enumerate all $2^{20}$ masks.
+Each gives an edge between its scalar subproduct logarithms at $p$
+and $q'$. Prescribe the zero mask at $(0,0)$ and perform bipartite
+matching with the remaining nonzero digits. The $36871$ selected
+masks have distinct digits at both primes. Full field projections of
+their products likewise give $36871$ distinct values at each larger
+known prime.
+
+For each matched mask let $d_S$ be the sum of its twenty chosen-or-omitted
+scalar logarithms modulo $C$. With $F(X)=\prod_S(X-d_S)$, multipoint
+evaluation verifies
+\[
+                 \gcd\left(C,\prod_S F'(d_S)\right)=1 .
+\]
+Thus every pairwise logarithm difference is a unit at every prime
+of $C$, including when $C$ has a repeated factor. This proves the
+primitive quotient assertion because $m$ is a unit modulo $G$.
+Distinct residues at $36871$ are necessary for primitive pairwise
+quotients, proving sharpness.
+
+At $p$ the only failing masks for $rA_S$ and $(1+r)A_S$ are respectively
+$115640$ and $177065$. At $q'$ they are $15411$ and $46014$.
+Neither family fails at the two larger known primes. These tests compare
+the $D_S$ projections directly with those of $r^m$ and $(1+r)^m$.
+Together with the empty mask for $A_S$, five distinct masks fail known
+tests for the triple. At any prime of $C$ at most one mask can fail
+for each of the two nonconstant inputs since the $d_S$ are distinct
+there. There are at most thirteen such primes, giving the asserted
+lower bounds. The order of the unscaled root remains open.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_additive_fibres.py} factors the
+primary pencil, reconstructs the matching and checks the discriminant.
+Its adjacent C++ backend recomputes the norms in $E$ and verifies
+their restrictions to the common $1229$-dimensional field. It checks
+the collected root equation, the numerical scalar powers and all
+four prime projections. The public scalar archive suffices for the
+cofactor input.
+\end{sloppypar}
