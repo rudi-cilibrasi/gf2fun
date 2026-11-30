@@ -11,12 +11,29 @@ import os
 import subprocess
 from math import gcd
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from check_1229_height_two_norm_pairs import load_json, require, valid
 from check_1229_sparse_norm_prime_orbits import CUBIC, LINEAR, SPARSE
-from check_degree_1229 import COFACTOR, KNOWN
+from check_degree_1229 import COFACTOR, KNOWN, N
+from check_factor_base import polynomial
 
 RECEIPT = "degree-1229-norm-power-transfers.json"
+
+
+def check_field_samples(coordinates, projections, rows, field):
+    with coordinates.open("rb") as values, projections.open("rb") as polys:
+        for i in (0, rows // 2, rows - 1):
+            values.seek(160 * i)
+            polys.seek(160 * i)
+            z = polynomial(int.from_bytes(values.read(160), "little")).pow_mod(
+                KNOWN, field
+            )
+            f = polynomial(int.from_bytes(polys.read(160), "little"))
+            require(
+                z not in (0, 1) and f.degree() == N and f.compose_mod(z, field) == 0,
+                "sample projection polynomial failed in the original field",
+            )
 
 
 def replay(args):
@@ -42,8 +59,6 @@ def replay(args):
         path = args.work_dir / (label + ".poly")
         expected_digest = record["projected_polynomial_sha256"][label]
         if not valid(path, 160 * rows, expected_digest):
-            from tempfile import TemporaryDirectory
-
             with TemporaryDirectory(dir=args.work_dir) as tmp:
                 dest = Path(tmp) / path.name
                 subprocess.run(
@@ -64,6 +79,7 @@ def replay(args):
                     f"incorrect {label} projection polynomials",
                 )
                 dest.replace(path)
+        check_field_samples(original, path, rows, polynomial(field_mask))
         banks.append(path)
     a, b = record["maximum_odd_powers"]
     require(

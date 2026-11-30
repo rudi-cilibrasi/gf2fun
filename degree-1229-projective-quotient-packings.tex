@@ -1,38 +1,11 @@
-\section{Maximum sets of sparse roots passing four quotient tests}
+\section{Extending packings of complete projective orbits}
 \label{sec:1229-projective-quotient-packings}
-
-Every root of a degree-$1229$ irreducible binary pentanomial belongs to
-a set of $36{,}871$ such roots in which every quotient of different members
-passes all four known prime-index tests. This cardinality is optimal
-even among arbitrary field elements, since two members with equal first
-prime digit give a failing quotient. Every one of these quotients also has
-order greater than $2^{354}$. Indeed its cofactor projection is nonidentity
-by Section~\ref{sec:1229-sparse-projective-logs}, so the order exceeds
-$K B_9$ by Section~\ref{sec:1229-small-factor-floor}, where $K$ is the
-product of the four known primes.
-
-Write $[z]=\{z^{\pm2^i}:0\le i<1229\}$, and put $p=36871$, $q=46703$.
-Each nonzero digit at $p$ or $q$ runs bijectively through its signed
-Frobenius coset as $[z]$ is traversed. There are $15$ cosets at $p$ and
-$19$ at $q$. All $15\cdot19$ pairs occur among the unmodified sparse
-orbits, with between $1{,}019$ and $1{,}209$ input rows per cell.
-The five rows with zero $p$-digit have nonzero $q$-digits in five
-different cosets. Choose one member from such a row, reserve its
-$q$-coset, and match each of the fifteen $p$-cosets to a different
-unreserved $q$-coset. One whole sparse orbit per match gives
-$15\cdot2458+1=36871$ members. Section~\ref{sec:1229-sparse-projective-logs}
-gives injectivity at each larger known prime.
-
-A prescribed sparse point with both digits nonzero can be included
-with its entire orbit by first reserving a different $q$-coset. With
-zero $p$-digit choose it as the singleton. With zero $q$-digit replace
-the unique member with the prescribed $p$-digit by the prescribed
-point, since none of the constructed members had zero $q$-digit.
-One maximum uses the singleton from row $193926$ and whole signed
-orbits from the following zero-based rows in the sparse atlas:
-\[
- 0,2,3,4,5,8,9,19,20,49,57,89,118,136,233 .
-\]
+Keep the signed orbits $[z]=\{z^{\pm2^i}:0\le i<1229\}$ and small
+primes $p=36871$, $q=46703$ of Section~\ref{sec:1229-sparse-projective-logs}.
+Among the original sparse rows with both small digits nonzero, the
+$15\cdot19$ pairs of signed cosets contain between $1019$ and $1209$
+rows each. For the larger projective sets there is a sharp extension
+criterion.
 
 \paragraph{Five complete projective orbits.}
 For one input $r$ take $[r]$, $[1+r]$ and $[(1+r)/r]$ together.
