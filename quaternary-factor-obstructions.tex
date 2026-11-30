@@ -1,0 +1,190 @@
+\section{Quaternary factor weights in degrees divisible by eight}
+\label{sec:quaternary-factor-obstructions}
+
+Let $F$ be a primitive binary polynomial of degree $n>16$ and weight
+at most five. Whenever $24\mid n$, its two factors over $\mathbb F_4$
+have at least six terms. This strengthens the $2520\mid n$ sufficient
+condition in Corollary~\ref{cor:quaternary-multiples}. The bound is
+attained at $n=24$ by $X^{24}+X^4+X^3+X+1$. Including further
+congruence classes gives a set of degrees of density
+$2317/30690>3/40$ with the same lower bound.
+
+More precisely, if $8\mid n$, both factors have at least five terms.
+If they have exactly five, then $3\nmid n$ and, up to reciprocation,
+the only possibilities are
+\[
+\begin{array}{ll}
+1+X^6+X^{n/2}+X^{n/2+1}+X^n, & \text{for every }8\mid n,\\
+1+X^{n/8}+X^b+X^{2b}+X^n, & n\equiv8\pmod {16},\quad
+        0<2b<n,\quad\gcd(n/8,b)=1 .
+\end{array}
+\]
+Both shapes produce primitive examples in degree $56$, with interior
+exponents $(6,28,29)$ and $(2,4,7)$ respectively. For $16\mid n$,
+$32\le n\le12000$, each quaternary factor of a primitive binary
+polynomial of weight at most five has at least six terms,
+since the sole candidate shape is irreducible only at $32$ and $5456$, where
+its root order divides $(2^n-1)/5$ and $(2^n-1)/17$, respectively.
+
+\paragraph{Two runs of unrestricted lengths.}
+Write $J_i(Y)=Y+Y^2+\cdots+Y^{2^{i-1}}$. Suppose $i,j\ge1$,
+$\gcd(a,b)=1$, $n=2^i a>2^j b$ and $8\mid n$. If $a>2$ is even, then
+for every nonzero $c\in\mathbb F_4$,
+\[
+             H_c=J_i(X^a)+J_j(X^b)+c
+\]
+is squarefree with an even number of irreducible factors over
+$\mathbb F_4$. In particular a binary primitive pentanomial of the
+two-run form $1+X^a+X^{2^ia}+X^b+X^{2^jb}$ must have $a$ odd or $a=2$,
+because the displayed binary polynomial is $H_\omega H_{\omega^2}$ for
+$\omega^2+\omega+1=0$.
+When the runs are the two maximal doubling runs of the relative
+factor, its weight $1+i+j$ is at least $v_2(n)+1$.
+Indeed $i=v_2(n)$ for odd $a$, and $i=v_2(n)-1$ for $a=2$.
+This restriction holds for arbitrarily large quaternary factor weights.
+
+For the proof put $m=n/2$ and lift the displayed $H_c$ to the ring of
+integers of the unramified quadratic extension of $\mathbb Q_2$,
+using coefficient $1$ in each run and any unit lift of $c$.
+Its reduction has derivative $X^{b-1}$ since $b$ is odd.
+For its lifted roots $r$, the discriminant up to a unit square is the
+product of $H_c'(r)/(br^{b-1})$, since $4\mid m$ gives positive sign
+and $b^m(\prod r)^{b-1}$ is a square. Compare the product modulo eight
+with the corresponding product for $c=1$. Each normalized derivative
+is $1$ plus the corrections shown modulo eight. The last column gives
+the conditions for including each term.
+\[
+\begin{array}{c|c|c}
+\text{run} & \text{corrections}&\text{conditions}\\ \hline
+ b & 2r^b,\quad4r^{3b} & j\ge2,\quad j\ge3\\
+ a & (a/b)r^{a-b},\quad(2a/b)r^{2a-b} & i\ge1,\quad i\ge2 .
+\end{array}
+\]
+All corrections are even. Writing $p_k=\sum_r r^k$ and
+$E_k=\sum_{r<s}r^k s^k$ for any ordering of the roots, only linear
+and quadratic corrections survive in the product. A positive power
+sum $p_k$ for $k<m$, or $E_k$ for $2k<m$, is independent of the
+constant coefficient by weighted homogeneity in the elementary
+symmetric functions. This covers $p_b,E_b,p_{3b}$ whenever their
+coefficients occur, since $2^{j-1}b<m$. It also covers positive
+$p_{a-b},p_{2a-b}$. The term $E_{a-b}$ can occur only when
+$a\equiv2\pmod4$, in which case $8\mid2^ia$ forces $i\ge2$ and
+$2(a-b)<m$. A mixed quadratic term is a multiple of
+$p_b p_{a-b}-p_a$ and likewise requires $i\ge2$, so $a<m$.
+
+For negative exponents apply weighted homogeneity to the reciprocal
+roots. Their nonzero elementary symmetric functions have indices in
+the support of $H_c$ (away from zero). Hence a symmetric expression of
+positive weight outside $a\mathbb Z_{\ge0}+b\mathbb Z_{\ge0}$ is zero.
+A positive $b-a$ or $b-2a$ is less than $b$ and is not a multiple of
+$a$. Also $2(b-a)=ua+vb$ with $u,v\ge0$ would give
+$(2-v)b=(u+2)a$, hence $v\le1$ and $a\mid2-v$, impossible for $a>2$.
+This deals with all negative-index power sums and $E_{a-b}$. Thus the
+two normalized discriminant products agree modulo eight.
+The squarefree binary polynomial $H_1$ has an even number of factors
+over $\mathbb F_4$, since each binary even-degree factor splits in two
+and the number of odd-degree factors is even. The discriminant
+criterion of \href{https://msp.org/pjm/1962/12-3/pjm-v12-n3-p27-p.pdf}
+{Swan, Corollary~2} transfers this even parity to $H_c$.
+
+\paragraph{The progression with a free top exponent.}
+Let $\omega^2+\omega+1=0$, $4\mid a$, $a>3b>0$ and $\gcd(a,b)=1$.
+The squarefree quaternary polynomial
+\[
+        H=X^a+f(X^b),\qquad f(Y)=(1+Y)(Y^2+\omega),
+\]
+has an odd number of irreducible factors precisely when $b=1$ and
+$3\nmid a$. Lift the same formula using a primitive cube root of
+unity in the unramified quadratic ring. Put
+$G(Y)=f'(Y)=3Y^2+2Y+\omega$. At every root $r$ of $H$, both $r$ and
+$G(r^b)$ are units, since modulo two $G(r^b)=0$ would imply
+$f(r^b)=0$ and $r^a=0$. This also gives squarefreeness. After removing
+square factors as above, the discriminant is congruent modulo eight to
+\[
+ \operatorname{Res}(H,G(X^b))
+ \left(1+\frac ab\sum_r\frac{r^{a-b}}{G(r^b)}\right).
+\]
+The sum reduces modulo two to $\sum_r(1+r^{-b})=1$. In fact $a$ is
+even and the first nonconstant term of $H$ is $\omega X^b$, so
+Newton's identity for its reciprocal roots gives $p_{-b}=1$ in
+characteristic two. The correction is $1$ or $5$ modulo eight, both
+squares here ($1+2\omega$ has square $-3\equiv5\pmod8$).
+
+For the two roots $y$ of $G$ one has
+\[
+ \operatorname{Res}(H,G(X^b))=3^a\prod_{G(y)=0}(y^a+f(y)^b),
+ \qquad
+ f(y)=\frac{8\omega}{9}+\frac{2(3\omega-1)}9 y .
+\]
+For the first identity, the $b$th roots of $y$ have distinct $a$th
+powers by coprimality, and $b$ is odd. For $b\ge3$, $f(y)^b$ is zero
+modulo eight, leaving only a square because $a$ is even.
+For $b=1$, $y^4\equiv\omega^2\pmod4$ follows from $G(y)=0$.
+Set $c=\omega^{-a/2}$. Dividing by the same square as before,
+the product becomes
+\[
+ \prod_{G(y)=0}(1+2u y)\equiv 1+4(u+\omega u^2)\pmod8,
+ \qquad u=c(3\omega-1)/9 .
+\]
+Here the sum and product of the two $y$'s are $-2/3$ and
+$\omega/3$. In the residue field $u+\omega u^2=(c+c^2)\omega^2$,
+which is zero for $3\mid a$ and has binary trace one otherwise.
+The unit $1+4v$ is a square modulo eight precisely when $v$ reduces
+to an element of trace zero, because writing its proposed square root as
+$1+2z$ gives $z^2+z=v$ modulo two. Swan's criterion proves the claim.
+
+\paragraph{Application to primitive polynomials and the cube subgroup.}
+By Theorem~\ref{thm:sparse-quaternary-factors}, a primitive $F$ with
+at most five terms in its quaternary factor has either the two-run
+form with $i+j\le4$ or the progression form
+$1+X^{6b}+X^{2a}+X^a+X^{a+b}$, up to reciprocation.
+In the first case orient the runs with $n=2^i a$. Since $i\le3$,
+$a=2$ would give $n\le16$. Odd $a$ requires $v_2(n)=i=3$ and $j=1$.
+If $3\mid n$, then $3\mid a$, $3\nmid b$, and a primitive cube root is
+a root of the binary polynomial. In the progression case, if $n=6b$,
+then $4\mid b$ and Theorem~\ref{thm:progression-factor-parity} gives
+an even factor count over $\mathbb F_4$. Otherwise $n=2a$ and $a>3b$,
+where the calculation above forces $b=1$ and $3\nmid a$.
+These two surviving shapes have five terms in the relative factor.
+The four-term part of Theorem~\ref{thm:sparse-quaternary-factors}
+also excludes a smaller weight, since it would require $i+j\le3$.
+
+For the density assertion, at $16\mid n$ write $a=n/2$ and put
+$P_a=1+X^6+(1+X)X^a+X^{2a}$. To survive, $3\nmid a$ and
+$\gcd(P_a,X^d+1)=1$ for $d=63,255,1023$. Indeed, a common root has
+binary degree at most $6,8,10$, respectively. Each test depends only
+on $a\bmod d$, by reducing exponents modulo $d$. Together with
+$3\nmid a$, the individual tests admit $17,52,259$ residue classes
+respectively. Intersecting their periodic lists admits $228956$ of the
+$L=\operatorname{lcm}(63,255,1023)=1826055$ classes. As $a$
+ranges over multiples of eight it is equidistributed modulo the odd
+number $L$. The excluded classes at $16\mid n$ have density
+$(1-228956/L)/16$ among all degrees. The disjoint progression
+$n\equiv24\pmod {48}$ contributes $1/48$, giving the claimed density.
+
+There is also an order test for an irreducible $F$ without known
+primitivity. Suppose the gcd of its positive exponents is one,
+$24\mid n$, and its binary and quaternary weights are at most five.
+Then its roots belong to the cube subgroup of $\mathbb F_{2^n}^\times$.
+Indeed if the relative norm of a root were different from one, it
+would generate $\mathbb F_4^\times$. The proof of
+Theorem~\ref{thm:sparse-quaternary-factors} uses primitivity only to
+obtain this primitive constant and gcd one for the binary and relative
+supports. The latter gcd divides the former, since all norm exponents
+are sums of two relative exponents. Its classification therefore
+still applies, and the above two contradictions exclude both shapes.
+The relative norm is consequently one, equivalently
+$r^{(2^n-1)/3}=1$. For example $X^{24}+X^{15}+X^{14}+X^6+1$
+is irreducible with quaternary factor weight five and exact index $63$.
+
+\begin{sloppypar}
+\path{scripts/check_quaternary_factor_obstructions.py} checks the
+factor parities by direct factorization over $\mathbb F_4$, the
+explicit orders and the minimum relative weights in degrees $8,16,24$
+(respectively $4,5,6$). For the finite single-shape assertion,
+\path{data/quaternary-factor-obstructions.json} gives a proper
+factor-degree certificate $d$ at each of $497$ degrees, with
+$0<d<n$ and $\gcd(F,X^{2^d}+X)\ne1$. At the other two degrees the
+verifier uses binary irreducibility and index powers. The multiples
+of $24$ are already excluded by the general result.
+\end{sloppypar}
