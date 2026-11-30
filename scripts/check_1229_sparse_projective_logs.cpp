@@ -60,6 +60,24 @@ Coordinate packed(const GF2X& value) {
     return bytes;
 }
 
+void write_projected_polynomials(const char* input, size_t count, const char* output) {
+    const auto field = read_field();
+    ZZ exponent;
+    if (!(std::cin >> exponent) || exponent <= 0 || (power2_ZZ(1229)-1) % exponent != 0)
+        throw std::invalid_argument("invalid projection exponent");
+    auto records = read_bank(input, count);
+    #pragma omp parallel for schedule(dynamic,32)
+    for (size_t i=0; i<count; ++i) {
+        const auto& record = records[i];
+        const GF2X z = PowerMod(GF2XFromBytes(record.data(),record.size()),exponent,field);
+        records[i] = packed(MinPolyMod(z,field));
+    }
+    std::ofstream out(output,std::ios::binary);
+    out.write(reinterpret_cast<const char*>(records.data()),records.size()*sizeof(Coordinate));
+    out.close();
+    if (!out) throw std::runtime_error("cannot write projected minimal polynomials");
+}
+
 std::map<Coordinate, uint16_t> logarithms(long prime, const ZZ& group, const GF2XModulus& field) {
     if (prime <= 1 || prime > UINT16_MAX) throw std::runtime_error("invalid logarithm table size");
     const GF2X base = PowerXMod(group / prime, field);
@@ -198,6 +216,10 @@ void compare(const char* linear_file, const char* cubic_file, const char* sparse
 }
 }
 int main(int argc, char** argv) {
+    if (argc == 5 && std::string(argv[1]) == "--projected-polynomials") {
+        write_projected_polynomials(argv[2],std::stoul(argv[3]),argv[4]);
+        return 0;
+    }
     if (argc == 4 && std::string(argv[1]) == "--primary") {
         primary_tests(argv[2], argv[3]);
         return 0;
