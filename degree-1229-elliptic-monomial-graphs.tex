@@ -1,0 +1,225 @@
+\section{Five-term graphs of binary elliptic isogenies}
+\label{sec:1229-elliptic-monomial-graphs}
+
+Let $\phi:E\to E'$ be a nonzero isogeny over $\mathbb F_2$. Quotient both
+curves by negation, and choose any binary projective coordinates on the
+resulting lines. Write $A(U)+V B(U)=0$ for the reduced graph of the
+induced rational map. Take graphs with five terms, specialize
+$U=X^u$, $V=X^v$ with signed exponents, and remove the initial monomial.
+Retain five distinct exponents. Let $S(n)$ count the resulting monic
+degree-$n$ supports with constant one.
+\begin{theorem}
+As $n$ tends to infinity,
+\[
+ cn\le S(n)\ll n\left(\log(n+1)+\sum_{s\mid n}s^{-1/2}\right)
+             =n^{1+o(1)}
+\]
+for an absolute constant $c>0$. In prime degrees the upper bound is
+$O(n\log n)$. In degree $1229$ there are $5093$ reciprocal supports,
+of which exactly $18$ are irreducible. The separable parts of the
+isogenies for these irreducible pairs have degrees $2,3,4,5,9$.
+\end{theorem}
+
+\paragraph{All curves and a degree bound.}
+The five binary isomorphism classes have distinct Frobenius traces.
+Representatives up to quadratic twist have equations
+\[
+\begin{array}{c|c|c}
+ t & E & \pi^2-t\pi+2\\ \hline
+ 0  & y^2+y=x^3   &0\\
+ -2 & y^2+y=x^3+x &0\\
+ -1 & y^2+xy=x^3+1&0
+\end{array}
+\]
+where $\pi$ is squaring on both coordinates. The twists of the last two
+have traces $2,1$. The list can be checked on the $32$ binary
+Weierstrass equations by the changes $x\mapsto x+r$,
+$y\mapsto y+s x+t_0$. Isogenous curves have the same trace and hence
+are isomorphic here. Twisting changes Frobenius to $-\pi$ under a
+geometric isomorphism preserving $x$ for the last two models. Their
+rings of binary endomorphisms therefore induce the same abscissa maps
+as the representatives.
+
+The binary endomorphisms commute with $\pi$. Its centralizer in the
+geometric endomorphism algebra is $\mathbb Q(\pi)$, also in the
+supersingular quaternion case because $\pi$ is noncentral. The
+discriminants $-8,-4,-7$ of $\mathbb Z[\pi]$ are fundamental, so this
+order is already maximal. Thus each endomorphism is $a+b\pi$ of degree
+$d=a^2+tab+2b^2$. This uses the usual
+\href{https://math.mit.edu/classes/18.783/2015/LectureNotes13.pdf}
+{classification of elliptic endomorphism algebras}.
+Its derivative is multiplication by $a\bmod2$. An inseparable factor
+of Frobenius can be absorbed in $u$, since binary projectivities commute
+with squaring. We can restrict to odd $a>0$ after negating the
+endomorphism, which preserves its abscissa.
+
+A separable isogeny is unramified. The vertical maps in the square of
+the isogeny and its abscissa map have degree two. Multiplicativity of
+ramification indices shows that the abscissa map has ramification index
+at most two everywhere. Consequently both homogeneous binary forms
+$A,B$ of degree $d$ have vanishing orders at zero and infinity at most
+two. Each affine support spans at least $d-4$ positions in degree, and
+the form with largest exponent $d$ spans at least $d-2$.
+Thus $d\le n/|u|+2$ whenever the five monomials stay distinct.
+The case $u=0$ leaves at most two terms. In particular $d\le1231$
+suffices for the entire degree-$1229$ census, including all
+inseparable isogenies.
+
+For the asymptotic count, use input and output inversion to make
+$u>0$, $v\ge0$. If the two extremal powers after specialization come
+from different layers, for each fixed $u$ their difference determines
+$v$ in at most a constant number of ways. There are $O(n/d)$ choices
+of $u$, using $u\le n$ in the small degrees. The number of lattice
+points of norm at most $D$ in the three positive definite forms is
+$O(D)$, so summing the contributions on dyadic degree intervals gives
+$O(n\log(n+1))$. If both extremal powers come from one layer, its
+span $s$ satisfies $su=n$ and $s\le d\le s+4$. The other span is at
+least $s-4$, leaving an interval of length at most $4u$ for its
+translation. At each such degree the number of endomorphisms is
+$O(\sqrt{s})$, since $b=O(\sqrt d)$ and its choice determines at
+most two values of $a$. Summing over $s\mid n$ proves the bound.
+For a lower bound, $F_{n-2b,b}$ from
+Section~\ref{sec:balanced-elliptic-pentanomials} gives the distinct
+supports $\{0,b,2b,n-2b,n\}$ for $1\le b<n/4$. Since all
+degree-$n$ pentanomial supports number $\binom{n-1}{3}$, the resulting
+fraction is $n^{-2+o(1)}$.
+
+\paragraph{The degree-$1229$ calculation.}
+For each separable endomorphism through the degree bound, apply all
+six binary projectivities on each side. The five-term graphs with
+irreducible specializations give the following counts. Rows can meet
+on the same support.
+\[
+\begin{array}{r|r|r|r|r}
+ t&(a,b)&d&\text{reciprocal supports}&\text{irreducible pairs}\\ \hline
+ 0&(1,1)\text{ or }(1,-1)&3&3682&10\\
+ 0&(3,0)&9&272&2\\
+ -1&(1,1)&2&1228&2\\
+ -1&(1,-1)&4&1228&8\\
+ -2&(1,-1)\text{ or }(3,2)&5&490&1
+\end{array}
+\]
+Up to simultaneous sign there are respectively $678,731,968$
+separable lattice points for traces $0,-1,-2$ through degree $1231$.
+The calculation forms their rational maps in $\mathbb F_2(X)$.
+For trace zero, differential addition uses
+$x(P+R)+x(P-R)=1/(x(P)+x(R))^2$ and $x(2P)=x(P)^4$.
+For trace $-2$ doubling changes to $x^4+1$.
+For trace $-1$ the numerator in differential addition is $x(P)x(R)$
+and the double is $x^2+x^{-2}$. The chord from $P$ to $\pm\pi P$
+starts the recursion. For a five-term planar support all endpoint
+differences have absolute value at most $1229$, and one reaches that
+value. Inverting two nonparallel difference vectors bounds $u,v$,
+and testing the endpoint equalities enumerates all specializations.
+A gcd greater than one would divide the prime degree and put all five
+exponents in the two-element set $\{0,1229\}$ after normalization.
+The checker tests membership in the complete irreducible atlas and
+replays the matched maps in the original sparse fields.
+
+\paragraph{Sparse powers as abscissae.}
+Write $q=2^{1229}$ and $Q=q+1$. For the root $r$ with taps
+$(163,533,1066)$ there are points $P,P'$ on $y^2+y=x^3$ with
+\[
+\begin{array}{c|cc}
+ &x(P)&x((1+\pi)P)\\ \hline
+ P&r^{533}&r^{696}\\
+ P'&r^{-533}&r^{-370}
+\end{array}
+\]
+All four points generate the group of order $Q$.
+Indeed $x((1+\pi)P)=x(x^2+x+1)/(1+x)^2$, and the sparse equation
+gives the first identity. Substituting $1/x$ divides this map by $x^2$
+and gives the second. All four abscissae have the multiplicative
+order of $r$. In this group $\pi=[-2^{615}]$, since
+$\pi^{1229}=1$, $\pi^2=[-2]$ and $2^{1229}\equiv-1\bmod Q$.
+The relation therefore also gives an explicit scalar between each
+pair of generators.
+
+For two further sparse roots there are rational points on the same
+curve with $x(P)=r^i$ and $x(3P)=r^j$:
+\[
+\begin{array}{c|rr|cc}
+ \text{taps}&i&j&\operatorname{ord}(P)&\operatorname{ord}(3P)\\ \hline
+ (284,630,914)&-105&-389&Q/3&Q/3\\
+ (446,522,707)&87&-620&Q&Q/3
+\end{array}
+\]
+Here $x(3P)=(x^9+x^3+1)/(x^8+x^2)$. Put $s=x^3$.
+Then $(s^3+s+1)/(s+1)^2=r^{j+2i}$ has exactly the sparse-root order.
+This reduces the order question in both fields to the evaluation of a
+single irreducible cubic divided by a square of a linear value.
+
+For the first tripling pair, the two sparse powers
+$v=r^{-315}$ and $r^{-599}$ are also the abscissae of a basis of
+$E[Q]$. Choose $P$ above $v$ with the binary half-trace ordinate,
+put $\omega^2+\omega+1=0$, and set
+\[
+ \tau(x,y)=(x+1,y+x+\omega),\qquad B=\tau(1+\pi)P.
+\]
+Here $x(B)=r^{-599}$ by the same identity for $s=x^3$. The two points
+have order $Q$ by the norm-three row; the $q$-Frobenius fixes $P$ and
+negates $B$. Their cyclic subgroups therefore have trivial intersection.
+The Weil pairing $W=e_Q(P,B)$ generates the norm-one group, as does
+the torus lift $\eta=v(\omega+\operatorname{HT}(1+1/v^2))$ with
+$\eta+\eta^{-1}=v$. Direct computation gives
+\[
+ W^{Q/3}=\eta^{2Q/3},\qquad
+ W^{Q/2459}=\eta^{2265Q/2459},\qquad
+ \operatorname{ord}(W/\eta)=Q,\quad \operatorname{ord}(W\eta)=Q/3 .
+\]
+Here $\operatorname{HT}(t)=\sum_{j=0}^{614}t^{4^j}$. To reproduce
+the pairing in one binary field, adjoin $S$ with $S^2+S=r+1$ and
+take $\omega=S+\operatorname{HT}(r)$. The polynomial of $r$ has trace
+coefficient zero, so this gives the quadratic extension. The PARI
+calculation uses the actual affine points and all four prime divisors of $Q$.
+
+For the unique quintic pair, with taps $(234,644,878)$, put
+$M=q+1-2^{615}$. There is a generator $P$ of $y^2+y=x^3+x$ over
+$\mathbb F_q$ such that
+\[
+ x(P)=r^{-117},\qquad x((3+2\pi)P)=r^{-761},\qquad
+ \operatorname{ord}((3+2\pi)P)=M/5.
+\]
+Indeed $3+2\pi=(1+\pi)(1-\pi)$, where $1+\pi$ is the automorphism
+with abscissa $x+1$. The degree-five map is $x+1/(x^2+x)^2$.
+Its kernel is the five rational points over $\mathbb F_2$.
+For $v=r^{-761}$ the polynomial
+\[
+                 Z^5+vZ^4+Z^3+vZ^2+1
+\]
+splits over the sparse field. Its roots are the abscissae of the five
+translates of $P$ by that kernel. Four translates generate the group
+and one has order $M/5$, since $M$ is squarefree. Taking the ordinate
+of $P$ from the binary half-trace, the exceptional translate is
+$P+(0,0)$. Thus the full sparse-root order also occurs at the abscissa
+of the generator and at the abscissa of its quintic image.
+
+The order checks use the complete squarefree factorization of $Q$
+from Section~\ref{sec:1229-elliptic-abscissa-orders}. On the trace
+$-2$ curve they use the complete factorization of $q+1-2^{615}$ from
+Section~\ref{sec:1229-quadratic-elliptic-orders}.
+On the ordinary curve and its twist the receipt gives the exact
+known primary components from Section~\ref{sec:1229-same-parity-elliptic-orders}
+and verifies a nonzero remaining component. For trace $-1$ the map
+$1+\pi$ is the negative of Verschiebung and $1-\pi=-(1+\pi)^2$.
+Thus their images have respective orders
+$h/\gcd(h,2)$ and $h/\gcd(h,4)$ for an input point of order $h$.
+
+\paragraph{Translation by rational three-torsion.}
+On $E:y^2+y=x^3$ let $T=(0,0)$. The abscissae $x,z$ of $P,P+T$
+satisfy $x^2z^2=x+z$: the chord gives $z=y/x^2$. Conversely the
+equation recovers $y=x^2z$. The third abscissa, at $P-T$, is $1/(xz)$.
+The same complete projective substitution test gives $1024$ reciprocal
+five-term supports, with three irreducible pairs. They have taps
+$(178,291,760)$, $(201,313,715)$ and $(221,442,504)$.
+Each three-point orbit consists of two generators and a point of order
+$Q/3$. Their six ordered coordinate presentations, together with the
+isogeny rows and prime-component indices, are in the public receipt.
+The optional \texttt{--gp} replay recomputes the recorded isogeny and
+translation rows using affine points in PARI/GP.
+
+\begin{flushleft}
+\path{scripts/check_1229_elliptic_monomial_graphs.py}\\
+\path{scripts/check_1229_sparse_torsion_basis.gp}\\
+\path{data/degree-1229-elliptic-monomial-graphs.json}
+\end{flushleft}
