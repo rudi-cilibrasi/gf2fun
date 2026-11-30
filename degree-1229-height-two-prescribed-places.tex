@@ -70,7 +70,10 @@ Section~\ref{sec:1229-height-two-sparse-pencils}. Its accepted points
 are exactly the $1025$ finite points of the published circle, up to
 the choice of conjugate factor. The checker solves for $V$ and divides
 the compact numerator by $(T+\alpha)(T+\bar\alpha)$ at all $1025$
-points. The point at infinity is tested separately for each parent.
+points. For each of the three parents, infinity fails the multiplicative
+norm condition. The driver pins a SHA-256 digest of each complete finite
+norm-survivor set, sorted by its twenty-bit constant-field masks and
+encoded in three little-endian bytes per mask.
 
 Compile \path{scripts/check_1229_height_two_prescribed_places.cpp} with
 C++17 and NTL and pass its binary to

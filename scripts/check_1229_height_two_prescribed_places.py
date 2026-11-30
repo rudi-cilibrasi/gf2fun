@@ -20,6 +20,13 @@ from check_1229_height_two_place_halves import absolute_parent, require, unpack
 from check_factor_base import DATA
 
 
+NORM_RECEIPTS = {
+    4: (2049, 1025, "ba9e75299d92c5aa00e99f0f7ea3aac4538d4e9cae9a04c9fb2c205d33626d98"),
+    256: (1095, 0, "4b2109f2b26dfc0505e6f91f4319be86832d99c34703153a00088776ea6fc4c6"),
+    1024: (1038, 0, "458144a5dea57bf5f6056b7998ba89ae261c9203c8388c98995e52d169c0e594"),
+}
+
+
 def circle_points(row, theta_mask):
     """Reconstruct both conjugate versions of the archived 1,025-point circle."""
     k, ring = quadratic_constants()
@@ -62,14 +69,13 @@ def check_parent(command, parent, theta_mask, circles):
         if zero == "1":
             hits.add(t)
     require(len(seen) == survivors and len(hits) == zeroes, "pole records disagree with totals")
-    expected = {4: (2049, 1025), 256: (1095, 0), 1024: (1038, 0)}
-    require((survivors, zeroes) == expected[degree], "incorrect norm or trace count")
+    digest = hashlib.sha256(b"".join(t.to_bytes(3, "little") for t in sorted(seen))).hexdigest()
+    require((survivors, zeroes, digest) == NORM_RECEIPTS[degree], "incorrect finite pole receipt")
     if degree == 4:
         require(hits in circles, "accepted poles differ from the published Seroussi quartic circle")
-    require(infinity in (-1, 0), "unexpected admissible affine pencil")
-    digest = hashlib.sha256(b"".join(t.to_bytes(3, "little") for t in sorted(seen))).hexdigest()
+    require(infinity == -1, "infinity unexpectedly passes the multiplicative norm")
     print(f"Degree {degree}: {survivors:,} finite norm survivors, {zeroes:,} trace-zero poles. "
-          f"Infinity {'fails the norm' if infinity == -1 else 'fails the trace'}. "
+          f"Infinity fails the norm. "
           f"Norm-survivor SHA-256 {digest}.", flush=True)
 
 
