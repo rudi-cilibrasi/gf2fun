@@ -81,3 +81,43 @@ $\mathrm{PG}(1228,2)$. The binary code of degree-at-most-$16384$
 multiples of $f$ has length $16385$ and dimension $15156$. Its
 minimum distance is four or five, and its minimum odd weight is
 exactly five since $f$ itself supplies that weight.
+
+\paragraph{Mixed powers against solved norms at the cofactor.}
+Put $K=(2^{1229}-1)/C$. For each original sparse root $r$,
+every one of the $874667$ solved linear and irreducible cubic
+norms $W$ of model $(6,246)$, and $0\le j<1229$, we have
+\[
+        \bigl(r^a(1+r)^b\bigr)^K\ne (W^K)^{2^j}
+\]
+whenever $(a,b)\ne(0,0)$ has
+$\max(|a|,|b|,|a+b|)\le64$. One may multiply both exponents on the
+left by any common power of two, or replace $r$ by any of its six
+binary projective images. Indeed, simultaneous squaring permutes the
+Frobenius indices, while the two substitutions in the first paragraph
+preserve the hexagon. Inverting the target also preserves the statement
+by negating both exponents. Each $W^K$ generates the cofactor subgroup.
+Two such equalities for independent exponent vectors at a given $r$
+would determine the numerical cofactor logs of both $r$ and $1+r$:
+their nonzero determinant has absolute value at most $8192$, smaller
+than every prime divisor of $C$.
+
+Project $r$ and $1+r$ in the certified generator field before mapping
+them to the Gauss-period coordinates. Independent evaluations of
+$r^5/(1+r)^7$ in the two representations, together with the original
+anchor $W_0$, check the embedding. Removing simultaneously even pairs
+leaves $9312$ exponent pairs at each of the $319583$ rows. Indexing
+all conjugates of all norms and testing the $2975956896$ products
+gives no equality. This covers $2602971290353632$ choices of
+a row, exponent pair and norm before the Frobenius choices.
+The native search first tests a 64-bit window of the cyclic product,
+then compares all coordinates at every possible match. Three
+planted mixed products, including negative exponents and nonzero
+Frobenius shifts, were all recovered.
+
+\begin{sloppypar}
+The replay \path{scripts/check_1229_sparse_projective_units.py} checks
+the hashes of the common sparse coordinates and the two norm banks.
+It accepts the generator used for the norm census or the two
+regenerated banks. Use \texttt{--check-coordinates} to replay only
+the anchor and the mixed products in both field models.
+\end{sloppypar}

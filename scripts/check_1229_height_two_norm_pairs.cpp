@@ -284,6 +284,7 @@ int main(int argc, char **argv) {
             throw std::runtime_error("expected labels, positive output and signed output");
         make(argv[1], argv[2], argv[3]);
         std::cout << "Generated all 524800 projected norms and their inverses.\n";
+        return 0;
     } catch (const std::exception &e) {
         std::cerr << e.what() << "\n";
         return 1;
