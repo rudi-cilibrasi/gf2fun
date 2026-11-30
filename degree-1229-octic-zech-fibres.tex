@@ -1,0 +1,135 @@
+\section{Two exact-index lifts from the order-five fibres of the elliptic octic}
+\label{sec:1229-octic-zech-fibres}
+
+Let $H=\mathbb F_{2^{1229}}$, $E=H\mathbb F_4$, $G=|H|-1$,
+and let $g$ be the calibrated binary generator of
+Section~\ref{sec:1229-octic-torus-reduction}. Denote evaluation at $g$
+of the binary polynomial with hexadecimal mask $m$ by $[m]$,
+its logarithm to base $g$ by $L(m)$, and the norm $E\to H$ by $N$.
+Choose $\omega^2+\omega+1=0$ and set
+\[
+ u=\omega^2(g^2+g+\omega),\qquad v=g+\omega^2,\qquad U=u/v,
+ \qquad Z_k=U^k+U^{-k}.
+\]
+The octic $[15f]$ and one of its forty-eight residuals, $[109d73a6273]$,
+have explicit lifts of degrees four and twenty in $g$ over $\mathbb F_4$.
+Each lift has precisely the group index of its norm. Each differs from an
+explicit primitive element of $E$ by $(uv)^k$.
+
+Indeed, for $b\in\mathbb F_4$ put
+$A_{k,b}=(u^k+v^k)^2+b(uv)^k=(uv)^k(Z_k+b)$.
+Taking the two coefficient conjugates gives the following binary
+polynomial identities before evaluation.
+\[
+\begin{array}{c|cc}
+k&N(A_{k,\omega})&N(A_{k,\omega^2})\\\hline
+1&[13][19]&[15f]\\
+5&[132d65][13733b]&[109d73a6273]
+\end{array}
+\]
+Both entries in the middle column have unit logarithms from the
+factor base. For all four $A_{k,b}$, direct powers give full projection
+to the cyclic group of order $|H|+1$, using its four certified primes
+from Section~\ref{sec:2458-projective-orders}. Since $G$ is coprime to
+$|H|+1$, this proves the index assertions. The difference between the
+two elements in a row follows from $\omega+\omega^2=1$.
+
+\paragraph{Degree-two and degree-ten representatives over $\mathbb F_{16}$.}
+Let $K=H\mathbb F_{16}$ and let $\xi+\xi^{-1}=b$, where
+$b=\omega$ or $\omega^2$. The two choices of $\xi$ are inverse primitive
+fifth roots of unity, conjugate over $E$. Then
+\[
+ B_{k,\xi}=u^k+\xi v^k,\qquad
+ N_{K/E}(B_{k,\xi})=A_{k,b}.
+\]
+For $k=1,5$ all four choices of $(k,b)$ have full projection to the
+circle of order $2^{2458}+1$. To see this, write $B=B_{k,\xi}$
+and let $\bar B$ be its conjugate over $E$. The element $B/\bar B$
+has trace $s=(bv^k)^2/A_{k,b}$. For each of the ten certified prime
+factors $p\mid 2^{2458}+1$ of Section~\ref{sec:1229-minimal-norm-lifts},
+the Dickson recurrence gives $D_{(2^{2458}+1)/p}(s)\ne0$.
+Indeed $D_m(s)=(B/\bar B)^m+(\bar B/B)^m$, which vanishes exactly
+when $(B/\bar B)^m=1$ in this odd-order circle.
+As $|E|-1$ and $|E|+1$ are coprime, this proves that $B_{k,\xi}$
+is primitive in $K$ for $b=\omega$. For $b=\omega^2$ it has the
+exact index of $[15f]$ when $k=1$, and of $[109d73a6273]$ when
+$k=5$. These polynomials in the original $g$ have degrees two and
+ten, respectively.
+
+The two targets also satisfy a single affine equation with a primitive
+constant. Choose $\xi+\xi^{-1}=\omega^2$ and put
+\[
+ X=\xi^4B_{1,\xi},\qquad Y=\xi B_{5,\xi},\qquad
+ K_0=v^4B_{1,\xi^2}.
+ \qquad\text{Then}\qquad Y=uX^4+K_0 .
+\]
+Expansion uses only $\xi^5=1$. The scalars on $X,Y$ have norm one
+to $E$ and can change only the order-five component. A direct test
+retains that component for both. Thus $X,Y$ still have exactly the
+indices of the octic and its degree-forty residual, respectively.
+For $K_0$ the upper-circle projection is the one already checked for
+$B_{1,\xi^2}$, since $v\in E$ and $\xi^2+\xi^{-2}=\omega$. Its
+middle norm $v^8A_{1,\omega}$ has full projection to the circle
+of order $|H|+1$ and its base norm has the verified unit logarithm
+$8L(7)+L(13)+L(19)$. Hence $K_0$ is primitive in $K$.
+
+At $k=1$ all four scalar translates have especially small norms.
+In the order $b=0,1,\omega,\omega^2$ these are
+\[
+ N(Z_1+b)=
+ \frac{[19]^2}{[7][13]},\quad
+ \frac{g^2(g+1)^4}{[13]},\quad
+ \frac{[19]}{[7]},\quad
+ \frac{[15f]}{[7][13]}.
+\]
+The first three values have unit logarithms and all four translates
+have full relative projection. Thus the first three translates are
+primitive in $E$. Also $N(U)=[13]/[7]$ and $N(1+U)=[19]/[7]$ are
+primitive. The corresponding relative indices are $3$ and $1$.
+The fifth-power translate isolates the octic through
+\[
+                   N(1+U^5)=[13][19]^2[15f]/[7]^5 .
+\]
+By comparison, $1+U^{1025}$ is primitive in $E$ with a known norm
+logarithm. In the pencil for $[15f]$ take $h=\omega^2T+\omega$.
+Its shifted circle coordinate is $U=h+h^{-1}+\omega^2$ at $T=g$.
+The homogeneous source $S=\omega h^{1025}(1+U^{1025})$ has compact
+numerator $J$ with binary coefficient norm $[13][12c319]$ at $g$.
+The pencil identity of Section~\ref{sec:1229-octic-torus-reduction} gives
+\[
+ L\bigl(N(1+U^{1025})\bigr)=
+ 1024\bigl(L(13)+L(12c319)\bigr)-4096 L(H_1)-1025L(7)\pmod G ,
+\]
+where $L(H_1)=L(2)+2L(3)$. The displayed exponent is a unit and
+the translate passes all four relative prime tests.
+
+\paragraph{The forty-eight labels by multiplicative order.}
+View $u,v$ as polynomials over $\mathbb F_4$ and take
+$\xi\in\mu_{1025}\subset k=\mathbb F_{2^{20}}$. Solving
+$u(t)/v(t)=\xi$ amounts to $h+h^{-1}=\xi+\omega^2$.
+The quadratic has no root in $k$ exactly when
+$\operatorname{Tr}_{k/\mathbb F_2}(1/(\xi+\omega^2))=1$, by the
+Artin--Schreier criterion and trace invariance under squaring.
+Labels of order $1$ or $5$ already lie in $\mathbb F_{16}$, so their
+preimages have binary degree dividing eight. The four other possible
+orders are $25,41,205,1025$. Every such label has degree $20$ over
+$\mathbb F_2$. For a nonsplit fibre, $t$ lies in $\mathbb F_{2^{40}}$
+outside $k$. If $t$ had degree eight, its image under $u/v$ over
+$\mathbb F_4$ would lie in $\mathbb F_{2^8}$, excluding degree $20$.
+Thus $t$ has binary degree forty. The trace test retains respectively
+$10,30,80,360$ labels. Their $4$-power orbits have size ten and yield
+$1,3,8,36$ distinct binary masks, with the same digest as the archived
+forty-eight. In particular the degree-forty mask in the table is the
+entire nonsplit contribution from order $25$.
+
+In the generator order of the published $\mu_{1025}$ table the two
+complete cosets of $\mu_5$ in the retained set have exponents
+$41+205j$ and $164+205j$ for $0\le j<5$. Together they are the
+one orbit of order-$25$ labels. No complete coset of $\mu_{25}$,
+$\mu_{41}$ or $\mu_{205}$ occurs. The $480$ labels have trivial
+multiplicative stabilizer. The individual logarithms of $[15f]$ and
+$[109d73a6273]$ remain undetermined.
+
+\path{scripts/check_1229_octic_zech_fibres.py} reconstructs the
+label orbits, all forty-eight polynomial masks, the polynomial norms,
+the calibrated powers and the relative indices.
