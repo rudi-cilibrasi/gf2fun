@@ -1,0 +1,72 @@
+\section{Separation of every sparse root from the linear and cubic norms}
+\label{sec:1229-sparse-norm-prime-orbits}
+
+Let $S$ be the $785535014$ roots of the irreducible degree-$1229$
+pentanomials. Let $W$ consist of the $524800$ linear and $349867$
+irreducible circle-cubic norm entries in model $(6,246)$. Write
+$G=2^{1229}-1$, and take $p$ from its two largest known prime divisors
+\[
+\begin{aligned}
+p_3&=10543179280661916121033,\\
+p_4&=9536289355314392579996071515160583098298616686033085857.
+\end{aligned}
+\]
+The projection $u\mapsto u^{G/p}$ is injective on $S$. Its image is
+disjoint from the projections of the elements of $W$, their inverses,
+and all their binary Frobenius conjugates.
+
+For each input put $z=u^{G/p}$ and take the binary minimal polynomial
+of $z+z^{-1}$. Two inputs give the same polynomial exactly when their
+projections belong to the same orbit under inversion and squaring.
+Indeed, conjugating one trace to the other leaves two possible roots
+of $X^2+(z+z^{-1})X+1$. The computation checks degree $1229$ for
+every minimal polynomial. Each projection therefore has a signed
+orbit of size $2458$, since inversion has order two and the
+Frobenius orbit has odd length $1229$.
+
+The common-coordinate bank gives both roots of each reciprocal pair
+in a Gauss normal basis. Converting them to the certified generator
+field verifies the sparse equation and inverse product for every pair.
+At each prime the $319583$ sparse representatives and the $874667$
+norm entries give $1194249$ distinct minimal polynomials. The only
+repeat consists of linear norm rows $0$ and $1142$, with trace and
+constant-norm labels $(0,0)$ and $(1,246)$. Already in the original
+field, $W_0 W_{1142}^{2048}=1$. The comparison sorts full polynomial
+coefficients. The file hashes identify the inputs.
+
+Consequently each coset of $\mu_{G/p}$ contains at most one member
+of $S$, and $|\mu_{G/p}S|=785535014\,G/p$. This exceeds $2^{1185}$
+for the smaller displayed prime. All $\binom{|S|}{2}=308532628717222591$
+unordered pairs of distinct sparse roots have quotients that pass both
+large-prime index tests. So do all $687081554090338$ products of a
+sparse root with an entry of $W$.
+
+The remaining two tests give the following exact counts. The first
+row counts unordered pairs of distinct roots, taking their quotient
+in either order. The next two count products. Inverting the sparse
+root leaves those counts unchanged.
+\begingroup\setlength{\arraycolsep}{3pt}\small
+\[
+\begin{array}{l|r|r|r|r}
+ &\text{all four pass}&\text{only }36871\text{ fails}
+ &\text{only }46703\text{ fails}&\text{both fail}\\ \hline
+ S,S&308517654734045054&8367747446373&6606056248004&179483160\\
+ S,\text{linear}&412228767636227&11180634972&8826836287&239714\\
+ S,\text{cubic}&274819440359093&7453708004&5884516289&159752
+\end{array}
+\]
+\endgroup
+For each small-prime projection, a nonzero signed orbit visits each
+of its $2458$ residues once. A zero projection sends all $2458$
+roots to residue zero. Thus a residue containing $m$ sparse roots
+accounts for $\binom m2$ unordered pairs and for $m$ products per
+norm of the opposite residue. Apply the same count to the joint
+small-prime atlas from Section~\ref{sec:1229-projection-classes}
+and use inclusion--exclusion.
+
+\begin{sloppypar}
+\path{scripts/check_1229_sparse_norm_prime_orbits.py} checks the
+original-field census, and \path{scripts/check_1229_sparse_norm_small_counts.py}
+reconstructs the three rows. Their receipt is
+\path{data/degree-1229-sparse-norm-prime-orbits.json}.
+\end{sloppypar}

@@ -1,0 +1,79 @@
+{
+  "inputs": {
+    "sparse_reciprocal_pairs": 319583,
+    "linear_norms": 524800,
+    "cubic_norms": 349867,
+    "sparse_generator_coordinates_sha256": "812a42ec3e4d13961d2850971579e9b0fc43d2468dba43f586fe60130434ee7b"
+  },
+  "large_prime_orbits": {
+    "10543179280661916121033": {
+      "sparse_classes": 319583,
+      "norm_classes": 874666,
+      "common_classes": 0,
+      "joint_classes": 1194249,
+      "max_multiplicity": 2,
+      "overlaps": [
+        [
+          0,
+          1142
+        ]
+      ]
+    },
+    "9536289355314392579996071515160583098298616686033085857": {
+      "sparse_classes": 319583,
+      "norm_classes": 874666,
+      "common_classes": 0,
+      "joint_classes": 1194249,
+      "max_multiplicity": 2,
+      "overlaps": [
+        [
+          0,
+          1142
+        ]
+      ]
+    }
+  },
+  "positive_control": {
+    "norm_rows": [
+      0,
+      1142
+    ],
+    "second_exponent": 2048
+  },
+  "four_prime_columns": [
+    "passes all four",
+    "fails only 36871",
+    "fails only 46703",
+    "fails only 36871 and 46703"
+  ],
+  "four_prime_counts": {
+    "sparse/sparse": [
+      308517654734045054,
+      8367747446373,
+      6606056248004,
+      179483160
+    ],
+    "sparse/linear": [
+      412228767636227,
+      11180634972,
+      8826836287,
+      239714
+    ],
+    "sparse/cubic": [
+      274819440359093,
+      7453708004,
+      5884516289,
+      159752
+    ],
+    "sparse/all_norms": [
+      687048207995320,
+      18634342976,
+      14711352576,
+      399466
+    ]
+  },
+  "small_prime_inputs_sha256": {
+    "sparse_census": "787e3d353e5c509cc8eafb2376764818c247762450572da7266cd59fcb90f9b8",
+    "atlas": "bab56bb81fb3fb164914a844e3404b05d9cd97cfc5da5b6393f5d0b8f3791efd"
+  }
+}
