@@ -20,6 +20,7 @@ import subprocess
 from math import gcd
 from multiprocessing import get_context
 from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
 
 import numpy as np
@@ -333,6 +334,10 @@ def check(args):
                 == f"verified cubic norms {len(keys)} exponent columns {len(profiles)} large exceptions 0",
                 "incorrect original-field cubic order census",
             )
+            if args.export_coordinates:
+                args.export_coordinates.mkdir(parents=True, exist_ok=True)
+                copyfile(w / "coordinates", args.export_coordinates / "linear.bin")
+                copyfile(w / "cubics", args.export_coordinates / "cubic.bin")
             if args.sparse_backend:
                 p = subprocess.run(
                     [
@@ -381,6 +386,7 @@ if __name__ == "__main__":
         "orders-backend",
         "cofactor",
         "export",
+        "export-coordinates",
     ):
         parser.add_argument("--" + name, type=Path)
     parser.add_argument("--jobs", type=int, default=6)
@@ -388,6 +394,7 @@ if __name__ == "__main__":
     if (
         len({bool(args.sparse_backend), bool(args.signed_bank), bool(args.projected_roots)}) != 1
         or bool(args.generator) != bool(args.orders_backend)
+        or (args.export_coordinates and not args.generator)
         or args.jobs < 1
     ):
         parser.error("supply all inputs of an optional replay and a positive job count")

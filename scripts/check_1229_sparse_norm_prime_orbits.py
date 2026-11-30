@@ -13,6 +13,7 @@ import hashlib
 import io
 from math import comb
 import os
+import shutil
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -79,6 +80,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("decoder", "census", "common_normal", "linear_coordinates", "cubic_coordinates"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument("--export-sparse", type=Path, help="save the verified packed sparse coordinates")
     parser.add_argument("--threads", type=int, default=4)
     args = parser.parse_args()
     if args.threads < 1:
@@ -121,7 +123,9 @@ def main():
                                 input=" ".join(map(str, (modulus, *PRIMES)))+"\n", text=True,
                                 check=True, stdout=subprocess.PIPE,
                                 env={**os.environ, "OMP_NUM_THREADS": str(args.threads)})
-    verify_report(result.stdout)
+        verify_report(result.stdout)
+        if args.export_sparse:
+            shutil.copyfile(sparse, args.export_sparse)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,102 @@
+\section{The six projective images of every degree-1229 pentanomial root}
+\label{sec:1229-sparse-projective-logs}
+Let $S$ be the roots of all irreducible binary pentanomials of degree
+$1229$ and $T=\mathrm{PGL}_2(\mathbb F_2) S$. Write $G=2^{1229}-1$,
+$K=p_1p_2p_3p_4$ for the product of its four known primes in increasing
+order, and $C=G/K$. Then $|T|=2356605042$. Each of the maps
+\[
+        z\longmapsto z^K,\qquad
+        z\longmapsto z^{G/p_3},\qquad z\longmapsto z^{G/p_4}
+\]
+is injective on $T$. The first image is disjoint from the $K$th powers
+of all $874667$ solved linear and cubic norm entries of model $(6,246)$,
+including all their conjugates and inverses.
+
+For the published representative $r$ of each of the $319583$ reciprocal
+pairs, set $s=1+r$ and $t=s/r$. The six projective values at $r$ are
+$r,s,t$ and their inverses. Take their binary conjugates to recover $T$.
+For each projection of $r,s,t$, compare the full coefficients of the
+minimal polynomial of $z+z^{-1}$, where $z$ is the projected value.
+Section~\ref{sec:1229-sparse-norm-prime-orbits} proves that equality
+of these polynomials detects exactly conjugation up to inversion.
+At $C$, all $958749$ sparse labels are distinct and have degree $1229$.
+Adding the norms gives $1833415$ distinct labels in $1833416$ entries.
+The sole repeat is the known conjugacy up to inversion of norm rows $0$
+and $1142$. At each of $p_3,p_4$, there are again $958749$ distinct
+sparse labels and direct powering gives no trivial projection.
+Every nontrivial projected value in this prime-degree field has signed
+orbit size $2458$. These counts prove the assertions.
+
+For $p=36871,46703$, compute the two digits $a,b\bmod p$ satisfying
+\[
+ r^{G/p}=(g^{G/p})^a,\qquad s^{G/p}=(g^{G/p})^b,
+\]
+where $g=X$ in the certified binary generator model with $q=1024$.
+The third digit is $b-a$. Among the $958749$ signed classes,
+$958711$ pass all four prime-index tests. All $38$ exceptions fall on
+distinct reciprocal pairs and each loses one small prime. Exactly
+$319545$ reciprocal pairs have all six images passing. For every
+pair, $\langle r,1+r\rangle$ surjects onto the subgroup of order $K$
+under $z\mapsto z^C$, since at each prime at least one generator
+has nonzero digit.
+
+Every quotient of two distinct members of $T$ has order divisible
+by $p_3p_4$ and by at least one prime divisor of $C$. Its order
+therefore exceeds $2^{323}$. The table counts unordered pairs by
+the two remaining tests. Quotients in the first row have order
+exceeding $2^{354}$.
+\[
+\begin{array}{l|r}
+\text{small prime indices failed}&\text{unordered pairs}\\ \hline
+\text{neither}&2776658895349475723\\
+36871\text{ only}&75309376754815\\
+46703\text{ only}&59454475240343\\
+\text{both}&1610137480
+\end{array}
+\]
+Indeed, in each nonzero signed orbit of digits, every residue occurs
+once per input class. Each zero digit instead accounts for $2458$
+copies of zero. Sum the binomial pair counts in each single
+projection and in the simultaneous signed orbit of the two digits,
+then apply inclusion--exclusion.
+
+\paragraph{A sharp quotient set through each original sparse root.}
+Every $z\in S$ lies in a set of $36871$ members of $S$ whose pairwise
+quotients pass all four tests. This size is best possible since the
+projection to the first prime has only $36871$ values. In particular
+all these quotients have order exceeding $2^{354}$.
+
+For a signed Frobenius orbit with both small digits nonzero, collect
+the individual signed-orbit labels of the two digits. There are $15$
+possible first labels and $19$ second labels. All $15\cdot19$ cells
+contain at least $1019$ original sparse representatives. The five
+rows with zero first digit have nonzero second digits in five
+different signed orbits. Choose a single element with zero first digit,
+then assign the fifteen first labels to different second labels,
+avoiding the one used by the singleton. Each assigned cell supplies
+a whole signed orbit of sparse roots. Their union with the singleton
+has $15\cdot2458+1=36871$ elements with distinct residues at both
+small primes. If the prescribed $z$ has both digits nonzero, choose
+a singleton avoiding its second label and include its whole orbit.
+If the first digit is zero use $z$ as singleton. If only the second
+digit is zero, replace the unique member with the same first digit by
+$z$. In every case injectivity at $p_3,p_4$ supplies the other tests.
+
+For one explicit certificate take the entire signed orbits of original
+rows 0, 2, 3, 4, 5, 8, 9, 19, 20, 49, 57, 89, 118, 136 and 233, and the single
+representative of row $193926$. The same optimum in $T$ can be reached
+with all three signed orbits from just five rows
+$0,3,26,377,13911$, followed by the single sparse representative of
+row $195321$.
+
+\begin{sloppypar}
+The archive \path{data/degree-1229-sparse-projective-digits.bin.gz}
+stores four little-endian unsigned 16-bit digits per input row, in
+the order $(a_{p_1},b_{p_1},a_{p_2},b_{p_2})$ and the support order of
+\path{data/degree-1229-irreducible-supports.csv.gz}.
+The verifier \path{scripts/check_1229_sparse_projective_logs.py}
+recounts the pairs, checks all exceptional rows in their original fields
+and exports the digits with their taps. Its C++ replay regenerates
+every digit and compares exact projected orbits, including three
+planted matches, one per projective chart.
+\end{sloppypar}
