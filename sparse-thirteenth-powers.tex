@@ -1,0 +1,30 @@
+\section{Thirteenth powers of primitive pentanomial roots}
+\label{sec:sparse-thirteenth-powers}
+
+In degree $1229$ the minimum weight of the minimal polynomial of $r^{13}$,
+as $r$ runs through one root of each of the $639166$ irreducible binary
+pentanomials, is \emph{seventeen}.
+The eight minimizers consist of the following taps and their reciprocals:
+\[
+ (6,1205,1211),\quad (203,609,1026),\quad
+ (295,344,639),\quad(310,609,919).
+\]
+Indeed $\operatorname{ord}_{13}(2)=12$, so $13$th powering preserves
+degree and order here. The checker expands the formal root-of-unity norm
+$\prod_{j=0}^{12} F(\zeta^j X)$ using the five exponent residues of each
+source, and counts terms after equal powers cancel. The resulting
+polynomial is $C_{13}(F)(X^{13})$ in the notation of
+Section~\ref{sec:sparse-ninth-eleventh-powers}. It checks every listed
+minimum independently by substituting $X^{13}$ in the image modulo the
+original pentanomial.
+
+In other degrees a primitive pentanomial can have a primitive thirteenth
+power of weight five. In degree $130$, for example, the taps $(3,26,104)$
+map to $(2,3,128)$. The common primitive trinomial $X^{130}+X^3+1$ gives
+these two pentanomials at powers $5$ and $65$. All nine distinct prime
+divisors of $2^{130}-1$ are tested for each of the three polynomials.
+In degree $756839$ the primitive trinomial with tap $279695$ yields
+the directed pair $(55939,223756,279695)$ to $(4303,275392,279695)$,
+also at powers $5$ and $65$ as in Section~\ref{sec:large-trinomial-samples}.
+For the exact minimum and the two primitive links run
+\path{scripts/check_1229_thirteenth_power_weights.py}.

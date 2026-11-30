@@ -28,7 +28,7 @@ SPLITS = {"6": "degree-1229-seventh-power-split-six.json", "9": "degree-1229-sev
           "elliptic-eight": "degree-1229-elliptic-split-eight.json"}
 
 
-def census(m, taps):
+def census(m, taps, *, pattern_for=norm_pattern):
     import numpy as np
     if gcd(m, GROUP) != 1:
         raise ArithmeticError("powering could shorten the Frobenius orbit")
@@ -43,7 +43,7 @@ def census(m, taps):
                                     np.full_like(indices, N))).astype(np.int32)
         residues = supports[0] % m
         perm = np.argsort(residues, kind="stable")
-        pattern = np.array(norm_pattern(m, tuple(map(int, residues[perm]))), dtype=np.int32)
+        pattern = np.array(pattern_for(m, tuple(map(int, residues[perm]))), dtype=np.int32)
         exponents = (supports[:, perm] @ pattern.T) // m
         parity = np.zeros((len(indices), N+1), dtype=np.uint8)
         np.bitwise_xor.at(parity, (np.arange(len(indices))[:, None], exponents), 1)

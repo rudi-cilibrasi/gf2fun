@@ -19,7 +19,7 @@ from check_three_point_sparse_pullbacks import require
 
 def norm_pattern(m, residues):
     # Coefficient masks in F_2[zeta], with zeta a root of Phi_m.
-    modulus = {9:0x49, 11:0x7ff}[m]
+    modulus = {9:0x49, 11:0x7ff, 13:0x1fff}[m]
     size = 1 << (modulus.bit_length()-1)
     multiplies = [list(range(size))]
     for _ in range(m):
