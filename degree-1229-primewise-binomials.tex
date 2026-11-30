@@ -30,10 +30,27 @@ $p\mid C$. An equality $[a/b]=[c/d]$ at such a prime gives
 $[ad]=[bc]$, hence the same equality modulo $G$. The classification
 in Section~\ref{sec:1229-quotient-classes} supplies the count.
 
+Of the $1000827$ three-digit classes $E_3$, exactly $3677$ also
+occur among the binomial products $E_2E_2$, with the same signed
+rotations modulo $G$.  For the other $997150$ tags $t=h(e)$,
+the product of $F(t)$ is a unit modulo $C$.  Distinct three-digit
+classes are already separated at every cofactor prime by
+the six-term test in Section~\ref{sec:1229-sparse-exponents}.
+It follows that the $1749913$ classes in $E_2E_2\cup E_3$ give
+$4301286154$ distinct residues at every prime of $C$.  Direct
+tag comparisons also give these same classes and intersections at
+each of the two larger known primes $p_3,p_4$.  Thus for any
+two distinct signed rotations in this union, their difference $e$
+satisfies $\gcd(e,G)\mid36871\cdot46703$. In particular
+$g^e$ has index dividing this product, including the seven-term
+case obtained by subtracting a trinomial exponent from a product
+of two binomial exponents.
+
 \begin{sloppypar}
 The finite residues are in
 \nolinkurl{data/degree-1229-primewise-binomials.json}.
 Run \nolinkurl{scripts/check_1229_primewise_binomials.py} with
-\texttt{--replay} to rebuild the derivative product. A smaller control
+\texttt{--replay --cross --known-primes} to rebuild the derivative
+product, cross-resultant and both prime comparisons. A smaller control
 using $C\cdot36871$ returns precisely the planted divisor $36871$.
 \end{sloppypar}

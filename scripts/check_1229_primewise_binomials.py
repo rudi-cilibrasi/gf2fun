@@ -3,8 +3,8 @@
 With CPython 3.11, gmpy2 and python-flint 0.9.0, the default rebuilds the
 exact product classes, checks the archived residues and extracts the planted
 factor in a small control. Add --replay to recompute the full discriminant.
---cross also recomputes the resultant against the three-digit classes when its
-receipt is installed. The full arithmetic needs approximately 8 GiB of RAM.
+--cross also recomputes the resultant against the three-digit classes.
+--known-primes checks both larger known primes with direct modular hashing. The full arithmetic needs approximately 8 GiB of RAM.
 """
 import argparse
 import json
@@ -127,13 +127,29 @@ def verify(control, replay, cross):
     print(f'{len(points)} classes from {pairs} products; derivative-product gcd {expected_gcd}.')
 
 
+def known_primes():
+    expected = json.loads(RECEIPT.read_text())['known_large_primes']
+    words = list(representatives(2))
+    for prime in PRIMES[2:]:
+        table = product_classes(words,prime)
+        other,overlap = outside_triples(words,table,prime)
+        require(len(set(other))==len(other) and 0 not in table and 0 not in other,
+                'three-digit classes repeat or vanish at the large prime')
+        require([len(table),len(other)+overlap,overlap]==expected[str(prime)],
+                'large-prime census differs from its receipt')
+        print(f'Prime {prime} has the same binomial-product and three-digit classes.')
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--replay',action='store_true')
     p.add_argument('--cross',action='store_true')
+    p.add_argument('--known-primes',action='store_true')
     args = p.parse_args()
     verify(True,True,False)
     verify(False,args.replay,args.cross)
+    if args.known_primes:
+        known_primes()
 
 
 if __name__=='__main__':
