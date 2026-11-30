@@ -5,6 +5,10 @@ outputs on a CPU, supply the SCF2 archive and the cubic JSON:
 
     python3.11 scripts/check_1229_seroussi_cubic_fibre_cofactor.py --saved quartics-C.bin.gz cubic-log-C.json
 
+Use --repaired for the published repaired-system receipts. With its work directory
+and backend, --dual-forward FORWARD consumes the recurrence exported by
+check_1229_dual_pade.py and the first N individual target frames.
+
 The saved replay checks the sum, cubic offset equation, and all 242 powers in
 the original binary field using the checked-in reference coordinates.
 It also checks that the recorded recurrence constant is a unit.
@@ -348,7 +352,14 @@ def recover(work,backend,record):
     except ProperFactor as failure:
         write_factor_receipt(work,failure)
         return
-    require(len(coeff)==N+1,'full rank over C was not certified')
+    contract_verified(work,backend,record,coeff,functional)
+
+
+def contract_verified(work,backend,record,coeff,functional):
+    require(len(coeff)==N+1 and coeff[-1]==1 and gcd(coeff[0],C)==1,
+            'expected a monic full-degree recurrence with unit constant')
+    require(len(functional)==N and min(functional)>=0 and max(functional)<C,
+            'need the first N canonical target moments')
     scale=-pow(coeff[0],-1,C)
     inverse=[scale*a%C for a in coeff[1:]]
     target_sum=sum(a*b for a,b in zip(inverse,functional))%C
@@ -373,11 +384,27 @@ def recover(work,backend,record):
             break
 
 
+def recover_published_dual(work,backend,forward):
+    proof=json.loads((DATA/'degree-1229-seroussi-dual-pade.json').read_text())
+    with (work/'krylov-C.stream').open('rb') as stream:
+        raw=stream.read(2*WIDTH*proof['paired_moments'])
+    require(hashlib.sha256(raw).hexdigest()==proof['moment_prefix_sha256'],'wrong paired moment prefix')
+    data=forward.read_bytes()
+    require(hashlib.sha256(data).hexdigest()==proof['forward_sha256'] and
+            data[:4]==struct.pack('<I',N+1) and len(data)==4+WIDTH*(N+1),
+            'wrong certified monic recurrence')
+    coeff=[int.from_bytes(data[j:j+WIDTH],'little') for j in range(4,len(data),WIDTH)]
+    functional=[int.from_bytes(raw[j:j+WIDTH],'little') for j in range(WIDTH,2*N*WIDTH,2*WIDTH)]
+    contract_verified(work,backend,read_record(True),coeff,functional)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     action=parser.add_mutually_exclusive_group(required=True)
     for mode in ['prepare','cuda','finish']:
         action.add_argument('--'+mode,action='store_true')
+    action.add_argument('--dual-forward',type=Path,metavar='FORWARD',
+                        help='contract the certified two-projection recurrence using the repaired target snapshots')
     action.add_argument('--saved',nargs=2,metavar=('SCF2','CUBIC_JSON'),type=Path,
                         help='verify two saved receipts using the published original-field coordinates')
     parser.add_argument('--work-dir',type=Path)
@@ -391,6 +418,11 @@ def main():
         return
     if work is None:
         parser.error('matrix preparation, generation and recovery require --work-dir')
+    if args.dual_forward:
+        if not args.repaired or not args.backend:
+            parser.error('--dual-forward requires the repaired system and the contraction backend')
+        recover_published_dual(work,args.backend,args.dual_forward)
+        return
     if (args.prepare or args.finish) and not args.backend:
         parser.error('preparation and recovery require the C++ layout/contraction backend')
     require(0<=args.limit<=2*N,'invalid stopping step')

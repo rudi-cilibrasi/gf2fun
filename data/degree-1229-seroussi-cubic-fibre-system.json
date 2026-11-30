@@ -368,7 +368,26 @@
         "dimension": 131072,
         "moment_count": 262144,
         "ordinary_moments_sha256": "cf5a50bb7f0c417ddb825817ef591d4bbd05815abe0f61afb8ea9710b7edaa9b"
+      },
+      {
+        "dimension": 163840,
+        "moment_count": 327680,
+        "ordinary_moments_sha256": "cb6b0b74a178feceb0295e8f38fd8e7ae74b27f64cf1f066d4264d328439d668"
+      },
+      {
+        "dimension": 196608,
+        "moment_count": 393216,
+        "ordinary_moments_sha256": "82de2e9528e719e150bad0405f412898ac3da5fb14ca556721d166c51f3de82c"
       }
-    ]
+    ],
+    "cofactor_full_rank": {
+      "dimension": 262144,
+      "certificate": "degree-1229-seroussi-dual-pade.json",
+      "prescribed_quartics": 241,
+      "scalar_file": "degree-1229-seroussi-cubic-fibre-cofactor-log.json",
+      "scalar_sha256": "ebe133e702446762f00ae0a3b4b03e1eba1893b984ba767f4c1b7f5d86e9b05c",
+      "quartics_file": "degree-1229-seroussi-cubic-fibre-cofactor-quartics.bin.gz",
+      "quartics_sha256": "c81fcf5cd4a4b7b1fb1581272492f8c636873538313cc109f504d9ee49de9896"
+    }
   }
 }
