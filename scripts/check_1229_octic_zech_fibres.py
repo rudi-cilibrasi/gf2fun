@@ -11,7 +11,7 @@ from math import gcd, prod
 from flint import fq_default_ctx
 
 from check_1229_complete_factor_base_logs import full_logarithms
-from check_1229_elliptic_primitive_lifts import add, bar, inv, mul, sqr
+from check_1229_elliptic_primitive_lifts import add, bar, dickson, inv, mul, sqr
 from check_1229_factor_base_orders import read_table
 from check_1229_hermitian_descent import (
     F, H0, H1, Q, T, binary_factors, coefficient_norm, element, scalar_groups,
@@ -65,18 +65,6 @@ def conductor_fibres(u, v, omega, receipt):
         require(cosets == expected, "wrong complete torus cosets")
     require(all(any((j+h) % (Q+1) not in labels for j in labels)
                 for h in range(1, Q+1)), "nontrivial multiplicative stabilizer")
-
-
-def dickson(trace, exponent):
-    zero = (trace[0]*0, trace[1]*0)
-    current, following = zero, trace
-    for digit in bin(exponent)[2:]:
-        odd = add(mul(current, following), trace)
-        if digit == "1":
-            current, following = odd, sqr(following)
-        else:
-            current, following = sqr(current), odd
-    return current
 
 
 def quartic_projection(trace, primes):

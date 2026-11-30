@@ -25,6 +25,19 @@ def sqr(a):
     return a[0].square() + b, b
 
 
+def dickson(trace, exponent):
+    """Evaluate a Dickson polynomial on a quadratic-field trace by binary doubling."""
+    zero = (trace[0]*0, trace[1]*0)
+    current, following = zero, trace
+    for digit in bin(exponent)[2:]:
+        odd = add(mul(current, following), trace)
+        if digit == "1":
+            current, following = odd, sqr(following)
+        else:
+            current, following = sqr(current), odd
+    return current
+
+
 def bar(a):
     return a[0] + a[1], a[1]
 

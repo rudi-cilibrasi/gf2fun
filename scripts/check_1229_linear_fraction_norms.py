@@ -13,9 +13,8 @@ from math import comb, gcd, prod
 from flint import fmpz, fq_default_ctx, fq_default_poly_ctx
 
 from check_1229_elliptic_monomial_graphs import exponents
-from check_1229_elliptic_primitive_lifts import add, inv, mul, sqr
+from check_1229_elliptic_primitive_lifts import add, dickson, inv, mul, sqr
 from check_1229_frobenius_height import read_supports
-from check_1229_octic_zech_fibres import dickson
 from check_1229_sparse_norm_lifts import relative_primes
 from check_degree_1229 import GROUP, KNOWN, N, PRIMES
 from check_factor_base import DATA
