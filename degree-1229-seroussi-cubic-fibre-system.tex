@@ -78,10 +78,28 @@ Hankel matrix of order $261915$, with recurrence constant $12353$.
 This matrix factors through $B$, proving the rank claim.
 Replacing just the $229$ zero rows by distinct surplus nonreal
 circles gives a square with $106185143$ unit entries. Each column
-occurs between $313$ and $496$ times.  All $261915$ retained rows
+occurs between $313$ and $496$ times. All $261915$ retained rows
 have identical coefficients and right-hand sides modulo $36871$
-and $C$ in both squares. Since those rows are independent modulo
-$36871$, the repaired square already has rank at least $261915$ there.
+and $C$ in both squares.
+
+The repaired square has full rank $n=262144$ modulo $36871$.
+Write $B$ for its invertibly row-scaled matrix, $v$ for the scaled
+right-hand side, and $u$ for the recorded probe. The $2n$ moments
+$u^{\mathsf T}B^jv$ give a nonsingular Hankel matrix of order $n$.
+Its monic forward recurrence $p(T)=\sum_{j=0}^n c_j T^j$ has
+$c_0=35581$. Indeed the Hankel matrix factors into the two square
+matrices with rows $u^{\mathsf T}B^i$ and columns $B^jv$,
+$0\le i,j<n$. Both are invertible. The recurrence therefore gives
+$p(B)v=0$, and the cyclic basis $v,Bv,\ldots,B^{n-1}v$ gives
+$p(B)=0$. As $c_0$ is a unit, the solution is
+\[
+ X=B^{-1}v=-c_0^{-1}\sum_{j=0}^{n-1}c_{j+1}B^jv .
+\]
+Applying the prescribed sum of coordinates recovers $19850$,
+and hence the original cubic logarithm $19876$. Applying the same
+formula to the $241$ coordinates separately agrees in every case
+with direct powering in the original field. The logarithm of this
+cubic modulo the $943$-bit cofactor $C$ remains undetermined.
 
 \begin{sloppypar}
 The circle selection and matrix digests are
@@ -93,7 +111,12 @@ the census, sparse square, right-hand sides and prescribed
 functional. The Python replay independently factors the full
 sources and substitutes all six compact roots for 18 rows.
 \nolinkurl{scripts/check_1229_seroussi_cubic_fibre_rank.py}
-reproduces the prime-field Hankel tests on either square.
+reproduces the prime-field Hankel tests on either square. Its
+\texttt{--published} mode checks the full recurrence and prescribed
+sum on a CPU from the two archived scalar projections in
+\nolinkurl{data/degree-1229-seroussi-cubic-fibre-moments.bin.gz}.
+The matrix replay can regenerate the individual projections with
+\texttt{--quartic-stream}.
 For the second selection use \texttt{--repaired} with each command,
 in its own work directory.  Its $229$ replacements are archived in
 \nolinkurl{data/degree-1229-seroussi-cubic-fibre-repairs.bin.gz}.

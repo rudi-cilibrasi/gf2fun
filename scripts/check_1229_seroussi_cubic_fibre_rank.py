@@ -1,15 +1,18 @@
 """Reproduce the prescribed cubic's numerical calibration and projected rank.
 
-First run check_1229_seroussi_cubic_fibre_system.py in the same work directory.
-The CPU replay uses CPython 3.11, NumPy and python-flint 0.9.0.
+Use --published for a CPU-only replay of the archived repaired recurrence
+and target sum. The replay uses CPython 3.11, NumPy, SymPy and python-flint 0.9.0.
+
+To regenerate moments, first run check_1229_seroussi_cubic_fibre_system.py
+in the same work directory.
 --cpu N generates N moment pairs via the native builder and certifies its
 N/2 leading Hankel minor. --cuda generates the complete sequence with CuPy
 and restartable checkpoints, then certifies rank and recovers the target.
 --sequence can certify an independently generated stream. Add --quartic-stream
 FILE to save (or verify) the 241 individual coordinate projections. The
 complete optional stream needs 120.5 MiB of disk. The modulus is 36871.
-Use --repaired with the corrected matrix work directory. The original
-complete stream certifies the exact rank loss caused by its 229 zero rows.
+Use --repaired with the corrected matrix work directory. The original complete
+stream certifies the exact rank loss caused by its 229 zero rows.
 """
 import argparse
 from contextlib import ExitStack
@@ -26,6 +29,7 @@ import numpy as np
 from check_1229_height_two_norm_pairs import require
 from check_1229_seroussi_cubic_fibre_system import PRIME, read_record
 from check_1229_seroussi_cubic_fibre_values import PRIMARY
+from check_factor_base import DATA
 from phase2_minpoly import half_gcd_minpoly
 
 DIMENSION = 262144
@@ -149,36 +153,47 @@ def verify_quartic_projections(work, stream, coeff, cubic_sum, record):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--work-dir',type=Path,required=True)
+    parser.add_argument('--work-dir',type=Path)
     parser.add_argument('--backend',type=Path)
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument('--cpu',type=int,metavar='COUNT')
     action.add_argument('--cuda',action='store_true')
     action.add_argument('--sequence',type=Path)
+    action.add_argument('--published',action='store_true',help='verify the archived repaired moments on a CPU')
     parser.add_argument('--threads',type=int,default=4)
     parser.add_argument('--quartic-stream',type=Path)
     parser.add_argument('--repaired',action='store_true')
     args = parser.parse_args()
     work = args.work_dir
-    record = read_record(args.repaired)
-    rng = np.random.default_rng(12292061)
-    rng.integers(1,PRIME,DIMENSION,dtype=np.uint32).astype('<u4').tofile(work/'sq.diag')
-    rng.integers(0,PRIME,DIMENSION,dtype=np.uint32).astype('<u4').tofile(work/'sq.probe')
-    if args.cpu is not None:
-        require(args.backend and 32<=args.cpu<=2*DIMENSION and args.cpu%2==0 and args.threads>0,
-                'CPU test needs the builder, positive threads and an even moment count >=32')
-        subprocess.run([args.backend.resolve(),'--moments',work,str(args.cpu)],check=True,
-                       env={**os.environ,'OMP_NUM_THREADS':str(args.threads)})
-        path = work/'cpu-moments.bin'
-    elif args.cuda:
-        path = generate(work,record['prefix'],args.quartic_stream)
+    if not args.published and work is None:
+        parser.error('--work-dir is required for matrix or raw-sequence replay')
+    if args.published and args.quartic_stream:
+        parser.error('use --sequence and its matrix work directory for individual quartic verification')
+    repaired = args.repaired or args.published
+    record = read_record(repaired)
+    if args.published:
+        packed = gzip.decompress((DATA / record['packed_prime_moments']).read_bytes())
+        require(len(packed) == 8*DIMENSION, 'incorrect archived moment count')
+        moments = np.frombuffer(packed, '<u2').reshape(-1, 2).astype('<u4')
     else:
-        path = args.sequence
-    moments = np.fromfile(path,'<u4').reshape(-1,2)
+        rng = np.random.default_rng(12292061)
+        rng.integers(1,PRIME,DIMENSION,dtype=np.uint32).astype('<u4').tofile(work/'sq.diag')
+        rng.integers(0,PRIME,DIMENSION,dtype=np.uint32).astype('<u4').tofile(work/'sq.probe')
+        if args.cpu is not None:
+            require(args.backend and 32<=args.cpu<=2*DIMENSION and args.cpu%2==0 and args.threads>0,
+                    'CPU test needs the builder, positive threads and an even moment count >=32')
+            subprocess.run([args.backend.resolve(),'--moments',work,str(args.cpu)],check=True,
+                           env={**os.environ,'OMP_NUM_THREADS':str(args.threads)})
+            path = work/'cpu-moments.bin'
+        elif args.cuda:
+            path = generate(work,record['prefix'],args.quartic_stream)
+        else:
+            path = args.sequence
+        moments = np.fromfile(path,'<u4').reshape(-1,2)
     require(32<=len(moments)<=2*DIMENSION and not len(moments)%2 and moments.max()<PRIME
             and moments[:32].tolist()==record['prefix'],'incorrect length, residue or checked prefix')
     n = len(moments)//2
-    if n==DIMENSION and not args.repaired:
+    if n==DIMENSION and not repaired:
         rank = record['prime_rank']
         nonzero = int(np.count_nonzero(np.diff(np.fromfile(work/'sq.ptr','<u4'))))
         require(nonzero==rank['rank'] and n-nonzero==rank['zero_rows'],'wrong number of nonempty rows')
@@ -194,8 +209,8 @@ def main():
     print(f'Nonsingular Hankel minor of order {n}, recurrence constant {coeff[0]}.')
     if n==DIMENSION:
         cubic_sum = -int(np.dot(moments[:n,1].astype('i8'),np.asarray(coeff[1:],dtype='i8')))*pow(coeff[0],-1,PRIME)%PRIME
-        target = json.loads((work/'target.json').read_text())
-        cubic_log = (2*cubic_sum+target['offset'])*pow(2048,-1,PRIME)%PRIME
+        offset = record['prime_offset'] if args.published else json.loads((work/'target.json').read_text())['offset']
+        cubic_log = (2*cubic_sum+offset)*pow(2048,-1,PRIME)%PRIME
         require(cubic_sum==record['sum_36871'] and cubic_log==record['log_36871'],
                 'recovered cubic disagrees with direct original-field power')
         print(f'Target functional {cubic_sum}; original cubic logarithm {cubic_log} modulo {PRIME}.')
@@ -206,7 +221,8 @@ def main():
             require(proof==record['full_prime_rank'],'complete recurrence or moment digest differs from the archived result')
         if args.quartic_stream:
             verify_quartic_projections(work,args.quartic_stream,coeff,cubic_sum,record)
-        (work/'rank-36871-checked.json').write_text(json.dumps(proof,indent=2)+'\n')
+        if not args.published:
+            (work/'rank-36871-checked.json').write_text(json.dumps(proof,indent=2)+'\n')
 
 
 if __name__ == '__main__':
