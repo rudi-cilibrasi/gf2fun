@@ -1,6 +1,16 @@
 """Prepare, run, restart or verify the literal Seroussi cubic cofactor projection.
 
-Use CPython 3.11, NumPy and python-flint 0.9.0. First run
+Use CPython 3.11, NumPy, SymPy and python-flint 0.9.0. To verify the small
+outputs on a CPU, supply the SCF2 archive and the cubic JSON:
+
+    python3.11 scripts/check_1229_seroussi_cubic_fibre_cofactor.py --saved quartics-C.bin.gz cubic-log-C.json
+
+The saved replay checks the sum, cubic offset equation, and all 242 powers in
+the original binary field using the checked-in reference coordinates.
+It also checks that the recorded recurrence constant is a unit.
+Reproducing the rank certificate uses the full solver stream.
+
+For matrix recovery, first run
 check_1229_seroussi_cubic_fibre_system.py in WORKDIR with
 --cofactor data/degree-1229-height-two-cofactor.h2log.
 Build the layout/contraction helper with C++17 and NTL:
@@ -280,6 +290,48 @@ def recover_recurrence(work, ordinary, raw):
     return half_gcd_minpoly(ordinary,C,certify_rank=True)
 
 
+def verify_logarithms(values,target_sum,cubic,record):
+    require(0<=target_sum<C and 0<=cubic<C and len(values)==LEAVES and all(0<=e<C for e in values),
+            'noncanonical cofactor exponent or incorrect quartic count')
+    require(sum(values)%C==target_sum,'individual quartic projections disagree')
+    require((2048*cubic-2*target_sum)%C==int(record['cofactor_offset']),
+            'cubic logarithm disagrees with the quartic sum and prescribed offset')
+    field=polynomial(int(json.loads((DATA/'degree-1229-q1024-certificate.json').read_text())['modulus_hex'],16))
+    anchor,=[r for r in json.loads((DATA/'degree-1229-height-two-gauss-bridge.json').read_text())['elements']
+             if r['name']=='W0']
+    base=polynomial(int(anchor['power_basis_hex'],16)).pow_mod(GROUP//C,field)
+    root=json.loads(RECEIPT.read_text())['cubic']
+    require(base.pow_mod(cubic,field)==polynomial(int(root['target_coordinate'],16)).pow_mod(GROUP//C,field),
+            'cubic power disagrees in the original field')
+    primary=gzip.decompress(PRIMARY.read_bytes())
+    require(primary[:8]==struct.pack('<4sI',b'SCF1',LEAVES) and len(primary)==8+164*LEAVES,'bad primary bank')
+    for j,e in enumerate(values):
+        at=8+164*j+6
+        coord=polynomial(int.from_bytes(primary[at:at+154],'little'))
+        require(base.pow_mod(e,field)==coord.pow_mod(GROUP//C,field),f'quartic {j} power failed')
+    print('Verified the quartic sum, cubic target equation and all 242 original-field cofactor powers.')
+
+
+def verify_saved(quartics_path,cubic_path,record):
+    with gzip.open(quartics_path,'rb') as source:
+        size = 8+118*LEAVES
+        raw = source.read(size+1)
+    require(len(raw)==size and raw[:8]==struct.pack('<4sI',b'SCF2',LEAVES),
+            'wrong SCF2 header or length')
+    values = [int.from_bytes(raw[i:i+118],'little') for i in range(8,len(raw),118)]
+    data = json.loads(cubic_path.read_text())
+
+    def integer(name):
+        value = data[name]
+        require(isinstance(value,str) and value.isascii() and value.isdecimal() and
+                (value=='0' or not value.startswith('0')),f'invalid decimal {name} in cubic receipt')
+        return int(value)
+    require(integer('modulus')==C,'wrong cubic receipt modulus')
+    constant = integer('recurrence_constant')
+    require(0<constant<C and gcd(constant,C)==1,'recurrence constant is not a canonical unit')
+    verify_logarithms(values,integer('sum'),integer('cubic'),record)
+
+
 def recover(work,backend,record):
     raw=(work/'krylov-C.stream').read_bytes()
     require(len(raw)==4*N*WIDTH, 'need a complete two-projection stream')
@@ -304,25 +356,11 @@ def recover(work,backend,record):
     result=subprocess.run([backend.resolve(),'finish',weights,work/'krylov-C.targets'],
                           text=True,capture_output=True,check=True)
     values=list(map(int,result.stdout.split()))
-    require(len(values)==LEAVES and sum(values)%C==target_sum,'individual quartic projections disagree')
-    field=polynomial(int(json.loads((DATA/'degree-1229-q1024-certificate.json').read_text())['modulus_hex'],16))
-    anchor,=[r for r in json.loads((DATA/'degree-1229-height-two-gauss-bridge.json').read_text())['elements']
-             if r['name']=='W0']
-    base=polynomial(int(anchor['power_basis_hex'],16)).pow_mod(GROUP//C,field)
-    root=json.loads(RECEIPT.read_text())['cubic']
-    require(base.pow_mod(cubic,field)==polynomial(int(root['target_coordinate'],16)).pow_mod(GROUP//C,field),
-            'cubic power disagrees in the original field')
-    primary=gzip.decompress(PRIMARY.read_bytes())
-    require(primary[:8]==struct.pack('<4sI',b'SCF1',LEAVES) and len(primary)==8+164*LEAVES,'bad primary bank')
-    for j,e in enumerate(values):
-        at=8+164*j+6
-        coord=polynomial(int.from_bytes(primary[at:at+154],'little'))
-        require(0<=e<C and base.pow_mod(e,field)==coord.pow_mod(GROUP//C,field),'quartic power failed')
+    verify_logarithms(values,target_sum,cubic,record)
     raw=struct.pack('<4sI',b'SCF2',LEAVES)+b''.join(e.to_bytes(118,'little') for e in values)
     (work/'quartics-C.bin.gz').write_bytes(gzip.compress(raw,mtime=0))
     (work/'cubic-log-C.json').write_text(json.dumps(dict(modulus=str(C),sum=str(target_sum),cubic=str(cubic),
                                                       recurrence_constant=str(coeff[0])),indent=2)+'\n')
-    print('Verified the original cubic and all 241 original-field cofactor powers.')
     for j, exponent in enumerate([cubic,*values]):
         if 1 < gcd(exponent,C) < C:
             label = 'cubic' if j == 0 else f'quartic {j-1}'
@@ -331,16 +369,23 @@ def recover(work,backend,record):
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     action=parser.add_mutually_exclusive_group(required=True)
     for mode in ['prepare','cuda','finish']:
         action.add_argument('--'+mode,action='store_true')
-    parser.add_argument('--work-dir',type=Path,required=True)
+    action.add_argument('--saved',nargs=2,metavar=('SCF2','CUBIC_JSON'),type=Path,
+                        help='verify two saved receipts using the published original-field coordinates')
+    parser.add_argument('--work-dir',type=Path)
     parser.add_argument('--backend',type=Path)
     parser.add_argument('--limit',type=int,default=2*N)
     parser.add_argument('--repaired',action='store_true')
     args=parser.parse_args()
     work=args.work_dir
+    if args.saved:
+        verify_saved(*args.saved,read_record(args.repaired))
+        return
+    if work is None:
+        parser.error('matrix preparation, generation and recovery require --work-dir')
     if (args.prepare or args.finish) and not args.backend:
         parser.error('preparation and recovery require the C++ layout/contraction backend')
     require(0<=args.limit<=2*N,'invalid stopping step')
