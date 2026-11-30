@@ -12,8 +12,8 @@ from functools import cache
 from itertools import combinations, combinations_with_replacement, permutations, product
 from math import comb, gcd, isqrt, lcm
 
-from flint import fq_default_ctx
-from sympy import Matrix, factorint
+from flint import fmpz, fq_default_ctx, fq_default_poly_ctx
+from sympy import Matrix, factorint, primerange
 
 from check_1229_elliptic_monomial_graphs import (
     MAPS, N, ONE, R, X, abscissa, exponents, projective_images, specialize,
@@ -227,6 +227,69 @@ def whole_examples():
                 "reducible whole example")
 
 
+def small_primitive_points(n, primes):
+    q = 1 << n
+    field = fq_default_ctx(2, n, "g")
+    ring = fq_default_poly_ctx(field)
+    z = ring.gen()
+
+    def primitive(value):
+        return value != 0 and all(value**((q-1)//p) != 1 for p in primes)
+
+    counts = [0, 0, 0]
+    for mask in range(1, min(q, 256)):
+        u = field([(mask >> k) & 1 for k in range(n)])
+        if not primitive(u):
+            continue
+        for j, den in enumerate((field(1), u**3+1, u**3+u+1)):
+            if den == 0 or (n > 4 and counts[j]):
+                continue
+            rhs = u+1+1/u if j == 0 else u/den
+            if rhs.trace() != 0:
+                continue
+            for w, _ in (z**2+z+ring(rhs)).roots():
+                if (j == 1 and w == 0) or (j == 2 and w == 1):
+                    continue
+                v = w if j == 0 else (1/w if j == 1 else w/(1+w))
+                if primitive(v):
+                    counts[j] += 1
+        if n > 4 and all(counts):
+            break
+    return counts
+
+
+def every_degree():
+    # Worst case for k distinct odd primes uses the first k.
+    theta = Fraction(1)
+    primorial = 1
+    primes = list(primerange(3, 80))
+    require(len(primes) == 21, "wrong primorial")
+    for i, p in enumerate(primes):
+        primorial *= p
+        theta *= Fraction(p-1, p)
+        if i == 19:
+            require(2**96 * theta**4 > 144*16**20, "small-prime-count threshold failed")
+    require(primorial * theta**4 > 144*16**21 and 78**4 > 16*79**3,
+            "primorial induction failed")
+    small = ([0, 0, 0], [0, 0, 4], [12, 6, 0], [0, 4, 8])
+    for n in range(1, 96):
+        q = 1 << n
+        factors = [(int(p), e) for p, e in fmpz(q-1).factor()]
+        order, theta = 1, Fraction(1)
+        for p, e in factors:
+            require(fmpz(p).is_prime(), "composite factor of the small order")
+            order *= p**e
+            theta *= Fraction(p-1, p)
+        require(order == q-1, "incomplete small factorization")
+        if q*theta**2 > 4**len(factors)*(11*(isqrt(q)+1)+8):
+            continue
+        counts = small_primitive_points(n, [p for p, _ in factors])
+        if n <= 4:
+            require(counts == small[n-1], "incorrect small exact count")
+        else:
+            require(all(counts), "missing primitive point")
+
+
 def bounds():
     q = GROUP+1
     lower = 306915609028624514345
@@ -246,5 +309,6 @@ if __name__ == "__main__":
     census(args.direct)
     sparse_points()
     whole_examples()
+    every_degree()
     bounds()
     print("15 shapes, 2,028 degree-1229 supports, four sparse curve points and both density bounds verified.")

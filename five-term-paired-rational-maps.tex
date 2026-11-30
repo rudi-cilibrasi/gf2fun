@@ -118,7 +118,7 @@ exponents, and nonsaturated supports, the three comparisons
 $(E,C_0),(E,C_1),(C_0,C_1)$ give respectively zero, two and two
 reciprocal pairs. Testing irreducibility and order gives the stated list.
 
-\paragraph{Primitive coordinates over all sufficiently large binary fields.}
+\paragraph{Primitive coordinates in every binary extension of degree at least five.}
 Let $q=2^n$, $M=q-1$, and $\theta=\varphi(M)/M$. On each of the three
 curves the number $H(q)$ of rational points for which $U,V$ both have
 order $M$ satisfies
@@ -127,7 +127,12 @@ order $M$ satisfies
 \]
 In particular $H(q)\sim q\theta^2$ as $n\to\infty$. This gives
 simultaneously primitive coordinates on every one of the three curves
-in every sufficiently large binary field.
+in every sufficiently large binary field. In fact each has such a point
+for every $n\ge5$. In degrees one through four the exact counts on
+$(E,C_0,C_1)$ are $(0,0,0),(0,0,4),(12,6,0),(0,4,8)$.
+Writing both primitive coordinates as powers of a generator gives a
+five-term multiple of its minimal polynomial. The exponents in this multiple
+can exceed $n$, leaving the degree-$n$ conjecture open.
 
 Here are details of the uniform error, including independence of the two
 coordinates. On the elliptic curve $U=0,\infty$ are simple poles of
@@ -156,6 +161,24 @@ the estimate. The asymptotic follows from $4^{\omega(M)}=M^{o(1)}$
 and $\theta\ge 2^{-\omega(M)}$. We use the standard
 \href{https://doi.org/10.1007/978-3-540-76878-4}{Kummer, Hurwitz and
 Hasse--Weil theorems for function fields}.
+
+For the effective cutoff, let $p_i$ be the increasing odd primes,
+$P_k=\prod_{i\le k}p_i$ and $t_k=\prod_{i\le k}(1-1/p_i)$.
+If $n\ge96$ and $k=\omega(M)\le20$, the exact inequality
+$2^{96}t_{20}^4>144\cdot16^{20}$ suffices. For $k\ge21$ we have
+$P_{21}t_{21}^4>144\cdot16^{21}$, with $p_{21}=79$. Each additional
+prime increases $P_kt_k^4/16^k$, since $(p-1)^4/(16p^3)>1$ for $p\ge79$.
+As $q>P_k$ and $\theta\ge t_k$, in both cases
+$\sqrt q\,\theta^2>12\cdot4^k$, giving $H(q)>0$. Below $n=96$
+factor $2^n-1$ and use the displayed estimate at the actual
+$\theta$ whenever it is positive. In the remaining degrees the
+verifier constructs points by solving the three Artin--Schreier
+quadratics and testing both coordinates at every prime index.
+In degrees one through four it enumerates all nonzero $U$ and both
+quadratic roots. The branch points of $C_0$ map to $V=0$, and those
+of $C_1$ map to $V=1$; the latter have no primitive value for $n>1$.
+In degree one the only possible torus point $(1,1)$ fails all three
+five-term equations.
 
 In degree $1229$, write $M=KC$ as in the sparse-order census. There are
 at most 17 distinct primes in $M$ and every prime of $C$ exceeds
