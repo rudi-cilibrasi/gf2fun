@@ -1,0 +1,96 @@
+\clearpage
+\section{Five-term compositions with an even-degree trinomial}
+\label{sec:even-trinomial-five-term-compositions}
+
+The mixed-degree construction in
+Section~\ref{sec:mixed-even-primitive-compositions} reaches weight five
+at exactly two primitive degrees, $8$ and $32$. The following classification
+also allows the two lower exponents of the inner polynomial to vary.
+
+\begin{theorem}\label{thm:even-trinomial-five-term-compositions}
+Let $h=X^d+X^u+X^v\in\mathbb F_2[X]$, where $0<v<u<d$, with $v,d$
+even and $u$ odd. Let $M\in\mathbb F_2[Y]$ have degree $k>1$,
+$M(0)=1$ and $M'\ne0$. Then $M(h)$ has weight at most five if and only if
+\[
+ k=2^a\quad(a\ge1),\qquad M=Y^k+Y+1,\qquad d\in\{ku,kv\}.
+\]
+Its weight is then five. If $M(h)$ is irreducible, $k\in\{2,4\}$.
+\end{theorem}
+\begin{proof}
+For any nonzero $P(h)$ with $P(0)=0$, its greatest and least exponents
+are $d\deg P$ and $v\operatorname{ord}_0P$. Both are even. If $P(h)$
+is a square, then $0=P'(h)h'$ and $h'=X^{u-1}$, so $P$ is a square
+and the square root of $P(h)$ still belongs to $\mathbb F_2[h]$. A
+monomial or binomial with positive exponents in this algebra would thus
+have a square root of the same form in the algebra. Descent on its
+degree excludes both.
+
+A trinomial with positive exponents in $\mathbb F_2[h]$ is
+$h^{2^j}$ for some $j\ge0$. Indeed, take square roots until its
+derivative is nonzero, and denote the result by $P(h)$. Only its
+middle exponent, say $b$, can be odd. The identity
+$X^{b-1}=X^{u-1}P'(h)$ forces $b\ge u$. The monomial exclusion forces
+$b=u$, hence $P'=1$ and $P$ has linear coefficient one. Its least
+exponent after substitution is therefore $v$. Adding $h$ cancels both
+lower terms and leaves either zero or a positive-exponent binomial.
+Only zero is possible.
+
+Now suppose $M(h)$ has weight at most five. After removing its constant
+there are at most four terms, with even extremal exponents. The
+nonzero derivative permits one or two odd exponents. If there were two,
+say $b<c$, differentiating gives
+$M'(h)=X^{b-u}+X^{c-u}$ with $b\ge u$. For $b>u$ this is a forbidden
+binomial. For $b=u$ adding one gives a forbidden monomial. With only
+one odd exponent the same argument as for a trinomial forces that
+exponent to be $u$ and $M'=1$. The least positive exponent is $v$.
+The preceding trinomial classification and $k>1$ rule out three
+positive terms, since the only such trinomial with nonzero derivative
+is $h$. Consequently there is a fourth positive exponent, and
+\[
+            M(h)=1+X^{dk}+X^t+X^u+X^v
+\]
+for an even $t$ distinct from $v$ and $dk$. Write $M=1+Y+R^2$ with
+$R(0)=0$. Then $R(h)^2=X^{dk}+X^t+X^d$. The equality $t=d$ would leave a forbidden
+monomial. The square root is a trinomial in $\mathbb F_2[h]$, so
+$R(h)=h^{2^j}$. It follows that $k=2^{j+1}$ and
+$\{d,t\}=\{ku,kv\}$. Conversely these equalities leave exactly the
+five displayed terms. If $M(h)$ is irreducible then $M$ is irreducible.
+A root of $Y^{2^a}+Y+1$ is fixed by the $2^{2a}$-power map, so
+$2^a\mid2a$, forcing $a=1$ or $2$.
+\end{proof}
+
+For $u=3$, $v=2$, the candidates $(d,k)=(4,2),(6,2),(8,4),(12,4)$
+give factor degrees $(8),(2,10),(32),(4,8,36)$, respectively. The two
+primitive polynomials are
+\[
+              X^8+X^6+X^3+X^2+1,\qquad X^{32}+X^{12}+X^3+X^2+1 .
+\]
+The sole constant-one linear outer is $Y+1$ and $1+h$ vanishes at
+one. An outer with zero derivative gives a square. This exhausts all
+primitive compositions of weight at most five for these fixed lower taps.
+
+\paragraph{Other trinomial substitutions.}
+For $k=2$ or $4$ and an arbitrary trinomial $H$ with positive
+exponents, $1+H+H^k$ has weight five precisely when there is exactly
+one pair $v,kv$ in the support of $H$. Indeed each overlap of the two
+three-element supports cancels two terms. Write $j$ for the remaining
+exponent. The composition is then
+\[
+             1+X^{k^2v}+X^v+X^{kj}+X^j .
+\]
+It has a root in $\mathbb F_{k^2}$ precisely when
+$\gcd(j,k^2-1)=1$. On that field it reduces to $1+(X^j)^k+X^j$.
+All roots of $Z^k+Z+1$ are primitive in $\mathbb F_{k^2}$. For
+$k=2$ they have order three, and for $k=4$ the irreducible quartic
+divides neither $Z^3+1$ nor $Z^5+1$. A power map hits a generator
+precisely when its exponent is coprime to the group order. In that
+case the $k$ roots form one binary Frobenius orbit and give an explicit
+obstruction to irreducibility. An odd leading exponent can give
+a primitive example outside Theorem~\ref{thm:even-trinomial-five-term-compositions}. Taking
+$H=X^{39}+X^2+X$ gives $1+H+H^2=X^{78}+X^{39}+X^4+X+1$.
+
+The checker \path{scripts/check_even_trinomial_five_term_compositions.py}
+exhausts $346{,}800$ inner/outer choices with $d\le32$, $k\le8$,
+checks the subfield criterion for all trinomial inners of degree at
+most $20$, and verifies irreducibility and every prime-index power for
+the three stated primitive examples.
