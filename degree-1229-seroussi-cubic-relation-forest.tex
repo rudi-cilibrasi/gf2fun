@@ -1,0 +1,108 @@
+\section{A cubic relation forest for the signed Seroussi equation}
+\label{sec:1229-seroussi-cubic-relation-forest}
+
+In the model $(6,246)$, the real compact catalogue and the cubic
+pullback and trace-line relations determine $2{,}094$ further
+individual cubic logarithms modulo $C$. Each corresponding norm is
+primitive in $H=\mathbb F_{2^{1229}}$. Applied together to the
+trace-folded degree-eleven equation, these relations and the known
+individual norms remove $9{,}103$ cubic and $411$ quartic labels.
+The resulting signed support contains $12{,}566{,}422$ cubics and
+$9{,}707{,}505$ quartics. The numerical multipliers for
+$w(P_{11})^{q^4}$, $w(P_{44})^{q^5}$ and $r^{10\cdot2^{643}q^5}$
+are all primitive, with $r$ the original Seroussi root.
+
+\paragraph{Individual logarithms.}
+Write $B=\mathbb F_{1024}$, $q=1024$, and $L(P)=\ell(w(P))$ in
+the normalization $\ell(W_0)=1$ modulo $C$.
+For a monic irreducible cubic $P$, let $S(P)=P(X+1)$, and let $I(P)$
+be the minimal polynomial of $[6]/(t^2+t+[246])$ for a root $t$ of $P$.
+The siblings are distinct since translation by $1$ has no fixed points
+and cannot permute three roots without one. Section~\ref{sec:1229-seroussi-eleven-siblings}
+gives
+\[
+     L(I(P))=q\bigl(L(P)+L(S(P))\bigr)+3/2.
+\]
+Any two known entries determine the third.
+In addition, Section~\ref{sec:1229-height-two-trace-line-descent} supplies
+$349{,}646$ numerical sums $L(P)+L(P')$, and
+Section~\ref{sec:1229-seroussi-real-compact-catalogue} supplies $58{,}661$.
+
+Start with the $349{,}867$ real-circle cubic norms, the $233{,}373$
+individual cubics from the compact catalogue, and the prescribed cubic
+$\mathtt{4b393fe6}$. The first two banks have $226$ common entries. The prescribed cubic
+already has a compact singleton logarithm, giving an independent check. Applying all relations whose
+remaining entry is determined gives $2{,}087$ additions in the first
+round, seven in the second and zero in the third. These counts include
+previously identified special instances. The replay evaluates all
+$2{,}094$ polynomials at the original degree-$12{,}290$ coordinate,
+takes their norms to $H$, verifies $w(P)^K=(W_0^K)^{L(P)}$ for the
+product $K$ of the four known primes, and tests each of the four
+prime-index powers. Every cofactor logarithm is a unit and every
+prime-index power is nonidentity.
+
+\paragraph{All remaining two-variable relations.}
+Removing the known places leaves four kinds of edges on unknown
+cubics. A known $P$ relates $S(P)$ to $I(P)$. For a known image,
+its two cubic children, when present, are related. The other two
+kinds are the trace-line and real compact pairs. To enumerate children
+of an irreducible $J=T^3+aT^2+bT+c$, take $t=T\bmod J$. Children
+exist precisely when $y^2+y=[246]+[6]/t$ has a solution in
+$B[t]$. The absolute trace is
+$\operatorname{Tr}_{B/\mathbb F_2}([246]+[6]b/c)$, using
+$\operatorname{Tr}_{B[t]/B}(1/t)=b/c$. The verifier solves each
+trace-zero equation and recovers both children from $y$ and $y+1$.
+Neither can have degree one because its rational image $t$ has degree
+three. For every one of the $875{,}237$ distinct sibling pairs used,
+the verifier also expands $P(X)P(X+1)$ as a polynomial in
+$X^2+X+[246]$ and compares its reversed and scaled coefficients
+with the image cubic. The numbers of remaining edges in the four kinds are
+$582{,}940$, $291{,}213$, $348{,}466$ and $58{,}606$.
+There are $1{,}269{,}195$, $5{,}959$, $36$ and one connected components
+of sizes two through five, respectively. Each has one fewer edge than
+vertices, hence is a tree.
+
+\paragraph{Contraction in the literal signed product.}
+Start from the signed output of Section~\ref{sec:1229-seroussi-eleven-trace-lines}.
+Use the individual norms and the $8{,}781$-target bank of
+Section~\ref{sec:1229-seroussi-eleven-compact-pencils} simultaneously.
+Its $53$ two-cubic equations are already real compact edges, with the
+same logarithms. The individual intersections comprise $8{,}231$
+cubics and $411$ quartics. Of the cubics, $52$ are among the additional
+$2{,}094$. Exactly $825$ trees contain two remaining signed places
+and one tree contains three. These trees contain $1{,}653$ signed
+places in all.
+
+Along a tree, substitution gives
+$L(v)=\varepsilon_v q^{j_v}L(o)+b_v$, with
+$\varepsilon_v\in\{1,-1\}$. Choose a root $o$ of minimal Frobenius
+height so that every $j_v\ge0$. For signed weights $a_v$, retain
+$o$ with integer weight $\sum_v a_v\varepsilon_v q^{j_v}$ and absorb
+the numerical offset $\sum_v a_vb_v$. In $45$ trees the weight
+vanishes. The $781$ surviving representatives include one previously
+absent place. Thus the trees remove another $1{,}653-781=872$ cubics.
+This is sharp for elimination by the stated two-variable system
+modulo $C$. Every edge has invertible slope, so any value at the
+root extends along the tree. A nonzero surviving weight has absolute
+value below $C$ and cannot be eliminated by those edges. Different
+components have independent free variables in this system.
+
+Let $U$ be the signed product of the norms removed, divided by those
+introduced, with net changes taken before evaluation. The replay
+checks its $10{,}296$ nonzero weights and evaluates the product in
+the original norm field. The local multiplier acquires $U$ and the
+other two acquire $U^{-1}$. All four values, including $U$, pass the
+projected-power and four prime-index tests. These are exact equations
+for the three targets. Their orders remain open.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_cubic_relation_forest.py} takes
+\texttt{--work-dir} from the real compact catalogue, \texttt{--terms}
+from the trace-line export and the two NTL backends named in its
+header. It reconstructs the graph, the signed field product and the
+three multipliers. Its \texttt{--export-terms} option writes the new
+frontier. \path{data/degree-1229-seroussi-cubic-relation-forest.json}
+records the cofactor exponents and binary coordinates of the four
+multipliers and the digests of the individual cubic log column and
+signed input, changes and output.
+\end{sloppypar}
