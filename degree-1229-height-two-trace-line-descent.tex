@@ -70,6 +70,36 @@ $B$-cubics, of which exactly 691 are in the original catalogue.
 Each has an unknown partner, so subtraction gives an individual new
 logarithm. These determinations work modulo every divisor of $2^{1229}-1$.
 
+\paragraph{All compact logarithms.}
+Every one of the 350,088 sextic norms and all 349,646 pair products
+generate the component of order $C$. For the sextics, respectively
+11 and 9 exponents vanish at 36,871 and 46,703. For the pairs the
+corresponding counts are 9 and 10. All 691 individual new cubic norms
+and two explicit sample sextic norms are primitive in $H^\times$, by
+three independently powered exponent checks (two small primes and $C$)
+and direct tests at the two larger known primes. Joining the 524,800 original linear norm
+values, the 349,867 circle cubics, all 699,734 compact products and the
+691 individually solved cubics gives 1,575,092 distinct cofactor
+exponents. No two are negatives of each other. The small-prime
+exception lists for the compact products are disjoint.
+
+Here is how to compute the full compact catalogue. Let
+$N=q^2+q+1$, take a generator $g$ of the norm-one subgroup of
+$L^\times$ and an element $b_0$ of norm $c^{-1}$. Index source
+values by $\eta_i=b_0^{-1}g^i$ and line parameters by $b_j=b_0g^j$.
+Put $A_i=\log N_{LE/H}(w+\eta_i)$ and
+$D=\{k:1+g^k+g^{(q+1)k}=0\}$.
+At $b_j$ the two source sums are $\sum_{k\in D}A_{k-j}$ and
+$\sum_{k\in D}A_{-k-j}$. These are cyclic convolutions modulo $N$.
+For a modulus $M$, choose binary digit width $v$ such that
+$2^v>(q+1)(M-1)$. Pack the least residues of the logarithms and the
+indicator of $D$ (or $-D$) as base-$2^v$ digits. One integer
+multiplication gives the linear convolution without carries.
+Adding coefficients $i$ and $i+N$ gives the required cyclic sum.
+To recover the logarithm of the monic compact polynomial in the
+original chart, divide by $q$, add the logarithm of the appropriate
+denominator under $N_{LE/H}$, and add $6\log n(X+\mu)$.
+
 \paragraph{Incidences in powers of the original pentanomial roots.}
 Let $r$ be the Product root with taps $(27,50,77)$ or the Seroussi
 root with taps $(2,6,15)$ in this model.
@@ -89,6 +119,36 @@ remaining polynomial has the exact norm
  n(A_e/P)=r^{10e}/n(P).
 \]
 
+At least 20 of the 33 remaining Product polynomial norms and at least
+23 of the 36 Seroussi norms are primitive. To see this, let $a$ be
+the unknown cofactor logarithm of $r$ and let $b_e$ be the cofactor
+logarithm of $n(P)$ divided by $10e$ in $\mathbb Z/C$.
+The normalized residual logarithm is $a-b_e$. Within each list every
+difference between two of the $b_e$, including the additional
+offset $0$, is a unit modulo $C$. A prime dividing $C$ therefore
+eliminates at most one entry. Section~\ref{sec:1229-small-factor-floor}
+bounds the number of such primes by 13, and all four primary tests
+pass for every listed residual. If $r$ is imprimitive, its four
+primary tests force one prime divisor of $C$ to eliminate the zero
+offset. The bounds then rise to 21 and 24 respectively.
+
+Five further pentanomials admit one of the new primitive cubic norms
+directly on a Frobenius conjugate. The following are the oriented taps,
+the Frobenius shift in the archived period basis, and the packed monic
+cubic with its leading coefficient omitted:
+\[
+\begin{array}{crr}
+(126,292,1201)&1157&6086836\\
+(398,529,1177)&478&2369294\\
+(130,842,1159)&874&2758442\\
+(234,292,611)&812&3612306\\
+(397,493,687)&160&2369294
+\end{array}
+\]
+Reconstructing the indicated normal-basis combination in $E$, the
+verifier both evaluates its pentanomial and divides its canonical
+representative by the indicated cubic.
+
 \begin{sloppypar}
 Run \path{scripts/check_1229_height_two_trace_line_descent.py} for the
 complete geometric census, the literal sparse incidences and the two
@@ -98,8 +158,7 @@ compact \texttt{.h2log} archive. The \texttt{--orders} backend
 independently evaluates the place norms in the original field and
 checks their logarithms and four prime-index powers.
 \path{data/degree-1229-height-two-trace-line-descent.json}
-lists the exponents and the monic places. Direct original-field
-powering verifies the two projected logarithms for all 691 new cubics
-and a sextic from each family. All 693 norms and all 69 remaining
-polynomial norms pass the four known prime-index tests.
+lists the exponents, monic places, normal coordinates and checksums.
+Run \path{scripts/check_1229_height_two_trace_line_convolution.py}
+with the same \texttt{--cofactor} option for the complete logarithm census.
 \end{sloppypar}

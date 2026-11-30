@@ -5,6 +5,7 @@ archive or its dense checkpoint. All finite geometry is regenerated.
 """
 
 import argparse
+import csv
 import gzip
 import hashlib
 import json
@@ -14,16 +15,15 @@ from math import gcd
 from pathlib import Path
 
 import numpy as np
-from flint import fmpz_mod_poly_ctx, fq_default_ctx, fq_default_poly_ctx
-
 from check_1229_height_two import binary_polynomial, scalar
-
 from check_1229_height_two_cubic_census import circle_logs
 from check_1229_height_two_norm_pairs import model_parameters, require
 from check_1229_height_two_primary_orders import cofactor_exponents
 from check_1229_height_two_translated_circles import model, scalar_table
+from check_1229_sparse_frobenius import SUPPORT_DIGEST, SUPPORTS
 from check_degree_1229 import COFACTOR, GROUP, PRIMES
 from check_factor_base import DATA
+from flint import fmpz_mod_poly_ctx, fq_default_ctx, fq_default_poly_ctx
 from period_coordinate import CANDIDATES
 
 Q = 1024
@@ -281,7 +281,7 @@ def numerical(field, rows, logs, modulus, geometry):
     return results
 
 
-def literal_incidences(record, catalogue, certificates):
+def literal_incidences(record, catalogue, certificates, conjugates):
     base = fq_default_ctx(
         modulus=binary_polynomial(0x409, fmpz_mod_poly_ctx(2)), var="z"
     )
@@ -313,6 +313,53 @@ def literal_incidences(record, catalogue, certificates):
     )
     Y = X**Q
     require((X * (Y * Y + Y + v) + u) % F == 0, "invalid model field equation")
+    period = binary_polynomial(int(record["period_hex"], 16), ring) % F
+    basis = [period]
+    for _ in range(1, 1229):
+        basis.append((basis[-1] * basis[-1]) % F)
+    require((basis[-1] * basis[-1]) % F == period, "period fails Frobenius closure")
+    archive = gzip.decompress(SUPPORTS.read_bytes())
+    require(
+        hashlib.sha256(archive).hexdigest() == SUPPORT_DIGEST, "wrong sparse census"
+    )
+    positions = {item["row"] // 2 for item in conjugates}
+    catalogue_rows = {
+        j: r
+        for j, r in enumerate(csv.DictReader(archive.decode().splitlines()))
+        if j in positions
+    }
+    require(
+        len({tuple(v["taps"]) for v in conjugates}) == len(conjugates) == 5,
+        "incorrect conjugate list",
+    )
+    for item in conjugates:
+        source = catalogue_rows[item["row"] // 2]
+        taps = [int(source[k]) for k in "abc"]
+        if item["row"] % 2:
+            taps = [1229 - e for e in reversed(taps)]
+        require(
+            item["taps"] == taps
+            and int(source["missing_mask"]) == item["known_missing"] == 0,
+            "incorrect oriented sparse catalogue entry",
+        )
+        code = int(item["normal"], 16)
+        taps, shift, label = item["taps"], item["shift"], item["place"]
+        require(
+            0 < code.bit_length() <= 1229 and 0 <= shift < 1229 and label in catalogue,
+            "invalid sparse incidence",
+        )
+        r = sum(
+            (basis[(j + shift) % 1229] for j in range(1229) if code >> j & 1),
+            ring.zero(),
+        )
+        require(
+            1 + sum((r.pow_mod(i, F) for i in (*taps, 1229)), ring.zero()) == 0
+            and r % unpack((1 << 30) | label, 4) == 0,
+            "literal pentanomial conjugate fails",
+        )
+    print(
+        f"{len(conjugates)} distinct pentanomial roots contain a new cubic in a Frobenius representative."
+    )
     for name, pairs in certificates.items():
         r = binary_polynomial(int(record["sparse_root_hex"][name], 16), ring) % F
         require(
@@ -321,7 +368,7 @@ def literal_incidences(record, catalogue, certificates):
             "wrong sparse root",
         )
         require(
-            pairs == sorted(pairs) and len(pairs) == len(set(e for e, _ in pairs)),
+            pairs == sorted(pairs) and len(pairs) == len({e for e, _ in pairs}),
             "duplicate power",
         )
         for e, label in pairs:
@@ -360,7 +407,9 @@ def check(args):
         and [len(certificates[k]) for k in ("product", "seroussi")] == [33, 36],
         "incomplete source list",
     )
-    literal_incidences(source, {r[0] for r in rows}, certificates)
+    literal_incidences(
+        source, {r[0] for r in rows}, certificates, receipt["sparse_conjugates"]
+    )
     geometry = model()
     moduli = list(PRIMES[:2])
     logs = [
