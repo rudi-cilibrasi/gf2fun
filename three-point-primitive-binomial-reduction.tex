@@ -1,0 +1,285 @@
+\section{Primitive five-term three-point charts reduce to binomial substitutions}
+\label{sec:three-point-primitive-binomial-reduction}
+
+\begin{theorem}
+Suppose the three valuations of a binary three-point rational function are
+nonzero. If pulling an irreducible seed of degree $k>1$ back along this
+function gives a primitive polynomial of weight at most five, then, up to
+reciprocating the seed and the output, the polynomial is
+\[
+             M(X^b+X^{b+2^r}),\qquad b\ge1,\quad r\ge0.
+\]
+In particular, if $|v_1|>1$, the only primitive possibilities are the
+dyadic families of Section~\ref{sec:three-point-sparse-pullbacks} and the
+degree-nine example $X^9+X^7+X^5+X+1$, up to reciprocation.
+\end{theorem}
+
+Write $h=X^b(1+X)^a$. The relative norm of a root is one when the
+valuations at zero and infinity have the same sign, by
+Section~\ref{sec:three-point-sparse-pullbacks}. Otherwise take $b>0$
+by reciprocating the seed and $h$. The valuation at infinity is negative.
+If $a<0$, replacing $X$ by $1/X$ and reciprocating $h$ makes both
+exponents positive. These operations preserve primitivity and weight.
+Thus it suffices to prove that $a$ is a power of two for $a,b>0$.
+Once this holds, if $a>1$ then separability makes $b$ odd.
+For $b>1$ the two odd binomial exponents are coprime, and
+Section~\ref{sec:odd-binomial-five} gives precisely the candidate seeds
+$Y^2+Y+1$ and $Y^4+Y+1$. Theorem~\ref{thm:all-projective-five-term-compositions}
+settles $b=1$.
+
+\paragraph{Odd repunits.}
+For odd $l>1$ put $R_l=(1+X^l)/(1+X)$. Its difference from one has
+orders $1$ and $2^{v_2(l-1)}-1$ at zero and one. For a polynomial in
+$h$ vanishing there the corresponding orders are $bi,ai$, where $i$
+is the least positive exponent of its outer polynomial. Consequently
+$R_l\notin\mathbb F_2[h]$ unless $b=1$ and $a=2^e-1$.
+The same exclusion applies to any power $R_l^{2^v}$. Indeed, when $h$
+is separable, differentiating a square $P(h)$ shows that $P'=0$,
+so its square root belongs to $\mathbb F_2[h]$. We exclude inseparable
+$h$ throughout, since it gives a square.
+
+\paragraph{An odd exponent at one.}
+Suppose $a>1$ is odd. First exclude the exceptional repunit case
+$b=1$, $a=2^e-1$. Let $P$ have zero constant, $P'\ne0$, and $P(h)$
+have at most four terms. A monomial is impossible by vanishing at one.
+A binomial is impossible because its order at one is a power of two,
+whereas $ai$ is divisible by the odd $a>1$. Its weight is even.
+Of its four exponents exactly two are odd: the derivative vanishes at
+one and is nonzero, and one extremal exponent is even, since $b$ or
+$d=a+b$ is even. Write the two odd exponents as $U<V$, and let $j$
+be the least odd exponent of $P$. With $\epsilon=b\bmod2$, differentiating
+and comparing at zero and one gives
+\[
+        U=bj+1-\epsilon,\qquad 2^{v_2(V-U)}=aj-1=:S .
+\]
+Indeed $h'=X^{b-\epsilon}(1+X)^{a-1}$.
+Writing $P'=Y^{j-1}H(Y)$ and cancelling these factors gives
+$H(h)=R_{(V-U)/S}^S$. Thus $H=1$, and $j$ is the only odd exponent of $P$.
+Now $h^j=X^{bj}(1+X)(1+X^S)$ has four terms. Adding it cancels
+the two odd terms and leaves at most four even terms. Taking successive
+square roots and repeating the argument proves that every exponent $i$
+of $P$ has
+\[
+          ai=2^{A_i}+2^{B_i},\qquad A_i>B_i=v_2(i),
+\]
+and the $B_i$ are pairwise distinct. This also applies to $P=M+1$.
+
+Take $k=\deg P$ and $L=2^{B_k}$. Both top terms $dk,dk-L$ of $h^k$
+survive in $P(h)$. To see this, if the high bit of $ai$ for $i<k$
+is smaller than that of $ak$, then $a(k-i)>L$. Otherwise
+$a(k-i)=L-l$ for $l=2^{B_i}<L$ and $a\mid L/l-1$.
+Hence $b(L/l-1)>a$, since equality with $b=1$ would make $a$ Mersenne,
+and $d(k-i)>L$ follows. If $k$ is odd, $h^k$ also supplies both odd
+terms. Together with its two top terms these occupy at least three
+of its four positions. Then $P(h)+h^k$ has at most two terms, so
+$P=Y^k$, impossible for irreducible $M=1+Y^k$, $k>1$.
+
+If $k$ is even, the top two terms are even. The lowest exponent
+$bj$ must be odd, now writing $j$ for the smallest outer exponent.
+It is distinct from the two top terms since $j<k$.
+Both $b$ and $j$ are odd. The tap $bj+1$ of $h^j$ lies strictly below
+$dk-L$, since $ak>L$ and $k>j$. For $b>1$ it survives, a third even
+tap. For $b=1$, its cancellation requires $j+1$ in the outer support.
+Write $aj=1+2^u$. If $j>1$, then $2^u>a+1$ and
+$a(j+1)=2^u+(a+1)$ has precisely two bits, making $a$ Mersenne.
+If $j=1$, then $a=1+2^u$ with $u\ge2$; both $1,2$ occur in $P$.
+The four exponents of $P(h)$ are now $1,a,dk-L,dk$.
+The order at one of its low pair is $a-1$ and that of its high pair
+is $L$. Since $P(h)$ has order $a$ there, $L=a-1$, and $dk-L>a+1$
+as $k\ge L\ge4$. Below degree $a$, $P(X+X^2)\equiv X\bmod X^a$.
+The compositional inverse of $X+X^2$ is $\sum_{i\ge0}X^{2^i}$, so the
+positive outer exponents below $a$ are powers of two. Only the exponent
+one among these contributes the tap $a+1$ of $h$. The exponent $a$
+is excluded by the unique odd outer exponent, and $a+1$ by its sharing
+$2$-adic valuation with $2$. Thus the tap $a+1$ survives, a contradiction.
+
+For the exceptional case $b=1$, $a=q-1$, $q=2^e\ge4$, let $z=h(x)$
+and $y=1/(1+x)$. The relative fibre is
+$z y^q+y+1=0$ over $K=\mathbb F_{2^k}$. Its geometric roots form a
+translate of an $\mathbb F_q$-line. Frobenius over $K$ acts on that
+line by a semilinear affine transformation with scalar automorphism
+$c\mapsto c^{2^k}$. After $e/\gcd(e,k)$ iterations the action is
+affine linear. Any affine transformation of $\mathbb F_q$ has odd
+order or order at most two, by translating its fixed point to zero
+when the linear part differs from one. A single $q$-cycle therefore
+requires $e\le1+v_2(e/\gcd(e,k))$, impossible for $e\ge3$.
+For $e=2$ it requires odd $k$. Then $z$ is a cube in $K$ and
+$x=z y^3$ is a cube in $\mathbb F_{2^{4k}}$, so it is imprimitive.
+The case can be irreducible: $M=Y^3+Y+1$ gives a degree-$12$ root
+of order $1365$.
+
+\paragraph{An even exponent at one.}
+Write $a=s u$ with $s=2^{v_2(a)}\ge2$ and odd $u>1$.
+Separability requires $b$ odd. Group positive outer powers by their
+exponents modulo $s$: $h^i$ has every exponent congruent to $bi$.
+Each nonempty group has even weight and cannot be a binomial, by its
+exact order at one $ai$ for its least outer exponent $i$. Thus every
+positive exponent of $M$ is congruent to the same odd minimum $j$
+modulo $s$. Write $M=1+Y^jR(Y^s)$, $R(0)=1$, and set $U=uj$.
+There are at least two positive outer exponents by irreducibility.
+Then
+\[
+ M(h)+1=X^{bj}W(X^s),\qquad
+ W(Z)=(1+Z)^U R\bigl(Z^b(1+Z)^a\bigr)
+\]
+has four terms. Its top two exponents are $D-1,D$, where
+$D=(dk-bj)/s\ge d+U>d$. Indeed the next lower outer exponent is
+at most $k-s$, and the expansion of $(1+Z)^{uk}$ begins at its high
+end with two adjacent terms. If $b>1$, its lowest two exponents are
+$0,1$. Then $W=(1+Z)(1+Z^{D-1})$ and stripping its order $U$ at one
+makes $R(h)$ an odd repunit to a power of two. The repunit exclusion
+forces $R=1$, a contradiction.
+
+It remains to consider $b=1$. Write $W=1+Z^v+Z^{D-1}+Z^D$;
+$v=1$ is excluded by the same repunit argument since $a$ is even.
+As $U>1$ is odd, $W'$ vanishes at one to exact order $U-1$.
+Consequently $v$ is odd, $v\ge3$, and $U-1$ is a power of two
+(the derivative has two terms).
+The absence of $Z$ in $W$ forces $R$ to have linear coefficient one.
+Also $U\equiv1\bmod s$: among the top $d$ positions of $W$ only the
+largest outer exponent can contribute. If $uk$ has a second set bit of
+value less than $s$, this bit together with its units bit puts four terms
+in those top positions, in addition to the constant. Hence $uk\equiv1\bmod s$,
+and $k\equiv j\bmod s$.
+
+Let $W_0,W_1$ be its even and odd exponent parts, and similarly
+$R_0,R_1$. Applying $Z\,d/dZ$ and using $Z h'=h$ gives
+\[
+ W_0+ZW_1=(1+Z)^{U+1}R_0(h),\qquad
+ W_1+ZW_0=(1+Z)^{U+1}R_1(h).
+\]
+If $D$ is even the left side of the first equation is $1+Z^{v+1}$.
+The constant of $R_0$ is one; after its order at one is removed, the
+remaining odd repunit power must be one. Hence $v=U$ and
+$U+1$ is a power of two. Since $U-1$ is also a power of two, $U=3$,
+$u=3,j=1$. Dividing $W$ by $(1+Z)^3$ gives
+\[
+     \frac{R(h)+1}{h}=\frac{1+Z^{D-2}}{(1+Z)^{a+2}} .
+\]
+The left side is a polynomial in $h$ with constant one.
+Once more $a+2$ is a power of two and $D-2=a+2$.
+Since $a=3s$, this forces $s=2$, $D=10$, $R=1+Y$.
+The sole resulting polynomial
+$X^{21}+X^{19}+X^7+X+1$ is divisible by $X^3+X^2+1$.
+
+If $D$ is odd the second equation gives $Z+Z^v$. Here $R_1(h)/h$ has constant one. The same argument yields
+$v=U+a+2$ and $U+a+1$ a power of two. Since $s\mid U-1$ and $s\mid a$,
+this requires $s=2$. Write $U-1=2^l$. Then $2^l+2u+2$ is a power
+of two and $u\mid2^l+1$. For $l=1,2$ these conditions give only
+$(u,j)=(5,1)$. For $l\ge3$, $u\le2^l+1$ puts that power strictly
+between $2^l$ and $2^{l+2}$, so $u=2^{l-1}-1$ divides $3$ and
+$(u,j)=(3,3)$. Both possibilities give $v=17$. Taking the square
+root of the first parity equation gives, with $D'=(D+1)/2$,
+\[
+  1+Z^9+Z^{D'-1}+Z^{D'}=(1+Z)^{(U+1)/2}\sqrt{R_0}(h).
+\]
+Here $D'\ge10$; equality leaves $1+Z^{10}$, with order two at one
+instead of $(U+1)/2\in\{3,5\}$. Otherwise the same adjacent-pair
+argument applies, since the new constant is one, the new $U'$ is odd
+and the coefficient of $Z$ is zero. It forces $9=U'$ or $9=U'+a+2$;
+neither holds for $(a,U')=(10,3),(6,5)$. This finishes the proof.
+
+\paragraph{Adjacent binomial exponents.}
+There is a further reduction when $a=1$. Up to reciprocal orientations,
+every primitive chart of the theorem is in one of the following classes:
+\begin{itemize}
+\item the two seed families $Y^2+Y+1$, $Y^4+Y+1$ with dyadic $a$;
+\item the translation chart $X^2+X$;
+\item the degree-nine example above and the degree-twelve polynomial
+      $X^{12}+X^9+X^7+X^6+1=M(X^3+X^2)$, $M=Y^4+Y^3+1$.
+\end{itemize}
+Both individual exceptions are primitive. In particular, outside the
+four signed dyadic families and above degree twelve, a primitive
+three-point pullback with three nonzero valuations is a translation
+chart up to reciprocation. Its degree belongs to
+$\{2^t+4:t\ge3\}$, and the two explicit supports of
+Section~\ref{sec:two-translation-lifts} suffice in every such degree.
+
+It remains to prove the list for $H=X^b+X^{b+1}$, $b\ge2$.
+For odd $k>1$, Section~\ref{sec:mixed-binomial-odd-outer} forces
+$M=1+Y^p+Y^{p+1}$ with dyadic $p$, and $b=p$ or $p-1$ by adjacency.
+A root $z$ satisfies $z^p=1/(1+z)$, so $p+1\mid3\log_2p$ by the
+order-three projectivity. This allows only $p=2,8$ by direct integer
+comparison. The latter seed has order $73$, whereas primitivity
+requires a primitive relative norm. At $p=2$ the only $b\ge2$ is $2$,
+covered by the complete cubic classification in
+Section~\ref{sec:sparse-cubic-components}. That classification also
+settles every even $k$ for $b=2$.
+
+For $b\ge3$, consider any positive-exponent polynomial $P(H)$ of
+weight at most four. A binomial in this ring is a Frobenius power of $H$:
+if $j$ is the least outer exponent, its low exponent is $bj$ and the
+gap has the form $jl$, where $j$ is a power of two and $l$ is odd, by
+the order at one. Dividing by $H^j$ leaves $R_l^j$ in the ring, so
+$l=1$. In the four-term case take square roots until $P'\ne0$.
+There are at most two odd taps. Indeed if the least outer exponent $j$
+equals the highest $k$, this follows by expansion of $H^j$. Otherwise
+the two extremal taps are distinct. When $b$ is odd the top tap is even;
+if the low tap $bj$ is odd, so is $j$, and $bj+1$ survives as well.
+When $b$ is even the low tap is even; if the top tap $dk$, $d=b+1$,
+is odd, then $dk-1$ also survives. This supplies at least two even taps
+in each case.
+
+Write $H'=X^c$ for $c=b-(b\bmod2)$. One odd tap of $P(H)$ makes
+$P'(H)$ a monomial, necessarily the constant one by evaluating at
+one and zero. Then $P$ has only the odd exponent one, and its low
+pair $b,b+1$ survives because $b>1$. Removing $H$ leaves at most a
+binomial. If there are two odd taps, $P'(H)$ is a binomial; its
+constant must vanish since $H(0)=H(1)=0$. Thus $P'=Y^{2^t}$ with
+$t\ge1$ since $P'$ is a square, and the sole odd outer exponent
+is $1+2^t$. Removing $H^{1+2^t}$ cancels both odd taps and leaves
+at most four even terms. Induction by square roots proves that every
+outer exponent has one or two set bits, with at most one odd outer
+exponent at every stage.
+
+Now let $P=M+1$ with even degree $k$, at least two positive outer
+exponents, and $b\ge3$. If $k$ has two set bits, the two highest taps
+of $H^k$ survive by the high-bit comparison above with $a=1$
+(the same calculation permits zero as the low bit of a smaller
+single-bit exponent with the same high bit). They are both even.
+If $k$ is dyadic, all smaller outer exponents are at most $3k/4$.
+For $b\ge4$ their degree is strictly below $dk-k$, leaving the top two
+even taps of $H^k$. For $b=3$ only $i=3k/4$ can reach $dk-k$.
+If it occurs, $k\ge4$ and $H^k+H^{3k/4}$ has top exponents
+$4k,11k/4$; all remaining powers have degree at most $4(5k/8)$.
+For $k\ge8$ the two surviving top taps are again even.
+At $k=4,b=3$ the three irreducible quartic seeds give output weights
+$5,5,9$ and none is irreducible, by direct division.
+
+In each remaining case the least tap lies strictly below the two
+surviving even top taps. If it is even this gives a third even tap.
+If it is odd then $j,b$ are odd and $bj+1$ survives below the two top
+taps, again giving a third even tap. Indeed, whenever the second top
+tap is the second tap of $H^k$, the top-gap proof puts it above the
+degree $dj$ of $H^j$, and in the special case $b=3$, $3k/4$ present,
+one has $3j+1\le9k/4+1<11k/4$. Thus there is just one odd tap.
+As shown above, $P=Y+Y^{2^t}$, so irreducibility of $M$ requires
+$2^t\mid 2t$ by iterating $z^{2^t}=z+1$. This gives exactly the
+two candidate outer degrees $2,4$ and completes the reduction.
+
+\paragraph{All three-point charts.}
+In odd degree $n>9$ there is no primitive polynomial of weight at most
+five obtained from an irreducible seed of degree $k>1$ by a three-point
+chart of relative degree $d>1$. In every degree $n>12$, such a chart
+with $k\notin\{2,4\}$ requires
+\[
+                        n=2^t+2\quad\text{or}\quad n=2^t+4.
+\]
+For three nonzero valuations these statements follow from the list above.
+If one valuation vanishes, a dilation in $X$ is excluded because a root
+has order at most $d(2^k-1)$. The other charts are translated dilations
+up to reciprocation of the seed and output: for example
+$h=(X/(1+X))^d$ gives $M^*((1+X)^d)$ after reciprocating the output.
+Section~\ref{sec:translated-dilation-classification} puts all their
+primitive outputs in three families of even degree $2^t+2$ or $2^t+4$.
+The odd-degree endpoint is attained by the degree-nine exception.
+
+The standard-library replay \path{scripts/check_three_point_primitive_shapes.py}
+expands the charts directly, including reducible outer seeds, and verifies
+the degree-$21$ factor, the degree-$12$ index, and the full orders of
+both individual primitive exceptions. For $2\le a\le32$ nondyadic,
+$1\le b\le9$, and outer degrees at most $15$, its $6{,}200{,}080$
+separable chart and seed pairs with at least two positive outer terms
+give $13$ sparse outputs. Exactly one is irreducible, the degree-$12$
+cube above. The separate adjacent-binomial scan through $b=17$ and
+even outer degree $16$ also checks the exceptional $b=3,k=4$ cancellation.
