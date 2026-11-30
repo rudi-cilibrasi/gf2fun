@@ -1,0 +1,78 @@
+\section{A scalar-fibre system for the literal Seroussi cubic}
+\label{sec:1229-seroussi-cubic-fibre-system}
+
+The 241 quartics in the primary equation for the literal $B$-cubic
+$P=\texttt{4b393fe6}$ of Section~\ref{sec:1229-seroussi-sextic-pencils}
+belong to a single family. Write $N=N_{L/H}$, $w(P)=N_{E/H}P(x)$ and
+$W_t=N(x+t)$. Use $q=1024$, $B=\mathbb F_q$, $k=\mathbb F_{q^2}$,
+$h(T)=T^2+T+[246]$ and $x=[6]/h(x^q)$ as above. The first two
+columns of the primary Hermitian matrix give the coprime polynomials
+\[
+  f=[932]+T+[689]T^2,\qquad g=1+[609]T+[205]T^2
+\]
+over $B$. Define $V_t=N((f+t g)(x))$ for $t\in k$. A split
+$f+t g$ expresses $V_t$ as a product of scalar norms $W_s$,
+counting multiplicities, since nonzero constants have norm one.
+For irreducible $f+t g$ its monic associate times its $B$-conjugate
+is an irreducible $B$-quartic; $V_t=V_{\bar t}$ is its norm under
+$N_{E/H}$. Enumeration gives exactly $262144$ distinct such quartics.
+The original primary source uses 241 of them twice each.
+
+For $b\in k$, $c\in B$, $c\ne b\bar b$, put
+$S_{b,c}(Z)=Z^{q+1}+bZ+\bar bZ^q+c$.
+Its zeros are $\bar b+\sqrt{c+b\bar b}\,\mu_{q+1}$.
+Put $F=h^2 f([6]/h)$, $G=h^2 g([6]/h)$ and
+\[
+  J=F f+b Fg+\bar b Gf+c Gg .
+\]
+Whenever $J$ has six distinct regular finite zeros in $k$, we have the
+original-field identity
+\[
+ \prod_{S_{b,c}(t)=0}V_t=W_0^2\prod_{J(s)=0}W_s^q .
+\]
+Indeed, homogenizing $S_{b,c}$ at $f(x),g(x)$ gives
+$J(x^q)/h(x^q)^2$. Taking norms commutes with conjugation of the
+coefficients of $J$ and $N(h(x^q))=W_0^{-1}$.
+Regularity here requires $h(s)g(s)g([6]/h(s))\ne0$.
+
+There are exactly $110312$ such circles with $b\in B$, and $743329$
+conjugate pairs with $b\notin B$. The census writes
+$U=f([6]/h(s))/g([6]/h(s))$, $V=f(s)/g(s)$.
+For each regular $s\in k$ it counts the pairs $(b,c)$ satisfying
+$c=UV+bU+\bar bV\in B$. In the basis
+$k=B[\omega]$, $\omega^2+\omega=[246]$, this is one binary-field
+trace equation linear over $B$ in the two coordinates of $b$;
+the replay also counts solutions when its linear part vanishes.
+Six distinct regular solutions exhaust the degree of $J$.
+
+Using all $110312$ real circles and $151832$ selected nonreal
+pairs gives a square integer matrix on these $262144$ quartics.
+For a real circle divide the logarithmic equation by two in the
+odd-order projected group after moving all split fibres to the right:
+the unknown fibres occur in conjugate pairs. The matrix has
+$106067745$ unit entries counted with multiplicity, with each column
+occurring between 311 and 496 times. If $X$ is its vector of unknown
+base-$W_0$ logarithms and $I$ is the prescribed set of 241 columns,
+the primary equation is
+\[
+   2q\log w(P)=2\sum_{i\in I}X_i+A ,
+\]
+where $A$ is a signed sum of known scalar logs. Modulo 36871,
+direct powering of the original binary-coordinate cubic gives
+$\log w(P)=19876$, $A=34506$ and $\sum_{i\in I}X_i=19850$.
+The square has a certified nonsingular projected Hankel minor of
+order $2048$ modulo 36871. Obtaining the cofactor logarithm from
+these equations requires determining the target functional modulo $C$.
+
+\begin{sloppypar}
+The circle selection and matrix digests are
+\nolinkurl{data/degree-1229-seroussi-cubic-fibre-rows.bin.gz} and
+\nolinkurl{data/degree-1229-seroussi-cubic-fibre-system.json}.
+The C++ and Python sources named
+\nolinkurl{scripts/check_1229_seroussi_cubic_fibre_system} regenerate
+the census, sparse square, right-hand sides and prescribed
+functional. The Python replay independently factors the full
+sources and substitutes all six compact roots for 18 rows.
+\nolinkurl{scripts/check_1229_seroussi_cubic_fibre_rank.py}
+reproduces the prime-field Hankel tests using the same square.
+\end{sloppypar}
