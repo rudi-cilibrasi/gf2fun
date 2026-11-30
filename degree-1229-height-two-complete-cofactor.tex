@@ -39,3 +39,107 @@ that are counted just once in the table.
 All $349{,}867$ irreducible cubic logs obtained from the circle formulas
 are units modulo $C$, and direct powering verifies every exponent.
 Consequently $349{,}849$ of these cubic norms are primitive.
+
+\paragraph{Products, quotients and conjugates.}
+For all $874{,}667$ individual linear and irreducible cubic norms, write
+$e_i$ for their cofactor logs. Group indices by the residue
+$h_i=e_i^{2458}\bmod C$ and put $D(X)=\prod_h(X-h)$ over the distinct
+residues. The following three products are units modulo $C$. They are
+\[
+  \prod_i e_i,\qquad
+  \prod_h D'(h),\qquad
+  \prod_{i<j:\,h_i=h_j}(e_i-e_j)(e_i+e_j).
+\]
+Here every value of $D'$ is computed by multipoint evaluation over the
+composite ring. The second product proves that distinct $h$ remain
+distinct modulo each prime divisor of $C$. The third checks ordinary
+signed differences even among coincident $h$. Thus $e_i\pm e_j$
+is a unit for every $i<j$. In particular the $382{,}502{,}175{,}695$
+quotients and $382{,}502{,}182{,}877$ products in the index-one column
+are primitive, counted by their input pairs. Both explicit
+$36{,}871$-element signed sets in the preceding census have primitive
+pairwise quotients in the full group, the maximum possible size.
+
+\paragraph{Covering all sparse roots by two conjugate multipliers.}
+Let $S$ be the $785{,}535{,}014$ roots of irreducible pentanomials.
+For a prime $p\mid G$ the multiplicative order of $2\bmod p$ is
+$1229$. Hence nonzero exponents in one signed Frobenius orbit modulo
+$p$ are exactly one coset of the $2458$th roots of unity.
+The products just checked identify the signed cofactor-orbit overlaps
+simultaneously at every prime dividing $C$. At the third and fourth
+known primes, test the minimal polynomial of $z+z^{-1}$ for each projected
+norm $z$. Its roots identify precisely the orbit under squaring and
+inversion, since the two lifts satisfy $T^2+(z+z^{-1})T+1=0$.
+The sole repeated signed orbit in the combined bank, at each large
+prime and at $C$, is the anchor and its pole, rows $0$ and $1142$.
+Their exact relation is $W_0 W_{\rm pole}^{2048}=1$.
+Remove repeated orbits in each family at these and the cofactor primes
+and remove norms missing either small prime.
+
+Put $n=1229$, $p_1=36871$ and $p_2=46703$. For an admitted norm $z_i$
+and $1\le d<n$, consider multipliers $z_i$ and $z_i^{2^d}$. Call a
+choice covering if each $r\in S$ has $rz_i$ or $rz_i^{2^d}$ primitive.
+Normalize a signed orbit of sparse roots by choosing any representative
+$s$. For each prime $p$ and norm $i$, there is at most one sign and shift
+with $s^{\pm2^j} z_i$ failing at $p$. The same prime cannot spoil both
+multipliers. For distinct primes $p,h$, a failure of both multipliers
+requires the two signs to agree and determines their shift difference
+$d$. Whenever either prime exceeds $p_2$, the sparse orbit also determines
+at most one $i$, since its admissible large-prime norm orbits are distinct.
+The sparse-root and norm-orbit computations also show that neither
+known larger prime projection of a norm can cancel a sparse-root
+projection. Only the at most thirteen primes of $C$ remain besides
+the two smaller known primes. There are at most $15\cdot14-2=208$
+ordered prime pairs involving a cofactor prime, and $319{,}583$
+signed sparse orbits. Eleven signed sparse orbits miss one small
+prime, ruling out an additional $11\cdot26$ ordered prime pairings.
+
+For the two small primes, partition the admitted norms by their two
+logarithm cosets under multiplication by $2$ at the two primes
+independently, identifying simultaneous negation. List the cell sizes
+$J_1\ge J_2\ge\cdots$. Each cell of residue pairs contains at most
+$1229$ signed orbits for the diagonal Frobenius. The sparse roots have
+$256{,}511$ full-order signed projected orbits modulo $p_1p_2$ by
+Section~\ref{sec:1229-projection-classes}. A cell with $m$ sparse
+classes rules out at most $\min(2m,1228)$ shifts per norm. Consequently,
+writing $256511=614b+t$, the two small primes spoil at most
+$2(614\sum_{j\le b}J_j+tJ_{b+1})$ choices. An exact count uses the archived joint small-prime projections.
+Normalize each pair by the common signed Frobenius shift bringing its
+first coordinate to a fixed representative of its signed coset. In
+the second coordinate choose a representative for its positive Frobenius
+coset and write the remaining phase as $t\bmod 1229$. These choices give
+$15\cdot38=570$ cells. If $A$ is the set of sparse phases in a cell,
+a norm of phase $t$ fails with shift $d$ at both small primes in one
+order or the other when $t+d$ or $t-d$ belongs to $A$. The number of
+excluded nonzero shifts for this norm is exactly
+\[
+   2|A|-(1_A*1_A)(2t)-1_A(t),
+\]
+where the convolution is cyclic. Summing over norms gives $385{,}522{,}198$
+excluded linear choices and $257{,}028{,}400$ excluded cubic choices.
+Subtracting these counts and the large-prime bound gives the table.
+\[
+\begin{array}{lrrr}
+ &\text{admitted norms}&\text{choices }(i,d)&\text{covering choices, at least}\\\hline
+\text{linear} & 524{,}778 & 644{,}427{,}384 & 192{,}432{,}208\\
+\text{irreducible cubic} & 349{,}849 & 429{,}614{,}572 & 106{,}113{,}194
+\end{array}
+\]
+Thus two conjugates of one primitive norm suffice in each family.
+After row $1142$ is removed, the cofactor orbits are distinct even across
+families. The two families together can therefore lose at most
+$66{,}472{,}978$ choices from ordered pairs involving a cofactor prime.
+This leaves at least $365{,}018{,}380$ covering choices in their union.
+For each shift, the exact small-prime counts leave at least $209{,}820$
+linear choices and $139{,}481$ cubic choices. At some common shift the
+total cofactor loss is at most $\lfloor66{,}472{,}978/1228\rfloor=54{,}131$.
+That shift admits at least $155{,}689$ covering linear norms and
+$85{,}350$ covering cubic norms. Across the shifts, at most
+$\lfloor66{,}472{,}978/139{,}481\rfloor=476$ can lose either entire
+family, so at least $752$ shifts admit covering multipliers from both.
+This is a statement about multiplicative translates of the sparse-root
+set. The full order of an original pentanomial root remains open.
+\path{scripts/check_1229_height_two_pair_orders.py} reconstructs the
+capacity bound and signed matchings and repeats the composite-ring product
+tests with \texttt{--cofactor}. The exact two-prime count is in
+\path{scripts/check_1229_two_conjugate_small_cover.py}.

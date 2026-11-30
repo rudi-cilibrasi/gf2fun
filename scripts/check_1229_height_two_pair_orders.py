@@ -22,10 +22,13 @@ from check_1229_height_two_norm_pairs import digest, labels, load_json, model_pa
 from check_1229_height_two_primary_orders import cofactor_exponents
 from check_degree_1229 import COFACTOR, PRIMES
 from check_factor_base import DATA
-from flint import fmpz_mod_poly_ctx
+from flint import ctx, fmpz_mod_poly_ctx
 
 RECORD = DATA / "degree-1229-height-two-pair-orders.json"
 P, H = PRIMES[:2]
+# At most 208 ordered prime pairs involve a cofactor prime. Eleven signed
+# sparse orbits miss one small prime, each eliminating another 26 pairings.
+COFACTOR_FAILURE_BOUND = 319583 * 208 - 11 * 26
 
 
 def bank_columns():
@@ -101,33 +104,135 @@ def matching(first, second):
     return rows
 
 
-def unit_separation(values):
-    """Discriminant of the squares and product of the unsigned exponents."""
-    product = 1
-    squares = []
-    for v in values:
+def unit_separation(values, orbit_report=None):
+    """Test the signed Frobenius classes modulo every prime dividing C.
+
+    Equal 2458th powers describe intentional overlaps of complete orbits.
+    A second product handles ordinary signed differences inside those classes.
+    """
+    product = within = 1
+    seen = {}
+    extra = {}
+    for i, v in enumerate(values):
         z = int(v) % COFACTOR
         product = product * z % COFACTOR
-        squares.append(z * z % COFACTOR)
-    require(len(set(squares)) == len(squares), "two cofactor exponents have equal squares")
+        key = pow(z, 2458, COFACTOR)
+        if key in seen:
+            group = extra.setdefault(key, [seen[key]])
+            for j in group:
+                other = int(values[j])
+                within = within * (z - other) * (z + other) % COFACTOR
+            group.append(i)
+        else:
+            seen[key] = i
+    powers = list(seen)
+    if orbit_report is not None:
+        orbit_report.update(classes=len(powers), overlaps=sorted(extra.values()))
+    maximum = max((len(g) for g in extra.values()), default=1)
+    print("Signed Frobenius orbit classes", len(powers), "max", maximum, flush=True)
     ring = fmpz_mod_poly_ctx(COFACTOR)
 
     def root_product(lo, hi):
         if hi == lo + 1:
-            return ring([-squares[lo], 1])
+            return ring([-powers[lo], 1])
         middle = (lo + hi) // 2
         return root_product(lo, middle) * root_product(middle, hi)
 
-    polynomial = root_product(0, len(squares))
-    print("Built the degree", len(squares), "cofactor product polynomial.", flush=True)
+    polynomial = root_product(0, len(powers))
+    print("Built the degree", len(powers), "cofactor product polynomial.", flush=True)
     derivative = polynomial.derivative()
-    residues = derivative.multipoint_evaluate(squares)
+    residues = derivative.multipoint_evaluate(powers)
+    first_derivative = 1
+    for h in powers[1:]:
+        first_derivative = first_derivative * (powers[0] - h) % COFACTOR
+    require(first_derivative == int(residues[0]), "first derivative differs from its direct product")
     discriminant = 1
     for v in residues:
         discriminant = discriminant * int(v) % COFACTOR
-    for name, value in (("exponent product", product), ("signed discriminant", discriminant)):
+    for name, value in (
+        ("exponent product", product),
+        ("signed discriminant", discriminant),
+        ("within-orbit product", within),
+    ):
         print(name, value, "gcd", gcd(value, COFACTOR), flush=True)
-    return [str(product), str(discriminant)]
+    return [str(product), str(discriminant), str(within)]
+
+
+def orbit_classes(stdout):
+    """Parse the full signed Frobenius overlaps at the two larger primes."""
+    result = {}
+    for prime in PRIMES[2:]:
+        overlaps = []
+        for line in stdout.splitlines():
+            fields = line.split()
+            if fields[:2] == ["orbit", str(prime)]:
+                overlaps.append(list(map(int, fields[2:])))
+        overlaps.sort()
+        n = 874667 - sum(len(rows) - 1 for rows in overlaps)
+        maximum = max((len(rows) for rows in overlaps), default=1)
+        require(
+            f"prime {prime} classes {n} max {maximum}" in stdout.splitlines(), "invalid Frobenius census"
+        )
+        result[str(prime)] = {"classes": n, "overlaps": overlaps}
+    return result
+
+
+def sparse_cover(bank, offset, groups):
+    """Remove repeated large-prime orbits and count covering shift pairs."""
+    size = len(bank[0])
+    active = (bank[0] != 0) & (bank[1] != 0)
+    for group in groups:
+        for rows in group["overlaps"]:
+            local = [i - offset for i in rows if offset <= i < offset + size]
+            if local:
+                active[local[1:]] = False
+    per_shift = int(active.sum())
+    hist = [np.bincount(z[active], minlength=p) for z, p in zip(bank, (P, H))]
+    loads = [np.zeros(p, dtype=np.int64) for p in (P, H)]
+    lookup = [np.arange(p, dtype=np.int64) for p in (P, H)]
+    # The sparse roots have 256511 full-order signed orbits modulo P*H.
+    # Count every original sparse conjugate for mixed small/cofactor failures.
+    # The two larger known prime projections are disjoint from the sparse roots.
+    distinct = 256511 * 2458
+    target_count = 785535014
+    # A signed pair of positive Frobenius cosets contains 1229 distinct
+    # diagonal signed orbits modulo P*H. This capacity tightens the bound
+    # for two conjugates of a single multiplier.
+    representatives = []
+    for modulus in (P, H):
+        representative = np.zeros(modulus, dtype=np.int32)
+        for digit in range(1, modulus):
+            if representative[digit] == 0:
+                orbit = [digit * pow(2, j, modulus) % modulus for j in range(1229)]
+                representative[orbit] = digit
+        representatives.append(representative)
+    a, b = (z[active] for z in bank)
+    positive = representatives[0][a] * np.int64(H) + representatives[1][b]
+    negative = representatives[0][-a % P] * np.int64(H) + representatives[1][-b % H]
+    cells = sorted(Counter(np.minimum(positive, negative).tolist()).values(), reverse=True)
+    # Each multiplier has only 1228 nonzero shifts, even when its cell is full.
+    full, tail = divmod(256511, 614)
+    small_small = 2 * (614 * sum(cells[:full]) + tail * cells[full])
+    conjugate_pairs = per_shift * 1228
+    conjugate_bound = conjugate_pairs - small_small - COFACTOR_FAILURE_BOUND
+    first = None
+    for t in range(1, 1230):
+        for j, p in enumerate((P, H)):
+            loads[j] += hist[j][lookup[j]]
+            lookup[j] = (lookup[j] * pow(2, -1, p)) % p
+        count = per_shift * t
+        a, b = [int(h.max()) for h in loads]
+        lower = count**2 - count * (a + b) - 2 * distinct * a * b - target_count * 13 * (2 * (a + b) + 13)
+        evidence = [t, count, a, b, lower]
+        if lower > 0 and first is None:
+            first = evidence
+    require(first is not None, "no covering pair found by the count")
+    return {
+        "active_norms": per_shift,
+        "shortest_certified_prefix": first,
+        "conjugate_choices": [conjugate_pairs, small_small, conjugate_bound],
+        "all_shifts": evidence,
+    }
 
 
 def summarize(banks):
@@ -151,6 +256,48 @@ def check(args):
     evidence, rows = summarize((linear, cubic))
     record = json.loads(RECORD.read_text())
     require(all(record.get(k) == v for k, v in evidence.items()), "primary counts or witness differs")
+    if "cofactor_orbits" in record:
+        joint = load_json("degree-1229-sparse-norm-prime-orbits.json")["large_prime_orbits"]
+        for prime in PRIMES[2:]:
+            shared = joint[str(prime)]
+            require(
+                shared["common_classes"] == 0
+                and shared["sparse_classes"] == 319583
+                and shared["overlaps"] == record["large_prime_orbits"][str(prime)]["overlaps"],
+                "the sparse target and norm orbit counts disagree",
+            )
+        groups = [record["cofactor_orbits"], *record["large_prime_orbits"].values()]
+        covers = [
+            sparse_cover(bank, offset, groups) for bank, offset in ((linear, 0), (cubic, len(linear[0])))
+        ]
+        require(covers == record["sparse_covers"], "incorrect two-translate counts")
+        if "exact_conjugate_covers" in record:
+            cells = load_json("degree-1229-two-conjugate-small-cover.json")["families"]
+            exact = []
+            for kind, cover in zip(("linear", "cubic"), covers):
+                total, upper, _ = cover["conjugate_choices"]
+                excluded = cells[kind]["excluded_choices"]
+                survivors = cells[kind]["surviving_choices"]
+                require(
+                    0 <= excluded <= upper and total - excluded == survivors,
+                    "incorrect exact small-prime replay",
+                )
+                exact.append([total, excluded, survivors - COFACTOR_FAILURE_BOUND])
+            require(exact == record["exact_conjugate_covers"], "incorrect exact covering lower bounds")
+            require(
+                all(group["overlaps"] == [[0, 1142]] for group in groups),
+                "the combined covering argument requires disjoint admitted orbits",
+            )
+            minima = [cells[k]["survivors_per_shift_range"][0] for k in ("linear", "cubic")]
+            shared = {
+                "covering_choices_at_least": sum(total - excluded for total, excluded, _ in exact)
+                - COFACTOR_FAILURE_BOUND,
+                "multipliers_at_one_common_shift_at_least": [
+                    m - COFACTOR_FAILURE_BOUND // 1228 for m in minima
+                ],
+                "shifts_covering_in_both_families_at_least": 1228 - COFACTOR_FAILURE_BOUND // min(minima),
+            }
+            require(shared == record["combined_conjugate_cover"], "incorrect common-shift bounds")
     if args.backend:
         cert = load_json("degree-1229-height-two-cubic-census.json")
         (field,) = [m for m in load_json("degree-1229-frobenius-models.json") if m["q"] == 1024]
@@ -193,6 +340,19 @@ def check(args):
                 "nontrivial collision in a large prime component",
             )
             print(run.stdout, end="")
+            if "large_prime_orbits" in record:
+                run = subprocess.run(
+                    [args.backend.resolve(), "--orbits", linear_file, cubic_file],
+                    input=params,
+                    text=True,
+                    env=env,
+                    check=True,
+                    capture_output=True,
+                )
+                require(
+                    orbit_classes(run.stdout) == record["large_prime_orbits"],
+                    "incorrect large-prime orbits",
+                )
     if args.export:
         with args.export.open("w") as stream:
             stream.write("signed_residue_36871,linear_row,cubic_row\n")
@@ -206,7 +366,12 @@ def check(args):
         if args.matchings_only:
             source = [logs[int(i)] for i in rows[0]] + [cubic_logs[int(i)] for i in rows[1]]
         key = "matching_cofactor_products" if args.matchings_only else "cofactor_products"
-        result = unit_separation(source)
+        orbits = {}
+        ctx.threads = args.jobs
+        result = unit_separation(source, orbits)
+        orbit_key = "matching_cofactor_orbits" if args.matchings_only else "cofactor_orbits"
+        if orbit_key in record:
+            require(orbits == record[orbit_key], "incorrect cofactor orbit overlaps")
         require(all(gcd(int(v), COFACTOR) == 1 for v in result), "nonunit in signed projections")
         if key in record:
             require(result == record[key], "cofactor products differ")

@@ -17,6 +17,47 @@ struct Entry {
     std::array<unsigned char,16> tag;
     int32_t label;
 };
+// z+z^{-1} has the same minimal polynomial on a complete signed
+// Frobenius orbit. Conversely its two lifts satisfy X^2+(z+z^{-1})X+1.
+void orbit_census(const std::vector<Coordinate>& input,const GF2XModulus& field,
+                 const ZZ& group,const std::array<ZZ,4>& primes) {
+    std::array<std::vector<std::pair<Coordinate,int32_t>>,2> tables;
+    for (auto &table:tables) table.resize(input.size());
+    const ZZ power=group/(primes[2]*primes[3]);
+    bool full_degree=true;
+    #pragma omp parallel for schedule(dynamic,16) reduction(&&:full_degree)
+    for (size_t i=0;i<input.size();++i) {
+        const auto combined=PowerMod(GF2XFromBytes(input[i].data(),input[i].size()),power,field);
+        for (size_t j=0;j<2;++j) {
+            auto z=PowerMod(combined,primes[3-j],field);
+            auto y=z+InvMod(z,field);
+            auto poly=MinPolyMod(y,field);
+            full_degree=full_degree && deg(poly)==1229;
+            auto &row=tables[j][i];
+            BytesFromGF2X(row.first.data(),poly,row.first.size());
+            row.second=i;
+        }
+    }
+    if (!full_degree) throw std::runtime_error("short prime orbit");
+    for (size_t j=0;j<2;++j) {
+        auto &table=tables[j];
+        std::sort(table.begin(),table.end());
+        size_t maximum=0,classes=0;
+        for (size_t first=0;first<table.size();) {
+            size_t end=first+1;
+            while (end<table.size() && table[first].first==table[end].first) ++end;
+            maximum=std::max(maximum,end-first);
+            ++classes;
+            if (end-first>1) {
+                std::cout<<"orbit "<<primes[j+2];
+                for (size_t k=first;k<end;++k) std::cout<<' '<<table[k].second;
+                std::cout<<'\n';
+            }
+            first=end;
+        }
+        std::cout<<"prime "<<primes[j+2]<<" classes "<<classes<<" max "<<maximum<<std::endl;
+    }
+}
 void compare(int argc,char** argv) {
     ZZ modulus;
     std::array<ZZ,4> p;
@@ -28,7 +69,8 @@ void compare(int argc,char** argv) {
     if (deg(field)!=1229 || p[2]*p[3]<=1 || group%(p[2]*p[3])!=0)
         throw std::runtime_error("invalid projected group");
     std::vector<Coordinate> input;
-    for (int i=1;i<argc;++i) {
+    bool orbits=std::string(argv[1])=="--orbits";
+    for (int i=orbits?2:1;i<argc;++i) {
         std::ifstream stream(argv[i],std::ios::binary|std::ios::ate);
         auto size=stream.tellg();
         if (size<=0 || size%sizeof(Coordinate)!=0) throw std::runtime_error("invalid coordinate bank");
@@ -39,6 +81,10 @@ void compare(int argc,char** argv) {
         if (!stream) throw std::runtime_error("short coordinate file");
     }
     if (input.size()>=INT32_MAX) throw std::runtime_error("too many inputs");
+    if (orbits) {
+        orbit_census(input,field,group,p);
+        return;
+    }
     const ZZ power=group/(p[2]*p[3]);
     auto original=[&](size_t i) {return GF2XFromBytes(input[i].data(),input[i].size());};
     std::array<std::vector<Entry>,2> tables;
