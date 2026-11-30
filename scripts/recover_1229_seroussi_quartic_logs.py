@@ -4,8 +4,9 @@ Run with the same CPython 3.11/CUDA environment and work directory as
 check_1229_seroussi_cubic_fibre_cofactor.py --repaired. After 256 committed
 moments, --pilot checks a dense polynomial of the actual matrix against the
 ordinary projection and all 241 independently recorded coordinate streams.
-After --finish produces functional-inverse.txt, the default command evaluates
-the inverse polynomial. An interrupted full pass resumes from its checkpoint.
+The default command evaluates the inverse polynomial using functional-inverse.txt
+when present or the published forward recurrence. An interrupted full pass
+resumes from its checkpoint.
 --check ARCHIVE checks the complete unscaled square and the prescribed logs
 on a CPU. --steps limits the number of additional Horner steps in this run.
 The pilot keeps a separate checkpoint until it passes. The SCFA bank stores 118 little-endian bytes per exponent in sq.masks
@@ -25,9 +26,10 @@ import numpy as np
 from check_1229_height_two_norm_pairs import require
 from check_1229_seroussi_cubic_fibre_cofactor import (
     C, LEAVES, LIMBS, N, WIDTH, blocked_product, cofactor_module, combine,
-    file_digest, inputs, matrix_values, verify_saved,
+    file_digest, inputs, inverse_weights, matrix_values, read_published_forward, verify_saved,
 )
 from check_1229_seroussi_cubic_fibre_system import read_record
+from check_factor_base import DATA
 
 WORDS = 40
 PILOT = 256
@@ -61,6 +63,10 @@ def check_solution(work, values, record, system):
     require(file_digest(work/'sq.masks') == record['square_sha256']['masks'],
             'incorrect ordered quartic masks')
     primary, cubic = work/'quartics-C.bin.gz', work/'cubic-log-C.json'
+    if not os.path.lexists(primary) and not os.path.lexists(cubic):
+        published = record['cofactor_full_rank']
+        primary = DATA/published['quartics_file']
+        cubic = DATA/published['scalar_file']
     verify_saved(primary, cubic, record)
     prescribed = decode_archive(primary, b'SCF2', LEAVES)
     require([values[i] for i in target] == prescribed, 'prescribed logarithms differ')
@@ -77,7 +83,10 @@ def coefficients(work, pilot):
                for i in range(PILOT)]
         seq[:4] = [C-1, 0, 1, (1 << 936)-1]
         return seq
-    with (work/'functional-inverse.txt').open() as src:
+    local = work/'functional-inverse.txt'
+    if not os.path.lexists(local):
+        return inverse_weights(read_published_forward())
+    with local.open() as src:
         require(src.readline().split() == [str(C),str(N)], 'incorrect inverse coefficient header')
         seq = [int(line) for line in src]
     require(len(seq) == N and min(seq) >= 0 and max(seq) < C, 'invalid inverse coefficients')

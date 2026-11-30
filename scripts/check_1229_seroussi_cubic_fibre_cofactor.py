@@ -12,7 +12,8 @@ check_1229_dual_pade.py and the first N individual target frames.
 The saved replay checks the sum, cubic offset equation, and all 242 powers in
 the original binary field using the checked-in reference coordinates.
 It also checks that the recorded recurrence constant is a unit.
-Reproducing the rank certificate uses the full solver stream.
+The dual Padé checker reproduces the repaired rank certificate from the first
+393216 paired moments.
 
 For matrix recovery, first run
 check_1229_seroussi_cubic_fibre_system.py in WORKDIR with
@@ -39,8 +40,8 @@ streams; the latter occupy 7.53 GiB. Every 128 steps both stream files are
 flushed before replacing the state atomically. Invoke --cuda again to resume.
 Only one writer should use a work directory. --finish certifies the complete
 recurrence, checks the cubic and all 241 quartic powers in the original
-field, and emits the SCF2 receipt. The cofactor rank and terminal logarithms
-require the full stream and recovery checks.
+field, and emits the SCF2 receipt. For the repaired system, --dual-forward
+also accepts the published data/degree-1229-seroussi-cofactor-recurrence.bin.gz.
 A verified chronological prefix at WORKDIR/krylov-C.pade accelerates the
 CPU recovery. A proper gcd discovered during recovery is written to
 WORKDIR/cofactor-factor.json with its pivot and complementary factor.
@@ -70,6 +71,8 @@ from phase2_minpoly import half_gcd_minpoly
 
 N, LEAVES, LIMBS, WIDTH, BATCH = 262144,241,32,120,128
 KERNEL = Path(__file__).with_name('height_two_cofactor')/'cubic_fibre_cofactor.cu'
+DUAL_RECEIPT = DATA/'degree-1229-seroussi-dual-pade.json'
+PUBLISHED_FORWARD = DATA/'degree-1229-seroussi-cofactor-recurrence.bin.gz'
 
 
 def file_digest(path):
@@ -355,13 +358,17 @@ def recover(work,backend,record):
     contract_verified(work,backend,record,coeff,functional)
 
 
-def contract_verified(work,backend,record,coeff,functional):
+def inverse_weights(coeff):
     require(len(coeff)==N+1 and coeff[-1]==1 and gcd(coeff[0],C)==1,
             'expected a monic full-degree recurrence with unit constant')
+    scale=-pow(coeff[0],-1,C)
+    return [scale*a%C for a in coeff[1:]]
+
+
+def contract_verified(work,backend,record,coeff,functional):
+    inverse=inverse_weights(coeff)
     require(len(functional)==N and min(functional)>=0 and max(functional)<C,
             'need the first N canonical target moments')
-    scale=-pow(coeff[0],-1,C)
-    inverse=[scale*a%C for a in coeff[1:]]
     target_sum=sum(a*b for a,b in zip(inverse,functional))%C
     cubic=(2*target_sum+int(record['cofactor_offset']))*pow(2048,-1,C)%C
     weights=work/'functional-inverse.txt'
@@ -384,16 +391,30 @@ def contract_verified(work,backend,record,coeff,functional):
             break
 
 
+def read_published_forward(path=PUBLISHED_FORWARD):
+    """Read the authenticated forward recurrence from a raw or gzip file."""
+    size=4+WIDTH*(N+1)
+    with path.open('rb') as source:
+        compressed=source.read(2)==b'\x1f\x8b'
+        source.seek(0)
+        if compressed:
+            with gzip.GzipFile(fileobj=source,mode='rb') as decoded:
+                data=decoded.read(size+1)
+        else:
+            data=source.read(size+1)
+    proof=json.loads(DUAL_RECEIPT.read_text())
+    require(len(data)==size and data[:4]==struct.pack('<I',N+1) and
+            hashlib.sha256(data).hexdigest()==proof['forward_sha256'],
+            'wrong certified monic recurrence')
+    return [int.from_bytes(data[j:j+WIDTH],'little') for j in range(4,len(data),WIDTH)]
+
+
 def recover_published_dual(work,backend,forward):
-    proof=json.loads((DATA/'degree-1229-seroussi-dual-pade.json').read_text())
+    proof=json.loads(DUAL_RECEIPT.read_text())
     with (work/'krylov-C.stream').open('rb') as stream:
         raw=stream.read(2*WIDTH*proof['paired_moments'])
     require(hashlib.sha256(raw).hexdigest()==proof['moment_prefix_sha256'],'wrong paired moment prefix')
-    data=forward.read_bytes()
-    require(hashlib.sha256(data).hexdigest()==proof['forward_sha256'] and
-            data[:4]==struct.pack('<I',N+1) and len(data)==4+WIDTH*(N+1),
-            'wrong certified monic recurrence')
-    coeff=[int.from_bytes(data[j:j+WIDTH],'little') for j in range(4,len(data),WIDTH)]
+    coeff=read_published_forward(forward)
     functional=[int.from_bytes(raw[j:j+WIDTH],'little') for j in range(WIDTH,2*N*WIDTH,2*WIDTH)]
     contract_verified(work,backend,read_record(True),coeff,functional)
 

@@ -62,6 +62,12 @@ forward recurrence and its $N$ inverse-action weights, respectively.
 \path{data/degree-1229-seroussi-dual-pade.json} records their SHA-256
 digests together with those of the paired prefix and certificate.
 The \texttt{--published} option checks all four digests.
+The compressed forward recurrence is included in
+\path{data/degree-1229-seroussi-cofactor-recurrence.bin.gz}.
+After preparing the repaired matrix and its GPU layout,
+\path{scripts/recover_1229_seroussi_quartic_logs.py} can use this file
+to compute all $N$ quartic logarithms directly, skipping the first
+$393\,216$ matrix products.
 In the repaired work directory, \texttt{--dual-forward} on the cubic
 cofactor checker takes that forward recurrence together with the contraction
 backend. It evaluates the individual quartic projections from the first
