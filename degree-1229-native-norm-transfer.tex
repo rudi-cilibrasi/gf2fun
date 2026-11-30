@@ -1,0 +1,63 @@
+\section{Complete logarithms in the reciprocal translated quintic coordinate}
+\label{sec:1229-native-norm-transfer}
+
+Put $q=1024$, $G=2^{1229}-1$ and let $g$ be the certified primitive
+generator of Theorem~\ref{thm:1229-q1024-primitive}. Set $t=1/(g+1)$.
+Then $t=R(t^q)$ in the binary degree-$1229$ field, where
+\[
+ R(T)=\frac{T^3+T^2}{T^5+T^4+T^2+T+1}=\frac{U(T)}{D(T)}.
+\]
+In this coordinate all $52\,488$ linear coefficient norms over
+$k=\mathbb F_{q^2}$ have full numerical logarithms.
+Exactly $52\,485$ norm labels are primitive, including the label at
+zero. The only exceptions are the following binary minimal polynomials
+of the constant, written as bit masks:
+\[
+\begin{array}{c|rrr}
+ P &\mathtt{1282d3}&\mathtt{161019}&\mathtt{1efa5b}\\ \hline
+ [\mathbb F_{2^{1229}}^\times:\langle P(t)\rangle]
+   &36871&46703&46703 .
+\end{array}
+\]
+
+Indeed for $m(T)=1+1/T$ and
+$R_0(T)=(T^5+T^2+1)/(T^3+T)$, clearing denominators gives
+$m\circ R=R_0\circ m$. This identifies the chosen coordinates by
+$m(t)=g$ and any other root of the native degree-$1229$ factor by
+Frobenius conjugation. The binary parent $T D(T^q)+U(T^q)$ is squarefree
+with irreducible degrees $1,2,14,20,64,135,154,243,642,1229,2617$.
+For a monic irreducible $P$ of degree $d\mid20$, write $L(P)=\log_g P(g)$
+and $L(1)=0$. The exact change of coordinates is
+\[
+ \log_g P(t)=L\!\left((X+1)^d P((X+1)^{-1})\right)-dL(X+1)\pmod G.
+\]
+The numerator is another monic irreducible of degree $d$ unless $P=X$,
+when it is $1$. For a root $a$ of $P$, the linear norm from
+$k\mathbb F_{2^{1229}}$ to $\mathbb F_{2^{1229}}$ is
+$Z_a=P(t)^{20/d}$. The multiplier $20/d$ is coprime to $G$, so these
+are also the indices of the $Z_a$. In particular $t$ is primitive.
+At $q=256$ the native masks $(16,115)$ likewise give the reciprocal
+change of variable on the binary model with masks $(103,4)$.
+
+For a split circle with monic affine source
+$(T+b)^{q+1}+c+b^{q+1}$, the compact polynomial is
+$J=(T+b^q)U+(bT+c)D$, where $c\in\mathbb F_q$ and $c\ne b^{q+1}$.
+Writing $X_a=\log_g Z_a$, the exact row is
+\[
+ \sum_{s\text{ on circle}}X_s
+ =q\left(\sum_{J(s)=0}X_s-5X_{a_D}\right)\pmod G,
+ \qquad D(a_D)=0.
+\]
+An infinity term contributes zero. This follows by evaluating the
+source at $t$, where its value is $J(t^q)/D(t^q)$, and taking norms.
+The leading scalar of $J$ has norm one.
+
+\begin{sloppypar}
+\path{scripts/check_1229_native_norm_transfer.py} reconstructs the
+ordinary and norm logs from the published generator tables. The
+\texttt{--backend} option uses \path{scripts/census_1229_factor_base.cpp}
+to check all $52\,488$ ordinary values and the $111$ additional norm
+powers in each coordinate field. The
+\texttt{--circle-prefix} option checks all $93\,298$ split-circle
+rows against those exponents modulo $G$.
+\end{sloppypar}
