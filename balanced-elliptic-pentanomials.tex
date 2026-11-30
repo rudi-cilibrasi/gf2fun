@@ -1,0 +1,229 @@
+\section{Elliptic factorization of two dyadic pentanomial families}
+\label{sec:balanced-elliptic-pentanomials}
+
+Put $F_{a,b}=(1+X^a)(1+X^b)^2+X^b$ over $\mathbb F_2$.
+For $h\ge1$ and $q=2^h$, consider the two polynomials
+\[
+             F_{q-1,1},\qquad F_{q-1,q}.
+\]
+Their degrees are $q+1$ and $3q-1$. The only whole primitive
+pentanomials among them are $F_{3,1}, F_{7,1}, F_{1,2}$, of degrees
+$5,9,5$. There is also the primitive
+trinomial $F_{1,1}$ of degree three. Every other member splits into at
+least two explicit factors. The degrees and multiplicities of all its
+irreducible factors are determined by modular arithmetic. One application
+below gives a pentanomial of degree $2^{4353}+1$ with an irreducible
+factor of degree $(2^{2176}-1)^2$, every root of which has
+multiplicative order greater than $2^{2^{2174}}$.
+
+These are the two ways of making the powers on the two sides of the
+following elliptic map positive Frobenius powers of the same element.
+For arbitrary positive $a,b$, a nonzero root $r$ gives
+\[
+ r^{a+b}=L(r^b),\qquad
+ L(X)=\frac{X(X^2+X+1)}{(1+X)^2}=X+\frac{X^2}{(1+X)^2}.
+\]
+Replacing $r$ by its inverse replaces $a$ by $-a$ in this Laurent
+equation. If $(b+a)/b$ or $(b-a)/b$ is a positive nontrivial
+integral power of two or its reciprocal, division by $\gcd(a,b)$
+gives exactly one of the two families above.
+
+\paragraph{The two signed factors.}
+On $E:y^2+y=x^3$ put $\pi(x,y)=(x^2,y^2)$. Then
+$\pi^2=[-2]$, since $E(\mathbb F_2)$ has three points and the
+Frobenius trace is zero. The chord from $P$ to $\pi P$ has slope
+$x^2/(x+1)$, so $x((1+\pi)P)=L(x(P))$. The chord to $-\pi P$
+gives $x((1-\pi)P)=x+1+x^{-2}$. These are identities of rational
+maps and hence extend over their exceptional points projectively.
+The elliptic construction of Section~\ref{sec:elliptic-pentanomial-order}
+uses the Eisenstein endomorphism $1+2\rho$. Here the endomorphisms
+belong to $\mathbb Z[\pi]=\mathbb Z[\sqrt{-2}]$.
+
+For $s\in\{1,-1\}$ write $\lambda_s=A+B\pi$, using respectively
+\[
+       \lambda_s=\pi^h-s(1+\pi)
+        \quad\hbox{or}\quad
+       \lambda_s=(1+\pi)\pi^h-s .
+\]
+In the first family observe $x=r$, and in the second observe
+$x=r^{-1}$, so that $x^q=L(x)$ or $x=L(x^q)$, respectively.
+The two kernels give all such abscissas, since equal abscissas identify
+points up to negation. They intersect only at $O$: an intersection
+would give a geometric point killed by $[2]$ after applying $1+\pi$
+in the first case, or immediately in the second. The curve has no
+nonzero geometric two-torsion, and $\pi^h$ is injective on geometric
+points. The omitted finite abscissa $0$ belongs to the negative-sign
+kernel, namely the two nonidentity points of $E(\mathbb F_2)$.
+Abscissa $1$ is a pole of $L$ and gives no finite solution.
+In the forward equation the numerator of $x^q+L(x)$ is
+$xF_{q-1,1}(x)$, and in the reverse equation the numerator of
+$x+L(x^q)$ is $x$ times the reciprocal of $F_{q-1,q}$.
+
+The cardinality of the signed kernel is $M=A^2+2B^2$: the dual of
+$\pi$ is $-\pi$, and $M$ is odd. Also $\gcd(A,B)=1$, by putting
+$\pi^h=(-2)^{\lfloor h/2\rfloor}$ times $1$ or $\pi$ in the two
+formulas. The kernel is cyclic. Otherwise it contains $E[\ell]$ for
+some odd prime $\ell$; since $A,B$ are coprime this forces $\pi$
+to be scalar on $E[\ell]$. Its characteristic polynomial $Z^2+2$
+has distinct roots over $\overline{\mathbb F}_\ell$. Define
+$c=-A/B\bmod M$, possible since $\gcd(B,M)=1$. Frobenius acts as
+$[c]$ on this cyclic kernel.
+
+For each divisor $e>1$ of $M$ omit $e=3$ in the negative-sign kernel.
+The exact-order-$e$ points give
+\[
+       \frac{\varphi(e)}{2d_e}\text{ factors of degree }d_e,
+       \qquad d_e=\min\{j>0:c^j\equiv\pm1\pmod e\}.
+\]
+In particular the signed factors have degrees
+$(M-1)/2-\mathbf1_{s=-1}$. Their sum is the full degree, so every
+factor occurs simply. To obtain the actual polynomials without elliptic
+arithmetic, put $S_h(X)=\sum_{i=0}^{h-1}X^{3\cdot2^i}$ and take
+$U=X$ or $X^q$ in the two cases. In the observed orientation the signed
+factor is the gcd with
+\[
+           (1+U)^3\bigl(S_h(X)+\mathbf1_{s=1}\bigr)+U^4.
+\]
+Indeed $y^{2^h}=y+S_h(x)$ and the ordinate at $(1+\pi)P$ is
+$y+1+x^4/(1+x)^3$. Taking reciprocals returns the second factorization
+to its original orientation.
+
+In the first family $\sqrt M\ge 2^{h/2}-\sqrt3$, so both signed
+factors have positive degree for $h\ge4$. The bound in the second
+family is $\sqrt M\ge\sqrt3\,2^{h/2}-1$, sufficient for $h\ge2$.
+The remaining four cases have the degrees and primitive orders
+$3,5,5,9$ and $7,31,31,511$ stated above, by direct factorization
+and prime-index tests. If both taps are multiplied by $m>1$, a root
+of $F_{ma,mb}=F_{a,b}(X^m)$ has order at most
+$m(2^{a+2b}-1)<2^{m(a+2b)}-1$. A reducible base stays reducible.
+For any of the four primitive bases of degree $n$, the stretched
+polynomial is irreducible precisely when every prime of $m$ divides
+$2^n-1$; in this case its roots have order $m(2^n-1)$.
+Indeed an even $m$ gives a square, and a prime $p\mid m$ prime to
+$2^n-1$ already gives a $p$th root of $r$ in $\mathbb F_{2^n}$.
+For allowed $m$, $\operatorname{ord}(z)/\gcd(m,\operatorname{ord}(z))
+=2^n-1$ determines the asserted order. Its degree is a multiple
+$nj$ of $n$, and for each $p\mid m$ the odd-prime lifting formula
+$v_p(2^{nj}-1)=v_p(2^n-1)+v_p(j)$ shows that the least such $j$
+is $m$. This includes infinite
+irreducible five-term families in degrees $5\cdot31^i$ and
+$9\cdot7^i73^j$.
+
+\paragraph{Factors of forced relative norm one.}
+On an exact-order-$e$ point with $3\mid e$, the endomorphism
+$1-\pi$ reduces its order to $e/3$. Indeed its kernel is the three
+points of $E(\mathbb F_2)$, and the unique subgroup of order three
+in the negative-sign kernel is exactly this group; the positive-sign
+kernel has no three-torsion (on $E[3]$, the eigenvalues of $\pi$ are
+$1,-1$, and neither lies in that kernel). If
+$d_e=3d_{e/3}$, putting $u=x((1-\pi)P)$ gives the cubic relative
+minimal polynomial
+\[
+                       Z^3+(1+u)Z^2+1 .
+\]
+The multiplicative order of the factor root, in either orientation,
+therefore divides $(2^{d_e}-1)/(2^{d_e/3}-1)$.
+
+For example, for $j\ge2$ take the unique $c_j\bmod 3^j$ satisfying
+$c_j^2=-2$ and $c_j\equiv1\bmod3$. One has $v_3(c_j-1)=1$
+since $(c_j-1)(c_j+1)\equiv-3\bmod 3^j$. Thus $c_j$ generates
+the principal units modulo $3^j$, of order $3^{j-1}$. Define
+$h_j\bmod 3^{j-1}$ by $c_j^{h_j}=-(1+c_j)$. The negative-sign
+kernel contains the rational branch of $3^j$-torsion exactly when
+$h\equiv h_j$ in the first family and $h\equiv-h_j$ in the second.
+Indeed, modulo $3^j$ its norm is the product of the evaluations
+at $c_j$ and $-c_j$, the latter always a unit. There is exactly one
+factor of degree $3^{j-1}$ from these exact-order-$3^j$ points.
+In the observed orientation it is obtained recursively from $H_1=X$ by
+\[
+    H_{j+1}=X^{2\deg H_j}H_j(X+1+X^{-2}).
+\]
+Each of the three preimages has the new point order, and the degree
+formula puts all their abscissas in one orbit. The residues $h_j$
+for $j=2,3,4,5$ are $1,4,22,49$ modulo $3,9,27,81$.
+In particular $H_3=X^9+X^7+X^4+X^3+1$ has order $73$, whereas
+the degree-nine member $F_{7,1}$ has order $511$.
+
+\paragraph{Large irreducible factors and individual orders.}
+Each signed kernel with $M>3$ yields a factor of degree at least
+\[
+ d_M\ \ge\ \#\{(i,j)\in\mathbb Z_{\ge0}^2:2^i3^j<M/4\}
+       =\frac{(\log M)^2}{2\log2\log3}+O(\log M).
+\]
+Indeed reduction $\pi\mapsto c$ identifies $\mathbb Z[\pi]/(\lambda_s)$
+with $\mathbb Z/M$, since the latter is a quotient of the same size.
+Both $\pi$ and $1+\pi$ reduce to signed powers of $c$. The listed
+$\pi^i(1+\pi)^j$ have distinct norms $2^i3^j$ and complex absolute
+value below $\sqrt M/2$. Any nonzero sum or difference of two has
+norm below $M$, so the images stay distinct even up to sign.
+
+More generally fix $e\mid M$ and a genuine factor above $e$, set
+$d=d_e$ and $\nu=\varphi(e)/(2d)$. Let $S$ count $1\le a,b\le L$
+with $a$ odd, $\gcd(a,b)=1$, $3\nmid a^2+2b^2$ and
+$\gcd(a+bc,e)=1$. Every root of every such factor has order at least
+$2^B$, where
+\[
+       B=\min\left(\lceil S/\nu\rceil,                       \left\lfloor\frac{d-1}{3L^2}\right\rfloor\right).
+\]
+For a point $P$ of order $e$, each endomorphism $\alpha=a+b\pi$
+acts on $P$ by the unit $a+bc\bmod e$. A coset of
+$\langle-1,c\rangle$ contains at least $\lceil S/\nu\rceil$ of
+these scalars, counted with multiplicity. Replacing $P$ by a unit
+multiple $P'$ inverse to the coset representative makes all
+$x(\alpha P')$ Frobenius conjugates of $x(P)$.
+
+The functions $x(\alpha P')$, before specialization, descend under
+negation to rational functions of the abscissa over $\mathbb F_2$
+of degree $N_\alpha=a^2+2b^2\le3L^2$.
+They are multiplicatively independent. In a nontrivial relation
+select a term of maximum norm, and a generator of its cyclic kernel.
+A smaller kernel cannot contain this generator. Two kernels of equal
+order $N$ cannot coincide: eliminating $\pi$ would give
+$N\mid ab'-a'b$, but the determinant has absolute value at most
+$N/\sqrt2$ by the norm ellipse, and zero forces the two primitive
+positive pairs to coincide. All the kernel points have order
+prime to three; no other function can vanish at this generator
+since $x=0$ requires point order three. The selected function is
+therefore the only one with a nonzero valuation there.
+The $2^B$ squarefree products of $B$ selected functions have a common
+denominator nonzero at $P'$ and cleared numerator degrees below $d$.
+Evaluation at $x(P')$, of degree $d$, preserves their distinctness.
+All values lie in $\langle x(P)\rangle$, as required.
+
+\paragraph{An explicit positive kernel.}
+For $h=4353$ in the first family put $t=2^{2176}$. Its positive-sign
+kernel has prime order $M=1+2(t-1)^2$ and Frobenius scalar
+$c=1/(t-1)\bmod M$. This scalar generates $(\mathbb Z/M)^\times$,
+so the entire positive kernel gives a single irreducible factor of
+degree $d=(t-1)^2$. Its roots all have multiplicative order greater
+than $2^{2^{2174}}$. For the arithmetic, the
+\href{https://factordb.com/index.php?query=2%5E2176-1}{FactorDB
+factorization of $2^{2176}-1$} contains $31$ primes counted with
+multiplicity. The verifier proves each prime and multiplies them back.
+This gives the complete factorization of $M-1$, certifies primality
+of $M$ by Lucas's test at base two, and gives the exact order of $c$.
+
+Take $L=147\cdot2^{1081}$. Before imposing coprimality, exactly
+$2L^2/9$ pairs have $a$ odd and exactly one of $a,b$ divisible by
+three. These are precisely the required parity and norm conditions.
+For a common prime $p\ge5$, divide both entries by $p$. They satisfy
+the same conditions in a box of side $L/p$. Rounding that side up to
+a multiple of six bounds its count by $2(L/p+6)^2/9$.
+The sum of $1/p^2$ over these primes is below $1/8$ by summing
+$1/(2j+1)^2<1/(2j(2j+2))$ over $j\ge2$. Hence at least
+\[
+        7L^2/36-(8/3)L(1+\log L)-8L
+\]
+pairs remain. Since $N_\alpha<M$, none of their scalars vanish modulo
+the prime $M$: if $a+bc=0\bmod M$, then $M\mid a^2+2b^2$.
+The displayed bound exceeds $2^{2174}+1$, and
+$3L^2(2^{2174}+1)<d$.
+
+\begin{sloppypar}
+The verifier \path{scripts/check_balanced_elliptic_pentanomials.py}
+replays the primality, order and size bounds. It independently factors
+both signed gcds for $1\le h\le8$, checks each cubic norm descent,
+and verifies the three-primary progressions through $3^8$.
+Its \texttt{--profile} option produces exact signed factor degrees for
+any supplied $h$ once the corresponding integers are factored.
+\end{sloppypar}
