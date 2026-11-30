@@ -1,0 +1,171 @@
+\section{All rational separable quadratic five-term charts}
+\label{sec:quadratic-five-term-rational-charts}
+
+Consider a binary Laurent polynomial
+\[
+             A(T)Y^2+B(T)Y+C(T)
+\]
+with five terms and $A,B,C\ne0$. Ask that its two-sheeted cover of
+the $T$-line be geometrically connected and have genus zero. Specialize
+$T=X^v$, $Y=X^u$, allowing signed exponents, and remove the initial
+monomial. Retain five distinct exponents. Exactly $61$ of the $319{,}583$
+irreducible degree-$1229$ pentanomial reciprocal pairs have such a
+presentation. The other $319{,}522$ pairs include both the Product and
+Seroussi candidates. The degree-independent criteria below complete
+the classification of Section~\ref{sec:quadratic-pentanomial-curve-classification}.
+The case with zero middle coefficient is inseparable and falls outside
+this statement.
+
+The three coefficient weights sum to five. Inverting $Y$ interchanges
+the outer weights. The table gives the complete list and the number
+of reciprocal pairs admitted by each row.
+\[
+\begin{array}{c|r|l}
+ (\mathrm{wt}(A),\mathrm{wt}(B),\mathrm{wt}(C))&
+ \text{reciprocal pairs}&\text{criterion}\\ \hline
+ (1,2,2)&33&\text{Section~\ref{sec:quadratic-pentanomial-curve-classification}}\\
+ (1,1,3)&42&\text{one surviving signed odd exponent }\pm1\\
+ (2,1,2)&3&\text{one surviving signed odd exponent }\pm1\\
+ (1,3,1)&0&\text{two normalized trinomials}
+\end{array}
+\]
+Fifteen of the $42$ pairs and two of the three already occur in the
+first row. The two middle rows are disjoint, giving $28$ additional
+pairs. Every one of these $61$ sparse roots has exactly the order
+of a height-two rational function in an explicit rational parameter.
+Indeed the unique branch point of a rational separable double cover in
+characteristic two is rational over $\mathbb F_2$, and so is its unique
+ramified point. A genus-zero curve with this point has a parameter
+over $\mathbb F_2$. The deck involution is conjugate over $\mathbb F_2$
+to $w\mapsto w+1$ by putting its fixed point at infinity. Its invariant
+field is $\mathbb F_2(w^2+w)$, so $T$ is a fractional linear function
+of $w^2+w$. Comparing two monomials in the same coefficient gives
+$0<|v|\le1229$. Every such $v$ is a unit modulo $2^{1229}-1$.
+
+\paragraph{Monomial middle coefficient.}
+Put $Z=AY/B$. Its equation is $Z^2+Z=AC/B^2$. With $B$ a monomial
+the right side is Laurent. Replace each nonzero exponent by its
+signed odd part, keeping multiplicities modulo two and retaining the
+constant $\epsilon$. This operation adds a function $L^2+L$: for a
+term $T^{2^h b}$ with odd $b$ use
+$L=T^b+T^{2b}+\cdots+T^{2^{h-1}b}$. All remaining poles have odd
+order. By the
+\href{https://slmath-production-assets.sfo3.digitaloceanspaces.com/system/paperclip/documents/data/000/020/172/original/2014.02.10.0915.Pries.pdf}{Artin--Schreier genus formula},
+$2g-2=-4+\sum_P(m_P+1)$ for their geometric pole orders $m_P$.
+Thus the connected cover has genus zero exactly when the reduced
+right side is $T^{\pm1}+\epsilon$. A constant right side gives a
+geometrically disconnected cover. The telescoping sum explicitly gives
+$w=Z+L$ with $w^2+w+\epsilon=T^{\pm1}$.
+
+For the exhaustive specialization test, select the middle exponent
+$b$ and partition the four remaining support exponents into nonempty
+outer sets $I,J$. Normalize
+\[
+ Z=\sum_{i\in I}r^{i-b},\qquad 1+Z=\sum_{j\in J}r^{j-b}.
+\]
+Every possible $|v|$ divides
+$d=\gcd_{i\in I,j\in J}|i+j-2b|$ before cancellation. Conversely $d$
+works as the largest monomial spacing: it divides all differences
+within each set and $i_0+j_0-2b$ for one pair. Taking a monomial shift
+$j_0\in J$ and $Y=r^{b-j_0}$ realizes the three layers at spacing $d$.
+Use $T=r^d$ and apply the criterion to the multiset
+$(i+j-2b)/d$. Any smaller spacing multiplies every exponent by the
+same integer. Its two-part drops out of the reduction and its odd part
+scales the reduced exponents. It cannot create a sole simple pole
+unless the largest spacing already does so.
+
+There are $57$ accepted choices on the $42$ pairs in the singleton
+outer case and three choices in the balanced case. For the latter
+the supports are
+\[
+                (163,533,1066),\quad (201,514,827),\quad(315,457,599).
+\]
+Each has $\epsilon=1$. Thus a single irreducible quadratic value
+$w^2+w+1$ has the order of its sparse root. More explicitly these
+values are $r^{163},r^{-201},r^{-315}$ respectively. For the first
+root put $t=r^{533}$. Its five-term equation is
+$(1+r^{163})(1+t)^2=t$, so the simple choice $w=t/(1+t)$ gives
+\[
+                   w^2+w+1=\frac{t^2+t+1}{(1+t)^2}=r^{163}.
+\]
+Writing $\omega^2+\omega+1=0$, the same value is the single linear
+norm $N_{\mathbb F_{2^{2458}}/\mathbb F_{2^{1229}}}(w+\omega)$,
+since $1229$ is odd. A numerical logarithm of this norm in the
+cofactor component, together with the known prime tests, determines
+the sparse-root index.
+
+Put $q=2^{1229}$, $Q=q+1$, $z=w+\omega$, and $\eta=z/z^q$.
+If $z^{q+1}=r^e$, then $\eta+\eta^{-1}=r^{-e}$, since $z+z^q=1$.
+The three values of $\eta$ in the displayed support order have exact
+orders $Q,Q/3,Q/3$. For a direct check use the four prime divisors
+of the squarefree $Q$ in Section~\ref{sec:1229-elliptic-abscissa-orders}.
+At $t=r^{-e}$ the Dickson polynomial $D_m(t)=\eta^m+\eta^{-m}$
+vanishes exactly when $\eta^m=1$. Doubling uses
+$D_{2j}=D_j^2$ and $D_{2j+1}=D_jD_{j+1}+t$. All four values
+$D_{Q/p}$ are nonzero in the first field, and only $D_{Q/3}$ vanishes
+in each of the other two. Since $q-1$ and $q+1$ are coprime, the
+order of $z$ is the product of the sparse-root order and the stated
+order of $\eta$. In the first field, primitivity of $w+\omega$ in the
+quadratic extension is therefore equivalent to primitivity of $r$.
+
+The singleton presentations have $\epsilon=0$: three distinct Laurent
+terms with a constant would leave either zero or two odd exponents.
+Their same-order values are products $w(w+1)$. In $36$ presentations
+on $21$ pairs, the exponent on $r$ is a signed power of two, so the
+product is itself conjugate to the sparse root or its reciprocal.
+Across all $60$ monomial-middle presentations, each of $w$, $w+1$
+and $w^2+w+\epsilon$ passes the four known prime-index tests in
+$\mathbb F_q^*$ and has nontrivial projection to the composite cofactor.
+
+\paragraph{Trinomial middle coefficient.}
+After monomial changes the Artin--Schreier equation is
+\[
+ Z^2+Z=T^k/H(T)^2,\qquad H=1+T^b+T^c,\quad 0<b<c.
+\]
+Remove a common power of two from $k,b,c$, since a right side and its
+square give isomorphic Artin--Schreier covers. Up to inversion of $T$
+the complete genus-zero list is
+\[
+         k=-1,\qquad H=1+T+T^2\quad\text{or}\quad H=1+T^2+T^3.
+\]
+To prove this, every surviving pole above a root of $H$ would come
+with a second geometric pole, since $H(0)=H(1)=1$. All must therefore
+be removable. If at least one of $b,c$ is odd, $H$ is squarefree:
+its derivative is monomial when just one is odd, and $TH'=H+1$ when
+both are odd. With even $k$, removing one square leaves simple poles
+at its roots. Otherwise, if $H=H_0^{2^j}$ with $j>0$ and $H_0$
+squarefree, the reduced common exponent forces odd $k$. At a root of
+$H_0$ the nonzero linear coefficient of $T^k$ gives an odd polar term
+of order $2^{j+1}-1$. Removing the leading even pole introduces only
+orders at most $2^j$, so this pole survives. We are left with odd $k$
+and squarefree $H$.
+
+Now the only possible simple pole is zero when $k=-1$, or infinity
+when $k=2c+1$. These cases are reciprocal. At a root $\alpha$ of $H$
+with $k=-1$, the coefficients of orders $-2,-1$ are
+$\alpha^{-1}/H'(\alpha)^2$ and $\alpha^{-2}/H'(\alpha)^2$.
+Removal of the pole requires $(TH')^2=T^{-1}\bmod H$. If $b,c$ are
+both odd then $TH'=1\bmod H$, which would force $H\mid T+1$.
+For the unique odd exponent $s$ let $P$ be the remainder of $T^s$
+modulo $H$. Adding $(P/H)^2+P/H$ now removes every pole at $H$.
+The result has the simple pole $1/T$ at zero and vanishes at infinity,
+hence $T(P^2+PH)=1+H^2$. At $s=b$ comparison of the two positive
+exponents gives $(b+1,b+c+1)=(2b,2c)$, and at $s=c$ it gives
+$(c+1,b+c+1)=(2b,2c)$ using $P=1+T^b$. These are precisely the
+two listed trinomials, and their identities also prove sufficiency.
+
+To test a support, let $e_0,e_1,e_2$ be its three middle exponents in
+ascending or descending order, and $p,q$ the outer exponents. At the
+normalized spacing $v=2e_0-p-q$ the differences
+$(e_1-e_0,e_2-e_0)$ must be $(v,2v)$ or $(2v,3v)$. The test gives
+no degree-$1229$ irreducible pentanomial. A common dyadic enlargement
+before the normalization changes neither this support test nor the
+cover's genus. Both normalized shapes can give primitive polynomials:
+the supports $(0,4,5,6,7)$ and $(0,2,3,4,5)$ give examples for
+$1+T+T^2$ and $1+T^2+T^3$, respectively.
+
+\begin{sloppypar}
+The exhaustive checker is \path{scripts/check_quadratic_five_term_rational_charts.py}.
+Its field identities and parameter coordinates are in
+\path{data/degree-1229-quadratic-five-term-rational-charts.json.gz}.
+\end{sloppypar}
