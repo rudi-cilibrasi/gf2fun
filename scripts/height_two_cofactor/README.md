@@ -32,6 +32,15 @@ systemd-run --user --unit=gf2-radon-independent --property=WorkingDirectory="$PW
 
 Rerun `solve` on the same directory after interruption. An exclusive lock protects the pipeline. Every 1,024 moments the writer flushes both streams before atomically replacing the vector checkpoint. A restart discards any uncommitted tails. The inverse-Horner pass has its own checkpoint. For a bounded GPU calibration, use `RADON_STOP_AT=1024 "$runner" moments "$work"` in a fresh workspace, followed by `status`. The latter checks the first 1,024 full-cofactor moments and, once available, the first 1,024 quartic moments against separate production digests.
 
+## Sharing the scalar logarithms
+
+After verification writes `cofactor/C-logs`, this CPU command produces a 24,198,260-byte archive. The encoder reconstructs all 524,800 entries and compares them with its input before writing the archive. The order and descent verifiers accept the resulting file through `--cofactor`.
+
+```sh
+python scripts/check_1229_height_two_translation_compression.py --modulus C --dense-width 120 \
+    --encode "$work/cofactor/C-logs" --output "$work/cofactor/degree-1229-height-two-cofactor.h2log"
+```
+
 ## Certificates
 
 From the repository root, the quartic's cofactor exponent and all four known prime-index tests can be checked with NTL, python-flint, NumPy and SymPy on a CPU. This command uses the compact tracked receipt and the original field parameters.
