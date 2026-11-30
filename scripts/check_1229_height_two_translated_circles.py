@@ -42,7 +42,7 @@ def scalar_table():
     return scalars, mul, squares, inverse, artin_schreier
 
 
-def model():
+def model(u=U, v=V):
     scalars, mul, squares, inv, artin = scalar_table()
     trace, norm = np.indices((Q,Q), dtype=np.int32)
     valid = (trace == 0) | (artin[mul[norm, inv[squares[trace]]]] < 0)
@@ -53,9 +53,9 @@ def model():
     index[labels] = np.arange(size)
     trace, norm = labels//Q, labels%Q
     tr_h = squares[trace] ^ trace
-    nm_h = squares[norm] ^ mul[norm, trace] ^ norm ^ mul[V, tr_h] ^ squares[V]
-    parent_tr = mul[mul[U, tr_h], inv[nm_h]]
-    parent_nm = mul[squares[U], inv[nm_h]]
+    nm_h = squares[norm] ^ mul[norm, trace] ^ norm ^ mul[v, tr_h] ^ squares[v]
+    parent_tr = mul[mul[u, tr_h], inv[nm_h]]
+    parent_nm = mul[squares[u], inv[nm_h]]
     parent = np.r_[np.where(nm_h == 0, size, index[Q*parent_tr+parent_nm]), index[0]]
     require(min(parent) >= 0, "image outside the scalar orbits")
     children = np.full((size+1,2), -1, dtype=np.int32)
@@ -80,14 +80,14 @@ def model():
                 np.where(nonreal, conjugate_pair, index[squares[second]]))
 
     source, compact = [], []
-    den = squares[scalars] ^ scalars ^ V
+    den = squares[scalars] ^ scalars ^ v
     for b in range(Q):
         d = scalars[scalars != squares[b]]
         if b == 0:
-            first, second = quadratic(1 ^ mul[U, inv[d]], V+0*d)
+            first, second = quadratic(1 ^ mul[u, inv[d]], v+0*d)
             third = np.full(len(d),size)
         else:
-            numer = mul[scalars ^ b, U] ^ mul[mul[scalars, den], b]
+            numer = mul[scalars ^ b, u] ^ mul[mul[scalars, den], b]
             ok = den != 0
             real = np.full(Q,-1,dtype=np.int32)
             real[mul[numer[ok],inv[den[ok]]]] = scalars[ok]
@@ -96,7 +96,7 @@ def model():
             d = d[real[d] >= 0]
             t = real[d]
             m = 1 ^ mul[d,inv[b]] ^ t
-            n = V ^ mul[d ^ U,inv[b]] ^ mul[t,m]
+            n = v ^ mul[d ^ u,inv[b]] ^ mul[t,m]
             first, second = quadratic(m,n)
             third = index[squares[t]]
         require(min(np.min(a) for a in (first,second,third)) >= 0, "invalid compact root")
@@ -104,7 +104,9 @@ def model():
         compact.append(np.stack((first,second,third), axis=1))
     source = np.concatenate(source).astype(np.int32)
     compact = np.concatenate(compact).astype(np.int32)
-    require(len(source) == 698021, "wrong split-circle count")
+    expected = {(6,246):698021, (6,285):698704}.get((u,v))
+    if expected is not None:
+        require(len(source) == expected, "wrong split-circle count")
     return labels, index, children, pull, source, compact
 
 

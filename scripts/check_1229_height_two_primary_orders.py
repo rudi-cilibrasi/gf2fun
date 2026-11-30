@@ -5,7 +5,8 @@ and cross-checks the first bit against the independently solved 36,871 logs.
 --backend PATH regenerates each norm and all four powers, using the executable
 built from check_1229_height_two_norm_pairs.cpp with NTL, GMP and OpenMP.
 
-With --cofactor logs-C.npz (or its containing directory), NumPy is required.
+--cofactor accepts the solver's logs-C.npz, its containing directory, or the
+normalized .h2log archive. The compact archive uses the translated-circle decoder.
 The backend also verifies every projected exponent by field powering before
 the script reports exact orders. --export FILE writes the per-label census as
 CSV, compressed when the name ends in .gz. Without cofactor data the export
@@ -35,8 +36,12 @@ def known_indices():
 
 
 def cofactor_exponents(path):
-    import numpy as np
+    if path.suffix == '.h2log':
+        from check_1229_height_two_translation_compression import decode_archive
 
+        return decode_archive(path)
+
+    import numpy as np
     if path.is_dir():
         path = path/'logs-C.npz'
     with np.load(path,allow_pickle=False) as checkpoint:

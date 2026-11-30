@@ -32,13 +32,31 @@ def require(claim, message):
         raise ArithmeticError(message)
 
 
-def check(backend, show_minima=False):
+def check_pullbacks(backend, inputs):
+    run = subprocess.run([backend.resolve(), "--pullbacks"], input=" ".join(map(str, inputs[:3])),
+                         text=True, stdout=subprocess.PIPE, check=True)
+    records = [tuple(map(int, line.split())) for line in run.stdout.splitlines()]
+    require([i for i, _ in records] == list(range(436)), "missing pullback index")
+    masks = [mask for _, mask in records]
+    require(masks[0] == sum(1 << i for i in (0, 2, 6, 15, N)) and len(set(masks)) == 436,
+            "incorrect sparse root or repeated minimal polynomial")
+    weights = [mask.bit_count() for mask in masks[1:]]
+    digest = hashlib.sha256(b"".join(mask.to_bytes(154, "little") for mask in masks)).hexdigest()
+    require((min(weights), max(weights)) == (571, 661) and
+            digest == "f3f7f80640e86b80af3d6de4af59cb40b149e5d80a3a3bc54252c7c4b419974e",
+            "wrong pullback weight census")
+    print("Only phase zero gives a pentanomial. The 435 later polynomials have 571 to 661 terms.")
+
+
+def check(backend, show_minima=False, pullbacks=False):
     models = json.loads((DATA / "degree-1229-frobenius-models.json").read_text())
     model, = [entry for entry in models if entry["q"] == 1024]
     bridge = json.loads((DATA / "degree-1229-height-two-gauss-bridge.json").read_text())
     norms = {entry["name"]: int(entry["power_basis_hex"], 16) for entry in bridge["elements"]}
     inputs = (int(model["modulus_hex"], 16), int(model["sparse_root_hex"]["seroussi"], 16),
               norms["W0"], norms["quartic"])
+    if pullbacks:
+        return check_pullbacks(backend, inputs)
     field, root, anchor, quartic = map(polynomial, inputs)
     complement = root.pow_mod(10 << 643, field) * quartic.xgcd(field)[1] % field
     elements = {"r": root, "W0": anchor, "V": quartic, "Y": complement}
@@ -100,5 +118,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("backend", type=Path)
     parser.add_argument("--show-minima", action="store_true")
+    parser.add_argument("--pullbacks", action="store_true", help="verify the 436 Seroussi pullback phases")
     args = parser.parse_args()
-    check(args.backend, args.show_minima)
+    check(args.backend, args.show_minima, args.pullbacks)

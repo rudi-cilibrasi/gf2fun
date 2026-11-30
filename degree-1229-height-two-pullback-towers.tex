@@ -8,7 +8,8 @@ For a monic polynomial $P$ of degree $d$ and nonzero constant term,
 let $P^*$ be the monic normalization of $h^d P(u/h)$.
 Starting with $P_0=P$, write $P_{j+1}=P_j^*$ as long as the primes
 remain irreducible and double in degree. The last column bounds the
-number of successful steps for seeds of degree at least two.
+number of successful steps for seeds of degree at least two. All four
+finite bounds are sharp, even with any prescribed nonzero seed norm.
 Explicit seeds attain the bound for $(6,246)$ and succeed at every
 step for $(6,285)$.
 \[
@@ -35,7 +36,8 @@ In $(6,285)$ there are degree-$1264$ irreducible seeds with values
 $r$ and $g$ at $x$, where $g\in H$ is the certified primitive
 generator. All their pullbacks are irreducible. At every index
 divisible by $1229$, their norms are respectively $r^{10}$ and
-$g^{10}$. The latter has full order. The order of $r$ is open.
+$g^{10}$. At least $1216$ of the $1229$ norm phases from the
+generator seed have full order. The order of $r$ is open.
 \end{theorem}
 
 \paragraph{Trace test.}
@@ -83,6 +85,23 @@ Testing the remaining coefficients for irreducibility gives the
 four seeds. Their full polynomial masks specify the construction
 independently of the search order.
 
+The least degree of an infinite irreducible seed in $(6,285)$ is four.
+One is $T^4+[531]T^3+[858]T^2+[261]T+[582]$, with coefficients in
+the archived binary basis. A bitset sieve tests all
+$1024+1024^2+1024^3=1{,}074{,}791{,}424$ smaller monic polynomials,
+evaluating (1) simultaneously over the choices of the constant term.
+None passes all $33$ tests. A linear seed at a visited pole can also
+be excluded directly: except for the zero seed root, it has a rational
+preimage at the previous point of the orbit. A second small
+irreducible seed has coefficient masks
+$(431,871,637,951,449,205,691,230,969,377,520,1)$,
+in increasing powers of $T$. For each of these seeds the verifier
+tests irreducibility directly through five pullbacks and verifies
+the four known prime-index tests on all $1229$ norm phases.
+The full orders in these two explicit small-seed towers are open.
+See \nolinkurl{scripts/check_1229_small_pullback_seeds.py}
+and its NTL backend.
+
 \paragraph{Norms and orders.}
 With $d_i=2^i d$ and $S_i=\sum_{j=0}^{i-1}(2q)^j$, evaluation
 of the pullback at $x^q$ and removal of constant norms gives
@@ -91,11 +110,26 @@ of the pullback at $x^q$ and removal of constant norms gives
 \]
 Both $q$ and $2q=2^{11}$ have order $1229$ modulo $G$, and
 $2q-1$ is coprime to $G$. Thus $w(P_{i+1229})=w(P_i)$ in every
-infinite sequence. For the primitive seed norm $g^{10}$ at most
-one level per prime divisor of $G$ can be imprimitive in one period:
-if the correction vanishes modulo that prime, the seed passes, and
-otherwise the $1229$ geometric sums are distinct modulo the prime.
-In particular at least $1212$ of the $1229$ levels are primitive.
+infinite sequence.
+
+More precisely, write $U=w(T)$ and $W=w(P_0)$. Since $w(h)^q=U^{-1}$,
+the aligned norms equal $WU^{-dS_i}$. For any distinct phases $i,j$
+the difference $S_i-S_j$ is a unit modulo $G$: at every prime divisor,
+$2q$ has order $1229$. Consequently any two norms generate exactly
+$\langle W,U^d\rangle$, including before Frobenius alignment.
+Let $D$ be the order of this subgroup. At a prime $p\mid D$, write
+the exponents of $W,U^d$ to a generator of the subgroup. At least one
+exponent is nonzero modulo $p$. If the second is zero, every level
+passes the $p$-index test within the subgroup. Otherwise at most one
+of the $1229$ distinct sums $S_i$ can cause failure there. For each
+of the four infinite seeds above, field powering verifies every
+phase at the four known primes of $G$. At most thirteen untested
+primes remain, so in each sequence at least $1216$ phases have order
+exactly $D$. For the generator seed $D=G$. For the Seroussi seed
+$D=\operatorname{lcm}(\operatorname{ord}(r),\operatorname{ord}(U))$,
+as both ten and $1264$ are coprime to $G$.
+Thus a period of the explicit infinite Seroussi sequence either has
+no primitive norms or has at least $1216$, according as $D<G$ or $D=G$.
 
 In $(6,246)$ the known primitive anchor is $W_0=w(T)^2$ and
 $w(h)^{2q}=W_0^{-1}$. The $436$ aligned norms in the first sequence
@@ -107,6 +141,14 @@ Direct field checks show that all $436$ pass all four known
 prime-index tests. At most thirteen distinct primes divide the
 remaining cofactor, giving the lower bound $423$ by exclusion of
 at most one level per prime.
+
+Taking the unique tenth root in $H$ of each aligned norm gives the
+$436$ elements $r W_0^{-64S_i}$ with the same respective orders.
+Only phase zero has a binary pentanomial as its minimal polynomial.
+The other $435$ minimal polynomials are distinct and have between
+$571$ and $661$ terms, inclusive. The \texttt{--pullbacks} mode of
+\nolinkurl{scripts/check_1229_height_two_signed_weights.py} checks
+every minimal polynomial by substitution.
 
 \paragraph{Arbitrary target norms.}
 For every $d\ge255$ and every $a\in H^\times$, an irreducible
@@ -139,6 +181,18 @@ $q^{d/2}>(m+3)G2^s$. For the two rows this holds already at
 $d=255,335$, respectively, and increases with $d$.
 See \href{https://arxiv.org/pdf/1204.0708\#page=9}{Keating and Rudnick,
 equations (3.27)--(3.33)} for the character bound.
+
+The same argument gives the exact possible heights in all five models.
+For every $d\ge335$ and any prescribed seed norm, each finite row
+realizes every height from zero through its displayed bound. The
+infinite row realizes exactly the heights $0,\ldots,32$ and infinity,
+with every one available already for $d\ge255$. Indeed the first
+$s$ tests are independent, where $s$ is the initial orbit length
+plus ten cycle lengths in a finite row and $s=33$ in the infinite row.
+For height $j<s$, prescribe $j$ ones followed by a zero. Prescribing
+all $s$ ones gives the displayed bound or infinity. In the combined
+quotient for a fixed norm, the fractions of trace patterns giving
+these heights are respectively $2^{-j-1}$ and $2^{-s}$.
 
 One may also prescribe up to thirty multiplicative shifts
 $a_1,\ldots,a_{30}\in H^\times$. There is a common multiplier $z$

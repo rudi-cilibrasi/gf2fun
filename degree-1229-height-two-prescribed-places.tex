@@ -1,0 +1,91 @@
+\section{Prescribed linear sources at the two Seroussi dyadic places}
+\label{sec:1229-height-two-prescribed-places}
+
+Let $B=\mathbb F_q$, $q=1024$, and $k=\mathbb F_{q^2}$.
+Consider either parent in the full Seroussi fraction of
+Section~\ref{sec:1229-height-two-dyadic-root}. Its degree over $B$ is
+$2r=1024$ or $256$. No degree-halving $B$-subline through a point
+of $\mathbb P^1(k)$ has a compact numerator divisible by the prescribed
+quadratic over $K=\mathbb F_{q^r}$. Thus the source polynomial of any
+first-level subline dividing out that quadratic has no factor $X+t$
+with $t\in k$. The $q$-Frobenius permutes $\mathbb P^1(k)$ and acts
+transitively on the $r$ quadratic factors of the parent over $K$, so
+checking one factor treats them all.
+
+Take a parent root $\alpha\in L=\mathbb F_{q^{2r}}$. Put
+$\beta=[6]/(\alpha^2+\alpha+[246])$, let $\gamma^q=\alpha$, and write
+$\bar z=z^{q^r}$ for quadratic conjugation over $K$. A nonsingular
+projectivity $M$ over $K$ has source $M^{-1}(\mathbb P^1(B))$.
+Its compact numerator vanishes at $\alpha$ exactly when
+$M(\beta)=M(\gamma)^q$. If $t\in k$ belongs to the source, a
+postcomposition in $\mathrm{PGL}_2(B)$ sends $M(t)$ to infinity, so
+we may take $M(T)=V+U/(T+t)$ with $U\ne0$. For $t=\infty$ use
+$M(T)=V+UT$ instead. Set
+\[
+ (w,v)=\big((\beta+t)^{-1},(\gamma+t)^{-q}\big)
+ \quad\text{or}\quad (w,v)=(\beta,\alpha)\quad(t=\infty).
+\]
+The two quadratic traces of $\beta,\gamma$ are nonzero for all three
+parents below. Thus $w+\bar w$ and $v+\bar v$ are nonzero. Taking the
+quadratic trace of $V^q+V=Uw+U^qv$ gives
+\[
+ \kappa=\frac{w+\bar w}{v+\bar v},\qquad U^{q-1}=\kappa.
+\]
+The multiplicative condition is $N_{K/B}(\kappa)=1$. For
+$s=(q^r-1)/(q-1)$ one has $\gcd(q-1,s)=\gcd(q-1,r)=1$.
+Choose $U=\kappa^{(q-1)^{-1}\bmod s}$. Its other choices are precisely
+the nonzero $B$-multiples of $U$, so the vanishing of
+$\operatorname{Tr}_{K/B}(Uw+U^qv)$ is the same for every choice.
+This vanishing is equivalent to the existence of $V\in K$.
+A resulting projectivity gives a divisible compact numerator of degree
+at most three, with residual degree at most one. It is nonzero since
+the rational function $[6]/(T^2+T+[246])$ has degree two, whereas a
+projectivity has degree one. The test divides the compact numerator at
+every positive pole.
+
+For the finite sweep put
+\[
+ D_z(T)=\frac{(T+z)(T+\bar z)}{z+\bar z},\qquad
+ F_z(T)=\prod_{j=0}^{r/2-1}D_z^{(q^{2j})}(T)\in k[T],
+\]
+where the superscript acts on coefficients. Then
+$\kappa=D_\gamma(t)^q/D_\beta(t)$.
+Since $t\in k$, the multiplicative condition is
+$N_{k/B}(F_\gamma(t)/F_\beta(t))=1$. Both polynomials have degree $r$.
+The checker evaluates them at all $q^2$ points, including zero, and
+tests the discrete-log difference modulo $q-1$ in the constant field.
+For each norm survivor it then constructs $w,v,\kappa$ in the parent
+field, exponentiates $\kappa$ to obtain $U$, checks $U^q=U\kappa$, and
+computes the additive trace directly.
+\[
+\begin{array}{c|r|r}
+ \deg_B P & \text{finite norm survivors} & \text{finite trace-zero poles}\\\hline
+  4 & 2049 & 1025\\
+256 & 1095 & 0\\
+1024& 1038 & 0
+\end{array}
+\]
+The degree-four control is the Seroussi quartic $P_{643}$ from
+Section~\ref{sec:1229-height-two-sparse-pencils}. Its accepted points
+are exactly the $1025$ finite points of the published circle, up to
+the choice of conjugate factor. The checker solves for $V$ and divides
+the compact numerator by $(T+\alpha)(T+\bar\alpha)$ at all $1025$
+points. The point at infinity is tested separately for each parent.
+
+Compile \path{scripts/check_1229_height_two_prescribed_places.cpp} with
+C++17 and NTL and pass its binary to
+\path{scripts/check_1229_height_two_prescribed_places.py}. The driver
+reconstructs both dyadic parents from the sparse root and the control
+quartic from its prescribed conjugate. For these $r\mid q$, the least
+nonnegative inverse of $q-1\bmod s$ is
+\[
+ e=(q/r)\sum_{j=0}^{r-2}(j+1)q^j .
+\]
+The checker compares this integer with the Euclidean modular inverse.
+For $P_\ell=\prod_{j<\ell}\kappa^{q^j}$ and
+$R_\ell=\prod_{j<\ell}\kappa^{(j+1)q^j}$, successive doublings use
+$P_{2\ell}=P_\ell P_\ell^{q^\ell}$ and
+$R_{2\ell}=R_\ell(R_\ell P_\ell^\ell)^{q^\ell}$.
+Then $\kappa^e=R_r^{q/r}/\kappa$ since $\kappa^{q^r}=\kappa$.
+The optional \texttt{--binary-power} additionally recomputes every
+tested $\kappa^e$ by ordinary exponentiation.

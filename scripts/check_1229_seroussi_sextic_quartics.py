@@ -4,6 +4,7 @@ Python requires NumPy and python-flint. The optional NTL backend checks the
 original ten-conjugate field norms, powers, and all four known primary orders.
 Compile it with c++ -O3 scripts/check_1229_height_two_norm_bank.cpp -lntl.
 Supply --cofactor with the checked 524800-scalar vector to recover logs modulo C.
+--saved-cofactor verifies a packed 564-exponent receipt directly by field powering.
 """
 import argparse
 import gzip
@@ -81,7 +82,19 @@ def circle(field, real, a, b, c):
     return points
 
 
-def run(backend=None, cofactor=None):
+def packed_cofactor(path):
+    with gzip.open(path,"rb") as stream:
+        header=stream.read(8)
+        require(header==struct.pack("<4sI",b"SS24",564),"incorrect cofactor receipt header")
+        values = [int.from_bytes(stream.read(118),"little") for _ in range(564)]
+        require(stream.tell()==8+564*118 and not stream.read(1) and max(values)<COFACTOR,
+                "truncated or noncanonical cofactor receipt")
+    return values
+
+
+def run(backend=None, cofactor=None, saved=None):
+    if saved and not backend:
+        raise ValueError("provide --backend to verify a saved C exponent by field powering")
     with gzip.open(BANK,"rt") as stream:
         bank = json.load(stream)
     archive = json.loads(RECEIPT.read_text())
@@ -101,6 +114,10 @@ def run(backend=None, cofactor=None):
     require(len(logs)==len(small)==Q*(Q+1)//2 and int(small[0])==logs[0]==1,"wrong base vector")
     u, h = embed[6],T*T+T+embed[246]
     rows = []
+    if saved:
+        masks = sorted(int(r[1],16) for blocks in bank.values() for _,records in blocks for r in records)
+        saved_exponents = dict(zip(masks,packed_cofactor(saved),strict=True))
+        modulus = COFACTOR
     seen = set()
     output = {}
     for name, blocks in bank.items():
@@ -133,13 +150,19 @@ def run(backend=None, cofactor=None):
                     return value*pow(Q,-1,order)%order
 
                 require(logarithm(small,36871)==small_log,"wrong calibration logarithm")
-                e = logarithm(logs,modulus)
+                if saved and not cofactor:
+                    e = saved_exponents[Bmask]
+                else:
+                    e = logarithm(logs,modulus)
+                if saved:
+                    require(e==saved_exponents[Bmask],"cofactor receipt differs from circle reconstruction")
                 output[name][mask] = str(e)
                 rows.append((Bmask,int(coordinate,16),e))
         require(len(output[name])=={"sextic":365,"cubic":199}[name],"wrong quartic count")
         print(f"{name}: {len(blocks)} primary pencils, {len(output[name])} distinct verified places, "
               f"{sum(gcd(int(v),modulus)==1 for v in output[name].values())} unit exponents.",flush=True)
-    require(len(rows)==len(seen)==564,"incomplete quartic bank")
+    require(len(rows)==len(seen)==len({coord for _,coord,_ in rows})==564,
+            "incomplete bank or repeated norm coordinate")
     if backend:
         model, = [r for r in cert["models"] if (r["u"],r["v"])==(6,246)]
         binary = int(json.loads((DATA/"degree-1229-q1024-certificate.json").read_text())["modulus_hex"],16)
@@ -156,8 +179,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend",type=Path)
     parser.add_argument("--cofactor",type=Path)
+    parser.add_argument("--saved-cofactor",type=Path)
     parser.add_argument("--output",type=Path)
     args = parser.parse_args()
-    result = run(args.backend,args.cofactor)
+    result = run(args.backend,args.cofactor,args.saved_cofactor)
     if args.output:
         args.output.write_text(json.dumps(result,indent=2)+"\n")

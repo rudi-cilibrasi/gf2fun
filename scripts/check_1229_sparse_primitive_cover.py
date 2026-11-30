@@ -34,6 +34,10 @@ FIRST_PRIME_WITNESSES = (
     (1, 5, 882), (1, 6, 1088), (1, 7, 714), (1, 10, 953), (1, 12, 1022),
     (1, 13, 1026), (1, 14, 573), (1, 15, 130), (1, 15, 298), (1, 18, 659),
 )
+CRT_DIGITS = (
+    (0, 1, 3, 5, 7, 13, 15, 19, 21, 25, 31, 35, 37, 67, 93, 95),
+    (0, 1, 3, 5, 7, 9, 11, 15, 19, 21, 23, 25, 29, 33, 41, 45),
+)
 
 
 def sequential_product(u, count):
@@ -136,6 +140,11 @@ def check_projections(exceptions):
     repair_exponent = sum(digit * (GROUP//prime) * pow(GROUP//prime, -1, prime)
                           for digit, prime in ((3, p), (1, q)))
     assert [repair_exponent % mod for mod in (*PRIMES, COFACTOR)] == [3, 1, 0, 0, 0]
+    for prime, digits in zip((p, q), CRT_DIGITS):
+        rotations = {sign * pow(2, j, prime) % prime for j in range(N) for sign in (1, -1)}
+        assert len(rotations) == 2*N and len(digits) == 16
+        tags = {min(digit * rotation % prime for rotation in rotations) for digit in digits}
+        assert len(tags) == 16
     orbits = {signed_orbit(support_field(taps), GROUP//p) for taps in FIRST_PRIME_WITNESSES}
     assert 3 not in orbits and 1 + 2*N*len(orbits) == p
 
@@ -163,6 +172,7 @@ def check(direct):
     print(f'{good:,} simultaneous good indices per block of {BLOCK:,} for {total:,} roots.')
     print(f'{surviving:,} roots pass all four known tests. The 11 exceptional pairs admit CRT digits (3, 1).')
     print(f'The minimum primitive-translate cover is two. The universal sparse-pair LCM bound is {bound:,}.')
+    print('Verified the sixteen explicit multipliers that cover every signed sparse class.')
 
 
 if __name__ == '__main__':

@@ -64,6 +64,23 @@ a sixteenth. Every scalar $z$ therefore has an $r\in S$ for which
 $(rz)^{G/p}=1$. A single translate cannot cover $S$.
 \end{proof}
 
+An explicit family of sixteen scalars also covers $S$, with all roots
+of each pentanomial in one translate. For $i=0,\ldots,15$ take
+$g^{K3^i+a_iE_p+b_iE_q}$ using the rows
+\[
+\begin{array}{c|rrrrrrrrrrrrrrrr}
+a_i&0&1&3&5&7&13&15&19&21&25&31&35&37&67&93&95\\
+b_i&0&1&3&5&7&9&11&15&19&21&23&25&29&33&41&45
+\end{array}
+\]
+Each row meets sixteen distinct orbits under its signed Frobenius group
+$D_p$ or $D_q$, counting $\{0\}$. For any signed class of sparse roots,
+at most one index thus permits cancellation at $p$, and at most one
+permits cancellation at $q$. The two larger known primes pass throughout.
+The modular product above excludes at most thirteen further indices at
+the primes of $C$. At least one of these sixteen specified multipliers
+makes every root in the signed class primitive.
+
 These dilations preserve five-term support in the polynomial
 $z^n f(X/z)$ over $\mathbb F_{2^n}$. The theorem leaves the orders of the
 original binary roots at the primes dividing $C$ unresolved.

@@ -1,0 +1,51 @@
+\subsection{A compact archive for the normalized scalar logarithms}
+\label{sec:1229-height-two-log-compression}
+
+In the $(6,246)$ model, a normalized table of $524{,}800$ scalar
+logarithms can be reconstructed from $205{,}070$ residues, using field
+arithmetic in the constants and integer arithmetic modulo any
+$m>1$ dividing $2^{1229}-1$. The normalization is $w_0=1$.
+Sections~\ref{sec:linear-pullback}
+and~\ref{sec:1229-height-two-translated-circles} establish the leaf
+and circle relations. The archive uses their signed graph and avoids
+the $8{,}447$-dimensional linear solve.
+
+In the trace--norm ordering, retain $131{,}103$ individual leaf values,
+the $65{,}520$ sums of two sibling leaves, and the first leaf value for
+one vertex in each of $8{,}447$ free components. The remaining individual
+leaf is the unique class $a$ at the poles. The relation at infinity
+gives $w_a=-1/(2q)$, with $q=1024$.
+For each sibling pair first put its entire stored sum at the second leaf.
+In an incoming tree compute $w_p=1+q(w_s+w_t)$ from the two children,
+including multiplicity. The seven cycles are solved by division by
+$1-q^k$ for the cycle length $k$; each divisor is a unit modulo $m$.
+This gives the correct values at every nonleaf because every change to
+the chosen pairs adds $z_i,-z_i$ at siblings of the same parent.
+
+To recover these changes, add the two circle equations related by
+translation by one. The changes on the two source circles cancel.
+After division by $2q$ the desired changes obey equations with one
+coefficient $\pm1$ or $\pm2$, or two coefficients $\pm1$.
+Compute the right hand sides by summing the provisional values on the
+corresponding source lines and compact factors. A spanning tree writes
+each $z_i$ as $\pm z_0$ plus a known constant. A one-variable equation
+or an inconsistent sign cycle determines $z_0$ using division by at
+most two. The free components use their stored first leaf values.
+Exactly $57{,}073$ translated pairs of circle equations suffice.
+All divisions are by units, including for the composite modulus $C$.
+
+The compact file consists of canonical unsigned little-endian residues
+of width $\lceil\log_{256}m\rceil$, without a header. For $C$ it takes
+$24{,}198{,}260$ bytes, compared with $62{,}976{,}000$ bytes for the
+solver's 120-byte dense records. The archived $36{,}871$ component
+compressed to $410{,}140$ bytes and reconstructed to the original
+$1{,}049{,}600$ bytes. Its compact SHA-256 is
+\texttt{31f6a5295760a523c57aa91a4758b166}\allowbreak\texttt{0371a975c32681c8deb731fffe433224}.
+\begin{sloppypar}
+\path{scripts/check_1229_height_two_translation_compression.py}
+performs this byte-for-byte replay by default. Its
+\texttt{--encode} and \texttt{--decode} modes accept a supplied file;
+use \texttt{--modulus C --dense-width 120} for the cofactor solver's
+raw export. The Python function \texttt{decode\_archive(path, modulus)}
+returns the full list in the published trace--norm order.
+\end{sloppypar}

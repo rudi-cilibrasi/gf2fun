@@ -12,6 +12,7 @@ from flint import fmpz_mod_poly_ctx, fq_default_ctx, fq_default_poly_ctx
 
 from check_1229_height_two import CERTIFICATE, Q, binary_polynomial, bits, quadratic_constants, scalar
 from check_1229_height_two_translated_circles import model as scalar_labels
+from check_1229_height_two_primary_orders import cofactor_exponents
 from check_1229_height_two_sparse_pencils import pencil_through
 from period_coordinate import mask_of
 from check_1229_three_prime_logarithms import require
@@ -106,19 +107,11 @@ def check_rows(rows, profiles=False, cofactor=None, export=None, census=None, jo
     hlabels = [label(a) for a,j in hroots for _ in range(j)]
     modulus = COFACTOR if cofactor is not None else PRIME
     if cofactor is not None:
-        with np.load(cofactor) as checkpoint:
-            digits = checkpoint["value"]
-            require(str(checkpoint["kind"]) == "checked" and int(checkpoint["j"]) == len(logs)
-                    and digits.dtype.kind == "u" and digits.shape == (len(logs)+1,43)
-                    and int(digits.max()) < (1<<22) and not digits[-1].any(),
-                    "invalid cofactor solution checkpoint")
-        def get_log(i):
-            value = sum(int(v) << (22*k) for k,v in enumerate(digits[i]))
-            require(value < COFACTOR,"noncanonical projected logarithm")
-            return value
-    else:
-        def get_log(i):
-            return int(logs[i])
+        logs = cofactor_exponents(cofactor)
+
+    def get_log(i):
+        return int(logs[i])
+
     require(get_log(0) == 1,"height-two solution has the wrong anchor")
     receipt = json.loads((DATA/"degree-1229-height-two-gauss-bridge.json").read_text())
     old = {r["name"]: r for r in receipt["elements"]}

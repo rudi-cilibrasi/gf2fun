@@ -191,8 +191,9 @@ def check():
               flush=True)
     failures = check_orders()
     require(all(not bad for bad in failures.values()), "unexpected primary failure")
-    for d, support, constraints in ((255,33,33), (335,48,435)):
-        degree_modulus = 1229+2*support
+    for tail, period, _, bound in ORBIT_DATA.values():
+        d, constraints = (255, tail+period) if bound is None else (335, bound)
+        degree_modulus = 1229+2*(tail+period)
         require((1 << (5*d)) > (GROUP << constraints)*(degree_modulus+3),
                 "character-sum bound does not give a prime")
     require(30*1229 < min(PRIMES) and COFACTOR.bit_length()==943, "incorrect simultaneous-shift bound")
