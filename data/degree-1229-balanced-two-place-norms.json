@@ -1,0 +1,373 @@
+{
+  "taps": [
+    163,
+    533,
+    1066
+  ],
+  "normal": "0xa3f1a0a38220fc888d95f52eb8a3a45a1d1484f7153ad03e7265413a8e75b424d78f754ee3630e6d7668b3d20c7972923b4735cc11b97c161739891b2215fce50fa61c27847394a40c2089650c61e1598dd57de4d220403416abb966ecd0c13787a452b39326e006945e7374cac453412327c2b32b77f4c5e0caa684eea7848719559b62faebddf34c00cacc8af7b98eaa9ad59fb35a9b2a02",
+  "root_hex": "0x1c74a85f83f1ba8e4a2f93ac49cd1a0e3f795878cdf0795362420f1efbcbcbea5add2f67e0f7704a42052fd6d06c9c55cf2cdf43ff4f6d3eecc42d59fcf5badda7b8f4a4a61ae382e8852e34ba9452234d494af92e1172db6bd87fa6091c59d8760da1ebecae4f3d99bf9058480bfc062cd0c4ba606052add1f69a779e0ef47e70386e1a12fa93fb120e9b2ca56b01dc77aa3cc5b980f257873b",
+  "rows": [
+    {
+      "j": 224,
+      "k": 0,
+      "small": [
+        [
+          2,
+          1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          31,
+          1
+        ]
+      ],
+      "places": [
+        [
+          "0x150fceb42702e2f641a2acb7311ffbf97b34fd0225a34997f",
+          1
+        ],
+        [
+          "0x135c0e5f9e1374a2512e920b1b515a53caee1bb5cae3753e7cb470b2187bad29a4a111315902763042ff9724be5c404e3b0dbf0da10d59368e13a995b5e0c6e038fd64a5eee336924a0e61ed311e3e689f497eaef1c307369212362d573d1ab12ff72ef8c6a6dd9f4aca22b6566ed2977785939100dd192a5090bfaab4b5f9ba5",
+          1
+        ]
+      ],
+      "degrees": [
+        192,
+        1024
+      ],
+      "odd_power": 25,
+      "full_prime_log": "0x1a1d20610dcc25e47ca992f97e2f4c3eccdbc61da8b75ccda63fe09673e2624d15cb467c0c4022b9a09adb2aa37d81c44cc03b6c3591bf381e03ac4cc91645b84e10a5512eed03d59bf07d83f0248aeb057189c98fbe4f29bab5f2811f056a6bf1077ff605cbc9596f420ead5b227b5785264d55f8c6ff92441180d01853e670e5bf294d630b84a974e265260d21f4b40a0ac94d840ff10a769b"
+    },
+    {
+      "j": 52,
+      "k": 7,
+      "small": [
+        [
+          3,
+          2
+        ],
+        [
+          47,
+          1
+        ],
+        [
+          59,
+          1
+        ]
+      ],
+      "places": [
+        [
+          "0x1a2323a26ac7d68fcb99c7e44525e176641e8b4dd1fe83c4ab6135fcb9b6daa17",
+          1
+        ],
+        [
+          "0x11032d5721b4a9f1e8f204c10689e8ac82301e2f5470744eda1346e6dabbde3049bf60ba70fbaa3055bbf2c93834e3e6e727a6e60e28f0347136f3f3b5a081e9559e0477651581fe2bad58e1998544db58e6f7b15555fdad091c8eefdfceb35835a2e5f117d5f7330a905dc02c94b26c3748ba526e4fa7641",
+          1
+        ]
+      ],
+      "degrees": [
+        256,
+        960
+      ],
+      "odd_power": -27,
+      "full_prime_log": "0x1c7df1593df8cd1f784aa84416faaeedc5ae26c0f8746c0101332a783ce1c463757d87f0f9cbc789b3c925a7c10efa31a772120020c296143c7ed0fc3bb7d6699f34fa20c795e548574921e3f5aa01b64bdc0f9911b63db0f62d56ea46fe5b458fc6bf125a58d6575276380a8d35985e5381e409ed19cfe16289b1ef4711c1dc9181e35d33c67298be0b507e990a9a30c4222a60050892ad3cc8"
+    },
+    {
+      "j": 239,
+      "k": 4,
+      "small": [
+        [
+          7,
+          1
+        ],
+        [
+          1807,
+          1
+        ]
+      ],
+      "places": [
+        [
+          "0x145aa1f745ea26655f3b8f5f0bce9a30aaf9c1c6a1ae9050ad4f04e36168ef51d",
+          1
+        ],
+        [
+          "0x18d2f14f92459ea9984899147cf343de98e47ea905d6a3da426d332a16e067466e917cd238a9f7e8f85d195dc3c593ad48d27e6d1e4d70d2ddb742c9e9822ed460f553d694b87c3194c410018dd1fd9b36f1672069366e4fd9602f700f6847c115e01429e17419f70e9b1e6493dca33ba243bfae80688fced",
+          1
+        ]
+      ],
+      "degrees": [
+        256,
+        960
+      ],
+      "odd_power": 33,
+      "full_prime_log": "0x1ac7d7fc63216a2e036bc378e3525ec809b06de7e876e4ee65d3b29658de3eaa2176e2cff204887365c070135befcbb8014b6cb4f12d949d8bdf4b73d4b153cd5a9b4edb5422290e0b5a1e9c70d465fd3562dc2e9482990d08e59ed83c9f315c065817c685b4abb6096edef377f8a4854fdcfb770979838c311d5af29ca09096dc4199dd549dc68265065f3125d9acfa2556b139f5c5416b2f4f"
+    },
+    {
+      "j": 1038,
+      "k": 10,
+      "small": [
+        [
+          41,
+          1
+        ],
+        [
+          55,
+          1
+        ]
+      ],
+      "places": [
+        [
+          "0x12ac79df74268cbf89e8f3b146a820487188ee75afd238d49",
+          1
+        ],
+        [
+          "0x18b14feab83be880549b8d334fa1bcbe56c0a3f29527431e79d8f3c016a96a79658aef4dc75ae8d5c1f2e0b4e98c30f85d1d8b88c4e697a1dbc472517db8d4e6641e5559dd1940bb54aee2e9750e04e365938f4b7ed43d3148f951f35117b8c60202a0051e1dd8f95aed6140b32f33b84c8ff221eedadcbbf25f6f6c2cfffd8bf",
+          1
+        ]
+      ],
+      "degrees": [
+        192,
+        1024
+      ],
+      "odd_power": 39,
+      "full_prime_log": "0x117c63b7a5b333aac8002eaeaa985ee5377bb6b53a5068a5bb3ec19aa561cd24b370510160798815bb3f970afe1ce319730f4d4ba52698ab12e8c64c481e3193cf1dd86ceaafdeb61c0c24afaebb9fb6c991f687c249d9ab6bb62e8d2e6e301b0d78cbe7bd299343ce26280d41de068f75d2f1f907dc0182dabab618339dd055ab8a8eef3ebe0ca408fd0a707b9cfa1b9db92c87c57b4366b025"
+    },
+    {
+      "j": 612,
+      "k": 17,
+      "small": [
+        [
+          31,
+          1
+        ],
+        [
+          37,
+          1
+        ]
+      ],
+      "places": [
+        [
+          "0x1ee42da3879b3d3bbef129f93f5a225d9e22050959549cdaece92ee53b20a878f",
+          1
+        ],
+        [
+          "0x1fa3e055dcf09dd05f5c60372568d6f7a8a6bf434944eabf349c6e810ee32b900304efef68ae02a7475be31b495a3933de9ccd44b80159548bc519991f30c1b496365b3888bb3cd51e854df32582b11948c60bda98736f0f0ea56ca1967c022d8601f5d125db49d849c7aef685d6aeff2c9af7e57c01a9a2d",
+          1
+        ]
+      ],
+      "degrees": [
+        256,
+        960
+      ],
+      "odd_power": -73,
+      "full_prime_log": "0x704a58fe7130adbdfebb44932c4eb4a412f72b12c5f5a85c924dfa4732764beda9d0ca26315a4c9fec81c16be35cce8f2b046df708e25ef13b6b9e897813ca13547b4b0eea1bc103c2bfc5041b84f7195c1c6a83d5ed5166885b74ecabef96c53b065ea89bd0be7e99ee1bc0ab55b1eade59973ab0ad36cb6260bd69c4dabb21ffa4d39e7cf5f8a7d2279473be8aacb195c0dd10b005d4707b3"
+    },
+    {
+      "j": 41,
+      "k": 5,
+      "small": [
+        [
+          3,
+          7
+        ],
+        [
+          19,
+          1
+        ]
+      ],
+      "places": [
+        [
+          "0x1fce8e878dd201ac97ca39c3612ab731d82855c58da88bda9",
+          1
+        ],
+        [
+          "0x1ad335afacf8266b2730eefdee2447a3024e05333458f5f005f52d181330da0e0a9940ca340761900716158305df9dfde1e8ba47fc17677000fdab4f03b65d4ec6855b02908c593328efa4fc72d9d314f9115ed8c4a0c1e04f88c635fee03adeb49967e8f89043ad4a5b3d21a14108c9e6d5e32444a554892747dbdb88c1f913d",
+          1
+        ]
+      ],
+      "degrees": [
+        192,
+        1024
+      ],
+      "odd_power": -109,
+      "full_prime_log": "0xdf8c6d7aa6ab0e299689484cc44608e235c9dc21b59824458cd75e86553fda1236736ce33861ee12e1669cb2a3ec72ffee653d439d343bf4c402c2fcd17e3938a0c4b17599fcb4c742077017d56a370f30172151fe16098abebfb83c4a175968824d16108f5a523afcbc9efb69713f602ce395a6822505e7d20efd0fa30ef5c877a3bcf5b1b181bc2e6bb6af270403d3aced878f61ddb6adb19"
+    },
+    {
+      "j": 110,
+      "k": 0,
+      "small": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          25,
+          1
+        ]
+      ],
+      "places": [
+        [
+          "0x135fd9efdb1a91fd56a7adcd353401759501241fb71ae8761",
+          1
+        ],
+        [
+          "0x1d34c48f87b04af4c9e2d8beac81879416f922606fefd7f133e1d5b0e8307ebe3b290c47f6f616dedc3a25a3a713d2a1d8a671ce6d728a1cca71585a4bb35bcd9e859dbbdb03ed449f76407d453d86b9653183fba0960881d14f4279309fb7378ef2f42fa6c37634a4884e879dadc03ddcb2f147b71e8c0a325d4ac9d3f183721",
+          1
+        ]
+      ],
+      "degrees": [
+        192,
+        1024
+      ],
+      "odd_power": 119,
+      "full_prime_log": "0xec1ac98ac359eba14233a0f6880d80beb8255342971bfff435060dc2b803964fe919dd7950c1b64af979b03aec5c05c3459f64f742e2379ab19bc92eb5aa1dddaef4e7a48ebced3680631854afa5b4c08dc9ed40b1f48ce10e6357df1322838a1f291a41aeaf29a7c4498215c87a48b751972000bc13e692a5a6ae46ff36dae14519223c343a125e10eecaf7c8a5901bb69f85e4f0e4c2048c9"
+    },
+    {
+      "j": 490,
+      "k": 2,
+      "small": [
+        [
+          3,
+          3
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          47,
+          1
+        ]
+      ],
+      "places": [
+        [
+          "0x1ff6c236e1881916fc310f208750c2457c88caceaec26386f42d54fb7a5c8d0db",
+          1
+        ],
+        [
+          "0x18b9118930426ac0d0a771e046013a962f4d19445c1ab7b2e732242a3d8c0509a479b2a8cd5360b2e25c4f2bdb626252d7c70272e5966378a118b00524dfb7a8741819024339bde7ef280e1e38b98e821a32eabcd6434b9ab83a69f694c6f2c32d6dc32083b0472cca73455727d55235530424e4a8446ef8b",
+          1
+        ]
+      ],
+      "degrees": [
+        256,
+        960
+      ],
+      "odd_power": 139,
+      "full_prime_log": "0x13d0a2b2685b83f82a1e13dfec70af4c422a3f790366f2c2a045d12436775821e53ede3e37d8620fb1d9580f350fac1b2c75767b039dcace3cba241a67557fdaea953cda9c158b835eac61e9f43e0f4dcdfe0002ae9326f3bb89cac701972c2dc46a67b56f04d87a9d09abeddae9f82f6f1b10a67b3148fed99bd96347a3ddf718bb1c27da235780388c0090aacb0a7e3bad33ca41144b025160"
+    }
+  ],
+  "finite_losses": [
+    [
+      1057153,
+      "offset",
+      0
+    ],
+    [
+      1067147,
+      "ratio",
+      0
+    ],
+    [
+      1115371,
+      "offset",
+      1
+    ],
+    [
+      1200037,
+      "place1",
+      0
+    ],
+    [
+      1339635,
+      "place2",
+      0
+    ],
+    [
+      1414251,
+      "ratio",
+      1
+    ],
+    [
+      1456969,
+      "place2",
+      1
+    ],
+    [
+      1626067,
+      "product",
+      1
+    ],
+    [
+      1663833,
+      "place1",
+      1
+    ],
+    [
+      1667487,
+      "weighted-ratio",
+      0
+    ],
+    [
+      1721669,
+      "product",
+      0
+    ],
+    [
+      1776353,
+      "ratio",
+      1
+    ],
+    [
+      1864055,
+      "offset",
+      1
+    ],
+    [
+      1879851,
+      "ratio",
+      1
+    ],
+    [
+      1919453,
+      "place1",
+      1
+    ],
+    [
+      2056773,
+      "weighted-ratio",
+      1
+    ]
+  ],
+  "group_products": [
+    "29015220058248502502134022047201227944955881007741550537386875314430527478013505698915105500580337850676073983859358924452890455204728356329798044938272444717299908794438500179414173669072945384127844321176151178780963880364553517015815252220896785470485606186411395001142101070375583",
+    "23970980068849142657765245989678053365573062577394759029904308102590704575622387753063551525303722925393199394701028960432703946766076372531458346781743835803118139527645129270579187702791888338979058398809008491902519307466717715926357812272617144383068769440165927485830705523924052"
+  ],
+  "offset_failures": [
+    1057153,
+    1115371,
+    1864055
+  ],
+  "halves": {
+    "0x1a2323a26ac7d68fcb99c7e44525e176641e8b4dd1fe83c4ab6135fcb9b6daa17": {
+      "line": 103,
+      "sha256": "b8edcb911c1f04f2bf262796e021837f895e3f5bb6a1308d50da0a267ddabc66"
+    },
+    "0x11032d5721b4a9f1e8f204c10689e8ac82301e2f5470744eda1346e6dabbde3049bf60ba70fbaa3055bbf2c93834e3e6e727a6e60e28f0347136f3f3b5a081e9559e0477651581fe2bad58e1998544db58e6f7b15555fdad091c8eefdfceb35835a2e5f117d5f7330a905dc02c94b26c3748ba526e4fa7641": {
+      "line": 27,
+      "sha256": "75e69b0f28a3aaa551a4122a97b062087dd7b08f62a3fdeeae7597dfa0511974"
+    }
+  },
+  "first_half_scalar": "0x11287afd031d2182719a922822c713c3c74fc556c36fb3d2e0075ffda3ab3f31d3407636d83887cfc5e0a26329b7e9b7addedaab3951f89e1ff1c774e57cce7ccbc77fb450cebe1f47e4b6702e2dd1f8535d87e74dd764d6d995cf3174e4942a48b0e4a6300a60f4eb6b01e2bc7f0e2376aa268c090d0cc22a1ce3e8361b996f98c4bf33fe51d6f4c6f8079f4ee1d1545413dd6b2b56d275be46"
+}

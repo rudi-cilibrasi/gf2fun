@@ -1,0 +1,97 @@
+\section{Two prime norms for the balanced root in the calibrated generator field}
+\label{sec:1229-balanced-two-place-norms}
+
+Let $H=\mathbb F_{2^{1229}}$, let $g$ be the certified generator of the
+binary $q=1024$ model and fix the root $r$ with taps $(163,533,1066)$
+specified in the receipt. Write $L$ for the full logarithm to base $g$.
+There are eight equations of the form
+\[
+                  r^{e2^j}=g^a P(g)Q(g)
+\]
+in which $P,Q$ are binary irreducibles, $e$ is a unit modulo
+$G=2^{1229}-1$, and the known multiplier $g^a$ is primitive.
+Four pairs have binary degrees $(192,1024)$ and four have degrees
+$(256,960)$. The sixteen polynomials are distinct. Their respective
+relative degrees over $k=\mathbb F_{2^{20}}$ are $(48,256)$ and $(64,48)$.
+The eight normalized offsets $a/(e2^j)$ and zero have pairwise unit
+differences modulo $G$. In particular the quotient of any two
+Frobenius- and power-normalized products is itself primitive.
+
+For the second degree pair there is the literal equality
+\[
+ g^7 r^{-27\cdot2^{52}}
+     =(g+1)^2(g^5+g^3+g^2+g+1)(g^5+g^4+g^3+g+1)P_{256}(g)P_{960}(g).
+\]
+Thus $a=2L(g+1)+L(\mathtt{2f})+L(\mathtt{3b})-7$, using binary
+coefficient masks. Halving $P_{256}$ at line $103$ and $P_{960}$ at
+line $27$ by Section~\ref{sec:1229-dyadic-numerator} gives a whole-root
+equation with precisely $1{,}242$ distinct places. Of these, $213$ have
+relative degree $32$ and $1{,}029$ have relative degree $24$.
+The scalar exponent $1024[a+608(L(g)+2L(g+1))]$ is again a unit modulo
+$G$. Direct multiplication at $g$ verifies both the initial and expanded
+equations.
+
+\paragraph{Primitive places in a common coordinate.}
+For $u\in k$ put $Z=1/(g-u)$ and
+$U=N_{kH/H}(g-u)$. Choose one monic $k$-factor $p_i$ of each binary
+prime $P_{256}$ and $P_{960}$. Their degrees over $k$ are
+$d_1=64,d_2=48$. The first has its coefficients in $\mathbb F_{16}$,
+so its coefficient norm from $k$ to $\mathbb F_2$ is $P_{256}^5$.
+The second has coefficient norm $P_{960}$. Both transformed places
+$$
+ p_{i,u}(T)=T^{d_i}p_i(u+1/T)/p_i(u)
+$$
+are monic and irreducible of degree $d_i$ over $k$. The normalizing
+constant $p_i(u)$ is nonzero and has norm one to $H$. Thus their
+literal norm values $A_u=N_{kH/H}(p_{1,u}(Z))$ and
+$B_u=N_{kH/H}(p_{2,u}(Z))$ satisfy
+\[
+ A_u=P_{256}(g)^5 U^{-64},\qquad B_u=P_{960}(g) U^{-48},\qquad
+ r^{-135\cdot 2^{52}}=g^{5a}U^{304}A_u B_u^5.
+\]
+If $D_u$ is the binary minimal polynomial of $u$ of degree $s$, then
+$U=D_u(g)^{20/s}$. Its full logarithm $c_u=(20/s)L(D_u)$ is known
+for all $52{,}488$ conjugacy classes of $u$. Form
+$V(T)=\prod_u(T-c_u)$ over $\mathbb Z/C$, taking one $u$ per class.
+The product of all $V'(c_u)$ is a unit modulo $C$, so the $c_u$ are
+pairwise distinct modulo every prime divisor of $C$.
+
+Consider the six values
+\[
+              A_u,\quad B_u,\quad A_uB_u,\quad A_u/B_u,
+                   \quad A_u B_u^5,\quad A_u/B_u^5.
+\]
+Their exponents have slopes $-64,-48,-112,-16,-304,176$ in $c_u$,
+all units modulo $G$. Each prime of $C$ can therefore obstruct at
+most one pole class per value. There are at most thirteen such primes.
+The seventh value, $g^{5a}U^{304}$, has a fully known exponent and
+its index is checked directly. Original-field projections show that the four known primes together
+exclude exactly $16$ pole classes across all seven quantities. All are
+of degree $20$. Thus all seven are simultaneously primitive for at
+least $52{,}488-16-6\cdot13=52{,}394$ classes, representing at least
+$1{,}046{,}696$ individual poles in $k$. Keeping just
+$A_u,B_u,A_uB_u^5,A_u/B_u^5$ and the known multiplier gives ten
+finite exclusions and at least $52{,}426$ primitive classes. In
+particular, in all of these latter coordinates the displayed
+sparse-root power is a product of a known primitive multiplier
+and two primitive terms whose product and quotient are also primitive.
+
+The eight initial equations have no common uncalibrated mask. Taking
+the two high factors, their product and their quotient in each row
+gives $32$ nonidentity cofactor projections in disjoint signed
+Frobenius orbits. None of these orbits meets the $178{,}163$
+individual numerical logarithms of
+Section~\ref{sec:1229-complete-real-secants}.
+The logarithm of the balanced sparse root remains open.
+
+\begin{sloppypar}
+The eight factorizations and the first two split pencil indices are in
+\path{data/degree-1229-balanced-two-place-norms.json}.
+\path{scripts/check_1229_balanced_two_place_norms.py} checks the literal
+identities and the pole-norm discriminant. Its \texttt{--halves} option
+regenerates all $1{,}242$ signed places. The \texttt{--relative-factors}
+option evaluates both transformed prime norms at a pole of binary degree
+$20$ and checks the fifth-power multiplicity. The \texttt{--poles} option takes
+the executable built from \path{scripts/check_1229_balanced_norm_poles.cpp};
+the optional numerical catalogue enables the complete orbit comparison.
+\end{sloppypar}
