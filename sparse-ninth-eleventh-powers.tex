@@ -1,0 +1,210 @@
+\section{Sparse ninth and eleventh powers of primitive pentanomial roots}
+\label{sec:sparse-ninth-eleventh-powers}
+
+Exactly 58 primitive binary pentanomials have a root whose ninth power
+has minimal polynomial of weight at most five. The largest degree is 23.
+For the eleventh power there is an infinite family of supports and
+a sharp cutoff for every other primitive source. In each degree $n>17$
+the number of primitive pentanomials with sparse eleventh-power image is
+\[
+ {\bf1}_{2\nmid n}\,\#\{\text{primitive binary trinomials of degree }n
+   \text{ with two exponents congruent modulo }33\}.
+\]
+Every image counted by this formula is a primitive pentanomial.
+Here and below polynomials are counted individually, including reciprocals.
+We first give a criterion valid for powers of arbitrary odd order.
+
+\paragraph{An isolated exponent and an arbitrary odd power.}
+Write $C_m(F)$ for the characteristic polynomial of the $m$th powers
+of the roots of $F$, with multiplicities. Let $m>1$ be odd, let $A$
+have four terms and constant coefficient one, and put
+$F=X^n+A(X^m)$ with $n>m\deg A$ and $\gcd(m,n)=1$.
+Then $C_m(F)$ has at most five terms exactly when there are integers
+$u,s,t\ge1$ for which
+\[
+ A=(1+X^u)^{2^s+1},\qquad m(2^s+1)=2^t+1 .
+\]
+The two pentanomials are then primitive simultaneously. More precisely,
+with $H=2^s+1$, $J=2^t+1$ and $T=X^n+X^{Ju}+1$, they are
+$C_H(T)$ and $C_J(T)$ when $\gcd(n,H)=1$, and are both reducible otherwise. They are primitive exactly when $T$ is primitive
+and $v_2(n)\le v_2(s)$. For a primitive source, $C_m(F)$ is indeed
+the minimal polynomial since $m<n/3$ and $(2^n-1)/m>2^{n/2}-1$.
+
+The four-term power argument holds over any field of characteristic two.
+Up to a scalar and a monomial, every tetranomial whose nonzero root
+multiplicities have a common odd divisor $m>1$ has the form
+$(1+\lambda X^u)^{2^t+1}$, with $m\mid2^t+1$ and $\lambda$ in the
+coefficient field. To prove this write $B=B_0(X^u)$ after normalizing
+the constant term to one and taking $u$ to be the exponent gcd.
+The nonzero root multiplicities are multiplied by $2^{v_2(u)}$ on
+this substitution, so $m$ divides all multiplicities of $B_0$.
+Scale the variable over the algebraic closure to bring one root to one.
+At this repeated root the odd-exponent block vanishes by differentiation,
+hence the even block also vanishes. Since some exponent is odd and the
+constant term is nonzero, each block contains exactly two terms. Thus the
+rescaled $B_0$ is
+\[
+ 1+X^{2a}+\delta X^b(1+X^{2c}),\qquad b\text{ odd},\quad a,c>0 .
+\]
+At one the first two multiplicities $2^{1+v_2(a)}$ and $2^{1+v_2(c)}$
+must agree, since otherwise the smaller would be the multiplicity
+and would be indivisible by $m$. Call their common value $L$. Their
+leading coefficients at one also have to agree, giving $\delta=1$.
+Every root is repeated. The derivative forces $X^{2c}=1$ there, and
+then $X^{2a}=1$. Each common root is also a root of the polynomial.
+They form $\mu_g$ for $g$ the odd part of $\gcd(a,c)$.
+At any $\xi\in\mu_g$, the first
+nonzero coefficient in $1+X^{2a}$ and in $1+X^{2c}$, expanded in
+$X-\xi$, is $\xi^{-L}$ at order $L$. Hence $\xi^b=1$ is necessary
+to avoid multiplicity $L$. This forces $g\mid b$, so $g=1$ by the
+exponent gcd. Thus the rescaled $B_0$ equals $(1+X)^K$ with exactly two nonzero bits in $K$.
+The gcd normalization makes $K$ odd, giving $K=2^t+1$. On undoing the scaling, $\lambda$ is the coefficient at $X^u$ in the constant-one polynomial.
+
+Now $C_m(F)=X^n+A(X)^m$ by taking the product of $F(\zeta^j X)$ over
+all $m$th roots of unity and replacing $X^m$ by $X$.
+There is no collision with $X^n$. A constant-one binomial cannot be
+an odd proper power since its roots have power-of-two multiplicity.
+The preceding argument gives $A(X)^m=(1+X^u)^{2^t+1}$, where $u$
+is the exponent gcd. The normalized polynomial is itself an $m$th
+power, so $m\mid2^t+1$ and $A=(1+X^u)^{(2^t+1)/m}$.
+Its four terms give $(2^t+1)/m=2^s+1$. Reduction modulo $2^s+1$
+shows that $t/s$ is odd by writing $t=ks+r$, $0\le r<s$, and using
+$(-1)^k2^r\equiv-1$. In particular $v_2(s)=v_2(t)$.
+The same root-of-unity product, now for the trinomial $T$, gives
+the stated $C_H,C_J$ identities whenever $\gcd(n,J)=1$.
+If $p\mid\gcd(n,H)$ is prime, each pentanomial is a sum of two $p$th
+powers and hence reducible, and $T$ has all exponents divisible by $p$.
+Otherwise $\gcd(n,J)=1$ and the power identities apply. If $C_H(T)$
+or $C_J(T)$ is primitive, a preimage root of $T$ has degree at least
+$n$ and full order. Conversely, for primitive $T$, primitivity of each
+power is equivalent to its exponent being coprime to $2^n-1$.
+For the claim about $H$ and $J$, put $b=\gcd(n,s)$. If $n/b$ is even, $2^b+1$ divides both
+$2^s+1$ and $2^n-1$. Otherwise the order of $2$ at any common odd
+prime would divide $\gcd(n,2s)=b$ and hence $2^s$ would be $1$ modulo that prime, a contradiction.
+
+\paragraph{All residue patterns for ninth and eleventh powers.}
+For $m=9,11$, normalize the source support to least exponent zero
+and exponent gcd one. Every primitive pentanomial is already normalized,
+since a common divisor $e>1$ of its exponents bounds a root order by
+$e(2^{n/e}-1)<2^n-1$. The normalized five-point supports with $\mathrm{wt}(C_m)\in\{3,5\}$
+consist of the
+following families, their translates and the finite exceptions in the table.
+The integer steps can have either sign and the five support points must
+be distinct.
+\[
+\begin{array}{c|l|l}
+m&\text{support, up to translation}&\text{condition}\\\hline
+9&0,a,2a,a+c,2c&3\nmid a,\ 9\mid c\\
+11&0,11u,22u,33u,v&11\nmid v
+\end{array}
+\]
+\[
+\begin{array}{c|rr|rr|rr}
+ &\multicolumn{2}{c|}{\text{exceptional supports}}&
+ \multicolumn{2}{c|}{\text{irreducible sources}}&
+ \multicolumn{2}{c}{\text{primitive sources}}\\
+ m&\#&\max n&\#&\max n&\#&\max n\\\hline
+ 9&206&585&92&23&58&23\\
+ 11&286&40&105&40&64&17
+\end{array}
+\]
+A nonzero normalized source always has its leading and constant terms
+in the image. For a primitive source of degree $n\ge7$, the image
+order is at least $(2^n-1)/11>2^{n/2}-1$, so the degree stays $n$.
+The same holds in degrees four through six except for $(n,m)=(6,9)$,
+where the image has order seven, degree three, and characteristic
+polynomial the square of its minimal polynomial, of the same weight.
+
+For the ninth-power family the source is the normalized Laurent
+coefficient norm from $\mathbb F_4$ of $1+X^c+\omega X^a$,
+where $\omega^2+\omega+1=0$. Scaling $X$ by a cube root of unity
+makes this factor binary. Its width is $b=\max(0,a,c)-\min(0,a,c)$,
+and the norm has width $2b$. If the latter is irreducible the binary
+trinomial is irreducible of degree $b$ and the roots of the norm have
+order at most $3(2^b-1)<2^{2b}-1$. Ninth powering eliminates
+the scalar, yielding twice the multiset of ninth powers of the binary
+trinomial roots. Their characteristic polynomial has at most five terms
+by $9\mid c$ and the binomial expansion of $(1+X^{c/9})^9$.
+Among the 58 primitive exceptions exactly 34 have primitive images.
+The two at degree 23 are $X^{23}+X^{15}+X^2+X+1$ and its reciprocal.
+The former has ninth-power image $X^{23}+X^{10}+X^9+X^7+1$, even
+though the intermediate cube has eleven terms.
+
+For $m=11$ the source in Laurent coordinates is $X^v+(1+X^{11u})^3$.
+Its eleventh-power image, up to a monomial, is $X^v+(1+X^u)^{33}$.
+If $3\mid v$ the source is reducible as a sum of cubes. Otherwise it
+and its image are respectively the cube and the $33$rd-power images of
+the trinomial with exponents $0,33u,v$, after normalization. If either
+is primitive the trinomial is primitive and $n$ is odd. Conversely in
+odd degree cubing and $33$rd powering preserve primitivity, since
+$\operatorname{ord}_{11}(2)=10$. For a primitive trinomial with a pair
+of exponents congruent modulo $33$, this pair is unique. The image at
+power $33$ loses a term to the isolated exponent only if $v=u$ or $32u$
+in these coordinates. Normalization then gives $|u|=1$, and the
+trinomial of degree $33$ with tap one, or its reciprocal, has a cubic
+divisor. Hence every resulting primitive image has exactly five terms.
+Cubing is injective on Frobenius orbits in odd degree, giving the count
+stated above. Of the 64 primitive exceptional sources exactly 46 have
+primitive images. In their largest degree, 17, the taps $(1,5,9)$
+map to $(3,5,6)$, with the reciprocal pair giving the other example.
+For $n>17$ there cannot be two successive sparse eleventh-power
+steps between primitive pentanomials. Any three of $0,1,32,33$ have
+two pairwise distances of ratio at least $31$, whereas four in
+arithmetic progression have all ratios at most three.
+
+For example, the two degree-$42643801$ primitive trinomials with
+taps $55981$ and $3896488$ each supply an eleventh-power pair and
+its reciprocal. For the first tap the primitive pentanomial with
+interiors $(55981,14251921,28447861)$ maps to the primitive
+pentanomial with interiors $(55981,1346521,41353261)$. The trinomials
+are certified in
+\href{https://arxiv.org/abs/1605.09213}{Brent and Zimmermann, Table~1},
+and the individual Gold-power images are listed in
+Section~\ref{sec:large-trinomial-samples}.
+At degree 1229 the absence of any irreducible trinomial
+(Theorem~\ref{thm:1229-no-trinomial}) excludes both sparse-power
+relations for every irreducible pentanomial. The ninth family requires
+even degree, and an irreducible member of the eleventh family requires an
+irreducible trinomial of the same degree. Both powers are coprime to
+$2^{1229}-1$.
+
+\paragraph{Exhaustion of the two finite lists.}
+Let $e_0,\ldots,e_4$ denote five exponents and $\zeta$ a primitive
+$m$th root of unity. Expand $\prod_{j=0}^{m-1}\sum_i Y_i\zeta^{je_i}$
+over $\mathbb F_2(\zeta)$, retaining the nonzero monomials $Y^w$.
+Their coefficients are one by Frobenius invariance, and their exponents
+after specialization are $w\cdot e/m$. Specializing and cancelling equal
+terms gives exactly $C_m$. Normalize the five residues modulo $m$ by
+translation, permutation and multiplication by a unit. Their differences
+generate $\mathbb Z/m$ by the exponent gcd. Formal parity is unchanged on specialization.
+An even-weight image would require a source root of order dividing
+$m$. For $m=9,11$ the binary irreducibles of such roots are among
+$X+1,1+X+X^2,1+X^3+X^6,1+X+\cdots+X^{10}$, so every irreducible
+pentanomial has odd-weight image. A constant-one monic image of
+positive degree and odd weight has at least three terms.
+
+Fix $e_0=0$ and regard the four other exponents as independent over
+$\mathbb Q$. On every subspace reached below, cancel equal surviving
+linear forms in pairs. If more than five remain, any six of them
+contain one that must coincide with another survivor on a valid
+specialization. Restrict to all such proper hyperplanes. Discard
+coincident source labels and, at the first step, any primitive normal
+whose pairing with the chosen residues is nonzero modulo $m$. On a
+plane, a direction which reduces $L$ surviving forms to at most five
+must account for at least $(L-5)/2$ equal pairs, counted before
+cancellation. Test every such line. Its primitive integer parameter
+is fixed up to sign by the exponent gcd. Check the residues up to a
+unit and include both orientations. This procedure includes configurations
+with multiple simultaneous cancellations. A plane where at most five
+forms already remain is checked against the displayed templates as
+an identity in its two parameters.
+
+In total 19 and 30 odd-weight profiles are examined, respectively.
+The only positive-dimensional solutions are two labeled planes for
+the ninth power and twelve for the eleventh. The checker removes their
+specializations from the exceptional lists and independently recovers
+the primitive exceptions by direct enumeration through degrees 23 and 17.
+It verifies every exceptional norm by the characteristic polynomial of
+multiplication by $X^m$ in the source ring. Use
+\path{scripts/check_sparse_ninth_eleventh_powers.py} with a C++17
+build of \path{scripts/check_sparse_power_collision_flats.cpp}.
