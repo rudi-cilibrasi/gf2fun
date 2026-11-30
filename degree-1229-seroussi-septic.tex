@@ -1,0 +1,84 @@
+\section{The septic in the three-place Seroussi relation}
+\label{sec:1229-seroussi-septic}
+
+At $k=540$ in Section~\ref{sec:1229-seroussi-large-places}, the
+numerator of the three-place fraction has a single degree-seven factor.
+In increasing coefficient order over $B=\mathbb F_{1024}$ it is
+\[
+        P=(21,108,413,825,322,282,980,1).
+\]
+Write $q=1024$, $H=\mathbb F_{2^{1229}}$, $E=BH$, and
+$w(f)=N_{E/H}(f(x))$. An explicit relation for $w(P)^{q^2}$ consists
+of a primitive multiplier $K$ and signed norms of $72{,}711$ cubics
+and $54{,}795$ quartics. Thus $w(P)$ and the product of those remaining
+signed norms generate $H^\times$.
+
+For $h=T^2+T+[246]$ put $R=[6]/h$, so $x=R(x^q)$.
+For a coprime pair $A,D\in B[T]$ of maximum degree $a$ put
+\[
+ J=h^a\bigl(A(R)D+D(R)A\bigr),\qquad
+ S=D\prod_{s\in B}(A+sD)=A^qD+AD^q.
+\]
+The height-two relation gives $J(x)^q=h(x)^{aq}S(x)$.
+If $J=P_0 J_0$ for a prescribed monic $P_0$, factoring $S$ and $J_0$
+gives the signed exponents for $P_0(x)^q$, up to a constant of $B$.
+The factors of $S$ enter with their multiplicities, the factors of $J_0$
+with $-q$ times their multiplicities, and $h$ with exponent $aq$.
+
+For $P_0=P$, take
+\[
+ A=(1,0,285,161,818,396),\qquad D=(0,679,639,975,603,426).
+\]
+The compact quotient $J_0$ has three distinct factors of degrees
+$1,2,5$. The signed first-level counts by degree are
+$1024,496,311,281,212$. Each of the $212$ quintics in this list
+has a second pencil with $a=4$. To find the pencils,
+write $p_{ij}=A_iD_j+A_jD_i$ for $0\le i<j\le a$.
+Divisibility of $J$ by $P_0$ imposes linear equations on the $p_{ij}$.
+The Pl\"ucker equations
+$p_{ij}p_{kl}+p_{ik}p_{jl}+p_{il}p_{jk}=0$ for $i<j<k<l$
+select the decomposable alternating tensors. An affine slice of this
+system over $B$ supplied each of the recorded solutions.
+The fixed cubic $Th+[6]$ divides $J$, since $A(R)D+D(R)A$ vanishes
+on the diagonal $R=T$. After this cubic and the target are removed,
+the remaining compact degree is at most $5$ for the septic and
+at most $4$ for each quintic.
+
+Raising the first relation to the $q$th power and substituting the
+quintic relations gives an identity in the original field.
+\[
+              P(x)^{q^2}=[420]\prod_f f(x)^{n_f}.
+\]
+The $226{,}887$ distinct monic factors with $n_f\ne0$
+have degree counts
+\[
+\begin{array}{c|rrrr}
+\deg_B f&1&2&3&4\\\hline
+\#f&1{,}024&98{,}282&72{,}786&54{,}795 .
+\end{array}
+\]
+Take $K$ to be the product of $w(f)^{n_f}$ for all the linears and
+quadratics and the $75$ cubics of the form
+$(T+c)h(T)+[6]bT+[6]$ with $b,c\in B$. The $99{,}381$ selected
+places give $K^{G/C}=(W_0^{G/C})^e$, where $G=2^{1229}-1$.
+The hexadecimal digits of $e$, read across successive rows, are
+\[
+\begin{array}{l}
+\mathtt{610923ae0941b7b3a43dbcf86abdc6c23c01947802c9451888651c}\\
+\mathtt{780acf65708d6eebe1ecb2a0efb860f47649179b32e6c676f7c7d8}\\
+\mathtt{fa31972793fcedd01ce54fd87ab940def2584ad573539980fc7af6}\\
+\mathtt{68d73924b446db26387b626d0113da69638d39f4425e6cb7ff1825}\\
+\mathtt{0378a03d51acfe5b976}.
+\end{array}
+\]
+The verifier checks this exponent against the norm of the complete
+selected product, checks $\gcd(e,C)=1$, and tests $K^{G/p}\ne1$ for
+each of the four other prime factors $p$. Together these certify the
+order $G$ of $K$.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_septic.py} reconstructs the numerator
+from the three literal places, expands the pencils in
+\path{data/degree-1229-seroussi-septic.json}, multiplies all signed
+factors in $E$, and replays the numerical multiplier in $H$.
+\end{sloppypar}
