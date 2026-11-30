@@ -92,15 +92,6 @@ void compare(const char *file, size_t count, const KeySet &keys) {
 
 int main(int argc, char **argv) {
     if (argc != 6) return 2;
-    const auto bank = records<CyclicValue>(argv[1], 2*endpoints);
-    const auto labels = records<uint32_t>(argv[2], endpoints);
-    std::vector<int> by_label(1 << 20, -1);
-    for (int i=0;i<endpoints;++i) {
-        if (labels[i] >= by_label.size() || by_label[labels[i]] != -1)
-            throw std::runtime_error("invalid trace/norm label");
-        by_label[labels[i]] = i;
-    }
-
     GF2X cyclic(0,1);
     SetCoeff(cyclic,p);
     GF2XModulus ring(cyclic);
@@ -112,6 +103,32 @@ int main(int argc, char **argv) {
         auto result = signatures(binary(a),binary(b),ring);
         if (result.direct != direct || result.bilateral != bilateral)
             throw std::runtime_error("incorrect control signature");
+    }
+
+    if (std::string(argv[1])=="--cubics") {
+        const auto projected=records<CyclicValue>(argv[2],349867);
+        std::vector<Signatures> results(projected.size());
+        #pragma omp parallel for schedule(dynamic,32)
+        for (size_t i=0;i<projected.size();++i) {
+            auto u=as_polynomial(projected[i]);
+            auto v=as_polynomial(canonical(InvMod(u%cyclotomic,cyclotomic)));
+            results[i]=signatures(u,v,ring);
+        }
+        compare(argv[3],8*support_count,KeySet(results,false));
+        KeySet bilateral(results,true);
+        compare(argv[4],1226*support_count,bilateral);
+        compare(argv[5],support_count,bilateral);
+        std::cout<<"All "<<results.size()<<" projected irreducible cubics passed.\n";
+        return 0;
+    }
+
+    const auto bank = records<CyclicValue>(argv[1], 2*endpoints);
+    const auto labels = records<uint32_t>(argv[2], endpoints);
+    std::vector<int> by_label(1 << 20, -1);
+    for (int i=0;i<endpoints;++i) {
+        if (labels[i] >= by_label.size() || by_label[labels[i]] != -1)
+            throw std::runtime_error("invalid trace/norm label");
+        by_label[labels[i]] = i;
     }
 
     std::vector<int> partner(endpoints, -1), first;

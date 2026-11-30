@@ -98,5 +98,11 @@
   "cubic_coordinates_sha256": "63f0a5b4982b14ed9961e37627545633c10387fc2ec5b47d401b125a43bf1758",
   "cubic_projections_sha256": "1a1a6243e0d1ec235ed80049ce329611972595b79e95cf54c5892e76ef89462c",
   "cubic_sparse_matches": 0,
-  "cubic_large_prime_exceptions": 0
+  "cubic_large_prime_exceptions": 0,
+  "sparse_power_signature_counts": [
+    2556664,
+    391808758,
+    319583
+  ],
+  "sparse_power_signature_matches": 0
 }

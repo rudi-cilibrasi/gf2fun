@@ -91,6 +91,8 @@ def main():
     parser.add_argument('projected_identities',type=Path)
     parser.add_argument('--trace-pairs',type=Path)
     parser.add_argument('--projected-roots',type=Path)
+    parser.add_argument('--cubic-projections',type=Path,
+                        help='also test every irreducible circle cubic against the sparse-power tables')
     parser.add_argument('--jobs',type=int,default=3)
     args = parser.parse_args()
     require(args.jobs>0, 'invalid job count')
@@ -109,6 +111,12 @@ def main():
     subprocess.run([args.backend.resolve(),signed,labels,args.short_cache,args.projected_images,
                     args.projected_identities],input=check,text=True,check=True,
                    env=dict(os.environ,OMP_NUM_THREADS=str(args.jobs)))
+    if args.cubic_projections:
+        census=load_json('degree-1229-height-two-cubic-census.json')
+        require(digest(args.cubic_projections)==census['cubic_projections_sha256'],'incorrect cubic norm bank')
+        subprocess.run([args.backend.resolve(),'--cubics',args.cubic_projections,args.short_cache,
+                        args.projected_images,args.projected_identities],input=check,text=True,check=True,
+                       env=dict(os.environ,OMP_NUM_THREADS=str(args.jobs)))
     if args.trace_pairs:
         receipt = json.loads((DATA/'degree-1229-sparse-root-products.json').read_text())
         require(digest(args.projected_roots)==receipt['projected_sha256'], 'incorrect projected sparse roots')

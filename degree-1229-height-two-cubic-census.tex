@@ -70,7 +70,14 @@ come from $349{,}531$ finite norm circles and $336$ affine trace lines.
 At the primes $36{,}871$ and $46{,}703$, respectively seven and eleven
 of their norms fail the order test. All pass both larger prime tests.
 Direct field powers check both logarithms for every cubic. None of
-their projected norms matches a projected pentanomial root. A circle with finite roots $S$
+their projected norms matches a projected pentanomial root. The same exclusion holds after replacing a sparse root $r$ by
+$r^{\pm3},r^{\pm5},r^{\pm7}$ or $r^{\pm(2^j\pm1)}$ for
+$1\le j<1229$. Every exponent here is coprime to $G$.
+The sparse trace tables of Section~\ref{sec:1229-height-two-sparse-transfers}
+contain no signature of any of these $349{,}867$ projected cubic norms.
+The option \texttt{--cubic-projections} replays the comparison in
+\path{scripts/check_1229_height_two_sparse_transfers.py}.
+A circle with finite roots $S$
 gives the normalized logarithm of $w(P)$ as
 \[
  \frac{\sum_{s\in S}\log_{W_0} W_s-1}{2q}.
