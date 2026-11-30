@@ -1,0 +1,29 @@
+\paragraph{Quotients of arbitrary Seroussi scalar subproducts.}
+\label{sec:1229-seroussi-signed-subproducts}
+Let $s_1,\ldots,s_{20}$ be the twenty literal scalar norms of
+Section~\ref{sec:1229-seroussi-additive-fibres}, $L$ its primitive
+collected multiplier, $r$ the same oriented Seroussi root, and
+$m=10\cdot2^{654}$. For every
+\[
+ b\in\{r,1+r,(1+r)/r\},\qquad e\in\{1,m\},\qquad j\in\{-1,0,1\},
+\]
+the cofactor projection $(b^e L^j)^K$ lies outside
+\[
+   \left\{\prod_{i=1}^{20}(s_i^K)^{v_i}:v_i\in\{-1,0,1\}\right\}.
+\]
+This includes every ratio of two of the $2^{20}$ positive subproducts,
+including subproducts outside the chosen matching. In particular the
+unknown residual $r^m/L$ cannot be removed using such a ratio.
+
+The replay reconstructs the factor labels from the primary pencil,
+derives the multiplier logarithm from the published quartic equations,
+and evaluates each projected scalar by its verified logarithm to $W_0^K$.
+It enumerates $3^{10}=59{,}049$ signed products on each half of the factors.
+For a target $t$, it compares every $t$ times a right-hand product with
+the sorted left-hand products; negating the right-hand exponents permutes
+their ternary choices. Equality is checked on all $1229$ binary field
+coordinates. The eighteen searches find no match. A planted signed
+product, computed independently from its numerical logarithm, recovers
+the prescribed pair of ternary words. Run
+\path{scripts/check_1229_seroussi_signed_subproducts.py} with its
+adjacent C++ backend to reproduce the comparison.
