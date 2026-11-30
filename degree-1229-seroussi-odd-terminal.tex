@@ -1,0 +1,58 @@
+\section{An odd-degree descent inside the literal Seroussi degree-44 place}
+\label{sec:1229-seroussi-odd-terminal}
+
+Use $B=\mathbb F_{1024}$, $H=\mathbb F_{2^{1229}}$ and $E=BH$ in
+model $(6,246)$. Write $h(T)=T^2+T+[246]$, so $x h(x^{1024})=[6]$,
+and $w(f)=N_{E/H}(f(x))$. In the first pencil for the degree-$44$
+factor of $r^{2^{643}}$ from Section~\ref{sec:1229-height-two-complement-halves},
+take the first degree-$22$ source in the verifier's ordering.
+The second pencil for that source has a single compact prime $P$ of
+degree $11$, with packed coefficient mask
+\[
+                         2152917158712416916301229759057919 .
+\]
+The following relation for $P$ leaves $1479$ distinct remaining
+places, all of degree at most $10$, and a primitive numerical multiplier.
+
+Put $q=1024$. In increasing coefficient order take
+\[
+ A=(0,607,440,654,655,201,349,848,199,372,1),\qquad D=(1,239,64)
+\]
+in the standard binary mask basis of $B$. Then
+\[
+ J(T)=h(T)^{10}\{A([6]/h(T))D(T)+D([6]/h(T))A(T)\}=P(T)E_0(T).
+\]
+The compact quotient $E_0$ has five distinct irreducible factors of
+degrees $1,2,3,3,10$. The split source
+$D\prod_{s\in B}(A+sD)$ has $2961$ distinct irreducible factors.
+This real pencil can be found by taking $D=1+sT+tT^2$, setting $A(0)=0$
+and solving $J\bmod P=0$ as an eleven-row linear system in the other
+ten coefficients of $A$. The exhibited pair corresponds to $(s,t)=(239,64)$.
+
+Form signed exponents $n_f$ on monic places by adding their multiplicities
+in the source, subtracting $q$ times their multiplicities in $E_0$,
+and adding $10q$ at $h$. Direct multiplication in $E$ gives
+\[
+                     P(x)^q=[64]\prod_f f(x)^{n_f}.
+\]
+The numbers of distinct places of degrees $1$ through $10$ are respectively
+\[
+            1024,\ 462,\ 346,\ 264,\ 207,\ 169,\ 130,\ 124,\ 132,\ 108.
+\]
+Every linear and quadratic place has a scalar norm logarithm. Exactly
+one cubic in the relation has the calibrated circle form
+$(T+a)h(T)+[6]bT+[6]$. Its packed mask is $\mathtt{4c1cf61f}$.
+The product $K$ of these $1487$ signed norm contributions is primitive.
+The verifier gives its numerical exponent to $W_0$ modulo $C$, checks
+this power against the norm of the entire selected product, takes the
+gcd with $C$, and tests each of the other four prime indices.
+If $U$ denotes the remaining $1479$ signed norm terms then
+$w(P)^q=KU$. In particular $w(P)$ and $U$ generate $H^\times$.
+The log of $w(P)$ still depends on $U$.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_odd_terminal.py} replays the original
+degree-$44$ and degree-$22$ incidences, factors the real pencil,
+multiplies its complete signed relation and verifies $K$ in the
+common binary field using the public place-halving and norm-bank backends.
+\end{sloppypar}
