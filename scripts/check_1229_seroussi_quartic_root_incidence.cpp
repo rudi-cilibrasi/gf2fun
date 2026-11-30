@@ -1,11 +1,12 @@
 // Scan a signed frontier for the quartic-root cross-ratio determinant.
-// Build with c++ -O3 -std=c++17 -fopenmp. Arguments: frontier.tsv hits.tsv.
+// Build with c++ -O3 -std=c++17 -fopenmp. Arguments: [--translation] frontier.tsv hits.tsv.
 #include <algorithm>
 #include <array>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -76,7 +77,7 @@ struct Quartic {
     }
 };
 
-bool norm_determinant(uint64_t mask) {
+bool norm_determinant(uint64_t mask, bool translation) {
     Quartic field(mask);
     Residue xq{0,1,0,0};
     for (unsigned i = 0; i < 10; ++i) xq = field.square(xq);
@@ -84,6 +85,18 @@ bool norm_determinant(uint64_t mask) {
     Residue hq;
     for (unsigned j = 0; j < 4; ++j) hq[j] = xq_squared[j] ^ xq[j] ^ (j ? 0 : constant);
     const Residue xhq = field.times_x(hq);
+    if (translation) {
+        // For the identity chart compare N(R(x)+1+x^q) and N(R(x)^q+x).
+        // Their denominators h(x) and h(x)^q have the same norm.
+        xq[0] ^= 1;
+        const auto once = field.times_x(xq), twice = field.times_x(once);
+        Residue left, right;
+        for (unsigned j = 0; j < 4; ++j) {
+            left[j] = times[constant][xq[j]] ^ once[j] ^ twice[j] ^ (j ? 0 : numerator);
+            right[j] = xhq[j] ^ (j ? 0 : numerator);
+        }
+        return field.norm(left) == field.norm(right);
+    }
     xq[0] ^= lambda;
     const Residue x_times = field.times_x(xq), x2_times = field.times_x(x_times);
     const Residue h{constant,1,1,0};
@@ -99,13 +112,14 @@ bool norm_determinant(uint64_t mask) {
 } // namespace
 
 int main(int argc, char** argv) {
-    if (argc != 3) {
-        std::cerr << "Usage: quartic-incidence frontier.tsv hits.tsv\n";
+    const bool translation = argc == 4 && std::string(argv[1]) == "--translation";
+    if (argc != 3 && !translation) {
+        std::cerr << "Usage: quartic-incidence [--translation] frontier.tsv hits.tsv\n";
         return 1;
     }
     init_base();
-    std::ifstream input(argv[1]);
-    std::ofstream output(argv[2]);
+    std::ifstream input(argv[argc-2]);
+    std::ofstream output(argv[argc-1]);
     if (!input || !output) return 2;
     std::vector<std::pair<uint64_t,int64_t>> rows;
     uint64_t mask, previous = 0;
@@ -118,7 +132,7 @@ int main(int argc, char** argv) {
     if (!input.eof()) return 2;
     std::vector<unsigned char> passes(rows.size());
     #pragma omp parallel for schedule(static)
-    for (size_t i = 0; i < rows.size(); ++i) passes[i] = norm_determinant(rows[i].first);
+    for (size_t i = 0; i < rows.size(); ++i) passes[i] = norm_determinant(rows[i].first, translation);
     size_t count = 0;
     for (size_t i = 0; i < rows.size(); ++i) {
         if (passes[i]) {

@@ -1,0 +1,79 @@
+\section{A primitive quartic--octic product in the shift-1012 Product root}
+\label{sec:1229-product-translation-line}
+
+Let $r$ be the Product root of $X^{1229}+X^{77}+X^{50}+X^{27}+1$ in
+the $(6,246)$ model, $q=1024$, and $w(F)=N_{E/H}(F(x))$. The
+degree-$1228$ representative of $r^{2^{1012}}$ contains the quartic
+$P=\mathtt{127de578b8c}$ once. There is an irreducible octic
+$O=\mathtt{13a7089cb36f527b3dad5}$ such that $w(PO)$ has exact
+order $2^{1229}-1$. In particular $w(P)$ and $w(O)$ together
+generate $H^\times$.
+
+Use the translation-fixed line $y^{q^2}=y+1$ in the identity coordinate
+of Section~\ref{sec:1229-seroussi-private-quartic-calibrations}.
+The finite Hermitian circle $(1,154139,154253,590)$ has compact
+coefficient norm $PO$ after monic normalization. Each of its $q+1$
+source quartics $P_y$ has a scalar quadratic $I_y$ with
+$q L(P_y)=L(I_y)-1$, where $L(F)=\log_{W_0} w(F)\pmod C$. Thus
+\[
+ q^2 L(PO)=\sum_y L(I_y)-(q+1)-2q\pmod C .
+\]
+The resulting exponent is a unit modulo $C$, and the four original-field
+prime-index powers of $w(PO)$ are all nonidentity.
+
+The other factors are simple, of degrees $1$, $1$, $3$, $15$, $69$,
+$102$, $377$, and $656$. Write $A,B$
+for the monic linears $X+[33],X+[354]$, and $S$ for the product of
+the six factors of degree at least three other than $P$. The norm of
+the leading coefficient is one. Hence in $H$,
+\[
+ r^{10\cdot2^{1012}}=w(A)w(B)w(PO)\,\frac{w(S)}{w(O)} .
+\]
+Let $\mathcal M$ consist of the eight subset products of
+$w(A),w(B),w(PO)$. All seven nonempty products are primitive, all
+$28$ differences of their eight cofactor exponents (including zero)
+are units modulo $C$, and each $r^{10\cdot2^{1012}}/m$ passes the four
+known prime-index tests. It follows that
+\[
+ \prod_{m\in\mathcal M}\operatorname{ind}\bigl(r^{10\cdot2^{1012}}/m\bigr)
+ \mid C .
+\]
+Indeed, two residual indices sharing a prime dividing $C$ would
+give equal multiplier exponents modulo that prime. The index for
+$m=1$ is the original Product root index, since $10\cdot2^{1012}$
+is coprime to $2^{1229}-1$. The equation leaves the six positive
+factors of $S$ and the octic denominator to evaluate.
+
+\paragraph{Individual norms on the same line.}
+Start with the $262{,}144$ calibrated pencil quartics, the $261{,}401$
+real compact quartic singletons, and the $1{,}508$ quartics of
+Section~\ref{sec:1229-seroussi-quartic-sibship}. These give $525{,}053$
+distinct inputs. At a root $t$ set $u=R(t)$, $v=t$ for
+$R=[6]/(X^2+X+[246])$. The four pairs obtained by iterating
+$(u,v)\mapsto(1+v^q,u^q)$ must lie on one projectivity. Their
+determinant comparison is
+\[
+ N_{\mathbb F_{q^4}/\mathbb F_q}(u+1+v^q)
+    =N_{\mathbb F_{q^4}/\mathbb F_q}(u^q+v).
+\]
+This is the cross-ratio test of
+Section~\ref{sec:1229-seroussi-quartic-root-incidence} in the identity
+coordinate. Exactly $496$ inputs pass. Interpolation and direct
+factorization give $496$ distinct finite circles, each containing
+its prescribed input in the compact. Of these, $246$ give a quartic
+and an octic. The other $250$ give three quartics. Two of these
+triples have a second individually calibrated factor supplied by an
+ordinary scalar circle. Subtracting the calibrated factors gives
+individual cofactor logarithms for $246$ irreducible octics and
+two irreducible quartics, $\mathtt{1030df65b04}$ and
+$\mathtt{11f2f6e0265}$. Direct norm evaluation and powering give
+exact index one for all $248$ outputs.
+
+\begin{sloppypar}
+\path{scripts/check_1229_product_translation_line.py} verifies the
+circles, the numerical logarithms, their orders and the signed Product
+equation. Its \texttt{--export} option writes the $248$ mask--log
+pairs. The optional \texttt{--filter} and \texttt{--singles} replay
+the complete determinant census with the native incidence scanner
+and the real compact catalogue.
+\end{sloppypar}
