@@ -1,0 +1,111 @@
+\section{Which degrees survive small factors in all three-point charts?}
+\label{sec:three-point-local-degree-sieve}
+
+The degrees admitting a primitive binary polynomial of weight at most
+five as a three-point pullback with outer and relative degrees both
+greater than one have upper natural density at most
+\[
+                \frac{22060091845809}{154194232452260}<0.143067.
+\]
+The complementary $85.6933\%$ obstruction allows every gap of every
+remaining seed simultaneously. The underlying periodic test is exact
+for the existence of a five-term chart with no factor of degree at most
+$20$, once the relative degree is sufficiently large. It also gives
+many explicit squarefree pentanomials passing the factor-parity test.
+
+By Section~\ref{sec:three-point-primitive-binomial-reduction},
+apart from the degrees $2^i+2,2^i+4$ and finitely many small degrees,
+the only possibilities, up to reciprocation, are
+\[
+      F_{k,d,r}=1+h+h^k,\qquad h=X^d+X^{d-s},\quad
+      k\in\{2,4\},\quad s=2^r<d.
+\]
+One needs odd $d$ by Section~\ref{sec:even-trinomial-binomial-lifts}.
+In particular no multiple of eight above eight admits a primitive
+three-point pullback of these relative and outer degrees. If $\beta$ is
+a root of $Y^k+Y+1$ in $K=\mathbb F_{2^k}$, the binary factors of
+$F_{k,d,r}$ correspond bijectively to the factors of $h+\beta$ over
+$K$, with degrees multiplied by $k$: each binary root $x$ generates
+$K$ via $h(x)$ and exactly one of the $k$ coefficient conjugates
+vanishes at $x$.
+
+For odd $d>3$ the binary factor count is odd for $s=1$ or $s\ge4$
+and even for $s=2$. To verify this, lift the relative trinomial to
+the unramified $2$-adic extension with residue field $K$, with any
+unit lift $c$ of $\beta$. It is separable since a multiple root for
+even $s$ would be $0$ or $1$, and for $s=1$ the derivative is a
+monomial. For $b=d-s$, $\gcd(b,d)=1$, its discriminant is
+\[
+ (-1)^{d(d-1)/2}c^{b-1}
+       \bigl(d^d c^s+(-1)^{d-1}s^s b^b\bigr).
+\]
+This follows by multiplying the derivative $X^{b-1}(dX^s+b)$ at
+the roots, or from the trinomial discriminant formula in
+\href{https://msp.org/pjm/1962/12-3/pjm-v12-n3-p27-p.pdf}{Swan's paper}.
+For $s\ge4$, or $s=1$ and $b\ge4$, the second summand vanishes
+modulo eight. The discriminant then agrees with that at $c=1$ up to
+the square $c^{d-1}$ modulo eight. The reference discriminant is a
+square over the unramified extension because the even residue-field
+degree makes Frobenius an even permutation of the roots of the
+squarefree binary reference trinomial. At $s=2$, comparison instead
+introduces the factor $1+4(c^{-2}-1)$ modulo eight after removing
+a square. Its square class is nontrivial: the trace of
+$\beta^{-2}-1$ to $\mathbb F_2$ is one by the linear coefficient
+of $Y^k+Y+1$, trace invariance under squaring and even $k$.
+Indeed $1+4t$ is a square precisely when $Z^2+Z=t$ is soluble
+in the residue field. Swan's Theorem~1 and Corollary~2 give both parities.
+
+\paragraph{An exact periodic criterion.}
+Take $\mathcal E_2=\{12,14,16,18,20\}$ and
+$\mathcal E_4=\{12,16,20\}$. The fields $\mathbb F_{2^e}$ for
+$e\in\mathcal E_k$ contain all extensions needed to test relative
+factor degrees at most $20/k$: the maximal such degrees under
+divisibility are exactly $e/k$. Put $m_e=2^e-1$ and let $G_{k,e}$
+be the set of residues $t$ modulo $m_e$ for which
+\[
+                z^{t-1}(1+z)=\beta
+\]
+has no solution in $\mathbb F_{2^e}\setminus\{0,1\}$.
+Putting $z=x^{2^r}$ shows that $F_{k,d,r}$ has no binary factor
+of degree at most $20$ exactly when $d2^{-r}\in G_{k,e}$ in every
+modulus $m_e$. Replacing $\beta$ by a binary conjugate preserves the
+sets $G_{k,e}$, so the embeddings into different fields need no alignment.
+
+Let $L_k=\operatorname{lcm}_{e\in\mathcal E_k}m_e$ and
+$T_k=\operatorname{lcm}_{e\in\mathcal E_k}e$. The following are the
+exact counts $A_k$ of residues $d\bmod L_k$ for which a single $r$
+satisfies every test.
+\[
+\begin{array}{c|r|r|r}
+k& T_k&L_k&A_k\\ \hline
+2&5040&28419346240485475275&9370994149731690450\\
+4&240&1250674199775&606646184730
+\end{array}
+\]
+In each surviving class one $r\bmod T_k$ works. Consequently every
+sufficiently large odd $d$ in that class gives at least
+$(\log_2 d)/T_k-O(1)$ distinct five-term polynomials of odd factor
+count without any factor of degree at most $20$: use $r\ge2$ and
+$2^r<d$. The least positive exponent $d-2^r$ distinguishes them.
+All five exponents are distinct, since the only possible coincidence
+would give $k\mid d$. Necessarily $n=kd$, and the two parities
+$v_2(n)=1,2$ are disjoint. The upper density is therefore
+$A_2/(4L_2)+A_4/(8L_4)$. The exceptional degree sequences have
+density zero.
+
+For the finite calculation write $z=g^i$ for a generator of
+$\mathbb F_{2^e}^\times$ and $j=\log_g(1+g^i)$. Each $i\ne0$ rules
+out the solutions of $it\equiv\log_g\beta+i-j\pmod{m_e}$. The
+replay also checks every $t$ by direct evaluation in degrees four
+and eight. To combine the tables, fix $d\bmod4095$ at $e=12$.
+Degrees $16,20$ each share modulus $15$ with the fixed degree and
+with each other; their exponents $r$ must agree modulo four. If
+$k=2$, degree $18$ shares modulus $63$ with degree $12$, and one
+must match $r$ modulo six. Degree $14$ shares modulus three with
+all other degrees and requires agreement modulo two. These conditions
+also cover the pairings of $18$ with $16,20$. They exhaust all
+overlaps by $\gcd(m_e,m_f)=2^{\gcd(e,f)}-1$. Histograms of allowable
+$r$ residues count each $d$ once using the Chinese remainder theorem;
+their populations sum to $L_k$ before exclusions.
+The complete standard-library replay is
+\path{scripts/check_three_point_local_degree_sieve.py}.

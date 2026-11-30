@@ -1,0 +1,164 @@
+\section{Maximal individual orders in two dyadic three-point seeds}
+\label{sec:three-point-projective-seed-orders}
+
+Write $M_k(Y)=1+Y+Y^k$ for $k=2,4$. There are explicit sequences
+of pentanomials $M_k(X^d+X^{d-1})$ for which every nonconstant-field
+factor has the same degree and a positive number of roots attain the
+largest order allowed by their relative norm. For the quartic seed
+there are also paired roots of two pentanomials, one primitive in the
+whole ambient field and the other generating its norm-one subgroup.
+Separately, the two whole pentanomials
+\[
+              M_2(X^{1049}+X^{1045}),\qquad
+              M_4(X^{1097}+X^{1033})
+\]
+are primitive, of degrees $2098,4388$. Their full-order tests are
+given below.
+
+\paragraph{An entire quadratic-seed polynomial with equal factor degrees.}
+Put $u=5^a$ for $a\ge0$, $Q=4^u$ and $H=(Q^5-1)/(Q-1)$. Every binary
+factor of $M_2(X^{Q+1}+X^Q)$ has degree exactly $10u$. Every root
+has order dividing $3H$. For either fixed root $\beta$ of $M_2$,
+the number of roots of $z^Q(z+1)=\beta$ with order exactly $3H$ is
+\[
+                (Q+1)\frac{\varphi(H)}H+O(2^{\omega(H)}\sqrt Q).
+\]
+In particular the bound on the individual order is attained for every
+sufficiently large $a$.
+
+Indeed $z^Q=P(z)$ for $P(z)=\beta/(1+z)$. Its fixed-point equation
+$z^2+z=\beta$ is nonsplit over $\mathbb F_4$. Its eigenvalue ratio
+has order five, since fourth powering interchanges the two eigenvalues.
+Consequently $P$ has order five, and all five points of
+$\mathbb P^1(\mathbb F_4)$ form a single cycle. All $Q+1$ solutions
+of the original equation are simple and lie in $\mathbb F_{Q^5}$.
+Neither fixed point is a solution, since $u$ is odd and the fixed
+points in $\mathbb F_{16}$ are interchanged by $Q$-th powering.
+If $z$ has degree $m$ over $\mathbb F_4$, its $Q$-power orbit therefore
+has length $m/\gcd(m,u)=5$. With $u=5^a$ this gives $m=5u$, and
+$z^Q(z+1)=\beta$ puts $\mathbb F_4$ in the binary root field.
+
+The product $\prod_{i=0}^4P^i(Z)$ is a constant because zero and
+infinity are in the same orbit. At a fixed point $v$ one has
+$v^4=v+1$ and $v^5=\beta$, so this constant is $\beta$. Thus
+$N_{\mathbb F_{Q^5}/\mathbb F_Q}(z)=\beta$. Since $\beta^2$ has
+fifth power $\beta$ and $3\nmid H$, this norm class is a translate
+of the order-$H$ subgroup by an element of order three.
+
+Choose the projectivity $D$ taking $0,1,\infty$ to any three distinct
+solutions. Its coefficient twist satisfies $D^{(Q)}=P\circ D$ by
+agreement at those three points. Hence $D$ parametrizes all solutions
+over $\mathbb P^1(\mathbb F_Q)$. If $b=D^{-1}(0)$ then
+$D(b^Q)=P^{-1}(0)=\infty$. Its degree over $\mathbb F_Q$ is five,
+by the orbit of zero under $P$, so both $b,b^Q$ are finite. For
+$t\in\mathbb F_Q$ this gives $D(t)=c(t-b)^{1-Q}$, $c=D(\infty)$.
+Every nonprincipal character of the order-$H$ group pulls back by
+$(\cdot)^{1-Q}$ to a nonprincipal character of $\mathbb F_{Q^5}^\times$.
+\href{https://web.math.princeton.edu/~nmk/old/estcharsums.pdf}
+{Katz's character-sum bound, Theorem~1} gives at most $4\sqrt Q+1$
+for its sum on the normalized $Q+1$ points. Inclusion--exclusion for
+a generator of the subgroup has Fourier coefficient absolute sum at
+most $2^{\omega(H)}$, giving the formula. The main term eventually
+dominates since $\omega(H)=O(\log H/\log\log H)$ and
+$\varphi(H)/H\ge1/(1+\omega(H))$. At $u=1,5$ every factor has a
+maximal-order root: the first case is a primitive polynomial of degree
+ten, and the second gives $41$ degree-$50$ factors, all of exact
+order $3{,}301{,}759{,}257{,}603$.
+
+\paragraph{Arbitrarily large least factor degrees at fixed spacing.}
+For every cutoff $B$, an infinite arithmetic progression of odd
+relative degrees $d$ gives binary pentanomials $M_2(X^d+X^{d-1})$ with
+all irreducible factors of degree greater than $B$. In fact, for each
+fixed $0<\epsilon<1$ there are $\gg X^{1-\epsilon}$ distinct degrees
+in $[X,2X]$ admitting such a pentanomial with least factor degree at
+least $(\pi\sqrt{2/3}-o(1))\sqrt{\epsilon\log_2 X}$.
+Choose $u=5^a$ with $10u>B$. For $l=\lfloor B/2\rfloor$ put
+$L=\operatorname{lcm}_{1\le j\le l}(4^j-1)$, with empty lcm one.
+Take $d\equiv4^u+1\bmod L$ and $d>3$ odd. On every
+$\mathbb F_{4^j}^\times$, $1\le j\le l$, the binomial agrees
+with that in the equal-degree example. All binary factors have even
+degree, since their root fields contain $\mathbb F_4$. These
+pentanomials also have odd factor count by
+Section~\ref{sec:three-point-local-degree-sieve}.
+For the count observe that $L$ divides $\prod_{i\le l}\Phi_i(4)$.
+Möbius inversion gives $\log_2\Phi_i(4)=2\varphi(i)+O(1)$ uniformly,
+since $\sum_{j\ge1}|\log(1-4^{-j})|$ converges. Summing the elementary
+estimate $\sum_{i\le l}\varphi(i)=3l^2/\pi^2+O(l\log(2l))$ gives
+$\log_2 L\le 6l^2/\pi^2+O(l\log(2l))$. Choose $l$ just below
+$(\pi/\sqrt6)\sqrt{\epsilon\log_2 X}$ by a sufficiently large
+constant times $\log\log X$. The admissible degrees $2d$ occupy one
+class modulo $4L\le4X^\epsilon$, proving the assertion.
+
+\paragraph{Simultaneous primitive and norm-one generators for the quartic seed.}
+For every $u\ge1$ put $Q=16^u$, $G=Q^{15}-1$, $H=G/(Q-1)$, and fix
+$\delta^4+\delta=1$. Work in $\mathbb F_{Q^{15}}$. Each solution of
+$\delta y^Q+y=1$ gives two roots
+\[
+ \alpha=1/y,\qquad z=(\delta+\alpha)/(\delta+1)
+\]
+satisfying
+\[
+ \alpha^Q+\alpha^{Q-1}=\delta,\qquad
+ z^Q(z+1)=\delta^8,\qquad z^Q=\delta^{-4}y^{1-Q}.
+\]
+These follow by substitution using $1+\delta=\delta^4$. In particular
+they are roots of the two binary pentanomials $M_4(X^Q+X^{Q-1})$
+and $M_4(X^{Q+1}+X^Q)$, respectively. The latter equation with fixed
+$\delta^8$ has exactly one other point, $z=\delta/(\delta+1)=\delta^{-3}$.
+Its norm to $\mathbb F_Q$ is one, as is the norm of every other $z$
+by the power identity.
+
+The number of the $Q$ pairs for which $\alpha$ has exact order $G$
+and $z$ has exact order $H$ is
+\[
+               \frac38 Q\frac{\varphi(G)}G+
+                            O(2^{\omega(G)}\sqrt Q).
+\]
+In particular this simultaneously gives a primitive irreducible
+degree-$60u$ factor of the first pentanomial and a degree-$60u$
+factor of the second attaining its full norm-one order, for every
+sufficiently large $u$. The degrees follow directly from the orders,
+since $H>Q^{15/2}$ exceeds every proper binary subfield size.
+
+To see the density, the line of solutions is
+$y=(1+\delta)^{-1}+\gamma t$, $t\in\mathbb F_Q$, where
+$\gamma^{Q-1}=\delta^{-1}$. Its direction has relative degree
+$15$ since successive $Q$-th powers multiply it by
+$\delta^{-1}$, of order $15$. Thus the constant divided by the
+direction also has degree $15$. Every nonprincipal ambient character
+has line sum bounded by $14\sqrt Q$ by Katz's theorem. Write
+$y=g^v$ for a primitive $g$ and
+$\delta=g^{(G/15)c}$ for a unit $c\bmod15$. In the generator
+$g^{Q-1}$ of the norm-one group the exponent of $z^Q$ is
+$-v-4cH/15$. For $p\mid H$ outside $3,5$, nonzero $v\bmod p$
+already suffices. At $p=3,5$ one has $v_p(H)=1$:
+$H=1+Q+\cdots+Q^{14}$ and the odd-prime lifting formula gives
+$v_p(H)=v_p(15)$ since $p\mid Q-1$. Thus one further nonzero residue
+is forbidden at each of these primes. Among exponents coprime to $G$
+the surviving fraction is $(1-1/2)(1-1/4)=3/8$. On each prime
+component the Fourier coefficient absolute sum of excluding one residue
+is at most two, and of excluding two is at most three. Multiplying
+these bounds and applying the line estimate proves the count.
+
+If every prime divisor of $u$ is $3$ or $5$ (including $u=1$), the
+first pentanomial has one quartic and the second has two quartics.
+All their remaining factors have degree exactly $60u$. In fact for
+$t\ne0$, $y$ has a $Q$-power orbit of length $15$; its relative
+degree $m$ over $\mathbb F_{16}$ satisfies $m/\gcd(m,u)=15$,
+which forces $m=15u$ in this case. The $t=0$ point and the omitted
+point are rational over $\mathbb F_{16}$. In the second polynomial
+their coordinates are $\delta^{-4},\delta^{-3}$ of orders $15,5$,
+so they give distinct binary quartics. The displayed relative equations
+show that each binary root field contains $\mathbb F_{16}$, and the
+fractional linear correspondence preserves this field extension.
+At $u=2$ the two pentanomials of degrees $1024,1028$ already have a
+jointly maximal pair. Among the eight degree-$120$ factors of the first,
+one has both maximal orders, three have just the primitive order on the
+first side, and four attain neither.
+
+The FLINT replay \path{scripts/check_three_point_seed_orders.py}
+verifies these finite cases in the binary fields. It also proves the
+degree-$2098$ and degree-$4388$ whole polynomials primitive using,
+respectively, all $11$ and $22$ distinct prime-index powers, with
+integer primality checks and complete factorizations obtained from
+\path{data/mersenne-4097-5964.json}.
