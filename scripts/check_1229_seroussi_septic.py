@@ -21,12 +21,14 @@ from check_degree_1229 import COFACTOR, PRIMES
 from check_factor_base import DATA
 
 
-def pencil(target, a, b, field, scalars):
+def pencil(target, a, b, field, scalars, expected_degree=None):
     ring = field.context()
     x = ring.gen()
     h = x*x + x + scalars[246]
     degree = max(a.degree(), b.degree())
-    require(a.gcd(b).is_one() and degree == (target.degree()+3)//2,
+    if expected_degree is None:
+        expected_degree = (target.degree()+3)//2
+    require(a.gcd(b).is_one() and degree == expected_degree,
             'incorrect pencil degree or common factor')
     compact = sum(((a[i]*b + b[i]*a) * scalars[6]**i * h**(degree-i)
                    for i in range(degree+1)), ring.zero())

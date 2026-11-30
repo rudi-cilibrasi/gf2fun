@@ -1,0 +1,135 @@
+\section{A cubic and quartic descent inside the Seroussi degree-44 place}
+\label{sec:1229-seroussi-eleven-quartics}
+
+Let $P$ be the degree-$11$ compact obtained by halving the first
+degree-$22$ source in the degree-$44$ branch of Seroussi's root.
+This is the same $P$ as in Section~\ref{sec:1229-seroussi-odd-terminal}.
+In the height-two model $(6,246)$ put $B=\mathbb F_q$, $q=1024$,
+$h=X^2+X+[246]$, $x=[6]/h(x^q)$ and $w(f)=N_{BH/H}(f(x))$.
+There is an explicit equation
+\[
+             w(P)^{q^3}=K Z
+\]
+where $K$ is primitive and $Z$ is a signed product of
+$12{,}793{,}537$ irreducible cubic norms and $9{,}717{,}503$
+irreducible quartic norms over $B$. The order of $w(P)$ remains open.
+
+\paragraph{Three successive reductions.}
+For a coprime pencil $a,b\in B[X]$ of degree $s$, put $R=[6]/h$ and
+$J=h^s(a(R)b+b(R)a)$. Its source $b\prod_{c\in B}(a+cb)$ equals
+$a^qb+ab^q$. The identity $J(x)^q=h(x)^{sq}(a^qb+ab^q)(x)$
+turns a factorization of $J$ through a target into a signed product
+for that target's $q$th power. All these alternating pencils have the
+fixed divisor $D=Xh+[6]$, since their bivariate numerator vanishes
+when its two arguments agree. The first pencil has degree seven and
+the packed masks of $a,b$ in the ten-bit convention are
+$\mathtt{17c065570497500001}$ and $\mathtt{59611ed21ae1f0f29400}$.
+The quotient $J/P$ factors in degrees $1,2,7$.
+The table counts distinct monic places with nonzero net exponent after
+each reduction, including all denominator corrections.
+\[
+\begin{array}{c|rrrrrrr}
+ \text{power of }P & 1&2&3&4&5&6&7\\\hline
+ q   &1024&509&351&283&204&170&131\\
+ q^2 &1024&98973&163277&54947&37669&0&0\\
+ q^3 &1024&523776&12806202&9717503&0&0&0
+\end{array}
+\]
+The column headings are place degrees over $B$. For the second row,
+ordinary sublines halve $88$ sextics into cubics. Alternating
+pencils of degree four treat $31$ sextics. Degree-five pencils
+treat the last $51$ sextics and all $131$ septics. For the third row take a degree-four pencil for
+each of the $37{,}669$ distinct quintics $p$. In every case
+$J=pD L$ with $0\le\deg L\le4$. In the search, divisibility by
+the target is linear in the minors $a_i b_j+a_j b_i$.
+The quadratic Pl\"ucker equations select decomposable minors;
+affine slices over $B$ gave the recorded pencils.
+Direct polynomial division checks each certificate.
+The sum of the signed weights of the quintics is $1{,}015{,}111$.
+Each weight $e$ contributes $4qe$ at $h$ and $-qe$ at $D$.
+The constants multiplying the three monic signed products in the
+original relative field are $[380]$, $[973]$ and $[338]$.
+
+All $1024$ linear and all $523{,}776$ irreducible quadratic places
+over $B$ occur. Their scalar norm logarithms and those of the
+$12{,}665$ real-circle cubics give the cofactor logarithm of their
+signed product $K$. The ten-conjugate norm, its power on the
+cofactor component, its unit exponent and the four known prime-index
+powers verify its full order. The complete signed support includes
+ten columns of the repaired quartic system, each with exponent one.
+All ten pass the four known prime-index tests.
+
+\paragraph{At least 513 pencils for each septic.}
+For every one of the $131$ actual septics the admissible degree-five
+pencils form a smooth geometrically integral curve of genus eight.
+Consequently each has between $513$ and $1537$ distinct $B$-rational
+pencils, each reducing it to places of degree at most five.
+
+Indeed let $t$ be a root of the septic and $y=R(t)$.
+A plane $\langle a,b\rangle$ in the six-dimensional space of polynomials
+of degree at most five is admissible when $a(y)b(t)+b(y)a(t)=0$.
+The seven $B$-coordinates of this expression are linear forms on
+the Pl\"ucker embedding of $\operatorname{Gr}(2,6)$. To check smoothness,
+put the two pivot columns of a coefficient matrix equal to the identity.
+On each of the fifteen charts the seven equations have eight affine
+variables. The ideal of the seven equations and the maximal minors of
+their Jacobian contains $1$ on the corresponding echelon stratum.
+For this calculation the Jacobian is taken before imposing the zero
+entries of the echelon stratum. These checks cover every geometric
+point. The resulting projective linear section is everywhere smooth
+of dimension one. It is nonempty by the projective dimension theorem. The seven
+hyperplanes form a regular sequence in the Cohen--Macaulay Pl\"ucker
+ring. Its quotient has depth two at the vertex, so the projective
+curve is connected over the algebraic closure.
+
+Write $H_1$ for the Pl\"ucker hyperplane class. The degree of
+$\operatorname{Gr}(2,6)$ is $8!/(4!5!)=14$ and its canonical class is
+$-6H_1$, as follows from the tautological description of its tangent
+bundle. Adjunction for seven hyperplanes gives
+$\omega_C=\mathcal O_C(H_1)$, hence $2g-2=14$. This is the genus-eight
+Grassmannian model studied by
+\href{https://www.math.nagoya-u.ac.jp/~mukai/paper/inha.pdf}{Mukai}.
+The Hasse--Weil bound now gives $1025\pm16\sqrt{1024}$ points.
+
+Both $t$ and $R(t)$ have degree seven over $B$, since $R$ has degree two
+and $7$ is prime. A common factor of a rational pencil would therefore
+cancel at both points. If the reduced pencil had degree at most four,
+multiplying its two members by an arbitrary common linear form would
+give a nonconstant morphism from the projective line into this smooth
+genus-eight curve. This is impossible by L\"uroth's theorem.
+Thus every rational point gives a coprime degree-five pencil up to
+change of basis. Its compact is nonzero: a nonconstant rational
+function cannot be invariant under composition with a degree-two map.
+After removing the septic and the fixed cubic its degree is at most five.
+\path{scripts/check_1229_seroussi_septic_curves.py} verifies all $1965$
+affine chart calculations with Singular.
+
+\paragraph{The multiplier for the original root.}
+Write $r^m=M\,w(P_{44}P_{430}P_{743})$ as in
+Section~\ref{sec:1229-seroussi-cubic-orders}, with $m=10\cdot2^{643}$.
+In the first subline for $P_{44}$ the chosen source has weight one.
+In its own subline the compact $P$ has weight $-q$.
+After substitution the known multipliers for $w(P_{44})^{q^4}$
+and $r^{mq^4}$ respectively are
+\[
+       K_{44}=W_0^{-(22q^3+11q^2)/2}K^{-1},
+             \qquad K_r=M^{q^4}K_{44}.
+\]
+Indeed the two sublines contribute $w(h)^{22q^4+11q^3}$
+and $w(h)^q=W_0^{-1/2}$. Both multipliers have full order in $H$
+by the same cofactor and prime-index tests. The other degree-$22$
+and degree-$11$ factors in those sublines, and $P_{430},P_{743}$ in
+the root equation, retain their indicated roles.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_eleven_quartics.py} rebuilds the
+degree-$44$ and degree-$22$ incidences, verifies the pencils from
+\path{data/degree-1229-seroussi-eleven-quartics.json.gz}, regenerates
+the signed places and checks the multipliers. The
+\texttt{--full-product} option multiplies every final factor in the
+original relative field. The \texttt{--export-terms} option writes the
+signed masks for further descent.
+\path{scripts/check_1229_seroussi_eleven_pencil_logs.py} checks the
+intersection with the repaired square and accepts its recovered
+quartic vector to evaluate the ten individual logarithms.
+\end{sloppypar}

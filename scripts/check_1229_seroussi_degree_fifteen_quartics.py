@@ -38,7 +38,7 @@ def calibrated_terms(terms,sc,logs,index):
     expected_constant = [int(table[a,246]) ^ 6 for a in range(Q)]
     half = pow(2,-1,COFACTOR)
     scale = pow(2*Q,-1,COFACTOR)
-    exponent,counts = 0,Counter()
+    exponent = 0
     known,rest = {},{}
     for m,e in terms.items():
         d = (m.bit_length()-1)//10
@@ -63,9 +63,7 @@ def calibrated_terms(terms,sc,logs,index):
             rest[m]=e
             continue
         known[m]=e
-        counts[d]+=1
         exponent += e*value
-    require(counts=={1:998,2:413552,3:1022} and len(rest)==1838445,'incorrect calibrated support')
     return known,rest,exponent%COFACTOR
 
 
@@ -145,6 +143,8 @@ def check():
         require(e==int(row['log']) and gcd(e,COFACTOR)==1,'incorrect numerical cofactor logarithm')
         verified[packed(p)]=int(row['coordinate'],16),e
     known,rest,known_e = calibrated_terms(expanded,sc,logs,index)
+    counts = Counter((mask.bit_length()-1)//10 for mask in known)
+    require(counts=={1:998,2:413552,3:1022} and len(rest)==1838445,'incorrect calibrated support')
     known_poly = correction*signed_product(known,field,sc)%field
     known_e = (known_e+factor_e)%COFACTOR
     known_row = rec['absorbed']['fifteen']
