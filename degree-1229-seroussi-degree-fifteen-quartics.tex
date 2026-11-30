@@ -1,0 +1,72 @@
+\section{The degree-fifteen Seroussi place in cubic and quartic norms}
+\label{sec:1229-seroussi-degree-fifteen-quartics}
+
+For the literal degree-$15$ denominator place $P_{15}$ in
+Section~\ref{sec:1229-seroussi-odd-cubic-constants}, there is a signed
+identity
+\[
+       w(P_{15})^{q^2}=M_{15}\,Z_{3,4}.
+\]
+Here $q=1024$, $M_{15}$ has an explicit cofactor logarithm and is
+primitive, and $Z_{3,4}$ has $1{,}049{,}265$ distinct cubic and
+$788{,}411$ distinct quartic places over $B=\mathbb F_q$.
+In particular $w(P_{15})$ and $Z_{3,4}$ generate $H^\times$.
+Combining this equation with the degree-$51$ equation of the preceding
+section gives another primitive multiplier for the whole Seroussi root.
+
+Write $h=X^2+X+[246]$, $R=[6]/h$, and $D=Xh+[6]$. Take the actual
+$3{,}076$ quintics $t$ in the preceding section with their signed
+exponents $e_t$; these satisfy $\sum_t e_t=q+1$. For every $t$
+the certificate specifies coprime $a,b\in B[X]$ of maximum degree
+four such that
+\[
+ J=h^4(a(R)b+b(R)a)=tDL,\qquad 0\le\deg L\le4 .
+\]
+The fixed factor $D$ comes from $R(X)=X$. In the original field
+$J(x)^q=h(x)^{4q}(a^q b+ab^q)(x)$. The source factors as
+$b\prod_{z\in B}(a+zb)$, whose members all have degree at most four.
+The previous identity for $P_{15}(x)^q$ then gives
+\[
+ P_{15}(x)^{q^2}=[432]h(x)^{5q^2+4q(q+1)}D(x)^{-q(q+1)}
+                       \prod_f f(x)^{n_f}.
+\]
+The last product consists of the monic source and compact factors,
+with common factors collected. There are $2{,}254{,}017$ distinct
+places with nonzero net exponent:
+\[
+\begin{array}{c|rrrr}
+  \deg_B f&1&2&3&4\\\hline
+  \#f&998&413{,}552&1{,}050{,}287&789{,}180 .
+\end{array}
+\]
+The replay multiplies all of them in the original field, including
+their signs, and also obtains $[432]$ from the leading coefficients.
+
+The fixed cubic factors as $(X+[569])(X^2+[568]X+[661])$.
+Its norm is in the solved scalar table. Absorb both displayed
+corrections, all linear and quadratic terms in the table, and the
+$1{,}022$ cubics of the form $(X+c)h+[6]bX+[6]$, whose logarithms
+are real circle sums. This absorbs $415{,}572$ places.
+
+An additional $769$ quartics in this product have distinct numerical
+logarithms modulo $C$ and individually have full order after taking
+their norms. For each quartic $P$, the certificate supplies a quadratic
+factor $p$ over $B_2=\mathbb F_{q^2}$ and $a,c\in B$, $b\in B_2$
+with $b+\bar b=1$, $ac\ne b\bar b$. The compact polynomial
+$[6](aX+b)+(\bar bX+c)h$ is divisible by $p$ with residual degree at
+most one and $p\bar p=P$. Thus its circle sum uses only solved linear
+norms, as in Section~\ref{sec:1229-seroussi-degree-ten}. These $769$
+substitutions bring the absorbed count to $416{,}341$. The verifier
+recomputes the numerical logarithms, takes the ten-conjugate norms in
+the original field and tests the four other prime components, both
+individually and for the updated multiplier $M_{15}$.
+The revised whole-root multiplier
+$M'W_0^{25891/2}/M_{15}$ passes the same exponent and order checks.
+The root order remains open.
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_degree_fifteen_quartics.py}
+reads \path{data/degree-1229-seroussi-degree-fifteen-quartics.json.gz}
+and \path{data/degree-1229-seroussi-degree-fifteen-circle-logs.json.gz}.
+Its \texttt{--factors} argument takes the C++17 executable built from
+\path{scripts/factor_1229_seroussi_quintic_pencils.cpp}.
+\end{sloppypar}
