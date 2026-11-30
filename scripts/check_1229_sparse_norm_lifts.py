@@ -2,7 +2,7 @@
 
 Build check_1229_sparse_norm_lifts.cpp with C++17, NTL and GMP and provide
 the executable path. --census replays the four exhaustive weight minima
-and the arbitrary-outer-polynomial cubic test.
+and the lower bounds for rational norm height.
 """
 
 import argparse
@@ -15,15 +15,15 @@ from random import Random
 import subprocess
 
 from flint import fmpz
-import numpy as np
 
-from check_1229_elliptic_monomial_graphs import exponents
+from check_1229_elliptic_monomial_graphs import exponents, projective_images
 from check_1229_frobenius_height import read_supports
 from check_1229_quadratic_elliptic_cardinalities import check_ecpp
+from check_1229_reciprocal_lifts import lifts
 from check_degree_1229 import GROUP, KNOWN, N, PRIMES
 from check_factor_base import DATA
 from check_scalar_order_bound import gcd_poly
-from check_three_point_sparse_pullbacks import require
+from check_three_point_sparse_pullbacks import mask_polynomial, require
 
 
 # Each listed polynomial and its reciprocal are counted. Masks encode binary
@@ -122,31 +122,30 @@ def parity_tests(rows, width):
                 vector ^= 1 << (row.bit_length()-1)
         require(all((row & vector).bit_count() % 2 == 0 for row in rows), "invalid dual vector")
         checks.append(vector)
-    return np.array([sum(((v >> j) & 1) << i for i, v in enumerate(checks))
-                     for j in range(width+1)], dtype=np.uint64)
+    return [sum(((v >> j) & 1) << i for i, v in enumerate(checks)) for j in range(width+1)]
 
 
-def cubic_gaps():
-    n = 3*N
-    count = 0
-    for a, b in pencils(3):
-        if (a, b) == (8, 1):
-            continue
-        count += 1
-        signatures = parity_tests(basis(a, b), n)
-        target = signatures[0] ^ signatures[-1]
-        taps = signatures[1:-1]
-        require(not np.any(taps == target), "possible trinomial")
-        sorted_taps = np.sort(taps)
-        # Including repeated positions can only enlarge this trial set.
-        for j in range(1, len(taps)):
-            wanted = target ^ taps[j] ^ taps[:j]
-            loc = np.searchsorted(sorted_taps, wanted)
-            require(not np.any(sorted_taps[np.minimum(loc, len(taps)-1)] == wanted),
-                    "possible five-term pullback")
-    require(count == 15, "missing binary cubic pencil")
-    require((49-1)*(49+2)//2 < N and comb(19, 3)+comb(18, 2) < N, "height threshold failed")
-    print("All fifteen nonmonomial cubic pencils exclude both weights; norm height gap verified.")
+def check_norm_gaps(backend):
+    for d in (3, 4, 5):
+        n = d*N
+        count = 0
+        for a, b in pencils(d):
+            if (a, b) == (1 << d, 1):
+                continue
+            if d != 3:
+                if b % 2 == 0 or all(i % 2 == 0 for i in exponents(a | b)):
+                    continue
+            count += 1
+            signatures = parity_tests(basis(a, b), n)
+            # Repeated tap positions in this test can only enlarge the trial set.
+            lines = [" ".join(map(str, [n, *signatures]))]
+            require(native(backend, "incidence", lines) == [False], "possible sparse pullback")
+        require(count == {3: 15, 4: 40, 5: 170}[d], "missing pencil")
+        print("Relative degree", d, "excluded pencils", count, flush=True)
+    for d, threshold in ((2, 50), (3, 20), (4, 14), (5, 13)):
+        e = threshold-1
+        require(comb(e, d)+comb(e-1, d-1) < N <= comb(e+1, d)+comb(e, d-1),
+                "incorrect general norm-height threshold")
 
 
 @cache
@@ -190,9 +189,43 @@ def order_checks(backend):
             powers.append(G//(relative//prod(primes)))
         answers = native(backend, "powers", [mask_line(f), " ".join(map(str, [len(powers), *powers]))])
         require(answers == [True]+[False]*(len(powers)-1), "incorrect subgroup projection")
+        if d == 4:
+            direct = from_taps(basis(24, 1), (10, 260, 1228))
+            images = projective_images(mask_polynomial(direct), d*N)
+            theta = images[2, 3]
+            require(direct.bit_count() == 57 and theta.bit_count() == 147 and
+                    images[3, 1].bit_count() == 289, "incorrect quartic projective weights")
+            tests = [relative, *[relative//p for p in primes]]
+            require(native(backend, "powers", [mask_line(theta), " ".join(map(str, [len(tests), *tests]))])
+                    == [True]+[False]*len(primes), "incorrect exact norm-one order")
+    circle = GROUP+2
+    primes = [p for p in relative_primes() if circle % p == 0]
+    f, _ = lifts((1, 512, 1227))
+    powers = [circle, *[circle//p for p in primes]]
+    require(native(backend, "powers", [mask_line(f), " ".join(map(str, [len(powers), *powers]))])
+            == [True]+[False]*len(primes), "wrong cubic tower seed")
     floor = 306915609028624514345
     require((q+1)*(q*q+1)*KNOWN*floor > 1 << 4041, "order bound failed")
     print("The 57-term lift has index exactly the sparse root index; its order exceeds 2^4041.")
+
+
+def upper_circle(backend):
+    m = 2*N
+    candidates = [sum(1 << i for i in (0, m, 2*m))]
+    for j in range(1, m):
+        candidates.append(sum(1 << i for i in (0, m-j, m, m+j, 2*m)))
+    passed = native(backend, "irreducible", [mask_line(f) for f in candidates])
+    winners = [j for j, ok in enumerate(passed) if ok]
+    require(len(passed) == m and winners == [773, 1423, 1997], "upper circle census failed")
+    total = (GROUP+1)**2+1
+    primes = [p for p in relative_primes() if total % p == 0]
+    for j, index in ((773, 5), (1423, 1), (1997, 1)):
+        order = total//index
+        powers = [order, *[order//p for p in primes if order % p == 0]]
+        require(native(backend, "powers", [mask_line(candidates[j]),
+                                          " ".join(map(str, [len(powers), *powers]))])
+                == [True]+[False]*(len(powers)-1), "wrong sparse circle order")
+    print("Two pentanomials generate the full upper circle; the third has index five.")
 
 
 if __name__ == "__main__":
@@ -203,5 +236,6 @@ if __name__ == "__main__":
     executable = args.backend.resolve()
     order_checks(executable)
     if args.census:
+        upper_circle(executable)
         weight_census(executable)
-        cubic_gaps()
+        check_norm_gaps(executable)
