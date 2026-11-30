@@ -1,0 +1,183 @@
+\section{A degree-five norm on the quartic and six sparse specializations}
+\label{sec:1229-quartic-norm-units}
+
+Let $C/\mathbb F_8$ be the smooth plane quartic of
+Section~\ref{sec:1229-genus-three-pencils}, with its coefficient masks $[a]$.
+The following cubic gives a degree-five rational function $U$ whose
+field norm is exactly the coordinate $X$:
+\[
+ \begin{split}
+ S={}&[3]+[3]X+[6]X^2+X^3+([4]+X+X^2)Y+(1+[7]X)Y^2+Y^3,\\
+ U={}&[7]X^2/S,\qquad N_{k(C)/k(X)}(U)=X,\qquad k=\mathbb F_8 .
+ \end{split}
+\]
+In six explicit degree-$1229$ specializations a single root $u$ of
+a binary irreducible of degree $14748$ has norm equal to the sparse
+root $r$ over the eight-element constants. Three of the six also give
+the exact index of $r$ in an extension of binary degree $4916$ without
+any adjustment by a constant.
+
+\paragraph{All units supported above zero and infinity.}
+Write the six boundary places in the order
+$A_0,B_0,U_0,A_\infty,B_\infty,U_\infty$ of
+Section~\ref{sec:1229-genus-three-pencils}, with degrees $(1,1,2,1,1,2)$.
+The affine coordinate ring of $C$ is a principal ideal domain. Indeed,
+$B_\infty-A_\infty$ is nonprincipal, since a function with one simple
+pole would give a degree-one map to the projective line. Its class
+generates the group of prime order $1229$. Removing $A_\infty$ removes
+the degree part of the Picard group, and removing $B_\infty$ kills its
+remaining degree-zero part. The smooth affine coordinate ring is Dedekind.
+
+For functions with divisor supported on the six places, the following
+five polynomial functions are a multiplicative basis modulo $k^\times$.
+The four columns of strings encode coefficients in ascending powers of
+$X$ at successive powers of $Y$, starting with $Y^0$. The right column
+gives the zero divisor of the \emph{homogeneous section} of degree $d$.
+\[
+\begin{array}{c|llll|c}
+d& Y^0&Y^1&Y^2&Y^3& \text{zero multiplicities}\\ \hline
+1&01&0&&&(1,1,1,0,0,0)\\
+3&3361&411&17&1&(0,5,1,3,0,1)\\
+4&21615&7772&715&21&(5,6,0,1,4,0)\\
+5&700557&63750&4306&471&(0,3,2,9,4,0)\\
+7&64325155&1543660&475360&67161&(0,3,0,0,23,1)
+\end{array}
+\]
+Local expansions at the four rational branches and at a root of the
+quadratic branch polynomial $Y^2+[4]Y+[6]$ verify these orders.
+Their weighted sum $4d$ accounts for all zeros. To obtain the divisor
+of the affine function, subtract $d(0,0,0,1,1,1)$ from each row.
+The six-place degree-zero divisor lattice has integral coordinates
+obtained by omitting $A_\infty$. In these coordinates the five rows
+have determinant of absolute value $1229$. The image in $J(k)$ is
+all of $J(k)$, since it contains $[B_\infty-A_\infty]$. Hence the
+rows span its entire kernel.
+
+In units of $[B_\infty-A_\infty]$, the classes of the six places after
+subtracting their degree times $A_\infty$ are $(925,1202,526,0,1,194)$.
+These values annihilate all five rows modulo $1229$ and have the prescribed
+normalization. The divisor of $U$ is $(2,-3,1,-2,1,0)$ and its positive
+and negative parts both have degree five. This is the unique boundary
+divisor of a function of degree at most five with norm a constant times
+$X$. To check uniqueness, enumerate disjoint effective divisors
+$A,B$ of equal degree at most five on the six places. Keep $v=A-B$
+when $v_1+v_2+2v_3=1$ and its dot product with the six class values
+vanishes modulo $1229$. The only result is the displayed vector.
+The determinant of multiplication by $S$ equals $[5]X^7$, and
+$[7]^4=[5]$, fixing the norm constant.
+
+For the three functions $h_i$ from the earlier seven sparse fibres,
+the exponent vectors in this basis are
+\[
+ (424,-200,161,-112,-18),\quad(-155,305,31,-75,-34),\quad
+ (960,-105,-192,187,52).
+\]
+Multiplying the vectors by the divisor matrix gives the divisors of the
+$h_i$. Constants disappear under the norm from $\mathbb F_{8^{1229}}$
+to $\mathbb F_{2^{1229}}$. Substitution reproduces each of the 21 binary
+field elements in the earlier receipt.
+
+\paragraph{A bivariate equation and its binary fields.}
+The field $k(X,U)$ equals $k(C)$, since the common index divides the
+coprime degrees four and five. The equation $\sum_{j=0}^4 B_j(X)U^j=0$
+has coefficient strings
+\[
+ B_0=00001,\quad B_1=001626,\quad B_2=064544,\quad
+ B_3=226345,\quad B_4=0001 .
+\]
+Indeed $N_{k(C)/k(X)}(US+[7]X^2)$, treating $U$ here as an
+indeterminate, equals $[5]X^4\sum_j B_j(X)U^j$.
+Reading this equation in $X$ also gives
+$N_{k(C)/k(U)}X=[2]U^2/([6]+[4]U+[5]U^2)$.
+
+Put $n=1229$, $q=2^n$, $H=\mathbb F_q$, $E=\mathbb F_{q^3}$ and
+$L=\mathbb F_{q^{12}}$. For each row below the receipt supplies the binary
+minimal polynomial of $u\in L$. To obtain it, specialize the quartic in
+$U$ at $X=r$ over $E$. In the power basis of its root, take the constant
+binary coefficient of $1,u,u^2,\ldots$ and recover the binary recurrence
+from $2\cdot14748$ terms. Verification starts directly from the published
+irreducible and checks the two coordinates in its own binary quotient.
+Write $v=N_{L/\mathbb F_{q^4}}u$, $w=N_{L/\mathbb F_{4096}}u$, and let
+$I(r)=(q-1)/\operatorname{ord}(r)$. Then
+\[
+ N_{L/E}u=r,\qquad N_{\mathbb F_{q^4}/H}v=r^3,\qquad
+ [\mathbb F_{q^4}^\times:\langle v\rangle]=jI(r).
+\]
+\[
+\begin{array}{c|rrrrrr}
+ \text{taps}&(1,2,627)&(1,3,740)&(1,8,295)&(1,26,873)&(1,30,857)&(1,30,965)\\
+ \hline
+ \operatorname{ord}(w)&585&585&195&585&117&39\\
+ j&1&1&3&1&5&15
+\end{array}
+\]
+The known fourteen relative prime divisors of $(q+1)(q^2+1)$ are
+distinct. Direct powers test each one and all four known base primes.
+The relative order is coprime to $q-1$, and cubing preserves the order of
+$r$. This proves the index formula including its unknown base factor.
+
+Multiplying $u$ by any $\xi\in\mu_{585}\subset\mathbb F_{4096}^\times$
+preserves $N_{L/E}u=r$, since $\mu_{585}$ is the kernel of the norm to
+$k$. The new constant norm is $w\xi^n$. As $\gcd(n,585)=1$, it ranges
+over this entire kernel. The norm from $\mathbb F_{4096}$ to
+$\mathbb F_{16}$ is the $273$rd power. Its projections at $3$ and $5$
+detect exactly the two relative primes that a twist can change, by
+transitivity through $\mathbb F_{q^4}$. Thus precisely $312,156,78,39$
+of the twists have $j=1,3,5,15$, respectively. Among the $312$ with
+$j=1$, precisely $288$ also attain the maximum constant norm order $585$.
+
+\paragraph{Order farther up the extension.}
+For every twist of constant norm order $585$ the order in $L$ exceeds
+$2^{4474}$. Besides the full quartic relative order and the published
+base lower bound, this uses $q^2-q+1$ and $q^4-q^2+1$. The former
+has known factors $3,147481,15626381340863044838842129993$.
+Write the latter as the product of
+$q^2+q+1\pm2^{615}(q+1)$. In the minus factor remove
+$13$, $753917761$, $5282517249173664529$ and
+$89371507939808928744006664501$. In the plus factor remove $103237$.
+The two candidate lists come from the
+\href{https://factordb.com/index.php?id=1100000000934016423}{sixth}
+and \href{https://factordb.com/index.php?id=1100000002497524856}{twelfth}
+cyclotomic records. The verifier proves primality of the listed factors
+and tests a nontrivial projection for each of the three coprime residual
+integers. Every prime in a residual has binary order $dn$, where
+$d=6$ or $12$, since $\Phi_d(2^n)=\Phi_d(2)\Phi_{dn}(2)$ and the
+residual is coprime to $dn$. A progression product through
+$1+dn\,2^{24}$ excludes all smaller residual primes. The full
+$3^2$ and $5$ components for these twists follow from $\operatorname{ord}(w)=585$.
+All the probes outside $585$ are invariant under twisting. The base
+cofactor test for $r$ is still unresolved.
+
+\paragraph{An obstruction to putting both coordinates in the binary field.}
+The curve $C/k$ has no descent to $\mathbb F_2$. If there were one,
+its rational Jacobian group over $\mathbb F_2$ would have order dividing
+$1229$ and at most $(1+\sqrt2)^6<1229$, hence order one. Two distinct
+rational points would give a nontrivial class. The count over
+$\mathbb F_2$ is therefore at most one and is congruent to
+$15$ modulo three, so it is zero. There would then be five degree-three
+places over $\mathbb F_2$, all in the same divisor class. For any one
+of them, say $D$, Riemann--Roch gives $\ell(D)=1+\ell(K_C-D)=1$,
+since $K_C-D$ has degree one and there are no rational points.
+This contradicts the five distinct effective representatives.
+
+Consequently, on any birational model in
+$\mathbb P^1\times\mathbb P^1$ with coordinate degrees $a,b$ over $k$,
+a point whose two coordinates belong to a common binary field of
+degree prime to three has degree at most $2ab$ over $k$.
+Indeed the binary field's Frobenius acts nontrivially on $k$ and
+fixes the two coordinates. The model and its coefficient conjugate
+are distinct, since equality would descend the model and its
+normalization. Their intersection has degree $2ab$.
+The bound persists under independent projective changes of coordinates
+over $k$. In particular, the degree-$1229$ coordinate $r$ and any
+such transformed degree-five coordinate on this model cannot both
+have their values in $H$.
+
+\begin{sloppypar}
+Run \path{scripts/check_1229_quartic_norm_units.py} to verify the
+divisor basis, the minimum, both coordinate polynomials and all seven
+earlier specializations. For the six new binary models, compile
+\path{scripts/check_1229_quartic_norm_units.cpp} with NTL and GMP
+and pass its path with \texttt{--ntl}. The input masks are in
+\path{data/degree-1229-quartic-norm-units.json}.
+\end{sloppypar}
