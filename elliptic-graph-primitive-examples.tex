@@ -1,0 +1,114 @@
+\section{Primitive pentanomials on the quintic and tripling graphs}
+\label{sec:elliptic-graph-primitive-examples}
+
+Put $U_d=1+X^3+X^d$, $D_d=X^2+X^{d-1}$, and
+$f_d=U_d/D_d$ for $d=5,9$. The table gives primitive binary
+pentanomials $P=X^n+X^c+X^b+X^a+1$ whose residue $r=X\bmod P$
+satisfies $f_d(r^u)=r^v$. In every row the two graph coordinates are
+distinct and are themselves primitive.
+\[
+\begin{array}{r|r|rrr|r r}
+ n&d&a&b&c&u&v\\\hline
+ 44431&5&15312&29119&38280&-7656&21463\\
+ 44431&9&18847&25584&38376&-4264&14583\\
+ 84211&5&32211&53685&62737&10737&41263\\
+ 86243&5&30975&51625&65593&10325&44943\\
+ 86243&9&30041&56202&84303&-9367&20674\\
+ 110503&5&1428&2380&109551&476&108599
+\end{array}
+\]
+Indeed, normalizing $U_d(X^u)+X^vD_d(X^u)$ by its least exponent gives
+exactly $P$. The denominator is coprime to the numerator.
+For $n=44431=157\cdot283$ and $84211$ the checker verifies irreducibility
+and $r^{(2^n-1)/p}\ne1$ for all nine and four distinct prime divisors,
+respectively, using the complete factorizations in
+Sections~\ref{sec:complementary-44431} and~\ref{sec:sparse-prime-quotient-sets}.
+For the other two degrees Lucas--Lehmer proves that $2^n-1$ is prime,
+so irreducibility suffices. In each case $\gcd(uv,2^n-1)=1$ and
+$u\not\equiv v\pmod {2^n-1}$.
+
+\paragraph{Positive Frobenius powers on the two graphs.}
+Write $\pi$ for binary Frobenius. On $E_5:y^2+y=x^3+x$, the
+endomorphisms $1+\pi$ and $1-\pi$ act on abscissas by
+$x+1$ and $x+1+1/(x^2+x)^2$ respectively, by the chord formula.
+Their composite $\psi_5=1-\pi^2$ therefore acts by $f_5$.
+On $E_9:y^2+y=x^3$, $\psi_9=[3]$ acts by $f_9$.
+For instance, $x(2P)=x^4$ and the slope of the chord from $P$ to $2P$
+is $(1+x^3+x^6)/(x+x^4)$, giving the stated numerator and denominator.
+Both curves have $P\mapsto-P$ given by $(x,y)\mapsto(x,y+1)$.
+
+For each $d=5,9$ and $q=2^h$, $h\ge1$, consider the two pentanomials
+\[
+ X^qD_d(X)+U_d(X),\qquad X D_d(X^q)+U_d(X^q).
+\]
+\emph{The only irreducible polynomial in these four families is the primitive
+$X^8+X^6+X^5+X^3+1$ at $(d,q)=(5,4)$ in the first orientation.}
+In the tripling family with odd $h$, the number of irreducible factors
+of each degree is even. With even $h$ every irreducible factor has degree
+at most $\sqrt q+2$ or $3\sqrt q$, respectively.
+
+To see this, the finite roots in each orientation are the abscissas of
+the nonidentity points in the two kernels
+\[
+ \ker(\pi^h\pm\psi_d),\qquad
+ \text{respectively}\qquad \ker(\pi^h\psi_d\pm1).
+\]
+Frobenius fixes each kernel as a set. Their orders $M_+,M_-$ are the
+endomorphism norms, odd because $\pi^h$ is divisible by $\pi$ while
+$\psi_d$ has odd norm. Hence both endomorphisms are separable.
+In the first orientation a common point satisfies
+$2\pi^hP=0$, and in the other it satisfies $2P=0$.
+Both curves have no nonzero geometric $2$-torsion. Thus the kernels
+meet only at the origin, and each contributes $(M_\pm-1)/2$ abscissas.
+Their sum is $q+d-1$ or $qd$ by the parallelogram law for the norm.
+These are the polynomial degrees, so all roots are simple.
+
+For $d=5$ the triangle inequality for the complex endomorphism norm
+gives $\sqrt{M_\pm}\ge\sqrt q-\sqrt5$ for the first orientation and
+$\sqrt{M_\pm}\ge\sqrt{5q}-1$ for the second. Both kernels therefore
+give factors for $h\ge4$ in the first orientation, and for every $h$
+in the second. Direct factorization at $h=1,2,3$ in the first orientation
+gives the factor degrees $(2,4),(8),(2,10)$, respectively. At degree
+eight all three prime-index powers for $3,5,17$ are nonidentity.
+
+For $d=9$ we have $\pi^2=-2$. When $h=2k+1$, put $t=(-2)^k$.
+The kernels have odd order $q+9$ or $9q+1$ respectively. Each is
+cyclic: if it contained $E[\ell]$ for an odd prime $\ell$, then
+$\pi$ would be scalar modulo $\ell$ by the kernel equation
+$t\pi=\pm3$ or $3t\pi=\pm1$, since the kernel order is coprime to
+$6$. But the characteristic polynomial $X^2+2$ on $E[\ell]$ has
+nonzero discriminant modulo $\ell$. On the two cyclic groups of the
+same order the Frobenius scalars differ by sign. They therefore induce
+identical orbit lengths and multiplicities on abscissas. When $h=2k$
+the kernels are the full torsion groups $E[|(-2)^k\pm3|]$ or
+$E[|3(-2)^k\pm1|]$. For a point of exact odd order $e>1$ the abscissa
+degree is at most twice the multiplicative order of $-2$ modulo $e$
+up to sign, hence at most $\varphi(e)$. The claimed bounds follow
+from $e\le 2^k+3$ or $3\cdot2^k+1$, and are below the two
+pentanomial degrees for every $k\ge1$.
+
+In fact the exact largest factor degree in each even-$h$ orientation is
+$\max_{m>1}2\operatorname{ord}^{\pm}_m(2)$, with $m$ ranging over its
+two displayed torsion moduli and $\operatorname{ord}^{\pm}$ denoting order
+modulo sign. For each odd prime $\ell\mid m$, the nonscalar action of
+$\pi$ on $E[\ell]$ admits a vector independent of its image. Lifting
+these choices and applying the Chinese remainder theorem gives
+$P\in E[m]$ with $(P,\pi P)$ a basis over $\mathbb Z/m$.
+No odd iterate of $\pi$ fixes $x(P)$, and the first positive even
+iterate is exactly $2\operatorname{ord}^{\pm}_m(2)$. For every other
+point in $E[m]$ that same iterate fixes its abscissa.
+The larger $m$ is $2^k+3$ or $3\cdot2^k+1$. Thus $3$ belongs to the
+subgroup generated by $2$ modulo sign. All positive integers
+$2^i3^j<m/2$ are distinct there, as two such integers cannot add up
+to $m$. Taking $0\le i,j\le\lfloor(k-2)/3\rfloor$ gives a factor
+degree at least $2(1+\lfloor(k-2)/3\rfloor)^2$ for $k\ge2$.
+
+\begin{sloppypar}
+The finite checks are in
+\path{scripts/check_elliptic_graph_primitive_examples.py}.
+Supply the compiled \path{scripts/check_large_prime_degree_supports.cpp}
+for the high-degree checks. The option \texttt{--aligned-only} factors
+all four binary polynomials through $h=7$. The separate option
+\texttt{--prime-proofs} also replays the previously published integer
+certificates for the composite-order degrees.
+\end{sloppypar}
