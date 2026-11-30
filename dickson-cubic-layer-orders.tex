@@ -1,0 +1,163 @@
+\section{Root orders in successive cubic Dickson norm extensions}
+\label{sec:dickson-cubic-layer-orders}
+
+Let $m\ge5$ be coprime to $6$, put $q=2^m$, and take $u_0$ of order
+$q+1$. Choose $u_j^3=u_{j-1}$ and put $b_j=u_j+u_j^{-1}$.
+Write $P$ for the binary minimal polynomial of $b_0$. The whole
+polynomial $P(D_{3^j})$ is irreducible of degree $n_j=m3^j$;
+its root $b_j$ has norm $b_{j-1}$ to the preceding field.
+The following bound is on the component of its multiplicative order
+contributed by that single cubic step. Put $R=2^{n_{j-1}}$ and
+\[
+ e_j=\operatorname{ord}\bigl(b_j^{R^2-1}\bigr),\qquad
+ H_j=(3^j-1)/2.
+\]
+Then $e_j\mid R^2+R+1$, and
+\[
+ \operatorname{ord}(b_j)=\operatorname{ord}(b_0)\prod_{i=1}^j e_i,
+ \qquad
+ e_j\ \ge\sum_{h=0}^{H_j}[Z^h]
+ \prod_{\substack{a\ge1\\(a,6)=1}}
+     \left(\frac{1+Z^a}{1-Z^a}\right)^m .
+\]
+In particular, with fixed $m$ the lower limit of
+$\log_2(e_j)/\sqrt{n_j}$ is at least $\pi/(\sqrt6\log 2)$.
+For the whole root the lower limit is at least
+$\pi/(\sqrt6(1-3^{-1/2})\log2)$, by multiplying any fixed number
+of the latest bounds and then summing the geometric series.
+Throughout this tower the whole-polynomial weight is
+$O_P(n_j^{\log_2((1+\sqrt5)/2)})$.
+
+First $u_j$ has exact order $3^j(q+1)$, since $3\mid q+1$.
+The least positive $k$ with $2^k\equiv\pm1\pmod{q+1}$ is $m$:
+for $0<k<m$ both $2^k\pm1$ are smaller than $q+1$.
+For $k=ml$ the sign must be $(-1)^l$, and
+$v_3(q^l-(-1)^l)=1+v_3(l)$. Thus the trace $b_j$ has degree $m3^j$.
+The cubic $X^3+X+b_{j-1}$ is its relative minimal equation, giving
+the norm. As $R\equiv-1\pmod3$, $R-1$ and $R^2+R+1$ are coprime;
+also $R+1$ is coprime to $R^2+R+1$. The norm and the indicated
+$(R^2-1)$st power therefore recover the two full coprime order components.
+
+\paragraph{Independent functions for the new component.}
+Write $u_j=v\eta$, with $v$ of order $L=(q+1)/3$ and $\eta$ of
+order $3^{j+1}$. The degree of $\eta$ over $K=\mathbb F_{q^2}$ is
+$D=3^j$ by the same $3$-adic calculation. The order of $4$ modulo
+$L$ is $m$: it divides $m$, and any proper divisor is at most $m/5$,
+whereas $4^{m/5}-1<L$. As $v\in K$ and
+$\omega=\eta^{R^2-1}$ has exact order three,
+\[
+ b_j^{R^2-1}=\omega^{-1}
+              \left(\frac{1+\omega v\eta}{1+v\eta}\right)^2 .
+\]
+For each positive odd $a$ coprime to $3$, choose
+$\epsilon\in\{1,-1\}$ with $\epsilon a\equiv1\pmod3$.
+The powers of $4$ modulo $3^{j+1}$ are precisely the residues
+$1\bmod3$, since $4$ has order $D$. In the solutions $l$ of
+$4^l\equiv\epsilon a\pmod{3^{j+1}}$, the exponents $l$ run through
+all residue classes modulo $m$, since $(D,m)=1$. Taking $4^l$th
+powers in the last identity therefore realizes, at $X=\eta$, the
+squares of $m$ rational functions of the form
+\[
+        c\frac{1+\omega^{\epsilon} w X^a}{1+w X^a},
+        \qquad c\in\mathbb F_4^*,\quad
+        w\in\{v^{\epsilon 4^i}:0\le i<m\}.
+\]
+For the negative sign this follows by replacing $X^a$ by $X^{-a}$
+and reversing both linear factors. All evaluated squares belong to
+the cyclic group of order $e_j$.
+
+These rational functions are multiplicatively independent modulo
+constants. Every numerator zero has order divisible by three,
+whereas all denominator zeros have order prime to three.
+For any given $a,w$, the denominator has a zero of exact order $aL$:
+choose an $a$th root of $w^{-1}$ of this order in the cyclic group
+of $aL$th roots of unity. Such a choice exists since an exponent
+coprime to $L$ can be lifted modulo $aL$ to one coprime to $aL$.
+At the largest $a$ in a proposed relation that zero occurs in no
+smaller denominator and in no other denominator at the same $a$.
+
+For an integer exponent vector $(k_{a,i})$ of cost
+$\sum a|k_{a,i}|\le H_j$, form the product of these functions.
+Two different vectors cannot have the same evaluated square:
+squaring is injective, and after clearing denominators the difference
+before evaluation is a nonzero polynomial over $K$ of degree at most
+$2H_j<D$. All factors are defined and nonzero at $\eta$; this follows
+also from the conjugate identity and $v$ of order $L>1$ prime to three.
+Counting these signed vectors gives the displayed bound. This uses
+the conjugate-product method of
+\href{https://arxiv.org/abs/0707.4034}{Ahmadi, Shparlinski and Voloch}
+with separate constants and with divisors detecting the relative component
+at each level.
+
+For the stated asymptotic let $Z=e^{-s}$ and denote the generating
+product by $G(Z)$. Expanding its logarithm gives
+$\log G(e^{-s})=2m\sum_{(a,6)=1}\sum_{r\ {\rm odd}}e^{-ars}/r
+\sim A/s$ with $A=m\pi^2/12$.
+Indeed the admissible $a$ have density $1/3$ in two residue classes
+modulo six, and $\sum_{r\ {\rm odd}}r^{-2}=\pi^2/8$.
+Under the probability proportional to $e^{-s\sum a|k_{a,i}|}$,
+the cost has mean $\sim A/s^2$ and variance $O_m(s^{-3})$
+by differentiating the series. The termwise estimates follow from
+$\sum_{a\ge1}a^l e^{-ax}\ll_l x^{-l-1}$ for $l=0,1,2$.
+For $s=(1+\delta)\sqrt{A/H_j}$ and fixed small $\delta>0$,
+Chebyshev's inequality puts probability $1-o(1)$ between
+$(1-\delta)$ and $(1+\delta)$ times the mean, below $H_j$.
+Multiplying this probability by $G(e^{-s})$ and by the exponential
+of $s$ times the lower cutoff gives a count with logarithm at least
+$(2-O(\delta)-o(1))\sqrt{AH_j}$. Let $\delta$ decrease to zero.
+
+For the weight, expand the fixed seed $P$ in the monic basis
+$1,D_1,\ldots,D_m$ and use $D_i(D_d)=D_{id}$. As in
+Section~\ref{sec:toric-dickson-primitive-compositions}, appending a
+binary digit to $i$ replaces one entry of the adjacent Dickson-weight
+pair by the sum of the two entries. Starting at $(0,1)$, after $l$
+digits the larger and smaller entries are bounded by the consecutive
+Fibonacci numbers $F_{l+2},F_{l+1}$ by induction. This proves the
+claimed bound on the sum of the weights.
+
+\paragraph{The literal sparse seed in degree 1229.}
+For $P=X^{1229}+X^{1227}+X^{512}+X+1$,
+Section~\ref{sec:1229-minimal-norm-lifts} verifies the required
+initial circle order $2^{1229}+1$. In the first seven levels the
+floors of the binary logarithms of the partition counts are
+$11,40,113,291,695,1526,2965$, respectively. The degree-$11061$
+and degree-$33183$ polynomials have respectively $905$ and $2857$
+terms. Direct powers establish that $e_2$ and $e_3$ contain every
+prime on their respective rows below, and each contains an additional
+prime greater than $2^{38}$.
+\[
+\begin{array}{c|rrr}
+j&\multicolumn{3}{c}{\text{verified prime divisors of } e_j}\\\hline
+2&73&108717772609&8544591823223503\\
+3&262657&11481319&51969356353
+\end{array}
+\]
+The candidate integers come from the two FactorDB entries
+\href{https://factordb.com/index.php?id=1100000004603164838}{for level two}
+and \href{https://factordb.com/index.php?id=1100000001120385159}{for level three}.
+After their product is removed from $R^2+R+1$, the cofactor $C$ is
+coprime to the listed primes, to $3$, and to $2^{3^j}-1$.
+For $p\mid C$, the order of two modulo $p$ divides $1229\cdot3^j$
+and does not divide $1229\cdot3^{j-1}$, since $p\ne3$.
+It must thus be $1229\cdot3^j$ by the last coprimality.
+The verifier exhausts $p\equiv1\pmod {2n_j}$ through $2^{38}$.
+It then checks the nonidentity powers at all three prime indices and
+at index $C$ in the original binary quotient. In particular
+$e_2>2^{133}$ and $e_3>2^{115}$. These bounds leave the order of the
+initial degree-$1229$ pentanomial open.
+
+\paragraph{Two towers with five consecutive primitive lifts.}
+Of the four irreducible degree-five binary pentanomials, exactly two
+start towers in which all five subsequent whole polynomials through
+degree $1215$ are primitive. Their three interior taps are
+$(1,2,3)$ and $(1,3,4)$. Their successive weights, starting with the
+seed, are $5,7,17,25,65,69$. Both have initial circle order $33$.
+The other two degree-five pentanomials give factor degrees
+$(5,5,5)$ and $(5,10)$ at the first cubic step, for taps $(1,2,4)$
+and $(2,3,4)$ respectively.
+\path{scripts/check_dickson_cubic_layer_orders.py} checks irreducibility
+and every prime-index power in each original binary quotient, using
+the complete factorization of $2^{1215}-1$. Its
+\texttt{--backend} option accepts the NTL executable from
+Section~\ref{sec:1229-minimal-norm-lifts} to replay the two larger
+original-field tests as well.
