@@ -108,6 +108,18 @@
         1
       ],
       "height": 1227
+    },
+    {
+      "j": 9883,
+      "height": 1184,
+      "numerator": [
+        160,
+        1024
+      ],
+      "denominator": [
+        20,
+        24
+      ]
     }
   ],
   "cubic_fraction": {

@@ -1,0 +1,195 @@
+\section{Finite and infinite irreducible pullbacks of the Seroussi root}
+\label{sec:1229-height-two-pullback-towers}
+
+Write $q=1024$, $B=\mathbb F_q$, $H=\mathbb F_{2^{1229}}$, $E=BH$
+and $G=2^{1229}-1$. In each of the five height-two models let
+$h(T)=T^2+T+v$, $R=u/h$, $x=R(x^q)$ and $w(P)=N_{E/H}(P(x))$.
+For a monic polynomial $P$ of degree $d$ and nonzero constant term,
+let $P^*$ be the monic normalization of $h^d P(u/h)$.
+Starting with $P_0=P$, write $P_{j+1}=P_j^*$ as long as the primes
+remain irreducible and double in degree. The last column bounds the
+number of successful steps for seeds of degree at least two.
+Explicit seeds attain the bound for $(6,246)$ and succeed at every
+step for $(6,285)$.
+\[
+\begin{array}{r r|r r|r|r}
+ u&v&\text{initial orbit length}&\text{cycle length}&
+ \text{cycle multiplier}&\text{step bound}\\\hline
+ 3&1019&29&20&293&229\\
+ 6&246&5&43&670&435\\
+ 6&285&6&27&1&\infty\\
+ 6&454&13&16&72&173\\
+ 7&88&5&27&110&275
+\end{array}
+\]
+
+\begin{theorem}
+In $(6,246)$ there are two degree-$1280$ irreducibles giving exactly
+$435$ successful steps. Their seed values at $x$ are $x^2$ and
+Seroussi's pentanomial root $r$, respectively. All $436$ prime norms
+in the first sequence are primitive. At least $423$ in the second are
+primitive, and the quotient of any two distinct Frobenius-aligned
+norms in the second sequence is primitive.
+
+In $(6,285)$ there are degree-$1264$ irreducible seeds with values
+$r$ and $g$ at $x$, where $g\in H$ is the certified primitive
+generator. All their pullbacks are irreducible. At every index
+divisible by $1229$, their norms are respectively $r^{10}$ and
+$g^{10}$. The latter has full order. The order of $r$ is open.
+\end{theorem}
+
+\paragraph{Trace test.}
+If $a$ is a root of a degree-$d$ prime, its two preimages satisfy
+$y^2+y=v+u/a$. They have degree $2d$ precisely when the absolute
+trace of the right side in $\mathbb F_{q^d}$ is one. Until the first
+failure all preimages at a given depth are a single Frobenius orbit.
+The trace for the next step is the trace down the entire preceding
+sequence of quadratic extensions. To compute it in the starting field,
+sum a function over the two inverse images. In characteristic two this
+sends $e+c/(Y+b)$ to
+\[
+ \frac{c}{h(b)}+
+ \frac{cu/h(b)^2}{T+R(b)}.
+\]
+Indeed the two preimages are $y,y+1$ and
+$(y+b)(y+1+b)=v+u/T+b^2+b$. Begin with $(b,c,e)=(0,u,v)$ and
+iterate this formula. For $P(b)\ne0$ the test for step $j+1$ is
+\[
+ \operatorname{Tr}_{B/\mathbb F_2}\!
+ \left((d\bmod 2)e_j+c_j\frac{P'(b_j)}{P(b_j)}\right)=1.          \tag{1}
+\]
+The logarithmic derivative accounts for the sum over the original
+$d$ roots. We consider seeds of degree at least two, so none of
+the rational poles is a root. The test also applies to linear seeds
+until a denominator vanishes.
+
+In each row the $b$ orbit is as recorded, with no pole of $R$.
+On returning to the first cycle point the pair $(c,e)$ is multiplied
+by the displayed scalar $\mu$. In the four finite rows
+$1,\mu,\ldots,\mu^9$ are a binary basis of $B$.
+Eleven successive cycle visits at a fixed point cannot all pass (1).
+Indeed the binary minimal polynomial of $\mu$ has degree ten and
+takes the value one at one. The corresponding linear recurrence
+would give zero for the sum of an odd number of ones. This proves
+the upper bounds. When $\mu=1$ all $33$ tests repeat after the
+initial six and the cycle of length $27$.
+
+The four recorded primes pass the first $435$ or $33$ tests, as
+appropriate. To construct them, choose for each distinct $b$ a value
+$z_b$ whose traces in (1) have the required bits. For target
+representative $U$ and model modulus $F$, impose the linear equations
+$P'(b)=z_b P(b)$ on $P=U+F D$ of the desired monic degree.
+Testing the remaining coefficients for irreducibility gives the
+four seeds. Their full polynomial masks specify the construction
+independently of the search order.
+
+\paragraph{Norms and orders.}
+With $d_i=2^i d$ and $S_i=\sum_{j=0}^{i-1}(2q)^j$, evaluation
+of the pullback at $x^q$ and removal of constant norms gives
+\[
+          w(P_i)^{q^i}=w(P_0) w(h)^{dqS_i}.
+\]
+Both $q$ and $2q=2^{11}$ have order $1229$ modulo $G$, and
+$2q-1$ is coprime to $G$. Thus $w(P_{i+1229})=w(P_i)$ in every
+infinite sequence. For the primitive seed norm $g^{10}$ at most
+one level per prime divisor of $G$ can be imprimitive in one period:
+if the correction vanishes modulo that prime, the seed passes, and
+otherwise the $1229$ geometric sums are distinct modulo the prime.
+In particular at least $1212$ of the $1229$ levels are primitive.
+
+In $(6,246)$ the known primitive anchor is $W_0=w(T)^2$ and
+$w(h)^{2q}=W_0^{-1}$. The $436$ aligned norms in the first sequence
+have exponents $1-640 S_i$ to base $W_0$. All have gcd one with $G$.
+Those in the second sequence equal $r^{10}W_0^{-640S_i}$.
+Their pairwise exponent differences are units modulo $G$, since
+$640$ is a unit and $2q$ has order $1229$ at every prime divisor.
+Direct field checks show that all $436$ pass all four known
+prime-index tests. At most thirteen distinct primes divide the
+remaining cofactor, giving the lower bound $423$ by exclusion of
+at most one level per prime.
+
+\paragraph{Arbitrary target norms.}
+For every $d\ge255$ and every $a\in H^\times$, an irreducible
+degree-$d$ seed in $(6,285)$ has norm $a$ and irreducible pullbacks
+at all levels. For $d\ge335$ every $a$ likewise has a seed attaining
+the exact maximum $435$ in $(6,246)$.
+
+To prove the assertions, let $D$ be the set of visited values $b$,
+and work modulo $M=F\prod_{b\in D}(T+b)^2$. On residue-class units
+the maps $P\mapsto P'(b)/P(b)$ are additive under multiplication.
+By the Chinese remainder theorem these values range independently
+over $B$, also independently of $w(P)$, which ranges over $H^\times$
+by surjectivity of the field norm modulo $F$. The trace conditions
+specify $s=33$ independent binary coordinates in the infinite case.
+In the finite case there is one condition at each of five initial
+points and ten independent ones at each of $43$ cycle points,
+so $s=435$. The degree parity in (1) fixes the required values.
+The combined quotient group therefore has order $G2^s$.
+
+Let $m=\deg M=1229+2|D|$. For monic degree $d$, the von Mangoldt
+weight of the principal character is at least $q^d-m$. Every
+nonprincipal character contributes absolute weight at most
+$(m-1)q^{d/2}$ by the polynomial Dirichlet $L$-function bound,
+including imprimitive characters. The total contribution from
+proper prime powers before any restrictions is at most
+$\sum_{j=1}^{\lfloor d/2\rfloor} q^j\le q^{d/2}q/(q-1)$.
+Character orthogonality consequently gives a prime in every
+class of the combined quotient as soon as
+$q^{d/2}>(m+3)G2^s$. For the two rows this holds already at
+$d=255,335$, respectively, and increases with $d$.
+See \href{https://arxiv.org/pdf/1204.0708\#page=9}{Keating and Rudnick,
+equations (3.27)--(3.33)} for the character bound.
+
+One may also prescribe up to thirty multiplicative shifts
+$a_1,\ldots,a_{30}\in H^\times$. There is a common multiplier $z$
+and a degree-$d$ infinite sequence for each starting norm $a_jz$
+in which every individual norm is primitive, at every level.
+Here $d\ge255$. In the logarithm of $z$ at a given prime divisor
+of $G$, each shift forbids at most $1229$ residues over the entire
+period. The smallest prime is $36871>30\cdot1229$, so the Chinese
+remainder theorem supplies $z$. Apply the preceding existence bound
+to each starting norm. In particular the ratio of the aligned norms
+of two such sequences can be the original sparse root at every level.
+
+\paragraph{Primitive norms at every level from degree eleven.}
+For every $d\ge11$ the model $(6,285)$ has an irreducible seed of
+degree $d$ whose pullbacks are irreducible and have primitive norms
+at every level, including the seed. In fact the number of such seeds
+exceeds $3q^d/(4d\,2^{33})$.
+
+To count them, use the character group just constructed. Let $I$ be
+the indicator that all $33$ trace tests pass. Its normalized Fourier
+coefficients have absolute sum one and its mean is $2^{-33}$.
+For each prime $p\mid G$, write the discrete logarithm of the seed
+norm modulo $p$ to a fixed generator. The norm formula gives a set
+of at most $1229$ excluded residues of this logarithm, one for each
+level in a full period. Let $J_p$ be the indicator of that set in
+$\mathbb Z/p$. Its normalized Fourier coefficients have absolute sum
+at most $\sqrt{1229}$ by Parseval and Cauchy--Schwarz. The function
+$I(1-\sum_{p\mid G}J_p)$ bounds the desired indicator from below.
+Independence of the norm and trace coordinates gives its mean at least
+$2^{-33}\alpha$, where
+\[
+ \alpha=1-1229\left(\frac1{36871}+\frac1{46703}
+                            +\frac{15}{2^{64}}\right).
+\]
+Here there are at most seventeen distinct primes in $G$, and all
+except the first two exceed $2^{64}$.
+The sum of absolute Fourier coefficients of the lower bound is
+at most $1+17\lceil\sqrt{1229}\rceil$. In the character estimate above,
+removing proper prime powers changes each weighted sum by at most
+$2q^{d/2}$. Hence the prime count, divided by $q^d/(d2^{33})$,
+is at least
+\[
+ \alpha-(1+17\cdot36)(1295+3)2^{33}q^{-d/2}>\tfrac34
+ \qquad(d\ge11).
+\]
+This count involves all prime divisors, including the unknown ones.
+
+\begin{sloppypar}
+\nolinkurl{scripts/check_1229_height_two_pullback_towers.py} checks the
+critical orbits, directly tests small polynomial pullbacks, verifies
+irreducibility and all four seed values against
+\nolinkurl{data/degree-1229-height-two-pullback-towers.json}, and replays
+the prime-index and gcd computations.
+\end{sloppypar}

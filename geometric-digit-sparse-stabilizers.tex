@@ -1,0 +1,130 @@
+\section{Four consecutive binary digits force trivial geometric stabilizer}
+\label{sec:geometric-digit-sparse-stabilizers}
+
+\begin{theorem}\label{thm:geometric-four-consecutive-ones}
+If the binary expansion of \(n\) contains four consecutive ones, then
+the roots of every binary primitive polynomial of degree \(n\) and
+weight at most five have trivial stabilizer in
+\(\mathrm{PGL}_2(\overline{\mathbb F}_2)\).
+In particular the degrees at most \(X\) admitting a primitive
+trinomial or pentanomial with a nontrivial geometric projective
+symmetry number \(O(X^{\log_2\alpha})\), where
+\(\alpha=1.92756\ldots\) is the positive root of
+\(\alpha^4=\alpha^3+\alpha^2+\alpha+1\).
+\end{theorem}
+
+Earlier the arithmetic criterion of
+Section~\ref{sec:geometric-affine-sparse-stabilizers} gave triviality
+for every irreducible in a set of degrees of density greater than
+\(0.32019\). Here the hypotheses on weight and order give a density-one
+set of degrees. The conclusion restricts constructions in which the
+entire set of roots admits a common projective symmetry.
+
+\begin{proof}
+Write \(F(X,Y)=Y^n f(X/Y)\) and let \(T\) preserve its roots.
+Thus \(T F\) is a scalar multiple of \(F\), with \(T\) acting by
+invertible linear substitution. The two exceptional degree families
+\(2^a+2,2^a+4\) of
+Section~\ref{sec:geometric-affine-sparse-stabilizers} have at most
+two ones in binary. Consequently a nonidentity stabilizer element
+cannot fix \(0\) or \(\infty\), and Corollary~\ref{cor:mobius} excludes
+all nonidentity binary projectivities. If \(T\) sends either \(0\)
+or \(\infty\) to either of these two points, its coefficient Frobenius
+\(T^{(2)}\) has the same image there and also preserves the roots.
+The quotient \((T^{(2)})^{-1}T\) fixes this point. It follows that
+\(T=T^{(2)}\) in the projective group, so \(T\) is binary. Thus any
+remaining nonidentity \(T\) has all four entries nonzero.
+
+We use the following elementary support inequality. For a tensor
+product \(D\) of \(k\) invertible two-by-two matrices with all entries
+nonzero, every nonzero vector \(v\) satisfies
+\[
+           |\operatorname{supp}(v)|\,|\operatorname{supp}(Dv)|\ge 2^k .
+\]
+Indeed split the input into halves \(v_0,v_1\) and first apply the
+remaining \(k-1\) matrices to each half. If one half vanishes, the last
+matrix copies the nonzero transformed support to both halves. If both
+are nonzero, the final support contains at least one entry at every
+position where either transformed half is nonzero, by invertibility.
+The induction hypothesis applied to the smaller input half gives the
+inequality.
+
+Let the four ones start at bit \(i\), write \(B=2^i\), and put
+\(h=B-1-(n\bmod B)\). The degree \(N=n+h\) has all of its lowest
+\(i+4\) bits equal to one. In a monomial of degree \(N\) write its
+\(X\)-exponent uniquely as \(l+Bj+16Bu\), with \(0\le l<B\) and
+\(0\le j<16\). Collect the coefficients with fixed \((l,u)\) into a
+column indexed by the four-bit slot \(j\). Every substitution in
+\(X,Y\) acts separately on the slot space and the complementary
+column space. In fact the degree-\(N\) monomial basis is the product
+of degree-\((B-1)\) monomials, degree-15 monomials raised to the
+\(B\)-th power, and degree-\(\lfloor N/(16B)\rfloor\) monomials
+raised to the \(16B\)-th power. The degree-15 factor itself is the
+product of four degree-one factors twisted by powers of two.
+Thus on slots \(T\) acts by a tensor \(D\) of four dense invertible
+two-by-two matrices. The column span of a substituted form is
+exactly \(D\) times its original column span, since substitution on
+the complementary factor is invertible.
+
+Apply this to \(Y^hF\), which has at most five terms. Its transform
+is a scalar multiple of \(F(cX+dY)^h\). Each original exponent
+\(e\) can contribute only to the interval \([e,e+h]\), hence to at
+most two slots, with slot indices read cyclically. At \(e=0,n\)
+each interval stays in one slot, since \(n+h\equiv B-1\pmod B\).
+The transformed column span is therefore supported on at most
+\(2+2(5-2)=8\) slots.
+
+Suppose first that at least two input columns are occupied. A
+column of weight one would have transformed weight 16. Hence every
+occupied column has weight at least two, and there are exactly two
+such columns, with a column of weight two. Its transform has weight
+at least eight. To attain eight slots in the transformed form,
+there must be three interior terms and each interior interval must
+cross a multiple of \(B\). Each such exponent therefore has residue
+modulo \(B\) strictly greater than \(B-1-h=n\bmod B\). None belongs
+to the column of either endpoint. The two endpoints must then lie
+in a common column, where their slot vector is \(Y^{15}+X^{15}\).
+If the entries of \(T\) are \(a,b,c,d\), the transformed coefficient
+at slot \(j\), up to the common Frobenius twist, is
+\[
+             a^j b^{15-j}+c^j d^{15-j},\qquad 0\le j<16 .
+\]
+Here \(ad/(bc)\ne1\) and its multiplicative order is odd, hence at
+least three. At most six slots can vanish, since their indices lie
+in one residue class modulo that order. The resulting weight is at
+least ten, a contradiction.
+
+Finally, one occupied column forces \(n=15B\) and all exponents to
+be multiples of \(B\), by comparing \(0\) and \(n\). Irreducibility
+forces \(B=1\). In degree 15 there are six primitive trinomials and
+82 primitive pentanomials, and each geometric stabilizer has order
+one. The portable verifier
+\nolinkurl{scripts/check_geometric_digit_stabilizers.py} generates all
+primitive Frobenius orbits in \(\mathbb F_{2^{15}}\), forms their
+minimal polynomials and tests all ordered images of three roots.
+Such a triple determines a unique geometric projectivity. The same
+calculation gives stabilizer order twelve for both primitive
+degree-four trinomials.
+
+Binary strings avoiding four consecutive ones have counts satisfying
+the order-four recurrence with all coefficients one, by splitting
+according to the length of the terminal run. Their numbers in length
+\(m\) are \(O(\alpha^m)\). Padding binary expansions below \(X\) to
+common length \(\lceil\log_2(X+1)\rceil\) proves the count.
+\end{proof}
+
+\begin{corollary}
+Let \(f\) be any binary irreducible polynomial of degree \(n>1\)
+and weight \(w\). If its geometric stabilizer contains a matrix whose
+four entries are nonzero and the degree contains a run of \(L\) ones,
+then \(w\ge 2^{L/2}\).
+\end{corollary}
+\begin{proof}
+Use \(2^L\) slots in the proof. With at least two occupied columns one
+has weight at most \(\lfloor w/2\rfloor\), and the transformed column
+span uses at most \(2w-2\) slots. Thus
+\(2^L\le\lfloor w/2\rfloor(2w-2)\le w(w-1)\).
+One occupied column forces \(i=0\) and \(n=2^L-1\) by irreducibility.
+There is then no padding and both the input and its transform have
+weight \(w\), giving \(2^L\le w^2\).
+\end{proof}

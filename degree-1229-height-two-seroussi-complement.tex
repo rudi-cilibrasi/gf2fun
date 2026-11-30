@@ -32,17 +32,22 @@ $S(x)^{2^j}D(x)=A(x)$. All listed multiplicities are one.
 j&\deg\text{ factors of }A&\deg\text{ factors of }D\\\hline
 275&1,1,2,448,768&2,6\\
 719&1,2,512,712&1\\
-759&1,1,9,176,336,704&1
+759&1,1,9,176,336,704&1\\
+9883&160,1024&20,24
 \end{array}
 \]
 In the first row only the places of degrees 448, 768 and 6 remain
 after the linear and quadratic factors are removed; their odd parts
 are 7, 3 and 3. The second representation has one factor whose
 degree has odd part greater than one, and the largest odd part in
-the last row is 21. The
+the third row is 21. The fourth uses only four primes, each of odd part at most
+five. Their norms are represented by one $k$-prime each, of degrees
+80 and 512 in the numerator and 10 and 12 in the denominator. The
 Euclidean algorithm on $F$ and $S^{2^j}\bmod F$, stopped when the
 remainder first has degree at most 1220 for the first row and 1227
-for the others, reproduces the rows. Taking norms gives all three signed products for $Y^{2^j}$.
+for the second and third rows, or 1184 for the fourth, reproduces the rows.
+The Frobenius index is taken modulo $12290$ in $E$ and modulo $1229$
+after taking norms, so the fourth quotient gives $Y^{2^{51}}$ in $H$.
 
 The literal cubic $C$ has coefficient mask \texttt{4b393fe6},
 packing ten bits per coefficient from the constant term upward.

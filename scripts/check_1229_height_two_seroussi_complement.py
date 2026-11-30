@@ -48,6 +48,26 @@ def check_small_logs(factors, data, cofactor):
         print("Combined cofactor logarithm:", total(cofactor_exponents(cofactor), COFACTOR))
 
 
+def frobenius(value, exponent, ring, modulus):
+    """Use relative modular compositions for large absolute Frobenius indices."""
+    blocks, residual = divmod(exponent, N)
+    value = value.pow_mod(1 << residual, modulus)
+    if not blocks:
+        return value
+    image, width = ring.gen().pow_mod(1 << N, modulus), 1
+    while blocks:
+        def twist(poly):
+            e = 1 << ((N*width) % 10)
+            return ring([c**e for c in poly]).compose_mod(image, modulus)
+        if blocks & 1:
+            value = twist(value)
+        blocks //= 2
+        if blocks:
+            image = twist(image)
+            width *= 2
+    return value
+
+
 def check_cubic(cubic, modulus, u, v, x):
     h = x*x + x + v
     d = cubic[2] + 1
@@ -182,7 +202,7 @@ def check(cofactor=None, backend=None):
     require(norm(quartic)*y % modulus == root.pow_mod(10 << 643, modulus),
             "incorrect original norm equation")
     for rec in data["complement_fractions"]:
-        value = complement.pow_mod(1 << rec["j"], modulus)
+        value = frobenius(complement,rec["j"],ring,modulus)
         a, b, c, d = modulus, value, ring.zero(), ring.one()
         while b.degree() > rec["height"]:
             quotient, remainder = divmod(a,b)
@@ -197,7 +217,7 @@ def check(cofactor=None, backend=None):
                 total *= prime**count
                 received.extend([prime.degree()]*count)
             require(total == side and sorted(received) == profile, "incorrect fraction profile")
-        require(norm(d)*y.pow_mod(1 << rec["j"], modulus) % modulus == norm(b),
+        require(norm(d)*y.pow_mod(1 << (rec["j"] % N), modulus) % modulus == norm(b),
                 "incorrect full-field norm fraction")
         print(f"j={rec['j']}: numerator {rec['numerator']}, denominator {rec['denominator']}.")
 

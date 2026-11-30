@@ -1,0 +1,90 @@
+{
+  "sextic": {
+    "target_mask": "0x15d0acfba70138f2",
+    "target_coordinate": "0x13a6c8e490f86af6dff9247f3ec4fd6d9f1ea377ea6a66475a54982642c505cba80038c7f7dd451fc6e413034f1caf64996fb43c52125219b380c2e60957538ea3c15ed2e461bcea84f538c62102eb1283126addeba5738a19884ec9ba6bfc1b427db27e926270bcc4d91b45bdead12350044814d1ddc38c7224fc252097f99922394b323a16a755541d2e74c9269c6b6bd1d1322c65eeb59209",
+    "relative_factor": [
+      139723,
+      27378,
+      108966,
+      1
+    ],
+    "hermitian": [
+      874353,
+      856351,
+      545529,
+      573725,
+      339447,
+      267519
+    ],
+    "nonlinear": 483,
+    "remaining": 480,
+    "pivots": [
+      {
+        "label": "0x3498f83f19",
+        "polynomial": "0x13365a40f80",
+        "secondary": [
+          307946,
+          539881,
+          121866
+        ],
+        "log_36871": 16379,
+        "coordinate": "0x10e0954c736b3c86b9a880241dc946165251f27e9a01e1ec6afebd251517713499a658b0750a0315829979c86e2605c583f5a08d30c045ba23d90d43a756f772b639aa3caf1bc4ac05f0fd1e75b0f772d47550561953e39c59f3a831c4b651bb4655d94b8428581fff74335fc1e60499828c86032c6e1a8fd3c5ea726c0cb51f26d03541131c63357449800147b13778b069d8789277121b40b3"
+      },
+      {
+        "label": "0x85b6fa33dd",
+        "polynomial": "0x1841f7da6e4",
+        "secondary": [
+          392037,
+          595693,
+          4687
+        ],
+        "log_36871": 13802,
+        "coordinate": "0x1f75380e6ac4b477961fbf37351fb2178c5de2b2421e1b8c6b8d0339a68f757e38e0c0d1e8cf05d27f0561d9351433de52c37dfa5c1cf7fb074a8e78dea121f4d983339630dbf5bd002f537b360abed8344eaada2a60ac773aed80b5db98a0422048aa4f1ee320baed67d41fa716bfa66d7812634544886e20ee021f6d36cfc019f21076657358d89b520ddd90a15f9d022a28ea64f09653ae95"
+      },
+      {
+        "label": "0x87bb55d038",
+        "polynomial": "0x102516bda61",
+        "secondary": [
+          89025,
+          547353,
+          277955
+        ],
+        "log_36871": 16967,
+        "coordinate": "0x1263ba9ade06d23eee89b7705d9a1ac597cf073b3b6748415508a0c976dc071078ea59c4f74905cec735a1172a6b9d98fa19a6f95c2669b270394bd3fee7c698ebd4cd0dd2d0bfc3dd524fc81905b57aae1136953b8851cebdaf34d8f0590ec5e7ef0355693bd6bde63aa5670122471cffcb2f6d7a6e6cc3908c07fed76508debe69cb6d9c1ca3cbca0cecc648713773d1a6fbd1c694157a639"
+      }
+    ]
+  },
+  "cubic": {
+    "target_mask": "0x4b393fe6",
+    "target_coordinate": "0x15047a5597b0bd69af6d1092faa45286ca7a718f4ff9528aa1370bc9561a8f432eb63a79943ab108cc52e701e6d0e49c5ff80a60599a4a3fedddfeb119c3e874e5fc25204c8408b6a1560d22e7c72735e6b9635995a661a442b1933719b2398ae23f787df32db058e49bb794eba34a001e7dc1c9550cbf439e8dc1095cf0602390def415ed3946a6574b684c337f75b2171eb1255f12d62b4e14",
+    "relative_factor": [
+      289251,
+      828166,
+      381720,
+      1
+    ],
+    "hermitian": [
+      119186,
+      127244,
+      56072,
+      1,
+      539025,
+      392735
+    ],
+    "nonlinear": 241,
+    "remaining": 240,
+    "pivots": [
+      {
+        "label": "0x4e1740e87d",
+        "polynomial": "0x1837e88b938",
+        "secondary": [
+          814907,
+          535517,
+          294970
+        ],
+        "log_36871": 19828,
+        "coordinate": "0xf0c872037af3ecd562921f509d1cfb5dcff028e1b165d01df38851d4119d2b85bbf58bbdfe6e9ee7a4ac537399e6554a9b3b871544646cb7a3fa3cf6d193520c45b460612b839f22cd7b7dc5e8b5efae9812afda2ad183745944bb462549ba227cf594ed315d49e6d87730a9384248eb7a09d54d556217b07c864766fd93fee632d03499073c4594bda31869241936a95eb80c4eb6e583b61b"
+      }
+    ]
+  }
+}

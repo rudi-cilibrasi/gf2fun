@@ -1,0 +1,73 @@
+\section{Quartic norm logarithms in two actual Seroussi equations}
+\label{sec:1229-seroussi-sextic-pencils}
+
+Use the notation $B,k,H,E,L,S,Y$ of
+Section~\ref{sec:1229-height-two-seroussi-complement}, with $q=1024$.
+The sextic denominator prime of the $j=275$ fraction for $Y$ has
+$B$-coefficient mask \texttt{15d0acfba70138f2}, packed in ten-bit
+digits, constant coefficient first. Its two conjugate $k$-factors are
+cubics. Denote either by $P$, and set $m=1$. For the literal cubic
+\texttt{4b393fe6} of $S$, take $P$ to be this same polynomial over
+$k$ and set $m=2$. If $A$ is the original $B$-prime, then
+$N_{L/H}P(x)=(N_{E/H}A(x))^m$ in both cases.
+
+For a Hermitian matrix $(a_{ij})_{0\le i,j\le b}$ over $k$, put
+\[
+ J(T)=\sum_{i,j}a_{ij}[6]^i h(T)^{b-i}T^j,\qquad
+ L_0(T)=\sum_{i,j}a_{ij}T^{i+qj},\qquad h(T)=T^2+T+[246].
+\]
+Writing $N=N_{L/H}$, the equation $x h(x^q)=[6]$ gives
+\[
+  N(J(x))^q=N(L_0(x))W_0^{-b},\qquad W_0=N(x).
+\]
+Indeed, raising $J(x)$ to the $q$th power conjugates the matrix
+coefficients; applying the nontrivial automorphism of $L/E$ to the
+source conjugates exactly those coefficients and preserves its norm.
+
+For each of the two cubics the receipt specifies a rank-two
+three-by-three matrix for which $P\mid J$ and the residual
+$J/P$ has only linear or quadratic factors over $k$. The source is
+a product of $q+1$ polynomials of degree at most two.
+Upon taking norms and collecting conjugates, the two equations
+have respectively 483 and 241 different remaining $B$-quartic
+places. For three of the former and one of the latter the receipt
+gives a second Hermitian matrix, this time of size two.
+Its source splits into linear places in $k$ and its compact
+polynomial contains the desired $k$-quadratic with residual degree
+at most one. Thus the norm of each such place has an explicit
+logarithm in terms of the scalar norms $W_t=N(x+t)$. Substitution
+gives
+\[
+  (N_{E/H}A(x))^{m q^2}
+      =\prod_t W_t^{a_t}\prod_D (N_{E/H}D(x))^{q e_D},
+\]
+with exactly 480 remaining quartics $D$ for the sextic and 240 for the
+literal cubic. Modulo 36871 the first products have base-$W_0$
+logs 6070 and 24499. The original two linear and two quadratic
+contributions in the $j=275$ fraction have combined signed log 5186
+modulo 36871.
+
+Varying the primary matrix gives 365 distinct quartic norm logarithm
+equations from 291 sextic pencils and another 199 from 199 literal
+cubic pencils. All 564 $B$-quartics are distinct and occur with nonzero
+signed multiplicity in their respective primary equations. In each
+case the secondary compact polynomial has degree at most three,
+so the norm logarithm is
+\[
+  q^{-1}\left(\sum_{t\text{ in finite source}}\log W_t
+               -q\sum_{v\text{ in residual}}\log W_v-1\right)
+\]
+to base $W_0$ in the projected group. Direct powering verifies the
+36871 component and all four known prime-index tests for each norm.
+
+\begin{sloppypar}
+The selected signed identities and the full quartic records are in
+\nolinkurl{data/degree-1229-seroussi-sextic-pencils.json} and
+\nolinkurl{data/degree-1229-seroussi-sextic-quartics.json.gz}.
+The replays are \nolinkurl{scripts/check_1229_seroussi_sextic_descent.py}
+and \nolinkurl{scripts/check_1229_seroussi_sextic_quartics.py}.
+The latter accepts an NTL executable built from
+\nolinkurl{scripts/check_1229_height_two_norm_bank.cpp} to verify
+all ten-conjugate norms and powers in the original fields.
+Both scripts accept the checked scalar cofactor vector.
+\end{sloppypar}

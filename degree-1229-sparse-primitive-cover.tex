@@ -1,0 +1,105 @@
+\section{Two multiplicative translates cover all degree-1229 sparse roots}
+\label{sec:1229-sparse-primitive-cover}
+
+Let $S$ be the set of $785{,}535{,}014$ roots of irreducible binary
+pentanomials of degree $n=1229$, and let $\mathcal P$ be the set of primitive
+elements of $\mathbb F_{2^n}$. Write $G=2^n-1=KC$, where $K$ is the product
+of the four known primes, and use the primitive element $g$ of
+Theorem~\ref{thm:1229-q1024-primitive}. Put $p=36871$, $q=46703$, and
+write $E_h=(G/h)((G/h)^{-1}\bmod h)$ for $h=p,q$. Set
+\[
+ z_i=g^{K3^i},\qquad \tau=g^{3E_p+E_q}.
+\]
+
+\begin{theorem}
+The minimum number of multiplicative translates of $\mathcal P$ covering
+$S$ is two. In each interval of $2^{23}$ consecutive nonnegative indices
+$i$, at least $4{,}234{,}029$ choices satisfy
+\[
+ S\ \subseteq\ z_i^{-1}\mathcal P\ \cup\ (z_i\tau)^{-1}\mathcal P.
+\]
+For each such choice supplied by the proof, the first translate contains
+every root of each of the $639{,}144$ pentanomials passing the four known
+prime tests. The second contains every root of the remaining $22$.
+One suitable $i$ also exists in every $4{,}154{,}580$ consecutive indices.
+\end{theorem}
+
+\begin{proof}
+For every prime $h\mid C$, the residues $D_h=\langle-1,2\rangle\bmod h$
+have order $2n$, since $n$ is an odd prime and $2^n=1\bmod h$.
+For $u=3^{2n}\bmod C$ the exact integer calculation gives
+\[
+ \gcd\left(C,\ \prod_{j=1}^{2^{23}-1}(u^j-1)\right)=1.
+\]
+Consequently the $3^i$ in any interval of length $2^{23}$ occupy
+distinct $D_h$-cosets modulo every $h\mid C$. Indeed a collision
+with gap $j$ would give $u^j=1\bmod h$.
+
+There are $m=319{,}583$ classes of roots under squaring and inversion.
+For a representative $g^e$ and one $h\mid C$, the indices at which a
+member of its class multiplied by $z_i$ fails the $h$-test satisfy
+$3^i\in -eK^{-1}D_h\bmod h$. If $h\mid e$ there are no such indices.
+Otherwise this excludes at most one index per interval. Section~\ref{sec:1229-prime-pair-front}
+gives $h>2^{68}$ for all $h\mid C$, and $(2^{68})^{14}>C$, so there are
+at most thirteen such primes. At most $13m=4{,}154{,}579$ indices are
+excluded across all roots and all these primes. At a remaining index
+every product $rz_i$ has its full $C$-component of order, including
+all prime powers. Its tests at the four primes of $K$ agree with those of $r$.
+
+The census gives five reciprocal pairs missing $p$ and six missing $q$.
+At each of $p,q$, the nonidentity projections of these eleven pairs
+occupy five signed Frobenius classes. With exponents taken relative
+to $g^{G/p}$ and $g^{G/q}$, respectively, those classes omit $3D_p$
+and $D_q$. The test uses the smaller of the two binary coefficient
+masks for the minimal polynomial of $r^{G/h}$ and its reciprocal.
+Equality of masks is precisely equality up to squaring and inversion.
+As $-1\in D_h$, adding the log digit of $\tau$ cannot give zero at
+either prime. The digits at the other two primes and modulo $C$ are
+zero. Thus $rz_i\tau$ is primitive for every exceptional root.
+
+For the lower bound, Section~\ref{sec:1229-projection-classes} gives
+$S^{G/p}=\mu_p$. The checker also recovers the $15=(p-1)/(2n)$
+nonidentity signed classes from fifteen supports and the identity from
+a sixteenth. Every scalar $z$ therefore has an $r\in S$ for which
+$(rz)^{G/p}=1$. A single translate cannot cover $S$.
+\end{proof}
+
+These dilations preserve five-term support in the polynomial
+$z^n f(X/z)$ over $\mathbb F_{2^n}$. The theorem leaves the orders of the
+original binary roots at the primes dividing $C$ unresolved.
+
+\paragraph{Simultaneous transfer between sparse roots.}
+Write $o_C(r)=\operatorname{ord}(r^K)$. For each fixed $s\in S$ there is
+an $i$ in every $4{,}154{,}580$ consecutive nonnegative indices such that
+\[
+ o_C(r\,s^{K3^i})=\operatorname{lcm}(o_C(r),o_C(s))
+ \qquad\text{for every }r\in S.
+\]
+There is also a single positive integer
+$k\le 1+13(2n)m^2=3{,}263{,}567{,}272{,}929{,}107$ for which
+\[
+ o_C(r\,s^{Kk})=\operatorname{lcm}(o_C(r),o_C(s))
+ \qquad\text{for every ordered pair }(r,s)\in S^2.
+\]
+If $r$ passes all four known prime tests, each equality yields the least
+common multiple of the \emph{full} orders as the order of the product.
+To see this, fix $h^a\parallel C$, and truncate the $h$-adic valuations
+of the two logs at $a$. With a unit multiplier, unequal valuations
+give the smaller valuation in the sum. Equal valuations $v<a$ require
+avoiding one residue modulo $h$, obtained after dividing both logs by
+$h^v$. Equal valuations $a$ impose no condition. For fixed $s$, one
+signed class of $r$ thus excludes at most one geometric index per prime,
+as above. With both classes moving under signed Frobenius, the ratio of
+the reduced logs still moves through a single $D_h$-coset. It excludes
+at most $2n$ residues per ordered pair of classes. All positive integers
+through the displayed bound are units and distinct modulo each $h$
+because the bound is below $2^{68}$. Counting the excluded residues gives
+the simultaneous $k$. Multiplication by $s^{Kk}$ preserves the
+components at every prime of $K$, as does multiplication by $s^{K3^i}$.
+
+Run \nolinkurl{scripts/check_1229_sparse_primitive_cover.py} to check the
+census counts, projected classes, CRT corrections and modular product.
+For the product the checker builds $\prod_{j=1}^b(u^jX-1)$ modulo $C$
+and evaluates it at $1,u^b,u^{2b},\ldots$, where
+$b=\lfloor\sqrt{2^{23}-1}\rfloor$. The optional \texttt{--direct}
+compares this residue with a term-by-term multiplication.
