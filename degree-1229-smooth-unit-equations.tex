@@ -1,0 +1,157 @@
+\section{All sextic-smooth unit sums for the degree-1229 pentanomials}
+\label{sec:1229-smooth-unit-equations}
+
+Let $S$ consist of infinity and all binary polynomial places of degree
+at most six. An $S$-unit is a nonzero rational function whose zeros
+and poles belong to $S$. Among the $319{,}583$ reciprocal pairs of
+irreducible degree-$1229$ pentanomials, exactly eleven admit a
+representation $f=A+B$ by two $S$-units. Each has exactly one
+unordered representation. The triples below are the interior taps in
+the canonical orientation:
+\[
+\begin{array}{rrrr}
+(1,4,1166)&(2,4,781)&(2,4,1101)&(2,4,1149)\\
+(2,365,653)&(2,1133,1149)&(5,6,1221)&(12,15,237)\\
+(12,16,1187)&(18,20,22)&(18,24,26).
+\end{array}
+\]
+In every case $A,B$ are coprime polynomials with disjoint monomial
+supports. The enumeration allows arbitrary denominators, cancellations
+and unbounded exponents. For every root $r$ in the table the exponent
+of $r$ in the resulting multiplicative relation is a unit modulo
+$2^{1229}-1$.
+
+For example, the last two triples give, respectively,
+\[
+  r^{1229}=(1+r^9+r^{10}+r^{11})^2,\qquad
+  r^{1229}=(1+r^9+r^{12}+r^{13})^2 .
+\]
+Each polynomial inside parentheses has exactly the order of its own
+sparse root. Its irreducible factors have degrees one, three and five.
+For taps $(2,1133,1149)$ the corresponding order-preserving value is
+$(1+r)/(r^6+r+1)^8$, whose square equals $r^{1133}$.
+These candidates pass the four known prime-index tests. Their full
+orders remain open.
+
+\paragraph{Recovering two summands from their logarithmic derivatives.}
+Use an arbitrary finite set of binary irreducibles $p_i$ together with
+infinity. Let $R=\prod_i p_i$ and $d=\deg R$. Suppose
+$f$ is an irreducible of degree $n>d+1$. The squarefree polynomials
+$U,V$ formed from the finite places of odd valuation in $A,B$,
+respectively, satisfy $A'/A=U'/U$ and $B'/B=V'/V$. They are distinct:
+otherwise $f'/f=U'/U$ would give a pole at $f$ on only one side.
+Differentiating $A+B=f$ and solving gives
+\[
+        A=\frac{U(Vf)'}{(UV)'},\qquad B=\frac{V(Uf)'}{(UV)'} .
+\]
+Every derivative in this formula is a square polynomial. Define
+$K(W)=\sqrt{W'}$ and remove from a polynomial all powers of the
+finite places in $S$, calling the remaining monic polynomial its
+outside part. The two formulas give $S$-units exactly when
+$K(Uf),K(Vf),K(UV)$ have the same outside part. The degree of that
+part is at most $(d-1)/2$, since $UV=\gcd(U,V)^2 W$ with squarefree
+$W\mid R$. The formula itself recovers the announced parity of each
+summand.
+
+\paragraph{A local test for all parity choices.}
+Set $\eta_U=d\log(fU)$. At the $n$ distinct geometric roots of $f$
+this differential has simple poles. Its total zero degree is
+therefore at least $n-2$. From $f=A+B$ one obtains
+\[
+                 \eta_U=(B/f)\,d\log(A/B).
+\]
+Outside $S$ and the roots of $f$, multiplication by $B/f$ has no
+effect on valuations. The nonzero differential $d\log(A/B)$ has at
+most $d+1$ poles, all simple, so its total zero degree is at most
+$d-1$. Thus at least $n-d-1$ zero degrees of $\eta_U$ lie in $S$.
+The same applies to $V$. All counts are over the geometric projective
+line, where the divisor of a nonzero differential has degree $-2$.
+
+Write $U=\prod p_i^{u_i}$ with $u_i\in\{0,1\}$. For a finite place
+$p$ and integer $e\ge2$, the condition $\operatorname{ord}_p\eta_U
+\ge e-1$ is equivalent to the binary linear system
+\[
+             \sum_i u_i (R/p_i)p_i' =
+                R f'/f \pmod {p^e}.
+\]
+For each $p$ take the least $e_p$ making the columns independent.
+At infinity use $Y=1/X$, $f^*(Y)=Y^nf(1/Y)$ and the reciprocal
+base. The parity at $Y=0$ is $n+\deg U$ modulo two, and every
+other parity is carried to the reciprocal place. If the system
+succeeds at a place it specifies at most one $U$. If it succeeds
+nowhere, the total zero degree in $S$ is at most
+\[
+         \sum_{p\text{ finite}} \deg p\,\max(e_p-2,0)
+                      +\max(e_X-2,0).
+\]
+For the sextic base there are $23$ finite places and $d=106$.
+In increasing order of binary mask the precisions are
+\[
+ 64,64,34,18,18,12,12,12,10,10,10,10,10,10,8,8,8,8,8,8,8,8,8.
+\]
+The bound is $1030$, below the required $1122$. It suffices to
+test the candidate masks from these $24$ places in pairs by the
+outside-part test above. This avoids enumerating pairs among the
+$2^{23}$ possible masks.
+
+\paragraph{Projective images and short multiplicative relations.}
+The full sextic base is stable under $\mathrm{PGL}_2(\mathbb F_2)$.
+For $M(X)=(aX+b)/(cX+d_0)$, composing both summands with $M$ and
+multiplying by $(cX+d_0)^n$ preserves the number of representations.
+The orbit calculation of Section~\ref{sec:1229-sparse-projective-logs}
+therefore gives exactly $66$ positive minimal polynomials among
+$1{,}917{,}498$ projective images. The other $1{,}917{,}432$ have none.
+
+If a nonconstant $S$-unit $h=N/D$ in lowest terms takes the value one at $r$
+and $\max(\deg N,\deg D)\le1235$, then $(N+D)/f$ has degree at
+most six, so it is an $S$-unit. Dividing $N,D$ by this cofactor
+recovers an enumerated decomposition. Conversely each row gives such
+a relation of height $1229$. More generally the same reconstruction
+works in any height if all other factors of $N+D$ are in $S$ and $f$
+occurs once. If $h$ is separable, the hypothesis on the
+multiplicity of $f$ is automatic when it is the only place outside
+$S$ in the fibre above one. Indeed $d\log h$ has at most as many
+simple poles as there are distinct zeros and poles of $h$. At a
+geometric point of multiplicity $m$ in the fibre above one it vanishes
+to order at least $m-1$. Thus the degree of $h$ is at most the number
+of distinct points over $0,1,\infty$ minus two. Here the degree is
+at most $n+d-1<2n$, forcing $f$ to occur once. This is the
+projective-line form of the
+\href{https://isa-afp.org/entries/Mason_Stothers.html}{Mason--Stothers bound}.
+For inseparable $h$, first remove its common Frobenius power.
+
+The identity for taps $(2,1133,1149)$ also supplies a new point on the genus-six
+curve of Section~\ref{sec:1229-partition-jacobian}. Indeed the
+reciprocal root $z$ has taps $(80,96,1227)$ and satisfies
+$A(z)^{16}=z^{1227}(1+z)^2$, with $A=X^6+X^5+1$.
+Then $w=z^{409}(1+z)/A(z)^5$ satisfies $w^3=(1+z)A(z)$.
+The earlier point has a different degree-$1229$ abscissa polynomial.
+Both points lie on the same smooth curve, so the published Jacobian
+order exclusions apply to this model of either candidate.
+
+\paragraph{The two original candidates.}
+For a second census take all finite places through degree five and
+add the masks $\mathtt{49},\mathtt{61ff},\mathtt{7fc3},
+\mathtt{40201},\mathtt{108421}$ in hexadecimal. These include the
+higher-degree factors of the lower four terms of both the Seroussi
+and Product pentanomials, together with their reciprocals.
+Here $d=124$ and the local bound is $714$, below $1104$. Exactly
+seven reciprocal pairs admit a sum. They have canonical taps
+\[
+ (2,4,781),\ (2,4,1101),\ (2,4,1149),\ (2,6,15),\
+ (18,20,22),\ (18,24,26),\ (27,50,77).
+\]
+Each sum is unique. For the two original roots the sole relation
+of this kind is the direct factorization of $r^{1229}$.
+
+\begin{sloppypar}
+Compile \path{scripts/check_1229_smooth_unit_equations.cpp} with
+C++17, OpenMP and NTL, and pass its path to
+\path{scripts/check_1229_smooth_unit_equations.py}. The replay checks
+the support archive, reconstructs every rational identity and verifies
+the root exponents and the four known prime components.
+\path{data/degree-1229-smooth-unit-equations.json} gives every signed
+exponent. Independent exhaustive parity tests on two dense
+irreducibles and their reciprocals include a denominator $X+1$ and an
+example with four cancelled coefficients.
+\end{sloppypar}

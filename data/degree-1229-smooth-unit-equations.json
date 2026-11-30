@@ -1,0 +1,30 @@
+{
+  "6": {
+    "thresholds": [64, 64, 34, 18, 18, 12, 12, 12, 10, 10, 10, 10, 10, 10, 8, 8, 8, 8, 8, 8, 8, 8, 8],
+    "identities": [
+      {"taps": [1, 4, 1166], "powers": [["0x2", 1166], ["0x3", 1], ["0x7", 1], ["0xb", 1], ["0xd", 1], ["0x13", -1], ["0x43", 1], ["0x49", 1], ["0x57", 1], ["0x5b", 1], ["0x61", 1], ["0x67", 1], ["0x6d", 1], ["0x73", 1], ["0x75", 1]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [2, 4, 781], "powers": [["0x2", 781], ["0x3", 64], ["0x7", -2], ["0xb", 64], ["0xd", 64]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [2, 4, 1101], "powers": [["0x2", 1101], ["0x3", 128], ["0x7", -2]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [2, 4, 1149], "powers": [["0x2", 1149], ["0x3", 16], ["0x7", -2], ["0x1f", 16]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [2, 365, 653], "powers": [["0x2", 365], ["0x3", -2], ["0xb", 32], ["0x57", 32], ["0x5b", 32], ["0x61", 32], ["0x67", 32]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [2, 1133, 1149], "powers": [["0x2", 1133], ["0x3", -2], ["0x43", 16]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [5, 6, 1221], "powers": [["0x2", 1221], ["0x3", 8], ["0x61", -1]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [12, 15, 237], "powers": [["0x2", 237], ["0x3", 32], ["0xd", -1], ["0x25", 32], ["0x29", 32], ["0x2f", 32], ["0x37", 32], ["0x3b", 32], ["0x3d", 32], ["0x49", -1], ["0x75", -1]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [12, 16, 1187], "powers": [["0x2", 1187], ["0x3", 2], ["0x7", 2], ["0xb", 2], ["0xd", 2], ["0x19", -4], ["0x57", 2], ["0x75", 2]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [18, 20, 22], "powers": [["0x2", 1229], ["0x3", -6], ["0xb", -2], ["0x29", -2]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [18, 24, 26], "powers": [["0x2", 1229], ["0x3", -10], ["0xd", -2], ["0x3b", -2]], "cofactor": "0x1", "overlapping_taps": 0}
+    ]
+  },
+  "branches": {
+    "thresholds": [40, 48, 22, 12, 12, 10, 10, 12, 10, 10, 8, 10, 10, 8, 8, 4, 4, 4, 4],
+    "identities": [
+      {"taps": [2, 4, 781], "powers": [["0x2", 781], ["0x3", 64], ["0x7", -2], ["0xb", 64], ["0xd", 64]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [2, 4, 1101], "powers": [["0x2", 1101], ["0x3", 128], ["0x7", -2]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [2, 4, 1149], "powers": [["0x2", 1149], ["0x3", 16], ["0x7", -2], ["0x1f", 16]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [2, 6, 15], "powers": [["0x2", 1229], ["0x3", -1], ["0x7fc3", -1]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [18, 20, 22], "powers": [["0x2", 1229], ["0x3", -6], ["0xb", -2], ["0x29", -2]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [18, 24, 26], "powers": [["0x2", 1229], ["0x3", -10], ["0xd", -2], ["0x3b", -2]], "cofactor": "0x1", "overlapping_taps": 0},
+      {"taps": [27, 50, 77], "powers": [["0x2", 1229], ["0x3", -3], ["0x7", -1], ["0x1f", -2], ["0x49", -1], ["0x40201", -1], ["0x108421", -2]], "cofactor": "0x1", "overlapping_taps": 0}
+    ]
+  }
+}
