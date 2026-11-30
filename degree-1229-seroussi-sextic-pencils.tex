@@ -57,8 +57,12 @@ so the norm logarithm is
   q^{-1}\left(\sum_{t\text{ in finite source}}\log W_t
                -q\sum_{v\text{ in residual}}\log W_v-1\right)
 \]
-to base $W_0$ in the projected group. Direct powering verifies the
-36871 component and all four known prime-index tests for each norm.
+to base $W_0$ in the projected group. Substitution of the checked
+$524800$ scalar logarithms gives an exponent coprime to $C$ in every
+one of the 564 cases. Direct powering verifies all 564 cofactor
+exponents and all four known prime-index tests. As $W_0$ generates
+the order-$C$ projection, every one of these 564 quartic norms
+is primitive in $H^\times$.
 
 \begin{sloppypar}
 The selected signed identities and the full quartic records are in
@@ -69,5 +73,8 @@ and \nolinkurl{scripts/check_1229_seroussi_sextic_quartics.py}.
 The latter accepts an NTL executable built from
 \nolinkurl{scripts/check_1229_height_two_norm_bank.cpp} to verify
 all ten-conjugate norms and powers in the original fields.
-Both scripts accept the checked scalar cofactor vector.
+Both scripts accept the checked scalar cofactor vector. The independent
+packed receipt \nolinkurl{data/degree-1229-seroussi-sextic-cofactor.bin.gz}
+supplies all 564 exponents in increasing order of the packed quartic.
+Use \texttt{--saved-cofactor} with the native backend for direct replay.
 \end{sloppypar}
