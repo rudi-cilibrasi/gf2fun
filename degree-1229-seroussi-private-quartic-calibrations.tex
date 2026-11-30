@@ -1,0 +1,83 @@
+\section{Individual quartic logarithms in the two private compacts}
+\label{sec:1229-seroussi-private-quartic-calibrations}
+Write $w(D_i)^{q^3}=M_i Z_i$ for the Seroussi equations of
+Section~\ref{sec:1229-seroussi-private-compacts}, with $q=1024$.
+One actual factor in each $Z_i$ has a numerical cofactor logarithm
+and exact index one. The following table gives its monic coefficient
+mask and scalar-circle parameters in the notation of
+Section~\ref{sec:1229-seroussi-eleven-circle-logs}.
+\[
+\begin{array}{c|c|rrr}
+ &V_i&a&c&b(b+1)\\\hline
+ D_0 &\mathtt{1cfd7f06e44}&317&978&231\\
+ D_1 &\mathtt{153da953354}&337&752&753
+\end{array}
+\]
+These are the only scalar-circle or translation-fixed individual
+pivots among the $533$ and $504$ first-level quartics, respectively.
+Both have weight $+1$ before halving, hence weight $q^2$ in $Z_i$.
+Absorbing them gives the two primitive multipliers
+$M'_i=M_iw(V_i)^{q^2}$.
+
+\paragraph{A calibrated product on the translation-fixed line.}
+Put $B=\mathbb F_q$, $k=\mathbb F_{q^2}$, $h=X^2+X+[246]$ and
+$R=[6]/h$. Take the identity coordinate $y=X$ and the projective line
+with finite points $y=\tau+s$, $s\in k$, where $\tau^{q^2}=\tau+1$.
+For each such point set $z=y^2+y$, $c=z+z^q$, and
+$d=N_{k/B}(z+[246])$. Its monic quartic over $B$ is
+$P_y=h^2+ch+d$. The reciprocal substitution $h(x)^q=[6]/x$
+then gives
+\[
+ q\ell(w(P_y))=\ell(w(I_y))-1,\qquad
+ I_y=X^2+[6]cX/d+[6]^2/d,
+\]
+where $\ell$ is the logarithm to $W_0=w(x)^2$ modulo $C$.
+Thus this entire line has known source logarithms through the
+quadratic catalogue.
+
+Exactly one of the $1037$ private first-level quartics occurs in
+a compact norm of a $B$-subline of this translation-fixed line.
+It is $T=\mathtt{1e2a40611f4}$ in $D_1$, with first-level weight
+$+1$. The finite Hermitian circle has coefficient tuple
+$(1,513440,513109,997)$ in the quadratic tower encoding of
+Section~\ref{sec:1229-seroussi-quartic-root-lines}.
+For a projectivity $v=(au+b)/(cu+d)$ of its shifted coordinates
+$u=y$, $v=y^q$, substitute $(u,v)=(R(X),X)$ to obtain
+$J=X(c[6]+dh)+a[6]+bh$. Its monic coefficient norm to $B$
+is $U=T A B_1$, with
+\[
+ A=\mathtt{1502cb28971},\qquad B_1=\mathtt{1b163f90053}.
+\]
+Each mask represents an irreducible quartic. Since the source has
+$q+1$ finite points, its factorization and $x=R(x^q)$ give
+$q\ell(w(U))=\sum_{y}\ell(w(P_y))-2$; the denominator correction is
+$4q\ell(w(h))=-2$. The sum and original-field powering give
+$\operatorname{ind}(w(U))=1$. Replacing $w(T)$ by
+$w(U)/(w(A)w(B_1))$ in the signed equation gives the further
+primitive multiplier $M'_1w(U)^{q^2}$. This relation determines the
+three-factor product; the two companion norms remain in the denominator.
+
+For $D_0$ take the multiplier list $1,M_0,M'_0$. For $D_1$ take
+$1,M_1,M'_1,M'_1w(U)^{q^2}$. In each list, all differences of
+cofactor logarithms are units modulo $C$. For each multiplier $m$ in
+the respective list $\mathcal M_i$, the actual residual
+$w(D_i)^{q^3}/m$ passes all four known prime-index tests. Consequently
+\[
+      \prod_{m\in\mathcal M_i}\operatorname{ind}
+             \bigl(w(D_i)^{q^3}/m\bigr)\mid C\qquad(i=0,1).
+\]
+Indeed a cofactor prime dividing two indices would divide the
+difference of the corresponding offsets. The first index in each
+product equals the index of $w(D_i)$ itself.
+
+For the incidence count, start with $(u,v)=(R(\alpha),\alpha)$ at a
+root of each candidate quartic. Iterate
+$(u,v)\mapsto(1+v^q,u^q)$ to get four pairs. A mismatch of repeated
+coordinates rules out a projectivity. In every remaining case three
+distinct inputs determine it, and the fourth equation and
+$M^{(q)}M(y)=y+1$ test it exactly.
+\path{scripts/check_1229_seroussi_private_quartic_calibrations.py}
+regenerates the signed supports, tests all quartics and replays the
+three cofactor logarithms in the original fields.
+\path{data/degree-1229-seroussi-private-quartic-calibrations.json}
+records the exponents and the coordinates of the updated multipliers.
