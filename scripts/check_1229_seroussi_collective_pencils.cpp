@@ -1,6 +1,7 @@
 // Replay the two degree-44 projective envelopes. Build with C++17, NTL and GMP.
 #define HEIGHT_TWO_PLACE_HALVES_LIBRARY
 #include "check_1229_height_two_place_halves.cpp"
+#include <fstream>
 
 namespace {
 using Point = std::pair<GF2E, GF2E>;
@@ -197,7 +198,34 @@ Matrix quadratic_pole(const QuadraticTarget& target, const PlaceHalving& model,
     return found.front();
 }
 
-void check(long degree, const ZZ& absolute, const ZZ& packed) {
+void export_masks(const PlaceHalving& model, const QuadraticTarget& target, const Matrix& matrix,
+                  const ZZ& parent, const char* path) {
+    GF2EX residual;
+    require(target.split_residual(matrix,residual) && deg(residual)==1,"incorrect compact");
+    std::vector<ZZ> high, quadratic, compact;
+    for (const auto& [sign,root] : model.children(matrix,residual)) {
+        int degree=1;
+        GF2E conjugate=frobenius(root,10);
+        while (conjugate!=root && degree<22) {
+            conjugate=frobenius(conjugate,10);
+            ++degree;
+        }
+        require(conjugate==root && (degree==22 || degree==2),"unexpected place degree");
+        auto& masks = sign<0 ? compact : (degree==2 ? quadratic : high);
+        masks.push_back(model.relative_norm(root,degree));
+    }
+    require(high.size()==1024 && quadratic==std::vector<ZZ>{ZZ(0x1cafaa)} &&
+            compact.size()==1,"incorrect signed masks");
+    std::sort(high.begin(), high.end());
+    std::ofstream out(path);
+    out << parent << '\n';
+    for (const auto& mask : high) out << mask << '\n';
+    out << quadratic.front() << '\n' << compact.front() << '\n';
+    out.close();
+    require(bool(out),"cannot write masks");
+}
+
+void check(long degree, const ZZ& absolute, const ZZ& packed, const char* masks) {
     const auto f=from_integer(absolute);
     require(degree==44 && deg(f)==440 && IterIrredTest(f),"wrong absolute parent");
     GF2E::init(f);
@@ -209,6 +237,11 @@ void check(long degree, const ZZ& absolute, const ZZ& packed) {
     const FixedFieldImages images(target,true);
     std::array<Matrix,2> bases;
     bases[0]=quadratic_pole(target,model,images);
+    if (masks) {
+        export_masks(model,target,bases[0],packed,masks);
+        batch_frobenius=nullptr;
+        return;
+    }
     require(find_pencil(target,0,128,true,bases[1],&images)==3,"wrong original halving pencil");
     std::vector<GF2E> markers{alpha};
     std::vector<ZZ> compact_places;
@@ -255,12 +288,14 @@ void check(long degree, const ZZ& absolute, const ZZ& packed) {
 }
 }
 
-int main() {
+int main(int argc, char** argv) {
     try {
         long degree;
         ZZ absolute, packed;
         if (!(std::cin>>degree>>absolute>>packed)) throw std::runtime_error("expected degree and two parent masks");
-        check(degree,absolute,packed);
+        if (argc!=1 && (argc!=3 || std::string(argv[1])!="--export-masks"))
+            throw std::runtime_error("expected optional --export-masks PATH");
+        check(degree,absolute,packed,argc==3 ? argv[2] : nullptr);
     } catch (const std::exception& e) {
         std::cerr<<e.what()<<'\n';
         return 1;

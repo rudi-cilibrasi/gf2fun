@@ -93,3 +93,26 @@ $u$ with its coefficientwise $q^4$-twist has no $B_4$-root for either
 $i$. \path{scripts/check_1229_seroussi_collective_pencils.py} and its
 adjacent NTL source reconstruct the two pencils from the literal
 place and replay all ranks, eliminants and subfield tests.
+
+\paragraph{Comparison with numerical cofactor logarithms.}
+Take the parent $P$, the $1{,}025$ source places of the quadratic-pole
+pencil, and its compact $D_0$. Evaluate the ten-conjugate norm of
+each in the original field and raise it to $K=(2^{1229}-1)/C$.
+For the resulting $1{,}027$ elements $z_i$, all
+$2(1{,}027)+4\binom{1{,}027}{2}=2{,}109{,}458$ elements
+$z_i^{\pm1}$ and $z_i^{\pm1}z_j^{\pm1}$ for $i>j$ belong to
+distinct binary Frobenius orbits. Each product is conjugated as a
+whole. Comparing those orbits against the $524{,}800$ calibrated
+scalar norms, $349{,}867$ circle cubics, and $262{,}144$ pencil
+quartics gives exactly one match: the quadratic source
+$\mathtt{0x1cafaa}$ at scalar row $416{,}218$ (zero-based).
+The additional $937{,}485$ calibrated targets of the real compact
+catalogue yield no match. In particular these comparisons give no
+individual or two-place transfer for the unresolved $P$ or $D_0$.
+The driver \path{scripts/check_1229_seroussi_forty_four_catalogues.py}
+pins the mask, coordinate and exponent streams by SHA-256.
+Its NTL backend checks every norm by embedding it back in the original
+field. The minimum cyclic 64-bit window in normal coordinates selects
+potential Frobenius matches, which are decided by full field equality
+over the $1{,}229$ rotations. A planted inverse product is recovered at
+its prescribed thirty-seventh squaring.
