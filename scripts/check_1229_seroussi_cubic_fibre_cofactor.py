@@ -16,6 +16,9 @@ NVRTC, as in scripts/height_two_cofactor/README.md.
     python3.11 scripts/check_1229_seroussi_cubic_fibre_cofactor.py --cuda --work-dir WORKDIR
     python3.11 scripts/check_1229_seroussi_cubic_fibre_cofactor.py --finish --backend /tmp/fibre-csr --work-dir WORKDIR
 
+Pass --repaired to every stage, including the initial system builder, to use
+the 229 corrected rows in a separate work directory.
+
 The complete run takes 524288 matrix products. Allow 12 GiB of disk for
 three column layouts, the raw two-projection stream and 241 coordinate
 streams; the latter occupy 7.53 GiB. Every 128 steps both stream files are
@@ -38,7 +41,7 @@ import time
 import numpy as np
 
 from check_1229_height_two_norm_pairs import require
-from check_1229_seroussi_cubic_fibre_system import RECORD
+from check_1229_seroussi_cubic_fibre_system import read_record
 from check_1229_seroussi_cubic_fibre_values import PRIMARY
 from check_1229_seroussi_sextic_descent import RECEIPT
 from check_degree_1229 import COFACTOR as C, GROUP
@@ -223,7 +226,7 @@ def cuda(work,record,limit):
             print(f'{j}/{2*N} cofactor steps, {(time.monotonic()-began)/(j-initial):.5f}s/step',flush=True)
 
 
-def recover(work,backend):
+def recover(work,backend,record):
     raw=(work/'krylov-C.stream').read_bytes()
     require(len(raw)==4*N*WIDTH, 'need a complete two-projection stream')
     ordinary=[int.from_bytes(raw[i:i+WIDTH],'little') for i in range(0,len(raw),2*WIDTH)]
@@ -234,7 +237,6 @@ def recover(work,backend):
     scale=-pow(coeff[0],-1,C)
     inverse=[scale*a%C for a in coeff[1:]]
     target_sum=sum(a*b for a,b in zip(inverse,functional))%C
-    record=json.loads(RECORD.read_text())
     cubic=(2*target_sum+int(record['cofactor_offset']))*pow(2048,-1,C)%C
     weights=work/'functional-inverse.txt'
     with weights.open('w') as out:
@@ -273,12 +275,13 @@ def main():
     parser.add_argument('--work-dir',type=Path,required=True)
     parser.add_argument('--backend',type=Path)
     parser.add_argument('--limit',type=int,default=2*N)
+    parser.add_argument('--repaired',action='store_true')
     args=parser.parse_args()
     work=args.work_dir
     if (args.prepare or args.finish) and not args.backend:
         parser.error('preparation and recovery require the C++ layout/contraction backend')
     require(0<=args.limit<=2*N,'invalid stopping step')
-    record=json.loads(RECORD.read_text())
+    record=read_record(args.repaired)
     if args.prepare:
         cpu_controls(work,record)
         for n in [8,16,32]:
@@ -286,7 +289,7 @@ def main():
     elif args.cuda:
         cuda(work,record,args.limit)
     else:
-        recover(work,args.backend)
+        recover(work,args.backend,record)
 
 
 if __name__=='__main__':

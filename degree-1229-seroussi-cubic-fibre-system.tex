@@ -69,9 +69,19 @@ primary components. Absorbing the one quartic from the preceding
 564-place table gives another primitive multiplier. Consequently
 the literal cubic norm together with the remaining 240 quartic norms
 generates $H^\times$.
-The square has a certified nonsingular projected Hankel minor of
-order $2048$ modulo 36871. Obtaining the cofactor logarithm from
-these equations requires determining the target functional modulo $C$.
+The original square has exact rank $261915$ modulo $36871$.
+Exactly $229$ real circles contain only split fibres, and both
+right-hand sides vanish on these rows.  For the matching lower
+bound, let $B$ be the matrix after invertible diagonal row scaling.
+The shifted moments $u^{\mathsf T}B^{i+j+1}v$ give an invertible
+Hankel matrix of order $261915$, with recurrence constant $12353$.
+This matrix factors through $B$, proving the rank claim.
+Replacing just the $229$ zero rows by distinct surplus nonreal
+circles gives a square with $106185143$ unit entries. Each column
+occurs between $313$ and $496$ times.  All $261915$ retained rows
+have identical coefficients and right-hand sides modulo $36871$
+and $C$ in both squares. Since those rows are independent modulo
+$36871$, the repaired square already has rank at least $261915$ there.
 
 \begin{sloppypar}
 The circle selection and matrix digests are
@@ -83,7 +93,10 @@ the census, sparse square, right-hand sides and prescribed
 functional. The Python replay independently factors the full
 sources and substitutes all six compact roots for 18 rows.
 \nolinkurl{scripts/check_1229_seroussi_cubic_fibre_rank.py}
-reproduces the prime-field Hankel tests using the same square.
+reproduces the prime-field Hankel tests on either square.
+For the second selection use \texttt{--repaired} with each command,
+in its own work directory.  Its $229$ replacements are archived in
+\nolinkurl{data/degree-1229-seroussi-cubic-fibre-repairs.bin.gz}.
 \nolinkurl{scripts/check_1229_seroussi_cubic_fibre_values.py} verifies
 the 241 original norm coordinates, their two small components and
 both primitive multipliers. The first two are archived in

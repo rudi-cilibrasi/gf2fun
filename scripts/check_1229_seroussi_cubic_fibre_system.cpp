@@ -240,7 +240,6 @@ void build(const vector<Word>& tags,const vector<Scalar>& logs,const fs::path& w
             require(NTL::IsZero(z),"oversized cofactor residue");
         }
     }
-    require(entries.size()==106067745,"incorrect number of unit entries");
     write(work/"sq.masks",masks);write(work/"sq.ptr",ptr);write(work/"sq.col",entries);
     write(work/"sq.roots",roots);write(work/"sq.rhs",rhs);
     if(!full.empty())write(work/"sq.rhs-C",full_rhs);

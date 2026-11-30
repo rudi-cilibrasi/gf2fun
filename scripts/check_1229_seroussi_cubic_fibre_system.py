@@ -9,6 +9,8 @@ incidence checker with C++17, NTL and OpenMP, then allow 0.5 GiB of scratch:
 --cofactor accepts checked scalar logarithms in .npz or .h2log format and also
 writes the full cofactor right-hand side (120 bytes per row, little endian).
 --wide-control instead runs the same wide arithmetic on the known prime.
+--repaired substitutes the 229 archived nonreal circles for the original
+229 zero rows. Use distinct work directories for the two systems.
 """
 import argparse
 from collections import Counter
@@ -35,6 +37,13 @@ RECORD = DATA / 'degree-1229-seroussi-cubic-fibre-system.json'
 PRIME = 36871
 
 
+def read_record(repaired=False):
+    record = json.loads(RECORD.read_text())
+    if repaired:
+        record.update(record['repaired'])
+    return record
+
+
 def decode_rows(record):
     data = gzip.decompress((DATA / record['rows_file']).read_bytes())
     magic, n = struct.unpack_from('<4sI', data)
@@ -56,7 +65,20 @@ def decode_rows(record):
         value += delta
         values.append(value)
     require(start == len(data) and values[-1] < 1 << 30, 'invalid circles in archive')
-    return np.array(values, dtype='<u4')
+    tags = np.array(values, dtype='<u4')
+    if 'replacement_file' in record:
+        raw = gzip.decompress((DATA/record['replacement_file']).read_bytes())
+        require(raw[:8]==struct.pack('<4sI',b'CFR1',229) and len(raw)==8+8*229,
+                'incorrect circle replacement receipt')
+        pairs = np.frombuffer(raw,dtype='<u4',offset=8).reshape(-1,2)
+        old,new = pairs.T
+        require(len(set(map(int,old)))==len(set(map(int,new)))==229
+                and np.all(old<1<<20) and np.all(new>=1<<20)
+                and np.isin(old,tags).all() and not np.isin(new,tags).any(),
+                'incorrect real to nonreal circle replacements')
+        tags = np.sort(np.concatenate((tags[~np.isin(tags,old)],new)))
+    require(int(np.count_nonzero(tags<1<<20))==record['selected_real'],'wrong real circle count')
+    return tags
 
 
 def check_equations(work, record, small, wide, modulus):
@@ -137,12 +159,27 @@ def check_equations(work, record, small, wide, modulus):
     entries = np.memmap(work/'sq.col',dtype='<u4',mode='r')
     rhs = np.fromfile(work/'sq.rhs','<u4')
     degrees = np.bincount(entries, minlength=len(masks))
-    require((int(degrees.min()),int(degrees.max()))==(311,496), 'wrong column incidence range')
+    require([int(degrees.min()),int(degrees.max())]==record['column_range']
+            and len(entries)==record['entries'], 'wrong column incidence range or entry count')
+    empty = tags[np.diff(ptr)==0]
+    require(len(empty)==record['zero_rows'], 'wrong number of zero rows')
+    if len(empty):
+        raw = gzip.decompress((DATA/record['repaired']['replacement_file']).read_bytes())
+        old = np.frombuffer(raw,dtype='<u4',offset=8).reshape(-1,2)[:,0]
+        require(np.array_equal(empty,old) and np.all(rhs[np.diff(ptr)==0]==0),
+                'the removed circles are not precisely the tautological prime equations')
+    if 'replacement_file' in record:
+        raw = gzip.decompress((DATA/record['replacement_file']).read_bytes())
+        new = np.frombuffer(raw,dtype='<u4',offset=8).reshape(-1,2)[:,1]
+        at = np.searchsorted(tags,new)
+        require(np.all(np.diff(ptr)[at]>=481),'new row has insufficient nonzero support')
     ff,gg = pull(f),pull(g)
     selected = list(np.random.default_rng(2017).choice(len(tags),15,replace=False)) + [0,len(tags)-1]
     hit = int(np.flatnonzero(np.isin(entries[:300000],targets))[0])
     selected.append(int(np.searchsorted(ptr,hit,side='right')-1))
     require(len(set(selected))==18, 'repeated FLINT control')
+    if 'replacement_file' in record:
+        selected.extend(int(i) for i in at[:3] if int(i) not in selected)
     for j in selected:
         tag = int(tags[j])
         b,c = relative(tag >> 10),base[tag % Q]
@@ -173,7 +210,31 @@ def check_equations(work, record, small, wide, modulus):
             with (work/'sq.rhs-C').open('rb') as stream:
                 stream.seek(120*j)
                 require(right(wide,modulus)==int.from_bytes(stream.read(120),'little'), 'incorrect wide RHS')
-    print(f'18 independently factored full circles; cubic log {cubic_log}, offset {offset}, target sum {value} modulo {PRIME}.')
+    print(f'{len(selected)} independently factored full circles; cubic log {cubic_log}, offset {offset}, target sum {value} modulo {PRIME}.')
+
+
+def compare_original(work, original, record):
+    """Compare every retained equation in the two sorted CSR systems."""
+    old,new = [np.fromfile(d/'sq.rows','<u4') for d in (original,work)]
+    ptr,other = [np.fromfile(d/'sq.ptr','<u4') for d in (original,work)]
+    keep = np.flatnonzero(np.diff(ptr))
+    at = np.searchsorted(new,old[keep])
+    require(len(keep)==record['unknown']-229 and np.array_equal(old[keep],new[at])
+            and np.array_equal(np.diff(ptr)[keep],np.diff(other)[at]),
+            'a nonzero original row is missing or changed size')
+    columns,columns2 = [np.memmap(d/'sq.col',mode='r',dtype='<u4') for d in (original,work)]
+    # Contiguous runs have identical row offsets up to a constant.
+    boundaries = np.r_[0,np.flatnonzero((np.diff(keep)!=1)|(np.diff(at)!=1))+1,len(keep)]
+    for first,end in zip(boundaries[:-1],boundaries[1:]):
+        a,b = keep[first],keep[end-1]+1
+        c,e = at[first],at[end-1]+1
+        require(np.array_equal(columns[ptr[a]:ptr[b]],columns2[other[c]:other[e]]),'retained source changed')
+    for suffix,width in [('sq.rhs',1),('sq.rhs-C',30)]:
+        if not all((d/suffix).is_file() for d in (original,work)):
+            continue
+        one,two = [np.memmap(d/suffix,mode='r',dtype='<u4').reshape(-1,width) for d in (original,work)]
+        require(not one[np.diff(ptr)==0].any() and np.array_equal(one[keep],two[at]),'retained RHS changed')
+    print(f'All {len(keep)} original nonzero rows and their available right-hand sides agree.')
 
 
 def main():
@@ -184,11 +245,14 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--cofactor',type=Path)
     group.add_argument('--wide-control',action='store_true')
+    parser.add_argument('--repaired',action='store_true')
+    parser.add_argument('--compare-original',type=Path,help='also verify every retained row against this original work directory')
     args = parser.parse_args()
     require(args.threads>0 and sys.byteorder=='little','positive CPU count and little-endian native replay required')
+    require(args.repaired or not args.compare_original,'a row comparison needs --repaired')
     work = args.work_dir
     work.mkdir(parents=True,exist_ok=True)
-    record = json.loads(RECORD.read_text())
+    record = read_record(args.repaired)
     decode_rows(record).tofile(work/'sq.rows')
     small_bytes = gzip.decompress((DATA/'degree-1229-height-two-radon-36871.bin.gz').read_bytes())
     small = np.frombuffer(small_bytes,'<u2')
@@ -213,6 +277,8 @@ def main():
         require(not rows[:,1:].any() and np.array_equal(rows[:,0],np.fromfile(work/'sq.rhs','<u4')),
                 'wide arithmetic failed calibration')
     check_equations(work,record,small,wide,modulus)
+    if args.compare_original:
+        compare_original(work,args.compare_original,record)
     if args.cofactor:
         with (work/'sq.rhs-C').open('rb') as stream:
             require(hashlib.file_digest(stream,'sha256').hexdigest()==record['cofactor_rhs_sha256'],
