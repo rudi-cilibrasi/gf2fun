@@ -1,0 +1,56 @@
+\section{Rational powers of trinomial models and sparse roots}
+\label{sec:1229-trinomial-power-transfers}
+
+Let $r$ be any irreducible degree-$1229$ pentanomial root and let $z$
+range over degree-$1229$ roots of the normalized trinomials
+$1+Z^a+Z^m$ of Section~\ref{sec:short-translate-relations}
+($1229\le m<2458$, $0<a\le m/2$, $\gcd(a,m)=1$).
+There are $539$ such parents. Put $G=2^{1229}-1$, $C$ for the
+unresolved cofactor, and $K=G/C$. Then
+\[
+                (r^b)^K\ne (z^{e2^j})^K
+\]
+for all $0\le j<1229$ and nonzero signed $b,e$ whose absolute
+odd parts are at most $2047,32767$, respectively. Reciprocating a root
+or its parent is included. Consequently these trinomial factors do not
+transfer their root orders to a pentanomial through any of these ratios.
+
+Here is one consequence for a single sparse root. Let $t=r^{b/d}$,
+where the signed exponents $b,d$ have absolute odd parts at most
+$2047,13$, respectively. Division is in the exponent group modulo
+$G$. There is no nonzero integral relation
+\[
+        t^i(1+t)^h=1,\qquad \max(|i|,|h|,|i+h|)<2458 .
+\]
+Indeed the classification in Section~\ref{sec:short-translate-relations}
+would put $t$ in the signed Frobenius orbit of $z^v$ for
+$v\in\{a,m,m-a\}$ at one of the normalized parents.
+Then $r^b=t^d$ would yield an equality above, since the odd part
+of $vd$ is at most $2457\cdot13=31941$. All the bounded odd exponents
+are units modulo $G$. The original $d=b=1$ case has the sharper
+height bound of Section~\ref{sec:1229-sparse-unit-relations}.
+
+For each parent extract its unique degree-$1229$ factor by taking the
+gcd with $Z^{2^{1229}}+Z$. Irreducibility and substitution verify
+the minimal polynomial of the cofactor projection $z^K$; all are of
+degree $1229$. Compare its odd powers with the archived cofactor
+projections of all $319{,}583$ sparse reciprocal representatives.
+The $64$ traces of the odd powers $1,3,\ldots,127$ of a value and its
+inverse, added in pairs, are invariant under signed conjugacy.
+They are obtained from the logarithmic derivative of the product of
+the minimal polynomial and its reciprocal, as in
+Section~\ref{sec:1229-norm-power-transfers}. Cancel common odd factors
+in the two exponents. This leaves $13{,}600{,}403$ positive ratios,
+or $2{,}342{,}740{,}642{,}060{,}511$ choices of two input rows and
+a ratio before the signs and Frobenius shifts. The sole matching
+signature was a planted inverse seventh power; an exact minimal-polynomial
+comparison recovered it. All genuine pairs had distinct signatures.
+
+\begin{sloppypar}
+Build \path{scripts/check_1229_trinomial_power_transfers.cpp} with NTL
+and OpenMP and pass the executable and the archived sparse projection
+file to \path{scripts/check_1229_trinomial_power_transfers.py}. The
+checker recomputes the $539$ projections, verifies the input digests
+and either generates the sparse signatures or checks and uses the
+complete archived signature blocks.
+\end{sloppypar}
