@@ -1,0 +1,91 @@
+\section{Recovering 8,718 individual norms and 53 cubic products in the degree-eleven branch}
+\label{sec:1229-seroussi-eleven-compact-pencils}
+
+The full quartic pencil supplies numerical cofactor logarithms for
+$8{,}317$ individual cubics, $401$ individual quartics, and $53$
+products of two cubics in the signed Seroussi degree-eleven equation.
+These are in addition to its ten direct pencil columns and the
+$9{,}422$ quartics of Section~\ref{sec:1229-seroussi-eleven-circle-logs}.
+All degrees here are polynomial degrees over $B=\mathbb F_{1024}$.
+The $106$ paired cubics are distinct from one another and from the
+individual targets. Seventeen singletons also occur in earlier branches: sixteen
+in the degree-fifteen pencil search and one in the septic search.
+
+\paragraph{All normalized projective circles in the fixed pencil.}
+Use $f,g,F,G,A,H_1,D,V$ from
+Section~\ref{sec:1229-seroussi-quartic-compacts}.
+A nonsingular Hermitian circle has parameters $a,c\in B$ and
+$b\in k=\mathbb F_{1024^2}$, with $ac\ne b\bar b$.
+Its compact is
+\[
+ J=aA+bH_1+(b+\bar b)D+cV .
+\]
+We identify circles with their conjugates and up to a common
+$B^*$-scalar. If $a\ne0$ set $a=1$. At $a=0$ set $b=1$ for
+$b\in B$, or $b+\bar b=1$ otherwise. For a real circle, testing
+$P\mid J$ is a linear system over $B$ in the remaining coefficients.
+For a nonreal circle, write $\tau=b+\bar b$ and reduce
+$y=(aA+\tau D+cV)/H_1$ modulo $P$.
+The condition $y^q+y=\tau\ne0$ is linear in $a,\tau,c$ and implies
+$y\in k\setminus B$. We also test $ac\ne y^{q+1}$ and factor the
+compact coefficient norm over $B$. A cubic residue field intersects
+$k$ only in $B$, so a nonreal circle cannot contain a cubic unless
+$H_1$ vanishes there. In this pencil $H_1$ has no irreducible cubic
+divisor: its factors have degrees $1,1,2,2$. The replay checks all solutions of each coefficient system.
+
+Applying these tests to the $12{,}793{,}537$ remaining cubics and
+$9{,}708{,}071$ remaining quartics gives $12{,}521$ real cubic
+incidences, $15$ real quartic incidences and $9{,}506$ nonreal
+quartic incidences. Of these, $13$ real cubic and $14$ nonreal
+quartic incidences are on circles through infinity. They give
+$21{,}989$ distinct equations. Of these, $8{,}771$ have every
+non-scalar compact factor on the remaining support. In each of the
+other $13{,}218$ equations at least one higher-degree irreducible
+is outside that support. Each of the $14{,}394$ such external masks
+occurs in just one equation of this census. Thus combining these
+equations cannot cancel an external variable that has no other
+assigned relation. Its multiplicity is at most $12$ and is a unit
+modulo $C$.
+
+\paragraph{Signed absorption.}
+For a real circle use the product $P$ of its one or two target factors
+and put $s=2$. For a nonreal circle its target quartic is $P=p\bar p$,
+where $p$ is quadratic over $k$ and divides $J$; put $s=1$.
+Strip $P$ or $p$, respectively, from $J$. The remainder splits over
+$k$ in all $8{,}771$ cases. The projective source consists of the
+members $f+t g$ for the affine circle points $t$, together with $g$
+on a circle through infinity. Factoring each member gives scalar
+norms and quartic pencil columns. Every column that occurs has
+multiplicity $s$. Thus
+\[
+   w(P)^q=W_0^{e_0}\prod_{j\in S} V_j
+       \quad\text{in the order-$C$ projection},
+\]
+where $V_j$ are the column norms and $e_0$ is the scalar offset after
+dividing multiplicities by $s$ modulo $C$. The verifier recomputes
+every offset by powering in the original binary field; it also
+evaluates every target norm directly in the degree-$12{,}290$ model.
+The $8{,}771$ equations use $2{,}347{,}952$ column incidences on
+$262{,}122$ distinct quartic columns.
+
+In $47$ of the $53$ pairs the two signed weights are both $1$.
+The other six pairs have unequal weights. For a pair $P_1,P_2$
+with weights $e_1,e_2$, absorbing the known product with weight
+$e_2$ leaves $P_1$ with weight $e_1-e_2$. This removes $100$ cubic
+labels in addition to the $8{,}718$ singletons and ten direct
+columns. The resulting degree-eleven equation contains
+$12{,}785{,}120$ distinct cubics and $9{,}707{,}670$ distinct
+quartics, or $22{,}492{,}790$ places in total, before other rewrites.
+
+\begin{sloppypar}
+The receipt is \path{data/degree-1229-seroussi-eleven-compact-pencils.json.gz}.
+The replay \path{scripts/check_1229_seroussi_eleven_compact_pencils.py}
+takes the signed degree-eleven frontier, ordered pencil masks and
+norm coordinates. Compile both NTL backends
+\path{scripts/check_1229_seroussi_quartic_orders.cpp} and
+\path{scripts/check_1229_seroussi_compact_orders.cpp} with C++17,
+OpenMP, NTL and GMP. The \texttt{--census} option reproduces the
+entire incidence count, and \texttt{--cofactor-logs} supplies the
+SCFA vector for numerical reconstruction. The shorter
+\texttt{--published-logs} replay checks the numerical exponents directly.
+\end{sloppypar}
