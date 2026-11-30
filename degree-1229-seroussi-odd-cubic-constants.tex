@@ -1,0 +1,83 @@
+\section{Odd constant extensions for the Seroussi places of degrees 15 and 51}
+\label{sec:1229-seroussi-odd-cubic-constants}
+
+Let $P_{15}$ and $P_{51}$ be the two monic denominator factors of
+the indicated degrees in the shift-$540$ fraction of
+Section~\ref{sec:1229-seroussi-large-places}. Put $q=1024$,
+$B=\mathbb F_q$, $h=X^2+X+[246]$, $R=[6]/h$ and
+$w(f)=N_{BH/H}(f(x))$, where $H=\mathbb F_{2^{1229}}$ and
+$x=R(x^q)$. There are signed products $Z_5,Z_{17}$ using only
+$B$-irreducible places of degrees $5,17$, respectively, for which
+\[
+ w(P_{15})^q=W_0^{-5/2}Z_5,\qquad
+ w(P_{51})^{q^2}=W_0^{-25891/2}Z_{17}.
+\]
+Here $Z_5$ has $3{,}076$ distinct quintic norms with nonzero
+multiplicities. The construction of $Z_{17}$ gives $514{,}053$
+signed place occurrences before collecting equal factors.
+Division by two in an exponent is in $\mathbb Z/(2^{1229}-1)$.
+
+\paragraph{Cubic places after extension of constants.}
+For $d=3s\in\{15,51\}$ take $k=\mathbb F_{q^s}$. The target
+$P_d$ splits into $s$ cubics over $k$. Fix one, $t$, so its
+coefficient norm $\nu(t)$ from $k$ to $B$ equals $P_d$.
+A pair of coprime quadratics $a,b\in k[X]$ determines
+\[
+ S=a^qb+ab^q=b\prod_{c\in B}(a+cb),\qquad
+ J=h^2\bigl(a^{(q)}b(R)+b^{(q)}a(R)\bigr),
+\]
+where the superscript in parentheses acts on the coefficients alone.
+Substitution gives $J(x^q)=h(x^q)^2S(x)$ and hence
+$\nu(J)(x)^q=h(x)^{2sq}\nu(S)(x)$.
+In both certificates $t\mid J$, and the quotient has factor degrees
+$1,2$ over $k$. For discovery, fix $b$ and impose
+$a^{(q)}(\alpha)b(R(\alpha))+b^{(q)}(\alpha)a(R(\alpha))=0$
+at a root $\alpha$ of $t$. This system is linear over $B$ in the
+$3s$ coordinates of $a$. Varying $b$ on affine $B$-lines gives
+matrix entries linear in the line parameter. Interpolating a maximal
+minor detects rank drops; direct division checks each resulting pair.
+
+For $d=15$, the denominator of the pencil is $b=(X+c)^2$.
+Write $a=a_0+a_1X+a_2X^2$ and $v=a(c)/a_1^2$. Direct calculation gives
+$\operatorname{Tr}_{k/B}(v)=0$ and $\operatorname{Tr}_{k/\mathbb F_2}(a_2v)=0$.
+For every $\lambda\in B$, translation by $c$ puts $a+\lambda b$ in
+the form $(a_2+\lambda)X^2+a_1X+a(c)$. The binary quadratic trace
+criterion thus splits every source member over $k$, including the
+square at infinity. For $d=51$, exactly $499$ source members
+are irreducible quadratics. The first signed products have the following
+numbers of distinct $B$-places, with the factor $h^{2sq}$ kept separate.
+\[
+\begin{array}{r|r|rr|r}
+ d&s&\deg_B=s&\deg_B=2s&\text{scalar in }B\\\hline
+ 15&5&2050&1 &[268]\\
+ 51&17&1053&500 &[84]
+\end{array}
+\]
+The verifier multiplies both signed products in the original relative
+field. Each scalar has norm one.
+
+\paragraph{Eliminating the even-degree places.}
+A subline for a place of degree $2s$ expresses its $q$th power in
+norms of $q+1$ source quintics or degree-$17$ places and one inverse
+$q$th compact power of the same degree, with factor
+$w(h)^{sq}=W_0^{-s/2}$. In the degree-$15$ equation the sole
+degree-ten place already has exponent $-q$. Substituting its first
+subline gives $P_{15}(x)^q=[905]h(x)^{5q}$ times the signed quintic
+product in the original field. In the degree-$51$ equation the $500$
+degree-$34$ exponents consist of $499$ copies of $1$ and one of $-q$.
+Raise the equation to the $q$th power and substitute all $500$
+sublines. Each has exactly $1025$ source places and one compact of
+degree $17$. Their exponents sum to $499-q$, giving the stated
+multiplier since $17(2q+499-q)=25891$.
+
+In the whole-root equation of Section~\ref{sec:1229-seroussi-degree-ten},
+both prescribed places occur to the power $-q^2$. Absorbing their
+two multipliers changes $M'$ to $M'W_0^{31011/2}$, with
+$31011=5q+25891$. This multiplier is primitive by its verified unit
+cofactor logarithm and the four remaining prime-index tests. The
+individual order of the sparse root remains open.
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_odd_cubic_constants.py} reads
+\path{data/degree-1229-seroussi-odd-cubic-constants.json} and uses the
+two NTL subline checkers in its build instructions.
+\end{sloppypar}
