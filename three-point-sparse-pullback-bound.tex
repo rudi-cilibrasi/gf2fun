@@ -1,0 +1,144 @@
+\section{A polynomial degree bound for all colliding five-term charts}
+\label{sec:three-point-sparse-pullback-bound}
+
+Let $M$ be any binary polynomial of degree $k$ with constant one and
+at least three nonzero coefficients. Put $a\ne0$, $b>0$, $A=|a|$
+and assume at least one of $a,b$ is odd. In the notation of
+Section~\ref{sec:three-point-sparse-pullbacks}, set
+$I=\operatorname{supp}M$, $j_i=i$ for $a>0$ and $j_i=k-i$ for $a<0$.
+Write
+\[
+            F=\sum_{i\in I} X^{ib}(1+X)^{j_i A},\qquad
+            d=\max(A,b,|a+b|).
+\]
+If $F$ has weight at most five and two summands share an exponent, then
+\[
+                   d\le 2k^3+k.
+\]
+In particular, outside the four dyadic families, every separable
+five-term pullback of an irreducible seed has absolute degree at most
+$2k^4+k^2$. Its finite parameter list can be computed in time polynomial
+in the degree of the input seed. Irreducibility of a listed pullback
+and the multiplicative order of its root are separate tests.
+
+Put $s=\min_{j_i>0}j_i$, let $m$ be its odd part, and let $Q_0$
+be the least power of two strictly greater than $k$. The end-gap and
+intersection tests of Section~\ref{sec:three-point-sparse-pullbacks}
+give $w=2^{v_2(A)}\le k$ and $\operatorname{popcount}(sA)\le2$.
+For an intersection between indices at distance $l$, both the
+starting and ending exponents differ by at most $kA$, hence
+$lb,l|a+b|\le kA$. Every offset in a summand is divisible by $w$.
+If $w>1$ then $b$ is odd, so the intersection forces $w\mid l$.
+Thus $d\le kA/l\le kA/w$. Either $m=1$, $A=w$, or
+\[
+              A=w(E+1)/m,\qquad E=2^v,\quad v\ge1.
+\]
+In the single-bit case $d\le k$. In the two-bit case we prove
+\[
+\begin{array}{rll}
+ m\nmid j_i\text{ for some }i & E\le Q_0(m^2-1),
+       &d\le k\bigl(Q_0(m^2-1)+1\bigr)/m,\\
+ m\mid j_i\text{ for every }i& E\le 2k^2/m,
+       &d\le 2k^3/m^3+k/m^2 .
+\end{array}
+\]
+Since $Q_0\le2k$ and $m\le k$, these imply the stated uniform bound.
+
+\paragraph{A weight test for every outer summand.}
+For any power of two $Q>k$ and every $i\in I$, define
+\[
+ T_i=\begin{cases}
+ \lfloor j_iA/Q\rfloor & A\text{ odd},\\
+ \lceil j_iA/Q\rceil & A\text{ even}.
+ \end{cases}
+ \qquad 2^{\operatorname{popcount}(T_i)}\le\operatorname{wt}(F).
+\]
+To see this, write $t=X^b(1+X)^a$, $K=\max(0,-a)k$, so that
+$F=(1+X)^K M(t)$ and $j_i A=ia+K$. Let $C_2$ be the
+coefficient section $C_2(u^2+Xv^2)=v$ on $\mathbb F_2(X)$, and
+$C_Q$ its $\log_2 Q$-fold iterate. For $t=u^2+Xv^2$ we have
+$t'=v^2$, $C_2(t')=0$, $C_2(tt')=t'$. Extracting square factors and
+iterating shows $C_Q(t^h t')=0$ for $0\le h\le 2Q-2$ unless
+$h=Q-1$, when the result is $t'$. Consequently
+\[
+                  C_Q(t^{Q-1-i}M(t)t')=t'.
+\]
+Set $\rho=b\bmod2$, $\sigma=A\bmod2$. At least one is one, and in
+each of the three cases $t'=X^{b-\rho}(1+X)^{a-\sigma}$. Write
+$L=\lceil(j_i A+\sigma)/Q\rceil$ and $r=QL-j_i A-\sigma$, so
+$0\le r<Q$. Multiply the argument of the last section by the
+$Q$th power $(1+X)^{Q(L-a)}$ to obtain
+\[
+  C_Q\!\left(F X^{b(Q-i)-\rho}(1+X)^r\right)
+                 =X^{b-\rho}(1+X)^{L-\sigma}.
+\]
+Each monomial of $F$ contributes at most one term on the left since
+$C_Q$ selects the exponents congruent to $Q-1$ modulo $Q$ and
+$r<Q$. On the right $L-\sigma=T_i$, proving the weight test.
+
+\paragraph{When an index is not divisible by the odd part of the gap.}
+Choose $j=j_i$ with $m\nmid j$. Then $j>s\ge m$.
+If $E<Q_0$ the bound is immediate. Otherwise $P=E/Q_0$ is a power
+of two. Use the weight test with $Q=wQ_0$. Then
+$jA/Q=(jP+j/Q_0)/m$ with $0<j/Q_0<1$. For either rounding,
+$T=T_i$ has at most two occupied bits and $y=mT-jP$ satisfies
+$-m<y\le m$. Since $m$ is odd and $m\nmid j$, we have
+$m\nmid y$, hence $0<|y|\le m-1$.
+
+Suppose $P>m^2-1$. Then $T\ne0$. Its lowest occupied bit $2^e$
+is at most $|y|$. Indeed $2^e\ge P$ would force $P\mid y$, while
+$2^e<P$ gives $2^e\mid y$. If there is a second bit $2^f$, apply
+the same argument to $y-m2^e=m2^f-jP$. This integer is nonzero
+modulo $m$ and has absolute value at most $(m-1)(m+1)<P$.
+Thus $2^f\le m^2-1$. In either case
+\[
+               jP\le m\big((m-1)+(m^2-1)\big)+(m-1)
+                       =(m-1)(m+1)^2.
+\]
+Since $j\ge m+1$ this contradicts $P>m^2-1$.
+
+\paragraph{The divisible case and a bivariate obstruction.}
+Suppose $m\mid j_i$ for all $i$. Put $n_i=w j_i/m$.
+The $i$th summand has support in
+$ib+\{t+E t':t,t'\text{ binary submasks of }n_i\}$.
+Choose an actual intersection of two summands. Their index distance
+$l$ lies between $1$ and $k$. Subtracting their offsets writes
+$lb=p+E q$ with $|p|,|q|\le wk/m$. Both differences $p,q$ are
+multiples of $w$, as is $l$. Set $l'=l/w$, $p'=p/w$, $q'=q/w$.
+After substituting $X^{l'}$ for $X$, our polynomial is the
+specialization $Y=X^E$ of
+\[
+  H(X,Y)=\sum_{i\in I}X^{ip'}Y^{iq'}
+                 (1+X^{l'})^{n_i}(1+Y^{l'})^{n_i}.
+\]
+Write $i=i_0+\epsilon j_i$, with $(i_0,\epsilon)=(0,1)$ or
+$(k,-1)$ according to the sign of $a$.
+Up to a Laurent monomial this is $N(U(X)V(Y))$, where
+\[
+  N(Z)=\sum_i Z^{j_i/m},\quad
+  U=X^{\epsilon m p'}(1+X^{l'})^w,\quad
+  V=Y^{\epsilon m q'}(1+Y^{l'})^w .
+\]
+Both $U$ and $V$ vanish at one, and $N$ has at least three terms
+and constant one. By the bipartite-cycle lemma of
+Section~\ref{sec:three-point-sparse-pullback-finiteness}, $H$ has
+at least seven terms. Its horizontal exponent span is at most
+$k|p'|+l'\max_i n_i\le2k^2/m$. If $E$ exceeds this span, two
+distinct monomials cannot acquire the same exponent under $Y=X^E$.
+This proves the claimed bound on $E$.
+Finally $m\mid l$ because all index differences are multiples of $m$.
+Thus $wm\mid l$. Substituting in $d\le kA/l$ gives the stated bound.
+
+\paragraph{Enumeration.}
+The powers $w,E$ are both polynomially bounded in $k$, so there are
+$O((1+\log k)^2)$ eligible values of $A$.
+For each one, it suffices to enumerate $b\le k A$ and expand the
+binary polynomial of degree $kd$, a polynomial-time algorithm in $k$.
+For a faster replay \path{scripts/check_three_point_sparse_bound.py}
+filters candidates with the coefficient-section weight test, reductions
+modulo $X^{63}+1$ and $X^{127}+1$, and the six-tap intersection
+test before comparing exact binary supports. Its
+\texttt{--outer MASK} option returns all colliding charts and the signs
+for which every separable dyadic $|a|$ gives weight at most five.
+The latter signs occur precisely when the positive $j_i$ are two
+distinct powers of two. Every sparse chart outside those dyadic families has an intersection.

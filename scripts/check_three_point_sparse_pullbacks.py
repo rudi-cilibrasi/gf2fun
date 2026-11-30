@@ -198,12 +198,18 @@ def eligible_taps(outer, mixed, bound):
 
 def collision_candidates(outer, a):
     """Candidate positive b. None denotes the exceptional family for this signed a."""
-    k = outer.bit_length()-1
     magnitude = abs(a)
     if magnitude not in eligible_taps(outer,a<0,magnitude):
         return []
     if magnitude.bit_count()==1 and (outer==7 or outer==(0x13 if a>0 else 0x19)):
         return None
+    return meeting_shifts(outer,a)
+
+
+def meeting_shifts(outer, a):
+    """Necessary positive shifts when two summands meet and weight is at most five."""
+    k = outer.bit_length()-1
+    magnitude = abs(a)
     supports = {}
     for i in range(k+1):
         if not outer>>i&1:
