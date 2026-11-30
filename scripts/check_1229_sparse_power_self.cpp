@@ -60,40 +60,50 @@ void scan(const std::vector<Record>& records, const fs::path& dir, int max, size
     std::vector<size_t> offsets(buckets+1);
     read_blocks(dir,max,width,rows,[&](Word key,uint32_t){ ++offsets[1+(key>>48)]; });
     std::partial_sum(offsets.begin(),offsets.end(),offsets.begin());
-    std::vector<size_t> cursor(offsets);
-    std::vector<Key> data(rows*width);
-    read_blocks(dir,max,width,rows,[&](Word key,uint32_t index) {
-        data[cursor[key>>48]++] = {uint32_t(key>>32),uint32_t(key),index};
-    });
     long candidates = 0;
     std::vector<std::pair<uint32_t,uint32_t>> hits;
-    #pragma omp parallel for schedule(dynamic,64) reduction(+:candidates)
-    for (size_t bucket = 0; bucket < buckets; ++bucket) {
-        auto begin = data.begin()+offsets[bucket], end = data.begin()+offsets[bucket+1];
-        std::sort(begin,end,[](const Key& a,const Key& b) {
-            return std::tie(a.high,a.low,a.index) < std::tie(b.high,b.low,b.index);
+    std::vector<size_t> cursor(offsets);
+    const size_t capacity = rows == sparse_rows ? rows*width : 123000000;
+    // Process consecutive signature buckets together. Only one group occupies RAM.
+    for (size_t first = 0; first < buckets;) {
+        const auto limit = offsets[first]+capacity;
+        const auto outside = std::upper_bound(offsets.begin()+first+1,offsets.end(),limit);
+        const size_t last = std::max(first+1,size_t(outside-offsets.begin()-1));
+        std::vector<Key> data(offsets[last]-offsets[first]);
+        read_blocks(dir,max,width,rows,[&](Word key,uint32_t index) {
+            const size_t bucket = key>>48;
+            if (bucket < first || bucket >= last) return;
+            data[cursor[bucket]++ - offsets[first]] = {uint32_t(key>>32),uint32_t(key),index};
         });
-        for (auto it = begin; it != end;) {
-            auto next = it+1;
-            while (next != end && next->high == it->high && next->low == it->low) ++next;
-            for (auto left = it; left != next; ++left)
-                for (auto right = left+1; right != next; ++right) {
-                    ++candidates;
-                    uint32_t a = left->index, b = right->index;
-                    if (signed_conjugate(polynomial(records[a/width]),2*(a%width)+1,
-                                         polynomial(records[b/width]),2*(b%width)+1)) {
-                        #pragma omp critical
-                        hits.emplace_back(a,b);
+        #pragma omp parallel for schedule(dynamic,64) reduction(+:candidates)
+        for (size_t bucket = first; bucket < last; ++bucket) {
+            auto begin = data.begin()+(offsets[bucket]-offsets[first]), end = data.begin()+(offsets[bucket+1]-offsets[first]);
+            std::sort(begin,end,[](const Key& a,const Key& b) {
+                return std::tie(a.high,a.low,a.index) < std::tie(b.high,b.low,b.index);
+            });
+            for (auto it = begin; it != end;) {
+                auto next = it+1;
+                while (next != end && next->high == it->high && next->low == it->low) ++next;
+                for (auto left = it; left != next; ++left)
+                    for (auto right = left+1; right != next; ++right) {
+                        ++candidates;
+                        uint32_t a = left->index, b = right->index;
+                        if (signed_conjugate(polynomial(records[a/width]),2*(a%width)+1,
+                                             polynomial(records[b/width]),2*(b%width)+1)) {
+                            #pragma omp critical
+                            hits.emplace_back(a,b);
+                        }
                     }
-                }
-            it = next;
+                it = next;
+            }
         }
+        first = last;
     }
     std::sort(hits.begin(),hits.end());
     for (auto [a,b] : hits)
         std::cout << "hit " << a/width << ' ' << 2*(a%width)+1 << ' '
                   << b/width << ' ' << 2*(b%width)+1 << '\n';
-    std::cout << "entries " << data.size() << " fingerprint pairs " << candidates
+    std::cout << "entries " << rows*width << " fingerprint pairs " << candidates
               << " field pairs " << hits.size() << '\n';
 }
 }

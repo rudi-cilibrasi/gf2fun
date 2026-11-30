@@ -1,11 +1,5 @@
 {
-  "odd_bound": 255,
-  "entries": 122719872,
-  "fingerprint_pairs": 18,
-  "distinct_signed_orbits": 122719854,
-  "distinct_field_values": 301645401132,
   "projective_polynomials_sha256": "7cf80391ed28731cf0a37897ff243998282efb09ff8ecb3168f5838bbc6ae9b6",
-  "signatures_le64_sha256": "a341ce2de5f8ffd30054249129304558adf56e000ce2858fa23466de7e09d691",
   "roots": [
     {
       "row": 176563,
@@ -41,5 +35,21 @@
       "sign": -1,
       "shift": 945
     }
-  ]
+  ],
+  "runs": {
+    "255": {
+      "entries": 122719872,
+      "fingerprint_pairs": 18,
+      "distinct_signed_orbits": 122719854,
+      "distinct_field_values": 301645401132,
+      "signatures_le64_sha256": "a341ce2de5f8ffd30054249129304558adf56e000ce2858fa23466de7e09d691"
+    },
+    "1229": {
+      "entries": 589630635,
+      "fingerprint_pairs": 88,
+      "distinct_signed_orbits": 589630547,
+      "distinct_field_values": 1449311884526,
+      "signatures_le64_sha256": "c4af1a66d4ddca3b5b954531f0b317a2ae82aebde3e90a6a419b2f027b5d8277"
+    }
+  }
 }
