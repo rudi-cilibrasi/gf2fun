@@ -1,0 +1,130 @@
+\section{The 480-quartic minimum for the Seroussi sextic and a direct cubic at shift 457}
+\label{sec:1229-seroussi-sextic-frontier}
+
+Let $B=\mathbb F_q$, $q=1024$, $k=\mathbb F_{q^2}$,
+$H=\mathbb F_{2^{1229}}$, $E=BH$, and $w(P)=N_{E/H}(P(x))$ in
+model $(6,246)$. Write $G=2^{1229}-1$ and retain the cofactor $C$.
+For the sextic denominator $P=\mathtt{15d0acfba70138f2}$ of the
+shift-$275$ Seroussi complement, there are exactly $990$ quadratic-source
+Hermitian pencil equations. After calibrating $524$ quartic factors,
+the least remaining support in this system is $480$.
+Two equations attain the minimum. Their remaining products are
+disjoint and their quotient has order $G$.
+
+\paragraph{Exhausting the primary equations.}
+Choose the cubic $p$ over $k$ for which $p\bar p=P$ as in
+Section~\ref{sec:1229-seroussi-sextic-pencils}. Put $u=[6]$ and
+$h=T^2+T+[246]$. The Hermitian $3\times3$ matrices $M$ with
+$p\mid J_M=\sum_{ij}M_{ij}u^i h^{2-i}T^j$ form a three-dimensional
+$B$-space. The rank-two matrices up to $B^*$ are the $990$ rational
+points on its smooth plane determinant cubic. The verifier enumerates
+every point of the projective plane and checks the ranks. For $682$
+matrices the residual $J_M/p$ splits into factors of degree at most
+two over $k$. For the other $308$ it is an irreducible cubic and its
+coefficient norm is a $B$-sextic.
+
+Each source has $q+1$ quadratic-pencil fibres, with between $481$
+and $544$ nonsplit quadratics over $k$. These are the sharp Hasse bounds
+for a quadratic rational map on a $B$-subline with nonreal branch
+parameter. Indeed, move the unique ramified point of the separable
+quadratic map and its image to infinity over $k$. The map becomes
+$aX^2+bX+c$, $ab\ne0$, so splitting at parameter
+$t\in\mathbb P^1(B)$ is determined by the absolute trace of a
+fractional linear function $f(t)$ over $k$. If its pole is nonreal,
+$Y^2+Y=f+\bar f$ has two simple poles and genus one over $B$.
+It has twice as many $B$-points as there are split fibres.
+The integral Hasse bounds give $481$ and $544$ for the number of
+nonsplit fibres, and both counts occur. If the pole is real the trace
+function on the remaining $q$ parameters is constant or a nonconstant
+affine function of $1/(t-t_0)$ in a suitable chart, giving
+$0$, $q/2$ or $q$ nonsplit fibres.
+
+Taking coefficient norms and
+including signed quadratic factors of $J_M/p$ gives $507{,}657$
+distinct $B$-quartics; each occurs in exactly one of the $990$
+equations. The scalar-circle and translation-fixed tests of
+Section~\ref{sec:1229-seroussi-eleven-circle-logs} yield $505$ logs.
+The full quartic pencil supplies one column directly and $18$ further
+norms via nonsplit-coefficient circles with split residuals.
+A direct power in the original field gives exact order $G$ for $523$
+of these $524$ quartics and $G/46703$ for the remaining one.
+
+\paragraph{Optimality within the tested equations.}
+The $463$ secondary compact rows through the remaining primary
+quartics consist of the $18$ solved cases and $445$ rows which each
+meet a single primary label. Those $445$ also involve $498$
+non-scalar labels outside the primary quartics and auxiliary sextics;
+each such label occurs on just one secondary row. With these external
+labels left as variables, using a secondary equation to remove its
+primary label therefore introduces at least one private label.
+All the relevant nonzero multiplicities are units modulo $C$.
+Every primary equation has at least $480$ private quartics after the
+$524$ calibrations, even if all $308$ auxiliary sextics are granted.
+In any linear combination that retains the sextic target, some primary
+equation has a nonzero coefficient, hence contributes at least $480$
+distinct unabsorbed labels, counting replacements by private external
+labels. Exactly two of the primary equations have $480$ remaining
+places and no auxiliary sextic. The full catalogue of $878{,}824$
+real compact singletons has no overlap with either the $507{,}657$
+quartics or the $308$ auxiliary sextics.
+
+\paragraph{Orders of the remaining products.}
+Write the equations as $w(P)^q=K_i D_i$ for $1\le i\le990$.
+Every $K_i$ is primitive. Its logarithm $e_i$ to base $W_0$ modulo
+$C$ is computed from the scalar source and compact factors and all
+calibrated quartics with their signed multiplicities. The verifier
+constructs each $K_i$ in $H$, checks its projected power, and tests the
+four known prime indices of $K_i,D_i$ and $w(P)$. None of these prime
+tests fails. Multiplication modulo $C$ and one integer gcd show that
+all $e_i$ and $e_i-e_j$ for $i\ne j$ are units. Consequently
+\[
+ \operatorname{ind}(w(P))\prod_{i=1}^{990}\operatorname{ind}(D_i)
+     \ \mid\ C .
+\]
+Indeed, for every prime divisor of $C$ at most one of the $991$
+logarithms can vanish modulo that prime. Since $C$ has at most thirteen
+distinct prime factors (Section~\ref{sec:1229-small-factor-floor}), at least $977$ of the
+$990$ distinct remaining products are primitive, increasing to $978$
+if $w(P)$ is imprimitive. Both signed identities attaining the minimum
+are separately multiplied in $E$, and direct powering of the quotient
+of their $K_i$ proves the asserted order of the quotient of their $D_i$.
+
+\paragraph{A cubic on the pentanomial itself.}
+For the Seroussi root $r$ with taps $(2,6,15)$, the representative of
+$r^{2^{457}}$ over $B$ has the simple cubic factor
+\[
+       P_3=T^3+[982]T^2+[105]T+[306].
+\]
+The real Hermitian circle with $b=[71]$, $c=[615]$ in the full quartic
+pencil gives a compact divisible by $P_3$ and a remainder which splits
+over $k$. Its source contributes $257$ distinct quartic columns twice
+and $1022$ scalar factors with multiplicity. The resulting norm $w(P_3)$
+has exact order $G$. The representative also has the three simple
+linear factors $T+[175],T+[249],T+[729]$ and no quadratic factors.
+Write $K_{457}$ for the norm of the product of these three linears
+and $P_3$. In the exact equation $r^{10\cdot2^{457}}=K_{457}D_{457}$,
+$K_{457}$ is primitive and the remaining ten primes have $B$-degrees
+\[
+       6,9,27,34,39,62,100,205,253,487 .
+\]
+Their product norm $D_{457}$ passes every known prime test.
+Writing $r^{10\cdot2^{643}}=K_{643}B_0$ with
+$B_0=w(P_{44}P_{430}P_{743})$ from
+Section~\ref{sec:1229-seroussi-large-places} gives
+\[
+      D_{457}^{2^{186}}/B_0 = K_{643}/K_{457}^{2^{186}} .
+\]
+The common value has exact order $G$, so $D_{457}$ and $B_0$
+generate $H^\times$ together. The order of $r$ remains open.
+
+\begin{sloppypar}
+The two replays are \path{scripts/check_1229_seroussi_sextic_frontier.py}
+and \path{scripts/check_1229_seroussi_shift457.py}, with corresponding
+receipts \path{data/degree-1229-seroussi-sextic-frontier.json.gz}
+and \path{data/degree-1229-seroussi-shift457.json}.
+The first enumerates the primary plane, reconstructs the secondary
+calibrations and checks all signed orders. The second independently
+evaluates the compact and the complete Frobenius-shift-$457$ norm
+identity. Its \texttt{--factor} option repeats the factorization of
+the remaining product.
+\end{sloppypar}
