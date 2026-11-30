@@ -79,7 +79,7 @@ the quartic test. On an invariant projectivity graph, a repeated first
 or second coordinate repeats the entire pair. Its $T$-orbit then has
 size one or two and $T^2$ fixes it, which was just excluded.
 
-\paragraph{Lookup for prescribed sextics and degree-twelve places.}
+\paragraph{Lookup for prescribed places of degrees six, eight and twelve.}
 There are $q(q^2+1)$ circles, by the index of
 $\operatorname{PGL}_2(B)$ in $\operatorname{PGL}_2(k)$. From
 $M^{(q)}M=J$ one has $M^{(q^2)}=JMJ$. A projectivity commuting with
@@ -114,6 +114,25 @@ $24$ to this integer gives no circle. The sextic mask
 $2158179713173148181$ gives circle $(0,1,1,105)$ and occurs twice
 in its degree-four coefficient norm. The verifier exposes this test
 as \texttt{QuarticGeometry.lookup(mask)} and \texttt{--lookup}.
+
+For an octic place, take one of its four quadratic factors over $L$
+and work in its residue field. Here $T^4=(u^{q^4},v^{q^4})$ moves the
+pair since $v=\psi(z)$ has degree eight. The $T$-orbit has size eight.
+If an invariant graph contains the pair, its first three iterates have
+distinct source and target coordinates. Their interpolation minors give
+the unique matrix. Its normalized coefficients must lie in $L$ by
+$M^{(q^4)}=M$, and invertibility and $M^{(q)}M=J$ now suffice:
+the graph contains the original pair by construction. The four choices
+of quadratic factor are conjugate. For example the octics
+$1303087615089279493672528$ and $2409440029265427247715879$ return
+$(0,1,602113,0)$ and $(1,81385,81318,249)$ respectively.
+The first comes from the affine catalogue and the second from a
+nonaffine signed incidence. All $4{,}732$ signed octic lookups reproduce
+the circle parameters and compact factors obtained from their quartic
+companions. The $130{,}695$ affine catalogue octics share exactly six
+masks with this list, with the same quartic companion in every overlap.
+Passing the affine export to \texttt{--affine-octics} also tests the
+lookup against every affine octic.
 
 \begin{sloppypar}
 The native resultant scan in

@@ -5,7 +5,8 @@ the complete independent determinant scan, compile the companion C++17 source
 with -O3 -fopenmp and pass --backend BINARY --frontier FILE, where FILE comes
 from check_1229_seroussi_cubic_relation_forest.py --export-terms. --work-dir
 exports incidences.tsv and frontier-circles.json in canonical order. --lookup
-tests a single degree-6 or degree-12 prime without the frontier. The JSON
+tests a single degree-6, 8 or 12 prime without the frontier. --affine-octics
+checks the entire par-factors.jsonl export from the affine line verifier. The JSON
 rows are [quartic mask, signed weight, circle coefficients, compact factors].
 """
 import argparse
@@ -152,16 +153,20 @@ class QuarticGeometry:
             self.field.one(),self.field.one(),self.field.zero(),self.field.one())
 
     def lookup(self,mask):
-        """For an irreducible degree-6 or 12 B-mask, return (circle, factors) or None.
+        """For an irreducible degree-6, 8 or 12 B-mask, return (circle, factors) or None.
 
         'factors' includes multiplicity in the degree-four coefficient norm.
         The circle uses the same tower basis as Pencil.circle_log.
         """
         poly = unpack(mask,self.ring,self.sc)
-        require(poly.degree() in (6,12) and poly.is_monic() and poly.is_irreducible(),
-                'lookup requires a monic irreducible degree-6 or 12 B-mask')
+        require(poly.degree() in (6,8,12) and poly.is_monic() and poly.is_irreducible(),
+                'lookup requires a monic irreducible degree-6, 8 or 12 B-mask')
         lifted = unpack(mask,self.polys,self.base)
         factors = lifted.factor()[1]
+        if poly.degree()==8:
+            require(len(factors)==4 and all(p.degree()==2 and e==1 for p,e in factors),
+                    'incorrect octic splitting')
+            return self.octic_row(factors[0][0],mask)
         require(len(factors)==poly.degree()//3 and all(p.degree()==3 and e==1 for p,e in factors),
                 'incorrect relative cubic splitting')
         cubic = factors[0][0]
@@ -185,6 +190,28 @@ class QuarticGeometry:
         if not self.descends(matrix):
             return None
         require((c==0 and a==d)==(poly.degree()==6),'exceptional translation degree')
+        return self.compact_row(matrix,mask)
+
+    def octic_row(self,factor,mask):
+        # Work at a single octic root in the quadratic residue field of L[X].
+        u = (self.num_u*self.den_u.inverse_mod(factor))%factor
+        v = (self.num_v*self.den_v.inverse_mod(factor))%factor
+        equations = []
+        for _ in range(3):
+            equations.append([u,self.polys.one(),(u*v)%factor,v])
+            u,v = 1+v.pow_mod(Q,factor),u.pow_mod(Q,factor)
+        minors = [determinant(*(r[:i]+r[i+1:] for r in equations))%factor for i in range(4)]
+        lead = next((v for v in minors if not v.is_zero()),None)
+        if lead is None:
+            return None
+        inverse = lead.inverse_mod(factor)
+        coefficients = [(v*inverse)%factor for v in minors]
+        # An admissible matrix is projectively fixed by q^4.
+        if any(v.degree()>0 for v in coefficients):
+            return None
+        matrix = [v[0] for v in coefficients]
+        if not self.descends(matrix):
+            return None
         return self.compact_row(matrix,mask)
 
     def compact_row(self,matrix,mask):
@@ -223,7 +250,23 @@ def check_chunk(chunk):
     return out
 
 
-def verify(work,jobs,frontier=None,backend=None):
+def check_octic_chunk(chunk):
+    for parameters,factors in chunk:
+        actual = geometry.lookup(factors[-1])
+        require(actual is not None and actual[1]==factors,'octic lookup compact')
+        if parameters is None:
+            require(actual[0][0]==0,'octic on an affine line')
+        else:
+            require(actual[0]==parameters,'signed octic circle')
+    return len(chunk)
+
+
+def check_octics(pool,rows):
+    chunks = (rows[i:i+128] for i in range(0,len(rows),128))
+    return sum(pool.map(check_octic_chunk,chunks))
+
+
+def verify(work,jobs,frontier=None,backend=None,affine_octics=None):
     work.mkdir(parents=True,exist_ok=True)
     model = QuarticGeometry()
     affine = 2266823063907231014400483155804930386
@@ -231,6 +274,12 @@ def verify(work,jobs,frontier=None,backend=None):
     require(model.lookup(affine)==([0,1,602113,453632],[affine])
             and model.lookup(2266823063907231014400483155804930410) is None
             and model.lookup(sextic)==([0,1,1,105],[sextic,sextic]),'degree-12 and degree-6 controls')
+    require(model.lookup(1303087615089279493672528)==
+            ([0,1,602113,0],[1351862357552,1303087615089279493672528])
+            and model.lookup(2409440029265427247715879)==
+            ([1,81385,81318,249],[1099874079909,2409440029265427247715879])
+            and model.lookup(1303087615089279493672529) is None,
+            'affine and signed octic controls')
     hits = work/'incidences.tsv'
     if frontier:
         require(digest(frontier)==FRONTIER_SHA,'signed forest input')
@@ -246,6 +295,22 @@ def verify(work,jobs,frontier=None,backend=None):
     with ProcessPoolExecutor(jobs,initializer=init_worker) as pool:
         chunks = (rows[i:i+128] for i in range(0,len(rows),128))
         output = [r for chunk in pool.map(check_chunk,chunks) for r in chunk]
+        signed = [(r[2],r[3]) for r in output if r[3][-1]>>80==1]
+        require(check_octics(pool,signed)==4732,'signed octic comparisons')
+        print('All 4732 signed octic lookups agree in circle parameters and factors',flush=True)
+        if affine_octics:
+            receipt = json.loads((DATA/'degree-1229-seroussi-quartic-root-lines.json').read_text())
+            require(digest(affine_octics)==receipt['factors_sha256'],'affine circle factors')
+            with affine_octics.open() as stream:
+                affine = [(None,factors) for _,factors in map(json.loads,stream)
+                          if factors[-1]>>80==1]
+            signed_set = {tuple(factors) for _,factors in signed}
+            affine_set = {tuple(factors) for _,factors in affine}
+            require(len(signed_set&affine_set)==6 and
+                    len({f[-1] for f in signed_set|affine_set})==len(signed_set|affine_set)==135421,
+                    'affine and signed octic overlap or inconsistent companion quartic')
+            require(check_octics(pool,affine)==130695,'affine octic comparisons')
+            print('130695 affine octic lookups agree with their catalogue compacts')
     profiles = Counter(tuple((p.bit_length()-1)//10 for p in r[3]) for r in output)
     require(profiles=={(4,8):4732,(4,4,4):4600},'compact factor profiles')
     require(len({tuple(r[2]) for r in output})==len(output)==9332,'circle count')
@@ -267,8 +332,9 @@ if __name__=='__main__':
     parser.add_argument('--backend',type=Path)
     parser.add_argument('--work-dir',type=Path)
     parser.add_argument('--jobs',type=int,default=4)
+    parser.add_argument('--affine-octics',type=Path,metavar='PAR-FACTORS.JSONL')
     parser.add_argument('--lookup',type=lambda s:int(s,0), metavar='MASK',
-                        help='test one monic irreducible degree-6 or 12 place and exit')
+                        help='test one monic irreducible degree-6, 8 or 12 place and exit')
     args = parser.parse_args()
     if args.lookup is not None:
         print(json.dumps(QuarticGeometry().lookup(args.lookup)))
@@ -276,4 +342,4 @@ if __name__=='__main__':
     if bool(args.frontier)!=bool(args.backend):
         parser.error('--frontier and --backend are used together')
     with TemporaryDirectory() as tmp:
-        verify(args.work_dir or Path(tmp),args.jobs,args.frontier,args.backend)
+        verify(args.work_dir or Path(tmp),args.jobs,args.frontier,args.backend,args.affine_octics)
