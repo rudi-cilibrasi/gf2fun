@@ -1,0 +1,73 @@
+\section{Exact orders of 9,422 quartics in the degree-eleven Seroussi branch}
+\label{sec:1229-seroussi-eleven-circle-logs}
+
+In the signed degree-$11$ equation of
+Section~\ref{sec:1229-seroussi-eleven-quartics}, an additional
+$9{,}422$ quartic norms now have numerical cofactor logarithms.
+Exactly $9{,}421$ have order $G=2^{1229}-1$. The remaining
+quartic, with packed mask $\mathtt{15ecd36ba05}$ and signed weight
+$+1$, has exact order $G/36{,}871$. The signed product of the
+$9{,}422$ norms and all three updated multipliers are primitive.
+Thus $546{,}887$ places have been absorbed, leaving $12{,}793{,}537$
+cubics and $9{,}708{,}081$ quartics in the degree-$11$ product.
+
+\paragraph{Finding every applicable circle.}
+Write $q=1024$, $B=\mathbb F_q$, $k=\mathbb F_{q^2}$, $u=[6]$,
+$h=X^2+X+[246]$, and $D=Xh+u$. An ordinary Hermitian circle with a
+nonreal coefficient can be scaled to have $a,c\in B$ and
+$b\in k$ with $b+\bar b=1$, $ac\ne b\bar b$. Its compact is
+\[
+ J=u(aX+b)+(\bar b X+c)h.
+\]
+For an irreducible $B$-quartic $P$, work modulo $P$ and set
+$y=(Xh+auX+ch)/D$. Then $P\mid J\bar J$ precisely when
+$y\in\{b,\bar b\}$. To find the circle put
+$\delta(z)=z^q+z$ and solve
+\[
+ a\delta(uX/D)+c\delta(h/D)=1+\delta(Xh/D).
+\]
+The two coefficient columns are independent over $B$: dependence
+would make $(a'uX+c'h)/D$ constant in $B$. Clearing denominators
+gives a polynomial identity of degree at most three since $\deg P=4$.
+The terms of degrees three, two and one then give the zero relation.
+Hence at most one pair $(a,c)$ works. A solution has
+$y^q=y+1$ and thus $y\in k\setminus B$; retain it if $ac\ne y\bar y$.
+Real Hermitian coefficients give compacts over $B$ of degree at most
+three and cannot supply a quartic. Testing all $9{,}717{,}503$
+quartics of the signed support gives exactly $9{,}411$ nonreal
+solutions, up to conjugation and scaling.
+
+Each successful $J$ contains one irreducible quadratic $p$ over $k$
+with $p\bar p=P$; its other factor is linear. Its source circle
+consists of known scalar norms. Thus the signed circle sum with the
+linear compact correction gives $\log_{W_0}w(P)\bmod C$, by the
+normalization of Section~\ref{sec:1229-seroussi-degree-ten}.
+There are also exactly eleven quartics fixed by $X\mapsto X+1$,
+all disjoint from the circle solutions and all of signed weight one.
+Writing each as $P=h^2+ch+k_0$ gives
+$w(P)^q=W_0^{-1}w(I)$ for the solved quadratic
+$I(Y)=Y^2+ucY/k_0+u^2/k_0$.
+
+\paragraph{Multiplication back into the root equation.}
+Let $D_1$ denote the signed product of the $9{,}422$ norms. Their
+weights $1,q,-q,-q^2$ occur $9{,}255,97,69,1$ times, respectively.
+Direct norm and power checks verify $9{,}422$ distinct unit cofactor
+logarithms. The only failed prime test is at $36{,}871$.
+The previous multipliers $K,K_{44},K_r$ for the degree-$11$ place,
+the degree-$44$ place and the literal sparse root become
+\[
+ K D_1,\qquad K_{44}/D_1,\qquad K_r/D_1.
+\]
+Each passes the cofactor-logarithm and four prime-index tests, as
+does $D_1$ itself. The complete signed product in $E$ also verifies $D_1$.
+The order of the sparse root remains open.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_eleven_circle_logs.py} accepts the
+signed export from the degree-$11$ replay and the NTL backend built
+from \path{scripts/check_1229_seroussi_quartic_orders.cpp}.
+Its \texttt{--census} option repeats the entire search, and
+\texttt{--export-logs} writes all signed masks, logarithms and
+group indices. The compact receipt is
+\path{data/degree-1229-seroussi-eleven-circle-logs.json.gz}.
+\end{sloppypar}
