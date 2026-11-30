@@ -1,0 +1,54 @@
+\section{Numerical logarithms of the two Seroussi norms at three primes}
+\label{sec:1229-seroussi-dyadic-primary}
+
+Let $w(A),w(D)$ be the numerator and denominator norms of
+Section~\ref{sec:1229-height-two-dyadic-root}, with
+$w(A)/w(D)=r^{10\cdot 2^{20}}$ for the fixed Seroussi root $r$.
+Write $M=18155210416805005140772877421329$ for the product of the
+three smallest known primes of $G=2^{1229}-1$. The numerical
+logarithms modulo $M$ are
+\[
+\begin{array}{c|rr}
+ & \log_{W_0} & \log_g\\\hline
+ w(A)& 5018289531683749815003922067729&5121717897780135023201536795313\\
+ w(D)&17149145319141537726410399709659&5242264520739887085423144267916
+\end{array}
+\]
+Here $g$ is the primitive binary generator and $W_0$ is the primitive
+height-two anchor. Each entry is verified by exponentiation to $G/M$
+in the original binary field.
+
+At $p=10543179280661916121033$ put $b=W_0^{G/p}$,
+$y=w(D)^{G/p}$, and $s=3811937475977907919997$. The short certificate
+is the exact field equality
+\[
+           y b^{49573164s}=b^{-(2\cdot1036347364+1)2^{46}} .
+\]
+It gives $\log_{W_0}w(D)=9393428735496516251692\pmod p$.
+The known logarithm of $r$ and the norm quotient then give
+$\log_{W_0}w(A)=5520638463857394555455\pmod p$.
+The two smaller prime components from
+Section~\ref{sec:1229-height-two-dyadic-root} lift these exponents to
+the displayed residues. Their remaining components have modulus $G/M$.
+
+For discovery, compare $b^{2i+1}$ with $yb^{js}$ up to squaring
+and inversion. Each orbit has $2\cdot1229$ elements for a nonidentity
+element in the group of order $p$. For each positive odd $e\le111$
+use the bit $\operatorname{Tr}(z^e+z^{-e})$ of absolute binary trace.
+All $56$ bits agree on a signed orbit. Along a geometric progression
+$z=ah^j$, the sequences $\operatorname{Tr}(a^eh^{ej})$ and
+$\operatorname{Tr}(a^{-e}h^{-ej})$ have generating functions whose
+denominators are reciprocal to one another. Their first $1229$
+terms and these denominators determine all later terms.
+The search indexes $1{,}610{,}612{,}736$ odd baby exponents and
+accesses each tuple of trace bits through a hash table. Each candidate
+is checked in the field, allowing every Frobenius shift and its inverse;
+the displayed collision occurs in the first $2^{28}$ giant positions.
+
+\path{scripts/check_1229_seroussi_dyadic_primary.py} verifies the
+certificate in \path{data/degree-1229-seroussi-dyadic-primary.json}.
+The option \texttt{--rebuild-places} also reconstructs the two places
+and their norm embeddings. To replay the discovery, build
+\path{scripts/search_1229_signed_orbit_log.cpp} with C++17, OpenMP and
+NTL and supply its executable with \texttt{--search}. The replay uses
+$16$ GiB and includes a planted nonidentity signed rotation.
