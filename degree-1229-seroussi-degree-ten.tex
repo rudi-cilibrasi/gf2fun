@@ -1,0 +1,80 @@
+\section{Numerical quartic norms in two branches of the Seroussi root}
+\label{sec:1229-seroussi-degree-ten}
+
+For the Seroussi root $r$ with taps $(2,6,15)$, the shift-$540$
+relation of Section~\ref{sec:1229-seroussi-large-places} has a
+degree-seven numerator place $P_7$ and a degree-ten denominator place
+$P_{10}$. We obtain numerical logarithms modulo $C$ for $217$ distinct
+quartic norms in the expansions of these two places. Every one has
+order $G=2^{1229}-1$. Write $q=1024$, $B=\mathbb F_q$,
+$k=\mathbb F_{q^2}$, $H=\mathbb F_{2^{1229}}$ and
+$w(f)=N_{BH/H}(f(x))$. The resulting relations
+$w(P_i)^{q^2}=M_iR_i$ have the following signed residual supports,
+after collecting all equal places. All degrees in the table are over $B$.
+\[
+\begin{array}{c|r|rr}
+i & \text{quartics absorbed into }M_i & \text{cubics in }R_i &
+\text{quartics in }R_i\\\hline
+7  &52  &72{,}711&54{,}743\\
+10 &165 &0&163{,}891
+\end{array}
+\]
+The two residual supports are disjoint. If $T$ denotes the signed
+product of the other $13$ place norms at shift $540$, and $U$ the
+prescribed cubic norm of Section~\ref{sec:1229-seroussi-large-places},
+the whole-root equation is
+\[
+ r^{10\cdot 2^{1203}} =
+ M' U^{2^{560}} T^{2^{20}} R_7/R_{10},\qquad
+ M'=M_{540}^{2^{20}}M_7/M_{10}.
+\]
+All three multipliers are primitive. Thus $r$ and the product following
+$M'$ generate $H^\times$. The $13$ unchanged places have maximum
+degree $181$. The exact order of $r$ remains open.
+
+\paragraph{The denominator.}
+Its packed coefficient mask is
+$\mathtt{10e21559b876820c8a4d5092e2}$, with ten bits per coefficient
+and the constant coefficient in the low bits. Over $k$ it splits as
+$t\bar t$, where the bar raises coefficients to the $q$th power.
+Over $k$ with modulus $Z^{20}+Z^3+1$, its coefficients are
+$(186343,\allowbreak 388348,\allowbreak 836055,\allowbreak 995788,\allowbreak 21791,1)$.
+Let $h=X^2+X+[246]$, $u=[6]$, so that $x h(x^q)=u$.
+For a Hermitian matrix $(a_{ij})_{0\le i,j\le m}$ put
+\[
+ S=\sum_{i,j}a_{ij}X^{i+qj},\qquad
+ J=\sum_{i,j}a_{ij}u^i h^{m-i}X^j,\qquad \nu(f)=f\bar f .
+\]
+Substitution and Hermitian symmetry give
+$\nu(J)(x)^q=h(x)^{2mq}\nu(S)(x)$. The first certificate
+has $m=3$, $t\mid J$, and $J/t$ has factor degrees $1,1,2$ over $k$.
+The $q+1$ source members have $318$ distinct cubic factors, each
+with multiplicity one. For each of them a second certificate with
+$m=2$ has source and compact quotient of factor degrees at most two.
+Multiplying these relations gives, in the original relative field,
+\[
+ P_{10}(x)^{q^2}=[742]\prod_f f(x)^{n_f}.
+\]
+The $B$-degree counts of the distinct factors with $n_f\ne0$ are
+$286$ linears, $243{,}311$ quadratics and $164{,}056$ quartics.
+The constant maps to $1$ under the norm $w$.
+
+\paragraph{Logarithms and order.}
+Each of the $217$ selected quartics is $p\bar p$ for a quadratic over
+$k$. A Hermitian matrix with $m=1$ yields $p\mid J$ with
+$\deg(J/p)\le1$ and a completely split source over $k$.
+The scalar norm table therefore gives $\log_{W_0} w(p\bar p)\bmod C$.
+Section~\ref{sec:1229-seroussi-septic} supplies the other known factors
+of $M_7$; $M_{10}$ also includes all the linear and quadratic factors of
+the denominator expansion. In the original fields, the replay checks
+the ten-conjugate norms of all $217$ quartics and the claimed projected
+powers. Their exponents are units modulo $C$ and each norm passes all
+four remaining prime-index tests. These tests also certify the three multipliers. Neither quartic support
+meets the $262{,}144$ cubic-fibre masks of
+Section~\ref{sec:1229-seroussi-cubic-fibre-system}.
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_degree_ten.py} reads
+\path{data/degree-1229-seroussi-degree-ten.json.gz} and uses
+\path{scripts/check_1229_height_two_norm_bank.cpp}.
+Option \texttt{--export-terms PATH} writes the complete signed degree-ten support.
+\end{sloppypar}
