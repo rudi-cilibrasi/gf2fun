@@ -49,3 +49,35 @@ essential. The adjacent C++ backend checks the candidates by
 binary polynomial arithmetic and recovers planted relations with
 both signs of the second exponent.
 \end{sloppypar}
+
+\paragraph{Trinomials having the pentanomial as a factor.}
+A different test asks whether $1+r^b=r^a$, with the same root now
+serving as the base of both powers. For every irreducible binary
+pentanomial $f$ of degree $1229$, no trinomial of degree at most
+$16384$ is divisible by $f$. Since $f(0)=1$ one may remove any common
+power of $X$ and take the trinomial to be $1+X^b+X^a$,
+$0<b<a\le16384$. Reciprocation maps $b$ to $a-b$.
+
+To check one reciprocal representative, write $f^*(T)=T^{1229}f(1/T)$.
+For a fixed binary numerator $Q$ of degree less than $1229$ take the
+coefficients $s_j$ of $Q(T)/f^*(T)$. They obey the forward recurrence
+$f$ at every nonnegative offset. Equivalently they are $L(r^j)$ for
+the linear functional $L$ defined by the first $1229$ coefficients
+on the power basis. Denote the $64$ bits starting at $s_j$ by $w_j$.
+A true trinomial identity forces $w_a+w_b=w_0$. The verifier computes
+the truncated series, stores the preceding windows, and looks up
+$w_a+w_0$ for each $a$. It tests a matching pair by direct powering.
+Across all $319583$ reciprocal representatives there were no window
+matches. An exhaustive degree-five control recovers all $64$ pairs
+satisfying the identity in its test range. Both the support archive
+and the native computation are checked by
+\nolinkurl{scripts/check_1229_sparse_trinomial_multiples.py}.
+
+In particular the $16385$ consecutive powers $1,r,\ldots,r^{16384}$
+are distinct and every three are linearly independent over $\mathbb F_2$.
+Distinctness follows from the larger prime-index tests. The powers span
+the full degree-$1229$ field, so they give a spanning cap in
+$\mathrm{PG}(1228,2)$. The binary code of degree-at-most-$16384$
+multiples of $f$ has length $16385$ and dimension $15156$. Its
+minimum distance is four or five, and its minimum odd weight is
+exactly five since $f$ itself supplies that weight.
