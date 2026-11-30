@@ -1,0 +1,108 @@
+\section{The minimum cubic support under all same-degree pullbacks}
+\label{sec:1229-seroussi-cubic-fibre-minimum}
+
+The degree-eleven branch of the Seroussi root admits a signed product with
+$12{,}561{,}192$ uncalibrated cubics and $9{,}707{,}503$ quartics over
+$B=\mathbb F_{1024}$. Its whole-root multiplier has exact order
+$G=2^{1229}-1$. The cubic count is the minimum under arbitrary linear
+combinations modulo $G$ of all $178{,}956{,}800$ same-degree cubic pullback
+identities, with the $585{,}108$ numerical cubic norms of
+Section~\ref{sec:1229-seroussi-cubic-relation-forest} available.
+The exact minimum before allowing these norms is $12{,}561{,}309$.
+Both minima hold modulo every nontrivial divisor of $G$, including each
+prime component of the unresolved cofactor $C$.
+
+Write $q=1024$, $R(T)=[6]/(T^2+T+[246])$, and
+$w(P)=N_{\mathbb F_{2^{12290}}/\mathbb F_{2^{1229}}}(P(x))$ in the
+$(6,246)$ presentation. For a cubic $P$ and a root $t$, let $I(P)$ be
+the minimal polynomial of $R(t)$ over $B$. It is cubic since an element
+of $B$ has preimages of degree at most two. The distinct cubics $P$ and
+$P(T+1)$ have the same image, and account for every cubic preimage of
+$I(P)$. Translation cannot fix a cubic, since its three roots would then
+be partitioned into pairs. Thus the $(q^3-q)/3$ irreducibles give
+$(q^3-q)/6$ rows. The norm identity of
+Section~\ref{sec:1229-seroussi-eleven-siblings} in degree $d$ reads
+\[
+      \frac{(w(P)w(P(T+1)))^q}{w(I(P))}=W_0^{-d/2},
+      \qquad 2^{-1}\in\mathbb Z/G.
+\]
+Take the signed cubic coefficients $e_v$ left by the relation forest,
+with $12{,}566{,}422$ nonzero entries. Assign a coefficient $x_v$ to each
+row whose image is $v$, setting it to zero when the row does not exist.
+The new coefficient at $v$ is
+\[
+                e_v+q x_{I(v)}-x_v.                         \tag{*}
+\]
+We minimize the number of nonzero entries of (*) at uncalibrated vertices.
+
+\paragraph{Exact minimization.}
+Take the forward closure of the nonzero and calibrated vertices under $I$.
+Every component of its directed graph has one directed cycle.
+An omitted subtree attached as a child of $v$ contributes exactly
+$\mathbf1_{x_v\ne0}$ to the minimum. Setting all its row coefficients to
+zero attains this cost. Cost zero would force successive coefficients to
+be $q$ times the preceding one along every inverse path, ending in a
+vertex with no row. A reached vertex with no reached children can likewise
+use coefficient zero. If it has two omitted children, a nonzero coefficient
+would cost two there and could save at most one on its own entry.
+
+For a subtree with top vertex $v$, store its minimum $c_v$ and the set
+$M_v$ of preferred values for the parent coefficient. Its cost at a
+specified parent value $t$ is $c_v+\mathbf1_{t\notin M_v}$.
+An omitted child sends $\{0\}$. For two child messages, take their
+intersection if nonempty. Otherwise take their union and add one to the
+sum of child minima. Call the resulting set $S$. The new preferred set
+is $(S-e_v)/q$ by (*), or all of $\mathbb Z/G$ when $v$ is calibrated.
+Indeed a nonpreferred parent can always pay one on (*) and choose a
+minimizing child state. A vertex without a row gives the same message
+using $S=\{0\}$.
+
+In each reached cycle the calculation finds two consecutive vertices
+whose off-cycle children both prefer $\{0\}$ and whose intervening entry
+has $e_v=0$. Both states may be set to zero at an optimum. If both were
+nonzero this saves two off-cycle costs and affects at most two outside
+cycle entries. If just one was nonzero it also saves the intervening
+mismatch, or the latter is already free and only one outside entry can
+increase. Fixing the first state to zero therefore cuts the cycle into
+a path. The two closures have respectively $84{,}715{,}752$ and
+$86{,}439{,}699$ vertices. In both, the cycle lengths are
+$6,10,67,309,404,693,16940$. Unreached components can take all states
+zero.
+
+Both full-group runs encounter $399$ distinct residues in their finite
+preferred sets and witness reconstruction. The gcd of their Vandermonde
+product with $G$ is $36{,}871$ in each case. Thus for any divisor $D>1$
+of $G$ other than $36{,}871$, reduction modulo $D$ preserves every
+equality, intersection and union used in the induction, and commutes
+with the affine maps $(s-e_v)/q$. The same lower bounds hold with
+arbitrary row coefficients modulo $D$. Their attainment also follows by
+reducing the full-group witnesses. A separate run modulo $36{,}871$
+visits $398$ residues and gives the same two minima.
+
+\paragraph{The attaining product.}
+Back substitution gives $7{,}343$ nonzero cubic row coefficients in
+the calibrated case. It removes $10{,}592$ initial cubics, introduces
+$5{,}362$ uncalibrated ones and absorbs $353$ numerical cubic factors.
+An additional quartic row has child coefficients $-q^2,0$ and parent
+coefficient $q$ after Section~\ref{sec:1229-seroussi-quartic-sibship}.
+Taking its row coefficient $q$ replaces two quartics by one.
+If $k_m$ is (*) at an absorbed cubic, the known correction to the
+degree-eleven multiplier is
+\[
+        \Delta=W_0^{(3\sum_v x_v+4q)/2}\prod_m w(m)^{k_m}.
+\]
+The correction divides the previous degree-$44$ and whole-root multipliers.
+All $353$ absorbed norms, the three updated multipliers and $\Delta$ have
+unit cofactor logarithms and pass the four prime-index powers. The residual of the whole
+$r^{10\cdot2^{693}}$ equation also passes those four powers.
+The indices of this residual and $r$ are coprime since their quotient
+after the stated root power is primitive and $10\cdot 2^{693}$ is a unit
+modulo $G$. Their individual cofactor orders remain open.
+
+The replay in \path{scripts/check_1229_seroussi_cubic_fibre_minimum.py}
+reconstructs the attaining rows and exact orders. Its \texttt{--orders}
+option evaluates all $19{,}199$ changed norm coordinates in the original
+field, verifies all $353$ individual cofactor logarithms and checks
+the full product $\Delta$. The companion C++ program with
+\texttt{--solver}, the relation forest's exported signed frontier and
+the real compact catalogue reproduce the global minima.
