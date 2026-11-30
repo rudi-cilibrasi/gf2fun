@@ -81,7 +81,10 @@ $q\log_C w(P)=a_P+\sum_j m_j X_j$ with known $a_P$.
 The verifier factors all $1025$ fibres per target. Using independent
 coordinates for $w(P)$ and every contributing pencil quartic it
 verifies the cofactor power of the quotient directly, before the
-individual $X_j$ are known.
+individual $X_j$ are known. For each of the seven quotients the
+exponent $a_P$ is coprime to $C$ and all four known prime-index
+powers differ from one. Thus for each target, its norm together with
+the pencil norms in its own equation generates the full group $H^\times$.
 
 More generally the full vector and scalar table supply the right side
 for every nonsingular finite circle, with no splitting condition on $J$.
@@ -90,7 +93,7 @@ up to conjugation. These label distinct compact polynomials up to scalar
 and conjugation. Indeed $F/G$ and $f/g$ have degrees four and two.
 A linear dependence of $Ff,Fg,Gf,Gg$ would express $F/G$ as a
 fractional linear function of $f/g$, which these degrees exclude.
-The count concerns polynomial labels, and allows different evaluated norms.
+Distinct polynomial labels may give the same evaluated norm.
 
 \begin{sloppypar}
 Run \path{scripts/check_1229_seroussi_quartic_orders.py} with its
@@ -108,5 +111,5 @@ are in \path{data/degree-1229-seroussi-quartic-compacts.json}.
 \path{scripts/check_1229_seroussi_quartic_compacts.py} checks their
 transfer equations. Its \texttt{--terms} option repeats the exhaustive
 search from the two verified signed term lists, and
-\texttt{--cofactor-logs} evaluates the respective individual logarithms.
+\texttt{--cofactor-logs} evaluates the individual logarithms and verifies them by direct powers. Use \texttt{--output} to save those seven results.
 \end{sloppypar}

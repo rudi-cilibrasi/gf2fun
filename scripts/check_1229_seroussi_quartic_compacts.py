@@ -28,7 +28,7 @@ from check_1229_height_two_primary_orders import cofactor_exponents
 from check_1229_hermitian_descent import K, T, bits, element
 from check_1229_seroussi_cubic_fibre_system import read_record
 from check_1229_seroussi_sextic_descent import conjugate
-from check_degree_1229 import COFACTOR, KNOWN, PRIMES
+from check_degree_1229 import COFACTOR, GROUP, KNOWN, PRIMES
 from check_factor_base import DATA, polynomial
 from recover_1229_seroussi_quartic_logs import N, decode_archive
 
@@ -115,7 +115,8 @@ def search(paths, rows):
         c[use] = table[scale,(table[left[i],target[j]]^table[left[j],target[i]])[use]]
         done |= use
     require(done.all(),'degenerate linear system in this census')
-    found, count = [],0
+    found = []
+    profiles = Counter()
     for i in np.flatnonzero((b!=0)&np.all(target==(table[b,left]^table[c,right]),axis=0)):
         mask,tau,cc = int(masks[i]),int(b[i]),int(c[i])
         P = unpack(mask,ring,sc)
@@ -125,16 +126,18 @@ def search(paths, rows):
         require(norm.degree()<=0 and beta.pow_mod(Q,P)+beta==sc[tau],'incorrect trace or norm')
         if norm[0]==sc[cc]:
             continue
-        count += 1
         quotient,rem = divmod(Y*Y+sc[tau]*Y*H+norm[0]*H*H,P)
         require(rem.is_zero(),'target does not divide the compact product')
-        if all(z.degree()<=2 or (z.degree()==3 and z[0]==(z[2]+sc[1])*sc[246]+sc[6])
-               for z,_ in quotient.factor()[1]):
+        factors = quotient.factor()[1]
+        profile = tuple(sorted(z.degree() for z,e in factors for _ in range(e)))
+        profiles[profile] += 1
+        if profile==(2,2,2,2):
             found.append((mask,tau,bits(norm[0]),cc))
-    require(len(masks)==218851 and count==223 and
+    expected_profiles = {(2,6):84, (8,):57, (2,2,4):51, (4,4):24, (2,2,2,2):7}
+    require(len(masks)==218851 and profiles==expected_profiles and
             found==[(int(r['mask'],16),r['trace'],r['norm'],r['c']) for r in rows],
             'incorrect nonreal circle census')
-    print(f'{count} circles through {len(masks)} tested quartics, {len(found)} with calibrated remainders.')
+    print(f'{sum(profiles.values())} circles through {len(masks)} tested quartics, {len(found)} with calibrated remainders.')
 
 
 def verify(args):
@@ -173,6 +176,7 @@ def verify(args):
         return sum(restrict[bits(a)]<<(10*i) for i,a in enumerate(poly.monic()))
     def scalar_id(z):
         return scalar_rows[Q*restrict[bits(z+z**Q)]+restrict[bits(z**(Q+1))]]
+    recovered = {}
     for i,row in enumerate(rows):
         m,tau,cc = int(row['mask'],16),sc[row['trace']],sc[row['c']]
         beta = min((z for z,_ in (T*T+tau*T+sc[row['norm']]).roots()),key=bits)
@@ -204,13 +208,21 @@ def verify(args):
         for j,e in cols.items():
             z = polynomial(int.from_bytes(coords[160*j:160*(j+1)],'little'))
             product = product*z.pow_mod(e,binary)%binary
-        require(value.pow_mod(Q*KNOWN,binary)==product.pow_mod(KNOWN,binary)*base.pow_mod(offset%COFACTOR,binary)%binary,
+        unit, inverse, _ = product.xgcd(binary)
+        require(unit.is_one(), 'zero source product')
+        multiplier = value.pow_mod(Q,binary)*inverse%binary
+        require(multiplier.pow_mod(KNOWN,binary)==base.pow_mod(offset%COFACTOR,binary),
                 'scalar offset failed independent field powering')
+        require(gcd(offset,COFACTOR)==1 and all(not multiplier.pow_mod(GROUP//p,binary).is_one() for p in PRIMES),
+                'compact scalar multiplier is not primitive')
         if all_logs is not None:
             log = (offset+sum(e*all_logs[j] for j,e in cols.items()))*pow(Q,-1,COFACTOR)%COFACTOR
             require(base.pow_mod(log,binary)==value.pow_mod(KNOWN,binary),'recovered quartic log failed')
+            recovered[hex(m)] = str(log)
             print(f'{m:#x} cofactor logarithm {log}, exact group index {gcd(log,COFACTOR)}')
-        print(f'{m:#x} uses {len(cols)} pencil columns. Four known prime tests and cofactor offset verified.')
+        print(f'{m:#x} uses {len(cols)} pencil columns. Four prime tests and primitive scalar multiplier verified.')
+    if args.output:
+        args.output.write_text(json.dumps(recovered,indent=2)+'\n')
 
 
 if __name__=='__main__':
@@ -220,4 +232,8 @@ if __name__=='__main__':
     parser.add_argument('coordinates',type=Path)
     parser.add_argument('--terms',type=Path,nargs=2,metavar=('SEPTIC','DEGREE_TEN'))
     parser.add_argument('--cofactor-logs',type=Path)
-    verify(parser.parse_args())
+    parser.add_argument('--output',type=Path,help='save verified individual cofactor logarithms')
+    args = parser.parse_args()
+    if args.output and not args.cofactor_logs:
+        parser.error('--output requires --cofactor-logs')
+    verify(args)
