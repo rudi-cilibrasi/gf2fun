@@ -1,0 +1,93 @@
+\clearpage
+\section{Orders of cubic norms in the height-two model}
+\label{sec:1229-height-two-cubic-census}
+
+Use $B=\mathbb F_q$, $q=1024$, $k=\mathbb F_{q^2}$ and
+$(u,v)=(6,246)$ from Section~\ref{sec:1229-height-two-anchor-order}.
+Put $w(P)=N_{E/H}(P(x))$ for $P\in B(T)^\times$ defined at $x$.
+For $t\in B$ we have $w(T+t)^2=W_t$. For a monic irreducible
+quadratic $Q$ with roots $t,t^q\in k$ we have $w(Q)=W_t$.
+Thus linear norms determine the norm of every reducible monic cubic
+and of every fraction of a monic quadratic by a relatively prime
+monic linear polynomial. There are $(2q^3+q)/3$ polynomials and
+$q^3-q^2$ fractions. Unique factorization gives the first count by
+separating unordered triples of linear factors from a linear times
+an irreducible quadratic. For the second count one excludes the $q$
+multiples of each linear denominator among all $q^2$ quadratics.
+
+\begin{center}
+\begin{tabular}{lrrr}
+ & all four prime tests pass & only $36{,}871$ fails & only $46{,}703$ fails\\
+\hline
+polynomials & $715{,}793{,}424$ & $19{,}497$ & $15{,}303$\\
+fractions   & $1{,}072{,}641{,}025$ & $29{,}234$ & $22{,}989$
+\end{tabular}
+\end{center}
+The table exhausts both families. To obtain it, project each $W_t$
+to the two small prime subgroups in the original field and find its
+logarithm to the projected anchor $W_0$. Add or subtract the relevant
+logs. For three linear factors, averaging over the six permutations
+handles repetitions. For either larger known prime, put the projections
+of the linear norms and their inverses in a dictionary. Compare the
+projection of each irreducible quadratic and each split quadratic to
+the dictionary, retaining multiplicities and excluding canceled
+denominators. Neither prime has any failure.
+
+A separate comparison raises both the norm and the sparse target to
+$K$, the product of the four known primes. There are no equalities
+between these norm projections and any of the $785{,}535{,}014$
+conjugates of roots of the $639{,}166$ irreducible pentanomials.
+Directory tags select possible matches for exact field comparison.
+
+\paragraph{Irreducible cubic places.}
+The compact-numerator criterion in
+Section~\ref{sec:1229-height-two-sparse-pencils} selects the monic
+irreducible cubics among
+\[
+ P_{a,c}(T)=(T+c)(T^2+T+v)+u(aT+1),\qquad a,c\in B .
+\]
+Singular forms $ac=1$ give reducible polynomials. Write $K_0=u+v$.
+For any even prime power $q$ and $u,v\ne0$, define
+\[
+ e=\#\{(s,t)\in B^2:st=v,\ s+t=K_0/v\},\qquad
+ t_0=\#\{s\in B:s^3+vs=K_0\}.
+\]
+There are exactly $(q^2-q+1+qe-t_0)/3$ irreducible cubics in the
+family. Indeed its coefficients of $T^2$ and $T$ are independent,
+and its constant term is $v$ times the quadratic coefficient plus
+$K_0$. Each $r\in B$ is a root of exactly $q$ members, since the two
+linear coefficients of this constraint, $r^2+v$ and $r$, never vanish
+together. Summing the number of distinct roots and subtracting the
+number of polynomials shows that the irreducible count is $2d+m$,
+where $d$ counts three distinct rational roots and $m$ counts one
+double and one distinct simple root. Ordered triples of rational roots
+satisfy $xyz+v(x+y+z)=K_0$. Their number is $q^2-(q-1)+qe$ by
+solving for $z$ for each pair $(x,y)$. Removing the $t_0$ triple
+roots leaves $6d+3m$, proving the formula.
+
+In model $(6,246)$, $e=2$ and $t_0=0$. The $349{,}867$ irreducibles
+come from $349{,}531$ finite norm circles and $336$ affine trace lines.
+At the primes $36{,}871$ and $46{,}703$, respectively seven and eleven
+of their norms fail the order test; all pass both larger prime tests.
+Direct field powers check both logarithms for every cubic. None of
+their projected norms matches a projected pentanomial root. A circle with finite roots $S$
+gives the normalized logarithm of $w(P)$ as
+\[
+ \frac{\sum_{s\in S}\log_{W_0} W_s-1}{2q}.
+\]
+The same formula uses the finite points of each trace line. Indeed the
+compact identity contributes $q$ times the sum of the two pole logs,
+equal to $-1$ by the anchor pullback. Projecting to an odd divisor of
+the group order makes $2q$ invertible. Norm-circle sums in coordinates
+$(\operatorname{Tr}_{k/B}s,N_{k/B}s)$ are line sums on the additive
+plane. The binary Walsh transform evaluates them simultaneously.
+Direct line summation at three slopes and all $698{,}021$ split compact
+identities check the transform.
+
+\begin{sloppypar}
+Run \path{scripts/check_1229_height_two_cubic_census.py} to regenerate
+the two primary censuses and the irreducible-cubic logs. The original-field
+and sparse-orbit replay options use the NTL backends described in the
+script. The $46{,}703$ archive stores one little-endian 16-bit digit per
+conjugacy class in the ordering of Section~\ref{sec:1229-height-two-translated-circles}.
+\end{sloppypar}

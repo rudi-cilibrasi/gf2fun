@@ -141,7 +141,7 @@ void order_census(const std::vector<Bits> &norms, const GF2XModulus &field, cons
 }
 
 void make(const char *label_file, const char *positive_file, const char *signed_file,
-          const char *exponent_file=nullptr) {
+          const char *exponent_file=nullptr, bool coordinates_only=false, bool cubic=false) {
     ZZ modulus, theta_mask, period_mask, common_mask, base_mask, common_period, K;
     if (!(std::cin >> modulus >> theta_mask >> period_mask >> common_mask >> base_mask >>
           common_period >> K))
@@ -152,9 +152,10 @@ void make(const char *label_file, const char *positive_file, const char *signed_
         CompMod(alpha, binary(common_mask), extension) != period || (power2_ZZ(n) - 1) % K != 0)
         throw std::runtime_error("field or period mismatch");
     std::ifstream input(label_file, std::ios::binary);
-    std::vector<uint32_t> labels(count);
-    input.read(reinterpret_cast<char *>(labels.data()), sizeof(labels[0]) * count);
-    if (!input || input.peek() != EOF || labels.front() != 0 || labels.back() >= q * q ||
+    const size_t total=cubic ? 349867 : count;
+    std::vector<uint32_t> labels(total);
+    input.read(reinterpret_cast<char *>(labels.data()), sizeof(labels[0]) * total);
+    if (!input || input.peek() != EOF || (!cubic && labels.front() != 0) || labels.back() >= q * q ||
         !std::is_sorted(labels.begin(), labels.end()) ||
         std::adjacent_find(labels.begin(), labels.end()) != labels.end())
         throw std::runtime_error("incorrect labels");
@@ -169,7 +170,7 @@ void make(const char *label_file, const char *positive_file, const char *signed_
     const CoordinateMap to_common(period, extension, common_images),
         to_normal(alpha, field, normal_images);
 
-    // Precompute the ten conjugates of X^2+sX+m, for s,m in F_1024.
+    // Precompute ten conjugates, separating the two variable coefficients.
     std::vector<GF2X> initial(q), st(10 * q), ct(10 * q);
     std::array<GF2X, 10> powers;
     powers[0] = GF2X(1);
@@ -180,9 +181,12 @@ void make(const char *label_file, const char *positive_file, const char *signed_
     GF2X x = GF2X(1, 1);
     for (int j = 0; j < 10; ++j) {
         const auto x2 = SqrMod(x, extension);
+        const GF2X h=x2+x+initial[246];
+        const GF2X constant=cubic ? MulMod(x,h,extension)+initial[6] : x2;
+        const GF2X slope=cubic ? MulMod(initial[6],x,extension) : x;
         for (int i = 0; i < q; ++i) {
-            ct[j * q + i] = initial[i];
-            st[j * q + i] = x2 + MulMod(x, initial[i], extension);
+            ct[j * q + i] = cubic ? MulMod(initial[i],h,extension) : initial[i];
+            st[j * q + i] = constant + MulMod(slope,initial[i],extension);
             if (j < 9)
                 for (int k = 0; k < n % 10; ++k)
                     SqrMod(initial[i], initial[i], extension);
@@ -192,11 +196,11 @@ void make(const char *label_file, const char *positive_file, const char *signed_
                 SqrMod(x, x, extension);
     }
     const bool orders = signed_file == nullptr;
-    std::vector<Bits> norms(orders ? count : 0);
-    std::vector<CyclicValue> values(orders ? 0 : count), inverse(values.size());
+    std::vector<Bits> norms(orders || cubic ? total : 0);
+    std::vector<CyclicValue> values(orders ? 0 : total);
     bool lift_ok = true;
 #pragma omp parallel for schedule(dynamic, 16) reduction(&& : lift_ok)
-    for (size_t i = 0; i < count; ++i) {
+    for (size_t i = 0; i < total; ++i) {
         int s = labels[i] / q, m = labels[i] % q;
         GF2X v = st[s] + ct[m];
         for (int j = 1; j < 10; ++j)
@@ -205,20 +209,32 @@ void make(const char *label_file, const char *positive_file, const char *signed_
         GF2X b = GF2XFromBytes(reinterpret_cast<const unsigned char *>(mapped.data()), sizeof(mapped));
         if (i % 8191 == 0 && CompMod(b, binary(common_mask), extension) != v)
             lift_ok = false;
-        if (orders) {
+        if (orders || cubic)
             norms[i] = mapped;
+        if (orders)
             continue;
-        }
         auto projected = PowerMod(b, K, field);
         auto normal = to_normal(projected);
         values[i] = canonical(from_normal_basis(normal));
     }
     if (!lift_ok)
         throw std::runtime_error("norm does not lift to the original field");
+    if (cubic || coordinates_only) {
+        std::ofstream out(positive_file,std::ios::binary);
+        out.write(reinterpret_cast<const char*>(norms.data()),norms.size()*sizeof(Bits));
+        if (!out) throw std::runtime_error("cannot write coordinate bank");
+        if (cubic) {
+            std::ofstream projected(signed_file,std::ios::binary);
+            projected.write(reinterpret_cast<const char*>(values.data()),values.size()*sizeof(CyclicValue));
+            if (!projected) throw std::runtime_error("cannot write cubic projections");
+        }
+        return;
+    }
     if (orders) {
         order_census(norms,field,K,positive_file,exponent_file);
         return;
     }
+    std::vector<CyclicValue> inverse(values.size());
     bool inverse_ok = true;
 #pragma omp parallel for schedule(dynamic, 1) reduction(&& : inverse_ok)
     for (size_t start = 0; start < count; start += 1024) {
@@ -249,6 +265,16 @@ void make(const char *label_file, const char *positive_file, const char *signed_
 
 int main(int argc, char **argv) {
     try {
+        if (argc == 5 && std::string(argv[1]) == "--cubics") {
+            make(argv[2],argv[3],argv[4],nullptr,false,true);
+            std::cout<<"Exported 349867 original cubic norms and their projections.\n";
+            return 0;
+        }
+        if (argc == 4 && std::string(argv[1]) == "--coordinates") {
+            make(argv[2],argv[3],nullptr,nullptr,true);
+            std::cout<<"Exported all 524800 original norm coordinates.\n";
+            return 0;
+        }
         if ((argc == 4 || argc == 5) && std::string(argv[1]) == "--orders") {
             make(argv[2],argv[3],nullptr,argc == 5 ? argv[4] : nullptr);
             std::cout << "Verified four prime-index tests on all 524800 linear norms.\n";

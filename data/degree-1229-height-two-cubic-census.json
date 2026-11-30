@@ -1,0 +1,102 @@
+{
+  "model": [
+    6,
+    246
+  ],
+  "q": 1024,
+  "families": [
+    "monic reducible cubic",
+    "coprime monic quadratic divided by monic linear"
+  ],
+  "totals": [
+    715828224,
+    1072693248
+  ],
+  "sparse_orbit_matches": [
+    0,
+    0
+  ],
+  "primary_count_columns": [
+    "full known part",
+    "missing 36871",
+    "missing 46703",
+    "missing both"
+  ],
+  "primary_counts": [
+    [
+      715793424,
+      19497,
+      15303,
+      0
+    ],
+    [
+      1072641025,
+      29234,
+      22989,
+      0
+    ]
+  ],
+  "large_prime_exceptions": 0,
+  "small_log_sha256": [
+    "80896928840c8657424d54ee9f908aca7ab122aff904509d7e242caf69b11fb3",
+    "b981b06f7aeb98185574a18748388246fe54f6bd40c6267ad6f54fd38df17e9d"
+  ],
+  "coordinates_sha256": "a6ea8326f7eb7e9b150b35ccdd7937789ffe107069383732e84741acb5cba1dd",
+  "projective_count_columns": [
+    "u",
+    "v",
+    "e",
+    "t",
+    "irreducible cubics"
+  ],
+  "projective_counts": [
+    [
+      3,
+      1019,
+      0,
+      1,
+      349184
+    ],
+    [
+      6,
+      246,
+      2,
+      0,
+      349867
+    ],
+    [
+      6,
+      285,
+      0,
+      1,
+      349184
+    ],
+    [
+      6,
+      454,
+      0,
+      1,
+      349184
+    ],
+    [
+      7,
+      88,
+      2,
+      0,
+      349867
+    ]
+  ],
+  "irreducible_cubics": 349867,
+  "cubic_log_sha256": [
+    "01974feb328129117bb6129f02f71bfcf71b11feac33654cf27b6acef35c6f3e",
+    "b6dc041d84fb2bc0108924ce44fe451a0622165793493c2465f5d4eeda5d5746"
+  ],
+  "cubic_primary_zeros": [
+    7,
+    11
+  ],
+  "cubic_coordinates_sha256": "63f0a5b4982b14ed9961e37627545633c10387fc2ec5b47d401b125a43bf1758",
+  "cubic_projections_sha256": "1a1a6243e0d1ec235ed80049ce329611972595b79e95cf54c5892e76ef89462c",
+  "cubic_sparse_matches": 0,
+  "cubic_large_prime_exceptions": 0
+}

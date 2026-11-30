@@ -165,6 +165,7 @@ void scan_pairs(const SparseDirectory &directory, const std::vector<CyclicValue>
 }
 } // namespace
 
+#ifndef QUATERNARY_MOBIUS_NORMS_LIBRARY
 int main(int argc, char **argv) {
     if (argc != 5)
         throw std::invalid_argument("usage: backend SPARSE M9 M10 quotients|both, or backend generic SPARSE SIGNED quotients|products|both");
@@ -199,3 +200,4 @@ int main(int argc, char **argv) {
         }
     }
 }
+#endif
