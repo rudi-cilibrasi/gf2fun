@@ -1,0 +1,244 @@
+{
+  "rows": [
+    {
+      "taps": [
+        203,
+        609,
+        1026
+      ],
+      "u": 203,
+      "v": 1026,
+      "maps": [
+        3,
+        2,
+        1,
+        3
+      ],
+      "binomials": [
+        1,
+        1,
+        609
+      ],
+      "nonsplit_indices": [
+        3,
+        3
+      ],
+      "full_torus_lift_norm_exponent": 406
+    },
+    {
+      "taps": [
+        239,
+        512,
+        990
+      ],
+      "u": 239,
+      "v": 990,
+      "maps": [
+        3,
+        1,
+        2,
+        3
+      ],
+      "binomials": [
+        1,
+        1,
+        512
+      ],
+      "nonsplit_indices": [
+        1,
+        3
+      ],
+      "full_torus_lift_norm_exponent": 478
+    },
+    {
+      "taps": [
+        260,
+        583,
+        646
+      ],
+      "u": 323,
+      "v": 583,
+      "maps": [
+        2,
+        1,
+        2,
+        3
+      ],
+      "binomials": [
+        2,
+        1,
+        260
+      ],
+      "nonsplit_indices": null,
+      "full_torus_lift_norm_exponent": null
+    },
+    {
+      "taps": [
+        284,
+        630,
+        914
+      ],
+      "u": 315,
+      "v": 284,
+      "maps": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "binomials": [
+        2,
+        1,
+        1229
+      ],
+      "nonsplit_indices": [
+        1,
+        3
+      ],
+      "full_torus_lift_norm_exponent": 315
+    },
+    {
+      "taps": [
+        295,
+        344,
+        639
+      ],
+      "u": 295,
+      "v": 344,
+      "maps": [
+        3,
+        2,
+        2,
+        3
+      ],
+      "binomials": [
+        1,
+        1,
+        1229
+      ],
+      "nonsplit_indices": [
+        3,
+        3
+      ],
+      "full_torus_lift_norm_exponent": 590
+    },
+    {
+      "taps": [
+        374,
+        561,
+        855
+      ],
+      "u": 187,
+      "v": 855,
+      "maps": [
+        1,
+        2,
+        1,
+        3
+      ],
+      "binomials": [
+        2,
+        1,
+        561
+      ],
+      "nonsplit_indices": null,
+      "full_torus_lift_norm_exponent": null
+    },
+    {
+      "taps": [
+        446,
+        522,
+        707
+      ],
+      "u": 261,
+      "v": 707,
+      "maps": [
+        2,
+        1,
+        2,
+        3
+      ],
+      "binomials": [
+        2,
+        1,
+        446
+      ],
+      "nonsplit_indices": null,
+      "full_torus_lift_norm_exponent": null
+    }
+  ],
+  "support_counts": {
+    "Dickson": 3365,
+    "power": 933
+  },
+  "five_term_graphs": {
+    "power": [
+      [
+        3,
+        8
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        17,
+        8
+      ],
+      [
+        33,
+        8
+      ],
+      [
+        65,
+        8
+      ],
+      [
+        129,
+        8
+      ],
+      [
+        257,
+        8
+      ],
+      [
+        513,
+        8
+      ],
+      [
+        1025,
+        8
+      ]
+    ],
+    "Dickson": [
+      [
+        3,
+        12
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        15,
+        4
+      ]
+    ]
+  },
+  "fixed_output_counts": {
+    "Dickson": 0,
+    "power": 0
+  }
+}

@@ -1,0 +1,111 @@
+\section{Five-term monomial graphs of power and Dickson maps at degree 1229}
+\label{sec:toric-monomial-graphs}
+
+Let $q=2^{1229}$, $G=q-1$ and $Q=q+1$. On the multiplicative
+group take the power map $z\mapsto z^m$. Its quotient by inversion,
+in the coordinate $T=z+z^{-1}$, is the Dickson map $D_m(T)$.
+For either rational map $R$, choose independent projectivities
+$L,M\in\mathrm{PGL}_2(\mathbb F_2)$ and write the reduced graph
+$R(L(T))=M(Y)$ as $A(T)+YB(T)=0$. Consider every such graph with
+five monomials. Substitute $(T,Y)=(X^u,X^v)$ for arbitrary signed
+integers $u,v$, require five distinct exponents, and remove the
+initial monomial. At degree $1229$, the power maps give no irreducible
+pentanomial, and the Dickson maps give exactly seven reciprocal pairs.
+All seven have $m=3$ up to sign.
+
+\paragraph{Degree bound and census.}
+Changing $T$ or $Y$ to its inverse absorbs either sign. For $m=2^h n$
+with $n$ odd and positive, raising the odd map to the $2^h$-th power
+replaces $u$ by $2^h u$, since the projectivities are binary.
+Negative powers are absorbed by an output inversion on the power map
+and $D_{-m}=D_m$. The constant maps give at most two terms after
+removing common factors. With $u=0$ at most two exponents survive.
+Take $u\ge1$ and $v\ge0$, including the fixed-output fibre $v=0$.
+The gcd of $u,v$ divides the width $1229$ and hence is one, since five
+distinct multiples of $1229$ cannot have that width.
+
+For odd $m$, the row polynomials $A,B$ are two distinct homogeneous
+fibres of a degree-$m$ map, dehomogenized in $T$. A fibre with
+multiplicities $e_0,e_\infty$ at $T=0,\infty$ has horizontal width
+$m-e_0-e_\infty$. At finite points of $D_m$ the ramification index
+is at most two. Indeed, for $z\ne0,\infty$, the identity
+$D_m(\pi(z))=\pi(z^m)$, $\pi(z)=z+z^{-1}$, gives
+$e(D_m,\pi(z))e(\pi,z)=e(\pi,z^m)$, whose right side is at most two.
+The only pole of $D_m$ is infinity, and at least one of the two fibres
+has finite Dickson value. Thus $u(m-4)\le1229$, even after moving the
+input coordinates. For the odd power map any fibre outside
+$\{0,\infty\}$ has simple points and similarly gives
+$u(m-2)\le1229$. If both selected fibres are totally ramified, their
+rows are powers of two distinct forms from $1,T,T+1$. Either there
+are just two terms, or a row contains $(T+1)^m$ and has width $m$.
+This bounds every odd degree that can contribute by $1233$.
+
+The computations enumerate all $6^2$ pairs of projectivities for each
+odd $m\le1233$. They use $D_0=0$, $D_1=T$ and
+$D_{m+1}=T D_m+D_{m-1}$. If the two row supports have extrema
+$[a,b]$ and $[c,d]$, the specialized width is
+$\max(bu,du+v)-\min(au,cu+v)$. The power maps yield $933$ distinct
+reciprocal supports of width $1229$ before irreducibility, and the
+Dickson maps yield $3365$. The complete sparse support list gives the
+seven rows below, and each listed polynomial is checked for
+irreducibility again in its own quotient. No five-term support of
+width $1229$ survives at $v=0$. Every successful $u$ is odd, which
+also excludes the even map degrees.
+
+\paragraph{Orders in the original sparse fields.}
+Write $r=X\bmod f$, $t=r^u$, $s=r^v$ and let
+$\tau+\tau^{-1}=x$, so $\tau^3+\tau^{-3}=y=D_3(x)$.
+The last column gives the indices of $\tau$ and $\tau^3$ in the
+norm-one group of order $Q$ or indicates that both lie in
+$\mathbb F_q^*$. The two choices of the lift are inverses.
+\[
+\begin{array}{c|rr|cc|rr|c}
+ \text{interior support}&u&v&x&y&\alpha&d&\text{torus indices}\\ \hline
+ (203,609,1026)&203&1026&(1+t)/t&1/(1+s)&1&609&(3,3)\\
+ (239,512,990)&239&990&1+t&s/(1+s)&1&512&(1,3)\\
+ (260,583,646)&323&583&t&s/(1+s)&2&260&\text{split}\\
+ (284,630,914)&315&284&1/t&s/(1+s)&2&1229&(1,3)\\
+ (295,344,639)&295&344&(1+t)/t&s/(1+s)&1&1229&(3,3)\\
+ (374,561,855)&187&855&1/t&1/(1+s)&2&561&\text{split}\\
+ (446,522,707)&261&707&t&s/(1+s)&2&446&\text{split}
+\end{array}
+\]
+The verifier proves primality of the four factors of the squarefree
+integer $Q$ given in the projective-order certificate. It tests the
+orders using both the Dickson ladder and powers of the explicit lift
+in $\mathbb F_{q^2}$. In the split rows $3\nmid G$, so $\tau^3$
+has exactly the order of $\tau$. For every row the five scalar values
+$r,x,y,1+t,1+s$ have all four known prime divisors of $G$ in their
+orders and have nontrivial cofactor projections. The split torus
+inputs and outputs also pass these five tests. The identity
+$y=x(x+1)^2$ in each displayed chart gives
+\[
+                        (1+t)^\alpha(1+s)=r^d.
+\]
+Every $d$ is coprime to $G$, so the product on the left has the
+exact order of the corresponding sparse root.
+
+For the four nonsplit rows one can recover the sparse order from a
+single low-degree rational function on the quadratic extension.
+Take $\omega^2+\omega+1=0$ and $H=\tau^2+\tau+1$. Define
+\[
+\begin{array}{c|c|c|c}
+ x & z & z^Q & z^G\\ \hline
+ (1+t)/t & \omega/H & t^2 & \omega\tau^2\\
+ 1+t & H & t^2 & \tau^{-2}\\
+ 1/t & 1/(1+\tau) & t & \tau
+\end{array}
+\]
+Indeed $\tau^q=\tau^{-1}$, $H=\tau(x+1)$ and
+$(1+\tau)^Q=x$. In the first row $\tau$ has order $Q/3$,
+coprime to $3$, while $\omega$ has order three. In the other two
+rows $\tau$ has order $Q$. Hence all four $z^G$ have exact order
+$Q$. Since $\gcd(G,Q)=1$ and $\gcd(2u,G)=1$ in every case,
+\[
+                          \ord(z)=Q\,\ord(r).
+\]
+In particular, each displayed $z$ is primitive in the quadratic
+extension precisely when its sparse root is primitive in the original
+field. The cofactor part of $\ord(r)$ is still undetermined in the
+seven fields. The Python-FLINT replay is
+\path{scripts/check_1229_toric_monomial_graphs.py}.
