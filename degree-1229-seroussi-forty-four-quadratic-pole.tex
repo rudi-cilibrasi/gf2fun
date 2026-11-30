@@ -1,0 +1,61 @@
+\section{A calibrated quadratic pole for the degree-44 Seroussi place}
+\label{sec:1229-seroussi-forty-four-quadratic-pole}
+Use $P$, $\alpha$, $R$ and $B_d$ from
+Section~\ref{sec:1229-seroussi-forty-four-projective}, and take $p=q=1024$.
+Among all $q$-sublines of $\mathbb P^1(B_{22})$ whose compact contains
+the quadratic of $\alpha$ over $B_{22}$, exactly one meets
+$\mathbb P^1(B_2)$. Its unique point there has the monic minimal polynomial
+$Q=\mathtt{1cafaa}$ in ten-bit coefficient packing. Its remaining
+$1{,}024$ source points and the one compact point give $1{,}025$ distinct
+degree-$22$ places over $B$. Compared with the first halving in
+Section~\ref{sec:1229-height-two-complement-halves}, this replaces one
+degree-$22$ source with a numerical quadratic.
+
+Write $A_1,\ldots,A_{1024}$ for the new monic degree-$22$ source
+polynomials and $D$ for the monic compact residual. The direct
+identity in $E=B\mathbb F_{2^{1229}}$ is
+\[
+ (P(x)D(x))^q=[1021]\,h(x)^{22q}\,Q(x)^{11}
+                      \prod_{j=1}^{1024} A_j(x).
+\]
+The exponent $11$ is $[B_{22}:B_2]$. With $w(f)=N_{E/H}(f(x))$ and
+$w(h)^q=W_0^{-1/2}$ this gives
+\[
+ w(P)^q=K\,w(D)^{-q}\prod_{j=1}^{1024}w(A_j),\qquad
+ K=\bigl(w(Q)/W_0\bigr)^{11}.
+\]
+Both $w(Q)$ and $K$ are primitive in $H$. For each, the published
+cofactor exponent is a unit modulo $C$, agrees with original-field
+powering, and all four known prime-index tests pass.
+
+\paragraph{Exhausting the poles.}
+Set $\beta=R(\alpha)$, $\gamma^q=\alpha$ in $B_{44}$, and let a bar
+denote conjugation over $B_{22}$. A subline containing a fixed finite
+pole $t\in B_2$ has a projectivity $g(T)=a/(T+t)+b$ with
+$a\ne0$ and $a,b\in B_{22}$. Indeed, postcomposition by a member of
+$\mathrm{PGL}_2(B)$ sends the image of $t$ to infinity.
+Put $u=(\beta+t)^{-1}$ and $v=(\gamma+t)^{-q}$. The target condition
+$g(\beta)=g(\gamma)^q$ becomes
+\[
+ a^{q-1}=\kappa=\frac{u+\bar u}{v+\bar v},\qquad
+ b^q+b=au+a^qv.
+\]
+The first equation has solutions precisely when
+$N_{B_{22}/B}(\kappa)=1$. They differ by a factor in $B^\times$.
+The second has solutions precisely when its right side has trace zero
+to $B$, and they differ by translation by $B$. These freedoms give
+the same subline. The point at infinity uses $g(T)=aT+b$ and the
+same tests with $u=\beta$ and $v=\alpha$.
+
+For $z=\gamma,\beta$ take the coefficient norm to $B_2$ of
+$(U+z)(U+\bar z)/(z+\bar z)\in B_{22}[U]$, obtaining $F_z(U)$.
+At $t\in B_2$ the multiplicative test is equivalently
+$N_{B_2/B}(F_\gamma(t))=N_{B_2/B}(F_\beta(t))$.
+Evaluation at all $1{,}048{,}576$ finite points gives $1{,}036$
+survivors. Direct multiplicative lifting and the additive trace
+leave exactly one. The separate test at infinity fails.
+\path{scripts/check_1229_seroussi_forty_four_quadratic_pole.py}
+regenerates the matrix, all monic factors and their signed identity.
+It checks the quadratic norm against its canonical binary coordinate
+and both primitive orders. The two exact exponents and coordinates
+are in \path{data/degree-1229-seroussi-forty-four-quadratic-pole.json}.
