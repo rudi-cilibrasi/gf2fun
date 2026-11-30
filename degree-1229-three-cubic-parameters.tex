@@ -1,0 +1,126 @@
+\section{Three sparse roots as values of the same irreducible cubic}
+\label{sec:1229-three-cubic-parameters}
+
+Put $H=\mathbb F_{2^{1229}}$, $q=|H|$ and $G=q-1$. For each root
+$r$ in the table there is a parameter $z\in H$ for which
+\[
+ U=(z+1)/z^2=r^v,\qquad V=D(z)=r^e,\qquad D(T)=T^3+T^2+1.
+\]
+Both exponents are units modulo $G$. Thus $U$ and the irreducible
+cubic value $V$ each generate exactly $\langle r\rangle$.
+The explicit exponent $ve^{-1}\bmod G$ gives $U=V^{ve^{-1}\bmod G}$
+in the full multiplicative group. The final column gives the minimum height of a binary
+rational function of $z$ representing any conjugate of $r$.
+\[
+\begin{array}{c|rr|l|r}
+ \text{interior taps}&v&e&\text{whole-root identity}&\text{height}\\ \hline
+ (139,406,417)&139&406&r^{128}=V/U^2&7\\
+ (163,370,489)&163&370&r^{256}=U^{22}/V^9&71\\
+ (407,415,681)&274&-407&r^8=U^3V^2&9
+\end{array}
+\]
+All three identities occur on the same rational curve
+\[
+             1+U+U^3+V+U^3V^2=0 .
+\]
+Indeed $V+1=Uz^4$ and $z+1=Uz^2$ give
+$z^2=1+U+UV$ and $z=1+U+U^2+U^2V$.
+Conversely the latter expression satisfies the two parameter equations
+at every listed point, as direct substitution verifies. With $U=X^v$,
+$V=X^e$, all signed monomial substitutions of width $1229$ retaining
+five terms give $410$ reciprocal supports on this curve. Exactly the
+three displayed pairs are irreducible. To exhaust the substitutions,
+at least one difference of two exponents equals $\pm1229$ and all
+the others have absolute value at most $1229$. The terms $1,U^3,V$
+give $3|v|\le1229$ and $|e|\le1229$. The nonzero gcd of $v,e$
+divides $1229$ and must be one for five distinct positions.
+
+\paragraph{A single cubic norm of a sparse-root conjugate.}
+Let $\theta^3+\theta^2+1=0$ over $\mathbb F_2$. The cubic is
+irreducible over $H$ because $3\nmid1229$. For every row
+$N_{H\mathbb F_8/H}(z+\theta)=D(z)$. In the three fields respectively,
+\[
+ r^{-135}\theta(z_1+\theta),\qquad
+ r^{-123}(z_2+\theta),\qquad r^{136}(z_3+\theta)
+\]
+have norm exactly $r$ and order exceeding $2^{743.516}$. Indeed
+$N(\theta)=1$, and the three scalar exponents are $(1-e)/3$.
+Direct field powers show that all three affine factors $z_i+\theta$
+contain the six larger known relative primes of $q^2+q+1$ in their
+orders, with nontrivial projection to the remaining relative cofactor.
+The second and third also contain seven. The first omits seven, which
+occurs just once in $q^2+q+1$, so multiplication by $\theta$ supplies
+it. Every $r$ passes the four known base prime tests and has nontrivial
+base cofactor projection. The bound now follows from $\gcd(q-1,q^2+q+1)=1$
+and the two prime floors of Section~\ref{sec:1229-cubic-relative-orders}.
+
+For the third row there is also
+the single rational function of height three
+\[
+       N_{H\mathbb F_8/H}\!\left((z+\theta)^2\frac{z+1}{z^2}\right)
+                          =r^8 .
+\]
+Raising its argument to $2^{1226}$ gives norm exactly $r$ with the
+same order bound, since its relative projection is a square of the
+one for $z_3+\theta$.
+
+\paragraph{Comparison in the calibrated generator field.}
+Embed each sparse root into the field of the certified generator $g$
+by matching the Gauss period. For row coordinate $s$ and column
+coordinate $t$, the following is the least height of a binary rational
+function $F$ with $F(s)=t^{2^j}$ for some $0\le j<1229$.
+\[
+\begin{array}{c|rrrr}
+ &g&z_1&z_2&z_3\\ \hline
+ g   &-&610&608&610\\
+ z_1 &609&-&610&609\\
+ z_2 &610&610&-&609\\
+ z_3 &609&608&609&-
+\end{array}
+\]
+For $D(z_1),D(z_2),D(z_3)$ in the coordinate $g$ the corresponding
+minima are $609,608,608$. Binary projectivities preserve rational
+height. Thus none of these parameters or cubic values, their projective
+images or their conjugates is among the $178{,}167$
+individual numerical entries of degree at most $500$ in
+Section~\ref{sec:1229-complete-real-secants}.
+The $11$ values $g,D(g),r_i,z_i,D(z_i)$ for $1\le i\le3$ also have
+pairwise disjoint signed Frobenius orbits after projection to the
+cofactor $C$. Among these orbits only the orbit of $g$ meets the
+$178{,}163$ individual numerical cofactor entries of the real-secant
+table. In this test both signs and all conjugates of each projected
+query are stored in the original field. For each archived exponent
+$L$, the program computes $(g^{G/C})^L$ and checks full field equality
+at every hit. The planted query $(g^2+g+1)^{-2^{37}}$ matches its
+catalogue entry after inversion and $1192$ squarings.
+The cubic formula transfers the order within each row.
+The individual sparse indices and any equality between them remain open.
+
+For the height calculations the parameter modulus follows by clearing
+$D(z)^v=U^e$. It is irreducible of degree $1229$. Express each target
+in the source power basis, check the inverse substitution, and apply
+the Euclidean reconstruction of Section~\ref{sec:1229-four-term-multiples}
+at every Frobenius shift. Reduced fractions of height at most $614$
+are unique, since their cross products have degree at most $1228$.
+The same degree argument preserves each minimum over constant extensions
+of degree coprime to $1229$.
+
+\paragraph{A single septic value for a fourth root.}
+For taps $(270,546,681)$ put $w=r^{-546}+r^{-411}$, the parameter
+of Section~\ref{sec:quadratic-five-term-rational-charts}.
+Here $w(w+1)=r^{137}$. The irreducible septic
+$P(T)=1+T^4(T+1)^3$ satisfies
+\[
+ P(w)=1+w r^{411}=r^{-135},\qquad
+                      w(w+1)P(w)=r^2 .
+\]
+Hence $P(w)$ has the full order of $r$. The degree-nine polynomial
+on the left attains the minimum rational height for any conjugate of
+this fourth root in its $w$ coordinate. Its parameter modulus is
+$P(T)^{137}[T(T+1)]^{135}+1$.
+
+The verifier is \path{scripts/check_1229_three_cubic_parameters.py}.
+Its \texttt{--heights} option replays the Frobenius minima. For the
+optional \texttt{--catalogue} test, use the executable built from
+\path{scripts/check_1229_three_cubic_catalogue.cpp} and the
+\texttt{individual.txt} export of the real-secant verifier.
