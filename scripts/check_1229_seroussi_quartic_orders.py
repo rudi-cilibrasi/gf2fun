@@ -4,11 +4,14 @@ Build the adjacent C++ backend with -O3 -march=native -fopenmp -lntl -lgmp.
 The work directory should contain sq.masks from the Seroussi cubic fibre system.
 --cofactor-logs SCFA additionally verifies every logarithm by direct field
 powering and gives the exact index of every norm, without factoring C.
+--published uses the archived ordered masks and complete logarithms in a
+temporary directory. Only the NTL backend and the checked-in data are needed.
 """
 import argparse
 from collections import Counter
 from hashlib import sha256
 import gzip
+import json
 from math import gcd, prod
 from pathlib import Path
 import struct
@@ -19,6 +22,7 @@ from check_1229_height_two_norm_pairs import load_json, model_parameters, requir
 from check_1229_seroussi_cubic_fibre_system import read_record
 from check_1229_seroussi_cubic_fibre_values import PRIMARY
 from check_degree_1229 import COFACTOR, PRIMES
+from check_factor_base import DATA
 from recover_1229_seroussi_quartic_logs import N, decode_archive
 
 
@@ -61,8 +65,16 @@ def run(args):
     if args.cofactor_logs:
         prime_indices = [prod(p for j,p in enumerate(PRIMES) if mask>>j&1)
                          for mask in range(16)]
-        indices = Counter(prime_indices[m]*gcd(e,COFACTOR) for m,e in zip(missing[1:],logs))
+        full_indices = [prime_indices[m]*gcd(e,COFACTOR) for m,e in zip(missing[1:],logs,strict=True)]
+        indices = Counter(full_indices)
         print('Exact group indices and counts', sorted(indices.items()))
+        exceptional = [(hex(m),i) for (m,),i in zip(struct.iter_unpack('<Q',masks),full_indices,strict=True) if i!=1]
+        print('Exceptional quartic masks and indices',exceptional)
+        if args.published:
+            receipt = json.loads((DATA/'degree-1229-seroussi-all-quartic-orders.json').read_text())
+            require(dict(exceptional)==receipt['exceptional_indices'] and
+                    {str(i):n for i,n in indices.items()}==receipt['index_counts'],
+                    'published group indices differ from the original-field powers')
     if args.coordinates:
         args.coordinates.write_bytes(raw)
 
@@ -70,7 +82,23 @@ def run(args):
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('backend',type=Path)
-    parser.add_argument('work_dir',type=Path)
+    parser.add_argument('work_dir',type=Path,nargs='?')
+    parser.add_argument('--published',action='store_true',help='use the archived masks and complete cofactor logs')
     parser.add_argument('--cofactor-logs',type=Path)
     parser.add_argument('--coordinates',type=Path,help='export the 160-byte original-field coordinate rows')
-    run(parser.parse_args())
+    args = parser.parse_args()
+    if args.published:
+        if args.cofactor_logs is None:
+            args.cofactor_logs = DATA/'degree-1229-seroussi-all-quartic-cofactor-logs.bin.gz'
+        if args.work_dir is None:
+            with TemporaryDirectory() as scratch:
+                args.work_dir = Path(scratch)
+                raw = gzip.decompress((DATA/'degree-1229-seroussi-all-quartic-masks.bin.gz').read_bytes())
+                (args.work_dir/'sq.masks').write_bytes(raw)
+                run(args)
+        else:
+            run(args)
+    elif args.work_dir:
+        run(args)
+    else:
+        parser.error('supply the square directory or --published')

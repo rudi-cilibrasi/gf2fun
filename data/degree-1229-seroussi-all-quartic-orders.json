@@ -1,0 +1,28 @@
+{
+  "masks_file": "degree-1229-seroussi-all-quartic-masks.bin.gz",
+  "logs_file": "degree-1229-seroussi-all-quartic-cofactor-logs.bin.gz",
+  "logs_sha256": "9c6f20e12e7b34889ddd0de1f7d1d5b066e30594b1f2e3e678bfe5c97c88d673",
+  "index_counts": {
+    "1": 262128,
+    "36871": 9,
+    "46703": 7
+  },
+  "exceptional_indices": {
+    "0x1bb0444b465": 36871,
+    "0x1c7b2725b04": 36871,
+    "0x1e47158c0d9": 46703,
+    "0x1aabe6b9817": 36871,
+    "0x11324c5512f": 46703,
+    "0x1760a97f0eb": 46703,
+    "0x1379b658de4": 36871,
+    "0x1b02d7c61d4": 36871,
+    "0x1131065522f": 36871,
+    "0x117b8984705": 46703,
+    "0x1c2077e234c": 36871,
+    "0x12e6e4d809d": 46703,
+    "0x1fe8f537b6c": 36871,
+    "0x18b2b7f9ae7": 36871,
+    "0x146ca083b76": 46703,
+    "0x11f13ab83d2": 46703
+  }
+}

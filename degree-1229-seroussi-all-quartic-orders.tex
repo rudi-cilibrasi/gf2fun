@@ -1,0 +1,67 @@
+\section{Complete cofactor logarithms and group indices for the 262,144 Seroussi pencil quartics}
+\label{sec:1229-seroussi-all-quartic-orders}
+
+In the real pencil of the literal Seroussi cubic, $262{,}128$ of
+the $262{,}144$ quartic norms are primitive in
+$H=\mathbb F_{2^{1229}}$. Nine have exact group index $36{,}871$
+and seven have exact group index $46{,}703$. Every norm has full
+order on the $943$-bit cofactor component. The complete table is
+indexed by monic irreducible quartics over $B=\mathbb F_{1024}$.
+The order of the original Seroussi root is open.
+
+Put $G=2^{1229}-1$, let $K$ be the product of the four known primes,
+and let $C=G/K$. Use the primitive norm $W_0$ as the logarithm base.
+The remaining Horner evaluation of the inverse polynomial of
+Section~\ref{sec:1229-seroussi-quartic-compacts} gives an integer
+$0\le e_P<C$ for each norm $V_P$. All $262{,}144$ original row sums
+hold modulo $C$, and the prescribed $241$ logarithms agree with
+Section~\ref{sec:1229-seroussi-cubic-orders}. The exponents are
+pairwise distinct, and every one is relatively prime to $C$.
+Direct computation in $H$ gives
+\[
+                    V_P^K=(W_0^K)^{e_P}
+\]
+for every quartic. Tests of $V_P^{G/p}$ at each known prime $p$
+give exactly the sixteen exceptions above. For each $P$ multiply $\gcd(e_P,C)$ by each known prime whose
+index test equals one. This gives the exact group index since $\gcd(K,C)=1$ and $K$ is squarefree.
+
+\paragraph{Effects on the sparse-root equations.}
+In the shift-$540$ equation of
+Section~\ref{sec:1229-seroussi-degree-ten}, the complete vector
+determines $43$ additional cubic norms and seven quartic norms.
+The $43$ cubics and two quartics belong to the degree-seven numerator,
+and the other five quartics belong to the degree-ten denominator.
+All fifty are distinct from the $217$ previously absorbed quartics.
+All fifty are primitive. The updated degree-seven, degree-ten, and
+whole-root multipliers are also primitive. These orders can be verified
+from the fifty field coordinates without rebuilding the pencil.
+After absorbing them the degree-seven residual has $72{,}668$ cubics
+and $54{,}741$ quartics. The degree-ten residual has $163{,}886$
+quartics. The higher-degree terms elsewhere in the shift-$540$
+equation still require logarithms.
+The ten direct columns of the degree-$11$ branch are primitive as well.
+Their signed incorporation into the scalar-circle equation preserves
+the full order of its three numerical multipliers.
+
+\paragraph{Reading and checking the table.}
+The ordered masks use eight little-endian bytes per polynomial.
+In the logarithm archive, the four bytes \texttt{SCFA} and the
+four-byte little-endian row count precede the $118$-byte little-endian
+exponents in mask order. A ten-bit coefficient occupies each power
+of $X$ in a packed mask, with the constant coefficient first.
+\begin{sloppypar}
+\path{scripts/read_1229_seroussi_quartic_log.py} takes a decimal
+or hexadecimal mask and returns its column, cofactor logarithm and
+full group index. The ordered masks and logarithms occupy about
+$31$ MiB together. With the NTL binary built from
+\path{scripts/check_1229_seroussi_quartic_orders.cpp}, the command
+\path{scripts/check_1229_seroussi_quartic_orders.py} \texttt{BACKEND --published}
+reconstructs all original norms and tests all powers on a CPU.
+An independent matrix replay is
+\path{scripts/recover_1229_seroussi_quartic_logs.py}
+\texttt{WORKDIR --check ARCHIVE} with the repaired square.
+\path{scripts/check_1229_seroussi_quartic_branch_updates.py}
+replays the fifty additional norms and three branch multipliers.
+The small-order exceptions and archive digest are in
+\path{data/degree-1229-seroussi-all-quartic-orders.json}.
+\end{sloppypar}
