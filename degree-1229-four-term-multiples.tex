@@ -1,0 +1,134 @@
+\section{Four-term multiples and inverse power maps in degree 1229}
+\label{sec:1229-four-term-multiples}
+
+Let $r$ be a root of any irreducible binary pentanomial $f$ of degree
+$1229$. For all but five of the $319{,}583$ reciprocal pairs, the
+$8{,}390{,}656$ sums $r^i+r^j$, $0\le i<j\le4096$, are distinct.
+Across the remaining pairs all coincidences come from the following
+five multiples, together with translation of the exponents, common
+squaring, and reciprocation. The middle column gives the nonzero
+exponents of the four-term polynomial with constant coefficient one.
+\[
+\begin{array}{c|c|r}
+  \text{interior taps of }f & \text{nonzero exponents}
+      &\#\{r^i+r^j:0\le i<j\le4096\}\\ \hline
+  (62,93,124)&(217,1353,2458)&8{,}385{,}739\\
+  (145,435,542)&(542,1015,2603)&8{,}386{,}174\\
+  (166,249,332)&(581,1561,2458)&8{,}385{,}739\\
+  (204,306,357)&(765,1637,2458)&8{,}385{,}739\\
+  (310,609,919)&(609,620,1539)&8{,}379{,}925
+\end{array}
+\]
+Thus the binary code of multiples of $f$ of degree at most $4096$
+has minimum distance four on precisely ten pentanomials and five on
+the other $639{,}156$. Both original candidates have distance five.
+
+\paragraph{Exhaustive test.}
+After division by a monomial and extraction of common square roots
+it suffices to find $1+X^a+X^b+X^c$ with $0<a<b<c\le4096$ and at
+least one odd exponent. These operations preserve divisibility by the
+irreducible $f$. Necessarily $c\ge1229$. Assign a deterministic binary
+$64$-vector to each of the first $1229$ powers, starting at $1$.
+Extend this linear map on the power basis by the recurrence
+\[
+ v_{t+1229}=v_t+v_{t+u}+v_{t+v}+v_{t+w},
+ \qquad f=1+X^u+X^v+X^w+X^{1229}.
+\]
+Index $v_0+v_c$ for $1229\le c\le4096$ in a multimap. Look up
+$v_a+v_b$ for each pair, retaining every match with $b<c$. Looking up
+$0$ and the individual $v_b$ tests weights two and three as well.
+Every field equality survives the projection. Exact binary polynomial
+division checks every returned tuple. A separate degree-five control
+compares all three weights against direct division. There are no
+multiples of weight two or three in the stated range.
+
+For each polynomial in the table take all dyadic multiples of its
+exponent set whose span is at most $4096$. The six positive pair
+differences of each such set are distinct, also across these dyadic
+copies. Hence any pair of indices lies in at most one translated
+four-term relation. Each relation gives three collisions of unordered
+pair sums and each collision has multiplicity two. A span $c$ has
+$4097-c$ allowed translates, which gives the last column.
+
+\paragraph{Recovering the seventh root and the cube root.}
+In the third row put $s=r^7$. Its minimal polynomial is the other
+pentanomial in the seventh-power pair of Section~\ref{sec:seventh-pair}.
+The displayed four-term relation now gives an inverse in that sparse
+coordinate. With $P=1+X^{83}+X^{223}$ one has
+\[
+          r=P(s)/s^{351},\qquad r^{512}=P(s)/s^{278}.
+\]
+Indeed $P(s)=r^{2458}$ and $2458=7\cdot351+1=7\cdot278+512$.
+The corresponding general four-term multiple follows by expanding
+$F_{n,u}(F_{n,u}+X^{4u})=1+X^{7u}+X^{n+4u}+X^{2n}$ with
+$F_{n,u}$ from the cited section. For the last row put $s=r^3$.
+Here the relation gives $1+s^{203}+s^{513}=r^{620}$ and
+\[
+ r=\frac{s^{207}}{1+s^{203}+s^{513}},\qquad
+ r^{2^{1228}}=\frac{(1+s^{155})(1+s^{203})}{s^{308}}.
+\]
+The four formulas hold in the original multiplicative group.
+In particular $P(s)$ in the seventh-power case and
+$(1+s^{155})(1+s^{203})$ in the cubic case each have the order of
+their respective sparse root; their exponents are $2458$ and $1849/2$
+modulo $2^{1229}-1$, both units.
+
+For a fixed input $s$, the minimum height of a rational function
+representing any binary conjugate of $r$ is $278$ in the seventh-power
+case and $358$ in the cubic case. The unique minimizing shifts are $9$
+and $1228$ and their maps are displayed above. The unshifted inverse
+heights are $351$ and $513$. To verify these minima, reduce the input
+field element $z$ modulo the minimal polynomial $M$ of $s$. There is
+a fraction $U/V$ with both degrees at most $614$ representing $z$:
+the $1230$ coefficients of $U,V$ satisfy $1229$ binary linear
+equations, and a solution with $V=0$ is necessarily zero.
+Two reduced fractions of this height that agree at $s$ agree
+identically by cross multiplication. The extended Euclidean algorithm
+on $M,z$ recovers this unique fraction. The checker verifies the field
+identity and both degree bounds for all $1229$ successive squarings
+of each inverse. Uniqueness by the same degree argument preserves the
+minima over every extension of constants of degree coprime to $1229$.
+These inverse maps leave the sparse-root orders open.
+
+\paragraph{A rational coordinate for taps $145,435,542$.}
+For $u+2v=1229$ with $u,v>0$ and $3u<1229$, put
+\[
+ f_{u,v}=1+X^u+X^{3u}+X^v+X^{u+2v}.
+\]
+The $205$ choices of $(u,v)$ give exactly one irreducible,
+$(145,542)$. At its root $r$, set $t=r^u$, $y=r^v$ and
+$w=ty+t^2$. The sparse equation reads
+$ty^2+y+1+t+t^3=0$. Multiplying by $t$ gives
+$w^2+w=t$. In particular,
+\[
+ w=r^{687}+r^{290},\qquad
+ r^{145}=w(w+1),\qquad r^{542}=\frac{w^3+w+1}{w+1}.
+\]
+Indeed $ty=w+t^2=w(w^3+w+1)$. The quadratic polynomial and cubic
+ratio in this new coordinate each have exactly the order of the
+pentanomial root. The monic minimal polynomial of $w$ is
+\[
+            W^{542}(1+W)^{687}+(W^3+W+1)^{145}.
+\]
+The equation follows from $t^v=y^u$ and has degree $1229$ and
+$155$ terms. Since $r^{145}=w(w+1)$ and $145$ is a unit in the
+multiplicative group, $w$ generates the field. The four-term relation
+in the second row of the table follows directly from
+$t^3 y^4=1+y+t^7$ by squaring the curve equation and eliminating $y^2$.
+
+Write $H=\langle r\rangle$. Since $1+y=w^3/(w+1)$,
+$w^4=t(1+y)$ and $(1+w)^4=t^3/(1+y)$. It follows that
+\[
+       \langle w,1+w\rangle=\langle r,1+r^{271}\rangle .
+\]
+Also $w^3+w+1=y(w+1)$ belongs to this subgroup. Direct field powers
+verify the four known prime components and nontrivial cofactor
+components for $w,w+1,w^3+w+1,t,y,1+y$.
+
+\begin{sloppypar}
+Build \path{scripts/check_1229_four_term_multiples.cpp} with C++17 and
+OpenMP, and pass the executable to
+\path{scripts/check_1229_four_term_multiples.py}. The driver verifies
+the full support archive, the degree-five control, all exact divisibilities,
+the pair counts and the two inverse-power censuses.
+\end{sloppypar}
