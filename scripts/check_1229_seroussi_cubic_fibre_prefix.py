@@ -40,11 +40,11 @@ def certify(work, dimension, check):
         if (controls_digest(controls) != record["cofactor_cpu_controls_sha256"]
                 or data[:3].tobytes() != controls["moments"][:, ::-1].tobytes()):
             raise ValueError("the stream does not match the repaired matrix CPU controls")
-    minor = record["cofactor_minor"]
-    if len(data) >= minor["moment_count"]:
-        first = data[:minor["moment_count"], 0].tobytes()
-        if sha256(first).hexdigest() != minor["ordinary_moments_sha256"]:
-            raise ValueError("the moments disagree with the published cofactor minor")
+    for minor in [record["cofactor_minor"], *record.get("cofactor_extensions", [])]:
+        if len(data) >= minor["moment_count"]:
+            first = data[:minor["moment_count"], 0].tobytes()
+            if sha256(first).hexdigest() != minor["ordinary_moments_sha256"]:
+                raise ValueError("the moments disagree with a published cofactor minor")
 
     checkpoint = work / "krylov-C.pade"
     prior = None

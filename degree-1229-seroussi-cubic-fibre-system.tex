@@ -101,16 +101,16 @@ formula to the $241$ coordinates separately agrees in every case
 with direct powering in the original field. The logarithm of this
 cubic modulo the $943$-bit cofactor $C$ remains undetermined.
 
-For the repaired square modulo $C$, the first $16384$ scalar moments
-already give unit Hankel determinants at both offsets zero and one
-in dimension $8192$. The two polynomial identities of
+For the repaired square modulo $C$, the first $2m$ scalar moments
+give unit Hankel determinants at both offsets zero and one for
+$m=8192,16384,32768,65536$. The two polynomial identities of
 Section~\ref{sec:1229-cofactor-krylov-prefix} verify the determinants
 over every residue field of $\mathbb Z/C$. In particular the
 offset-one matrix factors through $B$, so the repaired square has rank
-at least $8192$ modulo every prime dividing $C$. The moment digest
-is recorded with the matrix digests below. Given a cofactor solver
+at least $65536$ modulo every prime dividing $C$. The four moment
+digests are recorded with the matrix digests below. Given a cofactor solver
 work directory, \nolinkurl{scripts/check_1229_seroussi_cubic_fibre_prefix.py}
-reproduces the bound with \texttt{--dimension 8192}.
+reproduces the bound with \texttt{--dimension 65536}.
 
 \begin{sloppypar}
 The circle selection and matrix digests are

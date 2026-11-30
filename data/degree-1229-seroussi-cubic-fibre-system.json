@@ -342,6 +342,23 @@
       "dimension": 8192,
       "moment_count": 16384,
       "ordinary_moments_sha256": "b58c4699caff4a8f5740bc4937e9e2f5bdcafb110d724c3c5eada1390a604834"
-    }
+    },
+    "cofactor_extensions": [
+      {
+        "dimension": 16384,
+        "moment_count": 32768,
+        "ordinary_moments_sha256": "d38d81505f37b646a8fbe6650f43c658d9491e6f55142e290b5f1981b3cd49d0"
+      },
+      {
+        "dimension": 32768,
+        "moment_count": 65536,
+        "ordinary_moments_sha256": "1ded9a152a9072fb3a17fc3ee5fe029c8e1348eb46a63e66a3c2a17ab61d45c1"
+      },
+      {
+        "dimension": 65536,
+        "moment_count": 131072,
+        "ordinary_moments_sha256": "9f0abcbcb24e44933cb2e9c79e0c13aa4a36b3acb09bc73af224fcb5814dbd97"
+      }
+    ]
   }
 }
