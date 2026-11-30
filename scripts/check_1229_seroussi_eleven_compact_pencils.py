@@ -223,6 +223,7 @@ def result(args,rows,direct):
             exponents.append((offset+sum(nums[j] for j in col[ptr[i]:ptr[i+1]]))*pow(Q,-1,COFACTOR)%COFACTOR)
         exponents.extend(nums[j] for _,_,j,_ in direct)
         raw=packed(exponents,118)
+    require(len(set(exponents))==len(exponents),'duplicate projected target logarithms')
     (p/'all.logs').write_bytes(packed([1],118)+raw)
     native(args.order_backend,['powers',p/'all.targets',p/'all.flags',p/'all.logs'],[mask_of(binary),KNOWN,*PRIMES])
     flags=(p/'all.flags').read_bytes()[1:]

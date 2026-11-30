@@ -22,7 +22,7 @@ from check_1229_height_two_primary_orders import cofactor_exponents
 from check_1229_hermitian_descent import K,T,F,bits,element
 from check_1229_seroussi_cubic_fibre_system import read_record
 from check_1229_seroussi_cubic_orders import read_data
-from check_1229_seroussi_degree_ten import BASE_LOGS
+from check_1229_seroussi_degree_ten import BASE_LOGS,native_checks
 from check_1229_seroussi_fifteen_fibre_transfers import remaining,binary_field,RECEIPT as FOLDS
 from check_1229_seroussi_large_places import Q,read_model
 from check_1229_seroussi_quartic_compacts import circle_basis
@@ -33,6 +33,7 @@ from recover_1229_seroussi_quartic_logs import decode_archive
 from period_coordinate import mask_of
 
 RECEIPT=DATA/'degree-1229-seroussi-fifteen-compact-pencils.json.gz'
+PUBLISHED=DATA/'degree-1229-seroussi-fifteen-compact-logs.json.gz'
 
 
 def slope_factors(const,real,restrict,scalar_id,masks):
@@ -105,6 +106,22 @@ def folded_transfer(path,rows,results,binary,anchor):
             out[name]['cofactor_index']=str(gcd(e,COFACTOR))
         print(f'{name} after 678 further substitutions: known prime failures {failed}.')
     return out
+
+
+def published(args):
+    rows=json.loads(gzip.decompress(RECEIPT.read_bytes()))
+    receipt=json.loads(gzip.decompress(PUBLISHED.read_bytes()))
+    model,*_=read_model()
+    values={int(m):int(e) for m,e in receipt['places'].items()}
+    require(len(rows)==len(values)==len(set(values.values()))==680 and set(values)=={r[0] for r in rows} and
+            all(0<=e<COFACTOR for e in values.values()),'incorrect published signed target set')
+    native_checks(args.norm_backend,model,{r[0]:(int(r[-1],16),values[r[0]]) for r in rows})
+    if args.folded_terms:
+        binary,base=binary_field()
+        updated=folded_transfer(args.folded_terms,rows,values,binary,base)
+        require(updated==receipt['multipliers'],'incorrect folded numerical multipliers')
+    print(f'Original-field powers verified for all 680 published compact logarithms; '
+          f'{sum(gcd(e,COFACTOR)==1 for e in values.values())} are primitive.')
 
 
 def check(args):
@@ -218,9 +235,17 @@ def check(args):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    for name in ('terms','masks','coordinates','norm-backend'):
-        parser.add_argument('--'+name,required=True,type=Path)
+    parser.add_argument('--norm-backend',required=True,type=Path)
+    for name in ('terms','masks','coordinates'):
+        parser.add_argument('--'+name,type=Path)
+    parser.add_argument('--published',action='store_true',
+                        help='check the numerical archive directly in the original field')
     parser.add_argument('--cofactor-logs',type=Path)
     parser.add_argument('--folded-terms',type=Path,help='signed frontier from the fibre-transfers verifier')
     parser.add_argument('--output',type=Path)
-    check(parser.parse_args())
+    args=parser.parse_args()
+    if args.published:
+        published(args)
+    else:
+        require(args.terms and args.masks and args.coordinates,'supply --terms, --masks and --coordinates')
+        check(args)

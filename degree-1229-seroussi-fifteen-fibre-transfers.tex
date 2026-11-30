@@ -99,11 +99,19 @@ four prime components of every target. The $680$ equations use
 $183{,}287$ column incidences on $131{,}681$ distinct columns. One
 recovers the literal cubic logarithm from the $241$ available values.
 The other $679$ are additional targets. After the sibling folds, $645$
-cubics and $33$ quartics from these equations still occur. Given the
-full column vector, the verifier absorbs all $678$, leaving
-$1{,}836{,}125$ places, and recomputes both numerical multipliers.
+cubics and $33$ quartics from these equations still occur. The full column vector now supplies all $680$ numerical cofactor
+logarithms. They are distinct and each is a unit. Every norm passes
+the four known prime-index powers in the original field, so all $680$
+norms have multiplicative order $2^{1229}-1$. Absorbing the $678$
+surviving terms leaves $1{,}836{,}125$ places. The resulting multipliers
+for both the degree-fifteen place and the whole sparse-root equation
+also have order $2^{1229}-1$.
 \begin{sloppypar}
 The replays are \path{scripts/check_1229_seroussi_fifteen_fibre_transfers.py}
 and \path{scripts/check_1229_seroussi_fifteen_compact_pencils.py}.
 Both take the signed output of the preceding degree-fifteen verifier.
+The latter also accepts \texttt{--published} to check all $680$
+cofactor logarithms and their four primary powers directly, using
+\path{data/degree-1229-seroussi-fifteen-compact-logs.json.gz}.
+Supplying the folded signed frontier repeats the two multiplier checks.
 \end{sloppypar}
