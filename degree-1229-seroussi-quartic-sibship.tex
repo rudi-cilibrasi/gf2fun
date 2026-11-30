@@ -1,0 +1,108 @@
+\section{Quartic pullbacks calibrate 1,508 additional norms}
+\label{sec:1229-seroussi-quartic-sibship}
+
+In the $(6,246)$ model, $1{,}508$ additional quartic norms have exact
+order $G=2^{1229}-1$. A separate application removes a quartic from the
+signed product for the original Seroussi root. Its replacement is another
+quartic already present in that product.
+
+Write $B=\mathbb F_q$, $q=1024$, $R(X)=[6]/(X^2+X+[246])$, and
+$L(P)=\ell(w(P))\pmod C$ with $\ell(W_0)=1$. For a monic irreducible
+quartic $P$ and its distinct sibling $S=P(X+1)$, write $I$ for the
+minimal polynomial of $R(t)$ at a root $t$ of $P$. The identity of
+Section~\ref{sec:1229-seroussi-eleven-siblings} gives
+\[
+               L(I)=q\bigl(L(P)+L(S)\bigr)+2.
+\]
+Start in turn from each of the $262{,}144$ quartics in the literal pencil
+and the $261{,}401$ quartic singletons in its real compact catalogue.
+Test each other entry of the relation for a known logarithm in those
+two banks, an ordinary scalar circle, or the translation-fixed family.
+With the starting quartic as $P$, this recovers $986$ additional entries.
+With it as $I$, it recovers $522$ more. All $1{,}508$ are distinct and
+outside the starting catalogues. Evaluating every output at the original
+field coordinate verifies its cofactor logarithm and four prime-index
+powers. All the logarithms are units modulo $C$ and all four powers
+are nonidentity in every case.
+
+\paragraph{Inverse images.}
+For $I=T^4+aT^3+bT^2+cT+d$ irreducible, let $t=T\bmod I$. Two
+quartic children exist exactly when
+$\operatorname{Tr}_{B/\mathbb F_2}([6]c/d)=0$, since
+$\operatorname{Tr}_{B(t)/B}(1/t)=c/d$ and $[246]$ has absolute
+trace zero in $B(t)$. To recover a child solve $z^2+z=w=[246]+[6]/t$.
+Put $v=\sum_{i=0}^{9}w^{2^i}$, and take $\lambda=t/a$ if $a\ne0$,
+or $\lambda=t^3/c$ otherwise. Newton's identities give
+$\operatorname{Tr}_{B(t)/B}(\lambda)=1$ in both cases.
+Then
+\[
+  z_0=\sum_{i=1}^{3}\lambda^{q^i}\sum_{j=0}^{i-1}v^{q^j}
+  \quad\text{satisfies}\quad z_0^q+z_0=v.
+\]
+The difference between $z_0$ and any solution of $z^2+z=w$ is in
+$B$, since every solution has $z^q+z=v$. Thus one binary
+Artin--Schreier solve in $B$ corrects $z_0$, and the
+minimal polynomials of $z,z+1$ give both children.
+
+\paragraph{A criterion for scalar circles.}
+The following projective test works over every binary field $B$.
+For two disjoint degree-four $q$-orbits $t_i=t^{q^i}$,
+$y_i=R(t_i)$, put $k=\mathbb F_{q^2}$ and
+$s=t_0+t_2$, $p=y_0+y_2$. Then $P$ occurs in a nonsingular
+ordinary scalar circle if and only if
+\[
+ \operatorname{Tr}_{k/B}
+ \left(\frac{(t_0+y_1)(t_2+y_3)}{s p^q}\right)=1.
+\]
+Indeed there must be a projectivity taking
+$(t_0,t_2,y_1,y_3)$ to $(y_0,y_2,t_1,t_3)$.
+Equality of the cross ratios is exactly the displayed equality, using
+$(y_0+t_1)(y_2+t_3)=(t_0+y_1)^q(t_2+y_3)^q+s^q p$.
+Conversely the projectivity is unique, its $q$th conjugate is its
+inverse, and its coefficients can thus be represented over $k$.
+Its equation is a nonsingular scalar Hermitian form. Substituting $R$
+makes the quartic orbit divide its compact coefficient norm, with one
+linear factor left over the quadratic constants. For the sibling
+$t+1$ the argument of the trace changes by $(s+p^q+1)/(s p^q)$.
+In particular $p=1$ leaves the criterion unchanged whenever both
+orbits satisfy the disjointness hypothesis. Of the $262{,}144$
+translation-fixed quartic parents, $130{,}852$ have two quartic
+children. Exactly $128$ such pairs have a child supplied by an
+ordinary scalar circle, and both children qualify in every pair.
+
+\paragraph{The two factors in the sparse-root equation.}
+Apply the same sibling and image rules to the
+$9{,}707{,}505$ quartics retained in
+Section~\ref{sec:1229-seroussi-cubic-relation-forest}.
+Exactly $4{,}852{,}112$ have two quartic children. No signed
+target had both other entries in the tested catalogues, in either
+direction. When one entry is known, join the two remaining places.
+There are $28{,}261$ distinct edges, with $28{,}219$ components of
+size two and $21$ of size three. Exactly one component contains two
+signed quartics. They are $P=\mathtt{1a6b3253fe2}$ and
+$I=\mathtt{11f5e060992}$, each with weight $+1024$. $P$'s sibling
+$S=\mathtt{1a69a8f5704}$ has an ordinary scalar-circle logarithm.
+The literal identity
+\[
+       w(P)^{1024}w(I)^{1024}
+         = W_0^{-2}w(S)^{-1024}\,w(I)^{1025}
+\]
+removes $P$, leaving $9{,}707{,}504$ quartics.
+The norm $w(S)$, the correction $W_0^{-2}w(S)^{-1024}$ and the updated
+multipliers for $w(P_{11})^{q^4}$, $w(P_{44})^{q^5}$ and
+$r^{10\cdot2^{643}q^5}$ all have exact order $G$. In particular the
+uncalibrated norms $w(P)$ and $w(I)$ generate $H^\times$ together,
+since their quotient $w(P)^q/w(I)$ is the primitive correction.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_quartic_sibship.py} reconstructs every
+logarithm from the compact receipt
+\path{data/degree-1229-seroussi-quartic-sibling-logs.json.gz}.
+The \texttt{--lookup} option tests an arbitrary monic irreducible
+quartic in both directions. Use \texttt{--orders} with the NTL quartic
+order verifier, and
+\texttt{--export} for the sorted numerical logarithms. Pass
+\texttt{--census}, the real compact catalogue's \texttt{--real-dir}
+and the signed forest export as \texttt{--frontier} to repeat the
+complete edge search.
+\end{sloppypar}
