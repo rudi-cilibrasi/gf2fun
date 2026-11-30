@@ -1,0 +1,86 @@
+\section{Five-place pullbacks in the Product denominator}
+\label{sec:1229-product-isogeny-compression}
+
+The signed denominator quantity $U$ from
+Section~\ref{sec:1229-product-quadratic-sector} has an expression
+\[
+  U=g^{b'}\prod_P P(g)^{e'_P},
+  \qquad \gcd(b',2^{1229}-1)=1,
+\]
+with $1\,068\,058\,517$ distinct binary degree-forty places and four
+binary degree-sixteen places of nonzero exponent. This removes another
+$110\,708$ degree-forty places from the five-place octic replacement in
+Section~\ref{sec:1229-octic-joint-terminal-descent}.
+
+Write $q=1024$, $G=2^{1229}-1$, $L(P)=\log_g P(g)$, and
+$h=L(H_1)$ for $H_0=X^5+X^2+1$, $H_1=X^3+X$. For a binary
+irreducible $P$ of degree forty, suppose
+\[
+  H_1^{40}P(H_0/H_1)=C_1 C_2 C_3 C_4 C_5
+\]
+with distinct binary irreducibles $C_i$ of degree forty. The field
+equation $g=(H_0/H_1)(g^q)$ gives
+$\sum_iL(C_i)-q^{-1}L(P)=40h\pmod G$.
+Thus one may subtract $t$ from the exponents of the five children
+and add $t/q$ to the parent exponent. If the parent or a child has a
+numerical logarithm, keep it in the known multiplier. The resulting
+increment of $b$ is
+\[
+ t\left(40h+q^{-1}\ell_P-\!\sum_{C_i\ {\rm known}}L(C_i)\right),
+\]
+where $\ell_P=L(P)$ for a calibrated parent and $\ell_P=0$ otherwise. When the parent is unknown,
+its new coefficient contributes to the support count.
+
+The receipt gives $82\,490$ rows that share no unlogged place.
+Factoring their pullbacks recovers every child from the parent mask.
+After the earlier substitutions, the numbers of nonzero coefficients
+before and after these rows differ by $110\,708$. Direct powering gives
+the full logarithms of the $192$ calibrated places used in the rows.
+For each of the $68$ calibrated parents, the product of its five child
+values is primitive, as certified by
+$\gcd(40h+q^{-1}L(P),G)=1$. The ratio of the old and new unlogged
+products is also primitive. Multiplication in the original binary
+field reproduces this ratio from the changed coefficients. The
+unlogged product is still required to determine the sparse-root order.
+
+\paragraph{Products that generate the full group with the sparse root.}
+Let $r$ be the Product root with taps $27,50,77$ and
+$R=r^{2^{80}q^3}=r^{2^{110}}$. Applying subsets of the substitutions
+to the full equation of Section~\ref{sec:1229-product-cubic-frontier}
+produces $20\,030\,505$ distinct signed products of its factors,
+retaining the original fixed multiplier. Among these products,
+$20\,029\,527$ have pairwise coprime order indices. They include $R$,
+so each of the other $20\,029\,526$ generates $\mathbb F_{2^{1229}}^*$
+jointly with $r$. At least $20\,029\,514$ of the products are primitive.
+
+Indeed, move the change of known multiplier to the left of the
+whole-root equation. Every selected row without a calibrated place
+then multiplies $R$ by $g^{-40ht}$. For $t=-1,-2,1024$ there are,
+respectively, $82\,274$, three and $21$ such rows. Their subsets realize
+every $g^{40hj}$ with $-21\,504\le j\le82\,280$, since the intervals
+from the $-1$ rows overlap after either of the other steps. Put $N=103\,785$
+for the interval length and $s=40h$, a unit modulo $G$. The other $192$
+rows yield $193$ offsets $d_i$ by taking successive prefixes in
+increasing parent-mask order, starting at $d_0=0$. Thus the claimed
+products are $R g^{d_i+sj}$, with $R$ itself at $(i,j)=(0,0)$.
+
+Modulo the known $74$-bit prime, the minimum circular gap between the
+$d_i/s$ is $202\,733\,774\,915\,814\,761>N$. Direct field powers and
+a bounded baby-step giant-step comparison find $547$ failures at
+$36\,871$, $431$ at $46\,703$, and none at the other two known primes.
+The two failure lists are disjoint, and neither contains $R$.
+For the remaining cofactor $C$ put
+$F(X)=\prod_{v=1-N}^{N-1}(X+v)$.
+The product of $F((d_i-d_k)/s)$ over all $18\,528$ pairs $i>k$ is a
+unit modulo $C$, as is $(N-1)!$. Consequently no prime divisor of $C$
+can divide the logarithms of two different products. This proves the
+pairwise generation statement. The primitive count follows from
+$\omega(C)\le13$ in Section~\ref{sec:1229-small-factor-floor}.
+
+\begin{sloppypar}
+The receipt is \path{data/degree-1229-product-isogeny-compression.json.gz}.
+The replay \path{scripts/check_1229_product_isogeny_compression.py}
+checks the identities over the full group. The optional original-sector
+replay checks every recorded signed coefficient against the
+$1\,089\,547\,368$ original records.
+\end{sloppypar}
