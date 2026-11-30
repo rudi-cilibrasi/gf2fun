@@ -337,6 +337,11 @@
     },
     "quartic_prime_stream_sha256": "8844572333cd6706ed9d0066e6f9768fed02c107a3f7f10396ed51d46f42963b",
     "packed_prime_moments": "degree-1229-seroussi-cubic-fibre-moments.bin.gz",
-    "prime_offset": 34506
+    "prime_offset": 34506,
+    "cofactor_minor": {
+      "dimension": 8192,
+      "moment_count": 16384,
+      "ordinary_moments_sha256": "b58c4699caff4a8f5740bc4937e9e2f5bdcafb110d724c3c5eada1390a604834"
+    }
   }
 }
