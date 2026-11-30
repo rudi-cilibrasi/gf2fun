@@ -60,4 +60,11 @@ to check all $52\,488$ ordinary values and the $111$ additional norm
 powers in each coordinate field. The
 \texttt{--circle-prefix} option checks all $93\,298$ split-circle
 rows against those exponents modulo $G$.
+\path{scripts/export_1229_native_quintic_circles.cpp} regenerates
+the three input arrays directly from the native rational map. It
+counts $1{,}753{,}132$ finite circles whose six compact points are
+distinct and rational over $k$. The $93{,}298$ rows are their binary
+Frobenius orbits. \path{scripts/check_1229_native_quintic_powers.cpp}
+independently verifies every full signed circle product in $H$ and
+all $52{,}488$ individual projections modulo $36{,}871$.
 \end{sloppypar}
