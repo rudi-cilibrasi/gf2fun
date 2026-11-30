@@ -1,0 +1,117 @@
+\section{Reducing all thirty binary octics to structured degree-forty places}
+\label{sec:1229-octic-torus-reduction}
+
+Let $g$ be the calibrated binary generator for $q=1024$, with
+$g=H_0(g^q)/H_1(g^q)$, and write $L$ for the logarithm to base $g$
+modulo $G=2^{1229}-1$. The $30$ binary irreducibles $P$ of degree
+eight admit simultaneous equations
+\[
+ L(P)+\sum_{D\in\mathcal T}c_{P,D} L(D)=a_P\pmod G
+\]
+with $|\mathcal T|=2346$. Every $D\in\mathcal T$ is binary irreducible
+of degree $40$. The exponents $a_P$ are known and all $30$ are units.
+The coefficient matrix on the octics before elimination has determinant
+$-2^{21}$. Each row of its inverse has at most four nonzero entries.
+The earlier quadratic catalogue contains $\mathtt{1e58bcabecd}$ among these
+places. Substituting its verified full exponent leaves $2345$ degree-forty
+logarithms, with all thirty resulting numerical offsets still units.
+
+\paragraph{Quadratic covers of projective lines.}
+Let $k=\mathbb F_{q^2}$, let $M=(aT+b)/(cT+e)$ be a projectivity
+over $\mathbb F_{16}\subset k$, and put
+\[
+ D=(aT+b)(cT+e),\qquad N=((a+c)T+b+e)^2.
+\]
+Thus $N/D=M+1/M$. Choose $A,B\in\mathbb F_4$, $u\in\mathbb F_{16}$
+with $AB\ne u^{q+1}$. Put
+\[
+ S=(AD+u^q N)D^q+(uD+BN)N^q .
+\]
+The roots of $S$ lie above the projective zeros of a nonsingular Hermitian
+form on $(D,N)$. These $q+1$ points are defined over $k$: their
+$q$-power Frobenius is given by a projectivity whose second iterate
+with conjugated coefficients is the identity. The degree-two
+map $M+1/M$ therefore puts the source roots in $\mathbb F_{q^4}$.
+For a source root $t$ of binary degree $40$, its $q^2$-power is the
+other point of its fibre. In particular
+\[
+                  t^{q^2}=M^{-1}(1/M(t)).
+\]
+Taking binary coefficient conjugates allows the corresponding conjugate
+involutions. This specifies a restricted set of quadratic places over $k$.
+
+Write $D_0,N_0$ for the homogeneous evaluations of $D,N$ at
+$(H_0,H_1)$, and $D_1,N_1$ for the polynomials obtained by applying
+$q$-Frobenius to their coefficients. The compact polynomial is
+\[
+ J=(AD_0+u^q N_0)D_1+(uD_0+BN_0)N_1 .
+\]
+Let $d\mid4$ be the field degree of the coefficients used, and let
+$\mathcal N$ take their polynomial norm to $\mathbb F_2$. Substituting
+$T=g^q$ before taking the norm gives
+\[
+          (\mathcal NJ)(g)^q=H_1(g)^{2dq}(\mathcal NS)(g).
+\]
+For the thirty recorded pencils every compact norm factors into octics
+and factors of degrees dividing $20$. Factoring the source norms leaves
+the octics and the $2346$ degree-forty masks once the original
+$52\,488$ logarithms have been substituted. Integer elimination gives
+the determinant and exponents above.
+
+\paragraph{Two sparse-root applications.}
+The masks below are binary polynomial masks in hexadecimal.
+For the elliptic sparse root of Section~\ref{sec:elliptic-octic-equations},
+$\mathtt{15f}$ times a product of $48$ distinct degree-forty places
+has a known full-order value at $g$. The $48$ lie in one conjugacy
+orbit of involutions defined over $\mathbb F_4$. Another such product
+of $48$ gives a full-order value for the sibling $\mathtt{1cf}$.
+There is a direct link to the other octic $\mathtt{17b}$ from the
+second equation of that section:
+\[
+ \frac{\mathtt{1cf}(g)^q}
+ {\mathtt{17b}(g)\prod_{D\in\mathcal B}D(g)}=g^b,
+ \qquad |\mathcal B|=24,\qquad \gcd(b,G)=1 .
+\]
+Here $M=T/(T+1)$ and $A=B=1,u=0$. The nontrivial deck transformation
+is $T\mapsto T+1$. Thus all $24$ degree-forty places satisfy
+$t^{q^2}=t+1$. Combining the two rows expresses $L(\mathtt{17b})$
+using $72$ distinct degree-forty places and a known unit offset.
+The link also has a two-term form. Write $W=g^2+g$ and
+$\kappa=H_1(g)^2/[W(W+1)]$. Binary polynomial multiplication and the
+Frobenius model give
+\[
+ \mathtt{17b}(g)(W+1)=1+W^5,\qquad
+ \mathtt{1cf}(g)^q=\kappa^q(1+W^{1025}).
+\]
+The three values $W,W+1,\kappa$ have known full-order logarithms
+in the original base.
+In the two earlier elliptic equations the uncalibrated octics
+$\mathtt{1cf}$ and $\mathtt{17b}$ each occur with coefficient $-1$.
+Multiplying the first equation by $q$ and subtracting the second
+eliminates both by the displayed link; $q-1$ is invertible modulo $G$.
+
+In Section~\ref{sec:1229-product-quadratic-sector} the Product
+denominator has just two exceptional octics, $\mathtt{12b}$ and
+$\mathtt{1d7}$, both with exponent $-5$. Subtracting two pencils
+cancels the third octic $\mathtt{1c3}$ and yields
+\[
+ \mathtt{12b}(g)\mathtt{1d7}(g)
+ \frac{\prod_{D\in\mathcal U}D(g)}{\prod_{D\in\mathcal V}D(g)}
+    =g^s,\qquad
+ |\mathcal U|=108,\quad |\mathcal V|=48,\quad
+ \mathcal U\cap\mathcal V=\varnothing,\quad \gcd(s,G)=1 .
+\]
+Ten of the $156$ masks already occur with weight $-1$. The replacement
+leaves exactly $1\,068\,169\,370$ uncalibrated places, all of binary
+degree $40$, and the updated numerical multiplier is again primitive.
+The earlier ledger has $146$ fewer degree-forty terms and retains both
+octics. The individual sparse-root logarithms remain open.
+
+\begin{sloppypar}
+\path{data/degree-1229-octic-torus-reduction.json} records the matrices,
+the signed Product incidences and the numerical checksums.
+\path{scripts/check_1229_octic_torus_reduction.py} factors every source
+and compact norm, verifies the identities at $g$, and performs the octic
+elimination. Optional native replay verifies the terminal powers or
+reconstructs the Product denominator incidences.
+\end{sloppypar}
