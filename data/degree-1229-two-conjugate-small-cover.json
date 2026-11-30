@@ -1,0 +1,37 @@
+{
+  "nonzero_joint_classes": 256511,
+  "simultaneous_sign_cells": 570,
+  "removed_linear_row": 1142,
+  "families": {
+    "linear": {
+      "admitted_norms": 524778,
+      "choices": 644427384,
+      "excluded_choices": 385522198,
+      "surviving_choices": 258905186,
+      "excluded_per_norm_range": [
+        618,
+        832
+      ],
+      "survivors_per_shift_range": [
+        209820,
+        212029
+      ],
+      "excluded_by_shift_le32_sha256": "8f8ea8c5612336a09084c5a81bd8f7d1ef48707a2a381b559c2dd2e6b62ab083"
+    },
+    "cubic": {
+      "admitted_norms": 349849,
+      "choices": 429614572,
+      "excluded_choices": 257028400,
+      "surviving_choices": 172586172,
+      "excluded_per_norm_range": [
+        628,
+        832
+      ],
+      "survivors_per_shift_range": [
+        139481,
+        141492
+      ],
+      "excluded_by_shift_le32_sha256": "a56eb1928084236e1fda4a17f222770bba5c9b36e786c7e1cf558b96f9f623dd"
+    }
+  }
+}
