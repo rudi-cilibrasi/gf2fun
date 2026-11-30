@@ -1,0 +1,222 @@
+\section{Five-term pullbacks from rational functions on three binary points}
+\label{sec:three-point-sparse-pullbacks}
+
+Let $h=X^b(1+X)^a=A/D$, where $a,b$ are signed integers, $A,D$
+are coprime monic polynomials, and $h$ is nonconstant. For a monic
+irreducible binary polynomial $M$ of degree $k>1$ put
+\[
+ F_{M,h}=D^kM(A/D),\qquad (v_0,v_1,v_\infty)=(b,a,-a-b),
+ \qquad d=\max(|a|,|b|,|a+b|).
+\]
+The valuations are at $0,1,\infty$. The polynomial has degree $kd$:
+at infinity the leading coefficient is either an end coefficient of
+$M$, or $M(1)=1$. Its constant term and its value at one are also one.
+The binary projectivities permute the three valuations. Reciprocating
+$h$ and replacing $M$ by its reciprocal gives the same polynomial.
+
+\paragraph{A simultaneous primitivity test.}
+Suppose $F_{M,h}$ is irreducible, with root $x$ and $z=h(x)$.
+Write $q=2^k$, $G=q^d-1$, and let $U$ be the largest divisor of $G$
+coprime to $q-1$. Suppose $\gcd(a,U)=1$. Set
+$T=\gcd(U,\operatorname{ord}(x))$ and
+\[
+ c(v)=\begin{cases}z&v>0,\\1&v<0,\\1+z&v=0.\end{cases}
+\]
+For each of the three coordinates the following table gives both
+its complete order on the $U$-component and its relative norm to
+$\mathbb F_q$:
+\[
+\begin{array}{c|cc}
+ &\gcd(U,\operatorname{ord})&N_{\mathbb F_{q^d}/\mathbb F_q}\\ \hline
+ x&T&c(v_0)/c(v_\infty)\\
+ 1+x&T/\gcd(T,b)&c(v_1)/c(v_\infty)\\
+ x/(1+x)&T/\gcd(T,a+b)&c(v_0)/c(v_1)
+\end{array}
+\]
+A coordinate or its inverse is primitive exactly when the middle
+entry is $U$ and the last entry generates $\mathbb F_q^\times$.
+Thus a single order component suffices for all six tests. For
+example if $a,b>0$, $\gcd(ab,U)=1$ and $M$ is primitive, then
+$x$ and $1+x$ are primitive simultaneously.
+
+Indeed $z$ has degree $k$ and $A+zD$ is the relative minimal
+polynomial up to its leading coefficient. Its constant coefficient,
+value at one and leading coefficient are $c(v_0),c(v_1),c(v_\infty)$.
+Taking products of conjugates proves the last column. For every
+$p\mid q-1$ the norm of an element has the full $p$-part of $q-1$
+if and only if that element has the full $p$-part of $G$.
+On the $U$-component the identity $x^b(1+x)^a=z$ expresses
+$1+x$ as the $-b/a$ power of $x$, giving the middle column.
+When the three valuations are nonzero, two have the same sign,
+so one pair of reciprocal projective coordinates has norm one.
+Every primitive coordinate then requires $z$ primitive. If one
+valuation is zero and $d>1$, one of the projective coordinates $y$
+has $y^{\pm d}=z$ and order at most $d(q-1)<G$. Thus in either
+case at most four of the six can be primitive for $d>1$.
+The degree-ten example below attains four with five terms each.
+
+\paragraph{The quadratic seed in every degree.}
+Take $M=Y^2+Y+1$ and at least one of $a,b$ odd, as otherwise the
+pullback is a square. By simultaneous sign reversal take $a\ge0$.
+Then
+\[
+ \operatorname{wt}(F_{M,h})\le5
+ \quad\Longleftrightarrow\quad
+ a=0\quad\text{or}\quad a\text{ is a power of two}\quad\text{or}\quad
+ (a=3\text{ and }-4\le b\le1).
+\]
+In particular, above degree
+eight, a projective chart is sparse exactly when its valuation at one
+vanishes or has power-of-two absolute value.
+
+For $a=0$ this is the trinomial $1+X^{|b|}+X^{2|b|}$. For $a>0$ put
+$L=(1+X)^a$. For $b\ge0$ the pullback is $1+X^bL+X^{2b}L^2$.
+For $b=-t<0$ it is $L^2+X^tL+X^{2t}$. A dyadic $a$ suffices in
+both cases. If $a$ is even, $b$ is odd, hence the mixed term alone
+contributes $2^{\operatorname{popcount}(a)}$ odd exponents. Both
+endpoints are even, so sparsity forces $a$ dyadic. For odd $a$
+the mixed term has $2^{\operatorname{popcount}(a)-1}$ odd exponents.
+Together with the endpoints this leaves only $a=1$ or $a=1+s$
+with $s=2^j\ge2$.
+
+Suppose first that $b>0$ and $a=1+s$. Without cancellations there
+are nine terms. The two even exponents of $X^bL$ must both occur
+in $X^{2b}L^2$ to leave at most five. The smaller is $b+(b\bmod2)$,
+which is at most $2b$ with equality only at $b=1$. The second overlap
+then requires $s=2$. For $b=0$ the two copies of the constant term
+in $L+L^2$ cancel and a further overlap again requires $s=2$.
+For $b=-t<0$ the even support is the symmetric difference of
+$\{0,2,2s,2s+2\}$ and the three entries $2t,e,e+s$ counted modulo
+two, where $e=t+(t\bmod2)$. If $2t$ is in the first set or equals
+another entry, then $t\in\{1,s,s+1\}$. Direct substitution forces
+$s=2$. Otherwise both $e,e+s$ must lie in the first set. Two of its
+positive elements differ by $s$ only for $s=2$. Taking $s=2$ gives
+precisely the four negative values of $b$ displayed above.
+
+For an irreducible quadratic-seed pullback of degree greater than
+ten, at most one reciprocal pair of projective coordinates has
+minimal polynomial of weight at most five. If a valuation vanishes,
+the other two have equal absolute value, which is odd by separability,
+and only the zero valuation qualifies in this range. Otherwise two
+eligible valuations would have absolute values $1,2^j$ by separability.
+In the chart putting them at zero and one, a root $y$ satisfies
+$y^{2^j}=1+c y^{\pm1}$ with $c\in\mathbb F_4\setminus\mathbb F_2$.
+For even $j>0$ the projectivity belongs to $\mathrm{PGL}_2(4)$,
+whose elements have orders at most five (the semisimple orders divide
+three or five and the unipotent order is two). For odd $j$ its second
+semilinear iterate is a translation for the affine sign and has
+matrix $\left(\begin{smallmatrix}1+c^2&c\\1&c\end{smallmatrix}\right)$
+for the inverse sign. The latter has trace zero and its projective
+square is the identity. Thus $2d\le5j$ for $j>0$, whereas
+$2d\ge2^{j+1}$. This excludes $j\ge3$, and $j\le2$ gives $2d\le10$.
+At the endpoint $(1,4,-5)$ the four distinct primitive pentanomial
+masks, low coefficient first, are
+$\mathtt{427},\mathtt{465},\mathtt{531},\mathtt{721}$. The other
+two projective images have weight seven and index three.
+
+\paragraph{An end-gap test for arbitrary outer degree.}
+If $a\ne0$, take $s$ to be the lowest positive exponent in $M$ when
+$a>0$, or the gap below its leading exponent when $a<0$. Weight at
+most five forces
+\[
+                        \operatorname{popcount}(|a|s)\le2 .
+\]
+Indeed remove the summand of $F_{M,h}$ with valuation zero at $X=1$.
+That summand is a monomial, since at most one of $A,D$ involves
+$1+X$. The remaining polynomial has weight at most six, and has
+order exactly $|a|s$ at $1$ by the strictly increasing valuations
+of its terms in the outer expansion. For any nonzero binary polynomial
+of multiplicity $m$ at one its weight is at least
+$2^{\operatorname{popcount}(m)}$. To see this, split its coefficients at
+the largest binary power $l$ not exceeding its degree, writing
+$P=P_0+X^lP_1$. If $m<l$, $P_0+P_1$ still has multiplicity $m$
+and weight at most that of $P$. If $m\ge l$, reduction modulo
+$(1+X)^l$ gives $P_0=P_1$, doubling the weight at multiplicity
+$m-l$. Induction proves the claim. For example, a gap $s$ divisible
+by seven excludes every pullback in this chart, since no sum of
+one or two distinct powers of two is divisible by seven.
+
+If $s$ is dyadic, $k\notin\{2,4\}$, and the pullback is primitive
+of weight at most five, then $d\le2k^2$. For dyadic $|a|$ the stronger
+bound is $d\le k$. Indeed $A+zD$ has a monomial and a shifted copy
+of $(1+X)^{|a|}$, giving at most three terms for one occupied bit
+and at most five for two. In the latter case four of its exponents
+are the translates of $0,u,v,u+v$, where $u,v$ are distinct binary
+powers. All four remain in the relative support even if the extra
+monomial meets one of them, since $z\ne1$.
+Sections~\ref{sec:sparse-factor-norm-classification}
+and~\ref{sec:dyadic-sparse-factor-norms} show that for $t\le5$
+relative terms the relations between equal $k$-fold sums have rank
+$t-2$, and their maximal minors bound $d$. Include the nonzero
+parallelogram relation in the independent rows. It is a sum of two
+directed differences of unit vectors, while every other row is a
+sum of $k$. By multilinearity and the unit minor bound for directed
+incidence vectors, $d\le2k^{t-3}\le2k^2$. With only three terms,
+the original bound gives $d\le k$. More generally this replacement
+in the minor argument applies to any such relative factor containing
+four exponents with equal opposite pair sums.
+
+\paragraph{All irreducible outer seeds through degree nine.}
+There are $125$ monic irreducibles of degrees $2$ through $9$.
+The following census allows arbitrary signed tap sizes. By reciprocating
+the outer seed take $b>0$, and include all $a\ne0$ with at least one of
+$a,b$ odd. The case $b=0$ gives reciprocals of charts with $a+b=0$,
+and $a=0$ gives a dilation, which cannot be primitive when $d>1$.
+Remove the following four infinite families, all with $|a|$ dyadic:
+both signs of $a$ for $M=Y^2+Y+1$, positive $a$ for
+$M=Y^4+Y+1$, and negative $a$ for $M=Y^4+Y^3+1$.
+They all have at most five terms by direct expansion.
+For the remaining charts with $d>1$ the table counts parameter rows
+$(M,a,b)$ with at most five terms and classifies the resulting polynomial.
+\[
+\begin{array}{c|rrrrrrrr}
+ k&2&3&4&5&6&7&8&9\\ \hline
+ \text{sparse rows}&5&14&13&11&7&4&6&13\\
+ \text{irreducible}&1&9&6&2&5&3&2&3\\
+ \text{primitive}&1&4&5&0&2&0&0&0\\
+ \max(kd)&8&21&20&15&18&28&32&81
+\end{array}
+\]
+In particular, for these $125$ outer seeds, every primitive five-term
+pullback of relative degree above one and absolute degree above $20$
+comes from the four dyadic families, up to the stated reciprocals.
+When all three valuations are nonzero the sharp threshold is $12$.
+For the degree-$20$ exception take $M=Y^4+Y^3+1$,
+$a=-5$, $b=5$, giving the primitive mask $\mathtt{188011}$.
+The two primitive rows at $k=6$ have masks
+$\mathtt{1099},\mathtt{1321}$ of degree twelve. At $k=9$ the
+two irreducibles of degree $81$ both have index seven.
+
+Here is a finite algorithm for any fixed $M$ and weight cutoff.
+Put $A_0=|a|$, $B_0=b$, and $I=\operatorname{supp}(M)$.
+The polynomial is a sum of
+$X^{u_iB_0}(1+X)^{v_iA_0}$ with $u_i=i$ and
+$v_i=i$ or $k-i$ according to the sign of $a$. Attach a binary
+polynomial $H_i$ to each summand, initially one. For an exponent digit
+pair $e,f\in\{0,1\}$ and parity $j$ replace
+\[
+ H_i\longmapsto \Lambda_j\!\left(H_i X^{u_i f}(1+X)^{v_i e}\right),
+ \qquad \Lambda_j\!\left(\sum_n h_nX^n\right)=\sum_m h_{2m+j}X^m .
+\]
+Degrees remain at most $u_i+v_i$, so there are finitely many
+reachable coefficient tuples. For each tuple store its weight
+capped at six. At $A_0=B_0=0$ this is the capped weight of $\sum_i H_i$.
+Appending $e,f$ to the binary integers already read updates every
+entry to the capped sum of its two child entries: the even and odd
+coefficient subsequences partition the support. The vector of capped
+weights thus has finitely many states as well.
+
+Track positivity, whether $A_0$ has at least two set bits, and require
+a nonzero last digit pair for separability. Exclude leading zero
+pairs. After the four stated families are removed, the replay checks
+that the paths leading to acceptance contain no cycle, and therefore
+enumerates every accepted exponent pair. Direct polynomial arithmetic
+checks every output, tests irreducibility and tests every
+prime divisor of $2^{kd}-1$ for the irreducible outputs.
+\begin{sloppypar}
+\path{scripts/check_three_point_sparse_pullbacks.py} reconstructs
+\path{data/three-point-sparse-pullbacks.json}, including the small
+projective orbits. Its \texttt{--outer} option takes a single binary
+mask. For an outer seed outside the table, an accepting cycle detects an
+additional infinite family.
+\end{sloppypar}
