@@ -46,11 +46,40 @@ $g^e$ has index dividing this product, including the seven-term
 case obtained by subtracting a trinomial exponent from a product
 of two binomial exponents.
 
+In fact the full $3498587$-class union
+$Q_{22}\cup E_3\cup E_3^{-1}$ has that same size at every prime
+of $L=G/(36871\cdot46703)$. For $z=h(e)$ use $z+z^{-1}$
+as an inversion-invariant tag. Over a field, equal tags imply
+equal or inverse values of $z$. The two sets of trace tags, for
+$E_3$ and $Q_{22}$, have sizes $1000824$ and $750925$; their
+intersection has size $2455$. Every match lifts by an explicit signed
+rotation of the corresponding integer products modulo $G$.
+Adjoin the extra tag $-2$ to the first set; the tag $2$ is already
+present. The derivative product on this augmented set and its
+resultant against the remaining $748470$ quotient tags are both
+units modulo $C$.  These tests exclude new reciprocal coincidences
+and new elements of order two in the quotient. The earlier product
+test already handles pairs within $Q_{22}$. Direct trace comparisons
+give the same sets at $p_3,p_4$. Thus only $[1]$ is fixed by inversion,
+and the $1749294$ classes up to inversion give $3498587$ signed
+rotation classes, or $8599526846$ individual residues at every
+prime divisor of $L$.
+
+For example, let $r$ be any pentanomial root passing the two small
+prime-index tests. Choose any lift of each of these $8599526846$
+residues $e$ from $\mathbb Z/L\mathbb Z$ to the integers.
+The values $r g^{36871\cdot46703 e}$ still pass both small-prime
+tests. Each of the at most $15$ primes dividing $L$ excludes at
+most one $e$. Hence at least $8599526831$ of these values are primitive.
+For an arbitrary nonzero $r$, choose $a$ among $0,1,2$ so that
+$r g^a$ passes both small primes; each rules out at most one choice.
+The same count then applies to $r g^{a+36871\cdot46703 e}$.
+
 \begin{sloppypar}
 The finite residues are in
 \nolinkurl{data/degree-1229-primewise-binomials.json}.
 Run \nolinkurl{scripts/check_1229_primewise_binomials.py} with
-\texttt{--replay --cross --known-primes} to rebuild the derivative
-product, cross-resultant and both prime comparisons. A smaller control
+\texttt{--replay --cross --reciprocal --known-primes} to rebuild the derivative
+products, cross-resultants and both prime comparisons. A smaller control
 using $C\cdot36871$ returns precisely the planted divisor $36871$.
 \end{sloppypar}
