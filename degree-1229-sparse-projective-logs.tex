@@ -60,6 +60,19 @@ copies of zero. Sum the binomial pair counts in each single
 projection and in the simultaneous signed orbit of the two digits,
 then apply inclusion--exclusion.
 
+\paragraph{A two-norm test on the original roots.}
+Let $W$ consist of the $524800$ linear norm entries of $(6,246)$ and the
+identity. No quotient $u/v$ with $u,v\in W$ has the same cofactor
+projection as any member of $S$. For $u=v$ the projection of $u/v$ is
+the identity, already excluded. For different inputs, testing one order
+suffices since $S$ is closed under inversion. The native scan
+\path{scripts/check_1229_quaternary_mobius_norms.cpp} indexed all
+$785535014$ projected roots and compared all $137707782400$ unordered
+input pairs. Of $385$ candidates surviving its short fingerprint,
+none passed the exact field comparison. The same procedure checked
+$100$ planted quotients. The interleaved input format and separate
+product and quotient replay commands are in \path{HANDOFF.md}.
+
 \paragraph{A sharp quotient set through each original sparse root.}
 Every $z\in S$ lies in a set of $36871$ members of $S$ whose pairwise
 quotients pass all four tests. This size is best possible since the
