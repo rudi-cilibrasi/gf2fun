@@ -245,8 +245,9 @@ def orders(work, backend, singles, pairs, table, receipt):
     require(exceptions==receipt['exceptional_row_indices'], 'exceptional indexed rows')
 
 
-def lookup(mask, receipt, backend):
-    ring, sc = base_field()
+def lookup_result(mask, receipt, backend=None, *, field=None):
+    """Return the compact product record containing this irreducible, or None."""
+    ring, sc = base_field() if field is None else field
     require(mask>0 and mask.bit_length() in (31,41,51,61), 'expected a packed monic degree 3 to 6')
     p = unpack(mask, ring, sc)
     require(p.is_irreducible(), 'the requested mask must be irreducible')
@@ -263,8 +264,7 @@ def lookup(mask, receipt, backend):
         if (b==Q or c!=sc[b]**2) and rem==c*rv:
             locations.append((b,bits(c)))
     if not locations:
-        print(f'{mask:#x} occurs in no nonsingular real circle of this pencil.')
-        return
+        return None
     (b,c), = locations
     j = (a+sc[b]*h if b<Q else h)+sc[c]*v
     factors = [packed(f) for f,e in j.factor()[1] for _ in range(e)]
@@ -291,9 +291,17 @@ def lookup(mask, receipt, backend):
             anchor_flag, flag = paths[2].read_bytes()
             require(anchor_flag==0 and index==prod(p for i,p in enumerate(PRIMES) if flag>>i&1),
                     'original-field order differs from the catalogue')
-    print(json.dumps({'circle':[int(b<Q), b if b<Q else 1, c], 'row':row,
-                      'target_factors':[hex(m) for m in high], 'cofactor_log':str(log),
-                      'group_index':index}, indent=2))
+    return {'circle':[int(b<Q), b if b<Q else 1, c], 'row':row,
+            'target_factors':[hex(m) for m in high], 'cofactor_log':str(log),
+            'group_index':index}
+
+
+def lookup(mask, receipt, backend):
+    record = lookup_result(mask, receipt, backend)
+    if record is None:
+        print(f'{mask:#x} occurs in no nonsingular real circle of this pencil.')
+    else:
+        print(json.dumps(record, indent=2))
 
 
 def sparse_search(work, projector, scanner, sparse, receipt):
