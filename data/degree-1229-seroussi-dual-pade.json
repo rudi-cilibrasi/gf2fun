@@ -1,0 +1,20 @@
+{
+  "dimension": 262144,
+  "paired_moments": 393216,
+  "bytes_per_scalar": 120,
+  "coefficient_ring": "Z/C, where C is the 943-bit degree-1229 cofactor",
+  "shift": [
+    0,
+    -1,
+    -1
+  ],
+  "shifted_row_degrees": [
+    131072,
+    131071,
+    131071
+  ],
+  "moment_prefix_sha256": "bb09b8e8e2577d2ecfbf5e2e8bfd88d501d6a895047f177761e3c0b134577aaa",
+  "certificate_sha256": "8bf2ee72f739fbb18cea676c620392ff91d96c8506c0c193aae0822406022911",
+  "forward_sha256": "9ab68a5e37465fc5d5f3dc55c3c992abeb3ef68f7402ab040e567e0cf7cbdde2",
+  "inverse_sha256": "26f8b6cb706f58c50aeda5b68b56db29923022b6c3428e85baf757844e97797b"
+}

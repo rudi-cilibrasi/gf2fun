@@ -1,0 +1,65 @@
+\section{Certifying the cofactor recurrence from two shorter projections}
+\label{sec:1229-dual-pade-certificate}
+
+For the repaired Seroussi cubic system the first $393\,216$ pairs of
+scalar Krylov moments certify the full $262\,144$-dimensional
+characteristic polynomial over $\mathbb Z/C$, including its unit
+constant. A single scalar stream would ordinarily use $524\,288$
+matrix products. Both projections here use the same sequence of matrix
+vectors.
+
+\paragraph{Certificate over a residue ring.}
+Write $N=2m$, $L=3m$, and let $S_1,S_2$ be the two chronological
+moment polynomials truncated modulo $X^L$. A certificate consists of
+three polynomial rows $u,v,h$. For $w=u,v$ require
+\[
+ \deg w_0<m,\qquad \deg w_1,\deg w_2\le m,\qquad
+ w_0+w_1S_1+w_2S_2\equiv0\pmod {X^L}.
+\]
+Put $(D,A,B)=u\times v$. Require $\deg D=N$, both endpoint
+coefficients of $D$ units, and $h\cdot(D,A,B)=cX^L$ with $c$ a unit.
+Then $D/D(0)$ is the reciprocal characteristic polynomial of the
+$N$ by $N$ matrix giving these moments.
+
+Indeed $A\equiv DS_1$ and $B\equiv DS_2\pmod{X^L}$ by the two
+syzygies. Let $d(0)=1$, $\deg d\le N$, with $dS_1,dS_2$ congruent
+to $a,b$ of degrees below $N$. Both $u\cdot(d,a,b)$ and
+$v\cdot(d,a,b)$ vanish modulo $X^L$ and have degrees below $L$,
+so they vanish identically. The determinant of the three-row matrix
+with rows $u,v,h$ is $cX^L$. It is invertible over
+$(\mathbb Z/C)[X,X^{-1}]$, proving
+$(d,a,b)=\lambda(D,A,B)$ there. The unit constant and leading
+coefficient of $D$ exclude both negative and positive powers of $X$
+in $\lambda$. Thus $d=D/D(0)$ is unique. For a matrix $H$, the
+choice $d=\det(I-XH)$ always works by the adjugate formula applied
+to both resolvent projections. Its coefficient of $X^N$ is a unit
+by the certificate, proving invertibility over the whole residue ring.
+
+\paragraph{Construction and replay.}
+The checker constructs a shifted approximant basis of the column
+$(1,S_1,S_2)^{\mathsf T}$ modulo $X^L$, with row shift $(0,-1,-1)$.
+At order one it eliminates the scalar discrepancy using a nonzero
+unit pivot of least shifted degree, breaking ties by row index, and
+multiplies the pivot row by $X$. To combine two consecutive orders, it
+applies the first basis to the column, shifts out the already vanishing
+coefficients, and computes a basis for the residual with the updated
+row degrees. This uses ordinary polynomial arithmetic, as in the fast
+simultaneous Pad\'e algorithms of
+\href{https://cs.uwaterloo.ca/~astorjoh/issac16.pdf}{Rosenkilde and
+Storjohann}. The three resulting shifted degrees were
+$131\,072,131\,071,131\,071$. The last two rows supply $u,v$.
+The multiplication and degree checks above independently certify the
+answer for these specific projections.
+
+\begin{sloppypar}
+The \texttt{--repaired --cuda --limit 393216} mode of
+\path{scripts/check_1229_seroussi_cubic_fibre_cofactor.py} gives the
+paired stream. Pass that stream and a new certificate path to
+\path{scripts/check_1229_dual_pade.py} with \texttt{--build}; omitting
+\texttt{--build} checks the stored certificate. The
+\texttt{--forward} and \texttt{--inverse} options export the monic
+forward recurrence and its $N$ inverse-action weights, respectively.
+\path{data/degree-1229-seroussi-dual-pade.json} records their SHA-256
+digests together with those of the paired prefix and certificate.
+The \texttt{--published} option checks all four digests.
+\end{sloppypar}
