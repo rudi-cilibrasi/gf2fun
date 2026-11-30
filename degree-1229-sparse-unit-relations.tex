@@ -1,0 +1,51 @@
+\section{Short relations between a pentanomial root and its translate}
+\label{sec:1229-sparse-unit-relations}
+Let $r$ be a root of any irreducible binary pentanomial of degree $1229$
+and put $H=131072$. Then
+\[
+ r^a(1+r)^b=1,\qquad \max(|a|,|b|,|a+b|)\le H
+ \quad\Longrightarrow\quad (a,b)=(0,0).
+\]
+Consequently the $8{,}590{,}131{,}201$ elements
+$r^i(1+r)^j$ with $i,j\ge0$ and $i+j\le H$ are distinct, since
+differences of their exponents lie in this hexagon. Also no solution
+of $t^u+t^v=1$, $0<u,v\le H$, can have $r=t^u$ or $r=t^v$.
+For example, $r=t^u$ would give $r^v=(1+r)^u$. These conclusions
+hold for all six binary projective images of each root. Translation
+by one interchanges the exponents in the test, and inversion induces
+$(a,b)\mapsto(-a-b,b)$, which preserves the same hexagon.
+
+For the proof, let $p=36871$, $q=46703$, and use the four archived
+digits in Section~\ref{sec:1229-sparse-projective-logs}. For each root
+they give the two necessary congruences for $(a,b)$ modulo $p$ and
+$q$. Neither linear form is zero. Their simultaneous kernel is an
+explicit lattice of determinant $pq$. First take a basis for the
+kernel of the first form, then apply the second form to this basis
+and take its kernel modulo $q$. Integral Gauss reduction preserves
+the resulting lattice. The case $a=0$ follows since every $1+r$
+passes the larger prime-index tests and consequently has order
+greater than $H$. Reversing the signs permits $a>0$ for every
+remaining case.
+
+For a positive-determinant basis $(x,y),(u,v)$ write the unknown
+vector as $i(x,y)+j(u,v)$. Taking its determinant with each basis
+element gives
+\[
+ |i|\le H(|u|+|v|)/(pq),\qquad |j|\le H(|x|+|y|)/(pq).
+\]
+For each integer $j$ in range the three hexagon constraints give
+one interval of integers $i$. A factor of $\gcd(a,b)$ coprime to
+$G=2^{1229}-1$ can be divided out of a relation. The only prime
+divisors of $G$ up to $H$ are $p,q$, and $p^2,pq,q^2>H$. Hence it
+suffices to retain $\gcd(a,b)\in\{1,p,q\}$. Across the $319583$
+reciprocal pairs, exactly $2{,}910{,}374$ lattice points remain.
+Reduction in each original pentanomial field rejects every one.
+
+\begin{sloppypar}
+The Python driver \path{scripts/check_1229_sparse_unit_relations.py}
+enumerates the lattices and checks them against exhaustive small
+boxes, including two controls whose nonunit common divisors are
+essential. The adjacent C++ backend checks the candidates by
+binary polynomial arithmetic and recovers planted relations with
+both signs of the second exponent.
+\end{sloppypar}
