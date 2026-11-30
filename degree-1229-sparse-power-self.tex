@@ -1,0 +1,96 @@
+\section{Rational-power relations throughout the sparse cofactor projections}
+\label{sec:1229-sparse-power-self}
+Put $n=1229$, $G=2^n-1=KC$, and write $[x]=\{x^{\pm2^j}:0\le j<n\}$.
+For two roots $r,s$ of irreducible degree-$1229$ pentanomials and odd
+$1\le a,b\le2047$, the cofactor equality
+\[
+                            [(r^K)^a]=[(s^K)^b]
+\]
+holds only for the identical input orbit and exponent, or for the
+seventh-power pair of Section~\ref{sec:1229-linked-sparse-generation}.
+In the latter case the exponent ratio is $7$ or $1/7$. All of these
+projected equalities already hold as signed orbit equalities before
+projection. Thus the sparse odd powers in this range give exactly
+$327{,}252{,}846$ signed orbits, or $804{,}387{,}495{,}468$ distinct
+field elements, also distinct after cofactor projection.
+
+\paragraph{Comparing two arbitrary powers.}
+For each of the $319{,}583$ sparse representatives use the verified binary
+minimal polynomial $f$ of $r^K$ from
+Section~\ref{sec:1229-norm-power-transfers}. Set $D=f f^*$, with $f^*$
+the reciprocal. The coefficient of $T^j$ in $TD'/D$ is the trace of
+$(r^K)^j+(r^K)^{-j}$. Its values at $a,3a,\ldots,127a$ give a
+$64$-bit key insensitive to inversion and conjugation.
+Sort all $327{,}252{,}992$ input keys and compare every colliding
+unordered pair by exact minimal polynomials in its two source fields,
+allowing reciprocity. Both the number of key collisions and the number
+of exact matches are $146$. They pair row $176563$ at exponent $b$
+with row $198840$ at exponent $7b$ for odd $1\le b\le291$.
+The latter is the $(166,249,332)$ source; the former represents the
+reciprocal of the $(332,726,1089)$ target. Direct arithmetic checks
+$u^7=v^{2^{284}}$ for those oriented roots. Each signed projected orbit
+has size $2458$: the cofactor projection is nonidentity and these small
+exponents are units. This compares arbitrary rational powers after
+projection, extending the single-power full-field test in
+Section~\ref{sec:1229-power-transfers}.
+
+\paragraph{Preserving the cofactor order of every sparse root.}
+For fixed $r$ consider the larger set
+\[
+       S(r)=\bigcup_{1\le a<36871,\ a\ {\rm odd}}[r^a].
+\]
+It has $45{,}313{,}230$ distinct elements. For different $x,y\in S(r)$
+the quotient $x/y$ has exactly the cofactor order of $r$, and its
+index inside $\langle r\rangle$ divides $pq$, where $p=36871,q=46703$.
+
+Indeed set $M=G/(pq)$ and $h_a=a^{2458}\bmod M$. For
+$F(T)=\prod_a(T-h_a)$ over all $18{,}435$ odd indices, a product tree
+and multipoint evaluation give
+\[
+                    \gcd\left(M,\prod_a F'(h_a)\right)=1 .
+\]
+For every prime $l\mid M$, the signed powers of two are all the $2458$th
+roots of unity modulo $l$, since $2$ has order $1229$ there. The
+$18{,}435$ signed exponent orbits are therefore disjoint modulo each
+$l$; the signed exponents within one orbit are distinct as well.
+Every difference of two signed exponents $A,B$ is a unit modulo $M$.
+The nonidentity cofactor projection of $r$ proves $r^A\ne r^B$.
+The relative index of $r^{A-B}$ equals
+$\gcd(\operatorname{ord}(r),A-B)$, proving the assertion including prime
+powers. All members of $S(r)$ have the full order of $r$ since $a<p$.
+
+When $r$ passes both small primes, the counts of unordered pairs with
+relative indices $1,p,q,pq$ are respectively
+\[
+ 1{,}026{,}594{,}595{,}513{,}921,\quad
+ 27{,}821{,}723{,}468,\quad 21{,}966{,}022{,}694,\quad 599{,}752.
+\]
+If $r$ misses a small prime, remove that prime from each index.
+To get the counts, group the odd $a$ by signed Frobenius cosets at
+$p$, at $q$, and under the simultaneous signed Frobenius at $pq$.
+A class with $m$ representatives accounts for $2458\binom{m}{2}$
+collisions. Inclusion--exclusion gives the four entries.
+The largest subset of $S(r)$ whose pairwise quotients all generate
+$\langle r\rangle$ has size $p-1$ if $p$ divides the order of $r$:
+the nonzero $p$-digits give the upper bound, and exponents
+$1,\ldots,p-1$ attain it since their differences have magnitude below
+the smallest prime factor of $G$. If $r$ misses $p$, it passes $q$,
+and the maximum is $q-1$. Every nonzero $q$-digit occurs, so choosing
+one per digit suffices by the unit-difference test modulo $M$.
+
+For every primitive $W$, at least $45{,}310{,}987$ distinct members of
+$W S(r)$ are primitive. For a prime $l\mid M$, at most one signed
+exponent can cause failure: when the $r$-digit there is nonzero this
+specifies one residue, and otherwise $W$ already passes. There are
+at most $15$ such primes by Section~\ref{sec:1229-small-factor-floor}.
+A nonzero residue occurs exactly $1229$ times among the exponents
+modulo $p$, and at most $999$ times modulo $q$, giving the bound.
+It holds for the unmodified sparse $r$ of any cofactor order.
+
+\begin{sloppypar}
+\path{scripts/check_1229_sparse_power_self.py} repeats the discriminant,
+counts and original-field seventh-power identity. With the native
+scanner \path{scripts/check_1229_sparse_power_self.cpp} it also
+regenerates the sorted comparison and checks the entire pre-sort key
+stream against \path{data/degree-1229-sparse-power-self.json}.
+\end{sloppypar}
