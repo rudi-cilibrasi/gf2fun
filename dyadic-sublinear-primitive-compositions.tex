@@ -1,0 +1,196 @@
+\clearpage
+\section{Sublinear primitive weight in every sufficiently large power-of-two degree}
+\label{sec:dyadic-sublinear-primitive-compositions}
+
+Let $W(n)$ be the least weight of a primitive binary polynomial of degree
+$n$.
+\begin{theorem}\label{thm:dyadic-sublinear-primitive-compositions}
+For each fixed odd $m\ge1$, all sufficiently large $n=m2^a$ satisfy
+\[
+                         W(n)\le n^{209/250}.
+\]
+In fact there is a root $z$ whose six images under
+$\mathrm{PGL}_2(\mathbb F_2)$ have distinct primitive binary minimal
+polynomials. The four belonging to $z,z+1$ and their inverses all have
+weight at most $n^{209/250}$.
+\end{theorem}
+The inner degrees below are powers of two,
+so these conclusions include the degrees having no growing odd divisor.
+
+\paragraph{A symmetric splitting curve in even degree.}
+Put $d=2^u\ge8$ and $h(X)=X^d+X^3+X^2$. The only finite ramified point
+of $h$ is zero, of local degree two since $h'=X^2$. The $d-2$ simple
+roots over zero lift over the geometric completion, leaving one separable
+quadratic factor. Thus inertia acts by a transposition. On the ordered
+off-diagonal fibre product put $S=X+Y$ and $V=X/S$. Then $h(X)=h(Y)$
+is equivalent to
+\[
+                        V^2+V=S^{d-3}+1+S^{-1}.
+\]
+These coordinates recover $X,Y$. The simple pole at zero gives geometric
+irreducibility of this Artin--Schreier curve. Consequently the geometric
+permutation group is doubly transitive, contains all transpositions and
+is $S_d$. The arithmetic group is the same, so the splitting cover is regular.
+
+Its sign is $\eta(t)=(-1)^{\operatorname{Tr}(1/t)}$. Indeed, for the
+integral lift $f=X^d+X^3+X^2+T$, the even and odd parts give
+$\operatorname{disc}_+(f)=\operatorname{Res}(Y^{d/2}+Y+T,Y)^2=T^2$.
+Since $8\mid d$, its ordinary discriminant modulo eight is
+\[
+   \operatorname{Res}(f,3X^2+2X)
+          =T\,3^d f(-2/3)\equiv T^2+4T\pmod8.
+\]
+The Berlekamp discriminant $(\operatorname{disc}_+-\operatorname{disc})
+/(4\operatorname{disc}_+)$ therefore reduces to $1/T$.
+In particular the sign character has Swan conductor one at zero and is
+unramified at infinity.
+See \href{https://arxiv.org/abs/1409.3694}{Carmon, Section~2}.
+
+\paragraph{Three simultaneous prime-index tests.}
+Let $q=2^k$, $n=dk$, and twist the smooth splitting curve by a $d$-cycle.
+Remove all points over $0,1,\infty$. As in
+Section~\ref{sec:positive-density-primitive-compositions}, the $d$ root
+functions $z_i$ on the constant extension of degree $d$ are cyclically
+permuted, and evaluation at $z=z_0$ injects the rational points into
+$\mathbb F_{q^d}$. Their relative norms satisfy
+$N(z)=T$ and $N(z+1)=T+1$. For $p\mid q^d-1$, consider characters on
+the two discrete logs of $z,z+1$ modulo $p$, with exponents $A,B$.
+Tensor induction weights their valuations on the ordered root functions
+by $1,q,\ldots,q^{d-1}$, up to the choice of cyclic numbering
+(\href{https://arxiv.org/abs/1303.3650}{Fu--Wan, Proposition~1.2 and
+Section~2}). Over $T=1$, one translated root vanishes simply and no
+untranslated root vanishes, forcing $B=0$ for geometric triviality.
+Over $T=0$, the two vanishing roots have valuation one, and any two
+labels occur. If $A\ne0$ geometric triviality would require
+$p\mid q^i+q^j$ for every pair. Three labels contradict this since
+$p$ is odd. This works also for $p\mid q-1$. Different prime-order
+components can be tested separately by taking powers.
+
+For completeness, let $I$ prescribe $r$ bits of a monic degree-$k$
+outer polynomial, including constant and linear coefficients one.
+Write $M_t=\prod_{j<k}(Y+t^{2^j})$ and
+$A_I=\sum_{t\in\mathbb F_q\setminus\{0,1\}}(1-\eta(t))I(M_t)$.
+The low bits force $\operatorname{Tr}(1/t)=1$. The scattered-coefficient
+prime estimate of Section~\ref{sec:scattered-coefficient-primitive-compositions}
+gives $A_I\gg2^{k-r}$ uniformly for $r\le k/10$ as $k\to\infty$.
+
+Here the genus and conductor estimates remain uniform despite the wild
+ramification at infinity. Write $D=d!$ for the cover degree. Adjoin the
+roots successively as rational subfields of the geometric splitting
+field. The Castelnuovo--Severi inequality gives, after $j$ roots,
+$g_j\le d g_{j-1}+(d-1)(d^{j-1}-1)$, so $g_d\le d^{d+1}$.
+There are at most $3D$ deleted geometric points. The two-modulus
+coefficient expansion in Section~\ref{sec:scattered-coefficient-primitive-compositions}
+has total absolute Fourier coefficient sum at most
+$2^{\lceil k/2\rceil/2}$. A ray character in it contributes at most
+$Dk$ extra punctures and $Dk$ total Swan conductor on the cover.
+If a pulled-back ray character cancels a Kummer term geometrically,
+its odd part is unramified downstairs off $0,1,\infty$ since the cover
+is unramified there. At each of those three binary rational places its
+tame inertia is trivial since $\mathbb F_2^\times=1$. Thus the odd part
+is geometrically constant, so the valuation tests force the Kummer term
+to be principal. The ray characters geometrically constant on the cover
+then factor, up to constant twists, through $S_d^{\rm ab}$. Their two
+possible contributions agree with the base weight $1-\eta$, since the
+chosen even-length cycle has sign $-1$. The curve Riemann hypothesis,
+as in equation~\eqref{eq:scattered-comparison}, therefore compares a
+mixed character sum with its principal coefficient times $A_I$ with
+error $O((d^{d+1}+Dk)2^{3k/4})$ per unit of Fourier coefficient norm.
+
+At $p$ the bad event for $z,z+1,z/(z+1)$ is the union of the two axes
+and the diagonal in the two log coordinates. Its indicator is the sum
+of the three line indicators minus twice the origin indicator, with
+Fourier coefficient norm at most five. Its model probability is
+$b_p=3/p-2/p^2$. Thus intersections at $j$ distinct primes have main
+term $A_I\prod b_p$ and error at most $5^j$ times the preceding bound.
+The independent good density $\prod(1-b_p)\gg(1+\log n)^{-3}$ and
+$\sum b_p=O(\log\log(3n))$ by Mertens' theorem and $\omega(2^n-1)\le n$.
+Lower Bonferroni through an odd $J$ of size $C\log\log(3n)$, with $C$
+an adequately large absolute constant, loses at most
+$(\sum b_p)^{J+1}/(J+1)!\ll(1+\log n)^{-4}$ from the independent
+density. Its total analytic error is
+\[
+    (d^{d+1}+Dk)2^{3k/4}\exp\bigl(O(\log n\log\log(3n))\bigr).
+\]
+For $d\log(2d)=o(k)$ and $r\le k/10$, this leaves
+$\gg 2^{k-r}/(1+\log n)^3$ rational points at which all six images
+are primitive. Each $t$ then has full binary degree $k$ since a proper
+degree $e$ would give $[\mathbb F_2(z):\mathbb F_2]\le de<n$.
+The primitive minimal polynomial of $z$ is $M_t(h)$.
+The relative norms of the six images are the same six binary
+projectivities of $t$. If two are conjugate, some nonidentity
+projectivity $s$ has $s(t)=t^{2^j}$ with $0\le j<k$. Using its inverse
+when necessary gives $j\le k/2$, so for each $s,j$ there are at most
+$2^{k/2}+1$ such $t$ by the polynomial equation (at $j=0$, at most two).
+Deleting their at most $O(Dk2^{k/2})$ lifts leaves the same lower bound
+and makes the six minimal polynomials distinct.
+
+\paragraph{Counting the possible exponents.}
+Set $L=\lceil\log_2 k\rceil$, and prescribe zero at $i<k$ of binary
+weight greater than $H=L/2+\sqrt{L\log L}$, along with the two low ones.
+Hoeffding's binomial bound gives $r\le 2^L/L^2+2=o(k)$.
+For $k=m2^v$ with $m$ fixed, the leading index $k$ has bounded binary
+weight. Subindices of allowed indices have weight at most $H$. Hence
+the same support condition applies after outer substitution $Y\mapsto
+Y+1$, by the binary binomial theorem. The two inner polynomials for
+$F$ and its translate are $h$ and $1+h(X+1)=X^d+X^3+X$. The leading
+index $k$ and its subindices contribute $O_m(1)$ weight in either
+chart, since the leading contribution is a power with exponent $k$
+of a polynomial of weight at most four.
+
+Consider either trinomial with low positive exponents $a,3$ ($a=1,2$).
+Represent a monomial as $X^{d j+e}$. At bit $i$ of a contributing outer
+index one can leave it unused, choose a high digit contributing
+$2^i$ to $j$, or a low digit contributing $a2^i$ or $3\cdot2^i$ to
+$e$. Each of the three nonzero choices costs one. In a block of $B$ bits let
+$c(j,e)$ be the smallest cost giving that pair and put
+$P_{B,a}(y)=\sum_{(j,e)}y^{c(j,e)}$ over attainable pairs.
+Dividing the $L$ bits into blocks, padding with zeros as needed, bounds
+the number of exponents of total cost at most $H$ by
+\[
+             y^{-H} P_{B,a}(y)^{\lceil L/B\rceil}
+                      \qquad(0<y<1).
+\]
+Indeed every realization of cost at most $H$ has sum of local minimum
+costs at most $H$. Different block tuples giving the same exponent only
+enlarge this upper bound.
+
+For $B=128$, $y=3/7$, both alphabets satisfy the strict integer test
+\[
+   (7^B P_{B,a}(3/7))^{500}<21^{250B}\,2^{836B}.
+\]
+The replay computes this small transfer exactly. For a given prefix of
+the digits of $j,e$, retain the minimum cost of each possible outgoing
+low carry $c\in\{0,1,2\}$. With high digit one, emit low digit $s=0$
+at cost one. Otherwise choose $s\in\{0,a,3\}$ at cost $[s\ne0]$.
+For output bit $b$, retain transitions $c+s\equiv b\pmod2$, replacing
+$c$ by $\lfloor(c+s)/2\rfloor$. Subtracting the least finite cost from
+the vector allows equal states to be collected with their accumulated
+costs. At the end each reachable final carry gives one distinct low
+output. This proves the recurrence, initialized at carry zero.
+
+Consequently the base-two exponent in $k$ is at most
+$B^{-1}\log_2 P_{B,a}(y)-\tfrac12\log_2 y<2(209/250)$, with an
+additional $O(\sqrt{\log k\,\log\log k})$ in the base-two logarithm of
+the weight.
+For $n=m2^a$, take $d$ to be the largest power of two at most
+$\sqrt n/(\log n)^2$. Eventually $d\mid n$, $k=n/d=n^{1/2+o(1)}$
+and $d\log(2d)=o(k)$. The strict margin in the integer test absorbs
+the subpower losses, proving the assertions, including the reciprocal
+weights. There are $2^{k-o(k)}$ distinct such $M(h)$, since $r=o(k)$
+and each minimal polynomial accounts for at most $n$ points.
+More generally the same single-polynomial bound holds whenever
+this dyadic $d$ divides $n$, without any condition on the odd part:
+the extra leading term $h^k$ has weight at most $3^{L+1}$, also below
+$k^{2(209/250)}$ by a fixed power.
+
+In degree $256$, take $h=X^8+X^3+X^2$ and
+$M=Y^{32}+Y^{16}+Y^{11}+Y+1$. The weights of $M(h)$ and $M(h(X+1))$
+are $31$ and $43$. The translate of the reciprocal has weight $123$.
+These three polynomials and their reciprocals give the six distinct
+primitive degree-$256$ polynomials. The FLINT replay
+\path{scripts/check_dyadic_primitive_compositions.py} proves the order
+factorization, checks all prime-index powers for the three values up
+to inversion, and distinguishes all $1,536$ conjugates. It also checks
+$360$ finite-field sign predictions and the support recurrence against
+direct expansion through six-bit blocks.
