@@ -1,0 +1,87 @@
+\section{Calibrated quartics and single-prime sparse-root equations}
+\label{sec:1229-sparse-quartic-prime-fractions}
+
+Let $B=\mathbb F_{1024}$, $H=\mathbb F_{2^{1229}}$, $E=BH$,
+$G=|H^\times|$, and write $w(P)=N_{E/H}(P(x))$ in the
+$(6,246)$ coordinate of Section~\ref{sec:1229-seroussi-quartic-sibship}.
+For each of the Product and Seroussi roots $r$ there are $37$ explicit
+equations
+\[
+       r^{10\cdot2^{j_i}}=K_i w(J_i),\qquad 0\le j_i\le13 .
+\]
+The $J_i$ are distinct monic $B$-irreducibles. Each $K_i$ is a signed
+product of one of the $1,508$ calibrated quartic norms and norms of
+linear or quadratic places. The counts by $B$-degree are
+\[
+\begin{array}{c|rrrrrrr}
+ &1218&1219&1220&1221&1222&1223&1224\\ \hline
+ \text{Product}&2&1&5&3&9&10&7\\
+ \text{Seroussi}&1&0&2&5&14&7&8
+\end{array}.
+\]
+For Product at shift zero, take $P=1111550693969$ and
+$D=1198942212177$ in the packed notation. They give a single place
+of degree $1223$ after removing $P$ and the smooth part from the
+numerator of $rD$. Here $D$ splits into places of degree at most two.
+
+To construct the equations, let $F$ be the monic minimal polynomial of
+$x$ over $B$ and let $A_j$ represent $r^{2^j}$ modulo $F$ with
+$\deg A_j<1229$. For prescribed quartic $P$, reduce
+$(X^h A_j\bmod F)\bmod P$ for $0\le h\le4$. The first linear
+dependence over $B$ gives the monic denominator $D$ of least degree
+for which $N=D A_j\bmod F$ is divisible by $P$. Across all $1,229$
+shifts and all $1,508$ prescribed quartics, Product gives $1,874$
+pairs with $\deg D\le3$ and Seroussi gives $1,781$. The only two pairs
+below degree three have Product shifts $40$ and $478$, both with
+quadratic denominator. For the single-place equations we allow
+$\deg D\le4$. The verifier reconstructs the factorization
+$N=\lambda P S J_i$ with $\lambda\in B^\times$, checks that $S,D$
+have only linear and quadratic factors and proves $J_i$ irreducible.
+Taking norms gives $K_i=w(P)w(S)/w(D)$, since $w(\lambda)=1$.
+
+Set $A_i=10\cdot2^{j_i}$, $u_i=w(J_i)^{1/A_i}$ and
+$b_i=A_i^{-1}\log_{W_0}K_i\pmod C$, with the logarithm on the
+cofactor component. All $A_i$ are units modulo $G$. The checker
+verifies that all differences among the $38$ offsets $0,b_1,\ldots,b_{37}$
+are units modulo $C$. It evaluates the compact factors in the original
+field, verifies their cofactor exponents, and tests the four known primes
+for the multipliers, their normalized pairwise quotients and the
+individual $u_i$. Thus the $666$ quotients $u_i/u_j$ for $i<j$ in
+each family are primitive. The indices of $r,u_1,\ldots,u_{37}$ are
+pairwise coprime and their product divides $C$. At least $24$ of the
+$37$ individual prime norms in each family are primitive, or at least
+$25$ if its sparse root is imprimitive, since $C$ has at most thirteen
+distinct prime divisors (Section~\ref{sec:1229-small-factor-floor}). The order of
+$r$ remains undetermined.
+
+\paragraph{A homogeneous relation suffices.}
+Write $L=\log_{W_0}r\bmod C$. For \emph{any} two distinct members of
+one family, an independently obtained homogeneous relation
+$(u_i^s u_j^t)^{G/C}=1$ with $(s,t)\not\equiv(0,0)\pmod C$
+gives either $L$ or a proper factor of $C$. Indeed
+\[
+       (s+t)L\equiv s b_i+t b_j\pmod C .
+\]
+If $s+t\equiv0\pmod C$, the unit $b_i-b_j$ would force
+$s\equiv t\equiv0\pmod C$. Hence $\gcd(s+t,C)$ either splits $C$
+or permits division. In particular, a relative logarithm between
+two such places suffices. For a single signed product
+$u_i u_j^{\pm2^h}$, a numerical cofactor logarithm determines $L$ in
+all $2,457$ orientations other than the already calibrated quotient
+at $h=0$. This follows from $\gcd(1\pm2^h,G)=1$ in those orientations,
+using the odd prime degree $1229$. On the $C$ component take the $74$
+normalized place norms from the two families, the two sparse roots and $W_0$.
+The powers $1,3,5,7$ of these $77$ elements give $308$ pairwise disjoint
+signed Frobenius orbits, including comparisons between the two families.
+FLINT checks all rotations and both signs. Independently, NTL computes
+the $308$ degree-$1229$ minimal polynomials, checks each by substitution
+and compares them up to reciprocity.
+
+\begin{sloppypar}
+The rows are in \path{data/degree-1229-sparse-quartic-prime-fractions.json}.
+Run \path{scripts/check_1229_sparse_quartic_prime_fractions.py} with
+\texttt{--orders} pointing to the existing quartic-order backend.
+The optional \texttt{--incidence} takes the executable built from
+\path{scripts/check_1229_sparse_quartic_fraction_incidence.cpp}
+to replay the full bounded denominator search.
+\end{sloppypar}
