@@ -70,6 +70,8 @@ def signed_product(groups, field):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--norm-backend',required=True,type=Path)
+    parser.add_argument('--export-terms',type=Path,metavar='PATH',
+                        help='write sorted signed decimal mask and multiplicity pairs after verification')
     args = parser.parse_args()
     receipt = json.loads((DATA/'degree-1229-seroussi-septic.json').read_text())
     require(receipt['model']==[6,246] and receipt['frobenius']==540,'incorrect target model or conjugate')
@@ -130,6 +132,8 @@ def main():
     row = [packed(known),int(receipt['binary_coordinate'],16),exponent]
     subprocess.run([args.norm_backend.resolve()],text=True,check=True,
                    input=' '.join(map(str,[*header,*row]))+'\n')
+    if args.export_terms:
+        args.export_terms.write_text(rows,encoding='ascii')
     print('Verified the original septic, 212 quintic pencils, and all 226887 signed places. '
           '99381 calibrated places give a primitive multiplier. The residual has 72711 cubics and 54795 quartics.')
 
