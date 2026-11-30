@@ -1,0 +1,134 @@
+\section{Primitive pentanomials from an even-degree trinomial in a binomial}
+\label{sec:even-trinomial-binomial-lifts}
+
+Let $H=X^a+X^b$, $0<a<b$, and let $M=1+Y^j+Y^k$ with
+$0<j<k$ and $k$ even. If $M(H)$ is primitive of weight at most five,
+then either $b$ is odd, $j=1$, and $k\in\{2,4\}$, or it is one
+of the following four primitive polynomials.
+\[
+\begin{array}{cc|cc|l}
+a&b&j&k&M(H)\\ \hline
+1&2&1&2&1+X+X^4\\
+1&2&3&4&1+X^3+X^5+X^6+X^8\\
+1&2&5&6&1+X^5+X^8+X^9+X^{12}\\
+2&3&3&4&1+X^6+X^7+X^9+X^{12}
+\end{array}
+\]
+In particular degree eight is the only multiple of eight achieved by this
+construction. The two remaining outer seeds give genuine pentanomials
+$1+X^a+X^b+X^{ka}+X^{kb}$. For those seeds we give below an order
+criterion that can make irreducibility sufficient.
+
+\paragraph{Classification.}
+For a primitive root $\alpha$ of $M(H)$ the element $\beta=H(\alpha)$
+has minimal polynomial $M$, and $X^b+X^a+\beta$ is the relative minimal
+polynomial over $K=\mathbb F_{2^k}$. Its constant coefficient $\beta$
+is the norm of $\alpha$, hence is primitive in $K$. In particular $j$
+is odd. We also have $\gcd(a,b)=1$: for a common divisor $c>1$,
+$\alpha^c$ would have degree at most $kb/c$, and the order of $\alpha$
+would be at most $c(2^{kb/c}-1)<2^{kb}-1$.
+
+If $b$ is even, the relative primitive trinomial has $b=2$ and $a=1$ by
+\href{https://doi.org/10.1006/ffta.1997.0191}{Vishne, Corollary~5.2}.
+Irreducibility of $X^2+X+\beta$ requires $\operatorname{Tr}_{K/\mathbb F_2}
+\beta=1$, whence $j=k-1$. Write $w(i)$ for binary weight.
+Among the $2^{w(j)}$ terms of $H^j$ exactly half have odd exponent,
+because toggling the units bit in a binary submask changes the parity.
+None cancels against $H^k$, whose leading term is also present.
+Thus $2^{w(j)-1}\le3$, giving $k=2$ or $k=2^e+2$, $e\ge1$.
+For $e\ge3$, $k(k-1)/2\equiv1\pmod4$ and $k\ne2(k-1)$, so the
+outer trinomial is reducible by
+\href{https://doi.org/10.2140/pjm.1962.12.1099}{Swan, Corollary~5(a)}.
+This leaves the first three table entries.
+
+Suppose $b$ is odd. For odd $a$ all terms of $H^j$ are odd and all
+terms of $H^k$ are even, giving weight $1+2^{w(j)}+2^{w(k)}$. Thus
+$j=1$ and $k=2^e$. For even $a$ the same odd-term count as before
+gives $j=1$ or $j=1+p$ with $p\ge2$ a power of two. When $j=1$,
+$a<ka$ and $b$ is odd, so again $k=2^e$. An irreducible
+$Y^{2^e}+Y+1$ requires $2^e\mid 2e$ by iterating $\beta^{2^e}=\beta+1$;
+hence $k=2,4$. If $j=1+p$, the two even terms of $H^j$ have exponents
+$(p+1)a$ and $a+pb$. The former is below $ka$. At most one term
+can cancel and weight at most five requires $w(k)=1$ and a cancellation.
+It must have $ka=a+pb$ since $kb>jb$. Coprimality and oddness of
+$k-1,b$ give $a=p$, $b=k-1$. Swan's same corollary excludes $8\mid k$,
+leaving $k=4$, $p=2$. Direct order tests give the four table entries.
+
+\paragraph{The exact orbit modulo coefficient scalars.}
+The following argument allows an arbitrary primitive outer polynomial $M$
+of degree $k\ge1$. Assume $\gcd(a,b)=1$, $b>2$, and $M(H)$ irreducible.
+Let $\alpha$ be a root, put $L=2^k-1$,
+$D=\gcd(b-a,L)$, and $\tau=\operatorname{ord}_{L/D}(2)$, with
+$\operatorname{ord}_1(2)=1$. If $e$ is the order of $\alpha K^\times$ in
+$\mathbb F_{2^{kb}}^\times/K^\times$, then
+\[
+ \operatorname{ord}(\alpha)=Le,\qquad
+ \operatorname{ord}_e(2)=b\tau,\qquad
+ \gcd(b,k/\tau)=1,\qquad -1\notin\langle2\rangle\pmod e.
+\]
+Indeed the norm $\beta=H(\alpha)$ is primitive, so $L\mid
+\operatorname{ord}(\alpha)$. Write $y=\alpha^a$, $v=\alpha^b$.
+If $\alpha^{2^h}=\lambda\alpha$, $\lambda\in K^\times$, then
+$y+v=\beta$ and $\lambda^a y+\lambda^b v=\beta^{2^h}$.
+Distinct coefficients in the latter equation would put $y,v$ in $K$,
+and then $\alpha\in K$ by B\'ezout. Thus $\lambda\in\mu_D$ and
+$\lambda^a=\beta^{2^h-1}$. Conversely, for every $s\bmod k$ with
+$\tau\mid s$, this equation has a unique solution in $\mu_D$ because
+$\gcd(a,D)=1$. Then $H(\lambda\alpha)=\beta^{2^s}$, so
+$\lambda\alpha$ is a conjugate of $\alpha$. Its unique index $h\bmod kb$
+satisfies $h\equiv s\pmod k$. The scalar shifts therefore form a subgroup
+of order $k/\tau$ and least positive shift $b\tau$. Reduction modulo $k$
+maps this subgroup bijectively to the multiples of $\tau$, giving
+$\gcd(b,k/\tau)=1$. In particular $\alpha^{2^{b\tau}-1}$ has exact order
+$L/(2^\tau-1)$, by its $a$th power and the coprimality above.
+
+If instead $\lambda=\alpha^{2^h+1}\in K^\times$, we have
+$\beta^{2^h} yv=\lambda^a v+\lambda^b y$. Substituting $v=y+\beta$
+gives a quadratic over $K$ with nonzero leading coefficient.
+Both $y,v$ and hence $\alpha$ lie in the quadratic extension of $K$,
+contrary to $b>2$. This proves the last assertion.
+
+In particular $b\tau$ even forces $e$ to have at least two distinct
+prime divisors: modulo an odd prime power the unique element of order two
+is $-1$. If $(2^{kb}-1)/L$ is squarefree with exactly two prime factors
+and $b\tau$ is even, every such irreducible composition is primitive.
+Conversely primitivity requires $\tau=k$: the projective order would be
+$(2^{kb}-1)/L>2^{kb/2}-1$ when $b>2$, whereas every proper divisor of
+$kb$ is at most $kb/2$.
+
+\paragraph{Quadratic and quartic seeds.}
+For $k=2$ and odd $b>2$, avoiding a root in $\mathbb F_4$ requires
+$3\nmid ab$. Indeed when precisely one of $a,b$ is divisible by three,
+substituting a primitive cube root gives $H$ of order three. If
+$3\mid b-a$, the preceding scalar criterion gives $\tau=1$, excluding
+primitivity. The surviving condition is therefore $a\equiv-b\ne0\pmod3$.
+Under this condition the taps $a$ and $b-a$ give the same order when the
+first lift is irreducible. Set $\lambda=\beta^{a^{-1}\bmod3}$.
+Then $H_{b-a,b}(\lambda/\alpha)=\lambda^{b-a}=\beta$,
+where $H_{c,b}=X^c+X^b$. The two roots generate the same extension
+over $\mathbb F_4$, and both generate that subfield by their inner value.
+Their prime-to-three orders agree since $\lambda^3=1$, and both have the
+full three-primary order by their norm to $\mathbb F_4$.
+
+For these admissible taps, $e$ has a prime divisor on each side of
+$2^{2b}-1=(2^b-1)(2^b+1)$. Otherwise $2^b\equiv1$ or
+$-1\pmod e$, both excluded by the orbit calculation. As $3\nmid b$,
+the factor three occurs once in $2^b+1$ and has already been removed
+from $e$. For prime $b>3$ the primes on the two sides have respectively
+orders $b$ and $2b$ for $2$, so both are $1\bmod 2b$. This gives the
+uniform lower bound $3(2b+1)(4b+1)$ for the order of every such root.
+If $2^b-1$ and $(2^b+1)/3$ are both prime, an irreducible quadratic
+lift is primitive exactly when $a\equiv-b\pmod3$.
+For example $b=127$ gives precisely $a=17,110$ among all $126$ taps.
+
+For $k=4$, the base-field root test
+$\gcd(1+H+H^4,X^{15}+1)=1$ admits $48$ of the $192$ ordered residue
+pairs with $\gcd(a,b,15)=1$. They are the unit pairs with
+$a/b\equiv1,4,11,14\pmod{15}$ and the pairs with
+$\{\gcd(a,15),\gcd(b,15)\}=\{3,5\}$. The necessary condition $\tau=4$
+further excludes $5\mid b-a$, leaving $32$ pairs.
+\path{scripts/check_even_trinomial_binomial_lifts.py} verifies both residue
+sieves, all four displayed primitive polynomials, and the order tests for all
+quadratic-lift taps at $b=5,7,13,17,19,31,61,127$. It independently
+checks all $12\,700$ coprime compositions with $b,k\le20$, $k$ even,
+and all signed scalar shifts in four illustrative fields.
