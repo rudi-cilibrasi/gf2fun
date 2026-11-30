@@ -160,10 +160,9 @@ so the displayed expression is a polynomial. For $0\le i<3$ put
   P_i=g^{\mathbf1_{\infty\in S_i}}
          \prod_{u\in S_i\setminus\{\infty\}}(f+u^3g).
 \]
-Each $S_i$ consists of $q+1$ simple projective points: the graph of
-Frobenius meets a projectivity in $q+1$ points counted with
-multiplicity, and their derivatives differ in a local coordinate
-at every intersection. Each $P_i$ belongs to $B[X]$ because its
+The Frobenius graph meets a projectivity in $q+1$ points counted
+with multiplicity. Their derivatives differ in a local coordinate at every
+intersection, so $S_i$ contains $q+1$ distinct projective points. Each $P_i$ belongs to $B[X]$ because its
 multiset of slopes is Frobenius stable. In the original field,
 \[
              w(E)^q=W_0^{-3}\prod_{i=0}^2 w(P_i).
@@ -186,15 +185,15 @@ In fact these exterior cube values are distinct. To prove the bound,
 put $M=D^i\phi$. A lift with $u^3\in\mathbb P^1(k)$ satisfies
 $M^2(u)=u^{q^2}=D^j(u)$ for some $0\le j<3$.
 The trace of $M$ is $b(1+\omega^i)\ne0$, so $M$ is semisimple
-of odd order. It is nondiagonal, and no $M^2=D^j$ is possible:
-$M^2=1$ would force $M=1$, while the centralizer of a nonidentity
-$D^j$ in $\mathrm{PGL}_2(B)$ is diagonal. Each of the three
+of odd order. Its odd order rules out $M^2=1$, since $M$ is nondiagonal.
+For $D^j\ne1$, the equality $M^2=D^j$ would put $M$ in the
+diagonal centralizer of $D^j$ in $\mathrm{PGL}_2(B)$. Each of the three
 pointwise equations therefore has at most two solutions.
 
 Moreover such an exterior cube is private even if all the real
 circles are pooled. If a second lift $D^j(u)$ gives the same cube
 in a twist $M'=D^{i'}\phi'$, then
-$M'=D^j M D^{-j}$: the two projectivities over $B$ agree at
+$M'=D^j M D^{-j}$ because the two projectivities over $B$ agree at
 $D^j(u)\notin k$, whereas distinct projectivities can agree only
 at points of degree at most two over $B$. The ratio of the diagonal
 entries gives $i'=i$, hence $\phi'=D^j\phi D^{-j}$. These rotated
@@ -204,7 +203,7 @@ nondiagonal. Thus one cannot cancel an exterior slope between
 distinct cubed-circle equations by identifying slope symbols. For
 example on $\phi(u)=u+1$ each unwanted twist has order three and
 one finite fixed point in $B$. All other $1{,}023$ finite slopes
-have distinct cubes of degree three over $B$: a cube in
+have distinct cubes of degree three over $B$, since a cube in
 $k\cap\mathbb F_{q^3}=B$ would give $u^q=\omega^j u$, forcing
 $u\in B$ by the nonzero translation. This leaves $341$ cubic
 Frobenius orbits per twist.

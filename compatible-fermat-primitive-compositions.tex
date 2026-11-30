@@ -6,7 +6,7 @@ Put $U=2^a$, $k=mU$, $q=2^k$, and
  u_j=2^j,\qquad s_j=2^{u_j},\qquad d_j=s_j+1,\qquad
  h_j(X)=X^{d_j}+X\qquad(0\le j\le a).
 \]
-The $d_j$ are Fermat numbers; their primality is unnecessary.
+The argument applies to the Fermat numbers $d_j$ regardless of primality.
 \begin{theorem}\label{thm:compatible-fermat-primitive-compositions}
 Fix $m\ge15$. For all sufficiently large $a$ there is a single
 primitive $t\in\mathbb F_q$ such that every $h_j(X)+t$ is a
@@ -147,8 +147,8 @@ two binary compositions are the minimal polynomials. Both inner
 substitutions are binomials, so each monomial of outer degree $i$
 contributes at most $2^{\operatorname{popcount}(i)}$ terms. Summing
 over all $i\le k$ gives the first bound. The prescribed bits leave
-at most $k$ nonleading contributions of size $2^{b/2+2\sqrt b}$;
-the leading term contributes at most $2^b$. Finally
+at most $k$ nonleading contributions of size $2^{b/2+2\sqrt b}$
+and a leading contribution of at most $2^b$. Finally
 $u_j=U^{1-o(1)}$ uniformly in the indicated upper range of $j$.
 
 There are in fact $\gg_m 2^{k-v}/(k^4\log k)$ distinct common outer
@@ -204,8 +204,8 @@ the field-error and discarded-window bounds in that argument. The
 same entropy constants apply.
 
 \paragraph{Finite common coefficients.}
-$M=Y^8+Y^6+Y^3+Y^2+1$ works simultaneously for $d=3,5,17$:
-the three binary compositions have weights $11,13,13$ in degrees
+$M=Y^8+Y^6+Y^3+Y^2+1$ works simultaneously for $d=3,5,17$, giving three
+binary compositions which have weights $11,13,13$ in degrees
 $24,40,136$, and their translates have weights $9,13,13$.
 For any choice of the three roots above a common root of $M$, the
 displayed Jacobi bound already gives more than $2^{1656}$ choices
