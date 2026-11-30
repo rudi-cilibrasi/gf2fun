@@ -1,0 +1,87 @@
+\section{A common primitive coordinate on all three curves}
+\label{sec:common-three-curve-generator}
+
+Let $E,C_0,C_1$ be the three five-term torus equations of
+Section~\ref{sec:five-term-paired-maps}. There exists a single primitive
+$U\in\mathbb F_{2^n}$ for which all three equations have primitive second
+coordinates in the same field if and only if $n\ge7$. In degree $1229$
+more than $0.124975\cdot 2^{1229}$ distinct primitive elements $U$ have
+this property. Each of the four sparse roots from that section gives an
+explicit unit power $U$ for which all three equations split.
+
+\paragraph{The common curve.}
+Over the $U$-line take the fibre product of the three Artin--Schreier
+covers with right hand sides
+\[
+ U+1+1/U,\qquad U/(U^3+1),\qquad U/(U^3+U+1).
+\]
+Their sets of geometric simple poles are disjoint, of sizes $2,3,3$.
+Every nonempty sum therefore has a simple pole, so the normalization
+is geometrically connected of degree eight. At each of the eight branch
+values, one double cover ramifies and the others are locally trivial over
+the geometric residue field. The four points above each branch value
+have different exponent two. Riemann--Hurwitz gives
+$2g-2=-16+8\cdot4\cdot2=48$, so $g=25$.
+
+Write $V_E,V_0,V_1$ for the torus coordinates, as in the preceding
+section. The zeros and poles of the four functions $U,V_E,V_0,V_1$
+are all above $0,\infty$ or a root of $U^3+1$. There are $20$
+geometric points over these five values. For the four functions in
+the given order the following valuation vectors occur:
+\[
+ (0,0,1,0),\quad(0,2,1,0),\quad(2,-1,0,2),\quad(2,-1,0,-2).
+\]
+For the first use $U=1$, a pole of the second Artin--Schreier right
+hand side. For the second, let $U$ be a primitive cube root of unity
+and take the branch with $V_E=0$. Its simple zero on $E$ doubles on
+the fibre product. For the last two use the points above zero with
+$W_0=1$ on $C_0$, choosing either value of $W_1$ there.
+The determinant has absolute value $16$.
+
+Let $q=2^n$, $M=q-1$ and $\theta=\varphi(M)/M$. The determinant
+makes every subset of the coordinate classes independent modulo every
+odd prime. Adjoining squarefree roots of the four functions, with
+exponents dividing $M$, gives a geometrically connected tame Kummer
+cover of degree the product of the four exponents. Applying the same
+point count and boundary removal as in Section~\ref{sec:five-term-paired-maps}
+with $g=25,s=20$, followed by four M\"obius inversions, gives
+\[
+ \left|\#\{(U,V_E,V_0,V_1)\ \text{all primitive}\}-q\theta^4\right|
+ \le16^{\omega(M)}(70\sqrt q+21) .
+\]
+For $q>2$ every primitive tuple is on the counted open set. At branch values of $C_1$ the
+second coordinate $V_1=1$ cannot be primitive. Over $\mathbb F_2$ the only possible tuple
+fails the defining equations. For $n=1229$ the prime bounds of
+Section~\ref{sec:five-term-paired-maps} give more than $0.999805q$
+primitive tuples; each $U$ supplies at most eight.
+
+\paragraph{Sharp degree threshold.}
+Using the odd primorials $P_k$ and products $t_k$ of the preceding
+section gives positivity for every $n\ge1340$. Indeed
+\[
+ 2^{1340}t_{162}^8>72^2\cdot256^{162},\qquad
+ P_{163}t_{163}^8>72^2\cdot256^{163}.
+\]
+The latter inequality propagates since $p_{163}=971$ and
+$(p-1)^8/(256p^7)>1$ for $p\ge971$. For smaller $n$, divide out
+the powers of primes below $65537$ in $M$. The residual $R$ contributes
+at most $h=\lfloor(\log_2 R)/16\rfloor$ more primes and a factor at least
+$(65536/65537)^h$ to $\theta$. This already proves positivity outside
+a finite list ending at $n=180$. Factor the orders in this list and
+reapply the estimate. For the remaining degrees the verifier tries
+primitive $U$ directly and solves the three quadratics, testing second
+coordinates at every prime index. It finds a common generator in every
+remaining degree from seven, and exhausts the fields of degrees one
+through six without one.
+
+\paragraph{Four explicit degree-$1229$ fibres.}
+For taps $(67,134,648),(313,626,771),(249,573,822),(128,495,990)$
+one can take $U=r^{-581},r^{313},r^{-573},r^{-495}$, respectively.
+Above each $U$ there are eight rational tuples. The first coordinate
+and all six second-coordinate choices pass the four known prime-index
+tests and have nontrivial projection to the unresolved cofactor.
+The exponents of $r$ here are units modulo $2^{1229}-1$, so testing
+the first coordinate for primitivity would determine the corresponding
+sparse root's order. The global existence theorem leaves these
+individual tests open. The complete replay is
+\nolinkurl{scripts/check_paired_curve_common_generators.py}.
