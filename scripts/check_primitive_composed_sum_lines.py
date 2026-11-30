@@ -160,6 +160,10 @@ def general_controls():
             assert all(not product[product.degree()-j] for j in range(1, gap))
             weight = sum(int(v) for v in F.coeffs())
             assert weight >= 1 + (gap + b - 1) // b
+            if b == 2 and feedback in (0x7, 0xb, 0xd):
+                assert weight == {0x7: 5, 0xb: 11, 0xd: 9}[feedback]
+                if feedback == 0x7:
+                    assert F == polynomial(0x6d) and order(X, F, 63, [3, 7]) == 63
             if b*m <= 24:
                 q = 1 << b
                 G = (1 << (b*m))-1
