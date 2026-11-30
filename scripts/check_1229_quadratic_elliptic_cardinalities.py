@@ -66,9 +66,9 @@ def multiply(k, point, a, n):
     return result
 
 
-def check_ecpp(chain, expected):
+def check_ecpp(chain, expected, expected_length=51):
     """Force a prime-order point exceeding Hasse's bound at any p <= sqrt(n)."""
-    check(len(chain) == 51 and chain[0][0] == expected, "wrong ECPP target")
+    check(len(chain) == expected_length and chain[0][0] == expected, "wrong ECPP target")
     n, trace, c, _, _ = chain[-1]
     q = (n + 1 - trace) // c
     check(2 < q < 2**64 and fmpz(q).is_prime(), "the ECPP terminal is composite")

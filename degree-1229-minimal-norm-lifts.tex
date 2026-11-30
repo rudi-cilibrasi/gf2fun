@@ -1,0 +1,168 @@
+\section{Minimum-height norm lifts and a 57-term primitivity test}
+\label{sec:1229-minimal-norm-lifts}
+
+Put $m=1229$, $q=2^m$ and $H=\mathbb F_q$. With $V=X^4+X^3$ the
+degree-$4916$ polynomial
+\[
+             V^{1229}+V^{1228}+V^{260}+V^{10}+1
+\]
+is irreducible and has exactly $57$ terms over $\mathbb F_2$. If $x$
+is a root and $r=V(x)$, then
+\[
+ N_{\mathbb F_{q^4}/H}(x)=r,\qquad
+ \operatorname{ord}(x)=(q+1)(q^2+1)\operatorname{ord}(r)>2^{4041}.
+\]
+Thus the $57$-term polynomial is primitive exactly when the degree-$1229$
+pentanomial with taps $(10,260,1228)$ is primitive. The new certificate
+determines every prime-index test contributed by the extension.
+
+\paragraph{A gap in possible rational heights.}
+The height of a reduced rational function $R=A/B$ is
+$\max(\deg A,\deg B)$. The following estimate applies over any finite
+field $k$. Let $z$ have degree $m$ over $k$, let $x$ have relative
+degree $d>1$ over $k(z)$, and assume $R(x)=z$. Suppose the norm of
+$x$ to $k(z)$ is $S(z)$ for a nonconstant rational function $S$
+over $k$ of height $s$. If $R$ has height $e$, then $e\ge d$, and
+\[
+          e>d\quad\Longrightarrow\quad
+          m\le s\binom ed+\binom{e-1}{d-1}.
+\]
+In particular this applies with $s=1$ to the norm itself or any
+projective coordinate on it.
+
+To prove it, let $T$ be an indeterminate. The polynomial $A(Z)-TB(Z)$
+is irreducible over $k(T)$ since it is linear in $T$ and $A,B$ are
+coprime. Its $e$ roots have product $\lambda(T)$, a quotient of
+constant and leading coefficients up to sign, hence of height at most
+one. This product is nonzero. No size-$d$ subproduct of its roots can
+equal $S(T)$ when $d<e$. Indeed the conjugates act transitively on the
+distinct roots. In the inseparable case include arbitrary permutations
+of the equally many copies of each root, obtaining a transitive group
+on all $e$ positions. If the orbit of an indicated subset has length
+$h$, each position occurs $hd/e$ times, so multiplying the identities
+would give $S(T)^h=\lambda(T)^{hd/e}$. The heights disagree.
+
+The products in question are the eigenvalues with multiplicity of
+the $d$th exterior power of the companion matrix of $A-TB$. Before
+taking this exterior power, all but the last column are constant.
+Afterwards only the $\binom{e-1}{d-1}$ columns involving that last
+column can vary; each still has linear numerators and the same linear
+denominator. Substitute $S(T)$ in the characteristic polynomial and
+clear denominators. The result is a nonzero polynomial in $T$ of degree
+at most $s\binom ed+\binom{e-1}{d-1}$. At $T=z$ the relative conjugates
+of $x$ are distinct and furnish the required subproduct, even if other
+roots of the specialized pencil repeat. The denominator of $S$ is
+nonzero there by the hypothesis. The leading coefficient of
+$A-zB$ is nonzero for $m>1$, and the degree-one case of the estimate is
+automatic. This proves the bound.
+
+\paragraph{The least possible height.}
+If $z=N(x)$ has degree $m>2$ and $e=d$, the degree-$d$ equation
+$A(X)-zB(X)=0$ is the relative minimal equation up to a scalar. Over
+$\mathbb F_2$ its constant-to-leading coefficient ratio must be $z$.
+The corresponding identity in the indeterminate $T$ holds because
+it has degree at most two after clearing the denominator. This forces
+$A$ monic of degree $d$, $B$ of smaller degree, $A(0)=0$, $B(0)=1$.
+Conversely every irreducible pullback
+$B^m P(A/B)$ with such $A,B$ gives the literal norm $P$-root $z$.
+The degree is $dm$ for a monic irreducible $P$ of degree $m$.
+
+Over all irreducible degree-$1229$ pentanomials $P$ and all these maps
+the exact least weights of irreducible pullbacks are given below.
+The table lists one orientation of each reciprocal pair of lifts.
+The masks $A,B$ are written here as polynomials.
+\[
+\begin{array}{c|r|l|l|l}
+d&\operatorname{wt}&A&B&\text{outer taps}\\\hline
+2&97&X^2&X+1&(1,2,627),\ (1,3,1184)\\
+3&69&X^3+X&1&(1,512,1227)\\
+4&57&X^4&X+1&(1,969,1219)\\
+5&75&X^5+X^2&1&(1,6,1088)\\
+5&75&X^5+X^3&1&(1,6,1088)
+\end{array}
+\]
+Reciprocation replaces $R(X)$ by $1/R(1/X)$ and reverses $P$.
+The degree-four row in this orientation is reciprocal to the polynomial
+at the start of the section. For a monomial map $X^d$ the indicated
+degrees have $\gcd(d,q-1)=1$, so every $z$ has a preimage in $H$.
+Inseparable pullbacks are squares. After removing these cases the four
+degrees have respectively $2,10,40,170$ maps to test. For each one
+precompute the binary coefficient masks of $A^iB^{m-i}$, $0\le i\le m$.
+Five exclusive-or operations or fewer give a pullback, and its weight is
+its population count. The calculation uses every reciprocal class of
+outer polynomial, tests every candidate up to the displayed weights
+for irreducibility, and recovers the reciprocal orientation by the
+map involution. For degree two one can first require trace one of $z$
+or $1/z$ by the Artin--Schreier criterion.
+
+Even with an arbitrary outer polynomial of degree $1229$, no
+degree-$3687$ trinomial or pentanomial belongs to a binary cubic pencil
+other than $\langle 1,X^3\rangle$. To verify this, enumerate all 16
+base-point-free two-dimensional binary spaces of cubics up to choice
+of basis. In reduced form one basis element $A$ has degree three,
+the other $B$ smaller degree, and the leading element is unique up
+to $A\mapsto A+B$. The $m+1$ powers $A^iB^{m-i}$ have distinct
+increasing degrees. Choose binary dual vectors with free nonpivot
+entries and solve their pivot entries by dotting with these powers in
+increasing order. The checker verifies that all 54 dual vectors
+annihilate every row, and assigns to each monomial its vector of
+pairings. A trinomial would require one interior signature equal to
+the sum of the two endpoint signatures. A pentanomial would require
+three such signatures to sum to that target. Exhausting singletons and
+pair sums against the sorted list excludes both possibilities in all
+15 remaining pencils. These exclusions are exact for the displayed
+dual vectors, independently of how their free bits were chosen.
+The monomial pencil supplies only polynomials in $X^3$, each reducible
+here if its outer polynomial is irreducible by the cube bijection in $H$.
+In relative degree two, Section~\ref{sec:two-translation-lifts} rules
+out any primitive sparse polynomial with a binary projective symmetry
+in degree $2458$. More specifically the two admissible norm maps of
+degree two are $X^2+X$ and its reciprocal chart, whose irreducible
+translation-invariant pentanomials could only have degree $2^u+4$.
+It follows that a degree-$2458$ or degree-$3687$ irreducible trinomial
+or pentanomial whose norm has degree $1229$ requires rational height
+at least $50$ or $20$, respectively, to express its norm in its root.
+For $d=2$ the bound at $e=49$ is $1224$, and for $d=3$ at $e=19$
+it is $1122$.
+
+\paragraph{Full relative order in the quartic case.}
+The required relative order is $(q+1)(q^2+1)$. Write
+\[
+        q^2+1=(q+1-2^{615})(q+1+2^{615}).
+\]
+The lower factor was certified in
+Section~\ref{sec:1229-elliptic-monomial-graphs}, and $q+1$
+was already completely factored. The upper factor has seven distinct
+prime factors of decimal lengths $4,6,10,40,49,49,216$.
+The three smallest are $9833,176977,3573848429$.
+The full integers from the
+\href{https://factordb.com/index.php?id=1100000000002044717}{FactorDB entry}
+and a new 26-step elliptic primality certificate for the largest are in
+\nolinkurl{data/degree-4916-relative-orders.json}. The verifier checks
+the factor products, each prime, and both large elliptic certificates.
+Writing $M=q^4-1$, direct powering in the $57$-term quotient gives
+$x^{M/p}\ne1$ for each of the fourteen distinct primes of
+$(q+1)(q^2+1)$. (There are four in $q+1$, three in the lower factor
+and seven in the upper factor.) The same tests pass at the four known
+base primes, and the base residual projection is nontrivial. Since
+$q-1$ is coprime to the relative order, the norm map preserves the
+base index exactly. The published base prime floor and the four
+known factors give the displayed lower bound. In the cubic row the
+seven known relative prime tests and the nontrivial relative cofactor
+test also pass.
+
+There is an additive description of the quartic coordinates. Let
+$a\in H$ be the unique cube root of $r$. With $t=a/x$ the quartic
+equation is $t^4+t=a$. For odd $m$, telescoping gives
+$t^{q^2}+t=\operatorname{Tr}_{H/\mathbb F_2}(a)$. Its four roots
+form one $q$-orbit precisely when this trace is one. For the record
+root this holds by irreducibility. Its conjugates are the four translates
+$t+c$, $c\in\mathbb F_4$, since $H$ contains no nonbinary elements
+of $\mathbb F_4$. Each has the same index as $x$: its relative order
+agrees with that of $1/x$ on multiplying by $a$, and its norm to $H$
+is $a$, of the same order as $r$. The multiplicative order of $r$
+on the unresolved factor of $q-1$ remains open.
+The census and field powers are reproducible with
+\nolinkurl{scripts/check_1229_sparse_norm_lifts.py} and its C++17
+backend of the same stem. Use \texttt{--census} for the exhaustive
+minima and the fifteen cubic exclusions.
