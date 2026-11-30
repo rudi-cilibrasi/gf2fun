@@ -1,0 +1,69 @@
+\clearpage
+\section{A quadratic torsion family for factoring the degree-1229 cofactor}
+\label{sec:1229-quadratic-torsion-ecm}
+All $24$ elliptic-curve starts below completed both ECM stages without
+splitting the $943$-bit cofactor $C$ of $2^{1229}-1$.
+For each of eight modular parameters and each prime $p\mid C$, at
+least one of the three tested curves contains
+$\mathbb Z/2\mathbb Z\times\mathbb Z/10\mathbb Z$ over $\mathbb F_p$.
+The eight $j$-invariants are pairwise distinct at every such prime.
+The subgroup concerns the curve group. The chosen starting point may have
+smaller order.
+
+Put $D=1229$ and specialize $\sqrt D$ to
+$\tau=\sum_{j=1}^{D-1}(\frac jD)2^j$ modulo $C$.
+The quadratic Gauss sum gives $\tau^2=D$, also checked directly.
+On $X_1(2,10)\colon s^2=t^3+t^2-t$ take
+$S=(D/144,1291\sqrt D/1728)$. It has infinite order.
+Indeed the $D$-twist $y^2=x^3+Dx^2-D^2x$ contains its rational image
+with $x=D^2/144$. The change $X=9x+3D$, $Y=27y$ gives a short
+integral Weierstrass equation and $X=D^2/16+3D\notin\mathbb Z$,
+so Nagell--Lutz applies.
+
+For $(t,s)=[k]S$, $1\le k\le8$, set $v=t^2-4t-1$.
+The Tate curve $y^2+axy+by=x^3+bx^2$ has
+\[
+ a=(t^3+t^2-5t-1)/v,\qquad b=-t(t-1)(t+1)^3/v^2 .
+\]
+These are the $X_1(2,10)$ formulas of
+\href{https://people.maths.bris.ac.uk/~jb12407/ANTS-XV/papers/ANTS-XV_morain.pdf}
+{Morain, Table~3}. On replacing $(x,y)$ by $(4x,8y+4ax+4b)$, the
+Tate point becomes $T=(0,4b)$. Direct addition gives $[5]T=(e,0)$
+with $4b$ a unit, hence $T$ has order ten at every $p\mid C$.
+Centering at $e$ gives $y^2=f(x)=x(x^2+Ax+B)$ with
+\[
+ A^2-4B=(16t^2s/v^2)^2.
+\]
+Both $B$ and the displayed square root are units, so all three nonzero
+two-torsion points are rational. The verifier checks each division and
+each pairwise difference of the eight $j$-invariants by a unit test.
+
+Take $x_0=D+k$, $d_0=f(x_0)$, $x_1=-A/(1+4d_0)$ and
+$x_2=4d_0x_1$. Write $d_i=f(x_i)$. Since $x_1+x_2=-A$, the factor
+$x^2+Ax+B$ has the same value at $x_1,x_2$, and
+$d_0d_1d_2=(2d_0d_1)^2$ is a unit square.
+At each $p\mid C$ one or three of the $d_i$ are squares.
+For each $i$ the twist
+$Y^2=X^3+d_i A X^2+d_i^2 B X$ has the explicit point
+$(d_i x_i,d_i^2)$. Thus at least one of these starts uses a curve
+isomorphic to the torsion curve at $p$. The three starts give at most
+two twist isomorphism classes there.
+
+GMP-ECM 7.0.5 used $B_1=10^6$, $B_2=1045563762$.
+On $36871C$ and $46703C$, start $(k,i)=(1,0)$ recovered the planted
+prime in stage one with $B_1=1000$. For $p_3=10543179280661916121033$,
+start $(8,2)$ has square twist and point order
+\[
+ 5271589640332442737100
+ =2^2 5^2\cdot7\cdot47\cdot373\cdot15131\cdot35083\cdot809231
+ \quad\text{over }\mathbb F_{p_3}.
+\]
+PARI/GP computed this order and independent prime-index powers verify
+it. On $p_3 C$ the only residual prime after $B_1=40000$ was $809231$,
+and stage two recovered exactly $p_3$ with $B_2=10173252$.
+\begin{sloppypar}
+The receipt is \nolinkurl{data/degree-1229-quadratic-torsion-ecm.json}.
+Run \nolinkurl{scripts/check_1229_quadratic_torsion_ecm.py} with Python 3.11
+and python-flint 0.9.0. Pass \texttt{--ecm /path/to/ecm} to repeat
+all three controls and the $24$ cofactor runs on one CPU.
+\end{sloppypar}
