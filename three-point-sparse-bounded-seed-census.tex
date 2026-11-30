@@ -1,0 +1,58 @@
+\section{Five-term charts in outer degrees twelve to twenty-two}
+\label{sec:three-point-bounded-seed-census}
+
+Among the $401{,}016$ monic binary irreducible seeds in degrees
+$12\le k\le22$, exactly $35$ normalized separable three-point charts
+with relative degree $d>1$ have weight at most five. Sixteen are
+irreducible and exactly one is primitive. The normalization is
+$b>0$, $a\ne0$ for $h=X^b(1+X)^a$; reciprocal orientations are counted
+as in Section~\ref{sec:three-point-sparse-pullbacks}.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ k&12&13&14&15&16&17&18&19&20&21&22\\\hline
+ \text{sparse charts},\ d>1 &7&4&0&2&3&2&4&4&7&1&1\\
+ \text{irreducible} &0&2&0&2&1&0&4&2&3&1&1\\
+ \text{primitive} &0&0&0&0&0&0&0&0&0&0&1
+\end{array}
+\]
+
+The primitive row has $M=Y^{22}+Y^{21}+1$ and $(a,b)=(-3,3)$.
+Its polynomial is $X^{66}+X^{65}+X^{63}+X^2+1$, the reciprocal of
+the elliptic pentanomial in Theorem~\ref{thm:elliptic-pentanomial-order}.
+Indeed the same substitution with $3k=4^j+2$ gives the reciprocal of
+$X^{4^j+2}+X^{4^j}+X^3+X+1$ by direct expansion. The elliptic
+irreducibility criterion and the individual order bounds for this
+family are in Sections~\ref{sec:elliptic-high-degrees}
+and~\ref{sec:geometric-affine-sparse-stabilizers}. The result here
+identifies its unique occurrence among the primitive rows in this
+range. The replay independently raises the degree-$66$ root to the
+index powers for the eight distinct primes
+$3,7,23,67,89,683,20857,599479$ dividing $2^{66}-1$.
+Since this row has $a+b=0$, the previously attained primitive
+threshold $20$ with all three valuations nonzero remains sharp
+through outer degree $22$, outside the four dyadic families.
+
+The native census marks odd monic composites by scanning all monic
+odd divisors up to half the seed degree. It generates the magnitudes
+from the bounds in Section~\ref{sec:three-point-sparse-pullback-bound},
+using a superset of the second-bit bound in the mixed divisibility
+case. For a magnitude, six fixed taps of a largest summand give all
+possible intersecting shifts; when all summands have fewer than six
+taps every pair is used. A candidate survives the weight test only
+if the full symmetric difference of the shifted binary-submask sets
+has at most five elements. Every printed polynomial is independently
+expanded over $\mathbb F_2$; all irreducible outputs with $d>1$
+receive complete order tests. For $d=1$ the sole normalized chart
+is $X/(1+X)$, an involution on irreducibles. Directly enumerating
+all weight-three and weight-five irreducible outputs therefore
+checks every degree-one row. For $8\le k\le11$ the native output
+also agrees with the independent Cartier classification for every seed.
+
+\begin{sloppypar}
+Compile \path{scripts/check_three_point_sparse_seed_census.cpp} with
+\texttt{-O3 -std=c++17 -fopenmp} and pass the executable to
+\path{scripts/check_three_point_sparse_seed_census.py}.
+\path{data/three-point-sparse-bounded-seed-census.json} records each
+nontrivial row and its index, with zero denoting a reducible
+polynomial, as well as the digest of the complete output per degree.
+\end{sloppypar}
