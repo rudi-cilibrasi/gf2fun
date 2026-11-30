@@ -1,0 +1,96 @@
+\section{Four sparse root orders from affine norms in coefficient degrees 275 to 302}
+\label{sec:1229-affine-norm-companions}
+
+Set $m=1229$, $q=2^m$, $H=\mathbb F_q$, and let $r$ be a root of
+$f=X^m+X^c+X^b+X^a+1$. For the four irreducible supports below,
+the ordinary remainder $P=X^s\bmod f$ is itself irreducible.
+Take a root $t$ of $P$, $K=\mathbb F_{2^d}$ with $d=\deg P$,
+and $E=HK$. In every row both $t$ and $f(t)$ generate $K^\times$.
+The two norms of $y=r+t$ are
+\[
+       N_{E/H}y=P(r)=r^s,\qquad N_{E/K}y=f(t).
+\]
+The first norm has exactly the order of the sparse root. The last
+column gives $L$ such that $\operatorname{ord}(y)>2^L$.
+\[
+\begin{array}{c|r|r|r}
+ (a,b,c)&s&d&L\\\hline
+ (14,24,275)&5045&275&1883\\
+ (14,40,283)&5013&283&1917\\
+ (2,43,279)&5029&285&1925\\
+ (27,32,302)&4937&302&2696
+\end{array}
+\]
+In fact a single cancellation gives all four companions. Put
+$h=m-4c$, which is positive in these rows. In $X^h f^4+f$ the
+term at degree $m$ cancels and $s=4m+h$. The other seven terms give
+\[
+ P=1+X^a+X^b+X^c+X^h(1+X^{4a}+X^{4b}).
+\]
+Irreducibility and the two constant-field orders follow by direct
+polynomial arithmetic and a prime-index test for every prime of $2^d-1$.
+Each $s$ and $d$ is coprime to $q-1$.
+For a lift of norm exactly $r$, choose $v$ with $dv\equiv1-s\pmod{q-1}$.
+Then $z=yr^v$ has norms $r$ and $f(t)$ and generates the same subgroup
+as $y$, since $r$ belongs to both cyclic subgroups.
+
+\paragraph{Minimum degree in a range of ordinary powers.}
+Among all $639\,166$ oriented sparse supports, the table gives every
+pair $(f,s)$ with $1229\le s\le65\,536$ for which the remainder
+$X^s\bmod f$ is irreducible of degree between two and $310$.
+The minimum for this search is therefore $275$.
+The reduced equation of Section~\ref{sec:1229-linear-fraction-norms}
+required the cleared polynomial itself to equal $f$. Here the
+polynomial $X^s+P$ can be a multiple of $f$.
+
+For the exhaustive test, let $F=X^m f(1/X)$ and $u_i=[X^i](1/F)$.
+In characteristic two the inverse series is the truncated product of
+$F(X^{2^j})$ for $j\ge0$. For $s=m+i$ the quotient of $X^s$ by $f$
+has coefficients $u_0,\ldots,u_i$ in descending order. If the remainder
+has constant term one, then $u_i=1$. Its degree is $m-(j-i)$, where
+$j$ is the next index after $i$ with $u_j=1$, by comparing the first
+omitted term of the inverse series. A degree at most $310$ thus requires
+at least $918$ zero bits following $u_i$. The verifier finds the
+corresponding runs of zero bytes and reconstructs each remainder from
+the trailing $m$ quotient coefficients. Odd weight and constant term
+one are necessary for an irreducible of degree greater than one.
+For each hit it independently computes $X^s\bmod f$ by modular powering.
+
+\paragraph{The quadratic projection and the order bounds.}
+For $d=302$, put $B=H\mathbb F_4$, $U=N_{E/B}y$.
+Over $\mathbb F_4$, $P$ splits into two degree-$151$ polynomials.
+Evaluating either at $r$ gives $U$ or its conjugate. Write
+$U=A+\omega C$, with $\omega^2+\omega+1=0$ and $A,C\in H$.
+Then $N_{B/H}U=A^2+AC+C^2=r^{4937}$. The trace of
+$U^{q-1}$ to $H$ is $C^2/r^{4937}$. Dickson powering at that trace
+passes all four prime-index tests for $q+1$. As $q-1$ and $q+1$
+are coprime, $\operatorname{ord}(U)=(q+1)\operatorname{ord}(r)$.
+Consequently $U$ is primitive in degree $2458$ precisely when $r$
+is primitive in degree $1229$.
+
+Use $B=H$ in the other three rows. Set $h=\lfloor([E:B]-1)/2\rfloor$.
+Every $t+r^{2^i}$, $0\le i<m$, is conjugate to $y$ over $K$.
+Form fractions with disjoint numerator and denominator supports among
+these factors, each of total degree $h$. All fractions lie in
+$\langle y\rangle$ and have norm one to $K$. They represent
+distinct cosets modulo $B^\times K^\times$. Indeed if their ratio
+is $ab$ with $a\in B^\times$, $b\in K^\times$, its norm to $K$
+gives $b^m\in B\cap K$. Since $m$ is coprime to $2^d-1$, it follows
+that $b\in B$. Clearing the denominators then gives a polynomial
+identity at $t$ of degree at most $2h<[E:B]$ over $B$.
+The polynomials are monic, and unique factorization recovers both
+supports with their multiplicities. The number of these cosets is
+\[
+  \sum_{i,j=1}^h \binom mi\binom{m-i}j
+                          \binom{h-1}{i-1}\binom{h-1}{j-1}.
+\]
+The subgroup contains $r$ and all of $K^\times$ by its two norms.
+For $d=302$ it also contains $U$, and $|B^\times\cap K^\times|=3$.
+Multiply the coset count by $(2^d-1)\operatorname{ord}(r)$ in the
+first three rows, and by $(2^{302}-1)(q+1)\operatorname{ord}(r)/3$
+in the fourth. All four roots pass the four known base prime-index
+tests and satisfy $r^{K_0}\ne1$, where $K_0$ is the product of the
+four primes. Using the certified residual prime floor gives the
+displayed bounds. Primitivity of the original sparse roots remains open.
+\path{scripts/check_1229_affine_norm_companions.py} verifies the
+four examples. Its \texttt{--census} option replays the power range.
