@@ -1,0 +1,72 @@
+\section{Two smaller simultaneous reductions of the thirty octic logarithms}
+\label{sec:1229-octic-joint-terminal-descent}
+
+Retain $q=1024$, $G=2^{1229}-1$, the primitive generator $g$, and the
+rational function $R=H_0/H_1$ of Section~\ref{sec:1229-octic-torus-reduction}.
+Write $L(P)=\log_g P(g)$ modulo $G$ and $h=L(H_1)$.
+All thirty binary irreducible octics have full logarithmic equations on
+a common list of \textbf{968 binary degree-forty places}. A second common
+list consists of \textbf{36 degree-sixteen and eight degree-forty places}.
+Every numerical offset in both sets of thirty equations is a unit modulo $G$.
+A degree-sixteen place has relative degree four over $\mathbb F_{2^{20}}$,
+and a degree-forty place has relative degree two.
+
+For an octic $P$, factor $H_1^8 P(R)=\prod_D D^{e_D}$.
+Since $g=R(g^q)$, the complete equation is
+\[
+                      q\sum_D e_D L(D)-L(P)=8qh .
+\]
+Ten of the pullbacks are themselves irreducible, eighteen factor into
+one octic and two degree-sixteen places, and two split into five octics.
+Two of the ten parents, $\mathtt{18b}$ and $\mathtt{18d}$, have known
+full logarithms. Their degree-forty children
+$\mathtt{159acc358e3}$ and $\mathtt{159b8470823}$ respectively have
+logarithms $q^{-1}L(P)+8h$. Both are primitive. The receipt supplies
+their full exponents and verifies them by direct powering.
+
+Each octic child occurs at most once among these pullbacks, since $R$
+sends its orbit to a unique orbit. The directed graph taking an octic
+child to its parent has just the fixed point $\mathtt{12b}$ and the
+cycle $(\mathtt{171},\mathtt{19f},\mathtt{1e7},\mathtt{1a9})$.
+The off-cycle edges form triangular blocks. The determinant of the
+thirty pullback rows on octics is therefore $(q-1)(q^4-1)$, a unit
+modulo $G$. Substitution of the two known children leaves the stated
+44 places. For the uniform degree-forty list, use eighteen quadratic
+covers from Section~\ref{sec:1229-octic-torus-reduction}, eleven
+pullback rows, and the known logarithm of $\mathtt{18d}$. The resulting
+integer determinant is $-2^{51}$. Factoring the selected sources and
+compacts, then inverting this matrix, gives exactly 968 terminal masks.
+
+\paragraph{Five places for the two Product octics.}
+Let $U,V,S,T,D$ have hexadecimal masks
+$\mathtt{1b3f1},\mathtt{1f1bf},\mathtt{18361},\mathtt{19f53},
+\mathtt{10148edd571}$ respectively. The first four have degree sixteen
+and $D$ has degree forty. If $a=q/(q-1)\bmod G$, then
+\[
+\begin{split}
+ &L(\mathtt{12b})+L(\mathtt{1d7})+a\bigl(L(U)+L(V)\bigr)\\
+ &\qquad -q\bigl(L(S)+L(T)\bigr)-q^2L(D)
+       =\bigl(8a-8q(q+1)\bigr)h \pmod G .
+\end{split}
+\]
+Indeed the three pullbacks with parent $\mathtt{12b},\mathtt{1d7},
+\mathtt{11d}$ have factors $(\mathtt{12b},U,V)$,
+$(\mathtt{11d},S,T)$ and $(D)$, respectively.
+The right side is the full logarithm of a primitive element.
+In the Product denominator of Section~\ref{sec:1229-product-quadratic-sector},
+both octics occur with coefficient $-5$. Checking the five new masks
+against the $1\,089\,547\,368$ original records and the subsequent
+numerical substitutions gives zero previous coefficient for each.
+After replacement, the signed support consists of $1\,068\,169\,225$
+degree-forty places and four degree-sixteen places. Its updated known
+multiplier is primitive. Computing the sparse-root index still requires
+information about the residual product.
+
+\begin{sloppypar}
+The full exponents, row choices and terminal digests are in
+\path{data/degree-1229-octic-joint-terminal-descent.json}.
+\path{scripts/check_1229_octic_joint_terminal_descent.py} factors the
+pullbacks and cover polynomials and checks all sixty eliminated
+equations in the original field. It also accepts an independent NTL
+power verifier and the optional full Product sector replay.
+\end{sloppypar}
