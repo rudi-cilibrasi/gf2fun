@@ -1,0 +1,95 @@
+\section{Collective projective equations for the degree-44 Seroussi place}
+\label{sec:1229-seroussi-collective-pencils}
+Let $P$ be the literal degree-$44$ Seroussi place, $q=1024$,
+$B_d=\mathbb F_{q^d}$, and $R=[6]/(T^2+T+[246])$.
+Take the quadratic-pole pencil $g_0$ of
+Section~\ref{sec:1229-seroussi-forty-four-quadratic-pole} and the
+original halving pencil $g_1$ of Section~\ref{sec:1229-height-two-complement-halves}.
+Both are projectivities over $B_{22}$. Their compact quotients give
+distinct degree-$22$ places $D_0,D_1$ over $B_1$.
+
+Each source $g_i^{-1}\mathbb P^1(B_1)$ lies in the larger subline
+$U_i=g_i^{-1}\mathbb P^1(B_2)$. Take \emph{every} $B_1$-subline of
+each $U_i$ and all its $B_1$-coefficient conjugates.
+This gives $2{,}147{,}485{,}696$ rows modulo coefficient conjugacy.
+In their signed place equations over $B_1$ the three columns satisfy
+\[
+                 \operatorname{col}(P)
+        =\operatorname{col}(D_0)+\operatorname{col}(D_1).
+\]
+Specifically, $P$ occurs in just the two original rows and $D_i$
+occurs only in row $i$, with the same coefficient as $P$ there.
+Consequently, even given the logarithms of all the other places, these
+rows determine only $\log w(P)+\log w(D_i)$ for $i=0,1$ on the
+cofactor component. An independent logarithm for either $D_i$ suffices.
+More generally an additional equation with
+$e_P-e_{D_0}-e_{D_1}$ a unit modulo $C$ determines $\log w(P)$ once
+its other terms are known.
+
+\paragraph{Counting all incidences.}
+A superscript $(q^j)$ acts on coefficients. The $44$ sublines
+$U_i^{(q^j)}$, $0\le j<22$, are distinct. This is tested by checking
+whether a projective transition matrix is defined over $B_2$.
+A triple determines its containing $B_2$-subline, so the $B_1$-sublines
+in distinct $U_i^{(q^j)}$ are distinct. Within each one there are
+$|\mathrm{PGL}_2(B_2)|/|\mathrm{PGL}_2(B_1)|=q(q^2+1)$ choices.
+On taking coefficient conjugates every such row has orbit length $22$.
+
+Use $g=g_i^{(q^j)}$. Its $B_1$-sublines are represented by the
+nonsingular Hermitian forms
+\[
+ H(u,v)=a u v+b u+b^q v+c,\qquad a,c\in B_1,\quad b\in B_2,
+ \qquad ac+b b^q\ne0,
+\]
+up to $B_1^\times$ scaling. A source point $t$ satisfies
+$H(g(t),g(t)^q)=0$. A compact root $t$ satisfies
+$H(g(R(t)),g^{(q)}(t))=0$. Both tests use homogeneous coordinates
+at poles. The cleared compact is a nonzero homogeneous cubic:
+substitution of $R$ and $T$ sends the four bilinear coefficients
+injectively to the four coefficients of a cubic.
+
+Take $\alpha=T\bmod P$ in $B_{44}$ and let $d_0,d_1\in B_{22}$ be
+the two compact roots at that choice of $\alpha$. At each marker
+$t\in\{\alpha,d_0,d_1\}$ the compact test is a linear equation in
+the four $B_1$-coordinates of $(a,b,c)$. The checker computes their
+rank using the Moore matrix of the four coefficient values.
+For each $i$ the rank is three exactly at $(j,t)=(0,\alpha)$ and
+$(0,d_i)$, with nonsingular kernel form. In every other case it is
+four. None of the markers lies in any of the $44$ source sublines
+$U_i^{(q^j)}$. The known row has simple compact factors consisting of
+the quadratic of $\alpha$ over $B_{22}$ and $T+d_i$. Their coefficient
+norms are respectively $P$ and $D_i$, each with multiplicity one.
+This proves the column identity.
+
+\paragraph{Source and compact supports.}
+In fact no source point in any of the $44$ sublines occurs in any
+compact in this family. By conjugacy it suffices to take
+$g=g_0$ or $g_1$ for the compact and $h=g_k^{(q^j)}$ for the source.
+Put $t=h^{-1}(z)$, $u=g(R(t))=U_n/U_d$ and
+$v=g^{(q)}(t)=V_n/V_d$. The source parameter $z$ runs over
+$\mathbb P^1(B_2)$. The pairs of homogeneous polynomials for $u,v$
+have degrees two and one. A necessary condition for incidence is
+$B_2$-linear dependence of the values of the four cubics
+\[
+                 U_nV_n,\quad U_nV_d,\quad U_dV_n,\quad U_dV_d.
+\]
+The four coefficientwise $q^{2j}$-twists, $0\le j<4$, give a
+homogeneous Moore determinant of degree $12$ because the parameter
+is fixed by $q^2$. Its $B_2$-roots are found by a polynomial gcd,
+including a separate leading-coefficient test at infinity. In the
+two identity parametrizations $v=z$ the determinant vanishes
+identically. Nonsingularity then forces $u\in\mathbb P^1(B_2)$,
+which is tested by the degree-four determinant comparing $u$ with
+its coefficientwise $q^2$-twist. Over the $88$ comparisons the
+only ten candidates all give singular Hermitian forms.
+
+Finally, within each individual $U_i$ the compacts of distinct
+circles have disjoint geometric root sets. Two distinct nonsingular
+Hermitian equations give different projectivities between $u$ and
+$v$. Agreement at a point forces $v$, and hence $u$, into
+$\mathbb P^1(B_4)$ by their quadratic coincidence equation over $B_2$.
+In the parametrization $v=z$, the degree-four determinant comparing
+$u$ with its coefficientwise $q^4$-twist has no $B_4$-root for either
+$i$. \path{scripts/check_1229_seroussi_collective_pencils.py} and its
+adjacent NTL source reconstruct the two pencils from the literal
+place and replay all ranks, eliminants and subfield tests.
