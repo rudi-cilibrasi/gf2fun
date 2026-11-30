@@ -4,6 +4,10 @@ Run with NumPy, SymPy and python-flint. --sparse-backend takes the NTL executabl
 built from check_1229_height_two_cubic_norms.cpp together with --signed-bank and
 --projected-roots. --generator and --orders-backend replay both small-prime
 logarithms and all large-prime tests from the original finite field.
+Build --generator from check_1229_height_two_norm_pairs.cpp and --orders-backend
+from check_1229_height_two_cubic_orders.cpp with -O3 -march=native -std=c++17
+-fopenmp -lntl -lgmp (link libraries after the source). --export writes one
+row per irreducible cubic, ordered by its two Hermitian coefficients a,c.
 """
 
 import argparse
@@ -53,7 +57,7 @@ def transform(values):
 
 def circle_logs(logs, modulus, geometry):
     """All real circle sums by the Fourier slice identity on the additive plane."""
-    masks, _, children, _, split, compact = geometry
+    masks, _, children, parents, split, compact = geometry
     trace, norm = np.divmod(masks, Q)
     dtype = np.int64 if modulus <= PRIMES[1] else object
     logs = np.asarray(logs, dtype=dtype)
@@ -82,8 +86,11 @@ def circle_logs(logs, modulus, geometry):
     poles = sum(int(x) for x in all_logs[children[-1]])
     require(
         Q * poles % modulus == modulus - 1
+        and np.all(
+            (all_logs[parents] + Q * (poles - all_logs[children[parents]].sum(axis=1))) % modulus == 0
+        )
         and np.all((sums.flat[split] + Q * (poles - all_logs[compact].sum(axis=1))) % modulus == 0),
-        "incorrect pole or split compact equation",
+        "incorrect pole, pullback or split compact equation",
     )
     selection = np.ones((Q, Q), dtype=bool)
     selection[coords, squares] = False
@@ -244,6 +251,21 @@ def check(args):
         logs = cofactor_exponents(args.cofactor)
         keys, cofactor_values = circle_logs(logs, COFACTOR, geometry)
         profiles.append(cofactor_values)
+        if "cubic_C_sha256" in record:
+            from collections import Counter
+
+            width = (COFACTOR.bit_length() + 7) // 8
+            fingerprint = hashlib.sha256()
+            indices = Counter()
+            for a, b, e in zip(*profiles):
+                e = int(e)
+                fingerprint.update(e.to_bytes(width, "little"))
+                indices[gcd(e, COFACTOR) * (1 if a else PRIMES[0]) * (1 if b else PRIMES[1])] += 1
+            require(
+                fingerprint.hexdigest() == record["cubic_C_sha256"]
+                and dict(indices) == {int(k): v for k, v in record["irreducible_cubic_indices"].items()},
+                "incorrect irreducible cubic exponents or indices",
+            )
         print(
             "Irreducible cubics with unit cofactor exponent:",
             sum(gcd(int(x), COFACTOR) == 1 for x in cofactor_values),
@@ -333,7 +355,9 @@ def check(args):
         residues = cofactor_check(logs, args.jobs)
         if "cofactor_products" in record:
             require(
-                residues == [int(x) for x in record["cofactor_products"]], "wrong cubic cofactor products"
+                residues == [int(x) for x in record["cofactor_products"]]
+                and all(gcd(x, COFACTOR) == 1 for x in residues),
+                "wrong cubic cofactor products",
             )
     if args.export:
         with args.export.open("w", newline="") as stream:

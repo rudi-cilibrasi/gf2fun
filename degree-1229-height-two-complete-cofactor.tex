@@ -1,0 +1,41 @@
+\clearpage
+\section{The complete height-two cofactor logarithms and exact norm orders}
+\label{sec:1229-height-two-complete-cofactor}
+
+In model $(6,246)$, all $524{,}800$ normalized cofactor logarithms
+are in \path{data/degree-1229-height-two-cofactor.h2log}.
+For each label let $e_t$ be its decoded residue. All $524{,}800$
+identities $W_t^K=(W_0^K)^{e_t}$ hold in the original field.
+Independently the vector satisfies all $262{,}656$ pullbacks and
+$698{,}021$ split-circle equations, and its Seroussi quartic exponent
+agrees with the earlier direct projection. The anchor has full
+order by Section~\ref{sec:1229-height-two-anchor-order}.
+The index formula in Section~\ref{sec:1229-height-two-primary-orders}
+therefore gives an exact order for every norm without a factorization of $C$.
+Exactly $524{,}779$ linear norms are primitive, thirteen have index
+$36{,}871$, and eight have index $46{,}703$.
+The $24{,}198{,}260$-byte archive reconstructs every residue of the
+solver output. The receipt in \path{data/degree-1229-height-two-cofactor.json}
+contains both checksums. From the repository root run
+\begin{verbatim}
+python scripts/check_1229_height_two_primary_orders.py \
+  --cofactor data/degree-1229-height-two-cofactor.h2log
+\end{verbatim}
+to decode the table and check its equations. With the optional NTL backend
+this command also repeats every original-field power.
+
+\paragraph{Cubic polynomials and reduced fractions.}
+The index tables in Section~\ref{sec:1229-height-two-cubic-census} give
+the full group indices. To see this for reducible cubics, let $l_i$ be
+the cofactor logs of the $q$ linear factors and $a_j$ those of all $q^2$
+monic quadratics. Evaluate
+\[
+              F(X)=\prod_{i=1}^q(X-l_i)
+\]
+at all $a_j$ and $-a_j$. The product of the values at each sign is a
+unit modulo $C$. This simultaneously checks the cofactor orders of
+every polynomial and fraction, including the repeated factorizations
+that are counted just once in the table.
+All $349{,}867$ irreducible cubic logs obtained from the circle formulas
+are units modulo $C$, and direct powering verifies every exponent.
+Consequently $349{,}849$ of these cubic norms are primitive.

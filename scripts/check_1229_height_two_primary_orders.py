@@ -7,12 +7,14 @@ built from check_1229_height_two_norm_pairs.cpp with NTL, GMP and OpenMP.
 
 --cofactor accepts the solver's logs-C.npz, its containing directory, or the
 normalized .h2log archive. The compact archive uses the translated-circle decoder.
-The backend also verifies every projected exponent by field powering before
-the script reports exact orders. --export FILE writes the per-label census as
+With the published cofactor receipt, a CPU replay checks the dense digest,
+all pullbacks and split circles, and the exact index counts. The optional
+backend verifies every projected exponent by field powering. --export FILE writes the per-label census as
 CSV, compressed when the name ends in .gz. Without cofactor data the export
 contains only the four flags and the part of the index supported on known primes.
 """
 import argparse
+from collections import Counter
 import csv
 import gzip
 from hashlib import sha256
@@ -61,8 +63,8 @@ def main():
     parser.add_argument('--cofactor',type=Path)
     parser.add_argument('--export',type=Path)
     args = parser.parse_args()
-    if args.threads < 1 or (args.cofactor and not args.backend):
-        parser.error('use a positive thread count and supply --backend when checking cofactor exponents')
+    if args.threads < 1:
+        parser.error('use a positive thread count')
 
     data = json.loads(RECORD.read_text())
     label_bytes = labels()
@@ -89,6 +91,24 @@ def main():
             'first prime differs from the solved logarithm table')
 
     exponents = cofactor_exponents(args.cofactor) if args.cofactor else None
+    report_path=DATA/'degree-1229-height-two-cofactor.json'
+    published=None
+    if exponents is not None and report_path.is_file():
+        published=json.loads(report_path.read_text())
+        width=published['dense_width']
+        dense_hash=sha256()
+        for exponent in exponents:
+            dense_hash.update(exponent.to_bytes(width,'little'))
+        require(dense_hash.hexdigest()==published['dense_sha256'],'cofactor table differs from the published vector')
+        if args.cofactor.suffix=='.h2log':
+            require(sha256(args.cofactor.read_bytes()).hexdigest()==published['archive_sha256'],
+                    'incorrect compact archive')
+    if exponents is not None and not args.backend:
+        require(published is not None,'a checked cofactor receipt or an original-field backend is required')
+        from check_1229_height_two_cubic_census import circle_logs
+        from check_1229_height_two_translated_circles import model
+        circle_logs(exponents,COFACTOR,model())
+        print('Verified all 262,656 pullbacks and 698,021 split-circle equations modulo the cofactor.')
     if args.backend:
         field, = [r for r in load_json('degree-1229-frobenius-models.json') if r['q'] == Q]
         params = model_parameters(field,data['model']) + list(PRIMES)
@@ -115,6 +135,9 @@ def main():
         # Every projected norm is a power of W0^K by the field checks above.
         # The norms generate H*, so W0^K then generates its order-C subgroup.
         index = [known[mask]*gcd(e,COFACTOR) for e,mask in zip(exponents,flags)]
+        if published is not None:
+            require(dict(Counter(index))=={int(k):v for k,v in published['indices'].items()},
+                    'incorrect exact order census')
         print(f'{index.count(1):,} primitive norms across {len(set(index)):,} exact group indices.')
     if args.export:
         opener = gzip.open if args.export.suffix == '.gz' else open

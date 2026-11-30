@@ -2,6 +2,20 @@
 
 This calculation recovers 524,800 normalized linear-norm logarithms in the height-two model $(u,v)=(6,246)$ of degree 1,229. The modulus $C$ is the 943-bit unfactored cofactor defined in `scripts/check_degree_1229.py`. The full-rank certificate and the individual exponent of the Seroussi quartic can be checked independently of the full vector recovery. The prime-36,871 calibration is archived in `data/degree-1229-height-two-radon-36871.bin.gz`.
 
+## Use the published cofactor table
+
+The [compact archive](../../data/degree-1229-height-two-cofactor.h2log) stores all 524,800 exponents in 24,198,260 bytes. In trace–norm label order, entry $e_t$ satisfies $W_t^K=(W_0^K)^{e_t}$, where $K=(2^{1229}-1)/C$. The [receipt](../../data/degree-1229-height-two-cofactor.json) gives the packed and decoded hashes and the exact index counts.
+
+From the repository root, the following CPU command checks the normalized archive, all 262,656 pullbacks and all 698,021 split-circle equations. It exports the exact order of every norm.
+
+```sh
+uv run --no-project --with numpy --with sympy --with python-flint==0.9.0 \
+  python scripts/check_1229_height_two_primary_orders.py \
+  --cofactor data/degree-1229-height-two-cofactor.h2log --export /tmp/height-two-orders.csv.gz
+```
+
+To independently check every exponent by field powering, add `--backend /path/to/norm-bank`, using the executable built from [the NTL generator](../check_1229_height_two_norm_pairs.cpp). In Python, `cofactor_exponents(path)` from [the order verifier](../check_1229_height_two_primary_orders.py) returns the 524,800 canonical residues.
+
 ## Run from a clean checkout
 
 Use Linux, a CUDA 12-compatible NVIDIA GPU, a C++17 compiler and the NTL development library. The full solve also uses FLINT's polynomial arithmetic on the CPU. From the repository root, choose a persistent directory with at least 1 GiB free beyond the software environment.

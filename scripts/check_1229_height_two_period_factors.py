@@ -4,7 +4,7 @@ import gzip
 import json
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
-from math import gcd
+from math import gcd, prod
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +17,7 @@ from check_1229_height_two_sparse_pencils import pencil_through
 from period_coordinate import mask_of
 from check_1229_three_prime_logarithms import require
 from check_factor_base import DATA, polynomial
-from check_degree_1229 import COFACTOR, GROUP, KNOWN
+from check_degree_1229 import COFACTOR, GROUP, KNOWN, PRIMES
 
 RECEIPT = DATA / "degree-1229-height-two-period-factors.json"
 PRIME = 36871
@@ -93,7 +93,7 @@ def check_rows(rows, profiles=False, cofactor=None, export=None, census=None, jo
         print("Verified all 3,782 cubic and 2,773 quartic incidences in the nine sources.")
 
     index = scalar_labels()[1]
-    logs = np.frombuffer(gzip.decompress((DATA/"degree-1229-height-two-radon-36871.bin.gz").read_bytes()),
+    small_logs = np.frombuffer(gzip.decompress((DATA/"degree-1229-height-two-radon-36871.bin.gz").read_bytes()),
                          dtype="<u2")
     def label(a):
         j = index[Q*restrict[bits(a+a**Q)]+restrict[bits(a**(Q+1))]]
@@ -106,8 +106,7 @@ def check_rows(rows, profiles=False, cofactor=None, export=None, census=None, jo
     hroots = h.roots()
     hlabels = [label(a) for a,j in hroots for _ in range(j)]
     modulus = COFACTOR if cofactor is not None else PRIME
-    if cofactor is not None:
-        logs = cofactor_exponents(cofactor)
+    logs = cofactor_exponents(cofactor) if cofactor is not None else small_logs
 
     def get_log(i):
         return int(logs[i])
@@ -126,6 +125,9 @@ def check_rows(rows, profiles=False, cofactor=None, export=None, census=None, jo
         require(projected_anchor.pow_mod(exponent,ambient) == h.pow_mod(GROUP//modulus,ambient),
                 f"original-field exponent failed at {name}")
         checked[name] = {"exponent":str(exponent),"gcd_with_modulus":str(gcd(exponent,modulus))}
+        if modulus==COFACTOR:
+            failed=[p for p in PRIMES if h.pow_mod(GROUP//p,ambient).is_one()]
+            checked[name]["exact_index"]=str(gcd(exponent,COFACTOR)*prod(failed))
         values[name],exponents[name] = h,exponent
     output = []
     for r in rows:
@@ -164,7 +166,7 @@ def check_rows(rows, profiles=False, cofactor=None, export=None, census=None, jo
             numerator = (2*sum(table(i) for i in source_labels)+2*Q*sum(table(i) for i in hlabels)
                          -Q*sum(table(i) for i in ulabels))
             return numerator*pow(2*Q*multiplicity,-1,m)%m
-        e = exponent_at(lambda i: int(logs[i]),PRIME)
+        e = exponent_at(lambda i: int(small_logs[i]),PRIME)
         relative = exponent_at(get_log,modulus)
         key = f"{name}-{j}"
         verify_value(key,polynomial(int(old[key]["power_basis_hex"],16)),relative)
@@ -195,6 +197,9 @@ def check_rows(rows, profiles=False, cofactor=None, export=None, census=None, jo
         h = values[key1]**2*values[key2]%ambient
         e = (2*exponents[key1]+exponents[key2])%modulus
         verify_value("joint"+(suffix or "-cubics"),h,e)
+    require(len(rows)==6 and all((r["log_to_anchor_mod_36871"],r["factor_degrees"]) ==
+                                 (e,profile) for r,(_,_,e,profile) in zip(rows,output,strict=True)),
+            "incorrect projected exponent or factorization profile")
     if export is not None:
         result = {"modulus":str(modulus),"anchor":"height-two (6,246) W0","elements":checked}
         tmp = export.with_suffix(".tmp")
@@ -206,9 +211,6 @@ def check_rows(rows, profiles=False, cofactor=None, export=None, census=None, jo
 def main(profiles=False, cofactor=None, export=None, census=None, jobs=2):
     rows = json.loads(RECEIPT.read_text())
     observed = check_rows(rows,profiles,cofactor,export,census,jobs)
-    require(len(rows)==6 and all((r["log_to_anchor_mod_36871"],r["factor_degrees"]) ==
-                                 (e,profile) for r,(_,_,e,profile) in zip(rows,observed,strict=True)),
-            "incorrect projected exponent or factorization profile")
     for name,j,e,profile in observed:
         print(f"{name}, j={j}, normalized log {e}, largest complement degree {max(profile)}.")
     print("Verified all six compact identities, each factor's sparse incidence, and all six normalized exponents.")

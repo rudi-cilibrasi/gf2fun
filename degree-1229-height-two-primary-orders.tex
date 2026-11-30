@@ -16,8 +16,15 @@ The $21$ exceptional labels and flag digest are in
 \path{data/degree-1229-height-two-primary-orders.json}.
 The verifier \path{scripts/check_1229_height_two_primary_orders.py}
 accepts the norm-bank backend from Section~\ref{sec:1229-weighted-cubic-fibres}.
-Given a completed cofactor vector it also checks every identity
+Using the published cofactor vector it also checks every identity
 $W_t^K=(W_0^K)^{e_t}$ by direct field powering. Since the $W_t$
 generate $H^\times$, these identities imply that $W_0^K$ has order $C$.
 The exact index of each $W_t$ is then $\gcd(e_t,C)$ times the
 product of its failed known primes.
+
+All cofactor logarithms are units modulo $C$. The three exact indices
+are therefore $1$, $36871$ and $46703$, with counts $524779$, $13$
+and $8$. The complete vector is in
+\path{data/degree-1229-height-two-cofactor.h2log}. Its decoded values
+satisfy every pullback and split circle, and all $524800$ projected
+powers have also been checked directly in the original field.
