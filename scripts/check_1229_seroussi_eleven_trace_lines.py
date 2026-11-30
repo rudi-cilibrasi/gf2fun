@@ -184,7 +184,7 @@ def run(args):
     delta = polynomial(int(rec['increment']['coordinate'],16))
     require(delta_log==int(rec['increment']['log']),'incorrect numerical increment')
     selected = signed_product(terms,field,sc)
-    require(rec['increment']['index']==1,'incorrect increment index')
+    require(rec['increment']['index']==1 and gcd(delta_log,COFACTOR)==1,'incorrect increment index')
     native_checks(args.norm_backend,model_data,{
         packed(selected):(int(rec['increment']['coordinate'],16),delta_log),
         int(new['mask'],16):(int(new['coordinate'],16),new_e),

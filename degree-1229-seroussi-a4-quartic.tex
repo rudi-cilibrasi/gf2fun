@@ -1,0 +1,72 @@
+\section{A tetrahedral pencil for a Seroussi quartic without a cubic pencil}
+\label{sec:1229-seroussi-a4-quartic}
+
+The irreducible quartic with packed coefficient mask
+$P=\mathtt{1dbaebb2480}$ occurs with exponent $+1024$ in the
+degree-eleven equation of Section~\ref{sec:1229-seroussi-eleven-trace-lines}.
+It admits no pencil of degree at most three over $B=\mathbb F_{1024}$
+for the rational map $R=u/h$, where $u=[6]$ and $h=X^2+X+[246]$.
+Nevertheless its norm to the $1024$th power equals a primitive
+numerical multiplier times a signed product of $682$ cubic norms.
+This substitutes directly into that equation. The alternative
+support has $12{,}576{,}181$ cubics and $9{,}707{,}915$ quartics;
+the resulting multipliers for the degree-eleven place, the
+degree-$44$ place and the Seroussi root are all primitive.
+
+Consider $f(w)=w(w+1)^3$. On setting $w=t^3$ one has
+$f(w)=(t^4+t)^3$. The latter degree-$12$ map is the quotient by the
+affine group $t\mapsto\lambda t+c$ for
+$\lambda\in\mathbb F_4^\times$ and $c\in\mathbb F_4$, which is $A_4$.
+A noncube value $v\in B^\times$ gives a fibre of type $(1,3)$.
+Indeed, choose $y^3=v$ and write $y^q=\lambda y$ with
+$\lambda\ne1$. On the four solutions of $t^4+t=y$, the map
+$t\mapsto\lambda^{-1}t^q$ has affine multiplier $\lambda^{-1}$
+and the same permutation as Frobenius on their cubes. For a nonzero
+cube choose $y\in B$; the permutation is a translation and is trivial
+precisely when $\operatorname{Tr}_{B/\mathbb F_4}(y)=0$. This gives
+$85$ split nonzero fibres, $256$ of type $(2,2)$ and $682$ of
+type $(1,3)$. The fibres at zero and infinity are supported on
+rational points. These statements apply to every $f\circ M$ for
+$M\in\operatorname{PGL}_2(B)$.
+
+Here take $M=N/D=([515]X+[757])/(X+[442])$. Put
+$N'=hN(R)$, $D'=hD(R)$, $v=DD'$ and
+$\delta=[515][442]+[757]$. The off-diagonal factor of the compact
+equality $f(M(X))=f(M(R(X)))$ is
+\[
+ \Phi=NN'v^2+\bigl(\delta(Xh+u)+v\bigr)^3 .
+\]
+This follows from
+$f(w)+f(z)=(w+z)(wz+(w+z+1)^3)$.
+The full compact numerator is $\delta(Xh+u)\Phi$.
+The factors of $\Phi$ have monic masks $\mathtt{123fee}$,
+$\mathtt{5f2e794d}$ and $P$, of degrees $2,3,4$ respectively.
+For the norm equation, write $A=N(N+D)^3$, $D_4=D^4$ and let $J$
+be the full compact numerator. In the original field,
+\[
+ J(x)^q=h(x)^{4q}\bigl(A(x)^qD_4(x)+D_4(x)^q A(x)\bigr).
+\]
+The expression in parentheses is the product of $D_4(x)$ and
+$A(x)+cD_4(x)$ over $c\in B$. Since $w(h)^{4q}=W_0^{-2}$,
+all linear, quadratic and known real-circle cubic terms give a
+numerical multiplier. The signed unknowns are $681$ source cubics of
+weight $+1$ and one compact cubic of weight $-1024$. Of these, $26$
+already belong to the preceding support and none cancels.
+
+For the degree-three obstruction, take $x=X\bmod P$, $y=R(x)$,
+$s=x+y$, $t=xy$. In the order $01,02,03,12,13,23$, the six
+columns of divided differences $(x^iy^j+x^jy^i)/(x+y)$ for
+$i<j\le3$ are $1,s,s^2+t,t,st,t^2$. The $B$-linear map into
+$B[X]/P$ has rank four. On its two-dimensional kernel the Pl\"ucker
+quadratic $z_{01}z_{23}+z_{02}z_{13}+z_{03}z_{12}$ is an
+irreducible binary quadratic form. Thus there is no decomposable
+nonzero vector in the kernel, ruling out every real pencil of
+degree at most three.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_a4_quartic.py} computes the kernel
+and the full factorization, calibrates the numerical terms, and
+tests the exact equation and multiplier orders in the original field.
+\path{data/degree-1229-seroussi-a4-quartic.json} contains the
+coordinates, cofactor exponents and signed incidence counts.
+\end{sloppypar}
