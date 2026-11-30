@@ -1,0 +1,106 @@
+\section{Disjoint quartic products for the real Seroussi pencil}
+\label{sec:1229-seroussi-real-blocks}
+
+In the notation of Section~\ref{sec:1229-seroussi-cubic-fibre-system},
+the $262\,144$ unknown quartics split into $512$ disjoint sets of $512$.
+The $241$ prescribed quartics belong to distinct sets. In $80$ sets
+the product of the quartic norms is primitive in
+$H=\mathbb F_{2^{1229}}$. Exactly $42$ of those products contain a
+prescribed quartic. Each of these $42$ norms therefore generates
+$H^\times$ together with the product of the other $511$ norms in its set.
+
+Use $B=\mathbb F_q$, $k=\mathbb F_{q^2}$, $q=1024$, and the same
+quadratics $f,g\in B[T]$. Subscripts on these two polynomials denote
+coefficients. Their unique finite parameter with zero linear coefficient is
+$t_0=f_1/g_1=[451]$; the fibre there is a constant times $(T+s_0)^2$
+with $s_0=[284]$. Set $c=t_0^2=[753]$. For $b\in B$ with $b\ne t_0$
+the circle
+\[
+ t\bar t+b(t+\bar t)+c=0,\qquad \bar t=t^q,
+\]
+has $q+1$ points in $k$, of which only $t_0$ is real. Every nonreal $t$
+occurs on a unique such circle since $t+\bar t\ne0$ and the circle at
+$b=t_0$ has no nonreal point.
+
+\paragraph{A trace test for an entire circle.}
+Write $t=t_0+z$, $a_i=f_i+t_0g_i$, and
+\[
+ \Delta=\frac{a_0g_2+a_2g_0}{g_1^2}
+          +\sqrt{\frac{a_0a_2}{g_1^2}}=[409].
+\]
+At a nonreal parameter both the leading and linear coefficients of
+$f+t g$ are nonzero. Its quadratic irreducibility test is the absolute
+trace of $(a_0+zg_0)(a_2+zg_2)/(zg_1)^2$.
+The constant term lies in $B$ and has zero absolute trace in $k$;
+invariance of absolute trace under squaring reduces the test to
+$\operatorname{Tr}_{k/\mathbb F_2}(\Delta/z)=1$. On the circle,
+$z\bar z=(b+t_0)(z+\bar z)$, so the test becomes
+\[
+ \operatorname{Tr}_{B/\mathbb F_2}\bigl(\Delta/(b+t_0)\bigr)=1 .
+\]
+Exactly $512$ centres satisfy it. Each contributes $512$ distinct monic
+quartics $P$ over $B$, one per conjugate pair of nonreal parameters.
+Indeed the irreducible quadratics $f+t g$ and $f+\bar t g$ are distinct
+up to scaling since $f,g$ are independent. Taking their monic product
+gives an irreducible quartic. Its factors over $k$ recover the parameter
+pair, proving disjointness.
+
+\paragraph{The norm identity.}
+Let $F=h^2 f([6]/h)$, $G=h^2 g([6]/h)$ and
+$J_b=Ff+b(Fg+Gf)+cGg$. For any of the $512$ centres, writing
+$\mathcal P_b$ for its set of quartics gives
+\[
+             Y_b=\prod_{P\in\mathcal P_b}w(P)
+                 =\frac{W_0}{W_{s_0}}\,w(J_b)^q .
+\]
+Indeed $f^{q+1}+b(f^qg+fg^q)+cg^{q+1}$ is proportional to
+$(T+s_0)^2\prod_{P\in\mathcal P_b}P(T)$.
+Its value at $x$ is $J_b(x)^q/h(x)^{2q}$.
+Use $xh(x)^q=[6]$, note that nonzero constants in $B$ have norm one,
+and recall that $W_s=w(T+s)^2$ for $s\in B$.
+
+No compact has a factor of odd degree. To see this, let $B'/B$ have odd
+degree and write $A=f/g$, $R=[6]/h$, both as projective maps. For
+$t\ne t_0$ in $\mathbb P^1(B')$ a rational point above $t$ under $A$ requires
+\[
+ \operatorname{Tr}_{B'/\mathbb F_2}
+ \left(\frac{g_0g_2}{g_1^2}+\frac{\Delta}{t+t_0}\right)=0 .
+\]
+This is the same quadratic test, with the reciprocal zero at infinity;
+a fibre with zero leading coefficient satisfies it as well.
+If $J_b(s)=0$ for $s\in B'$, the pair $u=A(R(s)),v=A(s)$ satisfies
+$uv+b(u+v)+c=0$ projectively. If one equals $t_0$ they both do, which
+would force $s=R(s)=s_0$, whereas $R([284])=[443]$.
+Otherwise $1/(u+t_0)+1/(v+t_0)=1/(b+t_0)$, including when one target
+is infinite. Adding the two required traces now gives one by oddness of
+the extension degree and the active-centre test, a contradiction.
+All compact factors in the finite enumeration are simple. Their degrees
+and incidences with the prescribed quartics are as follows.
+\[
+\begin{array}{c|rr}
+ \text{degrees over }B & \text{centres}&\text{with a prescribed quartic}\\ \hline
+ 2,2,2&80&42\\
+ 2,4&249&109\\
+ 6&183&90
+\end{array}
+\]
+The $249$ extra quartics are distinct, lie outside $\bigcup_b\mathcal P_b$,
+and do not occur in the earlier $564$-quartic catalogue.
+For each of the $80$ completely factored rows the three quadratic norms
+are scalar norms $W_t$, where the trace and norm of $t$ are the two
+coefficients of the monic quadratic. Each resulting base-$W_0$ exponent
+of $Y_b$ modulo $C$ is a unit, and each of its four known prime-index
+powers differs from one in $H$.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_real_blocks.py} regenerates all quartics
+using $v=t+\bar t\in B^\times$. The admissible conjugate pairs satisfy
+$\operatorname{Tr}_{B/\mathbb F_2}((b+t_0)/v)=1$, and their quartic is
+the monic associate of $f^2+vfg+(bv+c)g^2$. The replay multiplies every
+quartic in $B[T]$, factors every compact, and checks the projected powers
+and primary components against the original ten-conjugate field norms
+using \path{scripts/check_1229_height_two_norm_bank.cpp} and
+\path{data/degree-1229-seroussi-real-blocks.bin.gz}. The optional
+\texttt{--csr} check also compares each of the $80$ complete source rows
+and its cofactor exponent with the repaired square system.
+\end{sloppypar}
