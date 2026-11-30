@@ -1,0 +1,321 @@
+\section{Prescribing primitive factors in every degree and sieving quaternary norm pentanomials}
+\label{sec:quaternary-pentanomial-tap-sieve}
+
+Every sufficiently large binary degree $n$ admits a squarefree trinomial
+and a family of normalized pentanomials sharing primitive factors in
+an unbounded number of degrees, including a factor with an element of
+order $>n^{1-\epsilon}$. One of these pentanomials always has tap $2$.
+The proof below also gives a fixed pattern of taps $a,3a,4a$ in every
+degree. These assertions concern factors. Whole-polynomial primitivity
+in every degree remains open.
+
+Begin with the four quaternary norm polynomials. Fix $b$ coprime to $6$ and let $b/4<a<b/2$, $(a,b)=1$ and
+$a\equiv-b\pmod3$. Write $f(Y)=Y^b+\omega Y^a+1$, where
+$\omega^2+\omega+1=0$. The four degree-$2b$ pentanomials are those
+of Section~\ref{sec:quaternary-trinomial-circle-construction}, with supports
+\[
+ \{0,a,2a,b,2b\},\qquad \{0,2a,b,a+b,2b\}
+\]
+and their reciprocals. A root $y$ of $f$ gives the roots $\omega y$ and
+$\omega^2 y$ of the first two, in some order, and their inverses for
+the other two. This follows by taking the binary coefficient norms of
+the scalar translates of $f$, and applies also when $f$ is reducible.
+Their supports are distinct even across the indicated choices of $a$:
+the first and its reciprocal have respectively two and zero interior
+taps below $b$. Equality of the second at $a$ and its reciprocal at
+$a'$ would require both $2a=b-a'$ and $a=b-2a'$, whence $3a=b$.
+All are normalized since the gcd of their exponents is $(a,b)=1$.
+
+\begin{theorem}\label{thm:quaternary-tap-prescriptions}
+Fix $0<\epsilon<1$. For every sufficiently large $b$ coprime to $6$,
+there are $b^{\epsilon/5-o(1)}$ or more choices of $a$ for which each of
+the four pentanomials has a primitive irreducible factor of root order
+greater than $b^{1-\epsilon}$. Simultaneously, each has primitive
+factors in $\gg_\epsilon\sqrt{\log b/\log\log b}$ further distinct
+degrees, each $\asymp\sqrt{\log b\log\log b}$. In each prescribed
+degree the four assigned primitive factors are distinct.
+\end{theorem}
+
+\begin{proof}
+For a prime $d>3$ put $q_d=4^d$, $K_d=(q_d-1)/3$ and
+$J_d=(b,K_d)$. The $K_d$ are coprime in pairs and coprime to $3$.
+Indeed $(4^d-1,4^{d'}-1)=3$ for different prime degrees, and
+$3\parallel4^d-1$. Call $d$ good when $J_d\le2^{d/2}$. For every
+sufficiently large good $d$ there exist $z,z'$ in $\mathbb F_{q_d}$
+such that
+\[
+ \operatorname{ord}(z)=K_d/J_d,\qquad
+ z'=(1+z)/\omega,\qquad \operatorname{ord}(z')=K_d .
+\]
+To see this, write $T=K_d/J_d$, $K=K_d$, $q=q_d$.
+The indicator of exact order $t\mid q-1$ in $\mathbb F_q^*$ is
+$\sum_{e\mid t}\mu(e)1_{\mu_{t/e}}$. Expanding subgroup indicators
+in multiplicative characters gives principal coefficient
+$\varphi(t)/(q-1)$ and sum of absolute coefficients at most
+$2^{\omega(t)}$, where $\omega(t)$ counts prime divisors.
+Extend every character by zero at zero. The simultaneous count equals
+\[
+ \frac{(q-2)\varphi(T)\varphi(K)}{(q-1)^2}
+       +O\!\left(2^{\omega(T)+\omega(K)}\sqrt q\right).
+\]
+This uses the Jacobi sum of the two characters at $z,1+z$, whose
+absolute value is at most $\sqrt q$ unless both are principal;
+the scalar $1/\omega$ has character of absolute value one.
+For general primitive-pair estimates using multiplicative characters
+see \href{https://arxiv.org/abs/1909.13074}{Cohen, H.~Sharma and
+R.~Sharma}.
+The elementary bounds $2^{\omega(K)}=2^{o(d)}$ and
+$\varphi(t)\ge t/(1+\omega(t))$ suffice. The first follows from
+$\omega(K)!\le K$, and the second by bounding the $i$th smallest
+prime below by $i+1$ in the totient product. The main term is at least
+$2^{3d/2-o(d)}$, and the error at most $2^{d+o(d)}$.
+
+The $b$th powers of the generators of $\mu_K$ run through every
+generator of $\mu_T$. This follows from surjectivity of reduction
+$(\mathbb Z/K)^*\to(\mathbb Z/T)^*$, since $b/J_d$ is prime to $T$.
+Choose a generator $y$ with $y^b=z$. Since $z'$ also generates
+$\mu_K$, there is a unit $a_d\bmod K$ with $y^{a_d}=z'$.
+Imposing $a\equiv a_d\pmod K$ makes $y$ a root of $f$.
+The four scalar and reciprocal values associated to it have order
+$3K=q-1$. Their binary minimal polynomials are distinct.
+Indeed $\operatorname{ord}_{K}(2)=2d$, since $K>2^d+1$ and every
+proper divisor of $2d$ is at most $d$. Thus a Frobenius fixing the
+$K$-component fixes the whole field. None inverts that component,
+since it would have to be the $2^d$th power and $K>2^d+1$.
+
+Set $L=\log_2 b$. Among primes $d$ with
+$(1-3\epsilon/4)L/2<d<(1-\epsilon/2)L/2$ only $O_\epsilon(1)$
+can be bad, since $\prod_d J_d\mid b$. The prime number theorem gives
+a good one for every sufficiently large $b$. Its $3K_d=4^d-1$
+exceeds $b^{1-\epsilon}$, at a modulus cost $K_d<b^{1-\epsilon/2}$.
+For the further primes put $D=10\sqrt{L\log L}$. In $[D,2D]$ there
+are $\sim D/\log D$ primes, of which at most $2L/D$ are bad by the
+same product bound. Choose $\lfloor\epsilon L/(20D)\rfloor$ good ones.
+The product of their moduli is at most
+$2^{4D\lfloor\epsilon L/(20D)\rfloor}\le b^{\epsilon/5}$.
+The Chinese remainder theorem combines every prescribed unit and
+$a\equiv-b\bmod3$ into a unit class modulo $M\le3b^{1-3\epsilon/10}$.
+For any class prime to $(M,b)$, inclusion and exclusion over the
+prime divisors of $b$ outside $M$ counts its coprime representatives
+in $(b/4,b/2)$ as
+\[
+ \frac{b}{4M}\prod_{p\mid b,\ p\nmid M}(1-1/p)
+       + O(2^{\omega(b)}).
+\]
+This exceeds the asserted number of choices.
+\end{proof}
+
+\paragraph{Keeping every small factor out.}
+There is a separate sufficient congruence that leaves these four
+pentanomials eligible for irreducibility. Write
+$L_B=\operatorname{lcm}_{1\le d\le B}(4^d-1)$ and $3^h\parallel L_B$.
+Let $A_B$ contain the full prime powers of $L_B$ at precisely those
+primes $p$ with $\operatorname{ord}_p(2)\not\equiv2\pmod4$.
+If
+\[
+       a\equiv0\pmod{A_B},\qquad a\equiv2b\pmod{3^h},
+\]
+then $f$ has no root in $\mu_{L_B}$, and none of the four binary
+polynomials has any irreducible factor of degree at most $2B$.
+In fact, all prime powers in $L_B/A_B$ divide a common $2^D+1$
+with $D$ odd: the order of $2$ at each such prime power is twice
+an odd number, and we take the lcm of those odd numbers.
+For a putative root $y$, let $\eta=\omega y^a$. Then
+$\eta^{2^D}=\eta^{-1}$ and $1+\eta=y^b\ne0$. Consequently
+\[
+       (1+\eta)^2/\eta=\eta+\eta^{-1}\in\mathbb F_{2^D}^* .
+\]
+This field group has order prime to $3$. Projecting the left side
+onto its $3$-primary component gives
+$\pi_3(y)^{2b-a}=\omega$, contrary to $3^h\mid2b-a$.
+An even binary factor degree $2e\le2B$ would give a root of $f$ in
+$\mathbb F_{4^e}$ by undoing the scalar and reciprocal.
+An odd binary degree is impossible at any size: each scalar trinomial
+can be rescaled to have exactly one coefficient outside $\mathbb F_2$,
+and so has no nonzero root in common with its coefficient conjugate.
+
+The factor-count parity required for irreducibility also holds for
+all our taps once $b\ge17$. In fact $Y^b+cY^a+1$ is squarefree for
+$c=1,\omega$: its derivative is a monomial when $a$ is even, and
+adding $Y$ times its derivative gives $1$ when $a$ is odd. Lift the
+coefficients to $\mathbb Z_2[\omega]$. The trinomial discriminant
+has a term independent of $c$, namely $(-1)^{b(b-1)/2}b^b$, and its
+only other term is $\pm a^a(b-a)^{b-a}c^b$. Indeed, at a nonzero
+critical point $s$, $s^{b-a}=-ac/b$ and the polynomial value is
+$1+(1-a/b)cs^a$; the critical values give this resultant formula
+since $(a,b-a)=1$. The even one of $a,b-a$ is at least four, so the
+two discriminants are congruent modulo eight. Their ratio is a square
+by Hensel's lemma. The lifted roots lie in an unramified extension,
+and Frobenius acts on their Vandermonde by the sign of the factor
+permutation. For $c=1$ the quaternary Frobenius is the square of binary
+Frobenius, hence even; the discriminant comparison gives the same sign
+for $c=\omega$. Thus $f$, and each of the four binary pentanomials,
+has an odd number of distinct irreducible factors.
+
+
+The size of this local modulus satisfies
+\[
+       \log_2(3^h A_B)\le (4/\pi^2)B^2+O(B\log(2B)).
+\]
+Indeed $L_B$ divides $\prod_{i\le B}\Phi_i(4)$, whose base-two log
+is $(6/\pi^2)B^2+O(B\log(2B))$ by M\"obius inversion. For odd $i$,
+$\Phi_i(4)=\Phi_i(2)\Phi_{2i}(2)$, and every prime of
+$\Phi_{2i}(2)$ divides $2^i+1$, hence is absent from $A_B$.
+These removed factors save
+$\sum_{i\le B,\,i\ {\rm odd}}\varphi(i)+O(B)
+=(2/\pi^2)B^2+O(B\log(2B))$ in the upper bound.
+Here $\log_2\Phi_j(2)=\varphi(j)+O(1)$ follows by M\"obius inversion,
+and both totient sums follow by summing
+$\varphi(i)=i\sum_{m\mid i}\mu(m)/m$.
+Finally $v_3(4^i-1)=1+v_3(i)$ gives $h=O(\log(2B))$.
+
+In particular, for each fixed $0<\epsilon<1$ and every sufficiently
+large prime $b$, at least $b^{1-\epsilon-o(1)}$ choices of the single
+tap give four pentanomials whose least binary factor degree exceeds
+$(\pi-o(1))\sqrt{\epsilon\log_2 b}$. Take
+$B=(\pi/2)\sqrt{\epsilon\log_2 b}-O(\log\log b)$, rounded down with a
+sufficiently large implied constant, so $3^hA_B\le b^\epsilon$.
+The same conclusion holds for composite $b$ coprime to $6A_B$ by
+the preceding count of coprime representatives. Also, in the
+primitive-factor theorem for prime $b$ one may simultaneously exclude
+all binary factor degrees up to $(\pi-o(1))\sqrt{(\epsilon/10)\log_2 b}$:
+the new primes $d$ used there exceed $B$, so
+$(K_d,L_B)=1$. The enlarged CRT modulus is at most
+$3b^{1-\epsilon/5}$. Excluding small factors alone leaves open whether
+a member of an unbounded sequence of these quadruples is primitive.
+
+\paragraph{A trinomial and pentanomials sharing primitive factors in every degree.}
+Fix $0<\epsilon<1$, let $n$ be any sufficiently large integer and put
+$L=\log_2 n$. There are a single positive even $H=o(n)$ and at least
+$n^{\epsilon/5-o(1)}$ choices of $a\in(n/3,n/2)$ such that
+\[
+ T_a=X^n+X^a+1,\qquad
+ F_{a,s}=T_a+X^{2s}(1+X^H)
+ \quad(1\le s\le n/16,\ (s,n)=1)
+\]
+are all squarefree. Every $F_{a,s}$ is a normalized pentanomial, with
+tap $2$ at $s=1$. All the displayed polynomials share a single
+primitive factor of root order $>n^{1-\epsilon}$ and one common
+primitive factor in each of
+$\gg_\epsilon\sqrt{\log n/\log\log n}$ further distinct degrees
+$\asymp\sqrt{\log n\log\log n}$. None has a factor of degree at most
+\[
+ B=(\pi/\sqrt3-o(1))\sqrt{(\epsilon/10)\log_2 n}.
+\]
+In particular there are $n^{1+\epsilon/5-o(1)}$ or more distinct
+normalized pentanomials with these same prescribed and excluded factors.
+
+For the proof use the groups $N_d=2^d-1$ at prime $d$, now calling
+$d$ good if $J_d=(n,N_d)\le2^{d/4}$. In $\mathbb F_{2^d}$ the same
+two-indicator Jacobi estimate supplies $t$ of order $N_d$ with
+$1+t$ of order $N_d/J_d$: the main term is at least $2^{3d/4-o(d)}$
+and the error at most $2^{d/2+o(d)}$. Lift $1+t=y^n$ with $y$
+primitive and impose the unit congruence $y^a=t$ modulo $N_d$ on
+the exponent. This forces $T_a(y)=0$.
+Use one good prime $d$ in
+$((1-3\epsilon/4)L,(1-\epsilon/2)L)$ and
+$\lfloor\epsilon L/(20D)\rfloor$ in $[D,2D]$, with
+$D=10\sqrt{L\log L}$ as before. Here at most $4L/D$ of the latter
+primes are bad, since the pairwise coprime $J_d$ have product dividing
+$n$. Their moduli together with the large prime's modulus have product
+$V\le n^{1-2\epsilon/5}$.
+Let $L'_B=\operatorname{lcm}_{1\le j\le B}(2^j-1)$, which is at most
+$n^{\epsilon/10}$ by the same totient sum, taking a sufficiently
+large downward adjustment $O(\log L)$ in $B$. Since all the selected
+primes exceed $B$, $(V,L'_B)=1$. Set $H=2VL'_B$ and add the congruences
+$a\equiv0\pmod {L'_B}$ and $a\not\equiv n\pmod2$. Representatives
+of this one class modulo $H\le2n^{1-3\epsilon/10}$ give the asserted
+number of choices. At a nonzero element of binary degree at most $B$
+both $X^a$ and $X^H$ specialize to one, so both polynomials specialize
+to $X^n\ne0$. At every prescribed primitive root $X^H=1$, too.
+Exactly one of $n,a$ is odd, making each derivative a monomial, while
+$(s,n)=1$ makes the exponent gcd of $F_{a,s}$ one. For large $n$,
+$2s<2s+H<n/4<a$, so different choices of $(a,s)$ have different
+supports. There are $n^{1-o(1)}$ eligible $s$ by inclusion and exclusion.
+
+A fixed pentanomial pattern also suffices for the positive factor
+prescriptions in every $n$. Take $X^n+R(X^a)$ with
+$R(t)=(1+t)(1+t^3)$ and $n/6<a<n/5$, giving taps $a,3a,4a$.
+In the same argument replace $1+t$ by $R(t)$ and omit $L'_B$.
+The two-character sum now involves $\chi(t)\psi(R(t))$. If
+$\psi$ is nonprincipal, either primitive cube root provides a simple
+zero of $R$ away from the divisor of $t$, so the product is
+geometrically nonprincipal. The multiplicative Weil bound gives
+$O(\sqrt{2^d})$ uniformly, since the total number of distinct zeros
+and poles is at most five. For $\psi$ principal and $\chi$
+nonprincipal one just omits the zeros of $R$. Thus the same main term
+wins. The unit tap class modulo $V$ allows $(a,n)=1$ by the earlier
+representative count. Every resulting pentanomial is squarefree:
+for even $n$ its odd tap has $R'(t)=(1+t)^2$ and $t=1$ cannot be a
+root; for odd $n$ and odd $a$ use $R(t)+tR'(t)=1+t^4$.
+For odd $n$ and even $a$ the derivative is a monomial.
+This fixed-pattern assertion prescribes the primitive factors only.
+
+\paragraph{An exact upper bound on primitive supports.}
+Let $L=L_{13}$ and suppose $(b,L)=1$. The fraction of tap classes
+$a\bmod L$, conditional on $a\equiv-b\pmod3$, for which all four
+polynomials avoid every binary factor of degree up to $26$ is exactly
+\[
+ \rho=\frac{127466763396539782665451578547248}
+                {1586698932957022120321825506131365}
+      \simeq0.0803345617
+\]
+Thus at most a fraction
+$\rho+o(1)$ of the normalized tap choices can yield a primitive
+quadruple as $b\to\infty$ with $(b,6L)=1$, including all sufficiently
+large primes $b$. Already the binary degree-four test forces
+$5\mid a(a-b)$ when $5\nmid b$.
+
+Here each local class depends only on $v=ab^{-1}\bmod L$.
+Raising $y$ to $b$ permutes every field group under consideration,
+so the relative root test becomes $t+\omega t^v+1=0$, with
+$v\equiv2\pmod3$. The four pentanomials have precisely the same
+relative factor degrees since scalars and inverses preserve those
+degrees; every absolute factor degree is twice its relative degree.
+For relative degree two the surviving $v\bmod15$ are $5,11$, giving
+the degree-four obstruction above. For the full cutoff it is enough
+to test the relative extension degrees $d=7,8,9,10,11,12,13$:
+every integer through $13$ divides one of these. In the cyclic group
+of order $m_d=4^d-1$, choose a generator $g$ and set
+$\omega=g^{m_d/3}$. Either choice of the cube root gives the same
+answer, by squaring the roots. For each $t=g^i\ne1$ the forbidden
+classes $v=3w+2$ satisfy exactly
+\[
+    3iw\equiv\log_g(1+g^i)-m_d/3-2i\pmod {m_d}.
+\]
+The case $t=1$ contributes no roots. This linear congruence marks all
+the classes using one discrete log table per field.
+
+The lcm of the pairwise gcds of these seven $m_d$ is $S=5355$.
+Write $g_d=(m_d,S)$ and $c_d(r)$ for the number of surviving
+classes modulo $m_d$ congruent to $r\bmod g_d$ and to $2\bmod3$.
+With $r\bmod S$ fixed, the local lifts can be chosen independently:
+their moduli agree pairwise on a divisor of $S$. The generalized
+Chinese remainder theorem therefore gives
+\[
+   \sum_{\substack{0\le r<S\\r\equiv2\bmod3}}\prod_d c_d(r)
+    =5736004352844290219945321034626160
+\]
+surviving classes out of $L/3=71401451983065995414482147775911425$.
+On restricting to $(a,b)=1$ in the indicated interval, inclusion
+and exclusion gives the same main term proportion because $(b,L)=1$;
+the total error is $O(L2^{\omega(b)})$. The numerical ratio thus
+bounds primitive outcomes even after normalizing the tap.
+
+\begin{sloppypar}
+The checker \path{scripts/check_quaternary_tap_sieve.py} uses
+$b=23(2^{60}+3)=26517194605957480517$ and reconstructs
+$a=6636047668572765730$. Direct powering verifies primitive factors
+of degrees $10,14,22$ in each of the four polynomials and excludes
+all factors of degrees $1$ through $8$. The gcds $J_5,J_7,J_{11}$
+are $1,1,23$, respectively. Odd and even controls at $n=404620279021637$ and twice that degree
+check the shared factors and the fixed-pattern theorem. Ten further
+prime-degree cases independently check the local exclusions by
+binary polynomial gcds. To replay the
+exact $26$-degree cutoff, compile
+\path{scripts/quaternary_tap_local_classes.cpp} with C++17 and pass
+the resulting executable to the Python checker with \texttt{--classes}.
+It checks the native residue counts against direct field addition
+through relative degree four and tests individual positive and negative
+exponents at every computed degree by separate polynomial gcds.
+\end{sloppypar}
