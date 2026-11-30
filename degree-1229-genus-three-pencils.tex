@@ -1,0 +1,193 @@
+\section{Sparse and primitive fibres on a genus-three curve over eight elements}
+\label{sec:1229-genus-three-pencils}
+
+Let $k=\mathbb F_8=\mathbb F_2[z]/(z^3+z+1)$, $n=1229$ and
+$H=\mathbb F_{2^n}$. Write $[a]$ for the binary coefficient mask in
+the basis $1,z,z^2$. On a single smooth plane quartic $C/k$, there
+are explicit functions of degree $n$ with the following two fibres.
+The zero fibre is one closed point whose $X$-coordinate satisfies
+the indicated binary pentanomial. The pole fibre is one closed
+point whose $X$-coordinate is conjugate to $g^e$, for the certified
+primitive generator $g$ of Theorem~\ref{thm:1229-q1024-primitive}.
+Each $e$ is coprime to $2^n-1$. The columns give the interior taps,
+the available $e$ for that zero point, and the degrees of the common
+residual divisor in the construction.
+\[
+\begin{array}{c|l|l}
+ (a,b,c)&e&\text{residual degrees}\\ \hline
+ (2,6,15)&5699&1,1,1\\
+ (27,50,77)&2315&1,2\\
+ (27,50,77)&2025&1,2\\
+ (14,24,275)&853,1203&1,1,1\\
+ (14,24,275)&897&1,1,1\\
+ (27,32,302)&2509&1,2\\
+ (10,64,297)&245&1,1,1
+\end{array}
+\]
+Each repeated triple of taps uses two distinct points above the same
+sparse polynomial. Each row also gives a point of exact order $n^2$ on the
+Jacobian over $kH$, obtained from the point above the actual sparse
+root. Here $k$ is the smallest binary constant field over which a
+three-dimensional abelian variety can have a rational point of
+order $1229$.
+
+\paragraph{The curve and its rational group.}
+In the affine coordinates $X,Y$ the equation is
+\[
+\begin{split}
+ 0={}&Y^4 + [3](X+1)Y^3 + ([5]X+[6])Y^2\\
+    &+([5]X^3+[7]X)Y + [4]X^4+[7]X+[6].
+\end{split}
+\]
+The affine equation and its two partial derivatives generate the unit
+ideal over $k$. Its homogeneous degree-four part has four distinct
+zeros on the line at infinity. Hence the projective quartic is smooth
+and has genus three. Its point counts over $\mathbb F_{8^j}$ for
+$j=1,2,3$ are $15,83,492$. The Newton identities
+and the reciprocal symmetry give the Frobenius polynomial
+\[
+ B(T)=T^6+6T^5+27T^4+83T^3+216T^2+384T+512 .
+\]
+Thus $|J(k)|=B(1)=1229$ for $J=\operatorname{Jac}(C)$.
+For $q\le4$ the Weil bound $(1+\sqrt q)^6\le729$ proves minimality.
+
+\paragraph{How to verify the two fibres.}
+Let $D_\infty$ be the hyperplane divisor at infinity.
+The receipt specifies forms $S_r,S_e$ of degree $308$, reduced
+to $Y$-degree at most three in affine coordinates. They vanish on
+the same reduced degree-three divisor $D$, disjoint from their large
+primes. Calculate the norm $N(S)$ to $k(X)$ as the determinant of
+multiplication by $S$ on $1,Y,Y^2,Y^3$ modulo the displayed quartic.
+Writing $f$ for the sparse polynomial, monic normalization gives
+\[
+         N(S_r)_{\rm monic}=f h,\qquad N(S_e)_{\rm monic}=f_e h,
+              \qquad f_e(g^e)=0 ,
+\]
+where $f_e$ is binary of degree $n$. Both $f$ and $f_e$ are
+irreducible over $k$ since their binary degree $n$ is coprime to
+three. Each affine norm therefore accounts for a closed point of
+degree at least $n$. A section has total divisor degree
+$4\cdot308=n+3$, including its zeros at infinity. It follows that
+the two zero divisors are exactly $\mathfrak p+D$ and
+$\mathfrak q_e+D$, with $\deg\mathfrak p=\deg\mathfrak q_e=n$.
+In particular
+\[
+             \operatorname{div}(S_r/S_e)=\mathfrak p-\mathfrak q_e .
+\]
+The degree $n$ is the least possible for a function having a whole
+degree-$n$ point as a fibre. To find these sections, factor the quartic
+over $k[X]/(f)$, writing a linear root as $w$. Seek
+$\sum_{j=0}^3 A_j(X)Y^j$ with $\deg A_j+j\le308$ and
+$\sum_j A_j w^j=0\bmod f$. Perform the same interpolation using
+minimal polynomials of primitive powers of $g$ and match the
+remaining three geometric points. The certificate verifies the
+displayed sections directly.
+
+\paragraph{The Frobenius orbits attached to these roots.}
+Take the rational point $O=(0,z)$. The reference section $S_O$
+in the receipt vanishes to order at least $n$ at $O$. Here $X$ is a
+local parameter since the $Y$-derivative is a unit at $O$. Consequently
+$308D_\infty-nO$ has an effective representative $D_O$ of degree three.
+The three geometric points of each tabulated $D$ are noncollinear.
+The canonical embedding is the plane quartic, so
+$\ell(K_C-D)=0$ and Riemann--Roch gives $\ell(D)=1$.
+The reference section misses at least one point of each $D$, and
+therefore $D_O$ is distinct from $D$ and cannot be linearly equivalent
+to it. This proves
+\[
+       [\mathfrak p-nO]=[\mathfrak q_e-nO]=[D_O-D]\ne0
+                      \quad\text{in }J(k).
+\]
+
+Let $E=kH$, $A=|J(E)|=|\operatorname{Res}(B,T^n-1)|$, and let
+$P\in C(E)$ be any geometric point of either large fibre.
+The $11{,}062$-bit resultant has $n$-adic valuation two and is coprime to $8^n-1$. Since $B'(1)$ is
+nonzero modulo $n$, the eigenvalue one of Frobenius on $J[n]$ is
+simple. In characteristic $n$ the only $n$th root of unity is one,
+so $J(E)[n]$ has rank one. Its full $n$-primary group is thus
+cyclic of order $n^2$. Frobenius $\pi$ acts on this group by
+$1+cn\bmod n^2$, with $c\not\equiv0\bmod n$ since $|J(k)|=n$.
+The trace $1+\pi+\cdots+\pi^{n-1}$ acts by $n\bmod n^2$.
+The trace of $[P-O]$ is the nonzero class above. Hence
+\[
+ B_P=[A/n^2]\,[P-O]\ \text{has order }n^2,\qquad
+       \pi(B_P)-B_P\ \text{generates }J(k).
+\]
+For matched fibres the points $B_P$ lie in the same Frobenius orbit.
+Indeed equal traces give the same coset modulo the trace kernel $J(k)$,
+and the Frobenius orbit of each generator fills that coset.
+Equivalently, in the pullback of the Lang isogeny $\pi-1$ along
+$P\mapsto[P-O]$, both primes of each pencil are inert. Indeed after
+$n$ Frobenius steps a preimage translates by the nonzero trace,
+and translation cycles through all $n$ preimages.
+
+\paragraph{The multiplicative order in this model.}
+For either prime $\mathfrak a$ the divisor $\operatorname{div}(X)$
+is supported away from $\mathfrak a$. Its class in the degree-zero
+ray class group of modulus $\mathfrak a$ has the order of the
+residue $X(\mathfrak a)$ in $\kappa(\mathfrak a)^\times/k^\times$.
+Indeed a multiple is trivial exactly when a constant multiple of
+the corresponding power of $X$ is one at $\mathfrak a$. Since
+$k^\times$ has order seven, coprime to $2^n-1$, this order is
+exactly $\operatorname{ord}(r)$ on the sparse fibre and exactly
+$2^n-1$ on the primitive fibre. The pencil thus places the same
+divisor at two explicitly linearly equivalent prime moduli, with
+a calibrated order on the pole fibre. Determining the order on the
+zero fibre still requires the missing cofactor test.
+\path{scripts/check_1229_genus_three_pencils.py} verifies the sections,
+local expansion, finite-field counts and group orders from
+\path{data/degree-1229-genus-three-pencils.json}.
+
+\paragraph{Three explicit factors of a power of the sparse root.}
+Write $A_0=(0,[2])$, $B_0=(0,[5])$ and
+$A_\infty=[1:[3]:0]$, $B_\infty=[1:[4]:0]$.
+The fibres of $X$ over zero and infinity each have one further
+closed point of degree two, denoted $U_0$ and $U_\infty$.
+Their ordinates in the charts $Z=1$ and $X=1$, respectively, satisfy
+$Y^2+[4]Y+[6]=0$. Put $D_* = ([5],[3])+([6],[1])+A_\infty$.
+For each of the four rational points $T$ the receipt gives a degree-308
+section $S_T$ with zero divisor $nT+D_*$. A cubic section $W$ has
+zero divisor $4D_*$. Local expansions verify the indicated
+multiplicities and the total degrees account for every zero.
+In homogeneous coordinates $(X,Y,Z)$ form the degree-616 sections
+\[
+ S_{U_0}=\frac{X^n W}{S_{A_0}S_{B_0}},\qquad
+ S_{U_\infty}=\frac{Z^n W}{S_{A_\infty}S_{B_\infty}} .
+\]
+Their zero divisors are $nU_0+2D_*$ and $nU_\infty+2D_*$.
+The verifier carries out both exact divisions in the affine
+coordinate ring and checks the degree of the homogenizations.
+The three functions
+\[
+ h_1=S_{A_0}/S_{A_\infty},\quad h_2=S_{B_0}/S_{B_\infty},
+ \quad h_3=S_{U_0}/S_{U_\infty}
+\]
+therefore have product $(X/Z)^n$. For every sparse point $P=(r,w)$ in the
+table, evaluate $b_i=N_{E/H}(h_i(P))$ in the polynomial basis of $r$.
+This gives the exact order identity
+\[
+ b_1b_2b_3=r^{3687},\qquad
+ \operatorname{ord}(b_1b_2b_3)=\operatorname{ord}(r),
+\]
+since $\gcd(3687,2^{1229}-1)=1$. The receipt records all 21 field
+elements. Each passes all four known prime-index tests, and its order
+has a prime divisor in the unresolved cofactor. The cofactor prime
+bound consequently gives $\operatorname{ord}(b_i)>2^{354}$ in every
+case. The two points above each repeated triple of taps give different
+factorizations with the same product. Replaying
+\path{scripts/check_1229_genus_three_functions.py} checks all seven
+products and the individual field powers.
+
+There is also a divisor interpretation of the three individual norms.
+Write $B(T)=\sum_j c_jT^j$ and take $O_1=(1,[2])$.
+Because $B(\pi)$ kills $J$ and $B(1)=n$, the divisor
+$\sum_j c_j(\pi^j P)-nO_1$ is principal over $E$, say with
+function $\psi_P$. For each $i$, let $L_i$ denote the degree-zero
+divisor with $\operatorname{div}(h_i)=nL_i$. Its support is
+disjoint from the divisor of $\psi_P$. Weil reciprocity gives
+\[
+  \psi_P(L_i)^n=h_i(P)^{B(8)}/h_i(O_1)^n,\qquad
+  N_{E/H}(\psi_P(L_i))=b_i^{512}.
+\]
+Here $B(8)=512n$, the norm of the constant $h_i(O_1)\in k^\times$
+is one, and taking $n$th powers is injective on $H^\times$.
