@@ -1,0 +1,41 @@
+\section{Quartic-root circle tests on the literal sparse roots}
+\label{sec:1229-seroussi-quartic-direct-targets}
+Use $B=\mathbb F_{1024}$ and the $(6,246)$ coordinate $x$. For each
+of the Seroussi and Product roots $r$, let $F_j(T)$ be the unique
+representative of degree below $1229$ with $F_j(x)=r^{2^j}$,
+$0\le j<1229$. No irreducible $B$-factor of degree $6$, $8$ or $12$
+in these $2458$ polynomials divides a compact coefficient norm from
+the quartic-root circle family of
+Section~\ref{sec:1229-seroussi-quartic-root-incidence}.
+The same exclusion holds for the listed degrees in the first signed
+equations of the private compacts $D_0,D_1$ from
+Section~\ref{sec:1229-seroussi-private-compacts}.
+\[
+\begin{array}{l|rrr}
+ &\deg 6&\deg 8&\deg 12\\\hline
+ \text{Seroussi, all shifts}&212&143&111\\
+ \text{Product, all shifts}&209&151&99\\
+ D_0\text{ first pencil}&343&281&181\\
+ D_1\text{ first pencil}&317&260&176\\
+ \text{shift-275 complement denominator}&1&0&0
+\end{array}
+\]
+All $2484$ masks in the table are distinct. The literal factors occur
+with multiplicity one across $395$ Seroussi shifts and $385$ Product
+shifts. In particular the actual Seroussi shift-$457$ sextic and the
+separate shift-$275$ denominator sextic in
+Section~\ref{sec:1229-seroussi-twin-sextics} both fail the lookup.
+
+For completeness of the two literal rows, take the coefficient norm
+of each $F_j$ to $\mathbb F_2[T]$. An absolute factor of degree $e$
+splits over $B$ in degree $e/\gcd(e,10)$. All absolute factors sought
+therefore divide $T^{2^{80}}+T$ or $T^{2^{120}}+T$.
+Two gcds find them, and a gcd with $F_j$ after lifting to $B$
+recovers the relative factors that actually occur. Direct division
+checks their multiplicities. For $D_0,D_1$ the verifier reconstructs
+the pencil factors and checks their signed products at $x$.
+The lookup uses the exact relative factors and recovers a positive
+control at each listed degree.
+\path{scripts/check_1229_seroussi_quartic_direct_targets.py} checks
+the ordered input digests and exports the polynomial masks together
+with their shifts and signed weights.

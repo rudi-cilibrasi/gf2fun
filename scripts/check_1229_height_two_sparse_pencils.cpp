@@ -69,7 +69,7 @@ static GF2X coefficient_norm(const GF2EX& polynomial) {
     return all[0];
 }
 
-static void census() {
+static void census(bool quartic_targets) {
     ZZ modulus_mask, root_mask;
     if (!(cin >> modulus_mask >> root_mask)) throw runtime_error("missing model");
     GF2E::init(binary(to_ZZ(0x409)));
@@ -77,16 +77,27 @@ static void census() {
     const GF2EXModulus field(g);
     auto root = unpack(root_mask,1) % g;
     const auto initial = root;
+    if (quartic_targets) {
+        int a,b,c;
+        if (!(cin>>a>>b>>c) || deg(g)!=1229 ||
+            !IsZero(PowerMod(root,1229,field)+PowerMod(root,c,field)+
+                    PowerMod(root,b,field)+PowerMod(root,a,field)+1))
+            throw runtime_error("incorrect degree-1229 sparse root");
+    }
+    // Absolute roots of a relative degree d lie in F_(2^(10d)).
+    // Testing 120 also covers the sextics, since 60 divides 120.
+    const int first = quartic_targets ? 80 : 30;
+    const int last = quartic_targets ? 120 : 40;
     const GF2X x(1,1);
     for (int j=0; j<1229; ++j) {
         auto norm = coefficient_norm(root);
         GF2XModulus divisor(norm);
         GF2X power = x, factors;
-        for (int i=1; i<=40; ++i) {
+        for (int i=1; i<=last; ++i) {
             SqrMod(power,power,divisor);
-            if (i==30 || i==40) {
+            if (i==first || i==last) {
                 auto shared = GCD(power+x,norm);
-                if (i==30) factors=shared;
+                if (i==first) factors=shared;
                 else factors*=shared/GCD(shared,factors);
             }
         }
@@ -94,13 +105,26 @@ static void census() {
         CanZass(binary_factors,factors);
         for (const auto& factor : binary_factors) {
             const long d = deg(factor.a)/gcd(deg(factor.a),10L);
-            if (d!=3 && d!=4) continue;
+            if (quartic_targets ? (d!=6 && d!=8 && d!=12) : (d!=3 && d!=4)) continue;
             GF2EX lifted;
             conv(lifted,factor.a);
             vec_pair_GF2EX_long relative;
             CanZass(relative,GCD(lifted,root));
             for (const auto& item : relative) {
                 if (deg(item.a)!=d) throw runtime_error("incorrect relative degree");
+                if (quartic_targets) {
+                    ZZ mask;
+                    for (int k=d;k>=0;--k) {
+                        unsigned char bytes[2];
+                        BytesFromGF2X(bytes,rep(coeff(item.a,k)),2);
+                        mask=(mask<<10)+bytes[0]+256*bytes[1];
+                    }
+                    auto quotient=root;
+                    long multiplicity=0;
+                    while (IsZero(quotient%item.a)) { quotient/=item.a; ++multiplicity; }
+                    cout<<j<<' '<<d<<' '<<mask<<' '<<multiplicity<<'\n';
+                    continue;
+                }
                 cout << j;
                 for (int k=0;k<=d;++k) {
                     unsigned char bytes[2];
@@ -111,6 +135,8 @@ static void census() {
             }
         }
         SqrMod(root,root,field);
+        if (quartic_targets && j<1228 && root==initial)
+            throw runtime_error("short sparse-root orbit");
     }
     if (root!=initial) throw runtime_error("incomplete sparse-root orbit");
 }
@@ -144,7 +170,7 @@ static void orders() {
 int main(int argc,char** argv) {
     if (argc!=2) return 2;
     const string mode=argv[1];
-    if (mode=="census") census();
+    if (mode=="census" || mode=="quartic-targets") census(mode=="quartic-targets");
     else if (mode=="orders") orders();
     else return 2;
 }
