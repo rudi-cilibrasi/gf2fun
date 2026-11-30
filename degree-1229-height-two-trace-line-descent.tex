@@ -1,0 +1,105 @@
+\clearpage
+\section{Projective trace lines through the cubic norm catalogue}
+\label{sec:1229-height-two-trace-line-descent}
+
+In the $(6,246)$ model of Section~\ref{sec:1229-height-two-cubic-census},
+put $q=1024$, $B=\mathbb F_q$, $L=\mathbb F_{q^3}$,
+$H=\mathbb F_{2^{1229}}$ and $E=BH$. Write $n(P)=N_{E/H}(P(x))$.
+The logarithms of the real circle cubics determine the norms of
+\textbf{350,088 distinct irreducible sextics and 691 additional
+irreducible cubics over $B$}. The same construction determines products
+for 349,646 disjoint pairs of irreducible cubics, including the 691
+pairs that give individual logarithms.
+
+\paragraph{The two-cycle coordinate.}
+The scalar labels refer to the polynomial basis with modulus
+$Z^{10}+Z^3+1$. Write $u=[6]$, $v=[246]$ and
+$R(X)=u/(X^2+X+v)$. This map exchanges $\lambda=[713]$ and
+$\mu=[879]$, where $\lambda\mu=v$. Put
+\[
+ w=\frac{x+\lambda}{x+\mu},\qquad c=\lambda/\mu=[161],
+ \qquad s=[429],\quad t=[41].
+\]
+Since $R(x^q)=x$, substitution gives
+$w^{1/q}=(c+sw)/(w(w+t))$, and hence $w^{1+1/q}=(c+sw)/(w+t)$.
+For a monic cubic $P(Z)=Z^3+A Z^2+B_1Z+D$, the relation
+$P(\lambda)=cP(\mu)$ is precisely $D=vA+u+v$.
+This follows by using $\lambda+\mu=(u+v)/v$.
+These are exactly the real circle compact polynomials of
+Section~\ref{sec:1229-height-two-cubic-census}.
+If $\alpha$ is a root of an irreducible cubic, the same test is
+$N_{L/B}(\eta)=c$ for $\eta=(\alpha+\lambda)/(\alpha+\mu)$.
+Conversely every element of this norm coset has degree three, since
+$c^{341}\ne1$ excludes the cubes in $B^\times$.
+Its $(q^2+q+1)/3$ conjugacy classes therefore give the entire
+349,867-place starting catalogue.
+
+\paragraph{Two families of split sources.}
+Take $b\in L$ with $N_{L/B}(b)=c^{-1}$ and put $h=b^{q+1}$.
+Both
+\[
+ 1+bY+hY^{q+1},\qquad 1+b^qY^q+hY^{q+1}
+\]
+have $q+1$ distinct roots, all in the known norm coset.
+Indeed the first has $bY=z^{q-1}$ for the $q+1$ directions of
+$\operatorname{Tr}_{L/B}(z)=0$, since
+$1+z^{q-1}+z^{q^2-1}=\operatorname{Tr}(z)/z$.
+Inverting $bY$ gives the second source.
+At $Y=w^{1/q}$ the respective quadratic numerators are
+\[
+ (1+sh)w^2+(t+sb+ch)w+cb,\qquad
+ b^qw^2+(sh+tb^q+1)w+ch+t,
+\]
+with denominators $w(w+t)$ and $w+t$. Both denominators have known
+linear norms. Taking $N_{LE/H}$ gives the compact norm from the source
+norms. In particular $N_{LE/H}(w+\eta)=n(P)/n(X+\mu)^3$ for the
+cubic $P$ of $\alpha$. Raising the source evaluated at $w^{1/q}$
+to $q$ permits summing these logarithms at $w$ because
+$N_{LE/H}(w+\eta^q)=N_{LE/H}(w+\eta)$.
+Constants in $L^\times$ have norm one to $H$.
+
+For each of the 349,867 conjugacy classes of $b$ take both quadratics.
+All have degree two and nonzero derivative. For a monic quadratic
+$w^2+mw+n$, its splitting test is
+$\operatorname{Tr}_{L/\mathbb F_2}(n/m^2)=0$.
+For each irreducible quadratic the three conjugate factors in the
+original $x$ chart are distinct. Their product gives an irreducible
+$B$-sextic. Sorting those products gives 350,088 distinct places.
+In the split case the 699,292 endpoints give distinct irreducible
+$B$-cubics, of which exactly 691 are in the original catalogue.
+Each has an unknown partner, so subtraction gives an individual new
+logarithm. These determinations work modulo every divisor of $2^{1229}-1$.
+
+\paragraph{Incidences in powers of the original pentanomial roots.}
+Let $r$ be the Product root with taps $(27,50,77)$ or the Seroussi
+root with taps $(2,6,15)$ in this model.
+For Product there are 33 explicit exponents $e<50,000,000$ and for
+Seroussi there are 36, such that the canonical polynomial representing
+$r^e$ in $B[x]$ is divisible by one of the 691 new cubics $P$.
+The smallest exponents in the two lists are respectively $973,736$ and
+$1,002,959$. Each $10e$ is a unit modulo $2^{1229}-1$.
+The verifier checks every incidence by modular powering and division.
+To find them, fix $P$ and reduce the canonical representatives of
+$1,r,\ldots,r^{1228}$ modulo $P$. The pentanomial for $r$ gives a
+four-tap binary recurrence for all subsequent residues. Each step
+takes four three-coefficient inputs, and a zero gives the desired
+divisibility. If $A_e$ denotes the canonical representative, its
+remaining polynomial has the exact norm
+\[
+ n(A_e/P)=r^{10e}/n(P).
+\]
+
+\begin{sloppypar}
+Run \path{scripts/check_1229_height_two_trace_line_descent.py} for the
+complete geometric census, the literal sparse incidences and the two
+small-prime logarithms. The option \texttt{--cofactor} accepts the
+compact \texttt{.h2log} archive. The \texttt{--orders} backend
+\path{scripts/check_1229_height_two_trace_line_orders.cpp}
+independently evaluates the place norms in the original field and
+checks their logarithms and four prime-index powers.
+\path{data/degree-1229-height-two-trace-line-descent.json}
+lists the exponents and the monic places. Direct original-field
+powering verifies the two projected logarithms for all 691 new cubics
+and a sextic from each family. All 693 norms and all 69 remaining
+polynomial norms pass the four known prime-index tests.
+\end{sloppypar}
