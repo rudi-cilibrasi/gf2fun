@@ -1,0 +1,72 @@
+\section{A degree-59 bound for the thirteen remaining Seroussi places}
+\label{sec:1229-seroussi-power-fractions}
+
+Let $T$ denote the signed product of the thirteen place norms in
+Section~\ref{sec:1229-seroussi-degree-ten} and let $r$ be the actual
+pentanomial root with interior taps $(2,6,15)$. There is a relation
+\[
+                 T^{7\cdot 2^{899}}=K_T V
+\]
+with a primitive numerical multiplier $K_T$ and $2{,}110{,}492$
+signed place occurrences in $V$, all of degree at most $59$ over
+$B=\mathbb F_{1024}$. Thus the entire multiplicative equation for $r$
+has a representation using places of degree at most $59$ over the
+same coefficient field. To see the substitution explicitly, use the
+notation $M',U,R_7,R_{10}$ of that section. Raising its whole-root
+equation to $7\cdot 2^{879}$ gives
+\[
+ r^{70\cdot 2^{2082}} =
+ \big((M')^{7\cdot 2^{879}}K_T\big)
+ U^{7\cdot 2^{1439}} (R_7/R_{10})^{7\cdot 2^{879}}V .
+\]
+The multiplier in parentheses also has full order $G=2^{1229}-1$.
+The only places outside $V$ here have degree at most four. All
+displayed exponents on the sparse root are coprime to $G$.
+The logarithm of the residual product remains undetermined.
+
+An independent direct relation bypasses the earlier decompositions:
+$r^{50\cdot 2^{72}}=K_r V_r$, where $K_r$ is primitive and the
+$4{,}212{,}761$ signed occurrences in $V_r$ have maximum degree $71$.
+Both calculations start in the original relative field with
+$x((x^q)^2+x^q+[246])=[6]$, $q=1024$, and use the same Euclidean
+remainder cutoff of $615$. For $T$ first form its representative by
+deleting the two linears, the septic and the degree-ten place from the
+shift-$540$ fraction. The factorizations of the two new fractions,
+before removing scalar norms, have the following degrees.
+\[
+\begin{array}{c|c|l}
+\text{relative field input}&\text{side}&\text{factor degrees}\\\hline
+r^{5\cdot2^{52}}&+&1,1,2,5,5,27,142,212,220\\
+                 &-&1,1,18,47,134,152,260\\
+T_{\rm rel}^{7\cdot2^{879}}&+&1,1,1,2,5,13,22,36,50,78,96,118,192\\
+                     &-&1,1,1,1,27,29,37,39,45,102,110,220
+\end{array}
+\]
+Here $N_{BH/H}(T_{\rm rel})=T$ and $N_{BH/H}(r)=r^{10}$.
+For the second fraction the places of degrees $78,96,102,110,118$
+are halved once, and the places of degrees $192,220$ twice. For
+the direct fraction the single halvings have degrees $134,142$ and
+the double halvings have degrees $152,212,220,260$. Each successful
+line has $1025$ sources and one compact child of half the parent
+degree. Counts include repeated occurrences before collection.
+Each of the $6156$ second-level lines has been checked individually.
+The $1026$ largest places in $V$ are distinct irreducibles. Their
+signed masks are in \path{data/degree-1229-seroussi-degree-59-places.txt.gz}.
+The $1025$ source exponents are $q$ and the compact exponent is $-q^2$.
+
+As in Section~\ref{sec:1229-seroussi-large-places}, a signed original
+place of degree $2m$ and weight $s$ contributes $-smq$ to the scalar
+exponent on $w(x)$ after the two rounds. A second halving adds
+$-sm/2$, since the first-level signed weights sum to $1025-q=1$.
+The linears and quadratics of the two fractions have known scalar
+logarithms. Combining them with these corrections gives $K_r,K_T$.
+The original-field norms, the projected exponents modulo $C$, their
+gcds and the four known prime-index powers check the claimed orders.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_power_fractions.py} replays the fractions,
+line indices, child degrees and field powers using
+\path{data/degree-1229-seroussi-power-fractions.json}. The
+\texttt{--expand-first} option also expands the first lines and
+multiplies all of their signed factors in $BH$.
+\end{sloppypar}
