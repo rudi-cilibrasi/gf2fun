@@ -2,7 +2,7 @@
 
 Run with NumPy and python-flint. Compile check_1229_height_two_norm_bank.cpp
 with C++17, -O3 -march=native, NTL and GMP, and pass it as --norm-backend.
-The default rebuilds all 262144 quartics and checks the 80 primitive products.
+The default rebuilds all 262144 quartics and checks the 80 primitive products and the 250 remaining distinct multipliers.
 --csr DIR also compares against the repaired full cofactor system.
 """
 import argparse
@@ -105,7 +105,7 @@ def main():
     scalar_index = {m:i for i,(m,) in enumerate(struct.iter_unpack('<I',labels()))}
     logs = cofactor_exponents(DATA/'degree-1229-height-two-cofactor.h2log')
     norms = gzip.decompress(RECEIPT.read_bytes())
-    require(norms[:8]==struct.pack('<4sI',b'SRB1',80) and len(norms)==8+156*80, 'incorrect norm bank')
+    require(norms[:8]==struct.pack('<4sI',b'SRB2',330) and len(norms)==8+156*330, 'incorrect norm bank')
     coordinates = {int.from_bytes(norms[j:j+2],'little'):int.from_bytes(norms[j+2:j+156],'little')
                    for j in range(8,len(norms),156)}
     primary = gzip.decompress(PRIMARY.read_bytes())
@@ -114,11 +114,14 @@ def main():
     quartics = set()
     profiles, target_profiles = Counter(), Counter()
     blocks, block_indices, calibrated, norm_rows = [], [], {}, []
-    target_blocks = set()
+    target_blocks, used_coordinates = set(), {Q}
     bidx = np.arange(Q, dtype=np.uint16)
     centers = bidx[trace[table[bits(delta),inv[bidx^bits(t0)]]]==1]
     require(len(centers)==512 and bits(t0) not in centers, 'wrong active centers')
     brace = (x*(x+s0).inverse_mod(field)%field)**2 % field
+    common_log = (1-logs[bits(s0*s0)]) % COFACTOR
+    require(gcd(common_log,COFACTOR)==1, 'nonunit common multiplier')
+    norm_rows.append((packed(brace), coordinates[Q], common_log))
     J0, J1 = j0.pow_mod(Q,field)*brace%field, j1.pow_mod(Q,field)*brace%field
     for tag in centers:
         b = sc[int(tag)]
@@ -148,17 +151,27 @@ def main():
                 quartics.add(packed(p))
         if profile==(2,2,2):
             log_j = sum(logs[scalar_index[Q*bits(p[1])+bits(p[0])]] for p,e in factors)
-            exponent = (1 + Q*log_j - logs[bits(s0*s0)]) % COFACTOR
+            exponent = (common_log + Q*log_j) % COFACTOR
             require(gcd(exponent,COFACTOR)==1, 'nonunit block exponent')
             calibrated[int(tag)] = exponent
             norm_rows.append((packed(J0+b*J1),coordinates[int(tag)],exponent))
+            used_coordinates.add(int(tag))
+        elif profile==(2,4):
+            quadratic, = [p for p,e in factors if p.degree()==2]
+            i = scalar_index[Q*bits(quadratic[1])+bits(quadratic[0])]
+            exponent = (common_log + Q*logs[i]) % COFACTOR
+            require(gcd(exponent,COFACTOR)==1,'nonunit quadratic multiplier')
+            representative = brace*quadratic.pow_mod(Q,field)%field
+            norm_rows.append((packed(representative),coordinates[int(tag)],exponent))
+            used_coordinates.add(int(tag))
     masks, assignment = np.concatenate(blocks), np.concatenate(block_indices)
     order = np.argsort(masks)
     masks, assignment = masks[order], assignment[order]
     require(np.unique(masks).size==Q*Q//4 and len(target_blocks)==len(targets)==241, 'incomplete partition')
     require(profiles=={(2,2,2):80,(2,4):249,(6,):183}
             and target_profiles=={(2,2,2):42,(2,4):109,(6,):90}
-            and set(coordinates)==set(calibrated), 'wrong compact or target profiles')
+            and set(coordinates)==used_coordinates and len(set(coordinates.values()))==330,
+            'wrong compact or target profiles or repeated multiplier')
     prior = gzip.decompress(BANK.read_bytes())
     prior = {int(r[1],16) for blocks in json.loads(prior).values() for _,records in blocks for r in records}
     mask_set = set(map(int,masks))
@@ -180,7 +193,7 @@ def main():
               int(w0['power_basis_hex'],16),COFACTOR,*PRIMES,len(norm_rows)]
     source = '\n'.join(' '.join(map(str,row)) for row in [header,*norm_rows])+'\n'
     subprocess.run([args.norm_backend.resolve()],input=source,text=True,check=True)
-    print('All 80 block products are primitive in the original binary field.')
+    print('All 80 block products and all 250 other distinct multipliers are primitive in the original binary field.')
 
 
 if __name__=='__main__':

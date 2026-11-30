@@ -2,12 +2,15 @@
 \label{sec:1229-seroussi-real-blocks}
 
 In the notation of Section~\ref{sec:1229-seroussi-cubic-fibre-system},
-the $262\,144$ unknown quartics split into $512$ disjoint sets of $512$.
+the $262\,144$ pencil quartics split into $512$ disjoint sets of $512$.
 The $241$ prescribed quartics belong to distinct sets. In $80$ sets
 the product of the quartic norms is primitive in
 $H=\mathbb F_{2^{1229}}$. Exactly $42$ of those products contain a
-prescribed quartic. Each of these $42$ norms therefore generates
-$H^\times$ together with the product of the other $511$ norms in its set.
+prescribed quartic. In each of the remaining $432$ sets, division by the
+$q$th power of a single compact irreducible norm gives a primitive
+product. Thus every one of the $241$ prescribed norms generates $H^\times$
+together with an explicit product of $511$ other quartic norms and, when
+present, the inverse $q$th power of the compact norm.
 
 Use $B=\mathbb F_q$, $k=\mathbb F_{q^2}$, $q=1024$, and the same
 quadratics $f,g\in B[T]$. Subscripts on these two polynomials denote
@@ -92,13 +95,25 @@ coefficients of the monic quadratic. Each resulting base-$W_0$ exponent
 of $Y_b$ modulo $C$ is a unit, and each of its four known prime-index
 powers differs from one in $H$.
 
+For each $2,4$ row let $Q_b,D_b$ denote its quadratic and quartic
+factors. For a sextic row put $Q_b=1$ and let $D_b$ be the monic
+associate of $J_b$. Then
+\[
+ K_b=Y_b\,w(D_b)^{-q}=\frac{W_0}{W_{s_0}}\,w(Q_b)^q .
+\]
+The $249$ quadratic multipliers and $W_0/W_{s_0}$ are all primitive.
+Together with the $80$ block products, they give $330$ distinct values
+by direct comparison of their binary coordinates. For a prescribed $P\in\mathcal P_b$,
+the second generator in the first paragraph is $Y_b/w(P)$ in a
+$2,2,2$ row and $K_b/w(P)$ otherwise.
+
 \begin{sloppypar}
 \path{scripts/check_1229_seroussi_real_blocks.py} regenerates all quartics
 using $v=t+\bar t\in B^\times$. The admissible conjugate pairs satisfy
 $\operatorname{Tr}_{B/\mathbb F_2}((b+t_0)/v)=1$, and their quartic is
 the monic associate of $f^2+vfg+(bv+c)g^2$. The replay multiplies every
 quartic in $B[T]$, factors every compact, and checks the projected powers
-and primary components against the original ten-conjugate field norms
+and primary components of all $330$ exponents against the original ten-conjugate field norms
 using \path{scripts/check_1229_height_two_norm_bank.cpp} and
 \path{data/degree-1229-seroussi-real-blocks.bin.gz}. The optional
 \texttt{--csr} check also compares each of the $80$ complete source rows
