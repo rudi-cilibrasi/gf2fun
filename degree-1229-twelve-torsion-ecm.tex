@@ -1,0 +1,66 @@
+\section{Four disjoint 12-torsion triples for the integer cofactor}
+\label{sec:1229-twelve-torsion-ecm}
+
+Sixteen distinct rational elliptic curves with specified points of infinite
+order give a bounded factor test on the 943-bit cofactor $C$ of $2^{1229}-1$.
+Write $C=\prod_{j=1}^k p_j$, counting multiplicity. Among the $16k$ pairs
+of a tested curve and a prime factor, at least $4k+3$ pairs for even $k$,
+and at least $4k+1$ for odd $k$, have a subgroup
+$\mathbf Z/2\mathbf Z\times\mathbf Z/12\mathbf Z$ over $\mathbf F_{p_j}$.
+Every individual prime factor has at least four such curves. If $C$ is a
+semiprime, one factor has at least six. All sixteen two-stage GMP-ECM runs
+completed with $B_1=3{,}000{,}000$ and $B_2=5{,}706{,}890{,}290$.
+The runs returned no factor.
+
+Use the rational curve $y^2+a_1xy+a_3y=x^3$ with the order-twelve point
+given by M. Juki\'c Bokun,
+\href{https://hrcak.srce.hr/file/138308}{\emph{Elliptic curves over quadratic
+fields with fixed torsion subgroup and positive rank}}, \S2.2, where
+\[
+ a_1=-\frac{t^4-6t^2+24t-3}{4(t-1)^2},\qquad
+ a_3=-\frac{(t+1)^2(t^2-2t+5)}{4(t-1)^2}.
+\]
+The discriminant $a_3^3(a_1^3-27a_3)$ has squareclass
+$(t^2-2t+5)(t^2+6t-3)$. The replay checks good reduction at every $p\mid C$,
+exact order twelve there, and pairwise distinct $j$-invariants modulo each
+$p$, also against the twenty earlier $X_1(2,10)$ parameters and 1,576
+previously tested Suyama parameters. It verifies
+infinite order of each rational ECM start by finding two good reductions
+whose point orders differ away from both residue characteristics.
+The rational point of order two already gives one root of the two-division
+cubic. Its other two roots split together precisely when the discriminant
+is square.
+
+The following disjoint triples give parameters and the corresponding
+signed squareclasses.
+\[
+\begin{array}{c|r@{,\ }r@{,\ }r}
+(t_1,t_2,t_3)&\multicolumn{3}{c}{(D_1,D_2,D_3)}\\ \hline
+(-2,-3/2,-27/4)&-143&-1599&1353\\
+(-4,5/7,-5/33)&-319&11&-29\\
+(5/3,9/7,3/4)&55&39&2145\\
+(4,-6,-21/4)&481&-159&-76479
+\end{array}
+\]
+Each row has square product, so at least one member splits at every $p_j$.
+The other four squareclasses $17,73,2001,299$ have Jacobi symbols
+$(+,-,-,-)$ at $C$. For each such class $D$ the number of split prime
+occurrences has parity $k$ if $(D/C)=+1$ and the opposite parity otherwise.
+This proves the bounds. They are sharp consequences of these squareclasses
+and Jacobi signs alone. Order the sign coordinates as
+$(-1,3,5,11,13,17,23,29,37,41,53,73)$, least significant bit first,
+with a set bit for a nonsquare. The Jacobi mask at $C$ is 3095 and splits
+five curves. The masks 234 and 3325 have XOR 3095 and split five and six.
+Appending the mask 2103 twice preserves the product and adds eight split
+occurrences. These formal assignments establish sharpness without identifying
+any prime divisor of $C$.
+
+Two planted stage-two controls used $C\cdot10543179280661916121033$.
+At $t=5/3$ and $t=-4$ the sole residual prime factors of the starting-point
+orders after stage one were $3505559$ and $264172133$, respectively.
+Both runs recovered the planted 74-bit prime in stage two.
+The second control has the full $2$-torsion over that prime.
+The checker \path{scripts/check_1229_twelve_torsion_ecm.py}
+verifies the rational and modular arithmetic and the eighteen native
+transcripts. Passing \texttt{--ecm} and the path to GMP-ECM 7.0.5
+reruns all eighteen tests.
