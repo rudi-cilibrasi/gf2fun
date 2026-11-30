@@ -1,6 +1,7 @@
 """Enumerate every colliding five-term chart of a binary three-point pullback.
 
 --outer accepts any binary mask with constant one and at least three terms.
+Use --degree-1229 to test every candidate from a smaller irreducible seed.
 The default checks the results against the independent Cartier automata using
 the finite exception receipt in degrees 2 through 11. Requires NumPy,
 python-flint and SymPy (shared primitives from the original automata checker).
@@ -10,7 +11,9 @@ from concurrent.futures import ProcessPoolExecutor
 import json
 from pathlib import Path
 
-from check_three_point_sparse_pullbacks import RECEIPT, meeting_shifts, multiply_by_binomial, require
+from check_three_point_sparse_pullbacks import (
+    RECEIPT, X, mask_polynomial, meeting_shifts, multiply_by_binomial, require,
+)
 
 
 def magnitudes(k, indices):
@@ -106,11 +109,40 @@ def audit(row):
     return len(finite),len(charts)-len(finite)
 
 
+def check_prime_degree_1229():
+    n = 1229
+    by_weight = {3: [], 5: []}
+    for a in range(1,n):
+        if a.bit_count()>2:
+            continue
+        value = (1<<n)^multiply_by_binomial(1,a)
+        f = mask_polynomial(value)
+        power = X
+        for degree in range(1,45):
+            power = power*power%f
+            if (power+X).gcd(f).degree()>0:
+                # The first nontrivial gcd gives the smallest irreducible factor degree.
+                by_weight[value.bit_count()].append((degree,a))
+                break
+        else:
+            raise ArithmeticError(f'no factor of degree at most 44 for A={a}')
+    for weight,count,worst in ((3,11,(44,128)),(5,53,(35,1032))):
+        rows = by_weight[weight]
+        require(len(rows)==count and max(rows)==worst,'prime-degree small-factor census')
+        print(f'{count} degree-{n} candidates of weight {weight}, all reducible, '
+              f'largest least factor degree {worst[0]} at A={worst[1]}.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--outer',type=lambda s:int(s,0))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--outer',type=lambda s:int(s,0))
+    mode.add_argument('--degree-1229',action='store_true')
     parser.add_argument('--jobs',type=int,default=1)
     args = parser.parse_args()
+    if args.degree_1229:
+        check_prime_degree_1229()
+        return
     if args.outer is not None:
         charts,signs = catalogue(args.outer)
         print(json.dumps({'outer':hex(args.outer),'all_dyadic_signs':signs,'colliding_charts':charts}))
