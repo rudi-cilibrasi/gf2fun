@@ -1,0 +1,160 @@
+\clearpage
+\section{Symmetric monodromy for every even inner degree}
+\label{sec:mixed-even-primitive-compositions}
+
+\begin{theorem}\label{thm:mixed-even-primitive-compositions}
+For every even $d\ge4$, $h_d(X)=X^d+X^3+X^2$ has geometric monodromy $S_d$.
+Let $d\ge8$ be even, $k\to\infty$, $n=dk$, and assume
+\[
+                  \limsup (d+1)\log_2(d)/k<1/4 .
+\]
+There exist $2^{k-o(k)}$ distinct primitive binary compositions $M(h_d)$
+of degree $n$ and weight at most $k^{209/125}$. All six binary projective
+images of a root have distinct primitive minimal polynomials.
+\end{theorem}
+
+In particular $W(n)\le n^{209/250}$ for all sufficiently large
+$n=2^a s^2$ with $s$ odd and $2^a\ge16\log_2 n$, uniformly in $s$.
+More generally this holds for $n=2^a b c$ with odd $b\le c$,
+$2^a\ge16\log_2 n$ and $c/b\le 2^a$. For example take primes
+$2^{5a/6}<p<2^{5a/6+1}$ and $n=2^ap^2$. The odd inner divisor
+$p=n^{5/16+o(1)}$ leaves outer degree $n^{11/16+o(1)}$, and a pure
+dyadic divisor is at most $n^{3/8+o(1)}$. The mixed divisor used below
+leaves outer degree $n^{1/2+o(1)}$. These primes exist for every large
+$a$ by Bertrand's postulate.
+
+\paragraph{The ordered fibre product.}
+Work over $K=\overline{\mathbb F}_2$ and write $d=Q e$, where $Q$ is the
+largest power of two dividing $d$ and $e$ is odd. A pure power of two
+has the Artin--Schreier model of
+Section~\ref{sec:dyadic-sublinear-primitive-compositions}, also valid
+for $d=4$. Suppose $e\ge3$. For $h_d(X)=h_d(Y)$ with $X\ne Y$ set
+$S=X+Y$, $V=X/S$, $t=V^2+V$. There is a monic polynomial $P_e$ with
+\[
+ P_e(V^2+V)=V^e+(V+1)^e,\qquad \deg P_e=(e-1)/2 .
+\]
+Indeed the right side is invariant under $V\mapsto V+1$ and has degree
+$e-1$. It is separable: its zeros correspond under $V\mapsto V/(1+V)$
+to the distinct nonidentity $e$th roots of unity. The fibre product
+equation becomes
+\begin{equation}
+  1+S(1+t)+S^{d-2}P_e(t)^Q=0.\label{eq:mixed-even-fibre}
+\end{equation}
+It is separable in $t$ of degree $m=Q(e-1)/2$. Its Newton polygon at
+$S=0$ has vertices $(0,0),(1,1),(m,d-2)$. There is one simple-pole
+root over $K((S))$. The degrees of all other local factors are
+multiples of $l=(m-1)/g$, $g=\gcd(m-1,d-3)$, the denominator of the
+second slope in lowest terms. This follows also by taking the valuation
+of a root: its ramification index is divisible by the slope denominator.
+Here $l$ is odd and $g\mid Q-1$, since $2(m-1)=d-Q-2$.
+
+For $Q\ge4$, all global factors in $K(S)[t]$ have degree divisible by
+$Q$. To see this put $U=1/S$, so the monic integral equation at infinity is
+\[
+                  P_e(t)^Q=U^{d-3}(1+t)+U^{d-2}.
+\]
+At a place above $U=0$ let $v$ be its integer valuation, $E=v(U)$, and
+let $\alpha$ be the reduction of $t$. Since $P_e$ is separable,
+$v(P_e(t))=v(t-\alpha)$. If $\alpha\ne1$, then
+$Qv(t-\alpha)=(d-3)E$, so $Q\mid E$. If $\alpha=1$, comparison
+first gives $v(t-1)>E$: otherwise the left side has strictly lower
+valuation than both terms on the right since $d-2>Q$. Hence
+$Qv(t-1)=(d-2)E$, forcing $Q/2\mid E$. If $E$ were an odd multiple
+of $Q/2$, it would be even and $v(t-1)$ odd because $(d-2)/2$ is odd.
+This is impossible in
+\[
+ (P_e(t)^{Q/2}+U^{(d-2)/2})^2=U^{d-3}(1+t).
+\]
+Consequently every place has $Q\mid E$. Summing the ramification
+indices over infinity proves the claimed divisibility of the global
+degrees. Any global factor excluding the simple branch at zero has
+degree $jl$ with $1\le j\le g<Q$. Since $l$ is odd such a degree cannot
+be divisible by $Q$. This proves irreducibility.
+
+For $Q=2$ we have $g=1$, so a factorization would force the simple
+branch to have a rational root. It has no finite pole outside zero,
+is bounded at infinity by the monic equation there, and its polar part
+at zero is $1/S$ by~\eqref{eq:mixed-even-fibre}. Substitution of
+$t=1/S+c$ gives
+$S(1+c)+S^{d-2}P_e(1/S+c)^2=0$. The second term has order
+$d-2-m>1$, forcing $c=1$, which still fails the identity.
+Thus~\eqref{eq:mixed-even-fibre} is irreducible also in this case.
+For either $Q$, the simple pole of $t$ on the resulting curve
+makes $V^2+V=t$ irreducible. The off-diagonal curve is therefore
+geometrically irreducible, giving double transitivity. As in the pure
+dyadic case, the local degree two at $X=0$ and all the simple roots
+in the rest of that fibre give one transposition. This proves geometric
+and arithmetic group $S_d$.
+
+\paragraph{The sign at infinity.}
+For even $d\ge8$ the sign of the fibre at $T\ne0$ over $\mathbb F_{2^k}$ is
+\[
+ (-1)^{\operatorname{Tr}(1/T+c_d)},\qquad c_d=d(d+2)/8\bmod2 .
+\]
+In particular there is no ramification of this quadratic character at
+infinity, even when the non-Galois polynomial cover is wildly ramified
+there. For the integral lift $f=X^d+X^3+X^2+T$ the positive
+discriminant is $T^2$ as in
+Section~\ref{sec:dyadic-sublinear-primitive-compositions}. Write
+$B(X)=3X^2+2X$ and let $\rho$ run over the roots of $f$. Modulo eight,
+$\operatorname{Res}(f,B)=T3^df(-2/3)\equiv T^2+4T$. In the
+localization at $T$ (and at units modulo two), expand
+\[
+ \operatorname{Res}(f,f')\equiv (T^2+4T)(1+dS_1+d^2S_2)\pmod8
+\]
+using the first two elementary symmetric functions of
+$\rho^{d-1}/B(\rho)$. For $j=d-3$ the integer Newton sums are
+$\sum\rho^j=-j$, $\sum\rho^{j-1}=0$, $\sum\rho^{2j}=j$.
+The last identity uses $2j-d=d-6>0$, whose Newton sum vanishes.
+Expanding $(3+2/\rho)^{-1}\bmod4$ gives $S_1\equiv-3j\pmod4$,
+and reduction modulo two gives
+$S_2\equiv(j^2-j)/2\pmod2$ by the integral second Newton identity.
+Multiplying by the discriminant sign $(-1)^{d/2}$ and reducing
+$(T^2-\operatorname{disc}(f))/(4T^2)$ modulo two gives $1/T+c_d$.
+For $d\equiv0,2,4,6\pmod8$ the four constants are $0,1,1,0$.
+The same sign formula holds for $d=4$; for $d=6$ the discriminant
+class is $1/T+T$, as is checked by its derivative resultant.
+
+\paragraph{Uniform sieve and weight.}
+Use the three prime-index tests on the even-cycle twist from
+Section~\ref{sec:dyadic-sublinear-primitive-compositions}. At $T=0$
+two labelled roots vanish simply on the splitting curve and all pairs
+occur. At $T=1$ exactly one translated root vanishes simply since
+$h_d(1)=h'_d(1)=1$. Thus all the mixed Kummer valuations and the six
+norm-separation tests used there apply. Set the constant coefficient
+of $M_t$ to one and its linear coefficient to $1+kc_d\bmod2$.
+This enforces $\operatorname{Tr}(1/t+c_d)=1$, the negative sign of a
+$d$-cycle. Zeroing indices of high binary weight costs $o(k)$ further
+bits. The comparison error after the lower sieve is still
+\[
+ (d^{d+1}+d!k)2^{3k/4}\exp(O(\log n\log\log(3n))).
+\]
+Indeed the genus bound uses only $d$ rational root fields of degree
+$d$; the sign has Swan conductor one, the root characters are tame,
+and the pulled-back coefficient characters contribute at most $d!k$
+total Swan conductor. Under the stated strict limsup, $d=O(k)$ and
+the error is $O(2^{(1-\epsilon)k})$ for some $\epsilon>0$. The same
+holds for removing coincidences among the six projective orbits,
+whose cost is $O(d! k2^{k/2})$. There remain $2^{k-o(k)}$ points and
+at most $n$ per polynomial. Their support for $M_t(h_d)$ is bounded by
+the same $128$-bit transfer, using the low digits $0,2,3$ independently
+of $d$. The monic contribution has weight at most $3^{1+\lceil\log_2 k\rceil}$.
+The strict transfer inequality absorbs the subpower losses to give the
+claimed $k^{209/125}$; more precisely the exponent has an absolute
+positive margin below $209/125$.
+
+In the stated degree classes take the largest power-of-two multiple
+$d=2^j b$ not exceeding $\sqrt{n/(4\log_2 n)}$. The hypotheses ensure
+$2b$ is available and $j\le a$, so $d$ is even and divides $n$.
+We have $k=n^{1/2+o(1)}$ and $(d+1)\log_2 d/k\le1/8+o(1)$.
+The support margin absorbs the logarithmic factor. The case of odd
+square part takes $b=c=s$.
+
+For a finite mixed example take $d=12$,
+$M=Y^{16}+Y^{15}+Y^{14}+Y^6+Y^5+Y^4+Y^3+Y+1$.
+Its composition has degree $192$ and weight $77$, with all six
+projective images in distinct primitive orbits.
+\path{scripts/check_even_composition_monodromy.py} verifies their full
+orders and checks bivariate factorizations and integral discriminants
+in every even degree $4$ through $64$, as well as extension-field sign
+tests.
