@@ -28,3 +28,61 @@ the directed pair $(55939,223756,279695)$ to $(4303,275392,279695)$,
 also at powers $5$ and $65$ as in Section~\ref{sec:large-trinomial-samples}.
 For the exact minimum and the two primitive links run
 \path{scripts/check_1229_thirteenth_power_weights.py}.
+
+\paragraph{The complete thirteenth-power classification.}
+In every degree $n>29$ the number of primitive pentanomials whose
+thirteenth-power minimal polynomial has weight at most five equals
+\[
+ {\bf1}_{4\nmid n}\,\#\{\text{primitive binary trinomials of degree }n
+       \text{ with two exponents congruent modulo }65\}.
+\]
+All the images counted here are primitive pentanomials. In particular the
+construction applies to even degrees $n\equiv2\pmod4$ as well.
+Two successive sparse thirteenth-power steps on primitive pentanomials
+are impossible above degree $29$.
+
+For the exhaustion, use the collision calculation of
+Section~\ref{sec:sparse-ninth-eleventh-powers} at $m=13$. There are
+43 odd-weight residue profiles and twelve labeled planes where the
+formal characteristic polynomial already has at most five terms.
+On each such plane, four source monomials have the same residue modulo
+$13$, and all twelve give precisely the following template up to
+translation:
+\[
+              \{0,13u,52u,65u,v\},\qquad 13\nmid v .
+\]
+The normalized supports have exponent gcd one. Outside the template
+there are 335 normalized supports of odd image weight at most five,
+of largest degree 34. Exactly 118 are irreducible and 78 primitive,
+of largest degree 29 in both cases. Of the primitive exceptions 74
+have primitive images. In degree 29 the taps $(2,8,12)$ map to
+$(3,4,23)$, with their reciprocals giving the other directed pair.
+These characteristic-polynomial counts give the stated minimal-polynomial
+counts. For $n\ge8$, the order of the thirteenth power of a primitive
+root exceeds $2^{n/2}-1$, and for smaller $n$ the power preserves
+primitivity. An even-weight image cannot occur for an irreducible
+pentanomial, since the thirteenth roots of unity have binary minimal
+polynomials $X+1$ and $1+X+\cdots+X^{12}$.
+
+On the template the Laurent source $X^v+(1+X^{13u})^5$ maps to
+$X^v+(1+X^u)^{65}$. When $5\mid v$ the source factors as a sum of
+fifth powers. Otherwise the two polynomials are the fifth and $65$th
+power images of the trinomial with exponents $0,65u,v$ after
+normalization. The two images are primitive simultaneously precisely
+when this trinomial is primitive and $4\nmid n$, since the orders
+of two modulo $5$ and $13$ are $4$ and $12$, respectively.
+For a primitive trinomial the congruent pair modulo $65$ is unique.
+A collision reducing its $65$th-power image to a trinomial would require
+$v=u$ or $64u$, hence $|u|=1$ by the exponent gcd. The resulting
+trinomial of degree $65$ and tap one, or its reciprocal, has
+$X^2+X+1$ as a divisor. This proves the exact count by injectivity
+of fifth powering on primitive orbits whenever $4\nmid n$.
+For the assertion on iteration, among any three of $0,1,64,65$ the
+maximum pairwise distance is at least 63 times the minimum.
+Among four points shaped as $0,1,4,5$ this ratio is at most five.
+Thus the image cannot supply the four required source points for
+a further step. To replay the classification, pass
+\texttt{--flats} and a compiled
+\path{scripts/check_sparse_power_collision_flats.cpp} to the
+degree-$1229$ checker. The option \texttt{--jobs 3} splits the
+profiles over three independent workers.

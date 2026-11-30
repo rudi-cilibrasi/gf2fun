@@ -5,6 +5,7 @@ Dependencies are python-flint, NumPy and SymPy. No files are downloaded.
 """
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations, combinations_with_replacement, permutations, product
 from math import gcd
 from pathlib import Path
@@ -58,10 +59,11 @@ def combine(a,b,i,j):
 
 def family(m, points, residues):
     labels = dict(zip(points,residues))
-    if m == 11:
+    if m in (11,13):
+        step = 2 if m == 11 else 4
         for pts in combinations(sorted(points),4):
             a,b,c,d = pts
-            if (combine(b,a,2,-1) == c and combine(c,b,2,-1) == d
+            if (combine(b,a,step,1-step) == c and combine(b,a,step+1,-step) == d
                     and len({labels[p] for p in pts}) == 1):
                 return True
         return False
@@ -82,22 +84,29 @@ def integer_family(m, s):
     return family(m,[(v,) for v in s],[v % m for v in s])
 
 
-def classify(m, backend):
-    lines = [str(m)]
+def classify(m, backend, jobs=1):
+    require(1 <= jobs <= 8, "use one to eight profile workers")
+    groups = []
     count = 0
     for r in profiles(m):
         terms = norm_pattern(m,r)
         if len(terms)%2 == 0:
             continue
         count += 1
-        lines.append(" ".join(map(str,[*r,len(terms)])))
-        lines.extend(" ".join(map(str,v[1:])) for v in terms)
-    require(count == {9:19,11:30}[m],"wrong formal profile count")
-    run = subprocess.run([backend.resolve()], input="\n".join(lines)+"\n",
-                         text=True, capture_output=True, check=True)
+        block = [" ".join(map(str,[*r,len(terms)]))]
+        block.extend(" ".join(map(str,v[1:])) for v in terms)
+        groups.append("\n".join(block))
+    require(count == {9:19,11:30,13:43}[m],"wrong formal profile count")
+    def run_group(blocks):
+        inputs = "\n".join([str(m),*blocks])+"\n"
+        return subprocess.run([backend.resolve()], input=inputs, text=True,
+                              capture_output=True, check=True).stdout
+
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        output = "".join(pool.map(run_group, [groups[j::jobs] for j in range(jobs)]))
     exceptional = set()
     planes = 0
-    for line in run.stdout.splitlines():
+    for line in output.splitlines():
         tag,*words = line.split()
         vals = list(map(int,words))
         if tag == "family":
@@ -111,12 +120,12 @@ def classify(m, backend):
                     s == tuple(sorted(set(s))) and gcd(*s) == 1, "invalid exceptional support")
             if not integer_family(m,s):
                 exceptional.add(s)
-    require(planes == {9:2,11:12}[m], "wrong count of labeled family planes")
+    require(planes == {9:2,11:12,13:12}[m], "wrong count of labeled family planes")
     return exceptional
 
 
 def audit(m, exceptional):
-    expected = {9:(206,585,92,58,23,34),11:(286,40,105,64,17,46)}[m]
+    expected = {9:(206,585,92,58,23,34),11:(286,40,105,64,17,46),13:(335,34,118,78,29,74)}[m]
     require((len(exceptional), max(s[-1] for s in exceptional)) == expected[:2],
             "wrong number or largest degree of exceptions")
     irreducible = {s for s in exceptional if polynomial(s).is_irreducible()}
@@ -144,8 +153,8 @@ def audit(m, exceptional):
             t = power_characteristic(s,m)
             if len(t) == 5 and len(power_characteristic(t,m)) == 5:
                 chains[s[-1]] += 1
-    require(max(s[-1] for s in irreducible) == {9:23,11:40}[m], "wrong irreducible cutoff")
-    require(chains == ({7:6} if m == 9 else {7:2,8:4}), "wrong three-pentanomial chains")
+    require(max(s[-1] for s in irreducible) == {9:23,11:40,13:29}[m], "wrong irreducible cutoff")
+    require(chains == {9:{7:6},11:{7:2,8:4},13:{7:2,8:8,11:4,13:4}}[m], "wrong three-pentanomial chains")
     print(f"m={m}: {len(exceptional)} exceptional supports, {len(irreducible)} irreducible, "
           f"{len(sources)} primitive, {expected[-1]} primitive images; "
           f"maximum primitive exceptional degree {expected[4]}.", flush=True)

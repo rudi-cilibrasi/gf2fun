@@ -139,7 +139,7 @@ struct Census {
 
 int main() {
     int power;
-    if (!(std::cin >> power) || (power != 9 && power != 11)) return 1;
+    if (!(std::cin >> power) || (power != 9 && power != 11 && power != 13)) return 1;
     std::set<Support> solutions;
     Support residues{};
     while (std::cin >> residues[0]) {

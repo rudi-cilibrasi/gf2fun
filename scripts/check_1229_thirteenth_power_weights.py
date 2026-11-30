@@ -1,6 +1,8 @@
 """Check the exact minimum thirteenth-power weight of a degree-1229 pentanomial root."""
+import argparse
 from functools import cache
 from math import gcd
+from pathlib import Path
 
 import numpy as np
 
@@ -9,7 +11,7 @@ from check_1229_power_images import census
 from check_cubed_parity import polynomial
 from check_cubing_chains import primitive
 from check_large_trinomial_samples import samples
-from check_sparse_ninth_eleventh_powers import norm_pattern
+from check_sparse_ninth_eleventh_powers import audit, classify, norm_pattern
 from check_three_point_sparse_pullbacks import require
 
 
@@ -46,6 +48,10 @@ def even_example():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--flats",type=Path,help="also classify arbitrary degrees with compiled check_sparse_power_collision_flats.cpp")
+    parser.add_argument("--jobs",type=int,default=1,help="independent profile workers for --flats (1 to 8)")
+    args = parser.parse_args()
     minimum,rows,counts = census(13,np.array(read_supports()).T,pattern_for=canonical_pattern)
     require(minimum == 17 and counts[minimum] == 8 and
             tuple(s for s, image in rows) == WITNESSES, "incorrect minimum or extremizers")
@@ -58,6 +64,8 @@ def main():
             "large thirteenth-power pair failed")
     even_example()
     print("Degree 130: primitive fifth- and 65th-power pentanomials of a common primitive trinomial.")
+    if args.flats:
+        audit(13,classify(13,args.flats,args.jobs))
 
 
 if __name__ == "__main__":
