@@ -196,6 +196,41 @@ def eligible_taps(outer, mixed, bound):
     return sorted(values)
 
 
+def collision_candidates(outer, a):
+    """Candidate positive b. None denotes the exceptional family for this signed a."""
+    k = outer.bit_length()-1
+    magnitude = abs(a)
+    if magnitude not in eligible_taps(outer,a<0,magnitude):
+        return []
+    if magnitude.bit_count()==1 and (outer==7 or outer==(0x13 if a>0 else 0x19)):
+        return None
+    supports = {}
+    for i in range(k+1):
+        if not outer>>i&1:
+            continue
+        mask = magnitude*(i if a>0 else k-i)
+        # Enumerate binary submasks without building a polynomial of degree k*|a|.
+        offsets = [0]
+        while mask:
+            bit = mask & -mask
+            offsets += [t+bit for t in offsets]
+            mask -= bit
+        supports[i] = offsets
+    largest = max(supports,key=lambda i:len(supports[i]))
+    selected = [largest] if len(supports[largest])>=6 else supports
+    candidates = set()
+    for i in selected:
+        for j,offsets in supports.items():
+            if j==i:
+                continue
+            for t in supports[i][:6]:
+                for offset in offsets:
+                    b,rem = divmod(offset-t,i-j)
+                    if not rem and b>0 and (a%2 or b%2) and max(b,abs(a+b))<=k*magnitude:
+                        candidates.add(b)
+    return sorted(candidates)
+
+
 def quadratic_examples():
     for a in range(-45,46):
         for b in range(-45,46):
@@ -272,6 +307,8 @@ def audit(outer):
         for a,b in result:
             i = -a if mixed else a
             require(a in eligible and max(b,abs(i+b))<=k*a,'tap collision or end-gap bound')
+            shifts = collision_candidates(outer,i)
+            require(shifts is not None and b in shifts,'six-tap collision candidates')
             f = pullback(outer,i,b)
             mask = mask_of(f)
             require(mask.bit_count() in (3,5) and f.degree()==k*(max(a,b) if mixed else a+b),'incorrect finite row')
@@ -285,8 +322,16 @@ def audit(outer):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--outer',type=lambda s:int(s,0))
-    ap.add_argument('--tap-bound',type=int,help='list necessary |a| values through this bound for one outer seed')
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument('--tap-bound',type=int,help='list necessary |a| values through this bound for one outer seed')
+    mode.add_argument('--collision-tap',type=int,help='list candidate positive b for one fixed signed a')
     args = ap.parse_args()
+    if args.collision_tap is not None:
+        if not args.outer or args.outer<4 or not args.collision_tap or not mask_polynomial(args.outer).is_irreducible():
+            ap.error('--collision-tap requires a nonzero tap and an irreducible --outer seed of degree at least two')
+        shifts = collision_candidates(args.outer,args.collision_tap)
+        print(json.dumps({'all_separable_positive_b':True} if shifts is None else {'candidate_b':shifts}))
+        return
     if args.tap_bound is not None:
         if not args.outer or args.outer<4 or args.tap_bound<1 or not mask_polynomial(args.outer).is_irreducible():
             ap.error('--tap-bound requires a positive bound and an irreducible --outer seed of degree at least two')

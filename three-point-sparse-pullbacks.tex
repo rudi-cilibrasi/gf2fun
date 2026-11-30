@@ -193,6 +193,47 @@ exactly as stated, by taking half their least common multiple.
 For instance every gap divisible by $15$ is excluded since the
 orders modulo $3$ and $5$ are $2$ and $4$.
 
+\paragraph{A square-root bound for sparse pullbacks in every outer degree.}
+For each fixed irreducible $M$ of degree $k$, outside the four
+dyadic families there are only $O_k(\sqrt D)$ separable charts
+$(a,b)$ of weight at most five with $0<|a|\le D$, $b>0$.
+In particular these charts cover $O_k(\sqrt D)$ relative degrees
+through $D$. If the relevant end gap has odd part $m=1$, the count in
+that sign improves to $O_k(1+\log D)$. Both bounds already apply
+to an explicit list of candidates before the weight test.
+
+Fix an eligible magnitude $A_0$. The $i$th summand has a shifted
+support $ib+T_i$, where $T_i$ is the set of binary submasks of
+$j_i A_0$. Write $W=\max_i |T_i|$. If $W\ge6$, select any six taps
+in a largest summand. At least one must meet a different summand,
+as otherwise all six survive. For each selected $t\in T_i$ and
+each $t'\in T_j$, $j\ne i$, the equation
+$(i-j)b=t'-t$ determines at most one $b$. This gives at most
+$6kW$ candidates. If $W<6$, any collision suffices by the
+disjoint-support argument, giving $O_k(1)$ candidates.
+
+For $m=1$, the integer $A_0$ has at most two set bits. Hence
+$\operatorname{popcount}(j_i A_0)\le2\operatorname{popcount}(j_i)$
+and $W=O_k(1)$. For $m>1$ use the representation
+$A_0=2^u(2^v+1)/m$ above. Write $j_i=em+r$, with $0\le r<m$.
+The contribution of $e(2^v+1)$ to the binary weight is at most
+$2\operatorname{popcount}(e)$. For $r>0$ the remaining integer is
+\[
+  \frac{r(2^v+1)}m=1+\left\lfloor\frac{2^v r}m\right\rfloor .
+\]
+Let $L$ be the multiplicative order of two modulo $m$.
+Since $2^v\equiv-1\pmod m$, its cyclic subgroup has even order
+$L$ and $2^{L/2}\equiv-1\pmod m$. The binary digits of $r/m$ at
+distance $L/2$ are complementary: the remainders in long division
+are $x$ and $m-x$, one on each side of $m/2$. Thus every full period
+has half ones. The first $v$ digits have at most $v/2+L$ ones.
+The integer part in the display consists of these digits, and adding
+one raises the weight by at most one. Since $L\le m\le k$ and
+$2^v\le m A_0$, one gets $W=O_k(\sqrt{A_0})$.
+For each of the finitely many $u$ with $2^u\le k$, summing this
+bound over eligible $v$ with $A_0\le D$ gives $O_k(\sqrt D)$
+by a geometric series. This proves the claims.
+
 If $s$ is dyadic, $k\notin\{2,4\}$, and the pullback is primitive
 of weight at most five, then $d\le2k^2$. For dyadic $|a|$ the stronger
 bound is $d\le k$. Indeed $A+zD$ has a monomial and a shifted copy
@@ -276,6 +317,8 @@ prime divisor of $2^{kd}-1$ for the irreducible outputs.
 projective orbits. Its \texttt{--outer} option takes a single binary
 mask. Add \texttt{--tap-bound D} for the end-gap and support-collision
 candidate magnitudes for either sign, in any outer degree.
-For an outer seed outside the table, an accepting cycle detects an
+For a single signed $a$, \texttt{--collision-tap} lists the candidate
+positive $b$ using up to six taps in a summand. For an outer seed
+outside the table, an accepting cycle detects an
 additional infinite family.
 \end{sloppypar}
