@@ -1,0 +1,138 @@
+\section{An order-281 ideal-class obstruction for the unresolved cofactor}
+\label{sec:1229-twisted-quartic-class}
+
+Put $n=1229$, $G=2^n-1$, and let $C$ be the cofactor after removing
+the four known primes. In the cyclic quartic field
+\[
+ K'=\mathbb Q(\beta),\qquad \beta^2=-n+35\sqrt n ,
+\]
+there is a specified ideal $I_C$ of norm $C$ whose class has exact
+order $281$. Some prime $p\mid C$ therefore has $281\nmid v_p(C)$
+and an oriented prime above it with Frobenius of order $281$ in the
+unramified cyclic degree-$281$ extension of $K'$. In the compositum
+with the original quartic of Section~\ref{sec:1229-quartic-class},
+the specified ideal of norm $C$ has exact class order $7{,}025$.
+
+\paragraph{The prime above each divisor.}
+Let $H$ be the fourth powers in $(\mathbb Z/n\mathbb Z)^\times$ and
+$\eta_j=\sum_{a\in 2^jH}\zeta_n^a$, $0\le j<4$. With
+$\tau=\eta_0-\eta_1+\eta_2-\eta_3$ one has
+\[
+ \tau^2=n,\qquad 2(\eta_0-\eta_2)^2=-n+35\tau .
+\]
+The verifier multiplies the period polynomials modulo $\Phi_n$. Thus
+$\beta=\sqrt2(\eta_0-\eta_2)$ has polynomial
+$P(X)=X^4+2458X^2+4916$. A generator $\sigma$ of its Galois group
+sends $\tau$ to $-\tau$ and $\beta$ to $-2\tau/\beta$. Its square
+is complex conjugation.
+
+Specialize $\zeta_n$ to $2$ and $\sqrt2$ to $2^{615}$ modulo $G$.
+For any $D\mid G$, let $z_D$ be the resulting value of $\beta$, and set
+$I_D=(D,\beta-z_D)$ in $\mathcal O_{K'}$.
+The index of $\mathbb Z[\beta]$ is $4900$, coprime to $G$.
+Every $p\mid G$ splits completely in $K'$ since it splits in both
+$\mathbb Q(\zeta_n)$ and $\mathbb Q(\sqrt2)$. Evaluation picks one
+prime $\mathfrak p_p$ at each $p$ and
+$I_D=\prod_{p\mid D}\mathfrak p_p^{v_p(D)}$.
+The field discriminant is $2^6 n^3$. PARI/GP certifies a cyclic
+class group of order $1686=6\cdot281$. For one generator, the
+coordinates are
+\[
+\begin{array}{c|rrrrrr}
+D&p_1&p_2&p_3&p_4&C&G\\\hline
+[I_D]&1386&310&1628&876&858&0 .
+\end{array}
+\]
+The cofactor coordinate has order $281$. If each term in its prime
+ideal factorization had zero image modulo $281$, the sum would
+also have zero image. This proves the stated Frobenius obstruction.
+Each of the four known primes also gives a nonzero image.
+
+\paragraph{The least exponent for a prescribed norm.}
+Take $J=I_C\sigma(I_C)$, so $J\overline J=(C)$. Its class also has
+exact order $281$. Indeed, on the $281$-part complex conjugation
+acts as inversion: the product of an ideal and its conjugate is the
+lift of its norm to $\mathbb Q(\sqrt n)$, whose class number is three.
+Thus $\sigma^2$ acts as $-1$ and $1+\sigma$ is invertible on this
+cyclic group of prime order. For a positive integer $m$ there exists
+an algebraic integer $\pi$ satisfying
+\[
+                (\pi)=J^m,\qquad \pi\overline\pi=C^m
+\]
+exactly when $281\mid m$. For sufficiency choose a generator
+$\alpha$ of $J^{281}$. Then
+$\alpha\overline\alpha/C^{281}$ is a totally positive unit of
+$\mathbb Q(\sqrt n)$. Every such unit is a square, since this real
+quadratic field has a unit $(35+\sqrt n)/2$ of norm $-1$. Dividing
+$\alpha$ by its unit correction and taking powers gives the assertion.
+
+The checker constructs a generator at $m=281$. It first writes
+$J=(a)H_0^e$ with $H_0$ the chosen class generator, and
+$H_0^{1686}=(b)$. Then $a^{281}b^{281e/1686}$ generates
+$J^{281}$. After the unit correction the sign is chosen so the leading
+coefficient is positive. The four numerators of $70\pi$ in the power
+basis of $\beta$ have bit lengths $132431$, $132429$, $132420$ and
+$132418$, in increasing order of basis exponent. PARI verifies the ideal
+identity and FLINT multiplies the cleared polynomials to check the norm.
+
+\paragraph{A factor test from the two unit values.}
+Write $z=z_G$ and $z'=2\tau/z$ in the modular specialization. At
+$z,z'$ the gcds of $\pi$'s evaluations with $G$ equal $C$; at $-z,-z'$
+they equal one. Put $U=\pi(-z)$, $V=\pi(-z')$ and
+$L=2458\operatorname{lcm}(1,\ldots,30)$. Each of
+$U^L-1$, $V^L-1$ and $(U/V)^L-1$ gives exactly $36871\cdot46703$
+as its gcd with $G$. For any $p\mid C$ below $2^{73}$,
+Section~\ref{sec:1229-small-factor-floor} gives
+$p-1=2458tq$ with $t\le30$ and a prime $q>10^{17}$. All three
+reduced powers of exponent $L$ therefore have exact order $q$ at $p$.
+
+For every $p\mid C$, the residues
+\[
+   \pm2^h U^iV^j \pmod p,\qquad 0\le h<1229,\quad 0\le i,j\le8192 ,
+\]
+take $164{,}993{,}862{,}042$ distinct values. To verify this, put
+$u=U^L$, $v=V^L$ and $F(T)=\prod_{i=1}^{8192}(T-u^i)$ modulo $C$.
+The product of $F(1)$, all $1-v^j$ and all $F(v^{\pm j})$ for
+$1\le j\le8192$ has gcd one with $C$. Thus raising any proposed
+collision to the $L$th power forces equality of both $i$ and $j$.
+The signed powers of two have order $2458$ as a group at every $p$.
+This search yielded no proper divisor of $C$.
+
+\paragraph{Combining the two quartics.}
+Let $K=\mathbb Q(\eta_0)$, $k=\mathbb Q(\sqrt n)$,
+$V=k(\sqrt2)$, and $E=K(\sqrt2)$. Then $E/k$ is biquadratic
+with intermediate fields $K,K',V$. The specializations just given
+choose a compatible prime above each $p\mid C$. Write $A$ for their
+product in $E$ with the multiplicities in $C$. Its norms to
+$K,K',V$ have class orders $25,281,1$, respectively. For $V$ the
+checker uses the generator $\sqrt2-\sqrt n$, of polynomial
+$X^4-2462X^2+1505529$ and index $19632$ coprime to $G$.
+The norm to $k$ is principal since its class order divides both
+$25$ and $h(k)=3$. Letting $A_F=N_{E/F}A$, multiplication of the
+three relative norms gives the ideal identity
+\[
+       A_K A_{K'} A_V\,\mathcal O_E=A^2 A_k\,\mathcal O_E.
+\]
+Consequently $7025\mid\operatorname{ord}([A])\mid 2\cdot7025$.
+
+The class number of $E$ is odd. Indeed $K$ has odd class number $75$
+and no real places. The sole prime ramified in $E/K$ is the prime
+above two: $2$ is a nonsquare modulo $1229$, hence its image has
+order four in the quartic cyclotomic quotient. If the class number
+of $E$ were even, the involution over $K$ would fix a nonzero
+quadratic class character, since an involution on a nonzero vector
+space over $\mathbb F_2$ has a nonzero fixed vector. Its unramified
+quadratic extension would be Galois of degree four over $K$. Its
+inertia group at the prime above two would have order two, since the
+top extension is unramified. In this abelian group the fixed field
+of inertia would therefore be a quadratic extension everywhere
+unramified over $K$, contradicting its odd class number. This removes
+the possible factor two and gives $\operatorname{ord}([A])=7025$.
+The two prime-power components of this class can come from different
+prime divisors of $C$.
+
+\path{scripts/check_1229_twisted_quartic_class.py} verifies the
+cyclotomic identities, both orientations of the twisted quartic,
+the class numbers and the three relative norm classes. Its \texttt{--export}
+option writes the denominator and four signed hexadecimal numerators for
+$\pi$. The \texttt{--grid} option repeats the signed factor search.
