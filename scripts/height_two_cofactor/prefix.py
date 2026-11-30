@@ -16,6 +16,36 @@ import tempfile
 from flint import fmpz_mod_poly_ctx
 
 
+class ProperFactor(ArithmeticError):
+    """A modular pivot with a gcd strictly between one and the modulus."""
+    def __init__(self, modulus, pivot, stage):
+        self.modulus = int(modulus)
+        self.pivot = int(pivot) % self.modulus
+        self.factor = gcd(self.pivot, self.modulus)
+        self.stage = stage
+        if not 1 < self.factor < self.modulus:
+            raise ValueError("the pivot does not exhibit a proper factor")
+        super().__init__(f"{stage}: gcd({self.pivot}, {self.modulus}) = {self.factor}")
+
+
+def is_unit(value, modulus, stage):
+    divisor = gcd(int(value), int(modulus))
+    if 1 < divisor < modulus:
+        raise ProperFactor(modulus, value, stage)
+    return divisor == 1
+
+
+def checked_divmod(a, b):
+    try:
+        return divmod(a, b)
+    except ValueError:
+        # FLINT rejects a noninvertible leading coefficient. Compute its gcd
+        # on the exceptional path so successful long sequences incur no cost.
+        if b:
+            is_unit(b.leading_coefficient(), int(b.modulus()), "polynomial division")
+        raise
+
+
 def matrix_product(left, right):
     a, b, c, d = left
     e, f, g, h = right
@@ -39,7 +69,7 @@ def half_gcd(a, b, identity):
     if a.degree() <= 60:
         matrix = identity
         while b.degree() >= middle:
-            quotient, remainder = divmod(a, b)
+            quotient, remainder = checked_divmod(a, b)
             matrix = euclidean_step(matrix, quotient)
             a, b = b, remainder
         return matrix
@@ -47,7 +77,7 @@ def half_gcd(a, b, identity):
     a, b = apply(matrix, a, b)
     if b.degree() < middle:
         return matrix
-    quotient, remainder = divmod(a, b)
+    quotient, remainder = checked_divmod(a, b)
     matrix = euclidean_step(matrix, quotient)
     if remainder.degree() < middle:
         return matrix
@@ -82,7 +112,7 @@ def pade_rows(seq, modulus, prior=None):
         a, b = apply(matrix, a, b)
         v, t = apply(matrix, v, t)
         if b.degree() >= size:
-            quotient, remainder = divmod(a, b)
+            quotient, remainder = checked_divmod(a, b)
             a, b = b, remainder
             v, t = t, v-quotient*t
 
@@ -92,12 +122,14 @@ def pade_rows(seq, modulus, prior=None):
 
 def certify_rows(stream, power, a, b, v, t, size, modulus):
     length = 2*size
-    if (v.degree() >= size or t.degree() != size or gcd(int(t[0]), modulus) != 1
-            or gcd(int(t.leading_coefficient()), modulus) != 1 or b.degree() >= size):
+    constant_unit = is_unit(t[0], modulus, "chronological recurrence constant")
+    leading_unit = is_unit(t.leading_coefficient(), modulus, "chronological recurrence normalization")
+    if (v.degree() >= size or t.degree() != size or not constant_unit
+            or not leading_unit or b.degree() >= size):
         raise ArithmeticError("the selected prefix has no full invertible recurrence")
     determinant = t*a-v*b
     if (determinant.degree() != length
-            or gcd(int(determinant.leading_coefficient()), modulus) != 1
+            or not is_unit(determinant.leading_coefficient(), modulus, "chronological Pade determinant")
             or determinant != power*determinant.leading_coefficient()
             or (stream*v).truncate(length) != a or (stream*t).truncate(length) != b):
         raise ArithmeticError("Padé row certificate failed")

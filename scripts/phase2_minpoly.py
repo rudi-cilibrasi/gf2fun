@@ -3,7 +3,7 @@ import argparse, gzip, struct, time
 from pathlib import Path
 from flint import fmpz, fmpz_mod_poly_ctx
 
-from height_two_cofactor.prefix import apply, euclidean_step, half_gcd, resume
+from height_two_cofactor.prefix import ProperFactor, apply, checked_divmod, euclidean_step, half_gcd, is_unit, resume
 from math import prod
 PRIMES = (36871, 46703, 10543179280661916121033, 9536289355314392579996071515160583098298616686033085857)
 COFACTOR = ((1 << 1229) - 1) // prod(PRIMES)
@@ -41,27 +41,26 @@ def half_gcd_minpoly(seq, C, certify_rank=False):
     matrix = half_gcd(X2N, S, identity)
     a, b = apply(matrix, X2N, S)
     if b.degree() >= N:  # An odd-length input may leave a remainder of degree N.
-        quotient, remainder = divmod(a, b)
+        quotient, remainder = checked_divmod(a, b)
         a, b = b, remainder
         matrix = euclidean_step(matrix, quotient)
     u0, v0, u1, v1 = matrix
     # v1*S has degree below N modulo X^(2N), giving the reversed recurrence.
     L = v1.degree()
-    # Check v1[0] is invertible mod C (else we factored C!!)
+    # A nonzero nonunit can exhibit a proper factor of the modulus.
     v0_coeff = int(v1[0])
-    from math import gcd
-    g = gcd(v0_coeff, C)
-    if g != 1:
-        raise RuntimeError(f"WHOA!! NON-UNIT PIVOT FOUND!! gcd = {g} divides C!!")
+    if not is_unit(v0_coeff, C, "recurrence normalization"):
+        raise ArithmeticError("recurrence normalization is zero modulo the whole modulus")
     inv0 = pow(v0_coeff, -1, C)
     # P(z) = sum_{j=0}^L p_j z^j where p_{L-j} = v1[j] * inv0 mod C, so p_L = 1!
     p = [(int(v1[L - j]) * inv0) % C for j in range(L + 1)]
     assert p[L] == 1
     if certify_rank:
-        if L != N or gcd(p[0], C) != 1:
+        constant_unit = is_unit(p[0], C, "recurrence constant")
+        if L != N or not constant_unit:
             raise ArithmeticError("the projected sequence does not certify an invertible square matrix")
         det = u0*v1-u1*v0
-        if (det.degree() != 0 or gcd(int(det[0]), C) != 1
+        if (det.degree() != 0 or not is_unit(det[0], C, "Pade determinant")
                 or a != u0*X2N+v0*S or b != u1*X2N+v1*S
                 or b.degree() >= N or v1*a-v0*b != det*X2N):
             raise ArithmeticError("the complete Pade recurrence or coprimality certificate failed")
@@ -93,6 +92,23 @@ def main():
         print(f"Selftest L={L_true}: recovered deg={len(p_rec)-1} in {time.time()-t0:.3f}s, exact match={p_rec == p_true}")
         assert p_rec == p_true
         if args.certify_rank:
+            # The two order-one sequences expose the same proper factor at
+            # different operations: polynomial division and normalization.
+            for sample, stage in [([1,3], "polynomial division"), ([3,1], "recurrence normalization")]:
+                try:
+                    half_gcd_minpoly(sample, 15, certify_rank=True)
+                except ProperFactor as failure:
+                    assert failure.factor == 3 and failure.stage == stage
+                else:
+                    raise AssertionError("a proper factor disappeared during Pade recovery")
+            try:
+                half_gcd_minpoly([1,1,1,1], 15, certify_rank=True)
+            except ProperFactor:
+                raise AssertionError("common rank deficiency does not give a proper factor")
+            except ArithmeticError:
+                pass
+            else:
+                raise AssertionError("a deficient common square was accepted")
             from tempfile import TemporaryDirectory
             from height_two_cofactor.prefix import prepare
             with TemporaryDirectory() as directory:
@@ -131,6 +147,8 @@ def main():
         try:
             p = resume(seq, raw, checkpoint, width, modulus)
             print(f"Verified the full recurrence using {checkpoint}.")
+        except ProperFactor:
+            raise
         except (ArithmeticError, OSError, ValueError) as error:
             print(f"Could not use {checkpoint} ({error}). Recomputing from all moments.")
             p = half_gcd_minpoly(seq, modulus, True)

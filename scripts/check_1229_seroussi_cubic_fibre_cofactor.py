@@ -27,16 +27,21 @@ Only one writer should use a work directory. --finish certifies the complete
 recurrence, checks the cubic and all 241 quartic powers in the original
 field, and emits the SCF2 receipt. The cofactor rank and terminal logarithms
 require the full stream and recovery checks.
+A verified chronological prefix at WORKDIR/krylov-C.pade accelerates the
+CPU recovery. A proper gcd discovered during recovery is written to
+WORKDIR/cofactor-factor.json with its pivot and complementary factor.
 """
 import argparse
 import gzip
 import hashlib
 import json
 import os
+from math import gcd
 from pathlib import Path
 import struct
 import subprocess
 import time
+from tempfile import NamedTemporaryFile
 
 import numpy as np
 
@@ -46,6 +51,7 @@ from check_1229_seroussi_cubic_fibre_values import PRIMARY
 from check_1229_seroussi_sextic_descent import RECEIPT
 from check_degree_1229 import COFACTOR as C, GROUP
 from check_factor_base import DATA, polynomial
+from height_two_cofactor.prefix import ProperFactor, resume
 from phase2_minpoly import half_gcd_minpoly
 
 N, LEAVES, LIMBS, WIDTH, BATCH = 262144,241,32,120,128
@@ -221,9 +227,57 @@ def cuda(work,record,limit):
             os.fsync(out.fileno())
             j+=count
             temp=work/'krylov-C.tmp'
-            temp.write_bytes(struct.pack('<I',j)+x.get().astype('<u4').tobytes())
+            with temp.open('wb') as checkpoint:
+                checkpoint.write(struct.pack('<I',j))
+                checkpoint.write(x.get().astype('<u4').tobytes())
+                checkpoint.flush()
+                os.fsync(checkpoint.fileno())
             temp.replace(state)
+            if os.name == 'posix':
+                directory = os.open(work,os.O_RDONLY)
+                try:
+                    os.fsync(directory)
+                finally:
+                    os.close(directory)
             print(f'{j}/{2*N} cofactor steps, {(time.monotonic()-began)/(j-initial):.5f}s/step',flush=True)
+
+
+def write_factor_receipt(work, failure):
+    factor, pivot = failure.factor, failure.pivot
+    require(failure.modulus == C and 0 <= pivot < C and 1 < factor < C and
+            gcd(pivot, C) == factor and factor*(C//factor) == C, 'invalid proper factor witness')
+    proof = dict(modulus=str(C), pivot=str(pivot), factor=str(factor),
+                 complementary_factor=str(C//factor), stage=failure.stage)
+    path = work/'cofactor-factor.json'
+    with NamedTemporaryFile(mode='w',dir=work,prefix=path.name+'.',delete=False) as out:
+        tmp = Path(out.name)
+        try:
+            json.dump(proof,out,indent=2)
+            out.write('\n')
+            out.flush()
+            os.fsync(out.fileno())
+            out.close()
+            os.replace(tmp,path)
+        finally:
+            tmp.unlink(missing_ok=True)
+    print(f'Verified proper factor {factor} of C; witness at {path}.',flush=True)
+
+
+def recover_recurrence(work, ordinary, raw):
+    path = work/'krylov-C.pade'
+    if path.exists():
+        # The chronological checkpoint binds only the ordinary projection.
+        columns = np.frombuffer(raw,dtype=f'V{WIDTH}').reshape(-1,2)
+        scalar_raw = struct.pack('<II',N,2*N) + columns[:,0].tobytes()
+        try:
+            coeff = resume(ordinary,scalar_raw,path,WIDTH,C)
+            print(f'Verified the full recurrence using {path}.',flush=True)
+            return coeff
+        except ProperFactor:
+            raise
+        except (ArithmeticError, OSError, ValueError) as error:
+            print(f'Could not use {path} ({error}). Recomputing from all ordinary moments.',flush=True)
+    return half_gcd_minpoly(ordinary,C,certify_rank=True)
 
 
 def recover(work,backend,record):
@@ -232,7 +286,11 @@ def recover(work,backend,record):
     ordinary=[int.from_bytes(raw[i:i+WIDTH],'little') for i in range(0,len(raw),2*WIDTH)]
     functional=[int.from_bytes(raw[i:i+WIDTH],'little') for i in range(WIDTH,2*N*WIDTH,2*WIDTH)]
     require(max(ordinary+functional)<C,'noncanonical projected value')
-    coeff=half_gcd_minpoly(ordinary,C,certify_rank=True)
+    try:
+        coeff=recover_recurrence(work,ordinary,raw)
+    except ProperFactor as failure:
+        write_factor_receipt(work,failure)
+        return
     require(len(coeff)==N+1,'full rank over C was not certified')
     scale=-pow(coeff[0],-1,C)
     inverse=[scale*a%C for a in coeff[1:]]
@@ -265,6 +323,11 @@ def recover(work,backend,record):
     (work/'cubic-log-C.json').write_text(json.dumps(dict(modulus=str(C),sum=str(target_sum),cubic=str(cubic),
                                                       recurrence_constant=str(coeff[0])),indent=2)+'\n')
     print('Verified the original cubic and all 241 original-field cofactor powers.')
+    for j, exponent in enumerate([cubic,*values]):
+        if 1 < gcd(exponent,C) < C:
+            label = 'cubic' if j == 0 else f'quartic {j-1}'
+            write_factor_receipt(work,ProperFactor(C,exponent,f'verified {label} logarithm'))
+            break
 
 
 def main():
