@@ -1,0 +1,58 @@
+\section{Numerical trace-line substitutions in the degree-eleven Seroussi equation}
+\label{sec:1229-seroussi-eleven-trace-lines}
+
+In the equation $w(P_{11})^{q^4}=KZ$ of
+Section~\ref{sec:1229-seroussi-eleven-siblings}, another $894$
+distinct cubic places can be removed. The resulting signed support has
+$12{,}575{,}525$ cubics and $9{,}707{,}916$ quartics over
+$B=\mathbb F_{1024}$. Each of the updated numerical multipliers in
+the equations for $w(P_{11})^{q^4}$, $w(P_{44})^{q^5}$ and
+$r^{10\cdot2^{643}q^5}$ is primitive in $\mathbb F_{2^{1229}}$.
+
+Indeed, intersect the $349{,}646$ disjoint pairs of
+Section~\ref{sec:1229-height-two-trace-line-descent} with the signed
+support after folding. In $16$ cases one member belongs to the
+support and the other has a real-circle logarithm. Another $462$
+pairs have both members present. For a pair $(A,B)$ of weights $e,g$,
+order the members so $|e|\le |g|$, transfer $(w(A)w(B))^e$ to the
+multiplier, and retain $B$ with weight $g-e$ if nonzero. There are
+$416$ equal-weight pairs, so the decrease is
+$16+2\cdot416+(462-416)=894$. All $16$ individual norms and all
+$462$ pair products are primitive. Their signed product $U$ is also
+primitive. The degree-eleven multiplier acquires $U$ and the
+other two acquire $U^{-1}$. These order claims use direct evaluations
+in the original field, the computed logarithms modulo $C$ to base
+$W_0$, and separate tests at the four other prime divisors.
+
+\paragraph{An additional primitive cubic on 34 alternative quintic pencils.}
+Use monic coefficient masks in ten-bit blocks, low coefficient first.
+Let $A$, $A_0$, $I$ and $J$ have masks
+$\mathtt{5a02afc8}$, $\mathtt{5a12aac2}$, $\mathtt{592e0c9d}$ and
+$\mathtt{5947fc68}$, respectively. The trace line of parameter
+$79{,}980{,}643$ in the first chart gives the numerical product
+$w(I)w(J)$. Both $J$ and $A_0$ have real-circle logarithms. Writing
+$h=X^2+X+[246]$ and $u=[6]$ gives
+\[
+ A(X)=A_0(X+1),\qquad h(X)^3 I(u/h(X))=I(0)A(X)A_0(X).
+\]
+Thus the numerical logarithm $\ell$ modulo $C$ satisfies
+$\ell(A)=(\ell(I)-3/2)/q-\ell(A_0)$. All four remaining order
+tests pass for $w(A)$, and $\gcd(\ell(A),C)=1$.
+
+For $34$ distinct quintics of the actual degree-eleven descent, a
+replacement pencil contains $A$ in its source and excludes it from its
+compact side. For instance the quintic $\mathtt{411be3a053b1b}$ allows
+the numerator $\mathtt{1f6f90bb234}$ and denominator
+$\mathtt{57fa6bac}$. To find such pencils take a numerator $A(X)(X+s)$
+and solve the compact divisibility condition for the four denominator
+coefficients. The verifier checks all $34$ pencil identities and
+compares them with the original choices. These are alternatives to
+the folded equation used in the preceding count.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_eleven_trace_lines.py} reproduces the
+incidences and logarithms from the folded signed export and the
+published cofactor table. It checks the $34$ compact equations,
+the numerical substitutions and all reported orders against
+\path{data/degree-1229-seroussi-eleven-trace-lines.json.gz}.
+\end{sloppypar}
