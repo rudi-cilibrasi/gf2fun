@@ -15,7 +15,8 @@ using Scalar = uint16_t;
 using namespace std;
 namespace fs = std::filesystem;
 constexpr int q=1024, field_size=q*q, delta=246, p=36871;
-constexpr array<Scalar,3> numerator{932,1,689}, denominator{1,609,205};
+using Quadratic=array<Word,3>;
+constexpr Quadratic numerator{932,1,689}, denominator{1,609,205};
 Scalar mult[q][q],squares[q],inverse_real[q];
 
 void require(bool value,const char* message) {
@@ -68,7 +69,7 @@ Word inverse(Word a){
     require(n>0&&n<q,"noninvertible constant");
     return product(inverse_real[n],conjugate(a));
 }
-Word evaluate(const array<Scalar,3>& f,Word z){return product(product(f[2],z)^f[1],z)^f[0];}
+Word evaluate(const Quadratic& f,Word z){return product(product(f[2],z)^f[1],z)^f[0];}
 uint64_t quartic(Word s,Word n) {
     return (1ULL<<40)|(uint64_t(high(s))<<30)|(uint64_t(norm(s)^high(n))<<20)|
            (uint64_t(high(product(s,conjugate(n))))<<10)|norm(n);
@@ -79,15 +80,19 @@ struct Exceptional {Scalar band,c0,slope,r_slope; Word point;};
 
 // For b=a+r*omega the condition U*V+b*U+bar(b)*V=c in B gives a single
 // affine line in (r,a,c), with the following separately counted exceptions.
-vector<array<Word,6>> compact_roots(const vector<Word>& tags) {
+vector<array<Word,6>> compact_roots(const vector<Word>& tags,const Quadratic& f,const Quadratic& g,
+                                    bool pair_conjugates, vector<Word>* all_tags=nullptr) {
+    Quadratic fbar,gbar;
+    for(int i=0;i<3;i++){fbar[i]=conjugate(f[i]);gbar[i]=conjugate(g[i]);}
+    vector<vector<Word>> tags_by_band(all_tags?q:0);
     vector<Line> lines;
     vector<Exceptional> exceptions;
     for(Word t=0;t<field_size;t++) {
         Word h=square(t)^t^delta;
         if(h==0)continue;
-        Word image=product(6,inverse(h)),gt=evaluate(denominator,t),gr=evaluate(denominator,image);
+        Word image=product(6,inverse(h)),gt=evaluate(gbar,t),gr=evaluate(g,image);
         if(!gt||!gr)continue;
-        Word U=product(evaluate(numerator,image),inverse(gr)),V=product(evaluate(numerator,t),inverse(gt));
+        Word U=product(evaluate(f,image),inverse(gr)),V=product(evaluate(fbar,t),inverse(gt));
         Word uv=product(U,V),w=U^conjugate(V);
         Scalar s=high(uv),c0=low(uv),d=low(U)^low(V),e=low(V)^mult[delta][high(w)];
         if(high(w)) {
@@ -119,16 +124,21 @@ vector<array<Word,6>> compact_roots(const vector<Word>& tags) {
         for(const auto& t:exceptions)if(t.band==r||t.band==q)
             for(int a=0;a<q;a++)add(a,t.c0^mult[a][t.slope]^row[t.r_slope],t.point);
         for(int a=0;a<q;a++) {
-            if(r&&a>(a^r))continue;
+            if(pair_conjugates&&r&&a>(a^r))continue;
             auto singular=norm(pair_of(a,r));
             for(int c=0;c<q;c++)if(Word(c)!=singular) {
                 auto k=a*q+c;
                 if(count[k]>6)abort();
-                if(count[k]==6) {if(r)++nonreal_count;else ++real_count;}
+                if(count[k]==6) {
+                    if(r)++nonreal_count;else ++real_count;
+                    if(all_tags)tags_by_band[r].push_back((Word(r)<<20)+k);
+                }
             }
         }
     }
-    require(real_count==110312&&nonreal_count==743329,"incorrect six-distinct-root census");
+    if(all_tags)for(auto& band:tags_by_band)all_tags->insert(all_tags->end(),band.begin(),band.end());
+    if(pair_conjugates)require(real_count==110312&&nonreal_count==743329,"incorrect cubic census");
+    else require(real_count==1427&&nonreal_count==1508938,"incorrect sextic census");
     require(count(hits.begin(),hits.end(),6u)==(long)tags.size(),"a selected compact has fewer than six roots");
     cout<<real_count<<" real and "<<nonreal_count<<" nonreal circles with six distinct finite roots.\n";
     return roots;
@@ -147,7 +157,7 @@ void build(const vector<Word>& tags,const vector<Scalar>& logs,const fs::path& w
     require(tags.size()==262144 && is_sorted(tags.begin(),tags.end()) &&
             adjacent_find(tags.begin(),tags.end())==tags.end() && tags.back()<(1u<<30),
             "invalid selected rows");
-    auto roots=compact_roots(tags);
+    auto roots=compact_roots(tags,numerator,denominator,true);
     vector<int> asroot(field_size,-1),col(field_size,-1),index(field_size,-1),small(field_size),log_value(field_size);
     Big modulus(0);
     vector<Digits> known_big,full_rhs;
@@ -236,6 +246,29 @@ void build(const vector<Word>& tags,const vector<Scalar>& logs,const fs::path& w
     if(!full.empty())write(work/"sq.rhs-C",full_rhs);
     cout<<tags.size()<<" rows, "<<masks.size()<<" columns, "<<entries.size()<<" unit entries.\n";
 }
+// Enumerate the nonsplit fibres and six-regular-root circles for the nonreal
+// primary matrix whose compact residual has three linear factors.
+void sextic_census(const fs::path& work){
+    constexpr Quadratic f{804,121888,56049},g{121943,610,487862};
+    field_tables();
+    vector<Word> tags;
+    compact_roots({},f,g,false,&tags);
+    vector<int> asroot(field_size,-1);
+    for(Word t=0;t<field_size;t++)asroot[square(t)^t]=t;
+    vector<uint64_t> masks;
+    for(Word t=0;t<field_size;t++){
+        Word a=f[2]^product(t,g[2]),b=f[1]^product(t,g[1]),c=f[0]^product(t,g[0]);
+        if(!a||!b)continue;
+        Word s=product(b,inverse(a)),n=product(c,inverse(a));
+        if(asroot[product(n,inverse(square(s)))]<0)masks.push_back(quartic(s,n));
+    }
+    auto sorted=masks;
+    sort(sorted.begin(),sorted.end());
+    require(masks.size()==524287&&adjacent_find(sorted.begin(),sorted.end())==sorted.end(),
+            "repeated or missing sextic quartic");
+    write(work/"sextic.circles",tags);
+    write(work/"sextic.masks",masks);
+}
 // Independently multiply the selected matrix and return the two scalar moment streams.
 void moments(const fs::path& work,int count) {
     const auto ptr=read<Word>(work/"sq.ptr"), cols=read<Word>(work/"sq.col"),
@@ -264,7 +297,8 @@ void moments(const fs::path& work,int count) {
 }
 
 int main(int argc,char** argv) {
-    try{if(argc==4&&string(argv[1])=="--moments"){moments(argv[2],stoi(argv[3]));return 0;}
+    try{if(argc==3&&string(argv[1])=="--sextic-census"){sextic_census(argv[2]);return 0;}
+        if(argc==4&&string(argv[1])=="--moments"){moments(argv[2],stoi(argv[3]));return 0;}
         require(argc==4||argc==5,"usage: selected-rows scalar-logs work-directory [wide-logs]");
         build(read<Word>(argv[1]),read<Scalar>(argv[2]),argv[3],argc==5?read<Digits>(argv[4]):vector<Digits>());}
     catch(const exception& e){cerr<<e.what()<<'\n';return 1;}

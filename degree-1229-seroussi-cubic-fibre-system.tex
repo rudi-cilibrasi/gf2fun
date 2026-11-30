@@ -76,3 +76,33 @@ sources and substitutes all six compact roots for 18 rows.
 \nolinkurl{scripts/check_1229_seroussi_cubic_fibre_rank.py}
 reproduces the prime-field Hankel tests using the same square.
 \end{sloppypar}
+
+\paragraph{The sextic in the $j=275$ denominator.}
+For the $B$-prime \texttt{15d0acfba70138f2}, choose a primary matrix
+whose compact polynomial is one of its two conjugate $k$-cubics times
+three linear factors. Its first two columns $f,g$ now have nonreal
+coefficients. With the same $F,G$ as above the compact becomes
+\[
+     J=F\bar f+bF\bar g+\bar bG\bar f+cG\bar g .
+\]
+Here the bars conjugate coefficients and fix $T$. The norm identity
+follows from $f(x)^q=\bar f(x^q)$ and the corresponding equality
+for $g$. A separable rational map of degree two in characteristic
+two has a unique ramification point. Its deck involution fixes that
+$k$-point and pairs the other $q^2$ points of $\mathbb P^1(k)$,
+so exactly $q^2/2$ projective target values have nonsplit fibres.
+Here $g$ is irreducible and omitting infinity leaves $524287$.
+The pencil and its conjugate are distinct, as their coefficient
+minors verify. Their unique intersection is defined over $B$ and
+therefore splits over $k$. Thus all these nonsplit fibres give
+different quartic norms as polynomial labels.
+The census gives $1510365$ oriented circles with six distinct
+regular roots. Of these, $1427$ have $b\in B$. The primary
+equation is $q\log w(P)=\sum_{i\in I}X_i+A$, with $P$ now
+the original $B$-sextic and $I$ consisting of 483 different
+quartic fibres of this one pencil, each with coefficient one.
+Modulo 36871, powering gives $\log w(P)=16279$; the scalar offset
+is $28942$ and the sum is $11933$. The replay
+\nolinkurl{scripts/check_1229_seroussi_sextic_fibre_census.py}
+checks the census and the original-field calibration. Its count of
+available equations does not determine their rank.
