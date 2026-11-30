@@ -68,7 +68,7 @@ roots leaves $6d+3m$, proving the formula.
 In model $(6,246)$, $e=2$ and $t_0=0$. The $349{,}867$ irreducibles
 come from $349{,}531$ finite norm circles and $336$ affine trace lines.
 At the primes $36{,}871$ and $46{,}703$, respectively seven and eleven
-of their norms fail the order test; all pass both larger prime tests.
+of their norms fail the order test. All pass both larger prime tests.
 Direct field powers check both logarithms for every cubic. None of
 their projected norms matches a projected pentanomial root. A circle with finite roots $S$
 gives the normalized logarithm of $w(P)$ as
@@ -90,4 +90,51 @@ the two primary censuses and the irreducible-cubic logs. The original-field
 and sparse-orbit replay options use the NTL backends described in the
 script. The $46{,}703$ archive stores one little-endian 16-bit digit per
 conjugacy class in the ordering of Section~\ref{sec:1229-height-two-translated-circles}.
+\end{sloppypar}
+
+\subsection{Signed pairs of the linear and irreducible cubic norms}
+Let $(z_i)$ be the list of the $524{,}800$ linear norms followed by the
+$349{,}867$ irreducible cubic norms. The identity and all the
+$z_i^{\pm1}$ have pairwise distinct projections to each of the two
+larger known prime subgroups. To verify this claim, raise the original
+$z_i$ to $G/(p_3p_4)$, then to $p_4$ and $p_3$, respectively, and
+invert each result. Sort the $1{,}749{,}335$ projections in each
+list by a 128-bit tag. Within every equal-tag run compare the entire
+field values, including the identity. No equality occurs.
+
+For each of the $382{,}520{,}743{,}111$ unordered index pairs $i<j$,
+consider $z_i/z_j$ and $z_i z_j$. The table gives the number with
+each index in the subgroup of order $K$.
+\[
+\begin{array}{lrrrr}
+ &1&36871&46703&36871\cdot46703\\\hline
+ z_i/z_j&382502175695&10373694&8193515&207\\
+ z_i z_j&382502182877&10370890&8189114&230
+\end{array}
+\]
+The two larger primes never divide an index. For either small prime
+or their product, group the known logarithms by residue. Two indices
+fail the quotient test exactly when their residues agree, and they
+fail the product test exactly when their residues sum to zero.
+Inclusion--exclusion gives the four columns.
+
+There are also explicit signed sets of $36{,}871$ elements with all
+pairwise quotients passing the four prime tests. One set uses only
+linear norms and their inverses besides the identity. A second uses
+only irreducible cubic norms and their inverses. For each list form
+a bipartite graph with the nonzero sign classes of residues modulo
+$36{,}871$ and $46{,}703$ on its two sides. A norm gives one edge
+whenever both its logs are nonzero. A computed matching covers all
+$18{,}435$ sign classes on the first side. Taking both signs of
+each matched norm and adjoining one gives all residues at the first
+prime and distinct residues at the second. Its size saturates the
+upper bound from the first prime.
+
+\begin{sloppypar}
+\path{scripts/check_1229_height_two_pair_orders.py} recomputes the
+counts and emits both matchings with \texttt{--export}. Its
+\texttt{--backend} accepts the executable compiled from
+\path{scripts/check_1229_height_two_signed_components.cpp}.
+With \texttt{--generator} it reconstructs the original field
+values from the model parameters before checking both larger primes.
 \end{sloppypar}

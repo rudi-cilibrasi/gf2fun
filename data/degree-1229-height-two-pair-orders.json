@@ -1,0 +1,68 @@
+{
+  "bank_sizes": [
+    524800,
+    349867
+  ],
+  "primary_count_columns": [
+    "full known part",
+    "missing 36871",
+    "missing 46703",
+    "missing both"
+  ],
+  "operation_order": [
+    "quotient i<j",
+    "product i<j"
+  ],
+  "linear_pair_counts": [
+    [
+      137700572795,
+      3734870,
+      2949865,
+      70
+    ],
+    [
+      137700571907,
+      3734474,
+      2951143,
+      76
+    ]
+  ],
+  "cubic_pair_counts": [
+    [
+      61200314371,
+      1658848,
+      1310660,
+      32
+    ],
+    [
+      61200315043,
+      1660380,
+      1308445,
+      43
+    ]
+  ],
+  "combined_pair_counts": [
+    [
+      382502175695,
+      10373694,
+      8193515,
+      207
+    ],
+    [
+      382502182877,
+      10370890,
+      8189114,
+      230
+    ]
+  ],
+  "signed_matching_size": 36871,
+  "matching_indices_le32_sha256": [
+    "36e2e4d0e44aff6506ff48c2f07e49de152a14b339dac0927c40e2f9369417cf",
+    "8ab865994ef37df81dfe28c440e6e71636f89e23a2d3ab50498b3d40b432d1ec"
+  ],
+  "large_prime_signed_rows": 1749335,
+  "large_prime_equal_pairs": [
+    0,
+    0
+  ]
+}
