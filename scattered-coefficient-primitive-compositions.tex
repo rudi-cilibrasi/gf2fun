@@ -1,0 +1,301 @@
+\clearpage
+\section{Scattered binary coefficients and a three-quarter primitive-weight exponent}
+\label{sec:scattered-coefficient-primitive-compositions}
+
+Let $W(n)$ denote minimum binary primitive weight in degree $n$.
+The following bounds concern whole primitive polynomials.
+\begin{theorem}\label{thm:scattered-coefficient-primitive-compositions}
+\begin{enumerate}
+\item For odd $d\ge3$, $k\to\infty$ with $d\log(2d)=o(k)$, and
+$n=dk$, there is a primitive binary polynomial
+$F=M(X^d+X^2)$ with $M$ and $F(X+1)$ primitive and
+$\operatorname{wt}(F)\le k^{3/2+o(1)}$.
+More precisely its weight is $O(k^{3/2}2^{2\sqrt{\lceil\log_2(k+1)\rceil}})$.
+For every fixed $3/4<c<1$, the degrees with such a polynomial of
+weight at most $n^c$ have positive lower density.  The degrees with
+weight at most $n/\log n$ and primitive translate have lower density
+at least $1+\log(2/3)>59.45\%$.
+\item For every fixed integer $m\ge13$, all sufficiently large
+$n=mu(2^u+1)$ admit primitive binary polynomials $F=M(X^{2^u+1}+X)$
+with both $F$ and its primitive translate having weight at most
+$(\log n)^{3/2+o(1)}$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{A coefficient character on two shorter moduli.}
+For $q=2^k$ and $t\in\mathbb F_q$ put
+$M_t(Y)=\prod_{i=0}^{k-1}(Y-t^{2^i})$, including multiplicity if $t$
+has smaller degree. Let $I(M)$ select specified bits in a monic
+degree-$k$ polynomial. Its expansion in additive characters of the
+binary coefficient vector has total absolute coefficient sum one.
+Each constituent is $e(M\alpha)$ with
+$e(f)=(-1)^{[Y^{-1}]f}$ and
+$\alpha=\sum_{j=0}^{k-1}b_jY^{-j-1}$.
+Put $l=\lfloor k/2\rfloor$. Choose a nonzero $Q\in\mathbb F_2[Y]$,
+$\deg Q\le l$, for which the coefficients at $Y^{-1},\ldots,Y^{-l}$
+of $Q\alpha$ vanish. These are $l$ homogeneous equations in $l+1$
+bits. Writing $A$ for its polynomial part gives
+$\deg(\alpha-A/Q)\le-l-1-\deg Q$ in Laurent series.
+Thus $e(MA/Q)$ depends only on $M\bmod Q$, and
+$e(M(\alpha-A/Q))$ depends only on the monic term and the first
+$D=k-l-\deg Q$ leading coefficients. On polynomials coprime to $Q$
+the entire phase is a function of modulus one on
+\[
+ (\mathbb F_2[Y]/Q)^\times\ \times\
+ (1+Z\mathbb F_2[[Z]])/(1+Z^{D+1}\mathbb F_2[[Z]]) .
+\]
+For $Q=1$ the first group is trivial. Normalized multiplicative Fourier
+expansion has total absolute coefficient sum at most
+$2^{(\deg Q+D)/2}=2^{\lceil k/2\rceil/2}$ by Parseval.
+The parameters lost at $Q(t)=0$ number at most $\deg Q$ on the
+$t$-line, and at most $B\deg Q$ on a degree-$B$ cover.
+
+A character $\lambda$ of this product is a binary ray class
+character, evaluated at $M_t$ by the degree-$k$ Frobenius at $t$.
+Indeed for $t$ of degree $e\mid k$ the Frobenius is the $k/e$-th
+power of the one at its binary prime, as is $M_t$. The finite part
+has conductor dividing $Q$, and the leading-coefficient part has
+Swan conductor at most $D$ at infinity. These are the ordinary
+Dirichlet and short-interval characters in
+\href{https://doi.org/10.1112/mtk.12181}{Klurman, Mangerel and
+Ter\"av\"ainen, \emph{Correlations of multiplicative functions in
+function fields}, Section~3}, with the infinite-place conductor also
+given by \href{https://web.math.princeton.edu/~nmk/wittchar31.pdf}
+{Katz, \emph{Witt vectors and a question of Keating and Rudnick},
+Lemma~1.1}. We use the corresponding finite-order rank-one sheaf.
+At a point of ramification index $e$, pullback multiplies its
+Swan bound by at most $e$ (the upper-numbering Herbrand function
+for restriction is bounded by $u\mapsto eu$).
+Hence on a degree-$B$ cover the sum of the new Swan conductors
+is at most $B(\deg Q+D)$. Removing the points over $Q$ adds at
+most $B\deg Q$ geometric punctures.
+
+\paragraph{Comparison on the two splitting curves.}
+For the symmetric splitting curve of
+Section~\ref{sec:positive-density-primitive-compositions}, let $B=d!$
+and let $\eta(t)$ be the sign of Frobenius on the roots of
+$X^d+X^2+t$ for $t\ne0$. For the projective splitting curve of
+Section~\ref{sec:polylogarithmic-primitive-compositions}, put $s=2^u\ge4$,
+$d=s+1$, $u\mid k$, $B=s(s^2-1)$. In the two cases respectively use
+\[
+        H(t)=1+\eta(t),\qquad H(t)=1 .
+\]
+The base reference quantity is $A_I=\sum_{t\in\mathbb F_q^\times}
+H(t)I(M_t)$. Take one $d$-cycle twist, with root function $z$, and
+let $J$ be any intersection of the prime-index failure events from
+the cited sections. Use the retained lists for $z,z+1$ on the
+symmetric curve and a single list for $z$ on the projective curve.
+Write $p_J$ for the product of their probabilities $1/p$.
+On the open twist the count satisfying both $I$ and $J$ is
+\begin{equation}
+       p_J A_I+O\!\left(B(k+d)2^{3k/4}\right).
+       \label{eq:scattered-comparison}
+\end{equation}
+On the projective curve $B(k+d)$ in this error can be replaced by
+$B(k+1)$.
+
+Here are the geometric details of the comparison. The root-character
+terms $K$ from a subgroup intersection have odd order. They are tame,
+supported over $0,\infty$, and each nonprincipal term is geometrically
+nonconstant by the valuation tests in the cited sections. In the
+projective case, the local test there using the degree-$d$ zero
+also gives geometric nonconstancy: its nonprincipal residue character
+pulls back to a tame character of the same order at a geometric
+point, and in the exceptional norm-character case the pole order
+$d$ is coprime to the character order.
+If $K\otimes v^*\lambda$ were geometrically constant for the covering
+map $v$, the $2$-primary part of $\lambda$ would be geometrically
+trivial on the cover. Its odd part must be unramified downstairs
+away from $0,\infty$, since $v$ is unramified there and $K$ is lisse
+there. A binary ray character of odd order has trivial tame inertia
+at both rational places, whose residue field has multiplicative
+group of order one. Thus its odd part is geometrically constant
+(the projective line has no nontrivial unramified geometric cover).
+It follows that $K$ must be principal. In that case the geometric
+characters downstairs becoming constant upstairs factor through the
+abelianization of the deck group. This gives just the trivial
+character for $\mathrm{PGL}_2(\mathbb F_s)=\mathrm{PSL}_2(\mathbb F_s)$,
+which is simple, and just the trivial and sign characters for $S_d$.
+
+For these exceptional characters, including an arithmetic constant
+twist, the leading term of the twist sum agrees with the $H$-weighted
+sum on the base. Indeed the two possible invariant rank-one
+constituents are the constant and the sign; a $d$-cycle has sign
+$+1$ since $d$ is odd. Equivalently the pullback of the actual sign
+sheaf has Frobenius trace $+1$ on the twist, and on the base its
+square is trivial. All other terms on either curve have total sum
+$O(B(k+d)\sqrt q)$ by the trace formula, conductor bound and curve
+Riemann hypothesis. The symmetric curve has
+$2g-2+\#\partial U=B(d-2)/2$; the projective one has genus zero
+and at most $s^2+1$ original punctures, giving $O(B(k+1)\sqrt q)$.
+The sign sheaf on the base has conductor $O(d)$ as computed below.
+The failure-event expansion has absolute coefficient sum one and
+principal coefficient $p_J$. The two Fourier expansions above now
+give~\eqref{eq:scattered-comparison}, absorbing the deleted points
+in its error.
+
+\paragraph{Fixing the sign with a single possible nonzero coefficient.}
+Put $j=d-2$ and
+$c_d=(1-(-1)^{(d-1)/2}d^d)/4\bmod 2$.
+For all $t\ne0$ the sign on the symmetric cover is
+\[
+        \eta(t)=(-1)^{\operatorname{Tr}_{\mathbb F_q/\mathbb F_2}
+                                      (t^{-j}+c_d)}.
+\]
+For the integer lift of $f=X^d+X^2+t$ one has
+$\operatorname{disc}_+(f)=t^{d-1}$ and
+$\operatorname{disc}(f)=(-1)^{(d-1)/2}
+(d^d t^{d-1}+4(d-2)^{d-2}t)$.
+The first identity follows by evaluating $f(-x)=-2x^d$ on all
+the roots, and the second by the ordinary derivative resultant.
+Modulo two, $(\operatorname{disc}_+-\operatorname{disc})/
+(4\operatorname{disc}_+)$ is the Berlekamp discriminant giving the
+displayed trace test. See
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4375379/}
+{Carmon, \emph{The autocorrelation of the M\"obius function and
+Chowla's conjecture for the rational function field in characteristic
+$2$}, Section~2}.
+Require
+\[
+                 M_t(Y)\equiv 1+(kc_d\bmod2)Y^j\pmod{Y^{j+1}} .
+\]
+Since $M_t(0)=1$, its low coefficients are the elementary symmetric
+functions of the conjugates of $t^{-1}$. Newton's identity at the
+odd index $j$ gives $\operatorname{Tr}(t^{-j})=kc_d\bmod2$. Thus
+$H(t)=2$ on this pattern. This also exhibits the only possible
+extra heavy term imposed by the sign condition.
+
+\paragraph{Counting primes and controlling weight.}
+Put $L=\lceil\log_2(k+1)\rceil$. Prescribe zero at every $i<k$ with
+$\operatorname{popcount}(i)> L/2+2\sqrt L$, except where the
+low congruence just specified applies. The binomial tail estimate
+bounds the number of such indices by $2^L e^{-8}$.
+Include the constant one and, on the symmetric cover, at most $d-1=o(k)$
+low bits. The total number $r$ of fixed bits is then at most $k/1000$
+eventually, since $2e^{-8}<0.000671$. Uniformly for $r\le k/10$
+with constant one or free, the number of binary primes in the pattern
+is $\gg 2^{k-r}/k$. For clarity, an independent margin in
+\href{https://arxiv.org/abs/1601.06867}{Ha, \emph{Irreducible
+polynomials with several prescribed coefficients}, Sections~2--4}
+suffices. Fix the constant one, adding a bit if necessary, and write
+$r_0\le k/10+1$ for the resulting count. In Ha's major-arc formula
+(11)--(12) the main term is $2\pi_2(k)/2^{r_0}$, and the minor-arc
+and approximation errors are $O(2^{3k/4})$. For the remaining
+squarefree denominators, pair each fraction of denominator $g$,
+$Y\nmid g$, with its translate by $1/Y$ of denominator $Yg$ when
+present. Their absolute coefficient weights agree since the constant
+bit is fixed, and $\varphi(Yg)=\varphi(g)$.
+For $g\ne1$, long division (Ha's Lemma~2.7) forces
+$j=\deg g\ge\lceil k/(r_0+1)\rceil\ge10$ eventually.
+For fixed $j\le k/2$ choose a block of length $2j$ with at most
+$4jr_0/k$ fixed bits, by averaging over disjoint blocks of length
+$2j$. That block of the Laurent expansion distinguishes all reduced
+fractions of denominator degree $j$ prime to $Y$: shift the block
+to the first position, permuting the numerators, and use the separation
+$|a/g-a'/g'|\ge2^{-2j}$. At most $2^{4jr_0/k}$ such fractions are
+supported on the pattern, since all the unfixed bits of the block
+must vanish. By Ha's Lemma~2.3,
+$2^j/\varphi(g)\le e^{\gamma_{\rm E}}(1+\log_2 j)$.
+The limiting upper bound for the remaining relative error in units
+$\pi_2(k)/2^{r_0}$ is consequently
+\[
+  4\sum_{j\ge10}(1+\log_2 j)2^{-3j/5}
+   \le {1\over16}\sum_{a\ge0}
+           (13/3+3a/20)(2/3)^a={139\over160}<1.
+\]
+Here $e^{\gamma_{\rm E}}<2$, and dominated convergence absorbs the
+possible extra constant bit. The rational majorant uses concavity
+of the logarithm at ten. This proves the claimed positive prime
+density independently of the rounded constant in Ha's Section~4.
+Each gives $k$ base elements $t$, whence
+$A_I\gg 2^{k-r}$. Every surviving outer monomial has substitution
+weight at most $2^{L/2+2\sqrt L}$ except the monic term and
+the possible bit at $j$, each of weight at most $2^L$. Summing gives
+$O(k^{3/2}2^{2\sqrt L})$ for either binomial substitution. In the projective
+case the translated substitution is also binomial.
+
+For the symmetric cover the lower Bonferroni sieve of
+Section~\ref{sec:positive-density-primitive-compositions} now gives
+main term $\gg A_I/(1+\log n)^2$. The total error in
+\eqref{eq:scattered-comparison} is multiplied by at most
+$\exp(O(\log n\log\log(3n)))$.
+Since $d\log(2d)=o(k)$, this leaves $\gg 2^{k-r}/(1+\log n)^2$
+primitive parameters, and at most $n$ per binary composition. Degree,
+outer primitivity, and primitive translation follow as in the cited
+section. For $3/4<c<1$ set $a=1-2c/3$. The prime-divisor windows
+and Mertens argument there give lower density at least
+$L_0-L_0^2/2$, $L_0=\log((1-a)/a)>0$: the power margins give
+$d\log(2d)=o(k)$ and $k^{3/2+o(1)}\le n^c$.
+For $a$ just above $1/3$, the balanced-divisor argument in the same
+section gives the stronger lower bound
+$1+\log(1-a)-\tfrac16(\log(a/(1-2a)))^3$.
+For example the prime windows exceed $10.10\%$ at $c=0.79$, and
+the balanced-divisor bound exceeds $50.57\%$ at $c=0.93$.
+Letting $c\uparrow1$ proves the asserted majority bound, since
+$n^c\le n/\log n$ eventually for each fixed $c<1$.
+
+For the projective curve take $k=mu$, $n=k(s+1)$. As in
+Section~\ref{sec:polylogarithmic-primitive-compositions}, apply Shoup's
+sieve to all primes dividing $q-1$ and the primes $p\mid 2^n-1$ with
+$p\le T=2^{2r}\tau(n)^2(1+\log n)^8$. Their number is at most
+$k+\tau(n)\sqrt T=2^{r+o(k)}$, by grouping primes by
+$\operatorname{ord}_p(2)$. Shoup's sieve costs $2^{2r+o(k)}$ times the
+error per intersection. For the remaining primes it suffices to
+discard all failures on the twist, without imposing the coefficient
+pattern. The reciprocal tail is
+$\ll\tau(n)/\sqrt T=2^{-r}(1+\log n)^{-4}$.
+The single-prime estimate of the cited section for $p\nmid q-1$
+is $q/p+O(s\sqrt q+s^2)$.
+Thus the union bound costs
+$O(A_I/(1+\log n)^4+n(s\sqrt q+s^2))$.
+Since $n=s^{1+o(1)}$, $B<s^3$, and $A_I\gg2^{k-r}$, the
+ratio of the small-prime error to $A_I$ is
+$O(2^{3r+o(k)}s^3 2^{-k/4})$. It saves a power of $s$ since
+$3/1000+3/13<1/4$. The unrestricted large-prime errors also do so:
+$2^{r+o(k)}s^2 2^{-k/2}=o(1)$ for $m\ge13$.
+Again there are
+$\gg2^{k-r}/(1+\log n)^2$ primitive parameters. The translated root
+generates the same group by
+Section~\ref{sec:polylogarithmic-primitive-compositions}.
+
+\paragraph{Primitive pairs with arbitrary scattered binary coefficients.}
+The same transfer on the base line itself gives an all-degree statement.
+Let $I$ fix arbitrary coefficients of a monic degree-$k$ binary
+polynomial, allowing the constant term to be prescribed as one or
+left free. Write $N_I$ for the number of irreducibles in this pattern
+and $\delta_k=\varphi(2^k-1)/(2^k-1)$.
+The number $P_I$ for which both $M(X)$ and $M(X+1)$ are primitive
+satisfies, uniformly in the chosen positions and values,
+\[
+        P_I=\delta_k^2N_I+O(2^{3k/4+o(k)}).
+\]
+Indeed the Kummer sheaves of $t$ and $t+1$ have independent valuations
+at $0,1$, where the odd part of a binary ray character is unramified.
+All nonprincipal mixed terms therefore have the above complete-sum
+error with $B=1$, removing $0,1,\infty$. The exact primitive indicator
+has character coefficient sum at most $2^{\omega(2^k-1)}$ for each
+element, and $\omega(2^k-1)=O(k/\log(2k))$ by the factorial bound.
+Points of smaller degree contribute $O(k2^{k/2})$ before dividing by
+$k$. The quantitative estimate from Ha used above gives
+$P_I\sim\delta_k^2 N_I$ uniformly for any $r\le k/10$. In particular,
+every assignment to this many scattered coefficients admits such a
+pair for every sufficiently large $k$.
+
+One can simultaneously make all six fractional linear images of the
+same root under $\mathrm{PGL}_2(\mathbb F_2)$ primitive. Up to inverses
+they are $t,t+1,t/(t+1)$. At each $p\mid 2^k-1$, the three tests
+exclude zero in each log and equality of those two logs modulo $p$.
+The principal density is therefore
+$\Delta_k=\prod_{p\mid 2^k-1}(1-1/p)(1-2/p)$, positive since $p$ is
+odd. Multiplication of the three subgroup-avoidance indicators has
+Fourier coefficient sum at most eight per prime. Each nontrivial
+character on the two remaining log coordinates has a nonzero valuation
+at $0$ or $1$ and gives the same error. Thus the six-image count with
+the given outer pattern is
+$\Delta_k N_I+O(2^{3k/4+o(k)})\sim\Delta_k N_I$ for $r\le k/10$.
+Here $\Delta_k\gg(1+\log k)^{-3}$ by Mertens and the convergence
+of $\sum_p p^{-2}$.
+
+\path{scripts/check_scattered_primitive_compositions.py} checks the
+Laurent-phase factorization in small degrees and independently computes
+the symmetric-cover sign by finite-field factorization.
