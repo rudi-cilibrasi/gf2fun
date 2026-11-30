@@ -1,7 +1,7 @@
 \section{Recovering 8,718 individual norms and 53 cubic products in the degree-eleven branch}
 \label{sec:1229-seroussi-eleven-compact-pencils}
 
-The full quartic pencil supplies numerical cofactor logarithms for
+The full quartic pencil certifies primitive values for
 $8{,}317$ individual cubics, $401$ individual quartics, and $53$
 products of two cubics in the signed Seroussi degree-eleven equation.
 These are in addition to its ten direct pencil columns and the
@@ -77,6 +77,19 @@ columns. The resulting degree-eleven equation contains
 $12{,}785{,}120$ distinct cubics and $9{,}707{,}670$ distinct
 quartics, or $22{,}492{,}790$ places in total, before other rewrites.
 
+All $8{,}781$ values (the $8{,}718$ singletons, $53$ pair products
+and ten direct columns) have distinct unit logarithms modulo $C$ and
+pass the four known prime tests in the original field. Hence each
+has exact order $2^{1229}-1$. Write $D$ for their signed product
+with the indicated weights. Its order is also $2^{1229}-1$, as are the
+orders of the updated multipliers $K_{11}D,K_{44}/D,K_r/D$, where
+the multipliers on the right are those of
+Section~\ref{sec:1229-seroussi-eleven-circle-logs}. The verifier
+checks $D$ independently by multiplying the signed polynomial factors
+in the degree-$12{,}290$ field and taking their norm. Primitivity of
+the original sparse root still depends on its remaining product.
+
+
 \begin{sloppypar}
 The receipt is \path{data/degree-1229-seroussi-eleven-compact-pencils.json.gz}.
 The replay \path{scripts/check_1229_seroussi_eleven_compact_pencils.py}
@@ -88,4 +101,7 @@ OpenMP, NTL and GMP. The \texttt{--census} option reproduces the
 entire incidence count, and \texttt{--cofactor-logs} supplies the
 SCFA vector for numerical reconstruction. The shorter
 \texttt{--published-logs} replay checks the numerical exponents directly.
+The archive \path{data/degree-1229-seroussi-eleven-compact-logs.bin.gz}
+stores one $118$-byte little-endian logarithm per compact in receipt
+order, followed by the ten direct columns in their original order.
 \end{sloppypar}

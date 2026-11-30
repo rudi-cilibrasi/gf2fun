@@ -57,6 +57,7 @@ def signed_memberships(args,rows,direct):
             'incorrect original signed frontier or membership')
     if args.census:
         from census_1229_seroussi_eleven_compact_pencils import run
+        from check_1229_seroussi_real_blocks import base_tables
         all_rows=run(args.terms,3)+run(args.terms,4)
         targets={m:w for m,w,_,_ in all_rows}
         systems={tuple(par):fs for m,w,par,fs in all_rows}
@@ -73,6 +74,13 @@ def signed_memberships(args,rows,direct):
                 positives=sorted([m,targets[m]] for m,e in fs if degree(m)>2)
                 require(all(e==1 for m,e in fs if degree(m)>2),'unexpected compact multiplicity')
                 recovered.append([list(par),positives])
+        _,_,sc,_,_=read_model()
+        mult,_,_=base_tables(sc)
+        removed={m for m,*_ in read_data('seroussi-eleven-circle-logs.json.gz')['rows']}
+        removed.update(int(m,16) for m,*_ in direct)
+        require(not (removed & external.keys()) and not any(degree(m)==3 and m%Q==
+                (int(mult[((m>>20)%Q)^1,246])^6) for m in external),
+                'an external quantity is a previously removed scalar or direct column')
         require(len(all_rows)==22042 and len(targets)==22042 and len(systems)==21989 and
                 len(external)==14394 and set(external.values())=={1} and sorted(recovered)==rows,
                 'incorrect complete pencil incidence census')
