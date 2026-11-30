@@ -60,6 +60,15 @@ the primary equation is
 where $A$ is a signed sum of known scalar logs. Modulo 36871,
 direct powering of the original binary-coordinate cubic gives
 $\log w(P)=19876$, $A=34506$ and $\sum_{i\in I}X_i=19850$.
+All 241 quartic norms pass the four known prime-index tests.  Their
+independently computed logarithms modulo 46703 sum to 7469.
+Substitution of the scalar cofactor table gives a unit exponent
+for the actual multiplier $w(P)^{2q}/\prod_{i\in I}V_i^2$.
+Direct binary-field powering verifies that exponent and all four
+primary components. Absorbing the one quartic from the preceding
+564-place table gives another primitive multiplier. Consequently
+the literal cubic norm together with the remaining 240 quartic norms
+generates $H^\times$.
 The square has a certified nonsingular projected Hankel minor of
 order $2048$ modulo 36871. Obtaining the cofactor logarithm from
 these equations requires determining the target functional modulo $C$.
@@ -75,6 +84,10 @@ functional. The Python replay independently factors the full
 sources and substitutes all six compact roots for 18 rows.
 \nolinkurl{scripts/check_1229_seroussi_cubic_fibre_rank.py}
 reproduces the prime-field Hankel tests using the same square.
+\nolinkurl{scripts/check_1229_seroussi_cubic_fibre_values.py} verifies
+the 241 original norm coordinates, their two small components and
+both primitive multipliers. The first two are archived in
+\nolinkurl{data/degree-1229-seroussi-cubic-fibre-primary.bin.gz}.
 \end{sloppypar}
 
 \paragraph{The sextic in the $j=275$ denominator.}

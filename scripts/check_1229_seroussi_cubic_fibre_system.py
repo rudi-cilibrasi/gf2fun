@@ -213,6 +213,12 @@ def main():
         require(not rows[:,1:].any() and np.array_equal(rows[:,0],np.fromfile(work/'sq.rhs','<u4')),
                 'wide arithmetic failed calibration')
     check_equations(work,record,small,wide,modulus)
+    if args.cofactor:
+        with (work/'sq.rhs-C').open('rb') as stream:
+            require(hashlib.file_digest(stream,'sha256').hexdigest()==record['cofactor_rhs_sha256'],
+                    'incorrect cofactor right-hand side')
+        require(json.loads((work/'target.json').read_text())['wide_offset']==record['cofactor_offset'],
+                'incorrect original cubic cofactor offset')
 
 
 if __name__ == '__main__':
