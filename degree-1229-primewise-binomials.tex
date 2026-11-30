@@ -1,0 +1,39 @@
+\section{Binomial quotients at each prime of the degree-1229 cofactor}
+\label{sec:1229-primewise-binomials}
+
+Let $G=2^{1229}-1$, let $C$ be its unresolved cofactor and use the
+$1227$ signed binary binomial classes $E_2$ of
+Section~\ref{sec:1229-quotient-classes}.  For \emph{every} prime
+$p\mid C$, the quotient set $Q_{22}=E_2/E_2$ has exactly
+$1501849$ classes in $\mathbb F_p^\times/\langle-1,2\rangle$.
+The multiplicities are the same as modulo $G$, including the
+$1227$ representations of $[1]$. In particular its signed rotations
+give $3691544842$ different residues modulo each such $p$. If $g$
+is primitive and $r$ is any nonzero field element, at most $13$ of
+the corresponding values $r g^e$ fail to generate the cofactor
+component: a prime dividing $C$ permits at most one congruence
+$e\equiv-\log_g r\pmod p$, and $C$ has at most $13$ prime factors.
+
+Indeed, $2$ has order $1229$ modulo every $p\mid C$. Thus
+$h(x)=x^{2458}$ identifies exactly the signed rotation classes
+of nonzero residues in $\mathbb F_p$. Each binomial is a unit
+modulo $G$. Consider the $753378$ unordered products of two binomials,
+including repeated factors. Their tags modulo $C$ form a set $A$
+of size $752763$. For each of the $615$ duplicate tags, the two products
+are equal modulo $G$ after an explicit signed rotation. Form the monic
+polynomial $F(T)=\prod_{v\in A}(T-v)$ modulo $C$. Exact evaluation gives
+\[
+             \gcd\left(C,\ \prod_{v\in A}F'(v)\right)=1.
+\]
+Consequently there are no additional product collisions at any
+$p\mid C$. An equality $[a/b]=[c/d]$ at such a prime gives
+$[ad]=[bc]$, hence the same equality modulo $G$. The classification
+in Section~\ref{sec:1229-quotient-classes} supplies the count.
+
+\begin{sloppypar}
+The finite residues are in
+\nolinkurl{data/degree-1229-primewise-binomials.json}.
+Run \nolinkurl{scripts/check_1229_primewise_binomials.py} with
+\texttt{--replay} to rebuild the derivative product. A smaller control
+using $C\cdot36871$ returns precisely the planted divisor $36871$.
+\end{sloppypar}
