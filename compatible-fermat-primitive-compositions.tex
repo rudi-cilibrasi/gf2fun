@@ -1,0 +1,222 @@
+\section{One primitive constant for trinomials of many Fermat degrees}
+\label{sec:compatible-fermat-primitive-compositions}
+
+Put $U=2^a$, $k=mU$, $q=2^k$, and
+\[
+ u_j=2^j,\qquad s_j=2^{u_j},\qquad d_j=s_j+1,\qquad
+ h_j(X)=X^{d_j}+X\qquad(0\le j\le a).
+\]
+The $d_j$ are Fermat numbers; their primality is unnecessary.
+\begin{theorem}\label{thm:compatible-fermat-primitive-compositions}
+Fix $m\ge15$. For all sufficiently large $a$ there is a single
+primitive $t\in\mathbb F_q$ such that every $h_j(X)+t$ is a
+primitive trinomial over $\mathbb F_q$. If $M$ is the binary minimal
+polynomial of $t$, all $M(h_j(X))$ and $M(h_j(X+1))$ are primitive
+binary polynomials of degrees $kd_j$. Their weights are
+$O(k^{\log_2 3})$. For $m\ge25$ a common $M$ can be chosen with
+all these weights at most $O(k^{3/2}2^{2\sqrt{\lceil\log_2(k+1)\rceil}})$.
+In particular the indices $a-\lfloor\sqrt a\rfloor\le j\le a$
+give an unbounded number of degrees $n_j$ simultaneously with weight
+$(\log n_j)^{3/2+o(1)}$, uniformly in this range.
+\end{theorem}
+
+Primitivity over $\mathbb F_q$ means that a root generates
+$\mathbb F_{q^{d_j}}^\times$. All the trinomials have the same
+relative norm once $t$ has been selected. The five-term
+classification in Theorem~\ref{thm:all-projective-five-term-compositions}
+applies to their binary compositions.
+
+\paragraph{The common splitting curve.}
+Over $\mathbb F_q(T)$ take the splitting fields of all $h_j+T$.
+Section~\ref{sec:polylogarithmic-primitive-compositions} gives their
+rational projective splitting curves with geometric groups
+$G_j=\mathrm{PGL}_2(s_j)$, with branch values $0,\infty$.
+This includes $G_0=S_3$, since $h_0(X+1)=X^3+X^2$ gives the cubic
+cover of Section~\ref{sec:positive-density-primitive-compositions}.
+Each $G_j$ for $j\ge1$ is nonabelian simple and their orders increase
+strictly. The geometric group of the compositum is their direct
+product. Indeed the intersection with a new simple Galois field is
+trivial or the entire field. In the latter case the preceding product
+would admit the new group as a quotient. The commuting normal images
+of the factors in a nonabelian simple group force one factor to map
+onto it, which is impossible. All constants $\mathbb F_{s_j}$ are
+in $\mathbb F_q$, so the arithmetic group is the same product.
+Its only nontrivial abelian quotient is the sign of $G_0$.
+
+Twist each factor by a $d_j$-cycle. The normalized fibre product of
+these twists is geometrically connected by the preceding argument.
+Write $B=\prod_j|G_j|<2^{6U}$ for its degree over the line, using
+$\sum_j u_j=2U-1$. Its genus is at most $a B$. Applying
+Castelnuovo--Severi to the previous compositum of degree $b$ and the
+next rational function field of degree $c$ gives
+$g_{\rm new}\le c g_{\rm old}+(b-1)(c-1)$.
+Remove the at most $2B$ points over zero and infinity.
+A rational point gives the common $t$ and a root $z_j$ in each
+$E_j=\mathbb F_{q^{d_j}}$, with $N_{E_j/\mathbb F_q}(z_j)=t$.
+
+\paragraph{One sieve for all the fields.}
+Let $L=\operatorname{lcm}_j(q^{d_j}-1)$. Each prime $p\mid q-1$
+gives the single test on $t$. The norm of a root detects exactly its
+index-$p$ failure in $E_j$. Every $p\mid L$ with $p\nmid q-1$
+belongs to just one $q^{d_j}-1$, by
+$\gcd(q^{d_i}-1,q^{d_j}-1)=q-1$ for $i\ne j$. Thus for each point
+one can assemble its index tests into a single integer modulo
+$\operatorname{rad}(L)$ by the Chinese remainder theorem, taking
+its residue at $p$ from the corresponding discrete logarithm.
+
+For every squarefree $e\mid L$, the number of points failing the
+tests at all $p\mid e$ is
+\[
+                         q/e+O\bigl((a+1)B\sqrt q\bigr).
+\]
+Indeed subgroup-character orthogonality has total Fourier coefficient
+mass one. At a nontrivial prime component, the geometric character
+sheaf is either the Kummer sheaf of $T$ on the base, or the induced
+root character on the unique relevant factor. The first is
+geometrically nonconstant. For the second the conjugate root
+functions have distinct zero labels and zero multiplicity
+$s_j(s_j-1)$ on that splitting curve, a unit modulo $p$ since
+$p\nmid q-1$. This gives nonzero local monodromy by the
+tensor-induction calculation of
+Section~\ref{sec:positive-density-primitive-compositions}.
+Pullback to the joint curve preserves either nontrivial geometric
+character. The corresponding geometric covering group (the full
+product or the product of the other factors) has no odd-order
+abelian quotient. Character components at different primes cannot
+cancel. The curve character bound is consequently
+$(2g-2+\#\partial)\sqrt q$, and the principal term satisfies the
+same error estimate.
+
+For the weight improvement constrain the binary characteristic
+polynomial of $t$. Fix its constant term to one, its linear term
+to zero, and all nonleading bits at exponents $i$ with
+$\operatorname{popcount}(i)>b/2+2\sqrt b$ to zero, where
+$b=\lceil\log_2(k+1)\rceil$. The number $v$ of prescribed bits is at
+most $k/1000$ for large $k$ by the binomial tail bound.
+Use the scattered-coefficient character expansion of
+Section~\ref{sec:scattered-coefficient-primitive-compositions}.
+It replaces the last intersection estimate by
+\[
+       A/e+O\bigl(B(k+a+1)2^{3k/4+1}\bigr),\qquad A\gg 2^{k-v}.
+\]
+Each additive phase in the coefficient indicator is expanded on
+finite and infinite binary ray moduli of total degree at most
+$\lceil k/2\rceil$ and Fourier mass at most
+$2^{\lceil k/2\rceil/2}$. The pullback has total additional
+conductor and deleted-point count $O(Bk)$. If a mixed character
+is geometrically constant, the odd part of the base ray character
+must be unramified away from $0,\infty$ by the unramified covering
+there. It has no odd tame inertia at these two rational binary
+places, and therefore is geometrically constant. The previous odd
+root-character test then forces the principal test character.
+Only the trivial and cubic sign constituents downstairs can survive.
+Hence $A$ is the base count weighted by $1+\eta(t)$ with
+$\eta(t)=(-1)^{\operatorname{Tr}(t^{-1}+1)}$, the cubic sign from
+that section. A $3$-cycle is even. Since $k$ is even, the linear
+coefficient zero gives $\eta(t)=1$ on the prescribed pattern.
+The lower bound for $A$ follows from the binary prime count of
+that section with $v\le k/10$.
+
+For the unrestricted estimate put $v=0$, $A=q$.
+Write $H=\sum_j\tau(kd_j)=2^{o(k)}$ by the divisor bound.
+The number of $p\mid L$ up to $x$ is at most $H\sqrt x$.
+At fixed $l=\ord_p(2)\mid kd_j$ there are at most
+$\min(l,x/l)$ primes, by their product and the congruence $p=1\bmod l$.
+Thus the reciprocal sum above $V=2^{2v}H^2 k^{10}$ is
+$O(2^{-v}k^{-5})$. Apply
+\href{https://www.shoup.net/papers/primroots.pdf}{Shoup's sieve,
+Proposition~1}, to the primes up to $V$ dividing $L$ and those
+dividing $q-1$. There are at most $k+H\sqrt V=2^{v+o(k)}$ of them.
+The sieve gives main term $\gg A/k^2$ and costs at most $2^{2v+o(k)}$
+times the uniform intersection error. Remove the other primes by the
+union bound without coefficient restrictions. Their main terms cost
+$O(q2^{-v}k^{-5})$. There are at most
+$\sum_j kd_j=2^{U+o(k)}$ such primes, so their total curve error
+is at most $2^{k/2+7U+o(k)}$.
+Without the pattern both errors save a power of $q$ relative to $q$
+when $m>14$. With the pattern the small-prime error relative to
+$2^{k-v}$ is at most $2^{3v+6U-k/4+o(k)}$, and the large-prime
+error relative to it is at most $2^{v+7U-k/2+o(k)}$.
+Both save a power when $m\ge25$.
+
+Every surviving point gives primitive $z_j$. The identity
+$(z_j+1)^{s_j}=t/z_j=z_j^{(q^{d_j}-1)/(q-1)-1}$ makes its
+translate primitive too, since the last exponent is a unit modulo
+$q^{d_j}-1$. The common norm $t$ is primitive, and degree shows the
+two binary compositions are the minimal polynomials. Both inner
+substitutions are binomials, so each monomial of outer degree $i$
+contributes at most $2^{\operatorname{popcount}(i)}$ terms. Summing
+over all $i\le k$ gives the first bound. The prescribed bits leave
+at most $k$ nonleading contributions of size $2^{b/2+2\sqrt b}$;
+the leading term contributes at most $2^b$. Finally
+$u_j=U^{1-o(1)}$ uniformly in the indicated upper range of $j$.
+
+There are in fact $gg_m 2^{k-v}/(k^4log k)$ distinct common outer
+polynomials, with $v=0$ for the unrestricted bound. The sieve gives
+$gg 2^{k-v}/k^2$ points uniformly for every tuple of chosen cycle
+classes. In $G_j$ there are $arphi(d_j)/2$ such classes, of
+centralizer order $d_j$, by the eigenvalue-ratio calculation of
+Section~
+ef{sec:polylogarithmic-primitive-compositions}. An eligible
+$t$ contributes exactly $prod_j d_j$ points on its class tuple and
+none on any other. Divide the resulting count of $t$ by $k$.
+The remaining class fraction is
+$2^{-(a+1)}arphi(D)/Dgg_m1/(klog k)$ by Mertens' bound,
+where $D=prod_jd_j=2^{2U}-1$.
+
+\paragraph{A simultaneous primitive lift of the sparse roots.}
+Let $D=\prod_j d_j=2^{2U}-1$, $n=kD$ and $Q=q^D$. Fix any root
+$z_j$ of each $h_j+t$ from the theorem. For all sufficiently large
+$a$ there are $Q^{1-o(1)}$ values $y\in\mathbb F_Q$ such that
+$y,y+1$ are primitive and, for every $j$,
+\[
+       N_{\mathbb F_Q/E_j}(y)=z_j,\qquad
+       N_{\mathbb F_Q/E_j}(y+1)=z_j+1.
+\]
+Moreover each prescribed monic constant-one binary template of degree
+$n$ lies within $0.219245n$ coefficient changes of at least
+$2^{0.5438n}$ distinct minimal polynomials of such $y$.
+
+Indeed use a primitive generator of $\mathbb F_Q$ and its norms as
+the log bases in all subfields. The logs of the $z_j$ are units in
+their respective groups and agree modulo $q-1$ by their common
+norm. Their congruences therefore define one unit residue modulo $L$.
+The same holds for the $z_j+1$, as $h_j(1)=0$ gives their relative
+norm $t$. Each corresponding log constraint on $y$ or $y+1$ has
+density $1/L$ and Fourier mass one. If $b_0$ is the number of prime
+divisors of $Q-1$ outside $L$, impose their primitive tests as well,
+and put $\delta=\prod_{p\mid Q-1,\,p\nmid L}(1-1/p)$. For each of the
+two coordinates the final indicator has mean $\delta/L$ and Fourier
+mass at most $2^{b_0}$. The ordinary Jacobi-sum estimate therefore
+gives the lower bound
+\[
+                     (Q-2)\delta^2/L^2-4^{b_0}\sqrt Q .
+\]
+Here $\log_2 L\le k\sum_j d_j=O(k2^U)$,
+$b_0=O(n/\log n)$ and $\delta\ge1/(b_0+1)$.
+For the template assertion apply the final coefficient-window
+argument of Section~\ref{sec:sparse-primitive-spaces-growing} to
+this two-coordinate indicator. Its nonprincipal odd characters at
+$y$ and $y+1$ have distinct possible ramification points $0,1$,
+and cannot cancel a binary coefficient-group character of $2$-power
+order. Its log Fourier mass is $O(n/\log n)$, and the negative log
+of its mean is $O(k2^U+\log n)=o(n/(\log n)^6)$. These are inside
+the field-error and discarded-window bounds in that argument. The
+same entropy constants apply.
+
+\paragraph{Finite common coefficients.}
+$M=Y^8+Y^6+Y^3+Y^2+1$ works simultaneously for $d=3,5,17$:
+the three binary compositions have weights $11,13,13$ in degrees
+$24,40,136$, and their translates have weights $9,13,13$.
+For any choice of the three roots above a common root of $M$, the
+displayed Jacobi bound already gives more than $2^{1656}$ choices
+for the primitive pair in degree $2040$. Here $L$ has $185$ bits and
+$b_0\le225$, since the product of the first $226$ odd primes outside
+$L$ exceeds $2^{2040}-1$. For $M=Y^{12}+Y^8+Y^2+Y+1$, both the
+degree-$60$ and the degree-$204$ compositions are primitive and have
+weight $11$. Among all degree-$12$ outers there are $24$ passing
+both tests, and $11$ is the smallest possible maximum of these two
+weights. \path{scripts/check_compatible_fermat_compositions.py}
+checks all the prime-index powers and the finite norm count.
+Its \texttt{--census} option enumerates all common outers for
+$d=5,17$ at degrees $4,8,12$.
