@@ -81,10 +81,10 @@ struct Pencil {
     int j, a, b, c, alpha, beta, gamma, delta, d, mp, mm;
 };
 
-void pencils(const GF2XModulus &field) {
+void pencils(const GF2XModulus &field, bool archived) {
     int size;
     std::cin >> size;
-    if (size != 619)
+    if (size < 1 || (archived && size != 619))
         throw std::runtime_error("unexpected pencil count");
     vector<Pencil> rows(size);
     for (auto &w : rows)
@@ -92,6 +92,16 @@ void pencils(const GF2XModulus &field) {
             w.mm;
     if (!std::cin)
         throw std::runtime_error("truncated pencil list");
+    for (const auto &w : rows) {
+        const std::array<int, 5> coefficients{w.c, w.alpha, w.beta, w.gamma, w.delta};
+        if (w.j < 1 || w.j > 14 || w.a <= 0 || w.b <= 0 ||
+            (w.d != 1 && w.d != 2 && w.d != 4) ||
+            std::any_of(coefficients.begin(), coefficients.end(), [](int c) { return c < 0 || c >= 16; }))
+            throw std::runtime_error("invalid Dickson pencil parameters");
+        const long long qa = (1LL << w.j) * w.a;
+        if (w.mp != qa + w.b || w.mm != (qa > w.b ? qa - w.b : w.b - qa) || !w.mm)
+            throw std::runtime_error("inconsistent Dickson indices");
+    }
     GF2EContext context(binary(ZZ(19)));
     const auto denominator = binary(ZZ(10));
     std::set<std::pair<ZZ, ZZ>> seen;
@@ -179,8 +189,8 @@ int main(int argc, char **argv) {
     ZZ modulus;
     std::cin >> modulus;
     const GF2XModulus field(binary(modulus));
-    if (std::string(argv[1]) == "pencils")
-        pencils(field);
+    if (std::string(argv[1]) == "pencils" || std::string(argv[1]) == "pencil-list")
+        pencils(field, std::string(argv[1]) == "pencils");
     else if (std::string(argv[1]) == "circles")
         binary_circle_identities(field);
     else

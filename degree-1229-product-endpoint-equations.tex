@@ -1,0 +1,145 @@
+\section{Six primitive products and seven independent isogeny parameters}
+\label{sec:1229-product-endpoint-equations}
+
+Use the primitive degree-$1229$ generator $g$, $G=2^{1229}-1$,
+$q=1024$, $R=H_0/H_1$ and $h=L(H_1)$ of
+Section~\ref{sec:1229-octic-joint-terminal-descent}. Here
+$L(P)=\log_g P(g)\pmod G$. Let $U,V,S,T,D$ be the five Product
+endpoints in that section. Six additional full-group equations
+each express one of $L(U),L(V),L(S),L(T)$ as a primitive numerical
+offset minus a sum of partner logarithms. The following table gives
+the number of distinct partners, their largest degree and the
+degree used in the independence proof below.
+\[
+\begin{array}{c|rrr}
+\text{target}&\text{partners}&\text{largest degree}&\text{selected degree}\\\hline
+U=\mathtt{1b3f1}&3&14760&868\\
+V=\mathtt{1f1bf}&12&5584&5584\\
+S=\mathtt{18361}&8&564&564\\
+S&8&14236&14236\\
+T=\mathtt{19f53}&9&7428&7428\\
+T&6&13984&13984
+\end{array}
+\]
+The first row requires only partners of degrees $868,2292,14760$.
+All six numerical offsets are units modulo $G$. The last row removes
+two original endpoints simultaneously. In the quintic pullback of
+$\mathtt{1d7}$ the children are $\mathtt{11d},S,T$. The last Dickson
+row contains $T$ and $\mathtt{11d}$ with coefficient one, in addition
+to a set $\mathcal B$ of five simple partners with degrees
+$96,140,288,832,13984$. Writing $e_T$ for its numerical offset gives
+\[
+ L(\mathtt{1d7})-qL(S)+q\sum_{B\in\mathcal B} L(B)
+       =q(e_T-8h)\pmod G .
+\]
+The right side is a unit. This leaves only $S$ from the original
+$S,T,D$ branch and bypasses the degree-forty pullback of
+$\mathtt{11d}$. Substituting the fourth table row for $S$ gives
+an equation for $\mathtt{1d7}$ on thirteen distinct places of degrees
+at least $28$. Each has coefficient $q$ on the left, and the new
+offset is again a unit. None of the five original endpoints occurs.
+
+On the elliptic
+side, two further full exponents follow from the calibrated cubic
+$\mathtt b$ and sextic $\mathtt{61}$:
+\[
+\begin{aligned}
+ L(\mathtt{73})+L(\mathtt{75})&=(q^{-1}-1)L(\mathtt b)+3h,\\
+ L(\mathtt{57313233})&=q^{-1}L(\mathtt{61})+6h .
+\end{aligned}
+\]
+The sextic pair product and the individual irreducible degree-thirty
+value are both primitive. Indeed the quintic pullbacks of the two
+seeds are respectively $\mathtt b\cdot\mathtt{73}\cdot\mathtt{75}$
+and $\mathtt{57313233}$. Direct powers at $g$ verify both exponents.
+
+\paragraph{The numerical source in each endpoint equation.}
+Use the Dickson pencils of Section~\ref{sec:1229-targeted-norms},
+now with $Q=2^j$ for $1\le j\le5$, projectivity $M$ over $\mathbb F_{16}$
+and $c\ne0$. Write $D_m$ for the Dickson polynomial with parameter one.
+For $A=D_a(M(T))^Q$, $B=D_b(M(T))$, clear the denominator in
+$(A+B)^2+cAB+c^2$ to obtain the source polynomial $F$. Its zeros have
+$D_{|aQ\pm b|}(M(T))=c$. For each sign the recorded index
+$m=|aQ\pm b|$ divides one of $n=2^{20}\pm1$, with $D_{n/m}(c)=0$.
+Writing $M(T)=w+w^{-1}$ gives $w^n=1$, hence $M(T)\in\mathbb F_{2^{20}}$.
+The coefficient norm $NF$ therefore splits entirely in the calibrated
+base, including any pole factors from denominator clearing.
+
+Let $J$ be the compact numerator in that pencil, $B_0$ the denominator
+of $M$, and $N$ the coefficient norm from $\mathbb F_{16}$. Its
+verified equality in the original field is
+\[
+ (NJ)(g)^Q=(NF)(g)\,(NB_0)(g)^{\,2\min(aQ,b)}H_1(g)^{8qb}.
+\]
+Each indicated endpoint occurs once in $NJ$. Dividing by $Q$ in the
+logarithms and removing the calibrated compact factors gives the table.
+
+\paragraph{What the complete isogeny system determines.}
+Even after adjoining all six equations and \emph{every} binary
+quintic pullback equation, the five Product endpoint logarithms and
+the elliptic inputs $\mathtt d,\mathtt{67}$ can be varied independently
+modulo $G$. This is a statement about the specified system of equations.
+We fix every mask of Section~\ref{sec:1229-targeted-norms} and all
+$178163$ individual entries and both components of all $5716$ pair
+entries of Section~\ref{sec:1229-complete-real-secants}. The resulting
+union has $1377516$ masks. Fixing the components individually also
+preserves every published pair sum.
+
+Write $\delta(P)$ for the change in a logarithm. For finite parents
+away from the poles the isogeny requires
+\[
+                 \delta(P)=q\sum_{C\mid H_1^{\deg P}P(R)}\delta(C).
+\]
+The factors are simple and each child has a unique parent orbit.
+For arbitrary changes at $U,V$, the fixed point $\mathtt{12b}$ takes
+the change $q(\delta(U)+\delta(V))/(1-q)$. The parents
+$\mathtt{11d}$ and $\mathtt{1d7}$ take changes
+$q\delta(D)$ and $q(q\delta(D)+\delta(S)+\delta(T))$.
+Their ancestors reach the four-cycle of
+Section~\ref{sec:1229-octic-joint-terminal-descent} through
+$\mathtt{139},\mathtt{165}$. The cycle equation is soluble because
+$1-q^4$ is a unit modulo $G$. For the cubic $\mathtt d$, assign
+$(q^{-1}-1)\delta(\mathtt d)$ to its sextic child $\mathtt{43}$.
+The ancestors of $\mathtt{67}$ carry its change successively through
+$\mathtt{5b},\mathtt{6d},\mathtt{75}$. Assign the opposite of the
+last change to $\mathtt{73}$, preserving the fixed $\mathtt b$.
+
+To continue below the five Product endpoints, the verified paths
+reach degrees $32,400,160,400,200$ respectively. The paths from
+$\mathtt{43},\mathtt{67},\mathtt{73}$ reach degrees $3750,240,48$.
+No fixed degree is a multiple of the corresponding terminal degree.
+Every child degree is a multiple of its parent degree. On each path
+and beyond its end choose one child to carry $q^{-1}$ times the
+parent change. The recorded paths are disjoint and their ends eventually
+map to smaller degree, so none is periodic. Their continuations cannot
+collide or return to any of the finite assignments. This supplies a
+variation at arbitrary depth.
+
+Finally consider a selected partner of degree $d$ in the table.
+In every row its coefficient is one, $5\nmid d$, and no fixed degree
+is a multiple of $d$. The fibre types in Section~\ref{sec:quintic-descent}
+imply that it has a sibling of degree $d$ or $2d$. If its parent
+has degree $d/2$, use the other degree-$d$ child. If the parent has
+degree $d$, use another child of degree $d$ or $2d$, choosing one
+different from the parent. Give the selected partner any change $v$
+and the sibling $-v$, keeping their parent fixed. If the selected
+partner itself is the parent, give the sibling $(q^{-1}-1)v$ instead.
+Continue each moving nonfixed branch down one child as above, leaving
+any periodic orbit at the first step. At most one preimage of a
+periodic orbit is periodic, and such a parent always has another child.
+Thus every mask varied in this adjustment has degree divisible by $d$.
+In the same row the selected partner is the only such mask. None
+occurs in any preceding row, and all seven prescribed targets have
+smaller degree. Restoring the six equations in table order proves
+the simultaneous assertion. The two individual elliptic logarithms
+and the five Product endpoint logarithms remain open.
+
+\begin{sloppypar}
+\path{data/degree-1229-product-endpoint-equations.json} supplies the
+six pencil parameters and full exponents, the two primitive calibrations
+and the finite isogeny paths. \path{scripts/check_1229_product_endpoint_equations.py}
+checks the original-field powers, every path and the fixed masks.
+Its \texttt{--export} option writes all six numerical equations
+and both reduced Product octic equations, including the full partner
+masks and multiplicities.
+\end{sloppypar}
