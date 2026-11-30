@@ -99,3 +99,33 @@ the collected root equation, the numerical scalar powers and all
 four prime projections. The public scalar archive suffices for the
 cofactor input.
 \end{sloppypar}
+
+\paragraph{Direct cofactor search for the complements.}
+For all $2^{20}$ masks in the same twenty source factors, the cofactor
+projection $(r^m/D_S)^K$, where $K=G/C$, was compared in both
+orientations and all $1229$ Frobenius positions against $1{,}465{,}978$
+reference entries. These include $809$ individual entries (the three
+offsets with logarithms $a$, $a+2e_*$ and $\log_{W_0} L$ modulo $C$,
+the cubic $U$, the $241$ prescribed quartics and the $564$ calibrated
+quartics), $524{,}800$ linear norms and $349{,}867$ circle-cubic norms.
+The other entries come from the split fibres of the real chart
+\[
+ t=\frac{932+X+689X^2}{1+609X+205X^2}
+\]
+in the same binary encoding of $B$. For a finite split parameter $t$
+let $V_t$ be the product of the scalar norms at its roots, counted
+with multiplicity and with a missing root at infinity contributing $1$.
+There are $262{,}656$ entries $V_t$ modulo conjugation, $262{,}144$
+ratios of their two root factors with unequal labels, and $65{,}702$
+ratios $V_t/V_{t+1}$ using one orientation for each distinct pair of
+split parameter classes. Every reference uses the same $K$th power
+projection. No signed conjugate matched. The single planted inverse
+at Frobenius position $137$ was recovered at mask $467067$.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_complement_orbits.py} generates the
+two norm banks or checks their published digests, solves each chart
+fibre and checks its roots. The adjacent C++ backend filters on the
+least cyclic window of $64$ normal-coordinate bits, which is invariant
+under Frobenius. It checks every candidate by full field equality.
+\end{sloppypar}
