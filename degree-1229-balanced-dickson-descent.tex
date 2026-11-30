@@ -1,0 +1,96 @@
+\section{Two cubic norms for the balanced root with taps $(163,533,1066)$}
+\label{sec:1229-balanced-dickson-descent}
+
+Let $H=\mathbb F_{2^{1229}}$ and let $r$ be a root of
+$X^{1229}+X^{1066}+X^{533}+X^{163}+1$. Put $s=r^{41}+r^{-41}$ and
+$L=H\mathbb F_{16}$. There are two explicit monic cubics $U,V$ over
+$\mathbb F_{16}$ such that
+\[
+        r^{163}=\frac{s+1}{s}\,
+             \frac{N_{L/H}(V(s))}{N_{L/H}(U(s))}.
+\]
+With $\mathbb F_{16}=\mathbb F_2[b]/(b^4+b+1)$, denote by $[k]$ the
+polynomial in $b$ with binary coefficient mask $k$. The cubics are
+\[
+ U=T^3+[6]T^2+T+[7],\qquad
+ V=T^3+[8]T^2+[14]T+[12].
+\]
+Both are irreducible. The exponent $163$ is coprime to $2^{1229}-1$,
+so the value on the right has exactly the order of $r$.
+
+\paragraph{Factorization in the split trace coordinate.}
+Put $t=r^{533}$. The sparse equation is $(1+r^{163})(1+t)^2=t$,
+which gives $(1+r^{163})(t+t^{-1})=1$. The Dickson polynomial
+$D_n$ in characteristic two satisfies $D_n(z+z^{-1})=z^n+z^{-n}$.
+For $mn=533$ take $h_m=r^m+r^{-m}$. Then
+\[
+              r^{163}=\frac{D_n(h_m)+1}{D_n(h_m)}.
+\]
+In the case $m=41$, $n=13$, the binary factorizations are
+$D_{13}=T A^2$ and $D_{13}+1=(T+1)B$, with irreducibles
+$A=\mathtt{73}$ of degree six and $B=\mathtt{19f9}$ of degree twelve
+in binary coefficient packing. The products of the four coefficient
+conjugates of $U$ and $V$ are $A^2$ and $B$, respectively. In fact
+$U$ is defined over $\mathbb F_4$, so its two different conjugates
+each occur twice in the norm. Evaluation at $s\in H$ commutes with
+the coefficient norm because $\gcd(1229,4)=1$.
+The chart also recovers $r$ itself. For $z=r^{41}$ use $4\cdot41-163=1$
+to obtain
+\[
+                  r=\frac{z^4(1+z^{13})^2}{1+z^{13}+z^{26}}.
+\]
+
+\paragraph{The quintic and reciprocal coordinates.}
+At $m=13$, $n=41$, write $D_{41}=T(A_1 A_2)^2$ and
+$D_{41}+1=(T+1)B_1B_2$. The respective binary masks are
+$\mathtt{59b},\mathtt{613}$ of degree ten and
+$\mathtt{146281},\mathtt{1e2ce1}$ of degree twenty.
+Thus the analogue at $h_{13}$ uses four irreducible quintic norms
+over $\mathbb F_{16}$. The decics occur squared.
+
+At $m=1$, the argument is the reciprocal-invariant $h_1=r+r^{-1}$.
+The following table gives the complete binary factor degrees and
+counts, with the linear factors displayed separately. Each factor
+other than $T$ in $D_{533}$ occurs twice; the factors of
+$D_{533}+1$ are simple.
+\[
+\begin{array}{c|c|rrrrrr}
+ &\text{linear}&6&10&12&20&30&60\\ \hline
+ D_{533}   &T&1&2&0&0&8&0\\
+ D_{533}+1 &T+1&0&0&1&2&0&8
+\end{array}
+\]
+For the degree-six and degree-twelve factors take cubic norms over
+$\mathbb F_{16}$. For the twenty other nonlinear factors take norms
+over $\mathbb F_{2^{20}}$. The degree-ten and degree-twenty factors
+give four linear norms, and the degree-thirty and degree-sixty
+factors give sixteen cubic norms. Indeed for a binary irreducible
+of degree $d$ the coefficient norm of any one factor over
+$\mathbb F_{2^k}$ has multiplicity $k/\gcd(d,k)$. These multiplicities
+agree with the binary factorization including every square.
+
+\paragraph{Numerical components.}
+For each binary factor $P$ in all three charts, $P(h_m)$ passes the
+four known prime-index tests and its projection to the component of
+order $C$ is nonidentity. For the two-cubic chart the logarithms to
+the projected sparse root at the two smallest primes are
+\[
+\begin{array}{c|rrrr}
+       &s&s+1&A(s)&B(s)\\ \hline
+ \bmod\ 36871&32817&1028&7745&10571\\
+ \bmod\ 46703&9398&20357&12744&14692
+\end{array}
+\]
+The signed sum with weights $(-1,1,-2,1)$ equals $163$ at both
+primes. All respective arguments $h_m$ are constructed from the
+given sparse root. Its cofactor order and the numerical cofactor
+logarithms of these factors remain undetermined.
+
+\begin{sloppypar}
+\path{scripts/check_1229_balanced_dickson_descent.py} checks the
+integer exponents, the three full binary factorizations, all relative
+coefficient norms, and every projected logarithm and order test
+in the field defined by the pentanomial. The relative factors and
+small-prime digits are in
+\path{data/degree-1229-balanced-dickson-descent.json}.
+\end{sloppypar}

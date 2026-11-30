@@ -1,0 +1,336 @@
+{
+  "1": [
+    {
+      "mask": "0x2",
+      "weight": -1,
+      "logs": [
+        4840,
+        7590
+      ]
+    },
+    {
+      "mask": "0x3",
+      "weight": 1,
+      "logs": [
+        33823,
+        33042
+      ]
+    },
+    {
+      "mask": "0x73",
+      "weight": -2,
+      "logs": [
+        31506,
+        299
+      ],
+      "width": 4,
+      "relative_mask": "0x1617"
+    },
+    {
+      "mask": "0x59b",
+      "weight": -2,
+      "logs": [
+        2796,
+        6020
+      ],
+      "width": 20,
+      "relative_mask": "0x110703"
+    },
+    {
+      "mask": "0x613",
+      "weight": -2,
+      "logs": [
+        29628,
+        41587
+      ],
+      "width": 20,
+      "relative_mask": "0x107926"
+    },
+    {
+      "mask": "0x19f9",
+      "weight": 1,
+      "logs": [
+        30431,
+        9212
+      ],
+      "width": 4,
+      "relative_mask": "0x18ec"
+    },
+    {
+      "mask": "0x146281",
+      "weight": 1,
+      "logs": [
+        2643,
+        22015
+      ],
+      "width": 20,
+      "relative_mask": "0x1004e0"
+    },
+    {
+      "mask": "0x1e2ce1",
+      "weight": 1,
+      "logs": [
+        1433,
+        12003
+      ],
+      "width": 20,
+      "relative_mask": "0x1281f9"
+    },
+    {
+      "mask": "0x45975d5f",
+      "weight": -2,
+      "logs": [
+        28809,
+        2699
+      ],
+      "width": 20,
+      "relative_mask": "0x1087cbc47478f834"
+    },
+    {
+      "mask": "0x5981e3d7",
+      "weight": -2,
+      "logs": [
+        17058,
+        37710
+      ],
+      "width": 20,
+      "relative_mask": "0x1082b09ed781dc0a"
+    },
+    {
+      "mask": "0x5b6c4097",
+      "weight": -2,
+      "logs": [
+        31080,
+        23680
+      ],
+      "width": 20,
+      "relative_mask": "0x115ebb066f1444e5"
+    },
+    {
+      "mask": "0x601da30b",
+      "weight": -2,
+      "logs": [
+        18830,
+        24935
+      ],
+      "width": 20,
+      "relative_mask": "0x1456aa8935cd5ae9"
+    },
+    {
+      "mask": "0x6ce904fb",
+      "weight": -2,
+      "logs": [
+        34104,
+        3117
+      ],
+      "width": 20,
+      "relative_mask": "0x106b694610147ed7"
+    },
+    {
+      "mask": "0x6f68ea0b",
+      "weight": -2,
+      "logs": [
+        19358,
+        43161
+      ],
+      "width": 20,
+      "relative_mask": "0x101aadcc86e0b061"
+    },
+    {
+      "mask": "0x75a9c4e3",
+      "weight": -2,
+      "logs": [
+        33876,
+        29678
+      ],
+      "width": 20,
+      "relative_mask": "0x10209e15323c1367"
+    },
+    {
+      "mask": "0x7e355007",
+      "weight": -2,
+      "logs": [
+        14350,
+        34277
+      ],
+      "width": 20,
+      "relative_mask": "0x1025e48ef00c9935"
+    },
+    {
+      "mask": "0x103d5da3ec2c1881",
+      "weight": 1,
+      "logs": [
+        29583,
+        9064
+      ],
+      "width": 20,
+      "relative_mask": "0x1067667ebdb788b4"
+    },
+    {
+      "mask": "0x1473eb49eb72b02d",
+      "weight": 1,
+      "logs": [
+        33134,
+        35805
+      ],
+      "width": 20,
+      "relative_mask": "0x100f4cbe887f6338"
+    },
+    {
+      "mask": "0x14dc7db0a20e8dfd",
+      "weight": 1,
+      "logs": [
+        13074,
+        7833
+      ],
+      "width": 20,
+      "relative_mask": "0x10914aef699634a0"
+    },
+    {
+      "mask": "0x18620e10634d1cc1",
+      "weight": 1,
+      "logs": [
+        13420,
+        45097
+      ],
+      "width": 20,
+      "relative_mask": "0x122f12942b7043bc"
+    },
+    {
+      "mask": "0x199e99aea07ec1e9",
+      "weight": 1,
+      "logs": [
+        4745,
+        39903
+      ],
+      "width": 20,
+      "relative_mask": "0x122ab87fd76cb845"
+    },
+    {
+      "mask": "0x1e194cf84f891ef5",
+      "weight": 1,
+      "logs": [
+        4791,
+        2211
+      ],
+      "width": 20,
+      "relative_mask": "0x12358a91c9877946"
+    },
+    {
+      "mask": "0x1e4839397402459d",
+      "weight": 1,
+      "logs": [
+        3129,
+        30349
+      ],
+      "width": 20,
+      "relative_mask": "0x12ad8d4d76d1a26c"
+    },
+    {
+      "mask": "0x1e86069f07b9b3f1",
+      "weight": 1,
+      "logs": [
+        25748,
+        22030
+      ],
+      "width": 20,
+      "relative_mask": "0x1239953dd8aa6a7e"
+    }
+  ],
+  "13": [
+    {
+      "mask": "0x2",
+      "weight": -1,
+      "logs": [
+        30981,
+        8188
+      ]
+    },
+    {
+      "mask": "0x3",
+      "weight": 1,
+      "logs": [
+        27383,
+        42254
+      ]
+    },
+    {
+      "mask": "0x59b",
+      "weight": -2,
+      "logs": [
+        17379,
+        34190
+      ],
+      "width": 4,
+      "relative_mask": "0x106661"
+    },
+    {
+      "mask": "0x613",
+      "weight": -2,
+      "logs": [
+        28155,
+        25862
+      ],
+      "width": 4,
+      "relative_mask": "0x167667"
+    },
+    {
+      "mask": "0x146281",
+      "weight": 1,
+      "logs": [
+        12920,
+        37277
+      ],
+      "width": 4,
+      "relative_mask": "0x162cf3"
+    },
+    {
+      "mask": "0x1e2ce1",
+      "weight": 1,
+      "logs": [
+        8167,
+        2221
+      ],
+      "width": 4,
+      "relative_mask": "0x187f16"
+    }
+  ],
+  "41": [
+    {
+      "mask": "0x2",
+      "weight": -1,
+      "logs": [
+        32817,
+        9398
+      ]
+    },
+    {
+      "mask": "0x3",
+      "weight": 1,
+      "logs": [
+        1028,
+        20357
+      ]
+    },
+    {
+      "mask": "0x73",
+      "weight": -2,
+      "logs": [
+        7745,
+        12744
+      ],
+      "width": 4,
+      "relative_mask": "0x1617"
+    },
+    {
+      "mask": "0x19f9",
+      "weight": 1,
+      "logs": [
+        10571,
+        14692
+      ],
+      "width": 4,
+      "relative_mask": "0x18ec"
+    }
+  ]
+}
