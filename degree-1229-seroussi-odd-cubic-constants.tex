@@ -13,8 +13,9 @@ $B$-irreducible places of degrees $5,17$, respectively, for which
  w(P_{51})^{q^2}=W_0^{-25891/2}Z_{17}.
 \]
 Here $Z_5$ has $3{,}076$ distinct quintic norms with nonzero
-multiplicities. The construction of $Z_{17}$ gives $514{,}053$
-signed place occurrences before collecting equal factors.
+multiplicities. The $514{,}053$ places of $Z_{17}$ are also pairwise distinct. In the
+original field their signed product times $[883]h(x)^{25891q}$ equals
+$P_{51}(x)^{q^2}$.
 Division by two in an exponent is in $\mathbb Z/(2^{1229}-1)$.
 
 \paragraph{Cubic places after extension of constants.}
@@ -79,5 +80,7 @@ individual order of the sparse root remains open.
 \begin{sloppypar}
 \path{scripts/check_1229_seroussi_odd_cubic_constants.py} reads
 \path{data/degree-1229-seroussi-odd-cubic-constants.json} and uses the
-two NTL subline checkers in its build instructions.
+two NTL subline checkers in its build instructions. The option
+\texttt{--expand-17} regenerates every degree-$17$ mask and checks
+their complete signed product.
 \end{sloppypar}

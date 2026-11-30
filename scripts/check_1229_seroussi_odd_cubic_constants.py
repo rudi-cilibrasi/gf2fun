@@ -4,6 +4,7 @@ Use CPython 3.11, python-flint 0.9.0 and NumPy. Build both tracked NTL sources
 check_1229_height_two_place_halves.cpp and check_1229_seroussi_large_place_lines.cpp
 with C++17, -O3, -lntl and -lgmp. Supply the executables as --halver and --lines.
 --export DIR writes the first two signed supports and the degree-five support.
+--expand-17 also regenerates, combines, and checks all 514053 degree-17 places.
 """
 import argparse
 from collections import Counter
@@ -105,20 +106,21 @@ def verify_halvings(terms,rec,parent,field,scalars,args):
     large = {m:e for m,e in terms.items() if (m.bit_length()-1)//10==2*s}
     expected = rec['line_indices']
     require(len(expected)==len(large),'wrong number of second-level places')
-    pure = Counter({m:e for m,e in terms.items() if m not in large})
+    expand = s==5 or getattr(args,"expand_17",False)
+    pure = Counter({m:e*(1 if s==5 else Q) for m,e in terms.items() if m not in large})
     for (mask,e),index in zip(sorted(large.items()),expected):
         p = unpack(mask,field.context(),scalars)
         src = f'{2*s} {absolute_parent(p)} {mask}\n'
-        if s==5:
+        if expand:
             out = subprocess.run([args.halver.resolve(),'1','128'],input=src,text=True,
                                  capture_output=True,check=True).stdout.splitlines()
-            require(e==-Q and out[0]==f'line {2*s} {index} 1025 1' and len(out)==1027,'wrong halving')
+            require((s!=5 or e==-Q) and out[0]==f'line {2*s} {index} 1025 1' and len(out)==1027,'wrong halving')
             for j,line in enumerate(out[1:]):
                 tag,sign,leaf = line.split()
                 leaf = int(leaf)
                 require(tag=='child' and int(sign)==(1 if j<Q+1 else -1)
                         and (leaf.bit_length()-1)//10==s, 'incorrect signed halving leaf')
-                pure[leaf] += -1 if j<Q+1 else Q
+                pure[leaf] += (-1 if s==5 else e)*(1 if j<Q+1 else -Q)
         else:
             out = subprocess.run([args.lines.resolve()],input=src,text=True,
                                  capture_output=True,check=True).stdout.split()
@@ -135,6 +137,16 @@ def verify_halvings(terms,rec,parent,field,scalars,args):
     else:
         require(Counter(large.values())=={1:499,-Q:1},'wrong signs on degree-34 parents')
         require(2*s*Q+s*sum(large.values())==17*1523,'wrong degree-17 correction')
+        if expand:
+            pure = {m:e for m,e in pure.items() if e}
+            x = field.context().gen()
+            h = x*x+x+scalars[246]
+            raw = rows(pure)
+            require(len(pure)==514053 and sha256(raw).hexdigest()==rec['pure_sha256'] and
+                    parent.pow_mod(Q*Q,field)==scalars[883]*h.pow_mod(25891*Q,field)*signed_product(pure,field,scalars)%field,
+                    'full degree-17 product failed in the original field')
+            if args.export:
+                (args.export/'pure-17.tsv').write_bytes(raw)
     return pure
 
 
@@ -158,6 +170,7 @@ def main():
     parser.add_argument('--lines',type=Path,required=True)
     parser.add_argument('--halver',type=Path,required=True)
     parser.add_argument('--export',type=Path)
+    parser.add_argument('--expand-17',action='store_true',help='also factor and multiply all degree-17 sublines')
     args = parser.parse_args()
     if args.export:
         args.export.mkdir(parents=True,exist_ok=True)
