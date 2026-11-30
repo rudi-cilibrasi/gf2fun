@@ -1,0 +1,146 @@
+\clearpage
+\section{A fourth-root bound for testing additive closure}
+\label{sec:short-additive-closure-criterion}
+
+For $r\ne0$ in $\mathbb F_q$, $q=2^n$, write $H=\langle r\rangle$,
+$T=|H|$ and $G=q-1$. Say that $i$ passes if $1+r^i\in H\cup\{0\}$.
+All exponents pass exactly when $H\cup\{0\}$ is a subfield, since
+$r^u+r^v=r^u(1+r^{v-u})$. Thus for $r$ of field degree $n$, passing
+all exponents is equivalent to primitivity. A short initial interval
+suffices, even when $T$ is much smaller than $q$.
+
+\begin{theorem}\label{thm:short-additive-closure-criterion}
+Let $m=\lfloor\log_2 T\rfloor+1$. If $H\cup\{0\}$ is not a subfield,
+some exponent
+\[
+                    1\le i\le 2^{\lfloor m/4\rfloor+2}-1
+\]
+fails. Every block of $2^{\lfloor m/4\rfloor+3}-2$ consecutive
+exponents contains a failure. For prime $n$ one may also use the bound
+$2^{\lfloor(n+1)/4\rfloor}-1$ on the first failure.
+\end{theorem}
+
+\begin{proof}
+For positive integers $A,B$ with $\gcd(A-B,G)=T$, consider
+\[
+                  s_i=(1+r^i)^A+(1+r^i)^B .
+\]
+Its zero positions are exactly the passing exponents, including $i=0$.
+In characteristic two $(1+X)^A$ has $2^{\mathrm{wt}(A)}$ terms, where
+$\mathrm{wt}$ is binary digit weight. After cancellation of the constants,
+$s_i$ is a sum of at most
+$D=2^{\mathrm{wt}(A)}+2^{\mathrm{wt}(B)}-2$ exponentials $(r^j)^i$.
+Collect equal bases. If any terms survive, the Vandermonde matrix
+on the distinct nonzero bases forbids $D$ consecutive zeros, starting
+at any integer. If $1\le i\le D/2$ all pass, the indices $-i$ pass
+as well because $1+r^{-i}=r^{-i}(1+r^i)$. The resulting interval
+of $D+1$ zeros forces closure. On a nonclosed subgroup there are
+therefore at least $\lceil T/D\rceil$ failing residues per period.
+
+To construct $A,B$, put $w=\mathrm{wt}(T)$. Among the cyclic arcs of
+$m-w$ positions of the $m$-bit word for $T$, choose one containing
+$t\le\lfloor w(m-w)/m\rfloor\le\lfloor m/4\rfloor$ ones. Such an arc
+exists by averaging. Put its set bits into $A$, and put the zero bits
+outside the arc into $B$. There are exactly $t$ of each. The complement
+of the arc is a union of at most two ordinary positional intervals.
+For each such interval $[u,v)$ add $2^v$ to $A$ and $2^u$ to $B$.
+This restores $\sum_{j=u}^{v-1}2^j=2^v-2^u$ to the difference and
+gives $A-B=T$. Both masks represent positive integers since $w>0$,
+and addition of a power of two increases digit weight by at most one.
+This gives $D\le2^{\lfloor m/4\rfloor+3}-2$.
+
+For the prime-degree bound suppose $T<G$. The $n$-bit word for $T$
+is nonconstant. For each $0<j<n$ subtract its cyclic $j$-shift from
+it and cancel the shared bits. The positive and negative masks have
+equal weight $t_j$, and their difference is congruent to $(1-2^j)T$
+modulo $G$. Since $\gcd(2^j-1,2^n-1)=1$, this difference has gcd $T$
+with $G$. The average of $t_j$ over these shifts is $w(n-w)/(n-1)$,
+by counting ordered pairs of a set bit and a zero bit. For odd $n$ this
+is at most $(n+1)/4$. Some shift consequently gives
+$D\le2^{\lfloor(n+1)/4\rfloor+1}-2$. For $n=2$ the only
+multiplicative subgroups already give subfields after adjoining zero.
+\end{proof}
+
+\paragraph{Degree $1229$.}
+For every degree-$1229$ root passing the four known prime-index tests,
+all primes in its index $I=G/T$ exceed $2^{68}$ by the cofactor floor
+in Section~\ref{sec:1229-small-factor-floor}. If $I>1$ this puts
+$m\le1161$, so the first bound gives $i\le2^{292}-1$. In fact,
+\[
+       \boxed{\quad i\le 2^{274}-1 \quad}
+\]
+suffices for every such imprimitive root. Only the $2^{273}$ odd
+exponents in this interval need be tested, since $1+r^{2i}=(1+r^i)^2$.
+This concerns membership in $H$ with an unrestricted representing
+power of $r$.
+
+For the sharper bound take the distinct $1229$-bit words $aT$ for
+$1\le a<2^{68}$. They are below $G$. The multipliers $a$ and all
+nonzero differences $a-b$ are units modulo $I$. Apply the cyclic-shift
+argument above to any one of these words. If its weight $w$ satisfies
+$w(1229-w)<275\cdot1228$, this already gives two masks of equal weight
+at most $274$ and difference of gcd $T$ with $G$. Otherwise every
+weight is in $[415,814]$. Some constant-weight class then has at least
+$(2^{68}-1)/400$ words. It contains two at Hamming distance less than
+$550$, as proved below. The distance is even, so cancelling their
+shared bits gives masks of equal weight at most $274$. Their
+difference $(a-b)T$ again has gcd $T$ with $G$. Thus $D\le2^{275}-2$.
+
+Here is the exact finite coding bound. Use the binary Krawtchouk
+functions $K_i$ of Hamming distance $d$, writing $z=1229-2d$ and
+$K_0=1$. Equivalently $K_i$ is the sum of all Boolean characters of
+weight $i$ evaluated at the difference word. Hence products have
+nonnegative $K_i$ coefficients, the constant coefficient of $K_iK_j$
+is $\delta_{ij}\binom{1229}{i}$, and
+$zK_i=(i+1)K_{i+1}+(1230-i)K_{i-1}$ with $K_{-1}=0$. Set
+\[
+ b_0=1,\quad b_{-1}=0,\quad
+ b_{i+1}=\frac{129b_i-i b_{i-1}}{1229-i},\qquad
+ P=\sum_{i=0}^6 b_iK_i,\qquad F=(z-129)P^2 .
+\]
+The coefficients $b_0,\ldots,b_6$ are positive and $b_7<0$.
+The recurrence gives $(z-129)P$ nonnegative coefficients, with a
+positive coefficient at $K_6$. Thus $F$ has nonnegative coefficients
+and strictly positive constant coefficient $f_0$. If $S$ is a code of
+minimum distance at least $550$, every off-diagonal value of $F$ is
+nonpositive. Each character sums to a square over $S\times S$,
+giving the binary linear programming bound
+\[
+ |S|\le\frac{F(1229)}{f_0}
+ =\frac{605414467921562746956306395136}{1668268128245}
+ <\frac{2^{68}-1}{400},
+\]
+where the argument of $F$ is $z$. This is the character proof of
+\href{https://users.wpi.edu/~martin/RESEARCH/philips.pdf}{Delsarte's
+linear programming bound} applied to these explicit coefficients.
+
+\paragraph{A quantitative bound in the ambient field.}
+Let $1\le L\le T$ and $h=L+1$. Among ordered pairs of elements of
+$S=\{0,1,r,\ldots,r^{L-1}\}$ the number $M$ whose difference lies
+outside $H\cup\{0\}$ satisfies
+\[
+ M=2\sum_{i=1}^{L-1}(L-i)\,\mathbf1_{1+r^i\notin H\cup\{0\}}
+ \ \ge\ (1-I^{-1})h(1+q^{-1/2})(h-\sqrt q).
+\]
+Indeed extend multiplicative characters by zero at zero. For every
+nonprincipal $\chi$ trivial on $H$, its additive Fourier transform
+vanishes at the trivial character and has absolute value $\sqrt q$
+elsewhere by the Gauss sum identity. Indeed, in the squared absolute
+value write the two nonzero arguments as $uv,v$. Summing the additive
+character of $(u-1)v$ over $v\ne0$ gives $q-1$ at $u=1$ and $-1$
+otherwise, yielding $q$. Additive Fourier inversion and
+Parseval bound $|\sum_{a,b\in S}\chi(a-b)|$ by
+$q^{-1/2}(qh-h^2)$. Averaging over all $I$ characters trivial on $H$,
+the principal term is $h(h-1)/I$. Subtract the resulting upper bound
+from $h(h-1)$ to obtain the inequality.
+
+There is also an elementary proof of the square-root threshold.
+If $S-S\subset H\cup\{0\}$ for proper $H$, choose $\lambda\notin
+H\cup\{0\}$. The map $(a,b)\mapsto a+\lambda b$ on $S^2$ is injective
+because $H$ and $\lambda H$ are disjoint. Hence $h^2\le q$. If the
+initial segment reaches all powers of $r$, additive closure gives the
+subfield alternative directly. Otherwise checking exponents through
+$\lfloor\sqrt q\rfloor-1$ suffices. The checker
+\path{scripts/check_short_translate_criterion.py} verifies the rational
+certificate, the mask construction for all odd $T<2^{14}$, and every
+nonzero element in binary fields of degrees two through ten.
