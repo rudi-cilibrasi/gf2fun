@@ -1,0 +1,142 @@
+\section{Five-term equalities of two rational maps}
+\label{sec:five-term-paired-maps}
+
+Let $A/B$ and $C/D$ be reduced, separable binary rational maps of degrees
+at least two. Suppose that all their geometric ramification indices are
+at most two. Consider the equality
+\[
+                A(U)D(V)+B(U)C(V)=0
+\]
+in any binary projective coordinates on the two sources and with any binary
+projective identification of the targets. We require five terms in the
+displayed equation and five distinct powers after $U=X^u,V=X^v$, where
+$u,v$ are nonzero signed integers. We remove the initial Laurent monomial.
+This includes pairs of elliptic abscissa maps with separable parts of degree
+at least two, since source Frobenius factors can be absorbed into $u,v$.
+
+\begin{theorem}
+Up to inversion of either variable and interchange of the variables, exactly
+15 planar supports occur. Their unordered bidegrees $(2,2),(2,3),(2,4),
+(3,3),(3,4)$ have multiplicities $6,4,2,2,1$. Twelve of the 15 are
+equalities of two binary elliptic abscissa maps. In degree $n$ the number of
+resulting pentanomial supports is $\Theta(n)$. In degree $1229$ there are
+exactly $2028$ reciprocal pairs, all arising from elliptic abscissa maps,
+and exactly four are irreducible.
+\end{theorem}
+
+To see why the classification is finite, the coefficient matrix of the
+equation has rank two. Its column space is the coefficient span of $A,B$
+and its row space is that of $C,D$. Each space uses at least three exponent
+positions. Otherwise coprimality and the degree force the map to be a target
+projectivity of $X^d$. Separability makes $d$ odd, and its ramification
+index $d$ at zero would exceed two. Thus at least three rows and at least
+three columns are nonzero. Among five entries there must be a singleton row
+and a singleton column. Each picks out a monomial in the corresponding
+two-dimensional span. The associated homogeneous fibre is supported at zero
+and infinity, each with multiplicity at most two. Both degrees are therefore
+at most four.
+
+Enumerate subsets of size five of each rectangle $[0,d]\times[0,e]$ for
+$2\le d,e\le4$, requiring full span and rank two. Choose a basis $P,Q$
+for each coefficient space. Changing either basis only changes a projectivity
+on the target, so the rank test together with coprimality suffices to recover
+a determinant presentation. To test ramification, put
+$L_j=P^{[j]}Q+Q^{[j]}P$, using Hasse derivatives. A geometric finite
+point has index at least three precisely when $L_1,L_2$ both vanish there.
+This follows by expanding the fibre polynomial about the point. Test the
+reversed homogeneous pair as well to include infinity. This gives the 15
+supports above. Enumerating the degree-two through degree-four separable
+endomorphisms of Section~\ref{sec:1229-elliptic-monomial-graphs} gives
+the twelve elliptic cases. The three other cases have one degree-four map.
+
+Each support has two independent difference vectors, since a collinear
+rank-two support with distinct rows and columns would have rank five
+(a horizontal or vertical support has rank one). Consequently $|u|,|v|=O(n)$
+by inversion of the difference vectors. Two extremal monomials differ in
+exponent by $n$, giving a nontrivial linear equation in $u,v$ and hence
+$O(n)$ specializations. For a lower bound take the elliptic equation
+$1+U+U^2+UV+UV^2=0$. Set $a+2b=n$ with $0<a<n/3$ and $a\equiv n\pmod2$.
+The five exponents $0,a,2a,a+b,n$ are distinct and identify $a$ as the
+first tap. This gives $\gg n$ supports, also after reciprocation.
+
+\paragraph{The four irreducibles.}
+The seven planar support classes reaching degree $1229$ give disjoint sets
+of sizes $307,410,410,205,389,205,102$. Enumerating their endpoint
+differences and testing all $2028$ polynomials for irreducibility gives
+the following points, with $U=r^a,V=r^b$ for the displayed sparse root $r$.
+\[
+\begin{array}{c|r|r|l}
+ \text{interior exponents}&a&b&\text{equation}\\ \hline
+ (67,134,648)&67&581& V^2+V=U+1+U^{-1}\\
+ (313,626,771)&313&458& V^2+V=U+1+U^{-1}\\
+ (249,573,822)&83&573& V^2/(1+V)=U^2+U^{-1}\\
+ (128,495,990)&367&495& V+V^{-1}=U^2+U^{-1}+1
+\end{array}
+\]
+Both coordinates have exactly the order of $r$ in each row. The first curve
+has genus one. In the last two rows put $W=1/V$ and $W=V/(1+V)$,
+respectively. The smooth projective models are
+\[
+            C_c:\quad W^2+W=U/(U^3+cU+1),\qquad c=0,1 .
+\]
+The three simple poles have different exponent two, giving genus two
+by Riemann--Hurwitz. Counting over $\mathbb F_2,\mathbb F_4$ gives
+$(5,7)$ points for $C_0$ and $(4,10)$ for $C_1$. Their Frobenius
+polynomials are respectively $T^4+2T^3+3T^2+4T+4$ and
+$T^4+T^3+3T^2+2T+4$. On $C_1$ the absolute traces of $U+U^{-1}$
+and $V+V^{-1}$ differ in every odd extension degree, since their sum
+is $1+U^2+U$. In particular neither coordinate can be a signed
+Frobenius power of the other there.
+
+\paragraph{Primitive coordinates over all sufficiently large binary fields.}
+Let $q=2^n$, $M=q-1$, and $\theta=\varphi(M)/M$. On each of the three
+curves the number $H(q)$ of rational points for which $U,V$ both have
+order $M$ satisfies
+\[
+        |H(q)-q\theta^2|\le 4^{\omega(M)}(11\sqrt q+8).
+\]
+In particular $H(q)\sim q\theta^2$ as $n\to\infty$. This gives
+simultaneously primitive coordinates on every one of the three curves
+in every sufficiently large binary field.
+
+Here are details of the uniform error, including independence of the two
+coordinates. On the elliptic curve $U=0,\infty$ are simple poles of
+the Artin--Schreier right hand side, totally ramified, giving valuation
+vectors $(2,-1),(-2,-1)$ for $(U,V)$. The two other boundary points
+are the zeros of $V$ over $U^2+U+1=0$. On $C_0$ a branch point and
+the point above zero with $W=1$ have vectors $(0,1),(1,0)$.
+On $C_1$ the two points over zero have vectors $(1,1),(1,-1)$.
+Their determinants are units at every odd prime. At most seven geometric
+points occur in the union of the zeros and poles of $U,V$ on any model.
+Indeed the fibres of zero and infinity contribute four points on $C_c$.
+The three branch points give the zeros of $V$ on $C_0$; on $C_1$
+both the zeros and poles of $V$ lie over zero and infinity.
+
+For squarefree $a,b\mid M$, the Kummer cover $S^a=U, T^b=V$ is geometrically
+connected of degree $ab$. For each prime dividing both exponents, the
+valuation determinant gives independence modulo that prime, and for a prime
+dividing just one exponent it gives a nonpower. The extensions at different
+primes have coprime degrees. The cover is tame and ramifies only over
+the $s\le7$ boundary points. Its smooth genus $g'$ satisfies
+$2g'\le 2+ab(2g-2+s)$. Discard the points above the boundary and divide
+the Hasse--Weil point count by $ab$. The resulting number of points
+with $U$ an $a$th power and $V$ a $b$th power differs from $q/(ab)$
+by at most $11\sqrt q+8$. M\"obius inversion in both variables gives
+the estimate. The asymptotic follows from $4^{\omega(M)}=M^{o(1)}$
+and $\theta\ge 2^{-\omega(M)}$. We use the standard
+\href{https://doi.org/10.1007/978-3-540-76878-4}{Kummer, Hurwitz and
+Hasse--Weil theorems for function fields}.
+
+In degree $1229$, write $M=KC$ as in the sparse-order census. There are
+at most 17 distinct primes in $M$ and every prime of $C$ exceeds
+$L=306915609028624514345$. Using $\theta^2\ge1-2\sum_{p\mid M}1/p$
+gives $H(q)>0.999902q$ on each curve. More particularly, fewer than
+$1.39\cdot10^{-40}q$ points on each curve have both coordinates in the
+$p$th powers for some $p\mid C$: sum the above individual cover bounds
+for $a=b=p$ to obtain $13(q/L^2+11\sqrt q+8)$. Each of the four
+sparse-root points is in this exceptional set exactly when its root is
+imprimitive, since it passes the four known prime-index tests and both
+coordinate exponents are units. The counts over the complete curves leave
+membership of these four specific points open. The verifier is
+\nolinkurl{scripts/check_1229_paired_rational_maps.py}; its
+\texttt{--direct} option also checks irreducibility on every support.
