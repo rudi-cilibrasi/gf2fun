@@ -1,0 +1,16 @@
+{
+  "maximum_odd_powers": [
+    2047,
+    127
+  ],
+  "coprime_odd_ratios": 53192,
+  "row_ratio_choices": 14868690815774312,
+  "projected_polynomial_sha256": {
+    "sparse": "7d8ec556ea96dcb79ba27f87ade466a691fb744c2d1d4b8fbac21254e1bef8ec",
+    "linear": "7bde3a052db606f5a877a42404b61e741af31db456154659f0a56667b9f7aa32",
+    "cubic": "1d18518607c5cab55b9cc1f1c0c5f87da86fa42bd7ae69ad6d0e38493070db6e"
+  },
+  "scan_lines": [
+    "source powers 327252992 reference powers 55978688 reduced trace candidates 1 exact matches 0 control passed"
+  ]
+}

@@ -1,0 +1,49 @@
+\section{A rational-power search between all sparse roots and solved norms}
+\label{sec:1229-norm-power-transfers}
+Let $r$ be any degree-$1229$ pentanomial root, $W$ one of the $874667$
+solved linear and irreducible cubic norms of $(6,246)$, and
+$K=(2^{1229}-1)/C$. Then
+\[
+                 (r^a)^K\ne(W^{b2^j})^K
+\]
+for all $0\le j<1229$ and nonzero integers $a,b$ whose absolute
+odd parts are at most $2047,127$, respectively. The left side uses
+roots of the original pentanomials. Any equality with $b$ coprime to
+$C$ would certify that $r^K$ has the full order $C$, since $W^K$
+has that order. Together with the four known prime tests this would
+settle primitivity for a surviving root.
+
+Compute the binary minimal polynomial $f$ of the cofactor projection
+of each sparse representative and norm in the common field. For
+$z$ a root of $f$ let $f^*$ be its reciprocal and $D=ff^*$. The
+power series
+\[
+ \frac{T D'(T)}{D(T)}=\sum_{m\ge1}
+            \operatorname{Tr}(z^m+z^{-m})T^m
+\]
+is unchanged by squaring or inverting the chosen root. Indeed, $D$
+has constant coefficient one and factors over the field using the
+two lists of conjugates. Logarithmic differentiation gives the stated
+coefficients. For an exponent $a$ take the $64$ bits with indices
+$a,3a,\ldots,127a$. Equality up to signed binary conjugacy implies
+equality of these signatures. Every matching signature is checked by
+computing the full minimal polynomials of the two powers and comparing
+them up to reciprocation.
+
+Independent Frobenius shifts absorb powers of two on either side.
+A common odd divisor of two exponents in range is a unit modulo $C$
+and cancels. This leaves $53192$ positive coprime odd pairs, hence
+$14868690815774312$ choices of two input rows and a reduced ratio.
+The search indexed $55978688$ norm powers and looked up $327252992$
+sparse powers. The only reduced signature equality came from a
+planted inverse conjugate of the seventh power of sparse row zero,
+and was recovered exactly. None of the genuine inputs matched.
+
+\begin{sloppypar}
+\path{scripts/check_1229_norm_power_transfers.py} checks the coordinate
+and polynomial banks and replays the search. It uses
+\path{scripts/check_1229_sparse_projective_logs.cpp} for the projections
+and \path{scripts/check_1229_norm_power_transfers.cpp} for the signed
+traces and exact comparisons. The digests and counts are in
+\path{data/degree-1229-norm-power-transfers.json}.
+\end{sloppypar}
