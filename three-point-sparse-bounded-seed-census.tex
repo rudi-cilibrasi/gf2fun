@@ -1,9 +1,9 @@
-\section{Five-term charts in outer degrees twelve to twenty-two}
+\section{Five-term charts in outer degrees twelve to twenty-four}
 \label{sec:three-point-bounded-seed-census}
 
-Among the $401{,}016$ monic binary irreducible seeds in degrees
-$12\le k\le22$, exactly $35$ normalized separable three-point charts
-with relative degree $d>1$ have weight at most five. Sixteen are
+Among the $1{,}464{,}608$ monic binary irreducible seeds in degrees
+$12\le k\le24$, exactly $39$ normalized separable three-point charts
+with relative degree $d>1$ have weight at most five. Eighteen are
 irreducible and exactly one is primitive. The normalization is
 $b>0$, $a\ne0$ for $h=X^b(1+X)^a$; reciprocal orientations are counted
 as in Section~\ref{sec:three-point-sparse-pullbacks}.
@@ -15,6 +15,10 @@ as in Section~\ref{sec:three-point-sparse-pullbacks}.
  \text{primitive} &0&0&0&0&0&0&0&0&0&0&1
 \end{array}
 \]
+
+In degree $23$ there are two nontrivial charts. Both are irreducible
+of degree $46$ and have index $8{,}388{,}607$. The two nontrivial
+charts in degree $24$ are reducible.
 
 The primitive row has $M=Y^{22}+Y^{21}+1$ and $(a,b)=(-3,3)$.
 Its polynomial is $X^{66}+X^{65}+X^{63}+X^2+1$, the reciprocal of
@@ -30,13 +34,14 @@ index powers for the eight distinct primes
 $3,7,23,67,89,683,20857,599479$ dividing $2^{66}-1$.
 Since this row has $a+b=0$, the previously attained primitive
 threshold $20$ with all three valuations nonzero remains sharp
-through outer degree $22$, outside the four dyadic families.
+through outer degree $24$, outside the four dyadic families.
 
 The native census marks odd monic composites by scanning all monic
 odd divisors up to half the seed degree. It generates the magnitudes
 from the bounds in Section~\ref{sec:three-point-sparse-pullback-bound},
-using a superset of the second-bit bound in the mixed divisibility
-case. For a magnitude, six fixed taps of a largest summand give all
+using the direct Cartier bound in the mixed divisibility case.
+Reduction modulo $X^{31}+1$ groups shifts by residue and discards
+a residue only if more than five monomials survive. For a magnitude, six fixed taps of a largest summand give all
 possible intersecting shifts; when all summands have fewer than six
 taps every pair is used. A candidate survives the weight test only
 if the full symmetric difference of the shifted binary-submask sets
@@ -51,7 +56,9 @@ also agrees with the independent Cartier classification for every seed.
 \begin{sloppypar}
 Compile \path{scripts/check_three_point_sparse_seed_census.cpp} with
 \texttt{-O3 -std=c++17 -fopenmp} and pass the executable to
-\path{scripts/check_three_point_sparse_seed_census.py}.
+\path{scripts/check_three_point_sparse_seed_census.py}. Its option
+\texttt{--unfolded} removes the modular sieve and widens the
+candidate magnitude range for independent comparison.
 \path{data/three-point-sparse-bounded-seed-census.json} records each
 nontrivial row and its index, with zero denoting a reducible
 polynomial, as well as the digest of the complete output per degree.

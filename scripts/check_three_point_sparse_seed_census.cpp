@@ -1,7 +1,8 @@
-// Enumerate every sparse chart of an irreducible binary seed in degrees 8--24.
-// Compile with c++ -O3 -std=c++17 -fopenmp. The argument is the outer degree.
+// Enumerate every sparse chart of an irreducible binary seed in degrees 8--30.
+// Compile with c++ -O3 -std=c++17 -fopenmp. Pass the degree and optionally --unfolded.
 // Rows give outer mask, signed a, positive b, and all nonzero output exponents.
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
@@ -66,7 +67,7 @@ const Offsets& submasks(unsigned k, Wide magnitude) {
     return entry->second;
 }
 
-std::vector<Wide> magnitudes(unsigned k,const std::vector<unsigned>& indices) {
+std::vector<Wide> magnitudes(unsigned k,const std::vector<unsigned>& indices, bool unfolded) {
     unsigned gap=k;
     for (unsigned j:indices) if (j) gap=std::min(gap,j);
     const unsigned m=gap/(gap&-gap);
@@ -77,18 +78,61 @@ std::vector<Wide> magnitudes(unsigned k,const std::vector<unsigned>& indices) {
     std::vector<Wide> values;
     for (Wide w=1;w<=k;w*=2) {
         if (m==1) values.push_back(w);
-        // In the mixed-divisibility branch we use a superset of the proved
-        // E <= q*width*(m*m-1)/w bound for an independent finite replay.
-        const Wide limit=divisible?2*k*k/m:3LL*q*width*(m+1)*(m+1)/w;
+        // The optional independent scan uses a wider magnitude envelope.
+        Wide limit=1LL*q*(m*m-1);
+        if (unfolded) limit=3LL*q*width*(m+1)*(m+1)/w;
+        if (divisible) limit=2*k*k/m;
         for (Wide e=2;e<=limit;e*=2)
             if ((e+1)%m==0) values.push_back(w*((e+1)/m));
     }
     return values;
 }
 
+unsigned rotate31(unsigned v,unsigned d) {
+    return ((v<<d)&0x7fffffffu) | (v>>(31-d));
+}
+
+// Reduce F modulo X^31+1. For each shift residue, XOR the entries
+// contributed by successive five-coefficient chunks of the outer mask.
+// This projection can only decrease weight.
+unsigned admissible_residues(unsigned k,unsigned mask,int sign,Wide a) {
+    using Block = std::array<std::array<unsigned,31>,32>;
+    static thread_local std::map<std::tuple<unsigned,int,Wide>,std::vector<Block>> cache;
+    auto [entry,fresh]=cache.try_emplace({k,sign,a});
+    auto& blocks=entry->second;
+    if (fresh) {
+        blocks.resize(k/5+1);
+        for (unsigned i=0;i<=k;++i) {
+            Wide n=(sign==1?i:k-i)*a;
+            unsigned reduced=1;
+            while (n) {
+                Wide bit=n&-n;
+                reduced ^= rotate31(reduced,bit%31);
+                n -= bit;
+            }
+            auto& block=blocks[i/5];
+            unsigned step=1u<<(i%5);
+            for (unsigned r=0;r<31;++r) {
+                auto row=rotate31(reduced,i*r%31);
+                for(unsigned ix=0;ix<step;++ix) block[step+ix][r]=block[ix][r]^row;
+            }
+        }
+    }
+    std::array<unsigned,31> folded{};
+    for (const auto& block:blocks) {
+        const auto& row=block[mask&31];
+        for (unsigned r=0;r<31;++r) folded[r]^=row[r];
+        mask>>=5;
+    }
+    unsigned allowed=0;
+    for (unsigned r=0;r<31;++r)
+        if (__builtin_popcount(folded[r])<=5) allowed|=1u<<r;
+    return allowed;
+}
+
 std::vector<Wide> shifts(unsigned k, int sign, Wide a,
                          const std::vector<int>& positions, const std::vector<unsigned>& indices,
-                         const Offsets& terms, size_t largest) {
+                         const Offsets& terms, size_t largest, unsigned allowed) {
     std::vector<Wide> bs;
     const size_t size=positions.size();
     for (size_t i=0;i<size;++i) {
@@ -104,7 +148,7 @@ std::vector<Wide> shifts(unsigned k, int sign, Wide a,
                     const Wide numerator=off-source[t];
                     if (numerator%delta) continue;
                     const Wide b=numerator/delta;
-                    if (b>0 && ((a|b)&1) && std::max(b,std::abs(sign*a+b))<=k*a)
+                    if (b>0 && ((a|b)&1) && ((allowed>>(b%31))&1) && std::max(b,std::abs(sign*a+b))<=k*a)
                         bs.push_back(b);
                 }
             }
@@ -146,7 +190,7 @@ std::vector<Wide> exact_support(Wide b,const std::vector<int>& positions,
     return support;
 }
 
-std::vector<Row> catalogue(unsigned k,unsigned outer) {
+std::vector<Row> catalogue(unsigned k,unsigned outer,bool unfolded) {
     std::vector<Row> output;
     std::vector<int> positions;
     for (unsigned i=0;i<=k;++i)
@@ -154,12 +198,14 @@ std::vector<Row> catalogue(unsigned k,unsigned outer) {
     for (int sign:{1,-1}) {
         std::vector<unsigned> indices;
         for (int i:positions) indices.push_back(sign==1?i:k-i);
-        for (Wide a:magnitudes(k,indices)) {
+        for (Wide a:magnitudes(k,indices,unfolded)) {
+            const unsigned allowed=unfolded?0x7fffffffu:admissible_residues(k,outer,sign,a);
+            if (!allowed) continue;
             const auto& terms=submasks(k,a);
             size_t largest=0;
             for (size_t i=1;i<indices.size();++i)
                 if (terms[indices[i]].size()>terms[indices[largest]].size()) largest=i;
-            for (Wide b:shifts(k,sign,a,positions,indices,terms,largest)) {
+            for (Wide b:shifts(k,sign,a,positions,indices,terms,largest,allowed)) {
                 if (six_survive(a,b,positions,indices,terms,largest)) continue;
                 auto support=exact_support(b,positions,indices,terms);
                 if (support.size()<=5) output.push_back({sign*a,b,std::move(support)});
@@ -174,16 +220,17 @@ std::vector<Row> catalogue(unsigned k,unsigned outer) {
 } // namespace
 
 int main(int argc,char** argv) {
-    if (argc!=2) {
-        std::cerr<<"Usage: three-point-census OUTER-DEGREE\n";
+    const bool unfolded=argc==3 && std::string(argv[2])=="--unfolded";
+    if (argc!=2 && !unfolded) {
+        std::cerr<<"Usage: three-point-census OUTER-DEGREE [--unfolded]\n";
         return 1;
     }
     const int k=std::stoi(argv[1]);
-    if (k<8 || k>24) throw std::invalid_argument("choose an outer degree from 8 through 24");
+    if (k<8 || k>30) throw std::invalid_argument("choose an outer degree from 8 through 30");
     const auto seeds=irreducibles(k);
     std::vector<std::vector<Row>> output(seeds.size());
     #pragma omp parallel for schedule(dynamic,4)
-    for (size_t j=0;j<seeds.size();++j) output[j]=catalogue(k,seeds[j]);
+    for (size_t j=0;j<seeds.size();++j) output[j]=catalogue(k,seeds[j],unfolded);
     std::cout<<seeds.size()<<'\n';
     for (size_t j=0;j<seeds.size();++j) {
         for (const auto& row:output[j]) {

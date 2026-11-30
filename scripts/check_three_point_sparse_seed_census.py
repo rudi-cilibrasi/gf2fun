@@ -1,8 +1,8 @@
-"""Replay the bounded three-point sparse-chart census in outer degrees 12--24.
+"""Replay the bounded three-point sparse-chart census in outer degrees 12--30.
 
 Build the companion C++17 source with -O3 -fopenmp. Pass its executable as the
 positional argument and set OMP_NUM_THREADS for the native scan. --degree k
-selects one degree. Every accepted polynomial is independently expanded over
+selects one degree. --unfolded disables the modular sieve and uses a wider magnitude range. Every accepted polynomial is independently expanded over
 GF(2); all relative-degree >1 orders are computed by full prime-index tests.
 """
 import argparse
@@ -74,11 +74,12 @@ def audit(k,raw):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('backend',type=Path)
-    parser.add_argument('--degree',type=int,choices=range(8,25))
+    parser.add_argument('--degree',type=int,choices=range(8,31))
+    parser.add_argument('--unfolded',action='store_true')
     args = parser.parse_args()
     receipt = json.loads(RECEIPT.read_text())
     for k in [args.degree] if args.degree else sorted(map(int,receipt)):
-        raw = subprocess.check_output([args.backend.resolve(),str(k)])
+        raw = subprocess.check_output([args.backend.resolve(),str(k)]+(['--unfolded'] if args.unfolded else []))
         summary = audit(k,raw)
         if str(k) in receipt:
             require(summary==receipt[str(k)],f'bounded census receipt for degree {k}')
