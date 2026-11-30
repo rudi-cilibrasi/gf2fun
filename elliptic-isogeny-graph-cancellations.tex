@@ -1,0 +1,110 @@
+\section{Allowing cancellations in elliptic isogeny graphs}
+\label{sec:elliptic-graph-cancellations}
+
+Remove the five-term restriction on the original graph in
+Section~\ref{sec:1229-elliptic-monomial-graphs}. Start with \emph{any}
+binary elliptic isogeny, take binary projective coordinates on the abscissa
+lines, and require the normalized specialization at two signed monomials
+to be a pentanomial. Terms of the graph may now cancel.
+\begin{theorem}
+The total number of degree-$n$ supports still satisfies
+\[
+ cn\le S(n)\ll n\left(\log(n+1)+\sum_{s\mid n}s^{-1/2}\right).
+\]
+In degree $1229$ the count remains exactly $5093$ reciprocal supports and
+$18$ irreducible pairs. Through degree $1229$, graphs with genuine
+cancellation yield exactly $249$ irreducible reciprocal pairs. Of these,
+$26$ are primitive, the largest being $X^{17}+X^{11}+X^3+X+1$
+and its reciprocal.
+\end{theorem}
+
+Absorb the inseparable Frobenius power into the source exponent and
+use inversion to take $u>0,v\ge0$. The case $u=0$ gives at most two
+terms. If a term of $A(X^u)$ cancels a term of $X^vB(X^u)$ then $u\mid v$.
+Upon putting $Y=X^u$ we need only study $A(Y)+Y^k B(Y)$, $k=v/u$.
+Write $R=A/B$ in reduced form, let $d$ be its degree and $m$ the width of
+the specialized polynomial. Homogenizing gives intersection degree $d+k$,
+so $d+k=m+m_0+m_\infty$, where the last two terms are the local
+multiplicities at zero and infinity. An identically zero equation cannot
+give a pentanomial.
+
+If $k>2$, a meeting of the two maps at either end has multiplicity at
+most two: there the monomial has local degree $k$, while the separable
+isogeny's abscissa map has local degree at most two. For $k=0$ the
+specialization is a fibre of $R$ and again each multiplicity is at most two.
+For $k=1,2$ we use a differential on the abscissa line. In natural
+coordinates it is $dx$ for the two supersingular representatives and
+$dx/x$ for the ordinary representative. Its pullback to the elliptic
+curve is the invariant differential. A separable binary endomorphism
+preserves it, since the tangent multiplier is the nonzero binary scalar.
+After projective coordinate changes the identity on the line reads
+\[
+                   H_s(x)R'(x)=H_t(R(x)),
+\]
+where $H_s,H_t$ are nonzero polynomials of degree at most two. The
+reciprocal charts at infinity have the same property.
+
+At zero suppose $R(x)=x^k+O(x^j)$, $j\ge1$. For $k=2$ the identity
+implies that $H_t(x^2)$ vanishes to order at least $j-1$, whence
+$j\le5$. For $k=1$ the polynomial $H_s-H_t$ vanishes to order at least
+$j-1$. If it is nonzero then $j\le3$, also in the reciprocal charts.
+This gives $d\le m+8$ in all cases considered so far.
+
+If $k=1$ and $H_s=H_t$, the comparison projectivity in natural
+coordinates preserves the differential. In the supersingular case it is
+$x$ or $x+1$. Conjugate to the common coordinate with differential $dx$.
+There the difference of the two maps has derivative zero and hence is a
+square in $\overline{\mathbb F}_2(x)$. In the ordinary case the comparison
+is $x$ or $1/x$. In the common coordinate with differential $dx/x$ the
+derivative of $R(x)/x$ vanishes, so $R(x)-x$ is $x$ times a rational square.
+In either case every nonbinary fixed point has even multiplicity. Projective
+conjugation preserves local intersection multiplicity and carries binary
+points to binary points. A normalized binary pentanomial takes value one
+at both zero and one, so the whole normalized polynomial must be a square.
+In particular these differential-preserving cases give no odd-degree
+pentanomial and no irreducible pentanomial.
+
+For the support count we also bound $d$ in this last, possibly repeated
+case. Over the algebraic closure the comparison lifts to a map
+$P\mapsto\tau P+T$ of the curve with $\tau$ an automorphism fixing
+the origin. For $y^2+y=x^3+ax$, the map $x\mapsto x+1$ lifts by
+$y\mapsto y+x+c$, $c^2+c=1+a$. On the ordinary representative
+$x\mapsto 1/x$ is translation by $(0,1)$, as follows from the chord
+formula. If the isogeny $\alpha$ is $\pm\tau$ then $d=1$. Otherwise
+one of $\alpha\pm\tau$ has inseparable degree at most four, since their
+difference is $2\tau$ of degree four. A translated fibre of this
+endomorphism is contained, with multiplicities, in the pullback of the
+abscissa equality to the elliptic curve. Indeed the inverse image of the
+diagonal of the two abscissa lines is the sum of the diagonal and the
+graph of negation on the two curves. Away from the two boundary fibres
+the pullback has degree $2m$. At most four geometric points lie over
+the boundary, each with multiplicity at most four in the chosen
+endomorphism fibre. Consequently $\deg(\alpha\pm\tau)\le2m+16$ for
+this sign. Positivity of the degree quadratic form and $\deg\tau=1$ give
+$(\sqrt d-1)^2\le\deg(\alpha\pm\tau)$. Thus $d=O(m)$ here as well.
+
+There are $O(m)$ binary endomorphisms of degrees $d=O(m)$ on the finite
+list of curves. For each, $k>2$ must satisfy $m\le d+k\le m+4$, leaving
+at most five choices, alongside $k=0,1,2$. Summing over $m\mid n$ adds
+only $O(\sum_{m\mid n}m)$ supports to the earlier estimate. This proves
+the unrestricted bound.
+
+\paragraph{Finite calculation.}
+For an irreducible specialization of degree at most $1229$, or a
+normalized specialization of odd degree $1229$, it suffices to take
+$d\le1237$. Enumerate the $684,737,976$ separable maps of respective
+traces $0,-1,-2$ through this bound, in all projective coordinates.
+For $u=1$ cancellation requires $0\le k\le d$. Take the binary
+exclusive-or of the numerator mask and the denominator mask shifted by $k$.
+There are $114$ reciprocal pentanomial supports through degree $1229$
+from these maps with cancellation, prior to testing irreducibility.
+None has degree $1229$. Exactly $39$ are irreducible, the largest
+of degree $24$ and order $765$. The original source exponent can now
+be restored. For a base of degree $m$ and root order $e$, its dilation
+by $u$ is irreducible precisely when each prime of $u$ divides $e$
+and is coprime to $(2^m-1)/e$. Even dilations are inseparable.
+In the irreducible cases the dilated root has order $ue$. Equivalently,
+one can test each dilation directly. Merging coincident dilations gives
+$249$ irreducible pairs, the largest of degree $1224$. No dilation with
+$u>1$ is primitive since $u(2^m-1)<2^{mu}-1$. The executable census is
+\nolinkurl{scripts/check_1229_isogeny_graph_cancellations.py}.
