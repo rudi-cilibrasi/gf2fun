@@ -105,8 +105,29 @@ $D_{2j}=D_j^2$ and $D_{2j+1}=D_jD_{j+1}+t$. All four values
 $D_{Q/p}$ are nonzero in the first field, and only $D_{Q/3}$ vanishes
 in each of the other two. Since $q-1$ and $q+1$ are coprime, the
 order of $z$ is the product of the sparse-root order and the stated
-order of $\eta$. In the first field, primitivity of $w+\omega$ in the
-quadratic extension is therefore equivalent to primitivity of $r$.
+order of $\eta$.
+
+For each of the three roots, exactly two of the affine lifts
+$z_j=\omega^j(w+\omega)$, $0\le j\le2$, have order $Q\,\ord(r)$.
+The remaining lift has order $(Q/3)\ord(r)$. The entries below are the
+indices of $z_j/z_j^q$ in the circle of order $Q$. For taps $(a,b,c)$
+the parameter used in the table is $w=(1+r^a)r^{-b}+r^a$.
+\[
+\begin{array}{c|rrr}
+ (a,b,c)& j=0&j=1&j=2\\ \hline
+ (163,533,1066)&1&3&1\\
+ (201,514,827)&3&1&1\\
+ (315,457,599)&3&1&1
+\end{array}
+\]
+Indeed $\omega^q=\omega^2$, so all three lifts have norm $r^e$,
+and $z_j/z_j^q=\omega^{-j}\eta$. As $3$ divides $Q$ just once,
+exactly one of these ratios has trivial projection to the group of order
+three. The traces $z_j+z_j^q$ are $1,w+1,w$, respectively, so
+the checker identifies the column by evaluating the Dickson tests at
+$(z_j+z_j^q)^2/r^e$ for each column. Since $\gcd(e,q-1)=1$, each
+index-one lift is primitive in the quadratic extension exactly when
+the corresponding sparse root is primitive in the base field.
 
 The singleton presentations have $\epsilon=0$: three distinct Laurent
 terms with a constant would leave either zero or two odd exponents.

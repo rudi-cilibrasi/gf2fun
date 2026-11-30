@@ -8,7 +8,8 @@ the coefficient of X^i in the corresponding sparse field. The three order
 masks refer to w, w+1 and w²+w+constant. Bits 0 through 3 record the four
 prime-index powers in PRIMES order; bit 4 records a nontrivial C-component.
 For a constant-one row the additional circle order belongs to
-(w+omega)/(w+omega+1), where omega²+omega+1=0.
+(w+omega)/(w+omega+1), where omega²+omega+1=0. The replay also checks
+the three lifts omega^j (w+omega), j=0,1,2, for the archived choice of w.
 """
 from collections import Counter
 from functools import cache as cached
@@ -32,6 +33,11 @@ ARCHIVE = DATA / "degree-1229-quadratic-five-term-rational-charts.json.gz"
 EARLIER = DATA / "degree-1229-quadratic-curve-census.json"
 EARLIER_SHA = "9cb76fa64d67174a8bf1b1cb392c40813f102e107b78b9c0da91b46d2c594d95"
 POSITIONS = tuple(range(5))
+BALANCED_CIRCLE_INDICES = {
+    (163, 533, 1066): (1, 3, 1),
+    (201, 514, 827): (3, 1, 1),
+    (315, 457, 599): (3, 1, 1),
+}
 
 
 def raw_groups():
@@ -105,12 +111,23 @@ def circle_primes():
     return primes
 
 
-def circle_order(w, field):
-    # For eta=(w+omega)/(w+omega+1), eta + 1/eta = 1/(w²+w+1).
-    trace = ((w*w+w+1) % field).inverse_mod(field)
+def circle_order(w, field, taps):
+    """Certify the three cubic twists and return the untwisted archive record."""
+    norm = (w*w+w+1) % field
+    inverse_norm = norm.inverse_mod(field)
     Q = GROUP+2
-    require(dickson_value(Q, trace, field).is_zero(), "point outside the norm-one circle")
-    index = prod(p for p in circle_primes() if dickson_value(Q//p, trace, field).is_zero())
+    indices = []
+    # Multiplying a+b*omega by omega takes (a,b) to (b,a+b).
+    a, b = w, R.one()
+    for _ in range(3):
+        require((a*a+a*b+b*b) % field == norm, "cubic twist changed the norm")
+        # For eta=z/z^q, eta + eta^-1 = Tr(z)^2 / N(z), and Tr(a+b*omega)=b.
+        trace = b*b*inverse_norm % field
+        require(dickson_value(Q, trace, field).is_zero(), "point outside the norm-one circle")
+        indices.append(prod(p for p in circle_primes() if dickson_value(Q//p, trace, field).is_zero()))
+        a, b = b, a+b
+    require(tuple(indices) == BALANCED_CIRCLE_INDICES[taps], "incorrect twisted circle indices")
+    index = indices[0]
     return dict(index=index, order=Q//index)
 
 
@@ -140,7 +157,7 @@ def verify_row(support, b, A, C, v, cache):
     row = dict(taps=list(support[1:4]), middle=b, A=list(A), C=list(C), scale=v,
                telescope=terms, constant=epsilon, sign=sign, w=hex(masks[0]), order_bits=flags)
     if epsilon:
-        row["circle"] = circle_order(w, field)
+        row["circle"] = circle_order(w, field, support[1:4])
     return row
 
 
@@ -195,7 +212,7 @@ def build():
         print(f"A has {i} term(s): {len(rr)} presentations, {len(sets[i-1])} reciprocal pairs; "
               f"constant counts {dict(Counter(r['constant'] for r in rr))}; "
               f"order profiles {dict(Counter(tuple(r['order_bits']) for r in rr))}")
-    print("Balanced norm-one indices:", [(r["taps"],r["circle"]["index"]) for r in families[2]])
+    print("Balanced norm-one indices at multipliers 1, omega, omega²:", BALANCED_CIRCLE_INDICES)
     print(f"Together with the earlier 33: {len(union)} pairs, {len(union-earlier)} added; "
           "no trinomial middle at 1229. Four primitive small-degree examples passed.")
     return dict(rows=rows, union=[list(t) for t in sorted(union)])
