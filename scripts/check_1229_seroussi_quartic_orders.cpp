@@ -1,11 +1,21 @@
 // Compute the original-field norms of all quartics in the real Seroussi pencil.
+// --degree d accepts a bank of monic polynomials of the same degree 1 through 6.
 // Build with C++17, -O3 -march=native -fopenmp and -lntl -lgmp.
 #define main height_two_norm_pairs_main
 #include "check_1229_height_two_norm_pairs.cpp"
 #undef main
 
 int main(int argc, char** argv) {
+    int degree = 4;
+    const bool degree_mode = argc > 2 && std::string(argv[1]) == "--degree";
+    if (degree_mode) {
+        const std::string d(argv[2]);
+        if (d.size()!=1 || d[0]<'1' || d[0]>'6') throw std::invalid_argument("expected degree 1 through 6");
+        degree = d[0]-'0';
+        argv += 2; argc -= 2;
+    }
     const bool targets = argc > 1 && std::string(argv[1]) == "--targets";
+    if (targets && degree_mode) throw std::invalid_argument("select either --targets or --degree");
     if (targets) { ++argv; --argc; }
     if (argc != 4 && argc != 5) throw std::invalid_argument("expected masks, coordinates, flags and optionally exponents");
     ZZ mod, theta_bits, period_bits, generator_bits, base_bits, period_base, known, anchor;
@@ -25,24 +35,24 @@ int main(int argc, char** argv) {
     std::ifstream input(argv[1],std::ios::binary | std::ios::ate);
     const auto bytes = input.tellg();
     if (bytes <= 0 || bytes%8 || bytes>std::streamoff(8*(1U<<18)))
-        throw std::runtime_error("invalid quartic mask length");
+        throw std::runtime_error("invalid polynomial mask length");
     const size_t rows = static_cast<size_t>(bytes)/8;
-    if (!targets && rows != (1U<<18)) throw std::runtime_error("incomplete pencil");
+    if (!targets && !degree_mode && rows != (1U<<18)) throw std::runtime_error("incomplete pencil");
     input.seekg(0);
     std::vector<uint64_t> masks(rows);
     input.read(reinterpret_cast<char*>(masks.data()),sizeof(uint64_t)*rows);
-    if (!input || input.peek() != EOF || std::any_of(masks.begin(),masks.end(),[](auto m){ return (m>>40)!=1; }))
-        throw std::runtime_error("invalid monic quartic bank");
+    if (!input || input.peek() != EOF || std::any_of(masks.begin(),masks.end(),[degree](auto m){ return (m>>(10*degree))!=1; }))
+        throw std::runtime_error("invalid monic polynomial bank");
 
     // Each lookup evaluates c*X^h, including the Frobenius on c.
-    std::vector<std::array<GF2X,q>> terms(4*10);
+    std::vector<std::array<GF2X,q>> terms(degree*10);
     std::array<GF2X,10> leading;
     GF2X x(1,1), constant = theta, norm_x(1);
     for (int j=0; j<10; ++j) {
         GF2X x_power(1);
         MulMod(norm_x,norm_x,x,ext);
-        for (int h=0; h<4; ++h) {
-            auto& lookup = terms[4*j+h];
+        for (int h=0; h<degree; ++h) {
+            auto& lookup = terms[degree*j+h];
             GF2X bit_value = x_power;
             for (int b=1; b<q; b*=2) {
                 for (int k=0; k<b; ++k) lookup[b+k] = lookup[k]+bit_value;
@@ -65,7 +75,7 @@ int main(int argc, char** argv) {
         GF2X norm(1);
         for (int j=0; j<10; ++j) {
             GF2X conjugate = leading[j];
-            for (int h=0; h<4; ++h) conjugate += terms[4*j+h][(masks[i]>>(10*h)) & 1023];
+            for (int h=0; h<degree; ++h) conjugate += terms[degree*j+h][(masks[i]>>(10*h)) & 1023];
             MulMod(norm,norm,conjugate,ext);
         }
         values[i+1] = coordinates(norm);
@@ -75,10 +85,10 @@ int main(int argc, char** argv) {
             if (CompMod(recovered,generator,ext)!=norm) valid=false;
         }
     }
-    if (!valid) throw std::runtime_error("zero or incorrectly mapped quartic norm");
+    if (!valid) throw std::runtime_error("zero or incorrectly mapped norm");
     std::ofstream out(argv[2],std::ios::binary);
     out.write(reinterpret_cast<const char*>(values.data()+1),sizeof(Bits)*rows);
     out.close();
-    if (!out) throw std::runtime_error("cannot write quartic coordinates");
+    if (!out) throw std::runtime_error("cannot write norm coordinates");
     order_census(values,field,known,argv[3],argc==5 ? argv[4] : nullptr);
 }

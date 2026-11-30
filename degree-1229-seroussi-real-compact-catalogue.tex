@@ -1,0 +1,137 @@
+\section{Exact orders from every real circle in the Seroussi pencil}
+\label{sec:1229-seroussi-real-compact-catalogue}
+
+The $1{,}048{,}576$ nonsingular real circles in the literal Seroussi
+pencil determine $878{,}824$ individual norm logarithms and $58{,}661$
+logarithms of products of two cubics. All $937{,}485$ logarithms are
+distinct units modulo the $943$-bit cofactor $C$ of $2^{1229}-1$.
+The original-field tests give exact order $2^{1229}-1$ for $937{,}434$
+of these targets. The other $51$ have indices $36{,}871$ or $46{,}703$.
+Thus every target has full order on the component whose integer
+factorization is open. The products give sums of two logarithms and
+can be applied directly to signed equations containing both cubics.
+
+\paragraph{From the quartic table to all real circle sums.}
+Use $B=\mathbb F_q$, $q=1024$, $k=\mathbb F_{q^2}$ and the polynomials
+$f,g,F,G,A,H_1,V$ of Section~\ref{sec:1229-seroussi-quartic-compacts}.
+Write $\bar t=t^q$. For real $a,b,c\in B$ the circle is given by
+$a t\bar t+b(t+\bar t)+c=0$. Normalize to $(a,b,c)=(1,b,c)$ with
+$c\ne b^2$, or $(0,1,c)$ with arbitrary $c$. The latter circles
+include the point at infinity. The corresponding compact is
+$J=aA+bH_1+cV\in B[X]$ of degree at most six.
+
+Let $K$ be the product of the four known primes, and let $\ell(z)$
+denote the logarithm of $z^K$ to base $W_0^K$. For a polynomial
+$P\in B[X]$ write $w(P)$ for the norm of $P(x)$ from the relative
+degree-ten field to $\mathbb F_{2^{1229}}$. At an affine parameter
+$t\in k$ let $v_t$ be the logarithm of the norm of $(f+tg)(x)$
+from the field with constants $k$. If $f+tg$ splits over $k$, its
+roots give entries in the scalar norm table, with multiplicities.
+Otherwise its coefficient norm gives a quartic column of
+Section~\ref{sec:1229-seroussi-all-quartic-orders}.
+Define $v_\infty$ by the same rule for $g$, which splits.
+The homogenized circle identity of
+Section~\ref{sec:1229-seroussi-eleven-compact-pencils} becomes
+\[
+         2q\,\ell(w(J))=-2+\sum_{t\text{ on the circle}}v_t
+                       \pmod C .
+\]
+Here the two conjugate compact factors coincide. The $-2$ is the
+contribution of the denominator of the Frobenius substitution, in
+the normalization $\ell(W_0)=1$.
+
+To sum all circles, form the $q$ by $q$ integer array
+\[
+ L(u,v)=\sum_{\operatorname{Tr}_{k/B}(t)=u,\;t\bar t=v}v_t .
+\]
+A finite circle uses $S_b(c)=\sum_u L(u,c+bu)$, and a circle
+through infinity uses $v_\infty+\sum_v L(c,v)$. For $s\in B$
+let $\chi_s(u)=(-1)^{\operatorname{Tr}_{B/\mathbb F_2}(su)}$.
+With the unnormalized Walsh transforms in these characters,
+\[
+                     \widehat S_b(s)=\widehat L(bs,s).
+\]
+Indeed, put $v=c+bu$ and use $\chi_s(v+bu)=\chi_s(v)\chi_{bs}(u)$.
+Thus one two-dimensional transform and $q$ one-dimensional inverse
+transforms recover all finite sums in $O(q^2\log q)$ integer
+operations. The replay checks exact divisibility in each inverse
+transform and compares sample sums directly with the projective fibres.
+
+\paragraph{Independent checks in both fields.}
+Factor every $J$ over $B$, retaining multiplicity. A monic linear
+factor $X+t$ has half the logarithm of its squared scalar norm.
+Every irreducible quadratic has a scalar entry indexed by its trace
+and norm. Constants in $B^*$ have trivial norm to the binary field.
+For $111{,}091$ smooth compacts the complete sum agrees with the
+independent scalar calculation. The remaining compacts have exactly
+one high-degree irreducible or two distinct cubics. All $996{,}146$
+high-degree irreducibles appearing in these rows are distinct.
+After subtracting the low-degree logarithms, the index of the
+remaining norm is determined by the unit test modulo $C$ and by
+the four known prime-index tests in the original field.
+For a paired row each test is on the norm of the product.
+
+\[
+\begin{array}{lrrrr}
+ \text{remaining factor(s)} & \text{rows} & \text{index }1
+   & \text{index }36{,}871 & \text{index }46{,}703 \\ \hline
+ \text{cubic} & 233{,}373 & 233{,}355 & 11 & 7 \\
+ \text{quartic} & 261{,}401 & 261{,}389 & 7 & 5 \\
+ \text{quintic} & 208{,}655 & 208{,}644 & 5 & 6 \\
+ \text{sextic} & 175{,}395 & 175{,}386 & 6 & 3 \\
+ \text{two cubics} & 58{,}661 & 58{,}660 & 0 & 1 \\
+\end{array}
+\]
+The original-field calculation evaluates each monic polynomial at
+all ten conjugates in the degree-$12{,}290$ field, multiplies the
+evaluations, and expresses the norm in the binary degree-$1{,}229$
+power basis. For each target $z$ with table entry $e$ it verifies
+$z^K=(W_0^K)^e$ and computes $z^{(2^{1229}-1)/p}$ for each known
+prime $p$. Since the known primes divide the group order just once,
+these tests and $\gcd(e,C)=1$ give exact indices.
+
+\paragraph{Direct search for a primitive pentanomial.}
+Take one representative of each of the $319{,}583$ reciprocal pairs of
+irreducible binary pentanomials in degree $1{,}229$. For each such
+root $r$ and each of the $937{,}485$ targets $z$, examine whether
+$(r^K)^a$ is a Frobenius conjugate of $(z^K)^{\pm b}$.
+The coprime positive odd bounds $a\le2047$, $b\le127$ give
+$53{,}192$ exponent pairs. Each exponent is coprime to $C$, so a
+match would transfer full cofactor order to the corresponding sparse
+root. The signed trace search of
+Section~\ref{sec:1229-norm-power-transfers} compares $327{,}252{,}992$
+sparse-root powers with $59{,}999{,}040$ catalogue powers.
+It recovers the inserted inverse seventh power up to Frobenius.
+There are zero matches with the actual catalogue.
+
+\paragraph{Reproduction.}
+\begin{sloppypar}
+Run \path{scripts/check_1229_seroussi_real_compact_catalogue.py}
+under CPython 3.11 with \texttt{--work-dir DIR --jobs 8} to reproduce every factor and
+logarithm from the published scalar and quartic tables. The arrays
+\path{singles.npy} and \path{pairs.npy} give the monic masks followed
+by the row number $bq+c$, with $b=q$ reserved for circles through
+infinity. In \path{target.logs} each row occupies $118$ little-endian
+bytes. Smooth and singular rows contain zero. The unsubtracted
+circle logarithms are in \path{real.logs}. The option
+\texttt{--norm-backend} takes the binary compiled from
+\path{scripts/check_1229_seroussi_quartic_orders.cpp} and verifies
+the indices. The compact receipt
+\path{data/degree-1229-seroussi-real-compact-catalogue.json}
+records the hashes of the regenerated tables and field coordinates.
+For one monic irreducible mask, \texttt{--lookup MASK} first solves
+$A+bH_1+cV=0$ or $H_1+cV=0$ modulo the polynomial. It then sums
+only that circle and reports the target factors, exponent and group
+index. In a paired row this exponent belongs to the product.
+Adding \texttt{--norm-backend} verifies that individual result in the
+original field. For example the lookup at \texttt{0x7d61a532} gives
+the primitive cubic of the shift-$457$ identity in
+Section~\ref{sec:1229-seroussi-sextic-frontier}.
+The separate option
+\texttt{--work-dir DIR --sparse-search PROJECTOR SCANNER SPARSE}
+uses the four exported coordinate banks. Compile the projector from
+\path{scripts/check_1229_sparse_projective_logs.cpp} and the scanner
+from \path{scripts/check_1229_norm_power_transfers.cpp}. The final
+input is the verified \path{sparse.poly} produced by
+\path{scripts/check_1229_norm_power_transfers.py}.
+\end{sloppypar}

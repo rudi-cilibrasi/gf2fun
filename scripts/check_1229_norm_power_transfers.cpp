@@ -88,13 +88,16 @@ void scan(const std::vector<Record>& sources, std::vector<Record>& refs, int A, 
 }
 }
 int main(int argc,char** argv) {
-    if (argc!=6) throw std::invalid_argument("expected sparse linear cubic A B, or --quartics sparse quartic A B");
+    if (argc!=6) throw std::invalid_argument("expected sparse linear cubic A B, or a named catalogue followed by sparse, catalogue, A, B");
     int A=std::stoi(argv[4]), B=std::stoi(argv[5]);
     if (A<7 || B<1 || !(A%2) || !(B%2) || A>65535 || B>65535) throw std::invalid_argument("invalid bounds");
     const bool quartics = std::string(argv[1]) == "--quartics";
-    auto sparse=read_records(argv[quartics ? 2 : 1],319583);
-    auto refs=read_records(argv[quartics ? 3 : 2],quartics ? 262144 : 524800);
-    if (!quartics) {
+    const bool compacts = std::string(argv[1]) == "--real-compacts";
+    const bool one_bank = quartics || compacts;
+    auto sparse=read_records(argv[one_bank ? 2 : 1],319583);
+    const size_t reference_count = compacts ? 937485 : (quartics ? 262144 : 524800);
+    auto refs=read_records(argv[one_bank ? 3 : 2],reference_count);
+    if (!one_bank) {
         auto cubic=read_records(argv[3],349867);
         refs.insert(refs.end(),cubic.begin(),cubic.end());
     }
