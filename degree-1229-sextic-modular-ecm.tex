@@ -1,0 +1,60 @@
+\section{A sextic-radical modular parameter for the degree-1229 cofactor}
+\label{sec:1229-sextic-modular-ecm}
+
+Let $M=X_1(2,12)$, written $v^2=u^3-u^2+u$, and put $a=2^{1/6}$.
+The point
+\[
+ S=(1-a^4/2,\ a(1-a^2/2))\in M(\mathbb Q(a))
+\]
+has infinite order. Substitution proves the equation. The good reductions
+$a=13\bmod41$ and $a=16\bmod47$ give exact point orders 8 and 48,
+respectively. The 3-primary orders would agree at these primes for a
+torsion point. Since the modular $j$-map is nonconstant, the multiples of
+$S$ give infinitely many isomorphism classes over the sextic field with a
+rational subgroup $\mathbb Z/2\mathbb Z\times\mathbb Z/12\mathbb Z$.
+For any $m$ with $\gcd(m,6)=1$, the integer $2^{6^{-1}\bmod m}$ realizes
+$a$ modulo $2^m-1$. Thus the modular parameters can be reduced
+simultaneously at all its prime divisors wherever the formulas have good
+reduction.
+
+For $m=1229$ let $C$ be the unresolved 943-bit cofactor. The first six
+positive multiples of $S$ give six nonsingular elliptic curves over
+every $\mathbb F_p$ with $p\mid C$. Their $j$-invariants are distinct
+at every such $p$, both from one another and from the 1,576 Suyama,
+twenty $X_1(2,10)$ and sixteen rational 12-torsion parameters of
+Section~\ref{sec:1229-twelve-torsion-ecm}. Explicitly put
+\[
+ t=\frac{4v}{uv^2-u-3v^2-1},\qquad
+ A=t^2-2vt-2,\qquad B=-(t^2-1)(vt+1)^2 .
+\]
+On $E:y^2=x(x^2+Ax+B)$, the point
+$Q=((t+1)(vt+1),t(t+1)(vt+1))$ has order twelve, and $6Q\ne(0,0)$.
+These are the
+\href{https://math.mit.edu/~drew/X1/X1_2_12.txt}{Derickx--Sutherland
+parameters for $X_1(2,12)$}; see
+\href{https://doi.org/10.1090/proc/13605}{\emph{Torsion subgroups of
+elliptic curves over quintic and sextic number fields}}.
+The verifier checks the orders and independence with unit-only arithmetic modulo $C$.
+
+For multiple $k$ put $F(x)=x(x^2+Ax+B)$, $x_0=1229+k$,
+$d_0=F(x_0)$, $x_1=-A/(1+4d_0)$, and $x_2=4d_0x_1$.
+The three twists by $F(x_i)$ each have the specified rational point
+$(F(x_i)x_i,F(x_i)^2)$ on the model
+$y^2=x(x^2+F(x_i)Ax+F(x_i)^2B)$.
+Since $F(x_2)=4d_0F(x_1)$, at each $p\mid C$ one or three of these starts
+are on a curve isomorphic to $E$. Thus the eighteen starts include at
+least six distinct isomorphism classes with the prescribed subgroup
+at every residual prime. All eighteen completed both stages of GMP-ECM
+with $B_1=10^6$ and $B_2=1{,}045{,}563{,}762$ without finding a factor.
+
+\begin{sloppypar}
+A control on the second modular multiple recovered the planted prime
+$10{,}543{,}179{,}280{,}661{,}916{,}121{,}033$ in stage two. Its first twist
+is a square at that prime, and the starting point has exact order
+$2^5\cdot3\cdot37\cdot2459\cdot7789\cdot8719\cdot1481189$.
+The last prime was the sole residual factor after $B_1=10{,}000$;
+the run used $B_2=2{,}000{,}000$.
+\path{scripts/check_1229_sextic_modular_ecm.py} verifies the parameters and
+all nineteen archived transcripts. Its \texttt{--ecm} option repeats
+the native runs with GMP-ECM 7.0.5.
+\end{sloppypar}

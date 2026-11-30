@@ -1,0 +1,124 @@
+\section{Minimum degree for a function with quartic norm equal to the coordinate}
+\label{sec:1229-quartic-norm-conics}
+
+Let $F=k(C)$ for the smooth plane quartic of
+Section~\ref{sec:1229-genus-three-pencils}, with $k=\mathbb F_8$.
+The least degree of a $k$-rational function $U$ satisfying
+$N_{F/k(X)}U=X$ is four. There are exactly seven such functions of
+degree four and $52$ of degree five. A minimum-degree example is
+\[
+              U=\frac{[4]X^2+Y+[2]XY+[2]Y^2}{[2]+[3]XY+Y^2}.
+\]
+Here $[i]$ denotes the coefficient mask in the basis $1,z,z^2$ with
+$z^3=z+1$.
+
+\paragraph{Completeness of the conic enumeration.}
+The canonical divisor $K_C$ is a plane section. If $D$ is the pole
+divisor of $U$ and $d=\deg D\le5$, Riemann--Roch gives
+$\ell(2K_C-D)\ge6-d\ge1$ over $k$. Take a nonzero section $B$
+in that space. Both $B$ and $A=UB$ lie in $H^0(C,2K_C)$, whose
+six-dimensional space is the restriction of the plane conics.
+Thus $U=A/B$, allowing reducible conics and common base points.
+
+There are $(8^6-1)/7=37{,}449$ projective conics. Their norms have
+$37{,}066$ distinct monic representatives. For each pair with monic
+norm ratio $X$, exactly one scalar for the numerator makes the norm
+equal to $X$, since fourth powering permutes $k^\times$.
+With $M=k(X,U)$, the identity
+$X=N_{M/k(X)}(U)^{[F:M]}$ implies $[F:M]=1$ by the valuation at
+$X=0$. Consequently the norm polynomial
+$N_{F/k(X)}(A+TB)$, divided by its coefficient gcd in $k[X]$, is
+an irreducible equation $P(X,T)$, up to a constant scalar. Its
+$X$-degree is $[F:k(U)]$. Exact cross multiplication in $F$ removes
+duplicate presentations.
+\[
+\begin{array}{c|rrrrr}
+ [F:k(U)]&4&5&6&7&8\\\hline
+ \text{normalized conic pairs}&63&52&48&49&29\\
+ \text{distinct functions}&7&52&48&49&29
+\end{array}
+\]
+Every quartic function has nine conic presentations. The counts above
+degree five concern functions representable by conic quotients.
+
+\paragraph{The reverse norm.}
+For $d=\deg_X P$, the reverse norm $N_{F/k(U)}X$ is the ratio of
+the constant and leading coefficients of $P$ as a polynomial in $X$.
+After cancellation its degree in $U$ has the following distribution.
+\[
+\begin{array}{c|rrrr}
+ d\backslash\deg N_{F/k(U)}X&1&2&3&4\\\hline
+ 4&1&0&3&3\\
+ 5&1&2&26&23
+\end{array}
+\]
+Read a six-digit conic code in increasing powers of $X$ within each
+$Y$-degree. Its monomials are $1,X,X^2,Y,XY,Y^2$.
+The unique degree-four example with
+linear fractional reverse norm is
+\[
+ U=[062472]/[525401],\qquad
+ N_{F/k(U)}X=\frac{[3]U}{U+[5]} .
+\]
+The unique quintic example is $U=[613574]/[464451]$, with
+$N_{F/k(U)}X=[6]U$. In the scaled coordinates $x'=[2]X$ and
+$u'=[4]U$ the two norms are exact in both directions.
+\[
+                    N_{F/k(x')}u'=x',\qquad N_{F/k(u')}x'=u'.
+\]
+At a pair $(x',u')$ where both fibres are unramified and all their
+coordinate values are finite and nonzero, the other three $u'$-values
+above $x'$ have product $x'/u'$, and the other four $x'$-values above
+$u'$ have product $u'/x'$.
+
+For each of the $59$ fixed-$X$ functions, a projective transform of
+$U$ has forward norm of degree at most one in $X$ precisely when the
+transform is a scalar multiple of $U$ or $1/U$. To check this, take
+each of the $36$ unordered pairs of distinct directions on
+$\mathbb P^1(k)$. Form the ratio of the corresponding specializations
+of $P(X,T)$ in $T$, taking the leading coefficient at infinity.
+Only the pair $\{0,\infty\}$ gives degree at most one after cancellation.
+
+\paragraph{All projective changes of the original coordinate.}
+More generally, let $x'$ be any $k$-projective transformation of $X$
+and $u'$ any $k$-rational function of degree at most five. Exactly six
+pairs up to simultaneous inversion satisfy both norm identities above.
+All six have $[F:k(u')]=5$. In the table,
+$x'=[a]L_s/L_t$ and $u'=[b]A/B$, with $L_s=X+[s]$ for finite
+$s$ and $L_\infty=1$.
+\[
+\begin{array}{cc|cc|cc}
+ s&t&a&b&A&B\\\hline
+ 0&1&2&4&[552644]&[602101]\\
+ 0&5&2&4&[764362]&[757411]\\
+ 0&\infty&2&4&[613574]&[464451]\\
+ 1&5&1&1&[643544]&[026511]\\
+ 2&4&2&4&[361000]&[604711]\\
+ 6&\infty&6&2&[477056]&[154751]
+\end{array}
+\]
+In particular the transforms $[2]X$ and $[2]X/(X+1)$ both occur.
+For a binary sparse coordinate $X=r\in\mathbb F_{2^{1229}}$, their
+norms from $\mathbb F_8\mathbb F_{2^{1229}}$ to the binary field
+are $r^3$ and $(r/(r+1))^3$, respectively.
+
+For the enumeration, order the nine directions with infinity last
+and take $s<t$, since simultaneous inversion exchanges them.
+Make $N_{F/k(X)}(A/B)=L_s/L_t$ by scaling $A$. The conics to test
+are precisely those whose monic norms become equal after division
+by $L_s$ and $L_t$, respectively. This gives $5811$ pairs. Of these,
+$584$, $1671$ and $1089$ have function degree three, four and five.
+At any such pair, put $V=A/B$ and compute $N_{F/k(V)}(L_s/L_t)$
+by evaluating the primitive equation $P(X,V)$ at $s$ and $t$,
+using its $X$-leading coefficient at infinity. It must equal
+$\kappa V$ for a constant $\kappa\in k^\times$. The final scalar
+conditions are $[b]^4=[a]$ and $[b]=\kappa[a]^d$. The checker
+tries every $[a]\in k^\times$. The six rows are the only solutions.
+
+The verifier computes each norm as a determinant of multiplication
+on $1,Y,Y^2,Y^3$. It reconstructs $P$ from the determinant at
+$T=X^9$ because each coefficient of $T^j$ has $X$-degree at most
+eight, and tests it again at $T=z$.
+\path{data/degree-1229-quartic-norm-conics.json} records all $59$
+functions. The \texttt{--list} option prints each conic pair in
+\path{scripts/check_1229_quartic_norm_conics.py}.

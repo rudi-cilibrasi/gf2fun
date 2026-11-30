@@ -1,0 +1,51 @@
+{
+  "root_coordinates": [
+    {
+      "taps": [
+        2,
+        6,
+        15
+      ],
+      "root_hex": "0x31273b29e5e80abb92c103b740f9521eaa64c47413558cc0bc9a11e4f850c5de984624c8998e6216d5e11491cf060434b59773631fb517ad1a1a3dee850fcba9cb5062a3249cc1e1ff16b68e05faf5843f88189009a47878cdb21e7f023c8e29c75d5ce7b2779e5aeb308da011bfed0d905bc3f539db069193e1d761ab9d89d20ea42fece403766a557fcb7976bfa436baa98b73bd5a28e58e2",
+      "family_size": 1229
+    },
+    {
+      "taps": [
+        27,
+        50,
+        77
+      ],
+      "root_hex": "0x1e6b2ce3cb258547101611e23a460a319ba6e0f77c483dceb13dc68c5dbc361e2c0ee516c55bd753f4c6e8fbe9e4f0f4dd1e4eee7b39fd6b9de24c138e09a46f6208889a751d0e984eacc6e3c97e9e8716e56315876af4327675269a90c87ded47dbd6fa07f2396c605e1de05a26309662a3c98df779db870e6f4aeebe329d464a6a5f33658e64b950684b7db17ae876fd9234f28ce6f612ba8e",
+      "family_size": 3685
+    },
+    {
+      "taps": [
+        14,
+        24,
+        275
+      ],
+      "root_hex": "0xd4df44613dcf99687cdb6f706abb3a313fbd23f30f6c480ae1dbcb6b07fb7fb041c0c5e2e47f799ac9b41f98e21740e6eda0a41be1ebbbc002ca474e44dce99c99652bb2295b73141281886fdd0f4deaaffdb4b5151b40ce604630c674a0d604726fac42ecc1d43ad07d5441828c9def2fa5e62140cbf201cbf419d5835b74b3de05874cdb52d740b51bf2312b24b78b695ea714050ce929b00",
+      "family_size": 6141
+    },
+    {
+      "taps": [
+        27,
+        32,
+        302
+      ],
+      "root_hex": "0x1862cde1222967f72288e1aa757ffb747032df767ad9aeb046273159888b978df99936f8e2218b05059b917056e9081027f14f2e7145def4498b26f0d3368abee00719a58361be5cff03acdb662bc38c2d872a08ca86b9719282533e221054d8711003435f9b21fb55f6a3c6406e0f6cf217f5c21ba8e79738a161605ed4b3debab04157fdb22a01c260ab840d7d7c2228d6e7ca6e62c9c28d52",
+      "family_size": 1229
+    },
+    {
+      "taps": [
+        10,
+        64,
+        297
+      ],
+      "root_hex": "0x95fe961f608fe56cb5e61adc414a7700f1c86364ae94f45bb954792a0586457d812aa06f42d9d468d667ea3dfe120881ff78952ab5f7d21bbadba506e17f9cbf0ea43737917aeb025b0c548feb36ca4705027a829f43b7be1db2f99fbbe2a81b948e0a39437c9c472380dc12428e79acf7b4b9a04e0964aef4ffaf21ce87a18aa048fecdf86bffc147c8554f15e94fa77b7ead0e3e763e054ba",
+      "family_size": 1229
+    }
+  ],
+  "pole_norms_sha256": "f10cfea13bf902924493a2d8bfd835ec0091b1aaea2682ce5389da5d45cd52c4",
+  "cross_ratios_sha256": "bd46024ec8f7fd2dc99aa44b21bb99b1c4a073b8e97d942485caf383e2aa7645"
+}
