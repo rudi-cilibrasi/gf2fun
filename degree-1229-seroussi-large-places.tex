@@ -1,0 +1,113 @@
+\section{Bounded-degree relations for the three large Seroussi places}
+\label{sec:1229-seroussi-large-places}
+
+In model $(6,246)$ let $B=\mathbb F_{1024}$, $q=1024$,
+$H=\mathbb F_{2^{1229}}$, $E=BH$, and $w(P)=N_{E/H}(P(x))$.
+For the actual root $r$ with taps $(2,6,15)$ write
+\[
+          r^{10\cdot2^{643}}=w(J)\,U\,B_0.
+\]
+Here $J$ is the product of the known quartic, two linears and one
+quadratic at index $643$, $U$ is its prescribed cubic norm, and
+$B_0=w(P_{44}P_{430}P_{743})$ uses the three remaining distinct
+$B$-irreducibles of the indicated degrees.
+
+There is an explicit relation for $r^{10\cdot2^{1183}}$ whose right
+side consists of a primitive numerical multiplier, a power of $U$, and
+only $15$ further signed irreducible place norms of maximum $B$-degree
+$181$. Two other relations reduce the maximum degree to $132$ and
+$85$. In each line of the table
+\[
+                r^{10\cdot2^{643+k}}=M_k\,U^{2^k}\,R_k .
+\]
+Every $M_k$ is primitive and has a numerical cofactor logarithm.
+Counts for $R_k$ retain all occurrences with their signs before
+collecting repetitions.
+\[
+\begin{array}{r|r|r|r}
+ k & \text{power-of-two index on }r & \text{places in }R_k &
+ \text{maximum }B\text{-degree}\\\hline
+ 540&1183&15&181\\
+ 519&1162&4117&132\\
+ 529&1172&2{,}108{,}442&85
+\end{array}
+\]
+The order of $r$ remains open. For each $k$, $r$ together
+with $U^{2^k}R_k$ generates $H^\times$, since this subgroup contains $M_k$.
+
+\paragraph{The three-place product.}
+Take the Euclidean fraction $A/D$ of
+$(P_{44}P_{430}P_{743})(x)^{2^j}$ modulo the minimal polynomial
+of $x$ over $B$, stopping when the remainder has degree at most $615$.
+The complete monic factor degrees are
+\[
+\begin{array}{c|l|l}
+ j & A & D\\\hline
+540&1,7,22,108,140,156,181&1,10,15,26,28,51,82,116,136,148\\
+509&2,5,8,20,27,37,252,264&1,5,6,7,10,45,57,78,92,142,170 .
+\end{array}
+\]
+Constants disappear under $w$. At $j=540$ the two linear
+factors give $K_{540}=w(T+[609])/w(T+[783])$. At $j=509$ halve the numerator
+places of degrees $252,264$ and the denominator places of degrees
+$142,170$ using their respective lines $1,3,1,2$. Each gives $1025$
+source points and one compact point of exactly half the parent degree.
+This leaves maximum degree $132$. For the degree-$85$ relation also
+halve the denominator place of degree $92$ using line one and halve
+all $2052$ children of the degree-$252$ and degree-$264$ places.
+The largest second line indices in the two families are $14,15$.
+The resulting degrees from these two parents are $63,66$,
+while the single halvings give degrees $46,71,85$.
+
+Each halving replaces $w(P)^q$ by the source product, the inverse
+$q$th power of its compact norm, and $w(h)^{mq}$ at a parent of
+degree $2m$. The height-two equation implies $w(h)^q=w(T)^{-1}$.
+Collecting this correction gives the additional exponents $-102$ and
+$-57473$ on $w(T)$ in the one- and two-round relations respectively.
+In the second round the first-level source and compact exponents
+sum to $1025-q=1$. Put $V=w(T^2+[425]T+[473])/w(T+[53])$. The
+multipliers for $B_0$ are $K_{519}=V^q w(T)^{-102}$ and
+$K_{529}=V^{q^2} w(T)^{-57473}$. Finally $M_k=w(J)^{2^k}K_k$.
+The verifier checks their powers to the cofactor projection directly
+in $H$, their gcds with $C$, and all four remaining prime-index tests.
+
+\paragraph{The degree-$743$ place by itself.}
+At Frobenius $935$ its rational representative leaves $14$ factors of
+maximum degree $181$ after absorbing the known scalar norms. At
+Frobenius $427$ the numerator and denominator have degrees
+\[
+   (4,13,45,64,89,182,218),\qquad (1,61,99,222,230).
+\]
+Halving the last two places on each side gives $4111$ remaining
+occurrences of maximum degree $115$. Both numerical multipliers for
+$w(P_{743})$ are primitive.
+
+There is also a certificate involving only remaining products.
+For $Z=B_0$ or $w(P_{743})$ write its relations as
+$Z^{2^k}=K_kR_k$. Let $T_k=R_k^{2^{-k}\bmod |H^\times|}$.
+Every quotient of two distinct $T_k$ for the same $Z$ is primitive.
+Indeed $T_i/T_j=K_j^{2^{-j}}/K_i^{2^{-i}}$ with exponents read
+modulo $|H^\times|$. All three comparisons for $B_0$ and the one for
+$w(P_{743})$ have unit cofactor logarithm difference and pass the four
+prime-index powers. Thus any two such remaining products together
+generate $H^\times$.
+For the two expansions of the $j=509$ row the relation simplifies to
+$R_{529}/R_{519}^{1024}=w(T)^{-46975}$, a primitive element since
+$w(T)^2=W_0$ and $\gcd(46975,2^{1229}-1)=1$.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_large_places.py} reconstructs the
+fractions and verifies the signed numerical multipliers with the
+original-field norm backend. The accompanying line checker verifies
+divisibility by the specified quadratic, a linear compact quotient,
+and exact source degrees in the half field. For every prime
+$\ell\mid m$ it excludes the maximal proper subfield
+$\mathbb F_{q^{m/\ell}}$ by testing the finite slopes and endpoints.
+For finite slopes, equality of a projective
+point with its conjugate is a quadratic $u+vt+wt^2=0$ with $t\in B$.
+Testing the image of $t\mapsto vt+wt^2$ on a binary basis checks
+all slopes. Endpoints and the compact point are checked separately.
+The option \texttt{--expand-first} replays the complete first-level
+signed products in $E$. This separate check has passed for all four
+parents of degrees $142,170,252,264$.
+\end{sloppypar}
