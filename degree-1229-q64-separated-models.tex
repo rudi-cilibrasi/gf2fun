@@ -1,0 +1,90 @@
+\section{Separated Frobenius equations of sharp height 19 in the sparse root}
+\label{sec:1229-q64-separated-models}
+
+Let $r$ run through the roots of the irreducible binary degree-$1229$
+pentanomials, up to reciprocation and binary Frobenius. Exactly
+$15$ of the $319583$ classes admit an equation
+\[
+                         F(r^{64})=G(r)
+\]
+with both $F,G\in\mathbb F_2(X)$ nonconstant and of height at most
+$19$. Each has just one reduced pair up to applying the same binary
+projectivity to both sides. All fifteen have $\deg F=19$. The degrees
+of $G$ and the numbers of classes are respectively
+\[
+ \begin{array}{c|rrrrrr}
+ \deg G&13&14&15&17&18&19\\ \hline
+ \#&5&1&2&1&3&3
+ \end{array}
+\]
+for the archived orientations. The nine with $F(Y)=Y^{19}$ use no
+scalar or translation on $Y$. The other six have $F(Y)=Y^{19}$ plus
+one or two lower monomials. Reciprocal input is covered by replacing
+both rational arguments by their reciprocals.
+
+Indeed write $Y=X^{64}$ and clear the two denominators. This gives
+a nonzero grid polynomial $C(X,Y)$ of bidegree at most $(19,19)$
+with binary coefficient matrix of rank two. Conversely a rank-two
+matrix is a sum of two independent outer products, giving the two
+nonconstant rational functions. The degrees of the one-variable
+factors are below $1229$, so their denominators do not vanish at
+the sparse root or its conjugate. Rank one cannot give a relation
+there. The specialization $Y=X^{64}$ is injective on the grid
+because the exponents $i+64j$ are distinct. At height $18$ its
+degree is at most $1170$, ruling out every relation. At height $19$
+its degree is at most $1235$. Thus for each candidate pentanomial $f$
+the full search consists of the $127$ nonzero multiples $h f$ with
+$\deg h\le6$. Split their coefficients into blocks of $64$, reject
+every block containing a term beyond column $19$, then test binary
+row rank. Exactly $779$ multiples qualify. For each reduced model
+they comprise precisely the nonzero polynomial multiples of its
+cleared grid by an $X$-polynomial of degree at most $19-\deg G$.
+The verifier checks this set equality and recomposes every input
+multiple. In comparing two pairs it applies the same one of the six
+projectivities on each side.
+
+\paragraph{A direct identity for the Seroussi root.}
+For $f=X^{1229}+X^{15}+X^6+X^2+1$, the equation reads
+$(r^{64})^{19}=A(r)/r^{13}$ with $A=X^{15}+X^6+X^2+1$.
+Take $P(T)=T^6+T^5+T^2+T+1$, binary mask $\mathtt{67}$ in hexadecimal.
+Define the following binary irreducibles by their hexadecimal masks:
+\[
+\begin{split}
+ \mathcal S&=\{\mathtt{6d},\mathtt{41d0f},\mathtt{51715},\mathtt{5f9e3},
+                  \mathtt{667bb},\mathtt{7a851},\mathtt{7d3bf}\},\\
+ U&=\mathtt{1e43f49f7f},\qquad V=\mathtt{7e93440cac69b3}.
+\end{split}
+\]
+The exact identity in the original field is
+\[
+           r^{78}\left(\prod_{S\in\mathcal S} S(r)\right)^{64}
+                  = U(r)V(r).
+\]
+Indeed the seven factors form $P(X^{19})$, and $UV=X^{78}P(A/X^{13})$.
+All factors are simple. The source degrees are $6$ and six copies
+of $18$, so they split entirely over $k=\mathbb F_{2^{18}}$.
+The compact binary factors $U,V$ have degrees $36,54$; over $k$
+they each give $18$ conjugate factors, of degrees two and three,
+respectively. Since $78$ is coprime to $2^{1229}-1$, the quotient
+on the right after division by the source product to the 64th power, raised
+to $78^{-1}\bmod(2^{1229}-1)$, recovers $r$ itself. Both field
+powers are checked. Numerical logarithms for the factors would
+turn this identity into a sparse-root logarithm.
+
+For each of the nine monomial models take all $804$ binary
+irreducible factors $P$ of $T^{(2^{18}-1)/19}+1$. These are all
+binary Frobenius orbits in the nonzero nineteenth powers of $k$;
+$P(X^{19})$ always splits over $k$. For $G=A/B$ factor the compact
+polynomial $B^{\deg P}P(A/B)$. Over all $9\cdot804$ choices, none
+splits entirely over $k$, nine have maximum relative factor degree
+at most two, and $58$ have maximum relative factor degree at most
+three. Six of the latter choices occur for Seroussi, none of its
+choices attaining two. These counts concern the compact polynomial;
+the clearing factor $B^{\deg P}$ is retained in the field identity.
+
+Build \nolinkurl{scripts/check_1229_q64_separated_models.cpp} with
+C++17 and pass the executable to
+\nolinkurl{scripts/check_1229_q64_separated_models.py}. Its
+\texttt{--all-fibres} mode replays the full $7236$-entry factorization
+from the published sparse-support list and the nine monomial models
+recorded in the checker.
