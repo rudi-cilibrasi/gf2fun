@@ -1,0 +1,131 @@
+\section{Large degree drops under a prime power map}
+\label{sec:sparse-large-prime-power-drops}
+
+Let \(z\) be a root of an irreducible binary trinomial or pentanomial of
+degree \(n>1\). For an odd prime \(\ell\) put
+\(D=[\mathbb F_2(z):\mathbb F_2(z^\ell)]\).
+Suppose \(D\mid\ell-1\), \(D\ge5\), and \(5D\ge\ell-1\).
+Across \emph{all} primes and degrees there are just three possibilities,
+with the indicated dilations:
+\[
+\begin{array}{r|r|l|l}
+ \ell&D&\text{minimal polynomial of }z &\operatorname{ord}(z)\\ \hline
+ 11&5&(X^{10}+X^9+X^5+X+1)|_{X\mapsto X^{3^j}}&33\cdot3^j\\
+ 11&5&(X^{10}+X^7+X^5+X^3+1)|_{X\mapsto X^{3^j}}&33\cdot3^j\\
+ 17&8& X^8+X^5+X^4+X^3+1&17
+\end{array}
+\qquad(j\ge0).
+\]
+The two fixed-prime classifications are recorded in
+Sections~\ref{sec:safe-prime-powers} and
+\ref{sec:sparse-four-column-descent}. Here we prove that no other prime
+can occur anywhere in the stated range. The separate case \(D=\ell\)
+is precisely the ordinary dilation in which \(\ell\) divides every tap.
+In particular every prime \(\ell\ge31\) coprime to the exponent gcd
+satisfies the sharp uniform bound
+\[
+             [\mathbb F_2(z^\ell):\mathbb F_2]\ \ge\ \frac{6n}{\ell-1}.
+\]
+Indeed \(D\le4\) suffices, and otherwise \(D\mid\ell-1\) and
+\((\ell-1)/D\ge6\). Equality occurs for the primitive trinomial
+\(X^5+X^2+1\) at \(\ell=31\); the order-93 families in
+Section~\ref{sec:thirty-first-power-degree} also attain it in
+unbounded degree.
+
+\paragraph{A finite cutoff without a degree bound.}
+Write \(K=\mathbb F_2(z^\ell)\), of degree \(m\). If \(K\) contains
+\(\mu_\ell\), the extension obtained by adjoining \(z\) has degree one
+or \(\ell\). Otherwise taking the \(\ell\)-th power permutes \(K^\times\),
+so \(z=\alpha\beta\) for \(\alpha\) of order \(\ell\) and \(\beta\in K\).
+In fact \(K=\mathbb F_2(\beta)\) and \(D=\operatorname{ord}_\ell(2^m)\).
+Write \(t=\operatorname{ord}_\ell(2)\), \(b=t/D\), and
+\(E=\mathbb F_{2^b}=K\cap\mathbb F_{2^t}\).
+
+We may use the normalized support, with exponent gcd one. Indeed if
+\(f=F(X^g)\) then \([\mathbb F_2(z):\mathbb F_2(z^g)]=g\) by irreducibility,
+and \(\ell\nmid g\) since otherwise \(D=\ell\). Put \(B=\mathbb F_2(z^g)\)
+and \(K_0=\mathbb F_2(z^{g\ell})\). B\'ezout gives
+\(\mathbb F_2(z)=BK\), whence \(D\le[B:K_0]\), while
+\([K:K_0]\le g\) gives the reverse inequality.
+
+For the normalized polynomial \(f\), group \(f(\beta T)\) by exponents
+modulo \(\ell\), obtaining \(C(T)\) of weight at most five in
+\(K[T]/(T^\ell-1)\). It vanishes on \(\alpha^H\), where
+\(H=\langle2^m\rangle\bmod\ell\). Moreover \(C(1)=f(\beta)\ne0\),
+since \(\beta\in K\) and \(z\) has degree \(D>1\) over \(K\).
+For representatives \(u\) of the \(k=(\ell-1)/D\) cosets of \(H\),
+the product \(\prod_u C(T^u)\) vanishes at every nonidentity
+\(\ell\)-th root and is nonzero at one. Its representative of degree
+less than \(\ell\) is therefore a nonzero multiple of
+\(1+T+\cdots+T^{\ell-1}\) by a scalar. In particular
+\[
+                     \ell\le\mathrm{wt}(f)^k .
+\]
+This multiplier-product argument is related to the cube-root bound
+of \href{https://doi.org/10.1016/0024-3795(88)90174-7}{Pless and
+Rushanan, \emph{Triadic codes}}. The cutoff applies over the actual
+coefficient field \(K\) even when reducing the exponents merges terms.
+
+\paragraph{The exhaustive test.}
+The ranges \(1\le k\le5,\ \ell\le5^k,\ D=(\ell-1)/k\ge5,\ D\mid t\)
+give 93 prime--degree pairs. In 30 a coset of \(H\) contains five
+consecutive exponents. Scaling the five exponents into \(H\) gives a
+Vandermonde minor of full rank on any five distinct columns
+\(\alpha^e\), with the same argument for fewer columns. The grouped
+relation is nonzero because \(C(1)\ne0\), so those 30 pairs are impossible.
+
+In 42 further pairs a run of four proves independence of every four
+columns. In the final 21 pairs the following check proves the same
+over \(E\), hence over \(K\) by linear disjointness over \(E\).
+For \(1\le i\le(\ell-1)/2\), \(c\in E^\times\), the values
+\[
+             (1+c\alpha^i)^{\ell(2^b-1)}
+\]
+are nonzero, pairwise distinct, and different from one. Indeed the
+kernel of this power in \(\mathbb F_{2^t}^\times\) is
+\(\mu_\ell E^\times\). Every two-term sum is represented modulo this
+kernel by orienting its two exponents and rescaling. A three-term
+relation would yield the value one. A four-term relation would identify
+two such representatives. If the representatives were identical, matching
+their sums would force the rescaling factor to be one and the original
+pairs to have identical supports.
+
+Consequently any surviving relation has five distinct residues with a
+one-dimensional kernel, already defined over \(E\). The coefficient
+at the constant residue is one, so every \(\beta^e\) belongs to \(E\);
+the exponent gcd gives \(\beta\in E\). Thus \(K=E\), and the normalized
+root has degree \(t\) and order \(\ell o\), where \(o\mid2^b-1\) and
+\(\operatorname{ord}_o(2)=b\), with \(\operatorname{ord}_1(2)=1\).
+The verifier checks the possible orders by the unit-trace prefix test
+of Section~\ref{sec:unit-power-traces} and complete binary cyclotomic
+factorization. The three displayed base polynomials are all the survivors;
+each passes direct irreducibility and exact-order tests.
+For an irreducible dilation all prime factors of \(g\) divide the base
+order, and \(\ell\nmid g\). Thus only powers of three in the first two
+rows are possible. Conversely \(\operatorname{ord}_{3^{j+1}}(2)=2\cdot3^j\)
+and \(\operatorname{ord}_{11}(2)=10\) give degree \(10\cdot3^j\) at
+order \(33\cdot3^j\), verifying every such dilation and its degree drop.
+The replay is \nolinkurl{scripts/check_sparse_large_prime_power_drops.py}.
+
+\paragraph{A forced prime in a relative norm-one group.}
+Let \(q=2^m\) and \(d\ge7\) be prime with \(d\nmid q-1\).
+Among \(2d+1\) and \(4d+1\) at most one is prime, since one is a
+multiple of three. If one is prime, call it \(\ell\) and suppose
+\(\ell^2\nmid\Phi_d(q)\). Then every degree-\(dm\) irreducible
+binary trinomial or pentanomial has a root-order prime \(P\ge6d+1\)
+with \(\operatorname{ord}_P(q)=d\). The conclusion also holds if
+neither candidate is prime.
+
+Indeed \(\gcd(\Phi_d(q),q-1)=1\); each of its prime divisors has order
+\(d\) for the base \(q\) and is \(1\bmod 2d\). The root is outside
+\(\mathbb F_q\), so its order uses this factor. If its only contribution
+were the single prime \(\ell\), then \(z^\ell\in\mathbb F_q\).
+Thus \(d\mid D\), ruling out \(D=1,\ell\), while
+\(\ell-1\le4d\le4D\). The classification would require \(D=5\) or 8,
+neither divisible by \(d\). For example in every degree \(52u\) with
+\(\gcd(u,3\cdot53)=1\), take \(q=2^{4u}\), \(d=13\). The small candidate
+is 53; \(2^{52}\equiv1909\not\equiv1\bmod 53^2\) and \(53\nmid u\)
+ensure \(53^2\nmid\Phi_{13}(q)\). Some root-order prime \(P\ge79\)
+therefore has order 13 for the base \(2^{4u}\). Whenever the quotient
+\(\Phi_d(q)/\ell\) is prime and \(\ell\mid\Phi_d(q)\), this forces its
+full factor in the order and saves that prime-index test.
