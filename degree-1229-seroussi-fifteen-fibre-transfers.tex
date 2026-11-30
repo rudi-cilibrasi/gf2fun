@@ -1,0 +1,109 @@
+\section{Further calibrated factors in the actual degree-fifteen Seroussi branch}
+\label{sec:1229-seroussi-fifteen-fibre-transfers}
+
+Use $q=1024$, $B=\mathbb F_q$ and $w(P)=N_{E/H}(P(x))$ as in
+Section~\ref{sec:1229-seroussi-degree-fifteen-quartics}. Its signed
+residual has $1{,}837{,}676$ cubic and quartic places. The literal
+solved cubic $U=w(\mathtt{4b393fe6})$ occurs with exponent $+1$.
+None of the $241$ associated quartics, the $43$ septic-branch cubics,
+the seven quartics of Section~\ref{sec:1229-seroussi-quartic-compacts},
+or the $262{,}144$ main quartic columns occurs in that residual.
+
+\paragraph{Nine numerical substitutions.}
+The trace lines of Section~\ref{sec:1229-height-two-trace-line-descent}
+supply two further individual cubics and five two-cubic products:
+both members of each pair occur in the degree-fifteen residual, and
+the trace line supplies the logarithm of their product. The two signs in the residual agree for three pairs, and
+differ for two. For a known product $D=w(P)w(S)$ replace
+$w(P)^a w(S)^b$ by $D^b w(P)^{a-b}$. Thus the two individuals, the
+five pairs and $U$ remove eleven distinct unknown places.
+
+One more quartic, $P=\mathtt{1001b86e79f}$ with weight $+1$, is
+fixed by $X\mapsto X+1$. With $h=X^2+X+[246]$, write
+$P=h^2+ch+k$. Then $I(Y)=Y^2+[6]cY/k+[6]^2/k$ is the
+solved irreducible quadratic $\mathtt{196f1e}$, and
+$w(P)^q=W_0^{-1}w(I)$. Scanning the remaining quartics gives this
+single translation-fixed place and no distinct sibling pair. Direct
+ten-conjugate norms, powers at the four known primes, and unit
+logarithms modulo $C$ certify that all nine values are primitive,
+as is their signed aggregate. Absorb this aggregate in the degree-fifteen
+multiplier and divide the corresponding whole-root multiplier by it.
+Also absorb the independent outer occurrence $U^{2^{560}}$ as in
+Section~\ref{sec:1229-seroussi-cubic-orders}. Both updated multipliers
+are primitive.
+
+\paragraph{Sibling cubics.}
+Write $h=X^2+X+[246]$ and $R=[6]/h$. Exactly $858$ disjoint pairs
+$P(X),P(X+1)$ of remaining cubic factors have equal nonzero weights.
+These are $+1$ in $692$ pairs and $-1$ in $166$ pairs. For each pair
+the certificate constructs the minimal polynomial $I$ of $R(\alpha)$
+for a root $\alpha$ of $P$, and verifies the polynomial identity
+\[
+ h^3 I([6]/h)=I(0)P(X)P(X+1).
+\]
+Consequently $(w(P)w(P(X+1)))^q=W_0^{-3/2}w(I)$.
+Three image cubics already occur in the residual. Applying all $858$
+folds and collecting exponents leaves $1{,}048{,}393$ distinct cubics
+and $788{,}410$ distinct quartics. The updated degree-fifteen and
+whole-root multipliers again have full order.
+
+\paragraph{Indices of the signed residuals.}
+All nine numerical substitutions are optional, and they are disjoint
+from the sibling pairs. For each $-166\le t\le692$ choose folds with
+total signed weight $t$. Put $L=r^{10\cdot 2^{643}}$ for the literal
+Seroussi root. Write $K_*$ for the whole-root multiplier before the
+nine substitutions and after absorbing the outer $U^{2^{560}}$.
+Let $d_i$ denote the signed norm values of the nine substitutions.
+The exact equations have the form
+\[
+ L^{2^{570}}=K_{S,t} Z_{S,t},\qquad
+ K_{S,t}=\left(K_*\Big/\prod_{i\in S}d_i\right)^q W_0^{3t/2},
+ \quad S\subseteq\{1,\ldots,9\}.
+\]
+All $439{,}808$ cofactor logarithms $\log_{W_0}K_{S,t}$ and all
+pairwise differences are units modulo $C$. To check this, multiply
+the exponents by $2/3$. For the $512$ subset intercepts $x$, test the
+product of $x+j$ with $-166\le j\le692$; for the $9{,}841$ nonzero
+signed subset differences up to sign, test $x+j$ with
+$-858\le j\le858$. Equal subsets give nonzero integer differences
+of magnitude at most $858$. Exact modular polynomial evaluation and
+Euclidean gcds verify all the assertions, including when $C$ has
+repeated prime factors.
+
+Exactly sixteen multipliers and seventeen residuals fail a known prime test.
+The residual failures comprise eleven at $36{,}871$ and six at
+$46{,}703$. The index of $r$, times the product of the $C$-parts of
+all $439{,}808$ residual indices, divides $C$: modulo any prime
+$p\mid C$, no two residual logarithms can vanish, and a vanishing
+root logarithm makes every residual logarithm nonzero. Thus at least
+$439{,}778$ residuals are primitive; if $r$ is imprimitive the lower
+bound increases to $439{,}779$. This uses the established limit of
+thirteen distinct prime divisors of $C$.
+
+\paragraph{Additional compact equations.}
+In the original degree-fifteen support, $647$ cubic and $33$ quartic
+factors have explicit equations in the full
+quartic vector. For the cubics, the real compact
+$Ff+b(Fg+Gf)+cGg$ of
+Section~\ref{sec:1229-seroussi-septic-compact-circles} has the
+prescribed cubic factor; the other three degrees are $(1,1,1)$ in
+$171$ cases and $(1,2)$ in $476$. For each quartic, the nonreal
+circle of Section~\ref{sec:1229-seroussi-quartic-compacts} gives a
+quadratic factor over $\mathbb F_{q^2}$ whose coefficient norm is the
+target. The other factor splits over $\mathbb F_{q^2}$. Thus every
+remaining source factor has a scalar logarithm or is one of the
+$262{,}144$ existing quartic columns. The verifier factors the source
+members using the characteristic-two quadratic formula, checks each
+scalar offset by a direct power, and checks the original norm and
+four prime components of every target. The $680$ equations use
+$183{,}287$ column incidences on $131{,}681$ distinct columns. One
+recovers the literal cubic logarithm from the $241$ available values.
+The other $679$ are additional targets. After the sibling folds, $645$
+cubics and $33$ quartics from these equations still occur. Given the
+full column vector, the verifier absorbs all $678$, leaving
+$1{,}836{,}125$ places, and recomputes both numerical multipliers.
+\begin{sloppypar}
+The replays are \path{scripts/check_1229_seroussi_fifteen_fibre_transfers.py}
+and \path{scripts/check_1229_seroussi_fifteen_compact_pencils.py}.
+Both take the signed output of the preceding degree-fifteen verifier.
+\end{sloppypar}
