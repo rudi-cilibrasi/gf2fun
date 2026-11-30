@@ -102,9 +102,9 @@ The orbit calculation of Section~\ref{sec:1229-sparse-projective-logs}
 therefore gives exactly $66$ positive minimal polynomials among
 $1{,}917{,}498$ projective images. The other $1{,}917{,}432$ have none.
 
-If a nonconstant $S$-unit $h=N/D$ in lowest terms takes the value one at $r$
-and $\max(\deg N,\deg D)\le1235$, then $(N+D)/f$ has degree at
-most six, so it is an $S$-unit. Dividing $N,D$ by this cofactor
+Let $h=N/D$ be a nonconstant $S$-unit in lowest terms with $h(r)=1$.
+If both degrees are at most $1235$, then $(N+D)/f$ has degree at
+most six and is an $S$-unit. Dividing $N,D$ by this cofactor
 recovers an enumerated decomposition. Conversely each row gives such
 a relation of height $1229$. More generally the same reconstruction
 works in any height if all other factors of $N+D$ are in $S$ and $f$
@@ -143,6 +143,63 @@ seven reciprocal pairs admit a sum. They have canonical taps
 \]
 Each sum is unique. For the two original roots the sole relation
 of this kind is the direct factorization of $r^{1229}$.
+
+\paragraph{One auxiliary place through degree fourteen.}
+Let $P$ run over all $2{,}536$ binary irreducibles of degree two through
+fourteen, and take the marked places to be $X,X+1,P$ and infinity.
+For a pentanomial $f$ as above, consider a nonconstant rational function
+$h=X^a(1+X)^bP^c$ whose fibre above one contains $f$ and has no other
+unmarked place. Up to inversion and common Frobenius powers there are
+exactly eight identities, or four reciprocal pairs of pentanomials.
+Their canonical taps and the corresponding exponents are
+\[
+\begin{array}{c|r|rrr}
+  \text{interior taps}& P\ (\text{hex}) &a&b&c\\ \hline
+  (2,4,1101)   &7&1101&128&-2\\
+  (2,1133,1149)&43&1133&-2&16\\
+  (5,6,1221)   &61&1221&8&-1\\
+  (2,6,15)     &7\mathrm{fc}3&1229&-1&-1
+\end{array}
+\]
+In particular, allowing the Seroussi root any one of these $2{,}536$
+places gives only the factorization of its defining equation.
+
+After removing common powers of two the projective bound above gives
+height at most $1229+\deg P+1$. The case $c=0$ is excluded by
+Section~\ref{sec:1229-sparse-unit-relations}. If $a=b=0$, then
+$0<|c|<36871$, the smallest prime divisor of $2^{1229}-1$.
+Thus $P(r)^c=1$ would force $P(r)=1$, impossible by degree.
+For the other cases, invert $h$ so its first nonzero linear exponent is
+positive. For each $c,b$ form the numerator plus denominator in the form
+$X^a U+V$. When $abc\ne0$ no finite marked place can divide this
+polynomial. Its degree must equal $1229$, which determines $a$ unless
+$\deg V=1229$. If one linear exponent vanishes, strip all factors of its
+place from the sum before testing the pentanomial. The checker
+\path{scripts/check_1229_one_auxiliary_place.py} tests both orientations
+of the irreducible-support atlas and rechecks irreducibility on each hit.
+All eight exponent triples are in
+\path{data/degree-1229-one-auxiliary-place.json}.
+
+\paragraph{Relations using two of the single-prime residuals.}
+Over $B=\mathbb F_{1024}$ take any two distinct places $J_i,J_j$ of
+Section~\ref{sec:1229-sparse-quartic-prime-fractions}, including choices
+from different families. Let $F$ be the degree-$1229$ place of the
+coordinate $x$. Suppose $h=\lambda J_i^sJ_j^t$ is nonconstant with
+$\lambda\in B^\times$ and $h(x)=1$. The other finite places above one,
+apart from $F,J_i,J_j$, have total \emph{distinct} degree at least $7292$.
+
+Removing a common Frobenius power preserves this fibre. Taking the norm
+to $\mathbb F_{2^{1229}}$ removes $\lambda$ and gives
+$w(J_i)^s w(J_j)^t=1$. Write $w(J_k)=u_k^{10\cdot2^{j_k}}$ as in the
+cited section. The powers $1,3,5,7$ of the normalized norms give
+nonidentity, pairwise disjoint signed Frobenius orbits on the cofactor
+component. Hence at least one nonzero exponent has odd part at least
+nine. This also covers a zero exponent, since the other norm would then
+have to give the identity. Write $d$ for the degree of the place with
+this larger exponent and $d'$ for the other degree. The height of $h$ is
+at least $9d$. If $e$ is the remaining distinct degree specified above,
+the projective bound gives $9d\le d+d'+1+1229+e-2$. Since $d\ge1218$
+and $d'\le1224$, this gives $e\ge8d-d'-1228\ge7292$.
 
 \begin{sloppypar}
 Compile \path{scripts/check_1229_smooth_unit_equations.cpp} with
