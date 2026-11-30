@@ -1,0 +1,132 @@
+\section{Exact subgroup indices from the seventh-power pair}
+\label{sec:1229-linked-sparse-generation}
+
+Let $u,v$ be the two sparse roots of
+Section~\ref{sec:1229-additional-three-prime-logarithms},
+with respective taps $(166,249,332)$ and $(332,726,1089)$.
+They satisfy $u^7=v^{2^{284}}$.
+Write $[z]=\{z^{\pm2^i}:0\le i<1229\}$ and
+$U=[u][v]$. Its $6{,}029{,}474$ distinct elements all have the order of $u$.
+The following table counts all unordered pairs of distinct elements $x,y\in U$.
+In the first row the index is $[\langle u\rangle:\langle x/y\rangle]$.
+In the other rows it is $[H^\times:\langle Wx,Wy\rangle]$ for
+$H=\mathbb F_{2^{1229}}$ and the stated norm $W$.
+Here $p=36871$, $q=46703$ and $pq=1721986313$.
+Each norm row uses the labels of model $(6,246)$, counting a pair once
+for each choice of the norm.
+\[
+\begin{array}{l|r|r|r|r}
+ &1&p&q&pq\\\hline
+ x/y&18176393855641&492268576&389209552&9832\\
+ W_0&18177275320820&15400&7381&0\\
+ 524800\text{ linear norms}&9539434088941949134&7005841473&4374014191&2\\
+ 349867\text{ cubic norms}&6359628785052132097&4671240355&2916278613&2
+\end{array}
+\]
+In particular, every sparse quotient in the first row has exactly the
+cofactor order of $u$. The four cases of index $pq$ occur at zero-based
+linear rows $223181,365435$ and cubic rows $136995,292438$.
+
+\paragraph{Separating exponents at every larger prime.}
+Put $n=1229$, $G=2^n-1$ and $D=\{\pm2^i\bmod G:0\le i<n\}$.
+The exponents to base $u$ in $U$ are the union of the $D$-orbits of
+$1\pm7\cdot2^j$ for $0\le j<n$. Their gcds with $G$ all equal one.
+For the $2453$ distinct orbits choose representatives $a$ and put
+$M=G/(pq)$, $b_a=a^{2n}\bmod M$. With $F(T)=\prod_a(T-b_a)$,
+the verifier evaluates
+\[
+                \gcd\!\left(M,\prod_a F'(b_a)\right)=1.
+\]
+This tests the squared product of all pairwise differences of the $b_a$
+up to sign. For any prime $h\mid M$, the signed powers of two form all
+$2n$ roots of $X^{2n}-1$ modulo $h$. Indeed $2$ has prime order $n$
+and $-1$ lies outside its subgroup. Thus two different signed exponent
+orbits have disjoint reductions modulo $h$, and all $2n$ exponents
+within each orbit remain distinct. Every difference between distinct
+exponents $A,B$ is a unit modulo $M$. The large known prime projections
+of $u$ are nonidentity, so distinct exponents give distinct elements of
+$U$ in the original field as well. The order of $u^{A-B}$ can lose
+only $p$ or $q$, each to multiplicity one. At the two small primes $u$
+has nonidentity projections.
+
+For each norm $W$ in the table, the published cofactor powers and
+prime tests give full order at every prime power dividing $M$.
+For $x=u^A$, $y=u^B$ the identity
+\[
+                    (Wx)^B/(Wy)^A=W^{B-A}
+\]
+puts every one of these primary components in $\langle Wx,Wy\rangle$.
+At either small prime the subgroup loses the component exactly when both
+translated factors do. The table uses their known digits to base $W_0$.
+
+\paragraph{The small-prime counts.}
+At $p$ or $q$ group the representatives $a$ by their signed Frobenius
+coset. Each representative in a coset contributes once to each residue
+in that coset. For simultaneous failures use cosets of the diagonal
+signed Frobenius modulo $pq$. Among these, $2445$ cosets contain one
+representative and four contain two. This gives $4(2n)=9832$ sparse
+quotients losing both primes. For a norm $W$, the required exponent
+residue at $h=p,q$ is $-\log_g(W)/\log_g(u)\bmod h$.
+If $m_p,m_q,m_{pq}$ count the corresponding exponents in the individual
+and joint cosets, the two small-prime failure counts among unordered
+pairs are $\binom{m_p}{2}$ and $\binom{m_q}{2}$ with intersection
+$\binom{m_{pq}}{2}$. A zero required residue has no exponent in $U$.
+
+At $W=W_0$ these three multiplicities are $176,122,0$. The largest
+subset of $W_0U$ for which every pair generates $H^\times$ therefore
+has $6{,}029{,}178$ members. Keep at most one member from each of the
+two disjoint failure sets to attain the bound. The known third-prime
+digits and direct fourth-prime powers show that no member of $W_0U$ fails
+at either of those primes. For each $h\mid C$, at most one member can
+fail because the exponents are distinct modulo $h$ and $W_0$ is primitive.
+If $u$ has zero digit at $h$, all pass. There are at most thirteen
+such primes by Section~\ref{sec:1229-prime-pair-front}. Consequently
+at least $6{,}029{,}163$ individual elements of $W_0U$ are primitive.
+
+\paragraph{A sharp family with explicit recovery.}
+Put $E=\{0\}\cup\bigcup_{a\in A}aD$, where the fifteen members of
+$A$ have the form $1+s7\cdot2^j$. Use
+\[
+\begin{aligned}
+ s=+1 &: \quad j=1,2,4,5,6,7,\\
+ s=-1 &: \quad j=3,5,10,12,13,15,17,18,20 .
+\end{aligned}
+\]
+Their $2n$th powers are pairwise distinct at both $p$ and $q$, so the
+larger-prime separation above gives $\gcd(A_1-A_2,G)=1$ for every
+two distinct $A_1,A_2\in E$. In particular the $36{,}871$ elements
+$u^A$, $A\in E$, have all pairwise quotients generating
+$\langle u\rangle$. This size is sharp even among arbitrary elements of
+$\langle u\rangle$, since their exponent residues must be distinct at $p$.
+
+For every $W\in H^\times$ and any two distinct $A_1,A_2\in E$,
+the inputs $z_i=Wu^{A_i}$ recover both generators explicitly:
+\[
+     u=(z_1/z_2)^{(A_1-A_2)^{-1}\bmod G},\qquad W=z_1/u^{A_1}.
+\]
+In particular when $W$ is another sparse root this certifies generation
+of $\langle W,u\rangle$ by either such pair of words in sparse roots.
+For each of the $874{,}667$ height-two norms, $W$ has full order on
+$M$ and $u$ supplies the two small components. Every one of the
+$679{,}716{,}885$ pairs therefore generates $H^\times$ for every one
+of those norms.
+
+\path{scripts/check_1229_linked_sparse_generation.py} verifies the two
+sparse roots and their seventh-power identity in the original field,
+the coprimality test over the composite ring, the individual known-prime
+tests for the anchor, and the small-prime subgroup counts. These
+identities determine order ratios inside $\langle u\rangle$ while
+the index of $\langle u\rangle$ in $H^\times$ remains open.
+
+A direct search also tested whether $W_0^K$ belongs to
+$S^KS^K$, where $S$ comprises the roots of all degree-$1229$
+irreducible binary pentanomials. For every one of the $639{,}166$
+oriented representatives $r$ and every $0\le j<1229$ it tested
+$r^K (W_0^K)^{2^j}$ against all the projected sparse conjugates.
+Closure of $S$ under inversion and Frobenius covers both factors
+with independent signs and shifts. None of the $785{,}535{,}014$
+probes matched. The optional
+\texttt{--anchor-product BACKEND SPARSE POSITIVE} takes the compiled
+\path{scripts/check_1229_quaternary_two_factor_search.cpp} and the
+published projected sparse and positive linear-norm banks. It checks both
+file digests and a planted identity before repeating the comparison.
