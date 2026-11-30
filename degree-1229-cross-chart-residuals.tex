@@ -1,0 +1,89 @@
+\section{One-place anchor reductions and pairwise products across the two Seroussi charts}
+\label{sec:1229-cross-chart-residuals}
+Let $G=2^{1229}-1=KC$, let $g$ be the primitive binary generator, and
+let $W_0$ be the primitive height-two anchor in $H=\mathbb F_{2^{1229}}$.
+There are binary irreducibles $P,Q$ of degrees $1220,1200$ such that
+\[
+ P(g)=W_0^{721\cdot2^{66}},\qquad
+ W_0^{2^{30}}=g^e Q(g),\qquad \gcd(721e,G)=1 .
+\]
+With binary polynomial masks as in Section~\ref{sec:1229-complete-factor-base-logs},
+the exponent $e$ is the logarithm to base $g$ of the quotient with
+signed factors $(2,-8),(3,-1),(7,1),(61,-2),(1836119,-1)$.
+The first prime was found by testing Frobenius conjugates of odd powers
+of $W_0$. The second came from a polynomial Euclidean lattice for a
+conjugate of $W_0$ with numerator and denominator degrees bounded by
+$1204$ and $39$. Both equalities hold in the original binary field.
+Thus $P(g)$ is a primitive place norm of relative degree $61$ over
+$\mathbb F_{2^{20}}$. The logarithm of either $P(g)$ or the single
+relative-degree-$60$ norm $Q(g)$ to base $g$ determines the change
+of base $\lambda=\log_g W_0$ at the same modulus. Eliminating $W_0$
+gives the explicit primitive quotient
+$P(g)/Q(g)^{721\cdot2^{36}}=g^{721\cdot2^{36}e}$.
+
+Let $r$ be the fixed Seroussi root. Normalize the $119$ one-place
+equations of Section~\ref{sec:1229-native-sparse-targets} and the seven
+remaining-product equations of Section~\ref{sec:1229-seroussi-cubic-orders}
+so that each has left side $r$. Write them as
+\[
+ r=g^{b_i}A_i=D_j B_j,\qquad
+ d_j=\log_{W_0}D_j\pmod C .
+\]
+All $b_i$ and $d_j$ are units modulo $C$. For each signed Frobenius
+exponent $v=\pm2^h$, $0\le h<1229$, put
+\[
+ Z_{ijv}=A_i^v/B_j,\qquad M_{ijv}=g^{vb_i}/D_j,\qquad
+ r^{v-1}=M_{ijv}Z_{ijv}.
+\]
+There are $2{,}047{,}514$ distinct $Z_{ijv}$ and as many distinct
+$M_{ijv}$. At least $2{,}047{,}394$ of the multipliers $M_{ijv}$
+are primitive. In particular at least $820$ of the $833$ unshifted
+actual quotients $A_i/B_j$ are primitive, since $Z_{ij1}=1/M_{ij1}$.
+At least $2{,}047{,}501$ of the $Z_{ijv}$ individually generate
+$H^\times$ together with the pentanomial root $r$.
+
+Indeed, put $s_{ij}=b_i/d_j\bmod C$. The product of all differences
+between the $833$ residues $s_{ij}^{2458}$ is coprime to $C$.
+For each prime $p\mid C$, the signed powers of two form a group of
+order $2458$ modulo $p$, since $1229$ is an odd prime and $2$ has
+order $1229$. The $833$ signed slope orbits are therefore disjoint.
+A multiplier loses its full $p$-part precisely when
+$\lambda\equiv v s_{ij}\pmod p$. At most one triple can fail for this
+prime. The four known prime tests exclude $68,39,0,0$ triples
+respectively, disjointly, and none has $v=1$. The cofactor has at
+most thirteen distinct prime factors. Distinctness within each
+collection is verified by projecting to the $183$-bit known prime:
+all $2{,}047{,}514$ low $64$-bit coordinate words are different.
+
+For the generating-pair conclusion put
+$I_{ijv}=[H^\times:\langle r,Z_{ijv}\rangle]$. Each $I_{ijv}$
+divides both $[H^\times:\langle r\rangle]$ and the index of $M_{ijv}$.
+The root passes the four known prime tests, so the $I_{ijv}$ are
+pairwise coprime and their product divides the index of $r$. This
+leaves at most thirteen nontrivial indices among all the pairs.
+
+\paragraph{Bounded rational reconstruction of the change of base.}
+For every $0\le j<1229$, a complete field search excludes
+$W_0^a=(g^{2^j})^b$ with $0<\max(|a|,|b|)\le 2^{62}$.
+At $j=0$ the bound is $2^{72}$. Write $M$ for the product of the
+three smallest known primes and use the certified residue of
+$\lambda\bmod M$ from Section~\ref{sec:1229-height-two-gauss-bridge}.
+A candidate lies in the lattice
+$\lambda a-2^j b\equiv0\pmod M$. For a Gauss-reduced basis
+$(a_1,b_1),(a_2,b_2)$ its determinant has absolute value $M$.
+Writing a candidate as $i(a_1,b_1)+k(a_2,b_2)$ and the box bound as
+$T$ gives $|i|\le T(|a_2|+|b_2|)/M$ and
+$|k|\le T(|a_1|+|b_1|)/M$. Simultaneous negation allows $i\ge0$.
+For $y=g^{2^j}$ compare the two progressions
+$(W_0^{a_1}/y^{b_1})^i$ and $(W_0^{a_2}/y^{b_2})^{-k}$.
+Their $10{,}239{,}095$ terms exhaust the boxes. Low-word matches are
+checked by field equality and by the original exponent bounds. A
+planted unit base change recovers the pair $(307,401)$ up to sign.
+
+\begin{sloppypar}
+\path{scripts/check_1229_cross_chart_residuals.py} and its adjacent
+NTL source check the two anchor primes in
+\path{data/degree-1229-cross-chart-anchor.json}, the discriminant,
+the primary powers and both distinctness tests. Its
+\texttt{--rational} option also repeats the bounded searches.
+\end{sloppypar}
