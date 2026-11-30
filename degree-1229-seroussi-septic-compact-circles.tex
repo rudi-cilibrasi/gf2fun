@@ -1,0 +1,85 @@
+\section{Forty-three septic-branch cubics in the Seroussi quartic system}
+\label{sec:1229-seroussi-septic-compact-circles}
+
+The $54{,}795$ quartic places in Section~\ref{sec:1229-seroussi-septic}
+are disjoint from the $262{,}144$ quartic columns of the system in
+Section~\ref{sec:1229-seroussi-cubic-fibre-system}. The system
+nevertheless recovers the cofactor logarithms of $43$ distinct cubic
+places from the same septic relation once its full solution is available.
+
+Use $q=1024$, $B=\mathbb F_q$, $h=T^2+T+[246]$, $R=[6]/h$ and the
+primary pair $f=[932]+T+[689]T^2$, $g=1+[609]T+[205]T^2$. Put
+$F=h^2 f(R)$ and $G_1=h^2g(R)$. For $b,c\in B$ with $c\ne b^2$ let
+\[
+ J=Ff+b(Fg+G_1f)+cG_1g,\qquad
+ L=f^{q+1}+b(fg^q+f^qg)+cg^{q+1}.
+\]
+At $x=R(x^q)$ we have $J(x)^q=h(x)^{2q}L(x)$.
+For each of the $72{,}711$ residual cubic places $P$, reduce the three
+coefficients of $1,b,c$ in $J$ modulo $P$. Their three coordinates over
+$B$ give an affine linear system for $b,c$. One coefficient matrix has
+rank one and yields no circle. There are $68$ admissible solutions
+and their circles are distinct. In $12$ cases $J/P$ has three linear
+factors, in $31$ it has a linear and a quadratic, and in $25$ it is
+an uncalibrated irreducible cubic. The first $43$ cases give individual
+logarithm equations. These exhaust the hits from nondegenerate circles
+in this pencil. Indeed an irreducible $B$-cubic remains irreducible over
+$\mathbb F_{q^2}$, so if it divides the coefficient norm of a nonreal
+compact, it divides both $J$ and $\bar J$. Their sum is
+$(b+\bar b)(Fg+G_1f)$, whose nonconstant factor has exactly two linear
+and two quadratic irreducible factors.
+
+The real slope is $\sqrt c$. Each pair $t,\bar t$ of nonreal slopes has
+trace $s\in B^\times$ and norm $n=bs+c$, with
+$\operatorname{Tr}_{B/\mathbb F_2}(n/s^2)=1$. Thus $L$ has one
+source $f+\sqrt c\,g$ and $512$ paired sources $f^2+sfg+ng^2$.
+Writing the small factors with multiplicities and taking $w=N_{BH/H}$
+gives
+\[
+ w(P)^q=K_P\prod_{i\in I_P}V_i,\qquad
+ K_P=w(T)^{-2}\,
+        \frac{\prod_{d\mid L,\ \deg d\le 2}w(d)^{v_d(L)}}
+             {w(J/P)^q}.
+\]
+Here $d$ ranges over monic irreducibles, $V_i$ is the norm of quartic
+column $i$, and $w(T)^{-2}$ comes from $x h(x^q)=[6]$.
+Every quartic in the source occurs once. The $43$ column sets have
+sizes from $242$ to $272$, with $10{,}941$ incidences on $10{,}702$
+distinct columns. The cubic with mask $\mathtt{79724b82}$ has weight
+$q$ in the signed septic product, and the other $42$ have weight one.
+
+Write $e_P=\log_{W_0}K_P\bmod C$ and $X_i=\log_{W_0}V_i\bmod C$
+for logarithms on the order-$C$ component. For each $P$, the scalar
+norm table gives $e_P$ and the equation above gives
+\[
+       \log_{W_0} w(P)\equiv q^{-1}
+          \left(e_P+\sum_{i\in I_P}X_i\right)\pmod C.
+\]
+All $43$ multipliers $K_P$ have full order $2^{1229}-1$.
+For example $P=\mathtt{40450072}$ occurs at $(b,c)=([33],[246])$
+in the binary mask representation. Its $249$ column logarithms
+sum to $565$ modulo $36{,}871$, and its offset is $21{,}723$ there.
+The resulting cubic logarithm $32{,}860$ agrees with direct powering.
+
+Let $K_7$ be the original primitive multiplier from
+Section~\ref{sec:1229-seroussi-septic}, and let $n_P$ be the signed
+septic weight of each of the $43$ cubics. Both $\prod_P K_P^{n_P}$
+and $K_7^q\prod_P K_P^{n_P}$ are primitive by direct cofactor and
+prime-index tests. Substitution into $w(P_7)^{q^3}$ therefore isolates
+one weighted sum on $10{,}702$ solver columns. The other factors
+are the $72{,}668$ remaining cubics and the $54{,}795$ original
+quartics, all raised to their original signed exponents times $q$.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_septic_compact_circles.py}
+replays the complete cubic census from the signed septic terms and
+\path{data/degree-1229-seroussi-septic-compact-circles.json.gz}.
+For each row it expands the source, checks the signed equation in $BH$,
+and multiplies the quartic columns independently in the common binary
+field. It recomputes the offset from the published scalar logarithms
+and tests the original norm, its cofactor power, and the four
+other prime indices. Given the recovered full quartic archive,
+\texttt{--cofactor-logs} computes and verifies the $43$ individual
+cofactor powers. The \texttt{--output} option exports their logarithms
+and exact indices. Their cofactor values await that archive.
+\end{sloppypar}
