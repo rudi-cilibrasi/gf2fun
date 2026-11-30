@@ -1,0 +1,88 @@
+\section{One-place equations for the individual sparse roots in the native quintic chart}
+\label{sec:1229-native-sparse-targets}
+Let $g$ be the certified binary generator, $t=1/(g+1)$ and
+$G=2^{1229}-1$. The coordinate $t$ itself is primitive by Section~\ref{sec:1229-native-norm-transfer}.
+For each of the fixed Seroussi and Product roots $r$ there are equations
+\[
+ r^{2^{j_i}}=g^{e_i}P_i(t),\qquad 0\leq j_i<1229,
+ \qquad \gcd(e_i,G)=1,
+\]
+with $P_i$ a single binary irreducible. For each root the
+Frobenius-normalized exponents $b_i=2^{-j_i}e_i\bmod G$ have pairwise
+unit differences modulo $G$. The table gives the number of $P_i$ by
+relative degree over $\mathbb F_{2^{20}}$ and a lower bound for the number
+whose values at $t$ are primitive.
+\[
+\begin{array}{c|rrr|r|r}
+r&58&59&60&\text{total}&\text{primitive at least}\\ \hline
+\text{Seroussi}&1&18&100&119&106\\
+\text{Product}&0&24&70&94&81
+\end{array}
+\]
+An irreducible of binary degree $20d$ has twenty conjugate factors
+of degree $d$ over the constant extension. The coefficient norm of
+any one of these factors is $P_i$. The search enumerated binary pairs
+$A,D$ satisfying $A(t)=r^{2^j}D(t)$ by shifted polynomial Euclidean
+remainders. After removing $P_i$ from $A$, the signed factors of
+$A/(P_i D)$ have individually certified logarithms. These factors lie
+in the complete scalar table or are $T^3+T+1$, whose full exponent
+is checked by powering. Evaluation of the common Gauss-period
+expressions identifies both native roots with the archived original
+roots under $t\mapsto 1/(g+1)$, with Frobenius shift zero in both cases.
+For example, Seroussi at $j=179$ gives relative degree $58$, and
+Product at $j=4$ gives relative degree $59$.
+
+Each pair $r,P_i(t)$ generates the full group since it contains $g^{e_i}$.
+For any distinct $i,k$ the explicit quotient
+\[
+ \frac{P_i(t)^{2^{j_k}}}{P_k(t)^{2^{j_i}}}
+   =g^{\,2^{j_i}e_k-2^{j_k}e_i}
+\]
+is itself primitive because the exponent is a power of two times a unit.
+This gives explicit primitive quotients for all $11392$ unordered
+within-family pairs.
+If a prime $p\mid G$ divides the index of $P_i(t)$ then
+$\log_g r\equiv b_i\pmod p$, which can hold for at most one $i$ in each
+family. Direct tests exclude the four known prime factors of $G$ for
+every $P_i(t)$ and for $r$. In particular the exact indices of the
+root and its places are pairwise coprime, and
+\[
+ [H^\times:\langle r\rangle]\prod_i[H^\times:\langle P_i(t)\rangle]\mid C,
+ \qquad H=\mathbb F_{2^{1229}}.
+\]
+The cofactor has at most thirteen distinct prime
+factors by Section~\ref{sec:1229-small-factor-floor}. This gives
+the last column. Restricting to relative degrees at most $59$ gives at
+least $6$ primitive values for Seroussi and $11$ for Product.
+If thirteen places in a family are nonprimitive then its sparse root
+is primitive. The absolute logarithm of $r$ follows from the
+logarithm of any one $P_i(t)$ by the displayed equation.
+
+Each root also has two balanced binary representations,
+\[
+ r=\frac{A_0(t)}{D_0(t)}
+   =t\frac{A_1(t)}{D_1(t)},
+ \qquad \deg A_h=\deg D_h=640,
+\]
+where all eight numerator and denominator polynomials are irreducible.
+Each gives one place of relative degree $32$ on either side.
+Using $q=1024$ and the native equation
+$t=(Y^3+Y^2)/(Y^5+Y^4+Y^2+Y+1)$ at $Y=t^q$, the four
+pairs of split projective line indices are
+$(84,159),(23,20)$ for Seroussi and $(46,47),(45,9)$ for Product.
+In each pencil there are $1025$ source factors with weight $1$ and
+four compact factors with weight $-q$. The common denominator
+correction cancels between two parents of equal degree.
+Thus each of $r^q$ and $(r/t)^q$ is a signed product of $2058$
+places of relative degree $16$. All $8232$ masks across the four
+products are distinct. For either root the quotient of its two
+products is the primitive $t^q$.
+
+\begin{sloppypar}
+\path{scripts/check_1229_native_sparse_targets.py} reconstructs the
+complete exponents and all pairwise gcds from
+\path{data/degree-1229-native-sparse-targets.json.gz}.
+Its adjacent NTL backend tests each single-place equality both at $t$
+and in the published generator field, verifies all four prime tests,
+rebuilds every balanced pencil, and multiplies its signed factors.
+\end{sloppypar}
