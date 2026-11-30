@@ -301,7 +301,7 @@ def main():
         return
     rec = json.loads(RECEIPT.read_text())
     require(quadratic_examples()==rec['quadratic_projective_orbits'],'quadratic projective orbit classification')
-    for k in range(2,10):
+    for k in range(2,11):
         group = {hex(m):audit(m) for m in range((1<<k)+1,1<<(k+1),2) if mask_polynomial(m).is_irreducible()}
         require(group==rec['finite_exceptions'][str(k)],'incorrect exception table for degree '+str(k))
         values = [r for rows in group.values() for r in rows if int(r[2],16).bit_length()-1>k]
