@@ -1,0 +1,67 @@
+\section{The primitive literal cubic and seven remaining Seroussi products}
+\label{sec:1229-seroussi-cubic-orders}
+In model $(6,246)$ let $U=w(C_3)$, where $w(P)=N_{E/H}(P(x))$
+and $C_3$ is the literal Seroussi cubic with packed mask
+$\mathtt{4b393fe6}$. Write $G=2^{1229}-1=KC$ as above and use the
+primitive base $W_0$. The recovered exponent $c=\log_{W_0}U\bmod C$
+and all $241$ prescribed quartic exponents are units modulo $C$.
+The original-field powers at all four primes dividing $K$ are
+nonidentity for these $242$ distinct norm values. Thus every one
+has order $G$. For example, the two small logarithms of $U$ are
+$19876\bmod36871$ and $43493\bmod46703$.
+
+Let $r$ be the fixed root with taps $(2,6,15)$, $m=10\cdot2^{643}$,
+and $J$ the known product of the quartic, two linears and one quadratic
+in the literal factorization. The root now satisfies
+\[
+ r^m=(JU)\, w(P_{44}P_{430}P_{743}),\qquad
+ \operatorname{ord}(JU)=G.
+\]
+The complete right side has just three places of undetermined logarithm,
+of the indicated $B$-degrees. The multiplier has numerical exponent
+$\log_{W_0}J+c\bmod C$ and small logarithms $25819\bmod36871$
+and $40116\bmod46703$. In particular $r$ and the remaining
+three-place product generate $H^\times$.
+
+Write $r^{m\nu_i}=D_i R_i$, with $D_i$ the old numerical multiplier
+times $U^{\nu_i}$. For the first six equations take $\nu_i=2^k$.
+For $k=0$ the multiplier is $JU$.
+For $k=540,519,529$ use $D_i=M_kU^{2^k}$ in
+Section~\ref{sec:1229-seroussi-large-places}. The residuals there
+have respectively $15$, $4117$ and $2{,}108{,}442$ occurrences and
+maximum $B$-degrees $181$, $132$ and $85$. Two further equations
+both have $k=560$. They use the septic and degree-ten refinement
+and the further degree-fifteen refinement, respectively.
+The seventh uses $\nu_i=7\cdot2^{1439}$ and the degree-$59$ equation
+of Section~\ref{sec:1229-seroussi-power-fractions}. Its multiplier
+is $(M')^{7\cdot2^{879}}K_T U^{7\cdot2^{1439}}$, leaving only
+$(R_7/R_{10})^{7\cdot2^{879}}V$ in the notation of that section.
+All seven $D_i$ are primitive. The original-field test uses the
+sum of the old exponent and $\nu_i c$ modulo $C$, followed by the four
+prime-index powers. Thus $r$ and each $R_i$ separately generate
+the full group.
+
+All $\nu_i$ are units modulo $G$. Normalize each residual to
+$T_i=R_i^{\nu_i^{-1}\bmod G}$ and put $D'_i=D_i^{\nu_i^{-1}\bmod G}$.
+Every quotient $T_i/T_j=D'_j/D'_i$ for $i\ne j$ is primitive because
+the seven normalized numerical exponents have pairwise unit differences
+modulo $C$, and every quotient passes the four other prime tests.
+Also $r^m/T_i=D'_i$ is primitive. Hence the eight indices of $r$
+and the seven $T_i$ are pairwise coprime. All eight pass the four tests
+at $K$, so their exact indices satisfy
+\[
+ [H^\times:\langle r\rangle]\prod_{i=1}^7
+ [H^\times:\langle T_i\rangle]\mid C.
+\]
+The exponent $m$ is a unit modulo $G$. The individual order of $r$
+still depends on its cofactor component.
+
+\begin{sloppypar}
+\path{scripts/check_1229_seroussi_cubic_orders.py} reads the two
+cofactor receipts of Section~\ref{sec:1229-seroussi-cubic-fibre-system}.
+With the NTL backend \path{scripts/check_1229_height_two_norm_bank.cpp}
+it recomputes all $242$ ten-conjugate norms, their cofactor powers and
+their four primary powers. It checks the seven revised coordinates and
+exponents in \path{data/degree-1229-seroussi-cubic-orders.json},
+all twenty-one normalized quotients and the remaining-product primary powers.
+\end{sloppypar}
