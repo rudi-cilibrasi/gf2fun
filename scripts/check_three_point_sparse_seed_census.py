@@ -6,14 +6,16 @@ selects one degree. --unfolded disables the modular sieve and uses a wider magni
 GF(2); all relative-degree >1 orders are computed by full prime-index tests.
 """
 import argparse
+from functools import cache
 from hashlib import sha256
 from itertools import combinations
 import json
+from math import isqrt
 from pathlib import Path
 import subprocess
 
 from check_three_point_sparse_pullbacks import (
-    RECEIPT as EARLIER, mask_of, mask_polynomial, order_index, pullback, require,
+    RECEIPT as EARLIER, mask_of, mask_polynomial, order_index, prime_divisors, pullback, require,
 )
 
 RECEIPT = EARLIER.with_name('three-point-sparse-bounded-seed-census.json')
@@ -24,6 +26,61 @@ def irreducible_counts(k):
     for d in range(1,k+1):
         counts[d] = ((1<<d)-sum(j*counts[j] for j in range(1,d) if d%j==0))//d
     return counts
+
+
+def field_power(exponent,modulus):
+    degree = modulus.bit_length()-1
+    def multiply(left,right):
+        product = 0
+        while right:
+            if right&1:
+                product ^= left
+            right >>= 1
+            left <<= 1
+            if left>>degree:
+                left ^= modulus
+        return product
+    result,base = 1,2
+    while exponent:
+        if exponent&1:
+            result = multiply(result,base)
+        base = multiply(base,base)
+        exponent >>= 1
+    return result
+
+
+def binary_gcd(left,right):
+    while right:
+        while left.bit_length()>=right.bit_length():
+            left ^= right<<(left.bit_length()-right.bit_length())
+        left,right = right,left
+    return left
+
+
+@cache
+def certified_primes(integer):
+    primes = prime_divisors(integer)
+    residual = integer
+    for p in primes:
+        require(p>=2 and all(p%d for d in range(2,isqrt(p)+1)),'integer prime trial division')
+        while residual%p==0:
+            residual //= p
+    require(residual==1,'incomplete prime factors')
+    return primes
+
+
+def check_index(mask,index):
+    n = mask.bit_length()-1
+    irreducible = (field_power(1<<n,mask)==2 and
+                   all(binary_gcd(mask,field_power(1<<(n//p),mask)^2)==1
+                       for p in certified_primes(n)))
+    require(irreducible==bool(index),'binary Rabin irreducibility check')
+    if index:
+        group = (1<<n)-1
+        order = group//index
+        require(group%index==0 and field_power(order,mask)==1 and
+                all(field_power(order//p,mask)!=1 for p in certified_primes(group) if order%p==0),
+                'binary exact-order test')
 
 
 def audit(k,raw):
@@ -49,7 +106,9 @@ def audit(k,raw):
         accepted.append([hex(outer),a,b,hex(mask)])
         if poly.degree()>k:
             # order_index factors 2^degree-1 and proves every prime it uses.
-            cases.append([hex(outer),a,b,hex(mask),order_index(poly)])
+            index = order_index(poly)
+            check_index(mask,index)
+            cases.append([hex(outer),a,b,hex(mask),index])
     # Relative degree one forces (a,b)=(-1,1). The involution X/(1+X)
     # preserves irreducibility, so enumerate sparse outputs here independently.
     degree_one = set()
