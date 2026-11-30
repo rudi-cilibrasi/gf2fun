@@ -1,0 +1,83 @@
+\section{Degree-nine descents for both private Seroussi compacts}
+\label{sec:1229-seroussi-private-compacts}
+Let $D_0,D_1$ be the distinct degree-$22$ compacts in the two pencils
+for the literal Seroussi place $P_{44}$ of
+Section~\ref{sec:1229-seroussi-collective-pencils}. Put $q=1024$,
+$B=\mathbb F_q$, $L=\mathbb F_{q^2}$, $h=T^2+T+[246]$,
+$R=[6]/h$, and $w(f)=N_{E/H}(f(x))$ in model $(6,246)$.
+There are explicit equations
+\[
+                      w(D_i)^{q^3}=M_i Z_i\qquad(i=0,1),
+\]
+where both $M_i$ are primitive and $Z_i$ are signed products of
+norms of $B$-places of degree at most nine. These give independent
+equations for the two private columns of $P_{44}$. Evaluating the
+remaining products is still required for numerical logarithms of the
+compacts. The degree-$11$ place reduced in
+Section~\ref{sec:1229-seroussi-eleven-quartics} came from a different,
+positive source in the original pencil.
+
+\paragraph{A pencil over the quadratic constants.}
+Each $D_i$ splits into two conjugate degree-$11$ places over $L$.
+Write $\bar f$ for the coefficientwise $q$th power. For each target
+we give coprime $a,b\in L[T]$ of maximum degree ten such that
+\[
+            J=h^{10}\bigl(a(R)\bar b+b(R)\bar a\bigr)
+\]
+contains precisely one of those two places, with multiplicity one.
+The other factors of $J$ have $L$-degrees $1,1,4,5,8$ for $D_0$ and
+$1,2,3,5,8$ for $D_1$. For a specified denominator $b$,
+divisibility by the chosen degree-$11$ place imposes $22$ linear equations
+over $B$ on the $22$ coordinates of $a$.
+The multiples $a\in B b$ always solve these equations. We searched affine planes of
+denominators, evaluating a $21$-row minor on each line by degree-$21$
+interpolation and testing the full linear system on its zeros.
+The resulting pencils need only polynomial division for verification.
+
+At $x=R(x^q)$ the numerator satisfies
+\[
+ J(x)^q=h(x)^{10q}\bigl(\bar a(x)\bar b(x)^q+
+                          \bar b(x)\bar a(x)^q\bigr).
+\]
+The alternating factor is the product of the $q+1$ projective
+pencil members. Norming coefficients from $L$ to $B$ sends a monic
+factor $f$ to $f\bar f$. All first-level places in the two actual
+equations have even degree. After making factors monic, their products
+for $D_i(x)^q$ have scalar multipliers $[566]$ and $[114]$ in $E$.
+The table counts distinct places with nonzero signed weight, including
+the correction $h^{20q}$.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ \deg_B &2&4&6&8&10&12&14&16&18&20\\\hline
+ D_0&1019&533&343&281&207&181&152&119&105&95\\
+ D_1&1055&504&317&260&204&176&153&131&119&95
+\end{array}
+\]
+
+\paragraph{Halving and numerical multipliers.}
+Halve all $859$ and $878$ first-level places of degree at least ten,
+respectively. For each of the $95$ degree-$20$ places on each side,
+all $1{,}025$ finite sources and the compact have degree ten.
+An additional pencil for every one of these $97{,}470$ occurrences
+on each side gives only factors of degree at most five. The other
+first-level halvings already give factors of degree at most nine.
+
+Let $e_f$ be the signed first-level weight of $f$ and
+$A_i=\prod_{\deg f=2}w(f)^{e_f}$. Set
+$a_i=\sum_{\deg f\ge10}(\deg f/2)e_f$ and
+$b_i=\sum_{\deg f=20}e_f$. A halving at degree $2m$ contributes
+$h^{qm}$, and its finite source and compact weights total
+$1025-q=1$ in the degree-$20$ rows. Thus
+\[
+ M_i=A_i^{q^2}\,w(h)^{q^2a_i+5qb_i},\qquad
+ (a_0,b_0)=(-7293,95),\quad (a_1,b_1)=(-7109,95).
+\]
+The quadratic catalogue gives $\log_{W_0}A_i\bmod C$, and
+$w(h)^q=w(x)^{-1}$ with $w(x)^2=W_0$. Each resulting exponent for
+$M_i$ is a unit modulo $C$. Direct powering passes the four known
+prime-index tests for both multipliers.
+\path{scripts/check_1229_seroussi_private_compacts.py} regenerates the
+parents, pencils and first-level products, verifies all halvings and
+checks both numerical multipliers in the original fields. The receipt
+\path{data/degree-1229-seroussi-private-compacts.json} supplies the two pencils and exact
+cofactor exponents.
