@@ -1,0 +1,58 @@
+[
+  {
+    "mask": "0x118098bb2b2",
+    "branch": "degree_ten",
+    "multiplicity": 1,
+    "trace": 106,
+    "norm": 221,
+    "c": 371
+  },
+  {
+    "mask": "0x13cb77b7881",
+    "branch": "degree_ten",
+    "multiplicity": 1,
+    "trace": 199,
+    "norm": 945,
+    "c": 465
+  },
+  {
+    "mask": "0x16a72b5916a",
+    "branch": "degree_ten",
+    "multiplicity": 1,
+    "trace": 444,
+    "norm": 202,
+    "c": 772
+  },
+  {
+    "mask": "0x1b81fedd243",
+    "branch": "septic",
+    "multiplicity": 1,
+    "trace": 335,
+    "norm": 135,
+    "c": 612
+  },
+  {
+    "mask": "0x1e697f30a03",
+    "branch": "degree_ten",
+    "multiplicity": 1,
+    "trace": 200,
+    "norm": 593,
+    "c": 931
+  },
+  {
+    "mask": "0x1ea98fc4d0d",
+    "branch": "septic",
+    "multiplicity": 1,
+    "trace": 320,
+    "norm": 828,
+    "c": 389
+  },
+  {
+    "mask": "0x1f3b10588f8",
+    "branch": "degree_ten",
+    "multiplicity": 1,
+    "trace": 733,
+    "norm": 418,
+    "c": 54
+  }
+]

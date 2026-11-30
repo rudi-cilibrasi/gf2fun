@@ -1,0 +1,84 @@
+// Compute the original-field norms of all quartics in the real Seroussi pencil.
+// Build with C++17, -O3 -march=native -fopenmp and -lntl -lgmp.
+#define main height_two_norm_pairs_main
+#include "check_1229_height_two_norm_pairs.cpp"
+#undef main
+
+int main(int argc, char** argv) {
+    const bool targets = argc > 1 && std::string(argv[1]) == "--targets";
+    if (targets) { ++argv; --argc; }
+    if (argc != 4 && argc != 5) throw std::invalid_argument("expected masks, coordinates, flags and optionally exponents");
+    ZZ mod, theta_bits, period_bits, generator_bits, base_bits, period_base, known, anchor;
+    if (!(std::cin >> mod >> theta_bits >> period_bits >> generator_bits >> base_bits >> period_base >> known >> anchor))
+        throw std::runtime_error("incomplete field parameters");
+    const GF2XModulus ext(binary(mod)), field(binary(base_bits));
+    const GF2X theta = binary(theta_bits), period = binary(period_bits), generator = binary(generator_bits);
+    GF2X a = binary(period_base);
+    if (deg(ext) != 12290 || deg(field) != n || CompMod(a,generator,ext) != period)
+        throw std::runtime_error("incorrect field embedding");
+    std::vector<Bits> images(n);
+    for (auto& image : images) {
+        image = low_bits(a);
+        SqrMod(a,a,field);
+    }
+    const CoordinateMap coordinates(period,ext,images);
+    std::ifstream input(argv[1],std::ios::binary | std::ios::ate);
+    const auto bytes = input.tellg();
+    if (bytes <= 0 || bytes%8 || bytes>std::streamoff(8*(1U<<18)))
+        throw std::runtime_error("invalid quartic mask length");
+    const size_t rows = static_cast<size_t>(bytes)/8;
+    if (!targets && rows != (1U<<18)) throw std::runtime_error("incomplete pencil");
+    input.seekg(0);
+    std::vector<uint64_t> masks(rows);
+    input.read(reinterpret_cast<char*>(masks.data()),sizeof(uint64_t)*rows);
+    if (!input || input.peek() != EOF || std::any_of(masks.begin(),masks.end(),[](auto m){ return (m>>40)!=1; }))
+        throw std::runtime_error("invalid monic quartic bank");
+
+    // Each lookup evaluates c*X^h, including the Frobenius on c.
+    std::vector<std::array<GF2X,q>> terms(4*10);
+    std::array<GF2X,10> leading;
+    GF2X x(1,1), constant = theta, norm_x(1);
+    for (int j=0; j<10; ++j) {
+        GF2X x_power(1);
+        MulMod(norm_x,norm_x,x,ext);
+        for (int h=0; h<4; ++h) {
+            auto& lookup = terms[4*j+h];
+            GF2X bit_value = x_power;
+            for (int b=1; b<q; b*=2) {
+                for (int k=0; k<b; ++k) lookup[b+k] = lookup[k]+bit_value;
+                MulMod(bit_value,bit_value,constant,ext);
+            }
+            MulMod(x_power,x_power,x,ext);
+        }
+        leading[j] = x_power;
+        for (int s=0; s<n; ++s) SqrMod(x,x,ext);
+        for (int s=0; s<n%10; ++s) SqrMod(constant,constant,ext);
+    }
+    if (x != GF2X(1,1) || constant != theta || CompMod(binary(anchor),generator,ext) != SqrMod(norm_x,ext))
+        throw std::runtime_error("incorrect conjugates or anchor");
+
+    std::vector<Bits> values(rows+1);
+    values[0] = low_bits(binary(anchor));
+    bool valid = true;
+    #pragma omp parallel for schedule(dynamic,32) reduction(&&:valid)
+    for (size_t i=0; i<rows; ++i) {
+        GF2X norm(1);
+        for (int j=0; j<10; ++j) {
+            GF2X conjugate = leading[j];
+            for (int h=0; h<4; ++h) conjugate += terms[4*j+h][(masks[i]>>(10*h)) & 1023];
+            MulMod(norm,norm,conjugate,ext);
+        }
+        values[i+1] = coordinates(norm);
+        if (IsZero(norm)) valid=false;
+        if (i%8191==0) {
+            const auto recovered = GF2XFromBytes(reinterpret_cast<const unsigned char*>(values[i+1].data()),sizeof(Bits));
+            if (CompMod(recovered,generator,ext)!=norm) valid=false;
+        }
+    }
+    if (!valid) throw std::runtime_error("zero or incorrectly mapped quartic norm");
+    std::ofstream out(argv[2],std::ios::binary);
+    out.write(reinterpret_cast<const char*>(values.data()+1),sizeof(Bits)*rows);
+    out.close();
+    if (!out) throw std::runtime_error("cannot write quartic coordinates");
+    order_census(values,field,known,argv[3],argc==5 ? argv[4] : nullptr);
+}

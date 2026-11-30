@@ -88,11 +88,15 @@ void scan(const std::vector<Record>& sources, std::vector<Record>& refs, int A, 
 }
 }
 int main(int argc,char** argv) {
-    if (argc!=6) throw std::invalid_argument("expected sparse linear cubic odd-source-bound odd-reference-bound");
+    if (argc!=6) throw std::invalid_argument("expected sparse linear cubic A B, or --quartics sparse quartic A B");
     int A=std::stoi(argv[4]), B=std::stoi(argv[5]);
     if (A<7 || B<1 || !(A%2) || !(B%2) || A>65535 || B>65535) throw std::invalid_argument("invalid bounds");
-    auto sparse=read_records(argv[1],319583), refs=read_records(argv[2],524800);
-    auto cubic=read_records(argv[3],349867);
-    refs.insert(refs.end(),cubic.begin(),cubic.end());
+    const bool quartics = std::string(argv[1]) == "--quartics";
+    auto sparse=read_records(argv[quartics ? 2 : 1],319583);
+    auto refs=read_records(argv[quartics ? 3 : 2],quartics ? 262144 : 524800);
+    if (!quartics) {
+        auto cubic=read_records(argv[3],349867);
+        refs.insert(refs.end(),cubic.begin(),cubic.end());
+    }
     scan(sparse,refs,A,B);
 }

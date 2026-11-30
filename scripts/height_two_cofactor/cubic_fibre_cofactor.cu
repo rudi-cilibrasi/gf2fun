@@ -68,3 +68,21 @@ extern "C" __global__ void targets(const U* v,const U* ids,U* out,int j){
  int k=blockIdx.x*8+threadIdx.x/32,lane=threadIdx.x%32;
  if(k<241)out[(j*241+k)*D+lane]=v[ids[k]*D+lane];
 }
+
+// For fixed RHS v, table[j,i] is 2^(24j)*v[i] modulo C. A step adds
+// a*v to a dense vector using the forty base-2^24 digits of a.
+// The sum of the digit multipliers is below 40*2^24 < 2^30, so the
+// limb accumulators and the signed carry in reduce_limb both fit.
+extern "C" __global__ void shift24(const U* old, U* next) {
+    int i = blockIdx.x*blockDim.x + threadIdx.x;
+    next[i] = reduce_limb(L(old[i]) << 24, threadIdx.x%32);
+}
+extern "C" __global__ void add_scaled_rhs(U* value, const U* table,
+                                          const U* coefficients, int at) {
+    int i = blockIdx.x*blockDim.x + threadIdx.x;
+    L total = value[i];
+    for (int j=0; j<40; ++j) {
+        total += L(table[j*N*D+i]) * coefficients[40*at+j];
+    }
+    value[i] = reduce_limb(total, threadIdx.x%32);
+}

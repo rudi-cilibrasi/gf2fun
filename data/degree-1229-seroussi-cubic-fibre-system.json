@@ -358,6 +358,16 @@
         "dimension": 65536,
         "moment_count": 131072,
         "ordinary_moments_sha256": "9f0abcbcb24e44933cb2e9c79e0c13aa4a36b3acb09bc73af224fcb5814dbd97"
+      },
+      {
+        "dimension": 98304,
+        "moment_count": 196608,
+        "ordinary_moments_sha256": "f2927332ca987e2571034ed6a287955ab4af4881af3d992e275be7df244d22d1"
+      },
+      {
+        "dimension": 131072,
+        "moment_count": 262144,
+        "ordinary_moments_sha256": "cf5a50bb7f0c417ddb825817ef591d4bbd05815abe0f61afb8ea9710b7edaa9b"
       }
     ]
   }

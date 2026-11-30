@@ -126,6 +126,24 @@ def cpu_controls(work, record):
     np.savez(work/'controls-C.npz',**controls)
 
 
+def cofactor_module(cp):
+    md = digits(C)
+    top = sum(md[-1-i]*2**(-30*i) for i in range(3))
+    source = KERNEL.read_text().replace('MODULUS_WORDS',','.join(map(str,md))).replace('DIVISOR',repr(top))
+    return cp.RawModule(code=source)
+
+
+def blocked_product(cp, work, kernel, diagonal, count):
+    row,col = (cp.asarray(np.fromfile(work/f'b{count}.{ext}','<u4')) for ext in ['ptr','col'])
+    tmp = cp.empty((count,N,LIMBS),'u4')
+    gather,reduce = kernel('sumblock'),kernel('combine')
+
+    def multiply(value,out):
+        gather((N//8,count),(256,),(row,col,value,tmp))
+        reduce((N//8,),(256,),(tmp,diagonal,out,np.int32(count)))
+    return multiply
+
+
 def cuda(work,record,limit):
     from check_low_tap_frobenius import cuda_packages
 
@@ -133,10 +151,7 @@ def cuda(work,record,limit):
     v,ptr,columns,diagonal,probe,target = inputs(work,record)
     start = matrix_values(v)
     del v
-    md = digits(C)
-    top = sum(md[-1-i]*2**(-30*i) for i in range(3))
-    source = KERNEL.read_text().replace('MODULUS_WORDS',','.join(map(str,md))).replace('DIVISOR',repr(top))
-    module = cp.RawModule(code=source)
+    module = cofactor_module(cp)
     kernel = module.get_function
     mat,project,finish,select = [kernel(k) for k in ['multiply','project','finish','targets']]
     r,c,d,u,ids = (cp.asarray(z) for z in (ptr,columns,diagonal,probe,target))
@@ -148,16 +163,6 @@ def cuda(work,record,limit):
 
     def direct(value, out):
         mat((N//8,),(256,),(r,c,d,value,out))
-
-    def blocked(count):
-        row,col = (cp.asarray(np.fromfile(work/f'b{count}.{ext}','<u4')) for ext in ['ptr','col'])
-        tmp = cp.empty((count,N,LIMBS),'u4')
-        gather,reduce = kernel('sumblock'),kernel('combine')
-
-        def multiply(value,out):
-            gather((N//8,count),(256,),(row,col,value,tmp))
-            reduce((N//8,),(256,),(tmp,d,out,np.int32(count)))
-        return multiply
 
     def timing(operation):
         cp.cuda.Stream.null.synchronize()
@@ -171,14 +176,14 @@ def cuda(work,record,limit):
     baseline = y.copy()
     timings = {0:timing(direct)}
     for count in [8,16,32]:
-        operation=blocked(count)
+        operation=blocked_product(cp,work,kernel,d,count)
         operation(x,y)
         require(bool(cp.array_equal(y,baseline)),'blocked and direct cofactor products differ')
         timings[count]=timing(operation)
         del operation
         cp.get_default_memory_pool().free_all_blocks()
     fastest=min(timings,key=timings.get)
-    multiply=blocked(fastest) if fastest else direct
+    multiply=blocked_product(cp,work,kernel,d,fastest) if fastest else direct
     print(f'Matrix seconds per multiplication by number of column blocks, 0 for direct: {timings}',flush=True)
 
     def step(j,value,nxt):

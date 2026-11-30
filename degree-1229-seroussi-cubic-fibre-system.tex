@@ -103,14 +103,14 @@ cubic modulo the $943$-bit cofactor $C$ remains undetermined.
 
 For the repaired square modulo $C$, the first $2m$ scalar moments
 give unit Hankel determinants at both offsets zero and one for
-$m=8192,16384,32768,65536$. The two polynomial identities of
+$m=8192,16384,32768,65536,98304,131072$. The two polynomial identities of
 Section~\ref{sec:1229-cofactor-krylov-prefix} verify the determinants
 over every residue field of $\mathbb Z/C$. In particular the
 offset-one matrix factors through $B$, so the repaired square has rank
-at least $65536$ modulo every prime dividing $C$. The four moment
+at least $131072$ modulo every prime dividing $C$. The six moment
 digests are recorded with the matrix digests below. Given a cofactor solver
 work directory, \nolinkurl{scripts/check_1229_seroussi_cubic_fibre_prefix.py}
-reproduces the bound with \texttt{--dimension 65536}.
+reproduces the bound with \texttt{--dimension 131072}.
 
 \begin{sloppypar}
 The circle selection and matrix digests are

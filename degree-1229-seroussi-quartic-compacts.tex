@@ -1,0 +1,112 @@
+\section{Numerical tests and nonreal circle equations for Seroussi quartics}
+\label{sec:1229-seroussi-quartic-compacts}
+
+Write $B=\mathbb F_q$, $q=1024$, $k=\mathbb F_{q^2}$, and use the
+real pencil $f,g$ of Section~\ref{sec:1229-seroussi-cubic-fibre-system}.
+For each of its $262144$ irreducible $B$-quartics $P$, we evaluated
+$w(P)=N_{E/H}(P(x))$ in the original field. Exactly $262128$ pass
+all four known prime-index tests. Nine fail only at $36871$, seven
+only at $46703$, and every quartic passes at the two larger primes.
+The independent coordinates for all $241$ prescribed places agree.
+We also searched for a direct sparse witness. With $K=(2^{1229}-1)/C$,
+there was no equality
+\[
+        (r^a)^K=(w(P)^{\pm b2^j})^K
+\]
+for any original pentanomial root $r$, any pencil quartic $P$, any
+$j$, and positive $a,b$ whose odd parts are at most $2047,127$
+respectively. Cancelling their common odd divisor leaves $53192$
+ratios as in Section~\ref{sec:1229-norm-power-transfers}. The search
+indexed $16777216$ quartic powers and tested $327252992$ sparse
+powers. The planted inverse conjugate of a seventh power was recovered.
+
+\paragraph{Recovering the full pencil.}
+Given the full inverse coefficients $d_i$ from the repaired scalar solve,
+the vector of all quartic logarithms is $\sum_{i=0}^{n-1}d_iB_0^iv$,
+where $B_0$ is the scaled square and $v$ its scaled right-hand side.
+Here $n=262144$. Horner evaluation needs $n-1$ further matrix products.
+For a dense $v$, precompute the forty vectors $2^{24j}v\bmod C$.
+Multiplying each by the corresponding base-$2^{24}$ digit of $d_i$
+and summing adds $d_iv$ at each step. A $256$-term run with independent
+coefficients agreed with the recorded ordinary probe and all $241$
+individual coordinates. A second run resumed after term $111$ and
+gave the same results. The complete solution can be checked against
+every row of the integer square and by a power in the original field
+for each individual quartic.
+
+\paragraph{Seven transfers in the two small branches.}
+The $k=540$ Seroussi fraction has a septic numerator place and a
+degree-ten denominator place. Across their flattened signed supports
+there are $218851$ distinct $B$-quartics. For seven of them a single
+nonreal circle gives a logarithm to base $W_0$ once the full pencil
+vector is known. Five occur in the denominator branch and two in the
+numerator branch. Each has multiplicity one within its branch. All
+seven pass the four known prime-index tests.
+
+Put $h=T^2+T+[246]$, $F=h^2f([6]/h)$ and $G=h^2g([6]/h)$. Set
+$A=Ff$, $H_1=Fg+Gf$, $D=Gf$, $V=Gg$. For a circle parameter
+$\beta\in k\setminus B$, let $b=\beta+\bar\beta$, $c\in B$ and
+$J=A+\beta H_1+bD+cV$. To test a $B$-quartic $P$, work in
+$B[T]/P$. All tested $H_1$ are units there. Put
+$u=A/H_1$, $v=D/H_1$, $z=V/H_1$. The two orientations of the
+compact contain a root of $P$ precisely when
+$y=u+bv+cz$ satisfies $y^q+y=b$. For $b\ne0$ this condition puts
+$y$ in $k\setminus B$, since $y^{q^2}=y$. Equivalently
+\[
+          b(1+v^q+v)+c(z^q+z)=u^q+u .
+\]
+Comparing coefficients over $B$ gives four equations in $b,c$.
+Every tested coefficient matrix has rank two. With $s=y^{q+1}$
+we keep $c\ne s$ and check $P\mid J\bar J$ by polynomial division.
+Exactly $223$ targets yield a nonreal nonsingular circle. The degrees
+of the remaining $B$-factors with multiplicity have counts
+\[
+ \begin{array}{c|rrrrr}
+ \text{degrees}&2,6&8&2,2,4&4,4&2,2,2,2\\ \hline
+ \text{targets}&84&57&51&24&7 .
+ \end{array}
+\]
+In the last case all four quadratic norms are in the solved scalar table.
+
+For these seven circles put $S(Z)=Z^{q+1}+\beta Z+\bar\beta Z^q+c$
+and $V_t=N_{L/H}((f+tg)(x))$. Homogenizing $S$ at $f(x),g(x)$ and
+taking norms gives
+\[
+     w(J\bar J)^q = W_0^{-2}\prod_{S(t)=0}V_t .
+\]
+Each split $f+tg$ contributes scalar logarithms and each nonsplit
+one contributes a column of the repaired square. Moving the four
+compact quadratic norms to the other side gives
+$q\log_C w(P)=a_P+\sum_j m_j X_j$ with known $a_P$.
+The verifier factors all $1025$ fibres per target. Using independent
+coordinates for $w(P)$ and every contributing pencil quartic it
+verifies the cofactor power of the quotient directly, before the
+individual $X_j$ are known.
+
+More generally the full vector and scalar table supply the right side
+for every nonsingular finite circle, with no splitting condition on $J$.
+There are $q^2(q-1)$ such parameters and $(q^3-q)/2=536870400$ classes
+up to conjugation. These label distinct compact polynomials up to scalar
+and conjugation. Indeed $F/G$ and $f/g$ have degrees four and two.
+A linear dependence of $Ff,Fg,Gf,Gg$ would express $F/G$ as a
+fractional linear function of $f/g$, which these degrees exclude.
+The count concerns polynomial labels, and allows different evaluated norms.
+
+\begin{sloppypar}
+Run \path{scripts/check_1229_seroussi_quartic_orders.py} with its
+C++ backend and \texttt{--coordinates} to export the original quartic
+coordinates. The direct sparse search uses
+\path{scripts/check_1229_sparse_projective_logs.cpp} with
+\texttt{--projected-polynomials}, then
+\path{scripts/check_1229_norm_power_transfers.cpp} with
+\texttt{--quartics}, the original sparse polynomial bank, the quartic
+bank, and bounds $2047,127$. The SHA-256 of the projected quartic bank is
+\nolinkurl{1681a831525a69624a86a59dd4cde2e82a7876ce3e6d30ee3e5c0d030beff25d}.
+\path{scripts/recover_1229_seroussi_quartic_logs.py} evaluates and
+checks the complete inverse polynomial. The seven circle parameters
+are in \path{data/degree-1229-seroussi-quartic-compacts.json}.
+\path{scripts/check_1229_seroussi_quartic_compacts.py} checks their
+transfer equations. Its \texttt{--terms} option repeats the exhaustive
+search from the two verified signed term lists, and
+\texttt{--cofactor-logs} evaluates the respective individual logarithms.
+\end{sloppypar}
