@@ -1,5 +1,6 @@
 """Verify the 241 actual quartics of the Seroussi cubic against original-field powers.
 
+Run with CPython 3.11, NumPy and python-flint 0.9.0.
 Build the NTL backend from scripts/check_1229_height_two_norm_bank.cpp with
 -lntl. The default combines both small-prime logarithms using CRT. Supply
 --cofactor FILE with an SCF2 receipt to test a cofactor logarithm per quartic.

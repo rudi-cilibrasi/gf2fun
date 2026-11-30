@@ -1,10 +1,10 @@
 """Rebuild the quartic fibre equations for the literal Seroussi cubic.
 
-Requires NumPy and python-flint. From the repository root, build the exhaustive
+Verified with CPython 3.11, NumPy and python-flint 0.9.0. From the repository root, build the exhaustive
 incidence checker with C++17, NTL and OpenMP, then allow 0.5 GiB of scratch:
 
     g++ -O3 -std=c++17 -fopenmp scripts/check_1229_seroussi_cubic_fibre_system.cpp -lntl -o /tmp/cubic-fibres
-    python scripts/check_1229_seroussi_cubic_fibre_system.py --backend /tmp/cubic-fibres --work-dir /tmp/cubic-fibres-data
+    python3.11 scripts/check_1229_seroussi_cubic_fibre_system.py --backend /tmp/cubic-fibres --work-dir /tmp/cubic-fibres-data
 
 --cofactor accepts checked scalar logarithms in .npz or .h2log format and also
 writes the full cofactor right-hand side (120 bytes per row, little endian).

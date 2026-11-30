@@ -1,5 +1,6 @@
 """Verify two cubic descents in the (6,246) Seroussi complement.
 
+Use CPython 3.11 with NumPy and python-flint 0.9.0.
 Supply --cofactor logs-C.npz to obtain the cofactor exponents of four
 individual quartics, the signed base contributions, and the original
 four-factor offset in the j=275 equation. --output writes these results.

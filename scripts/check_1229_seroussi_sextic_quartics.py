@@ -1,6 +1,6 @@
 """Verify the 564 quartic norm logarithm equations in two actual Seroussi descents.
 
-Python requires NumPy and python-flint. The optional NTL backend checks the
+The replay uses CPython 3.11, NumPy and python-flint 0.9.0. The optional NTL backend checks the
 original ten-conjugate field norms, powers, and all four known primary orders.
 Compile it with c++ -O3 scripts/check_1229_height_two_norm_bank.cpp -lntl.
 Supply --cofactor with the checked 524800-scalar vector to recover logs modulo C.

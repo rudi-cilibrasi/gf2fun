@@ -1,6 +1,7 @@
 """Reproduce the prescribed cubic's numerical calibration and projected rank.
 
 First run check_1229_seroussi_cubic_fibre_system.py in the same work directory.
+The CPU replay uses CPython 3.11, NumPy and python-flint 0.9.0.
 --cpu N generates N moment pairs via the native builder and certifies its
 N/2 leading Hankel minor. --cuda generates the complete sequence with CuPy
 and restartable checkpoints, then certifies rank and recovers the target.

@@ -1,6 +1,6 @@
 """Check the nonreal fibre system for the j=275 Seroussi sextic.
 
-Use the same C++ backend and Python dependencies as
+Use CPython 3.11, NumPy and python-flint 0.9.0 with the same C++ backend as
 check_1229_seroussi_cubic_fibre_system.py. This census generates 11 MB of
 scratch. It factors twelve complete source and compact polynomials separately.
 """
