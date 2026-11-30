@@ -174,6 +174,28 @@ def quadratic_rules(a,b):
     return not a or a.bit_count()==1 or (a==3 and -4<=b<=1)
 
 
+def eligible_taps(outer, mixed, bound):
+    """Necessary positive |a| values from the end gap and the support collision."""
+    k = outer.bit_length()-1
+    support = [i for i in range(k+1) if outer>>i&1]
+    gap = k-support[-2] if mixed else support[1]
+    odd_gap = gap//(gap & -gap)
+    dyadic = outer==7 or (outer==0x19 if mixed else outer==0x13)
+    values = set()
+    shift = 1
+    while shift<=bound and (shift<=k or dyadic):
+        if odd_gap==1:
+            values.add(shift)
+        if shift<=k:
+            power = 2
+            while shift*(power+1)<=bound*odd_gap:
+                if (power+1)%odd_gap==0:
+                    values.add(shift*((power+1)//odd_gap))
+                power *= 2
+        shift *= 2
+    return sorted(values)
+
+
 def quadratic_examples():
     for a in range(-45,46):
         for b in range(-45,46):
@@ -241,6 +263,7 @@ def audit(outer):
         dyadic = outer==7 or (outer==0x13 and not mixed) or (outer==0x19 and mixed)
         result = finite_exceptions(outer,mixed,dyadic)
         check = set(result)
+        eligible = set(eligible_taps(outer,mixed,max((a for a,b in result),default=0)))
         for a in range(1,14):
             for b in range(1,15):
                 if (a%2 or b%2) and not (dyadic and a.bit_count()==1):
@@ -248,6 +271,7 @@ def audit(outer):
                     require(((a,b) in check)==(w<=5),'direct bounded comparison')
         for a,b in result:
             i = -a if mixed else a
+            require(a in eligible and max(b,abs(i+b))<=k*a,'tap collision or end-gap bound')
             f = pullback(outer,i,b)
             mask = mask_of(f)
             require(mask.bit_count() in (3,5) and f.degree()==k*(max(a,b) if mixed else a+b),'incorrect finite row')
@@ -261,7 +285,14 @@ def audit(outer):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--outer',type=lambda s:int(s,0))
+    ap.add_argument('--tap-bound',type=int,help='list necessary |a| values through this bound for one outer seed')
     args = ap.parse_args()
+    if args.tap_bound is not None:
+        if not args.outer or args.outer<4 or args.tap_bound<1 or not mask_polynomial(args.outer).is_irreducible():
+            ap.error('--tap-bound requires a positive bound and an irreducible --outer seed of degree at least two')
+        print(json.dumps({key:eligible_taps(args.outer,mixed,args.tap_bound)
+                          for key,mixed in [('positive',False),('negative',True)]}))
+        return
     if args.outer:
         try:
             print(json.dumps(audit(args.outer)))

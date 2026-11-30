@@ -136,6 +136,63 @@ $m-l$. Induction proves the claim. For example, a gap $s$ divisible
 by seven excludes every pullback in this chart, since no sum of
 one or two distinct powers of two is divisible by seven.
 
+There is a second restriction which bounds the binary shift in this
+test, in every outer degree. Write $A_0=|a|>0$ and assume $b>0$
+and at least one of $a,b$ odd. Outside the four dyadic families
+listed below, any pullback of weight at most five satisfies
+\[
+  2^{v_2(A_0)}\le k,\qquad
+  \max(|b|,|a+b|)\le k A_0 .
+\]
+In fact, write its summands as
+$X^{ib}(1+X)^{j_i A_0}$ with $j_i=i$ or $k-i$.
+If their supports are disjoint, their weights sum. One weight is one,
+and all the others are at least two. There must be exactly two others,
+each of weight two, since $M$ has odd weight at least three.
+This forces $A_0$ and the two positive $j_i$ to be powers of two.
+By separability the smaller positive $j_i$ is one. Thus $M$ or its
+reciprocal is $Y^{2^m}+Y+1$. Its roots satisfy $y^{2^{2m}}=y$,
+so $2^m\le 2m$ and $m=1$ or $2$. These are exactly the four
+disjoint-support possibilities specified by the sign of $a$.
+
+In every other sparse case two summands meet. Their starting
+exponents differ by $|(i-i')b|\le k A_0$, because each has width at
+most $k A_0$. Their final exponents differ by
+$|(i-i')(b+a)|\le k A_0$ for the same reason.
+All exponents in a summand are congruent to $ib$ modulo
+$2^{v_2(A_0)}$ by Frobenius. If $A_0$ is even, $b$ is odd and that
+power of two therefore divides $i-i'$, whose absolute value is at most $k$.
+
+Let $m$ now denote the odd part of the end gap $s$. For fixed $M$
+and sign of $a$, the eligible $A_0\le D$ outside the four families
+have only $O_k(1+\log D)$ possibilities. They have the form
+$2^u$ when $m=1$, or
+\[
+       A_0=2^u(2^v+1)/m,\quad 2^u\le k,\quad v\ge1,\quad
+       2^v\equiv-1\pmod m .
+\]
+The cap $2^u\le k$ applies in both cases outside the four families.
+The four families add only dyadic magnitudes, so the logarithmic count
+holds for every seed. Outside the families there are $O_k(D)$
+candidate pairs $(A_0,b)$ with $A_0\le D$. Indeed for each permitted
+$u$ the sum of the magnitudes is $O(D)$ by the geometric series, and
+$b\le k A_0$. At any prescribed relative degree $d$, there are only
+$O_k(1+\log d)$ candidate pairs unless $d$ is itself one of the
+eligible negative-chart magnitudes. For $a>0$ one has $b=d-A_0$,
+and for $a<0$, $A_0<d$ one has $b=d$. The exceptional degrees in this
+count number $O_k(1+\log D)$ through $D$. These fixed-degree bounds
+also include the four families by adding their dyadic magnitudes.
+
+The formulas for $A_0$ follow by removing
+the common power of two from $s A_0$. For $m>1$ the congruence
+has a solution precisely when the multiplicative orders of $2$ at
+all prime-power factors of $m$ have the same positive $2$-adic
+valuation. Indeed for each odd prime power the exponent must be an
+odd multiple of half the order. These conditions are compatible
+exactly as stated, by taking half their least common multiple.
+For instance every gap divisible by $15$ is excluded since the
+orders modulo $3$ and $5$ are $2$ and $4$.
+
 If $s$ is dyadic, $k\notin\{2,4\}$, and the pullback is primitive
 of weight at most five, then $d\le2k^2$. For dyadic $|a|$ the stronger
 bound is $d\le k$. Indeed $A+zD$ has a monomial and a shifted copy
@@ -217,6 +274,8 @@ prime divisor of $2^{kd}-1$ for the irreducible outputs.
 \path{scripts/check_three_point_sparse_pullbacks.py} reconstructs
 \path{data/three-point-sparse-pullbacks.json}, including the small
 projective orbits. Its \texttt{--outer} option takes a single binary
-mask. For an outer seed outside the table, an accepting cycle detects an
+mask. Add \texttt{--tap-bound D} for the end-gap and support-collision
+candidate magnitudes for either sign, in any outer degree.
+For an outer seed outside the table, an accepting cycle detects an
 additional infinite family.
 \end{sloppypar}
