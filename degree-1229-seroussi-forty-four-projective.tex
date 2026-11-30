@@ -1,0 +1,77 @@
+\section{Projective source bounds for the degree-44 Seroussi place}
+\label{sec:1229-seroussi-forty-four-projective}
+Let $P$ be the degree-$44$ factor of the literal Seroussi complement at
+conjugate $643$ in Section~\ref{sec:1229-height-two-complement-halves}.
+Write $q=1024$, $B_d=\mathbb F_{q^d}$,
+$L=B_{44}$, $\alpha=T\bmod P$, and
+$R(T)=[6]/(T^2+T+[246])$, so $x=R(x^q)$ in the original field.
+Consider a single projective source $S=g^{-1}(\mathbb P^1(\mathbb F_p))$
+in $\mathbb P^1(B_{22})$, with $g\in\mathrm{PGL}_2(B_{22})$ and
+$p=2^i\in\{1024,2048\}$. The bounds below concern the distinct
+degree-$22$ places among the source points, before cancellation with
+any compact factor. They apply whenever the corresponding compact
+contains the quadratic of $\alpha$ over $B_{22}$.
+
+For $g=(aT+b)/(cT+d)$ define the bilinear form, in affine coordinates,
+\[
+ F(U,V)=(aU+b)(c^pV+d^p)+(cU+d)(a^pV+b^p).
+\]
+Its determinant is $(ad+bc)^{p+1}$. The homogeneous source form
+$F(T,T^p)$ recovers $S$, including infinity. Write $F^{(2)}$ and
+$R^{(2)}$ for coefficientwise squaring. The two compacts before
+clearing denominators are $F(R(T),T)$ for $i=10$ and
+$F^{(2)}(R^{(2)}(T),T^2)$ for $i=11$, since $x^2=R^{(2)}(x^{2048})$.
+Their target incidence is equivalently $F(\beta_i,\alpha)=0$, where
+$\beta_i=R(\alpha^{2^{10-i}})$ and the Frobenius exponent $10-i$
+is taken modulo $440$. In the second case one squares the incidence
+equation to obtain the stated compact.
+
+\paragraph{Coefficient fields.}
+For each $s\in\{1,2,4,11\}$ and $0\le j<440$, no projectivity over
+$B_s$ sends $\alpha$ to $R(\alpha^{2^j})$.
+To test this, for each of the two points form the ordered tuple
+$(z,z^{q^s},z^{q^{2s}},z^{q^{3s}})=(A,B,C,D)$ in $L$.
+All four entries are distinct in each tuple. The two cross ratios
+$(A+C)(B+D)/((A+D)(B+C))$ differ in every case. A projectivity
+over $B_s$ commutes with the indicated Frobenius and would preserve
+the cross ratio. The verifier also recovers equality for the planted
+image $(\alpha+[9])/(\alpha+[14])$ in all four tests.
+
+\paragraph{The size of a source.}
+Let $\sigma:z\mapsto z^q$. If $S^{\sigma^j}=S$ for $1\le j<22$,
+its squarefree homogeneous source form is fixed up to scalar.
+The four bilinear coefficients of $F$ occur at distinct exponents
+$0,1,p,p+1$ in the source form. Normalizing a nonzero coefficient to
+one therefore defines $F$ over $B_{\gcd(j,22)}$. This field is one of
+$B_1,B_2,B_{11}$. Since $F$ is nonsingular, its target incidence
+would give a projectivity over that field taking $\alpha$ to $\beta_i$.
+Thus all $22$ conjugates of $S$ are distinct for either source size.
+
+The projectivity from $0,1,\infty$ to an ordered triple determines
+its $\mathbb F_p$-subline. Thus two distinct sublines meet in at most two points.
+Consequently $\sum_{j=1}^{21}|S\cap S^{\sigma^j}|\le42$.
+An orbit of length $d$ under $\sigma$ with $t>0$ points in $S$
+contributes $(22/d)t^2-t$ to this sum. Its contribution is at least
+$2(t-1)$ when $d=22$ and at least $2t$ for $d=1,2,11$, except that
+$(d,t)=(11,1)$ contributes one. At most two points of $S$ lie in
+$\mathbb P^1(B_{11})$. Indeed $\mathbb F_p\subset B_{11}$ for both
+values of $p$, so three such points would define the whole subline
+over $B_{11}$. If $D$ counts the distinct degree-$22$ orbits meeting
+$S$, then $42\ge2(|S|-D)-2$. Hence
+\[
+ D\ge |S|-22=
+ \begin{cases}
+  1{,}003,&p=1024,\\
+  2{,}027,&p=2048.
+ \end{cases}
+\]
+
+\path{scripts/check_1229_seroussi_forty_four_projective.py} verifies the
+literal parent and all $1{,}760$ cross-ratio comparisons in its residue
+field. A matrix for each source size is supplied in
+\path{data/degree-1229-seroussi-forty-four-projective.json}.
+Both meet the quadratic target. For each matrix the verifier checks
+all $21$ nonidentity conjugate intersections by evaluating the
+membership condition on $\mathbb P^1(\mathbb F_p)$. All are empty.
+These examples have respectively $1{,}025$ and $2{,}049$ distinct
+degree-$22$ source places.
