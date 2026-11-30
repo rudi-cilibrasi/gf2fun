@@ -1,0 +1,293 @@
+"""Prepare, run, restart or verify the literal Seroussi cubic cofactor projection.
+
+Use CPython 3.11, NumPy and python-flint 0.9.0. First run
+check_1229_seroussi_cubic_fibre_system.py in WORKDIR with
+--cofactor data/degree-1229-height-two-cofactor.h2log.
+Build the layout/contraction helper with C++17 and NTL:
+
+    c++ -std=c++17 -O3 scripts/seroussi_cubic_fibre_csr.cpp -lntl -o /tmp/fibre-csr
+
+Use each of these commands with --work-dir WORKDIR. The preparation takes
+two exact Python integer matrix products. The CUDA stage also needs CuPy and
+NVRTC, as in scripts/height_two_cofactor/README.md.
+
+    python3.11 scripts/check_1229_seroussi_cubic_fibre_cofactor.py --prepare --backend /tmp/fibre-csr --work-dir WORKDIR
+    python3.11 scripts/check_1229_seroussi_cubic_fibre_cofactor.py --cuda --limit 256 --work-dir WORKDIR
+    python3.11 scripts/check_1229_seroussi_cubic_fibre_cofactor.py --cuda --work-dir WORKDIR
+    python3.11 scripts/check_1229_seroussi_cubic_fibre_cofactor.py --finish --backend /tmp/fibre-csr --work-dir WORKDIR
+
+The complete run takes 524288 matrix products. Allow 12 GiB of disk for
+three column layouts, the raw two-projection stream and 241 coordinate
+streams; the latter occupy 7.53 GiB. Every 128 steps both stream files are
+flushed before replacing the state atomically. Invoke --cuda again to resume.
+Only one writer should use a work directory. --finish certifies the complete
+recurrence, checks the cubic and all 241 quartic powers in the original
+field, and emits the SCF2 receipt. The cofactor rank and terminal logarithms
+require the full stream and recovery checks.
+"""
+import argparse
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import struct
+import subprocess
+import time
+
+import numpy as np
+
+from check_1229_height_two_norm_pairs import require
+from check_1229_seroussi_cubic_fibre_system import RECORD
+from check_1229_seroussi_cubic_fibre_values import PRIMARY
+from check_1229_seroussi_sextic_descent import RECEIPT
+from check_degree_1229 import COFACTOR as C, GROUP
+from check_factor_base import DATA, polynomial
+from phase2_minpoly import half_gcd_minpoly
+
+N, LEAVES, LIMBS, WIDTH, BATCH = 262144,241,32,120,128
+KERNEL = Path(__file__).with_name('height_two_cofactor')/'cubic_fibre_cofactor.cu'
+
+
+def file_digest(path):
+    with path.open('rb') as source:
+        return hashlib.file_digest(source,'sha256').hexdigest()
+
+
+def controls_digest(controls):
+    h = hashlib.sha256()
+    for key in ['index','vector','moments']:
+        h.update(controls[key].tobytes())
+    return h.hexdigest()
+
+
+def digits(value):
+    return [(value>>(30*i))&((1<<30)-1) for i in range(LIMBS)]
+
+
+def combine(row):
+    return sum(int(x)<<(30*i) for i,x in enumerate(row))
+
+
+def matrix_values(values):
+    data = b''.join(struct.pack('<32I',*digits(int(x))) for x in values)
+    return np.frombuffer(data,'<u4').reshape(-1,LIMBS)
+
+
+def inputs(work, record):
+    for suffix in ['ptr','col']:
+        require(file_digest(work/f'sq.{suffix}')==record['square_sha256'][suffix],'wrong sparse matrix')
+    require(file_digest(work/'sq.rhs-C')==record['cofactor_rhs_sha256']
+            and file_digest(work/'target.cols')==record['target_columns_sha256'],'wrong initial projection')
+    raw = (work/'sq.rhs-C').read_bytes()
+    require(len(raw)==N*WIDTH, 'wrong cofactor RHS length')
+    rhs = [int.from_bytes(raw[i:i+WIDTH],'little') for i in range(0,len(raw),WIDTH)]
+    require(max(rhs)<C,'noncanonical RHS')
+    rng = np.random.default_rng(12292061)
+    diagonal = rng.integers(1,36871,N,dtype=np.uint32)
+    probe = rng.integers(0,36871,N,dtype=np.uint32)
+    v = [r*int(d)%C for r,d in zip(rhs,diagonal)]
+    ptr,columns,target = [np.fromfile(work/s,'<u4') for s in ['sq.ptr','sq.col','target.cols']]
+    return v,ptr,columns,diagonal,probe,target
+
+
+def cpu_controls(work, record):
+    v,ptr,columns,diagonal,probe,target = inputs(work,record)
+    idx = np.unique(np.r_[np.arange(16),np.random.default_rng(8381).integers(0,N,120)]).astype('<u4')
+    vectors,moments = [],[]
+    for step in range(3):
+        vectors.append(matrix_values(v[i] for i in idx))
+        sums = [sum(v[int(i)] for i in target)%C,sum(x*int(a) for a,x in zip(probe,v))%C]
+        moments.append([x.to_bytes(WIDTH,'little') for x in sums])
+        if step < 2:
+            v = [sum(v[int(k)] for k in columns[ptr[i]:ptr[i+1]])*int(diagonal[i])%C for i in range(N)]
+            print(f'Completed exact Python matrix product {step+1}/2.',flush=True)
+    controls = dict(index=idx, vector=np.asarray(vectors,dtype='<u4'), moments=np.asarray(moments,dtype='V120'))
+    require(controls_digest(controls)==record['cofactor_cpu_controls_sha256'],'incorrect CPU projection')
+    np.savez(work/'controls-C.npz',**controls)
+
+
+def cuda(work,record,limit):
+    from check_low_tap_frobenius import cuda_packages
+
+    cp,_ = cuda_packages()
+    v,ptr,columns,diagonal,probe,target = inputs(work,record)
+    start = matrix_values(v)
+    del v
+    md = digits(C)
+    top = sum(md[-1-i]*2**(-30*i) for i in range(3))
+    source = KERNEL.read_text().replace('MODULUS_WORDS',','.join(map(str,md))).replace('DIVISOR',repr(top))
+    module = cp.RawModule(code=source)
+    kernel = module.get_function
+    mat,project,finish,select = [kernel(k) for k in ['multiply','project','finish','targets']]
+    r,c,d,u,ids = (cp.asarray(z) for z in (ptr,columns,diagonal,probe,target))
+    x=cp.asarray(start)
+    y=cp.empty_like(x)
+    pieces=cp.empty((2048,LIMBS),'u8')
+    results=cp.empty((BATCH,2,LIMBS),'u8')
+    leaves=cp.empty((BATCH,LEAVES,LIMBS),'u4')
+
+    def direct(value, out):
+        mat((N//8,),(256,),(r,c,d,value,out))
+
+    def blocked(count):
+        row,col = (cp.asarray(np.fromfile(work/f'b{count}.{ext}','<u4')) for ext in ['ptr','col'])
+        tmp = cp.empty((count,N,LIMBS),'u4')
+        gather,reduce = kernel('sumblock'),kernel('combine')
+
+        def multiply(value,out):
+            gather((N//8,count),(256,),(row,col,value,tmp))
+            reduce((N//8,),(256,),(tmp,d,out,np.int32(count)))
+        return multiply
+
+    def timing(operation):
+        cp.cuda.Stream.null.synchronize()
+        began=time.monotonic()
+        for _ in range(3):
+            operation(x,y)
+        cp.cuda.Stream.null.synchronize()
+        return (time.monotonic()-began)/3
+
+    direct(x,y)
+    baseline = y.copy()
+    timings = {0:timing(direct)}
+    for count in [8,16,32]:
+        operation=blocked(count)
+        operation(x,y)
+        require(bool(cp.array_equal(y,baseline)),'blocked and direct cofactor products differ')
+        timings[count]=timing(operation)
+        del operation
+        cp.get_default_memory_pool().free_all_blocks()
+    fastest=min(timings,key=timings.get)
+    multiply=blocked(fastest) if fastest else direct
+    print(f'Matrix seconds per multiplication by number of column blocks, 0 for direct: {timings}',flush=True)
+
+    def step(j,value,nxt):
+        project((256,),(256,),(value,u,pieces))
+        finish((1,),(256,),(value,ids,pieces,results,np.int32(j)))
+        multiply(value,nxt)
+
+    with np.load(work/'controls-C.npz',allow_pickle=False) as controls:
+        require(controls_digest(controls)==record['cofactor_cpu_controls_sha256'],'wrong CPU control file')
+        for j in range(3):
+            require(np.array_equal(x[controls['index']].get(),controls['vector'][j]),'GPU limb control differs')
+            step(j,x,y)
+            x,y=y,x
+        for j,row in enumerate(results[:3].get()):
+            expected = [int.from_bytes(controls['moments'][j,i].tobytes(),'little') for i in [1,0]]
+            require([combine(z)%C for z in row]==expected,'GPU moments disagree with exact Python arithmetic')
+    print('Verified both CPU products and all three independent pairs of scalar projections.',flush=True)
+
+    state=work/'krylov-C.state'
+    stream,target_stream=work/'krylov-C.stream',work/'krylov-C.targets'
+    if state.exists():
+        with state.open('rb') as data:
+            j,=struct.unpack('<I',data.read(4))
+            vector=np.frombuffer(data.read(),'<u4').reshape(N,LIMBS)
+        require(j<=2*N and vector.max()<1<<30 and stream.stat().st_size>=2*WIDTH*j,
+                'invalid cofactor checkpoint')
+        x.set(vector)
+    else:
+        j=0
+        x.set(start)
+    initial=j
+    began=time.monotonic()
+    def open_output(path):
+        return path.open('r+b' if path.exists() else 'w+b')
+    with open_output(stream) as out,open_output(target_stream) as picked:
+        size=min(j,N)*LEAVES*LIMBS*4
+        require(target_stream.stat().st_size>=size,'incomplete quartic checkpoint')
+        picked.truncate(size)
+        picked.seek(0,2)
+        out.truncate(2*WIDTH*j)
+        out.seek(0,2)
+        while j<limit:
+            count=min(BATCH,limit-j)
+            take=min(count,max(0,N-j))
+            for k in range(count):
+                if k<take:
+                    select((31,),(256,),(x,ids,leaves,np.int32(k)))
+                step(k,x,y)
+                x,y=y,x
+            if take:
+                picked.write(leaves[:take].get().astype('<u4').tobytes())
+                picked.flush()
+                os.fsync(picked.fileno())
+            out.write(b''.join((combine(z)%C).to_bytes(WIDTH,'little') for row in results[:count].get() for z in row))
+            out.flush()
+            os.fsync(out.fileno())
+            j+=count
+            temp=work/'krylov-C.tmp'
+            temp.write_bytes(struct.pack('<I',j)+x.get().astype('<u4').tobytes())
+            temp.replace(state)
+            print(f'{j}/{2*N} cofactor steps, {(time.monotonic()-began)/(j-initial):.5f}s/step',flush=True)
+
+
+def recover(work,backend):
+    raw=(work/'krylov-C.stream').read_bytes()
+    require(len(raw)==4*N*WIDTH, 'need a complete two-projection stream')
+    ordinary=[int.from_bytes(raw[i:i+WIDTH],'little') for i in range(0,len(raw),2*WIDTH)]
+    functional=[int.from_bytes(raw[i:i+WIDTH],'little') for i in range(WIDTH,2*N*WIDTH,2*WIDTH)]
+    require(max(ordinary+functional)<C,'noncanonical projected value')
+    coeff=half_gcd_minpoly(ordinary,C,certify_rank=True)
+    require(len(coeff)==N+1,'full rank over C was not certified')
+    scale=-pow(coeff[0],-1,C)
+    inverse=[scale*a%C for a in coeff[1:]]
+    target_sum=sum(a*b for a,b in zip(inverse,functional))%C
+    record=json.loads(RECORD.read_text())
+    cubic=(2*target_sum+int(record['cofactor_offset']))*pow(2048,-1,C)%C
+    weights=work/'functional-inverse.txt'
+    with weights.open('w') as out:
+        print(C,N,file=out)
+        for weight in inverse:
+            print(weight,file=out)
+    result=subprocess.run([backend.resolve(),'finish',weights,work/'krylov-C.targets'],
+                          text=True,capture_output=True,check=True)
+    values=list(map(int,result.stdout.split()))
+    require(len(values)==LEAVES and sum(values)%C==target_sum,'individual quartic projections disagree')
+    field=polynomial(int(json.loads((DATA/'degree-1229-q1024-certificate.json').read_text())['modulus_hex'],16))
+    anchor,=[r for r in json.loads((DATA/'degree-1229-height-two-gauss-bridge.json').read_text())['elements']
+             if r['name']=='W0']
+    base=polynomial(int(anchor['power_basis_hex'],16)).pow_mod(GROUP//C,field)
+    root=json.loads(RECEIPT.read_text())['cubic']
+    require(base.pow_mod(cubic,field)==polynomial(int(root['target_coordinate'],16)).pow_mod(GROUP//C,field),
+            'cubic power disagrees in the original field')
+    primary=gzip.decompress(PRIMARY.read_bytes())
+    require(primary[:8]==struct.pack('<4sI',b'SCF1',LEAVES) and len(primary)==8+164*LEAVES,'bad primary bank')
+    for j,e in enumerate(values):
+        at=8+164*j+6
+        coord=polynomial(int.from_bytes(primary[at:at+154],'little'))
+        require(0<=e<C and base.pow_mod(e,field)==coord.pow_mod(GROUP//C,field),'quartic power failed')
+    raw=struct.pack('<4sI',b'SCF2',LEAVES)+b''.join(e.to_bytes(118,'little') for e in values)
+    (work/'quartics-C.bin.gz').write_bytes(gzip.compress(raw,mtime=0))
+    (work/'cubic-log-C.json').write_text(json.dumps(dict(modulus=str(C),sum=str(target_sum),cubic=str(cubic),
+                                                      recurrence_constant=str(coeff[0])),indent=2)+'\n')
+    print('Verified the original cubic and all 241 original-field cofactor powers.')
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    action=parser.add_mutually_exclusive_group(required=True)
+    for mode in ['prepare','cuda','finish']:
+        action.add_argument('--'+mode,action='store_true')
+    parser.add_argument('--work-dir',type=Path,required=True)
+    parser.add_argument('--backend',type=Path)
+    parser.add_argument('--limit',type=int,default=2*N)
+    args=parser.parse_args()
+    work=args.work_dir
+    if (args.prepare or args.finish) and not args.backend:
+        parser.error('preparation and recovery require the C++ layout/contraction backend')
+    require(0<=args.limit<=2*N,'invalid stopping step')
+    record=json.loads(RECORD.read_text())
+    if args.prepare:
+        cpu_controls(work,record)
+        for n in [8,16,32]:
+            subprocess.run([args.backend.resolve(),'blocks',work,str(n)],check=True)
+    elif args.cuda:
+        cuda(work,record,args.limit)
+    else:
+        recover(work,args.backend)
+
+
+if __name__=='__main__':
+    main()
