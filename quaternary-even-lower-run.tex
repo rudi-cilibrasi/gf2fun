@@ -1,0 +1,102 @@
+\section{The two possible even lower taps in the degree-eight run shape}
+\label{sec:quaternary-even-lower-run}
+
+For odd $a>1$ and even $0<b<4a$ with $\gcd(a,b)=1$, consider the
+binary polynomial
+\[
+                  1+X^a+X^{8a}+X^b+X^{2b}.
+\]
+Irreducibility requires either $b=4a-2$, or $b=2$ and
+$a\not\equiv2\pmod3$. Both endpoints give primitive pentanomials at
+$a=7$, with taps $(2,4,7)$ and $(7,26,52)$. Thus for the second
+shape in Section~\ref{sec:quaternary-factor-obstructions} the
+unbounded range of even lower exponents reduces to two choices.
+
+More generally let $i\ge3$, $m=2^{i-1}a$, $a$ odd, $b$ even,
+$0<b<m$, and $\gcd(a,b)=1$. Put $J_i(Y)=\sum_{j=0}^{i-1}Y^{2^j}$.
+For $c\in\mathbb F_4^\times$, the squarefree polynomial
+$H_c=J_i(X^a)+X^b+c$ has an even number of relative irreducible
+factors unless
+\[
+ b=2\quad\hbox{or}\quad
+ b\equiv 2\pmod4\quad\hbox{and}\quad
+       m-b\mid 2^j-2\quad\hbox{for some }2\le j\le i-1 .
+\]
+In particular for fixed $i$ the exceptional distances of an even
+upper-end tap from $m$ lie in a finite set independent of $a$.
+For a primitive cube root $c$ the binary norm is
+$1+X^a+X^{2^ia}+X^b+X^{2b}$. Its irreducibility requires an
+irreducible $H_c$.
+
+\paragraph{Where the constant can affect the discriminant.}
+Lift $H_c$ to the unramified quadratic integers, retaining the indicated
+terms and a unit lift of $c$. Its derivative modulo two is $X^{a-1}$,
+so its roots are nonzero and simple. Write $r$ for its lifted roots,
+$p_k=\sum r^k$, and $E_k=\sum_{r<s}r^ks^k$ over unordered pairs.
+Modulo a unit square, the discriminant is congruent modulo eight to
+\[
+       \prod_r\left(1+2r^a+4r^{3a}+(b/a)r^{b-a}\right).
+\]
+Indeed $4\mid m$ and $a^m(\prod r)^{a-1}$ is a square. In the
+expansion the linear terms use $p_a,p_{3a},p_{b-a}$, and the pair
+terms use $E_a,E_{b-a}$ and $p_a p_{b-a}-p_b$. Each positive-index
+power sum of weight less than $m$, and each elementary expression
+$E_k$ of weight $2k<m$ for $k>0$, is independent of $c$. This
+accounts for $p_a,p_{3a},p_b,E_a$.
+
+If $b<a$ set $k=a-b$. The elementary symmetric functions of the
+inverse roots can be nonzero only in weights from
+$\{b,a,2a,\ldots,m\}$. No sum of these weights equals $k$.
+For $b>2$ none equals $2k$ either, since a representation
+$2(a-b)=ua+vb$ would give $b\mid2-u$ with $u=0$ or $1$.
+Thus $p_{-k}=E_{-k}=0$ in this case.
+
+If $b>a$, the only remaining term that can depend on $c$ is
+$(b/a)^2 E_{b-a}$, and it vanishes modulo eight when $4\mid b$.
+Put $s=m-b$. A monomial of the symmetric expression for $E_{b-a}$
+involving $c$ must contain the elementary symmetric function of
+weight $m$ exactly once. The leftover weight is $m-2a-2s<m$.
+It must be a sum of copies of $s$ and at most one of the weights
+$m-2^j a$ for $0\le j<i-1$, since these latter weights are at least
+$m/2$. Consequently $(2+v)s=(2^j-2)a$ for some $v\ge0$, with
+$j=i-1$ if the latter weight is absent. The right side is positive
+and $\gcd(s,a)=1$, giving the divisibility condition in the claim.
+Outside the two exceptions the normalized discriminant agrees with
+that for $c=1$ modulo eight. The binary $H_1$ has an even number of
+factors over $\mathbb F_4$ because its degree is even. The
+discriminant parity criterion of Section~\ref{sec:quaternary-factor-obstructions}
+gives the same even parity for $H_c$.
+
+\paragraph{Exact parity at the endpoints for $i=3$.}
+Take $a>1$ and $c$ a primitive cube root. When $b=2<a$, the
+only term that can change the square class is $4E_{-(a-2)}$.
+Among monomials in the elementary symmetric functions of the inverse
+roots having weight $2(a-2)$, only the power of the weight-two term
+$1/c$ can occur, since one weight $a$ leaves an odd remainder smaller than
+$a$. Evaluate the same symmetric polynomial on just two variables of
+product $1/c$, with the others zero and the sum of the two zero.
+It gives $E_{-(a-2)}=(1/c)^{a-2}$, where the negative index refers
+to the original roots. The normalized discriminant changes from the
+$c=1$ value by a factor $1+4(c^{-(a-2)}-1)$ modulo eight. Its square
+class is nontrivial exactly when the parenthesized residue has binary
+trace one, or $3\nmid a-2$.
+
+When $b=m-2$ with $m=4a$, put $k=b-a=3a-2$. Here $2k-m=2a-4<m/2$,
+so all $c$-dependent terms of $E_k$ can be found by retaining only
+the coefficients of $X^m,X^{m-2},1$. Modulo two the resulting polynomial
+is $(X^{2a}+X^{2a-1}+t)^2$, with $t^2=c$. In a doubled root multiset
+$E_k$ is the square of the $k$th power sum of the undoubled roots.
+For $X^{2a}+X^{2a-1}+t$ the first $2a$ power sums with positive
+index are one, by Newton's identities. For $1\le j<2a$ the
+$(2a+j)$th is $1+(j\bmod2)t$ by the recurrence.
+Since $k-2a=a-2$ is odd, $E_k$ changes by $c-1$ when the constant
+changes from one to $c$. This has trace one, giving odd relative
+factor count. Together the two calculations prove the stated necessary
+condition and give the exact factor parity for every even $b$.
+
+\begin{sloppypar}
+\path{scripts/check_quaternary_even_lower_run.py} independently factors
+examples over $\mathbb F_4$ with both choices of primitive cube root,
+checks the exact two endpoint parities for $i=3$, and tests the full
+binary root orders of the two degree-$56$ examples.
+\end{sloppypar}
