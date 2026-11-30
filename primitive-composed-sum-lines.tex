@@ -1,0 +1,199 @@
+\section{Primitive scalar multiples of an additive composed sum}
+\label{sec:primitive-composed-sum-lines}
+Let $S(Z)=\sum_{i=0}^t s_i Z^i$ be a primitive binary polynomial of
+degree $t\ge2$. Set $m=2^t-1$ and
+\[
+ L(X)=\sum_{i=0}^t s_i X^{2^i},\qquad W=\ker L.
+\]
+Squaring on the $t$-dimensional binary space $W$ has minimal polynomial
+$S$. Indeed $S$ annihilates that action, and $S$ is irreducible.
+Thus $W\setminus\{0\}$ forms one orbit of length $m$ in
+$K=\mathbb F_{2^m}$, with minimal polynomial $L(X)/X$.
+Also $1\notin W$ since $S(1)=1$.
+
+\paragraph{An exact whole-polynomial order criterion.}
+Write $q=2^m$, let $\omega^2+\omega+1=0$, and take
+$\gamma\in W\setminus\{0\}$. Consider the binary minimal polynomials
+of the elements $x=c(\omega+\gamma)$ as $c$ ranges over $K^*$.
+Put $d=\gamma^2+\gamma+1$, and let $e$ be the order of
+$u=(\omega^2+\gamma)/(\omega+\gamma)$ in the group of order $q+1$.
+Then
+\[
+ \operatorname{ord}(x)=\operatorname{ord}_{K^*}(c^2d)\,e.
+\]
+Indeed $x^{q+1}=c^2d$ and $x^{q-1}=u$, and $q+1,q-1$ are coprime.
+The integer $e$ is independent of the choice of $\gamma$:
+squaring the parameter conjugates $u$ or its inverse. It can be
+calculated in $K$ alone, since $u+u^{-1}=1/d$ and the Dickson value
+$D_j(1/d)=u^j+u^{-j}$ vanishes precisely when $e\mid j$.
+The parameter $1/d$ has binary degree $m$: a conjugate with the same
+$d$ would differ from $\gamma$ by $0$ or $1$, and $W$ excludes $1$.
+
+The full $3$-primary component is present precisely when $S'(1)=1$.
+In fact the norm of $c$ to $\mathbb F_4$ from the field of degree $2m$
+is one. Since $m$ is odd,
+\[
+ N_{\mathbb F_{2^{2m}}/\mathbb F_4}(\omega+\gamma)
+   =L(\omega)/\omega,\qquad L(\omega)=\omega+S'(1).
+\]
+A nonidentity norm to the group of order three detects the full
+$3$-primary component. When $t\ge3$ is odd, reciprocation pairs the
+primitive feedbacks with opposite derivatives at $1$:
+$(S^*)'(1)=1+S'(1)$. Exactly half of them therefore have no primitive
+root on any of these lines. If $(q+1)/3$ is prime, the other half
+all have $e=q+1$. Indeed $3\nmid m$ in this case of odd $t$, and
+$e\le3$ would force $u+u^{-1}\in\mathbb F_2$. Removing the prime
+$(q+1)/3$ is impossible.
+This sufficiency makes no assumption about primes of this form occurring
+infinitely often.
+
+For any $t$ with $e=q+1$, the lines from one feedback have exactly
+$\varphi(q-1)$ distinct primitive binary minimal polynomials of degree
+$2m$. For fixed $\omega$ there are $m\varphi(q-1)$ primitive elements:
+$c\mapsto c^2d$ is a bijection of $K^*$ for each $\gamma$, and $x$
+recovers $c=x+x^q$ and then $\gamma=x/c+\omega$. An even Frobenius
+shift stays in this set, whereas an odd shift would add $1$ to the
+required $W$-coordinate. Each primitive binary orbit has exactly $m$
+members in the set.
+
+\paragraph{Whole primitive pentanomials.}
+In degree $14$, $S=Z^3+Z^2+1$ produces eight distinct pentanomials,
+all primitive. Its reciprocal gives fourteen, all of index three.
+In degree $30$, $S=Z^4+Z+1$ gives exactly
+\[
+ X^{30}+X^6+X^4+X+1,\qquad X^{30}+X^{29}+X^{26}+X^{24}+1.
+\]
+Both have order $2^{30}-1$. Its reciprocal gives none. The sole
+degree-two feedback gives six primitive trinomials or pentanomials and
+one trinomial of index seven in degree six. None of the six primitive
+degree-five feedbacks gives a trinomial or pentanomial in degree $62$.
+These counts concern the stated lines, and count a polynomial and its
+distinct reciprocal separately.
+
+The exhaustive test first takes each monic constant-one irreducible
+binary trinomial and pentanomial of degree $2m$, with root $x$.
+Put $c=x+x^q$ and $y=x/c$. Discard $y\in\mathbb F_4$.
+The polynomial belongs to the lines of $S$ if and only if
+\[
+ L(y)^2+L(y)+1=0.
+\]
+Indeed $L(\omega)$ and $L(\omega^2)$ are the two roots of this
+quadratic, since their sum is $L(1)=1$ and $L$ is binary. Agreement
+with either implies that $y$ differs from that choice of $\omega$ by
+an element of $W$; conjugating interchanges the two orientations.
+\nolinkurl{scripts/check_primitive_composed_sum_lines.py} also checks
+each original field order directly against the complete factorization
+of $q^2-1$ and independently computes the circle order in degree $m$.
+
+\paragraph{Arbitrary coprime seed degree.}
+Let $b>1$ be coprime to $m$, let $P$ be a binary irreducible of degree
+$b$, write $\alpha$ for a root, and put $B=\mathbb F_{2^b}$,
+$F=\operatorname{Min}(\alpha+\gamma)$. This is the additive composed
+product of $P$ and $L(X)/X$, in the sense of
+\href{https://doi.org/10.1016/0012-365X(87)90135-X}{Brawley and Carlitz}.
+The $bm$ sums of conjugates are distinct: equality puts the difference
+of the two $W$-coordinates in $W\cap B=\{0\}$. Coprimality makes them
+one Frobenius orbit. As $L$ permutes $B$, the minimal polynomial $P_L$
+of $L(\alpha)$ has degree $b$, and
+\[
+                  P(X)F(X)=P_L(L(X)).
+\]
+Indeed both sides have exactly the $b(m+1)$ roots $\alpha^{2^i}+w$,
+$0\le i<b$, $w\in W$.
+
+Write $D=(m+1)/2$ for odd $b$ and $D=m+1$ for even $b$. The product
+has a gap of at least $D$ below its leading monomial. Lower powers
+of $L$ in $P_L(L)$ lose at least $m+1$ degrees; replacing one leading
+term in $L^b$ loses at least $(m+1)/2$, and $L^b$ is a square
+with twice this gap when $b$ is even. The first $D$ reciprocal
+coefficients of $F$ consequently agree with $1/P^*(X)$, where
+$P^*(X)=X^bP(1/X)$. This nonzero recurrence sequence starts with one
+and has no $b$ consecutive zeros (the recurrence is invertible).
+The constant coefficient of $F$ lies outside the range. Thus
+\[
+ \operatorname{wt}(F)\ge1+\lceil D/b\rceil .
+\]
+In particular a pentanomial requires $m+1\le8b$, or $m+1\le4b$
+for even $b$, irrespective of seed weight. There is also a restriction
+on $b$ when both polynomials are sparse. The product $PF$ is invariant
+under translation by $\gamma$. Scale its variable by $\gamma$ and
+apply the shift bound of Section~\ref{sec:shift-weight} at the leading
+exponent $2^tb$. Its support-halving proof works over any coefficient
+field of characteristic two: at an odd index where the odd part $B_1$
+has a nonzero coefficient, use the even part $A_1$ if that coefficient
+of $A_1$ is nonzero, and otherwise use $A_1+B_1$ in the translated
+pair exactly as in that proof. This gives
+\[
+ s_2(b)\le2\lfloor\log_2(\operatorname{wt}(P)\operatorname{wt}(F))\rfloor .
+\]
+
+Finally, let $r$ be the order of $\alpha+\gamma$ modulo $B^*$.
+The $2bm$ signed powers $\pm 2^j$, $0\le j<bm$, are distinct modulo
+$r$. Indeed $1,\gamma,\gamma^{2^h}$ are independent over $B$ when
+$m\nmid h$: they are independent over $\mathbb F_2$ since
+$1\notin W$, and $K$ and $B$ are linearly disjoint. Thus a scalar
+relation between $\alpha+\gamma$ and its $2^h$-power forces $m\mid h$,
+then scalar one and $b\mid h$. If their product is in $B^*$ with
+$m\nmid h$, its expansion would express
+$\gamma\gamma^{2^h}$ in the $B$-span of the three displayed elements
+with $\gamma^{2^h}$-coefficient $\alpha$. An element of $K$ in
+that span has all three coefficients in $\mathbb F_2$, a contradiction.
+For $m\mid h$ the coefficient of $\gamma^2$ in the product is one
+and $1,\gamma,\gamma^2$ are independent.
+
+More quantitatively, for $h=\lfloor(b-1)/2\rfloor$,
+\[
+                       r\ge {m-1+h\choose h}.
+\]
+Take monic products of at most $h$ linear factors $T+w$ with
+$w$ ranging over all but one of the $m$ nonzero elements of $W$.
+At $T=\alpha$ each is a power of $\alpha+\gamma$. If two products
+$A,B_0$ agree up to base-field scalar, apply $2^b$-Frobenius
+$\sigma$ to their coefficients and obtain
+$(AB_0^\sigma-A^\sigma B_0)(\alpha)=0$. Its degree is below $b$,
+the degree of $\alpha$ over $K$. Thus $A/B_0$ is invariant, and its
+valuations at the whole nonzero $W$-orbit are constant. The omitted
+factor has valuation zero, giving $A=B_0$.
+For instance $b=m+1$ gives whole irreducible polynomials of degree
+$n=m(m+1)$ whose order even modulo the base field is
+$\exp(\Omega(\sqrt n))$. The coefficient bound and exact scalar
+examples above concern the weight of the whole minimal polynomial.
+
+\paragraph{Simultaneously primitive seeds and lifts.}
+For every fixed $A>0$ and all sufficiently large $b$, uniformly over
+the admissible $m\le b^A$ and all the primitive feedbacks above, there
+is a primitive $\alpha\in B$ for which $F$ itself is primitive.
+This includes every $m$ still permitted by the pentanomial gap bound
+as $b$ grows; it imposes no sparsity condition on $F$.
+
+Here is a short quantitative sieve. Set $n=bm$ and $Q=2^b$.
+The events to avoid are membership in the subgroup of $p$th powers
+of $B^*$ for $\alpha$, for each $p\mid Q-1$, and of
+$\mathbb F_{2^n}^*$ for $\alpha+\gamma$, for each $p\mid 2^n-1$.
+For any selection of events, character orthogonality counts their
+intersection over $\alpha\in B^*$ as
+$(Q-1)\prod 1/p+O(m\sqrt Q)$ with absolute constant one.
+Indeed the two character factors are independent at the coprime places
+$T$ and $\operatorname{Min}_B(\gamma)$, of degrees $1,m$.
+Applying the degree-one Dirichlet character bound to $T+\alpha$ gives
+$m\sqrt Q$ for every nonprincipal product; the expansion has total
+absolute coefficient mass one.
+This is the usual polynomial Dirichlet bound from the function-field
+Riemann hypothesis: the Dirichlet polynomial has degree at most $m$
+and all inverse roots have size at most $\sqrt Q$. The same argument
+over a prime field appears in
+\href{https://www.shoup.net/papers/primroots.pdf}{Shoup, Proposition~5}.
+
+There are at most $2n$ events. Upon ordering the distinct primes
+within either list, the $i$th prime is at least $i+1$.
+Consequently the ideal independent survival probability is at least
+$(n+1)^{-2}$, and the sum of event probabilities is at most
+$2(1+\log(n+1))$. Truncate the lower Bonferroni sum at the least odd
+integer $l\ge24(1+\log(n+1))$. In the independent model the loss is
+at most the next elementary symmetric function, bounded by
+$(2e(1+\log(n+1))/(l+1))^{l+1}<(n+1)^{-3}$.
+The total arithmetic error is at most $(2n+1)^{l+1}m\sqrt Q$.
+For $m\le b^A$ this is $2^{b/2+O_A((\log b)^2)}$,
+smaller than the surviving main term. All $m$ nonzero translates
+$\alpha+w$ are then primitive conjugates, and the one remaining point
+of $\alpha+W$ is primitive in the seed field.
