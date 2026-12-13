@@ -1,0 +1,188 @@
+\clearpage
+\section{Counting by exact elliptic annihilators}
+\label{sec:elliptic-torsion-layers}
+
+Let \(n=4^k+2\), \(k\ge2\), with \(n+1\) prime and 2 primitive
+modulo \(n+1\). Write \(m=n/3,\ q=2^m,\ B=q-1,\ C=q^2+q+1\).
+Take a root \(r\) of the irreducible pentanomial
+\(X^n+X^{n-2}+X^3+X+1\), and set \(u=1+r\).
+
+\begin{theorem}
+Along the indicated degrees the lower bounds for the three binary
+logarithms in Section~\ref{sec:elliptic-subfield-orders} improve to
+\[
+ \begin{array}{c|ccc}
+ &\ord(r^C)&\ord(r^B)&\ord(r)\\ \hline
+ \text{coefficient of }\sqrt n\text{ up to }o(1)
+ &1.7054&2.4303&4.1357\\
+ n=262146 &867&1237&2104\\
+ n=2^{84}+2 &7\,101\,695\,399\,212&10\,206\,666\,927\,631&
+ 17\,308\,362\,326\,843
+ \end{array}
+\]
+The finite rows give strict lower bounds on the logarithms.
+The first column also applies to the degree-\(m\) trinomial
+\(X^m+X+1\) and the degree-\(m\) pentanomial \(G\) of
+Section~\ref{sec:elliptic-high-degrees}. In fact these have roots
+\(u^3\) and \(u^{15}\), respectively, of the same order since
+\(m\equiv2\bmod4\), and \(r^C=(u^3)^m\).
+\end{theorem}
+
+\begin{proof}
+Use \(E:y^2+y=x^3\), \(\rho,\phi=1+2\rho\) and \(P\) with
+\(x(P)=u\) as in Theorem~\ref{thm:elliptic-pentanomial-order}.
+Write \(R=\mathbb Z[\rho]\) and identify nonzero ideals with their
+generators up to units. Indeed this Eisenstein ring is Euclidean
+by rounding the two lattice coordinates, which leaves norm at most
+\(3/4\). Each class has one representative \(a+b\rho\) with
+\(0\le b<a\). All odd norms are now allowed, including squares of
+common divisors of \(a,b\). As before, an endomorphism \(\alpha\)
+of norm \(N\alpha<n+1\) takes \(P\) to a nonzero point in the same
+cyclic group, so \(X_\alpha=x(\alpha Q)\) at \(Q=P\) is a conjugate
+of \(u\). We use only such endomorphisms. Rational functions below
+are functions of \(x(Q)\) over \(\mathbb F_4\), so their degrees
+on the line are half their pole degrees on \(E\).
+
+\paragraph{Separating the divisors.}
+Write \(\alpha=\beta\phi^j\), with \(\beta\) prime to 6 and
+\(j\ge0\), and put
+\[
+ D_\beta=N\beta\prod_{\mathfrak p\mid\beta}(1-1/N\mathfrak p).
+\]
+For odd \(\gamma\), the kernel has \(N\gamma\) geometric points
+by separability. Points killed by \(\gamma\) have an annihilator
+ideal dividing \(\gamma\); inclusion-exclusion therefore counts
+exactly \(D_\gamma\) points of annihilator \(\gamma\) (using the same
+product formula). Call the points of annihilator \(\beta\phi^l\)
+layer \(l\) at \(\beta\). These layers have sizes \(D_\beta\) at
+zero and \(2\cdot3^{l-1}D_\beta\) at \(l\ge1\).
+The two points with \(x=0\) are the nonidentity points killed by
+\(1-\rho\), an associate of \(\phi\). The six points with
+\(x^3=1\) have annihilator \(\phi^2\), since
+\(\phi^2=-3\) and they belong to \(E[3]\).
+
+First form
+\[
+ Z_{\beta,j}=\prod_{\delta\mid\beta}
+                     X_{\delta\phi^j}^{\mu_R(\beta/\delta)}
+\]
+with the ideal M\"obius function. Before inversion each factor
+has double poles on its kernel and simple zeros on the preimages
+of the two points with \(x=0\). Thus \(Z_{\beta,j}\) has valuation
+\(-2\) on layers \(0,\ldots,j\) at \(\beta\), \(+1\) on layer
+\(j+1\), and zero elsewhere. Indeed at a prime-to-six part
+\(\eta\mid\beta\) the multiplier is
+\(\sum_{\eta\mid\delta\mid\beta}\mu_R(\beta/\delta)\).
+Its value at \(P\) lies in \(\langle u\rangle\).
+
+For the other component start with exponents \((a_0,a_1,a_2)\)
+of sum zero on \(1+\omega^i X_{\beta\phi^j}\), \(0\le i<3\).
+Poles cancel. At \(P\) the value lies in \(\langle r^B\rangle\),
+since the three translated coordinates are conjugates under
+\(q\)-powering. For each \(\delta\mid\beta\), use the same three
+forms at \(\delta\phi^j\), permuting the exponents by the action of
+\(\beta/\delta\) on the three pairs of points of annihilator
+\(\phi^2\) modulo sign. More precisely assign to each pair the
+exponent of its image. This is a permutation since the multiplier
+is a unit modulo \(\phi^2\). Raise the product to
+\(\mu_R(\beta/\delta)\) and multiply over \(\delta\).
+The same inversion leaves just layer \(j+2\) at \(\beta\).
+Each exponent occurs on \(2\cdot3^jD_\beta\) points: for any
+divisor \(\delta\) the preimages of each pair number
+\(2\cdot3^j N\delta\) before inversion, and the assigned labels
+agree on intersections by construction. The degree on the line is
+\(3^jD_\beta\sum_i(a_i)_+\). These disjoint layers give independent
+choices for all \((\beta,j)\) in this second system.
+
+\paragraph{Counting the first system.}
+In \(\prod_j Z_{\beta,j}^{e_j}\), prescribe the valuations
+\(v_j=e_j-2\sum_{h>j}e_h\) at layers \(j+1\) arbitrarily with finite
+support. Back substitution is integral. By degree zero the valuation
+at layer zero is \(-2\sum_j3^jv_j\). The degree on the line is
+therefore \(D_\beta\) times
+\[
+             \max\left(\sum_j3^j(v_j)_+,\sum_j3^j(-v_j)_+\right).
+\]
+This counts the cancellation of common poles between successive
+powers of \(\phi\). Let \(L(t)\) count these vectors by this maximum.
+If \(p_h\) counts partitions into powers of three of total at most
+\(h\), then
+\[
+ L(t)=(1-t)\prod_{j\ge0}(1-t^{3^j})\sum_{h\ge0}p_h^2t^h .
+\]
+Indeed a positive and a negative partition must use disjoint sizes.
+Inclusion-exclusion removes one copy from both at every selected
+common size, then first differences give exact heights.
+
+In either system use total degree budget \(H=\lfloor(n-1)/4\rfloor\).
+In the first system a nonzero \(v_j\) costs at least \(3^jD_\beta\)
+in the maximum, and back substitution uses no higher index than the
+last nonzero one. In both systems require \(3^jN\beta<n+1\) for
+all used indices. Distinct descriptions within a system have different
+divisors, and their quotient has degree at most \(2H<n/2\) on the
+line. Thus evaluation at \(u\), of degree \(n/2\) over \(\mathbb F_4\),
+is injective. Divide the first count by \(\gcd(n,2^n-1)\) since
+\(r^C=u^n\), and multiply the two bounds as in
+Section~\ref{sec:elliptic-subfield-orders}.
+
+\paragraph{Asymptotic counts.}
+For a lower bound replace \(D_\beta\) by the larger cost retaining
+only primes of norm at most 1000 in its product. The number of
+\(\beta\) of cost at most \(x\) is \(\lambda x+O(\sqrt x+1)\), with
+\[
+ \lambda=\frac{\pi}{6\sqrt3}
+   \prod_{\substack{\mathfrak p\nmid6\\N\mathfrak p\le1000}}
+          \left(1+\frac1{N\mathfrak p(N\mathfrak p-1)}\right).
+\]
+Indeed the sector density \(\pi/(3\sqrt3)\) is multiplied by
+\((1-1/4)(1-1/3)\). In each remaining prime class of norm \(v\)
+a fraction \(1/v\) gains the area factor \(v/(v-1)\).
+The Chinese remainder theorem and lattice counting on the finitely
+many residue classes give the error. For rational primes above three,
+factoring \(X^2+X+1\) gives two primes of norm \(p\) for
+\(p\equiv1\bmod3\), otherwise one of norm \(p^2\).
+For the second system the scaled costs \(3^j\) multiply the density
+by \(3/2\). The norm restriction has no effect on the lower constants:
+the ratio of norm to modified cost is bounded, so one may omit costs
+above a fixed small multiple of \(H\). In the counting argument of
+Section~\ref{sec:elliptic-quotient-counts} these terms and their first
+two scaled derivatives have exponentially small tails at parameter
+of order \(H^{-1/2}\).
+
+Use \(L\) truncated after height 2048 in the first system and
+\(L_1=(1+4t+t^2)/(1-t)^2\) in the second. The truncated polynomial
+has bounded logarithm and derivatives at \(t=1\), sufficient for the
+same counting argument. Writing \(I(F)=\int_0^\infty\log F(e^{-x})\,dx\),
+the two constants are bounded below by
+\[
+ \sqrt{\lambda I(L_{\le2048})}/\log2,\qquad
+ \sqrt{3\lambda I(L_1)/2}/\log2 .
+\]
+For the first integral use 128 equal midpoint panels on each
+\([2^i,2^{i+1}]\), \(-20\le i\le4\). This is a lower bound since
+the second derivative is a variance. For the second use
+Section~\ref{sec:elliptic-subfield-orders}.
+
+\paragraph{Finite checks.}
+For \(n=262146\) enumerate \(N\beta\le4H\), checking
+\(3^jN\beta\le4H\) whenever \(3^jD_\beta\le H\) in this list.
+Take the cumulative coefficients through \(H\) of the products of
+\(L(t^{D_\beta})\) and, separately, \(L_1(t^{3^jD_\beta})\).
+The verifier computes their logarithmic derivatives, integrates and
+exponentiates by Newton iteration modulo 45 primes per count above
+\(2^{30}\). The least nonnegative CRT residues suffice.
+
+For \(n=2^{84}+2\) use the larger costs \(N\beta\) and
+\(N(\beta\phi^j)\). The latter range over all odd ideals once.
+Use the multinomial and mean-height bound of
+Section~\ref{sec:elliptic-subfield-orders} in 128 consecutive bins
+of width \(2^{16}\) in the larger coordinate \(a\). Use heights
+\(0\le h\le256\), so even the largest required norm is at most
+\(256(2^{23})^2<n+1\). In bin \(i\) of size \(D\), set
+\(b\) to the nearest integer to \(2^{16}\exp(-T i^2/(100\cdot32^2))\),
+with \(T=179,259\) respectively. Allocate the \(D\) entries
+proportionally to the shell counts times \((b/2^{16})^h\), rounding
+down and assigning leftovers to zero. For both systems the fraction
+guaranteed within budget exceeds \(0.004\).
+The complete calculations use \path{scripts/check_elliptic_torsion_layers.py}.
+\end{proof}
