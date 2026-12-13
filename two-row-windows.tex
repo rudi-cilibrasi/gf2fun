@@ -1,0 +1,181 @@
+\clearpage
+\section{Half windows for a square trinomial row}
+\label{sec:two-row-windows}
+
+\begin{theorem}\label{thm:two-row-windows}
+Use the assumptions and notation of Section~\ref{sec:two-row-trace-sections}
+with \(\gcd(a,b,c)=1\). If \(a,b\) are both even, in either width
+ordering, then \(R\ge n^{2+\delta}\) in all sufficiently large degrees
+for some \(\delta=\delta(a,b,c)>0\).
+Consequently the same bound holds for \emph{every} \(b>c\) with
+\(c\) odd, by Theorem~\ref{thm:two-row-circle}.
+\end{theorem}
+
+Write \(A=H^2\), so \(H=1+T^{a/2}+T^{b/2}\). Now \(c\) is odd,
+say \(c=2q+1\), with \(q\) independent of the
+translation exponent \(m\) in \(f\). We can assume \(q\ge1\) since
+\(c=1\) was covered in Section~\ref{sec:two-row-trace-sections}.
+
+\paragraph{Reading a window.}
+As in Section~\ref{sec:two-row-circle}, the \(B\) sections give reduction
+modulo \(B\) to the circle of length \(c\) (use \(L\ge\max(b,c)\)),
+then arbitrary rotations and doubling of indices.
+On the circle the odd \(A\) section followed by reduction gives
+\[
+           P\longmapsto H C_1(P)\pmod B.
+\]
+The intermediate word \(x=C_1(P)\) has length \(q\), with zeros
+allowed at either end. Given the circle word \(Hx\bmod B\), we can
+read any \(q\) consecutive bits as the next intermediate word.
+Indeed rotate the desired start \(i\) to zero and send index \(j\)
+to \(2j+1\bmod c\). The odd positions in increasing order now
+contain exactly the requested window. We may also double indices
+before this procedure.
+
+Write \(M_i x\) for the window starting at \(i\) in \(Hx\bmod B\).
+Our aim is to reach the zero intermediate word, which also makes
+the full section output zero. We may translate the taps of \(H\),
+since all starts are available. We may also reflect the taps in
+the proof, as reversing the \(q\) input bits and the \(q\) output
+bits changes a convolution into the reflected convolution with
+a translated start. Explicitly, with \(Jx=T^{q-1}x(T^{-1})\),
+the window at \(i\) of \(H(T^{-1})Jx\) is \(J M_{-i}x\).
+The last case below using an extra doubling has symmetric taps.
+
+\paragraph{A short arc.}
+If taps coincide modulo \(c\), cancellation leaves one tap.
+More generally, if the taps lie in an arc of length \(q\) steps,
+translate them into \([0,q]\). There is no wrap in the product,
+since its degree is at most \(2q-1\). Reading at \(q+1\)
+strictly lowers the degree of any nonzero \(x\) or gives zero.
+
+Otherwise the three cyclic gaps are all at most \(q\).
+
+\paragraph{All gaps strictly below \(q\).}
+Use taps \(0,s,d\) with \(s\) the largest gap and set \(r=c-d\).
+For \(i=q-r,q-r+1\) we have
+\[
+     (M_i x)_j=z_{(i+j)\bmod s},\qquad
+     z_k=\sum_{\substack{0\le t<q\\t\equiv k\bmod s}}x_t,
+     \qquad 0\le j<q.
+\]
+Indeed the tap \(d\) contributes only at \(d,\ldots,c-1\)
+and \(0,\ldots,q-r-1\), outside either window.
+The other two taps contribute \(x_{i+j}+x_{i+j-s}\), using
+zero extension. Since \(q-s\le i\le 2s-q\) by \(r,d-s\le s\),
+these are all possible terms in that residue class.
+
+Thus folding the output modulo \(s\) rotates \(z\) by \(i\)
+and clears positions \(0,\ldots,q-s-1\) where two copies cancel.
+Here \(s<q<2s\). A block of \(s-1\) choices of \(q-r\) and
+one of \(q-r+1\) rotates by one modulo \(s\), with deletions.
+After \(s\) such blocks every bit has passed through position zero
+at a block end, so the fold vanishes. One more window gives zero.
+
+\paragraph{Exactly one gap \(q\).}
+Use taps \(0,s,q+1\), choosing the larger of the remaining gaps
+as \(s\) by reflection. Thus \(q/2<s<q\).
+The map \(M_0\) is \(x\mapsto x+T^s x\bmod T^q\), an involution.
+The map \(F=M_1M_0\) drops the first bit and appends \(x_{q-s}\).
+Indeed the overlapping output positions recover the last \(q-1\)
+bits of \(M_0^2x\), and the new position at \(q\) reads
+\((M_0x)_{q-s}=x_{q-s}\).
+Consequently \(F^{q-s}\) gives a word of period \(s\) determined
+by its last \(s\) bits. On such a word \(M_0\) clears the final
+\(q-s\) bits, keeping the first \(s\). Applying \(F^{s+1}\)
+then returns to a periodic word. Its last \(s\) bits are the
+previous last \(s\) bits with the final \(q-s\) positions cleared
+and then rotated left by one, since \(F\) always rotates the last
+\(s\) bits. Repeating this pair of operations \(s\) times gives zero.
+
+\paragraph{Two gaps \(q\).}
+The taps are \(0,q,q+1\). If \(q=1\) then \(H\bmod B=1+T+T^2\)
+divides \(B\), contrary to coprimality. Otherwise \(M_1\) is the
+cyclic left shift on the word. The window \(M_2\) shifts left by
+two with the last two entries equal to \(x_0,x_1+x_0\).
+Undoing the shift therefore adds bit zero to bit one. By rotation
+we may add any bit to its successor. From any nonzero word we can
+set all bits to one by walking forward from a one, then clear all
+but the first by working backwards. For \(x=1\), doubling the
+indices of \(Hx\) gives support \(\{0,1,c-1\}\). The window at
+two is zero. This finishes all cases and proves the theorem by
+the section estimate of Section~\ref{sec:two-row-trace-sections}.
+
+\paragraph{Checks.}
+The script \path{scripts/check_two_row_windows.py} checks
+12,804 shapes through odd \(c=101\), up to translation and reflection
+and including the one-tap reductions. Of these, 9,336 use a short
+arc, 2,931 the periodic fold, 504 one maximal gap and 33 two maximal
+gaps. It checks the window construction against the original sections
+on bases for 1,514 triples with even \(a,b\), \(0<a<b\le30\),
+odd \(3\le c\le31\) and \(\gcd(a,b,c)=1\).
+
+\clearpage
+\section{Removing a repeated binomial factor by a shift}
+\label{sec:two-row-even}
+
+\begin{theorem}\label{thm:two-row-even}
+Under the assumptions of Section~\ref{sec:two-row-trace-sections}
+with \(\gcd(a,b,c)=1\), let \(c=er\) with \(e\ge2\) a power
+of two and \(r\) odd. Suppose that one of \(a,b,b-a\) has odd
+part \(r\). Then \(R\ge n^{2+\delta}\) for all sufficiently large
+degrees with some \(\delta=\delta(a,b,c)>0\).
+In particular this covers every \(b=c\) even.
+\end{theorem}
+
+More generally it suffices that \(r\le b\) and
+\[
+ Q=\frac{1+T^c}{1+T^r}=(1+T^r)^{e-1}
+       \quad\text{belongs to }\langle T\rangle
+       \text{ modulo }A .
+\]
+Indeed \(A\) is squarefree by normalization and the parity of \(c\).
+If \(ur\) is one of \(a,b,b-a\) with \(u\) a power of two, then
+\[
+ (1+T^r)^u=1+T^{ur}\equiv
+ \begin{cases}
+ T^b & ur=a,\\
+ T^a & ur=b,\\
+ T^{-a} & ur=b-a
+ \end{cases}
+ \pmod A.
+\]
+Squaring permutes both the reduced finite ring and its subgroup
+generated by \(T\). Thus \(1+T^r\), and hence \(Q\), is a power
+of \(T\) there.
+
+\paragraph{Reduction and shift.}
+We can reduce any state modulo \(A\) using the section maps.
+Indeed write \(P=P_0+AZ\) with \(\deg P_0<b\). The odd \(A\)
+section sends \(AZ\) to \(A C_1(Z)\) and permutes \(V_b\)
+by Section~\ref{sec:two-row-circle}. Repeating a sufficiently
+large multiple of its permutation order kills the quotient part
+and fixes \(P_0\). On \(V_b\) we can then multiply by any
+power of \(T\) modulo \(A\). In particular for \(\deg x<r\)
+we can send \(Qx\) to \(x\) by reducing and undoing the power
+corresponding to \(Q\).
+
+\paragraph{Decimation.}
+Choose \(L=2^j\) with \(L-e\ge D=\max(b,c)\)
+and \(L/e\equiv1\bmod r\). The \(j\) binomial sections for
+the residue \(t=L-e+1\) extract coefficients at \(t+sL\)
+from \(P(1+T^{cL})/(1+T^c)\). For \(0\le s<c\) this gives
+\[
+             \sum_{i\equiv 1+es\bmod c}[T^i]P
+\]
+since \(D\le t<L\) and \(L\equiv e\bmod c\).
+There are no later terms by degree. These coefficients repeat
+with period \(r\), giving \(Qx\) for some \(x\in V_r\).
+Removing \(Q\) now leaves \(x\). On each subsequent application
+to such a short word, the section block followed by removal
+gives precisely
+\[
+                  x\longmapsto \sum_{s\ge0} [T^{1+es}]x\,T^s ,
+\]
+because \(1+es<c\) for \(0\le s<r\).
+This strictly decreases degree or gives zero, proving the theorem.
+
+The verifier \path{scripts/check_two_row_even.py} checks the shifted
+power identity and the repeated coefficient formula on monomials.
+It also compares the formula with direct iterations of the original
+binomial sections for small widths.
