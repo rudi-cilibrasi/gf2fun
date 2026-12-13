@@ -1,0 +1,142 @@
+\clearpage
+\section{Cube-root localization of the biased coefficients}
+\label{sec:primitive-weight-localization}
+
+Use \(r,p,\delta,c,s\) of Section~\ref{sec:weight-entropy-rate},
+so \(p=1/2-\sqrt{r(1-r)}\), \(\delta=1/(2+2h(r))\),
+\(c=1/2-(1-p)\delta\) and \(s=1-(2-h(p))\delta\).
+Write \(N=2^n-1\), \(\rho=\phi(N)/N\). All implicit constants below
+may depend on fixed \(0<r<1/2\).
+
+\begin{theorem}
+One can take \(d=\delta n-O(\log^2 n)\), \(L=n-1-2d\), and require
+agreement with any monic constant-one template in the first \(d\)
+interior coefficients, followed by difference counts
+\[
+ |i-pd|\le C n^{1/3}\quad\text{in the next \(d\) positions},\qquad
+ |y-L/2|\le C\sqrt{n(1+\log(1/\rho))}\quad\text{in the last \(L\)} .
+\]
+For a sufficiently large constant \(C\), the number of primitive
+polynomials in these windows is \(2^{sn+O(n^{1/3})}\), uniformly
+in the template. The same conclusion holds with the prescribed and
+biased positions split between the two ends as in
+Section~\ref{sec:two-ended-weight}. The distance is at most
+\(cn+O(\sqrt{n\log\log n})\), improving to \(cn+O(\sqrt n)\)
+whenever \(\rho\) is bounded below, in particular in prime degrees.
+
+Thus for all sufficiently large \(n\), at least \(2^{0.543642n}\)
+primitive polynomials have at most \(0.219244364n\) terms.
+Alternatively at least \(2^{0.5438n}\) have at most \(0.219244593n\)
+terms.
+\end{theorem}
+
+\begin{proof}
+Let \(d=\lfloor\delta n-200(\log_2 n)^2\rfloor\),
+\(k=\lfloor rd\rfloor\), \(w=\lfloor d^{1/3}\rfloor\).
+On the Boolean cube choose a radial unit vector \(g\) with shell
+coordinates \(u_j=\binom dj^{1/2}g_j\) proportional to
+\[
+         \psi((k-j)/w),\qquad
+ \psi(t)=t^2(1-t)^2\ {\rm on}\ [0,1],\qquad \psi=0\ {\rm elsewhere}.
+\]
+Let \(A(x)=\sum_z g(z)(-1)^{x\cdot z}\) and \(W=A^2\), of uniform
+mean one. We first show
+\[
+                \mathbb E W(x)(|x|-pd)^2=O(d^{2/3}).
+                \tag{1}
+\]
+Indeed multiplication by \(d-2|x|\) on the transform side corresponds
+to adjacency on the cube, with shell matrix
+\((Ju)_j=a_{j-1}u_{j-1}+a_j u_{j+1}\),
+\(a_j=\sqrt{(j+1)(d-j)}\), omitting nonexistent entries.
+On the support and its neighbors these off-diagonal entries are
+\(d\sqrt{r(1-r)}+O(w)\). The second difference of \(u\) has norm
+\(O(w^{-2})\), since the extended profile has Lipschitz derivative,
+its sampled norm is of order \(\sqrt w\), and only \(O(w)\) entries
+occur. Thus \(\|(J-d(1-2p))u\|_2=O(w+d/w^2)\), giving (1) by Parseval.
+
+\paragraph{Transfer of the second moment.}
+For \(B=W\) or \(W(i-pd)^2\), restrict to the prescribed coset
+and normalize field sums by \(N/2^d\). For the subgroup of index
+\(b\mid N\) the result is
+\[
+                 \frac{\mathbb E B}{b}+O(n^3 2^{-200(\log_2 n)^2}).
+                 \tag{2}
+\]
+In fact \(W\) has absolute Walsh mass at most
+\((\sum|g|)^2\le 2^{dh(r)}\) by the support bound. The quadratic
+factor costs \(O(n^2)\) by expanding \(i\) in coordinate signs.
+The two-ended coset extension preserves absolute Fourier mass,
+and subgroup averaging has character mass one. The character estimate
+of Section~\ref{sec:two-ended-weight} thus costs
+\(O(n^3 2^{d+dh(r)-n/2})\).
+
+For clarity, the normalized primitive sum is
+\(\rho\,\mathbb E B+O(n^{-5})\). To see this use the two consecutive
+Bonferroni truncations at \(\lceil 20\log n\rceil\) and one higher
+for the at most \(n\) distinct primes of \(N\), with natural logarithm.
+Each involves at most \(n^{20\log n+3}\) terms of (2).
+The gap in the main terms is at most
+\(O(n^2)(e(1+\log n)/j)^j\) at \(j=\lceil20\log n\rceil+1\),
+since the prime reciprocal sum is bounded by the harmonic sum.
+This suffices for both nonnegative functions. Also
+\(\rho^{-1}=O(\log n)\): primes up to \(n\) give this by the
+Mertens product bound, and larger primes give a bounded factor.
+In prime degrees each prime is at least \(2n+1\) for odd \(n\).
+By (1), the primitive mass with \(|i-pd|>Cn^{1/3}\) therefore
+costs at most \(\rho/4\) for large enough \(C\).
+
+\paragraph{The free coefficients.}
+Split the free interval into two consecutive halves. Conditional
+on every bit except one half of length \(m\), the proportion of
+irreducibles is \(O(1/m)\). Indeed the varying bits are consecutive,
+so residues are uniform modulo any polynomial prime to \(T\) of
+degree at most \(m\). Use the Selberg square of
+Section~\ref{sec:selberg-weight} at level \(z=\lfloor m/2\rfloor\);
+each pair of divisors then gives its exact constant term.
+The denominator \(G_z\ge(z+3)/4\) as in Section~\ref{sec:weight-297}.
+
+If \(|y-L/2|>t\), one half deviates by more than \(t/2\).
+Condition on that half and on the middle bits and apply the preceding
+bound to the other half. The uniform mean of \(W\) is one and a
+primitive polynomial gives \(n\) roots. Consequently the normalized
+primitive mass lost is at most
+\[
+       \frac{n2^{n-1}}N\,O(L^{-1})\,O(\exp(-t^2/(2L)))
+               =O_r(\exp(-t^2/(2L)))
+\]
+by the binomial tail bound. Taking \(t\) as in the theorem costs at
+most \(\rho/4\) after enlarging \(C\).
+
+The remaining primitive mass is \(\gg\rho\). Since \(W\) is radial
+and has mean one, \(W(i)\le 2^d/\binom di\). Each retained layer
+has \(\log_2\binom di=dh(p)+O(n^{1/3})\) by Stirling's formula.
+Dividing the field sum by the largest weight and by \(n\) gives
+the lower count \(2^{L+dh(p)-O(n^{1/3})}\). Counting all words in
+the middle window and leaving the free bits unrestricted gives the
+matching upper bound. Taking the template \(T^n+1\) and respectively
+\(r=2752844/10^8\) and \(r=2773/10^5\) gives the numerical statements,
+including the two endpoints for sufficiently large \(n\).
+\end{proof}
+
+\paragraph{Sharp scale for the frequency ball.}
+For any real unit vector supported on \(|z|\le k\), even without
+radial symmetry, its squared transform satisfies
+\(\mathbb E W(x)(|x|-pd)\gg_r d^{1/3}\).
+Indeed take \(u_j\) to be the nonnegative shell norms.
+Cauchy--Schwarz on the edges gives adjacency expectation at most
+\(2\sum_{j<k}a_j u_j u_{j+1}\). Put \(A_*=d\sqrt{r(1-r)}\).
+For \(0\le j\le k\), \(a_j\le A_*+O_r(1)-c_r(k-j)\)
+with \(c_r>0\) by differencing the squares. If at least half
+the mass lies at \(j\le k-w\), applying \(2uv\le u^2+v^2\)
+gives a deficit \(\gg_r w\) from \(2A_*\).
+Otherwise set \(u_{k+1}=0\). Telescoping from this endpoint and
+Cauchy--Schwarz give
+\(\sum_{j=k-w+1}^k(u_j-u_{j+1})^2\ge1/(2w^2)\).
+Bounding all entries by \(A_*+O_r(1)\) and using
+\(2uv=u^2+v^2-(u-v)^2\) including the edge to zero gives a deficit
+\(\gg_r d/w^2\). This proves the claim. It concerns this frequency
+support restriction, leaving other constructions open.
+
+The exact entropy bounds and a finite shell calculation are in
+\path{scripts/check_weight_localization.py}.
