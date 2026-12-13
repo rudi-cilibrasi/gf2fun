@@ -405,3 +405,125 @@ This leaves the desired primes. In fact for each fixed
 distinct supports with factor degree \(>(3/7-\epsilon)n\)
 by taking \(\eta<\min(1/8,7\epsilon/3)\).
 The largest interior exponent \(6p\) identifies the support.
+
+\subsection{Many irreducible polynomials sharing one order test}
+\label{sec:artin-twisted-powers}
+The same prime input also applies to whole irreducible polynomials.
+Write \(p=n+1\), and take \(D_p\) from Section~\ref{sec:twisted-torus}.
+For \(x\) a root and \(a\) a positive integer write \(F_a\) for
+the minimal polynomial of \(x^a\). We use both \(F_a\) and its reciprocal.
+
+\begin{theorem}
+Assume the controlled predecessor and splitting estimates of the
+OpenAI preprint used above. For any fixed \(B>0\), in every sufficiently
+large interval \(X<p<2X\) there are \(\gg_B X/(\log X)^2\) primes
+with the following properties.
+\begin{enumerate}
+\item \(D_p\) is irreducible of degree \(n\), has \(n^{1/2+o(1)}\)
+terms, and \(\gcd(n,2^n-1)=1\).
+\item For every \(1\le a\le c_B\log n/\log\log n\) coprime to 30,
+the \(F_a\) and their reciprocals are pairwise distinct, irreducible
+of degree \(n\), and have at most \(n/(\log n)^B\) terms. Here
+\(c_B>0\) is fixed. For fixed \(a\) one can replace the weight bound
+by \(O_a(n^{1-1/(128a)})\).
+\item All these roots have exactly the same multiplicative order,
+at least \(\exp((\pi/\sqrt2-o(1))\sqrt n)\). With \(D,B_n\)
+as in Section~\ref{sec:twisted-full-ray}, their common index is
+\(\gcd(2^n-1,D\,|B_n|)\).
+\end{enumerate}
+The theorem does not assert that the common index is one.
+\end{theorem}
+
+\begin{proof}
+Put \(L=\log X\), \(U=\exp(L^{0.1})\). Use the primes
+\(p\equiv5\bmod8\) with \(\ord_p(2)=p-1\) and
+\(n=4rQ\) obtained above, where \(Q>X^{0.9}\) and every prime
+of \(r\) exceeds \(U\). The class of \(-2\) has order \(n\)
+since \(1+n/2\) is coprime to \(n\). Thus \(D_p\) is irreducible
+and \(x^{2^{n/2}}=1+x\) by Section~\ref{sec:twisted-torus}.
+If a prime \(\ell\le U\) divides \(2^n-1\), then
+\(\ord_\ell(2)\mid n\) and \(\ord_\ell(2)<U\), so this order
+divides four. Hence only 3 and 5 can occur. All the stated \(a\)
+are therefore coprime to \(2^n-1\) for large \(X\), giving degree
+and order preservation.
+
+To impose \(\gcd(n,2^n-1)=1\), discard the primes where \(Q\mid2^n-1\).
+Then \(\ord_Q(2)\mid4r\le2X^{0.1}\), so the possible \(Q\) divide
+\(\prod_{j\le2X^{0.1}}(2^j-1)\), giving \(O(X^{0.2})\) choices and
+at most \(O(X^{0.3})\) values of \(n\) in total.
+For \(\ell\mid r\) dividing \(2^n-1\), put \(d=\ord_\ell(2)\).
+Then \(d>4\), hence \(d>U\), and \(\ell d\mid n\).
+Counting all multiples of \(\ell d\) up to \(2X\) costs at most
+\((2X/U)\sum_{\ell\le2X}1/\ell=o(X/L^2)\).
+This proves the coprimality after negligible losses. The index
+formula and order bound follow from
+Sections~\ref{sec:twisted-index-valuation}
+and~\ref{sec:twisted-partition-order}.
+
+Here is a general distinctness argument. Suppose
+\(x^a=y^{\pm b}\) for a conjugate \(y\) of \(x\) and positive
+odd \(a,b\) coprime to \(2^n-1\), with \(2ab<n\).
+Choose \(w\) with \(w^b=x\), so \(w\) has degree \(n\) and
+\(y=w^{\pm a}\). Apply the half-degree Frobenius to the equality.
+For the plus sign this gives
+\((1+w^b)^a=(1+w^a)^b\); unless \(a=b\) the two polynomials
+differ in their least positive exponent. For the minus sign it gives
+\((1+w^b)^a(1+w^a)^b=w^{ab}\), impossible by the constant term.
+Both contradictions use the degree of \(w\).
+
+It remains to bound weights. Take \(l=\lceil\log_2(2X)\rceil\).
+Among all \(l\)-bit integers, all but \(o(X/L^2)\) have
+\(l/2+O(\sqrt{l\log l})\) ones by the binomial tail bound.
+The submask description of \(D_p\) gives between
+\(2^{\mathrm{wt}(p)-1}\) and \(2^{\mathrm{wt}(p)}\) terms,
+since toggling the lowest bit changes the residue modulo three.
+Let \(S\) be the set of submasks of \(p\). Every exponent of
+\(D_p\) belongs to \(S\) since subtraction of a submask needs no borrow.
+The identity
+\[
+                F_a(T^a)=\prod_{\zeta^a=1} D_p(\zeta T)
+\]
+follows by comparing roots and leading coefficients for odd \(a\).
+Thus \(a\) times every exponent in \(F_a\) is a sum of \(a\)
+members of \(S\).
+
+For an integer \(A\ge1\), put \(b=\lceil\log_2(2A)\rceil\).
+Partition the low \(l\) bits into blocks of length \(8A\), discarding
+a final incomplete block. A block is good if it contains a one
+followed by \(b\) zeros, reading from low to high.
+In a uniform block the number of occurrences has mean
+\(\mu=(8A-b)2^{-b-1}\ge1/2\). Overlapping occurrences are
+incompatible and disjoint ones independent. Its second moment is
+at most \(\mu+\mu^2\), so the probability of a good block is at
+least \(1/3\). Independence and the binomial lower-tail bound give
+at least \(\lfloor l/(8A)\rfloor/6\) good blocks except for a
+fraction \(\le\exp(-\lfloor l/(8A)\rfloor/24)\) of words.
+Take every dyadic \(A\) up to \(l/(C_B\log l)\) with \(C_B\)
+sufficiently large. The total loss remains \(o(X/L^2)\).
+
+For \(a\le A\), in each selected zero run the bits of a sum of
+\(a\) submasks are just the incoming carry, an integer below
+\(a\le2^{b-1}\). One bit is therefore forced to zero in every
+good block. The entire sum is below \(a2^l\), giving at most
+\[
+                a2^l\,2^{-\lfloor l/(8A)\rfloor/6}
+\]
+possible exponents. Using the smallest dyadic \(A\ge a\), so
+\(A<2a\), gives both asserted bounds by increasing \(C_B\) and
+decreasing \(c_B\) as necessary.
+\end{proof}
+
+\paragraph{A primitive example independent of the prime-distribution input.}
+At \(p=2309\), \(D_p\) is primitive with eleven terms.
+For the full range of odd \(a\) coprime to \(2^{2308}-1\)
+with \(2a^2<2308\), the weights are
+\[
+\begin{array}{c|rrrrrrrrr}
+ a&1&7&11&13&17&19&23&29&31\\\hline
+ \mathrm{wt}(F_a)&11&155&239&289&393&405&547&619&679 .
+\end{array}
+\]
+This gives eighteen distinct primitive polynomials including
+reciprocals. The verifier \path{scripts/check_twisted_power_weights.py}
+checks the full factorization, the prime-index powers, the first
+linear dependence for each power, and the submask sumsets.
