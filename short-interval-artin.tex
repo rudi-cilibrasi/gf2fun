@@ -1,0 +1,143 @@
+\clearpage
+\section{Short intervals for two sparse polynomial constructions under ERH}
+\label{sec:short-interval-artin}
+
+We use the conclusion of OpenAI's December 11, 2026 preprint
+\href{https://github.com/openai/math/tree/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}}
+as an explicit hypothesis (ERH). The argument here does not require
+the controlled predecessor estimates used in
+Section~\ref{sec:artin-twisted-powers}.
+
+\begin{theorem}\label{thm:short-interval-artin}
+Assume ERH. Write \(L=\log X\), \(Y=L/\log L\).
+Uniformly for \(X^{0.94}\le H\le X/2\) and all sufficiently large \(X\)
+there are
+\[
+             \gg \frac{H}{L\log L}
+\]
+primes \(X-H<p<X\) with \(p\equiv5\bmod8\),
+\(\ord_p(2)=p-1\), no odd prime divisor of \(p-1\) at most \(Y\),
+and \(\gcd(p-1,2^{p-1}-1)=1\).
+\end{theorem}
+
+\begin{proof}
+Let \(M=8\prod_{3\le q\le Y}q\), with \(q\) always prime.
+Use the reduced classes modulo \(M\) that are 5 modulo eight
+and different from 1 modulo every odd \(q\mid M\).
+Their fraction among reduced classes is
+\[
+       \rho=\frac14\prod_{3\le q\le Y}\left(1-\frac1{q-1}\right)
+                   \asymp\frac1{\log L}
+\]
+by Mertens' theorem, since the ratio to the product with \(1/q\)
+converges to a positive constant. We have \(M=X^{o(1)}\).
+The prime number theorem in progressions under GRH gives
+\((1+o(1))\rho H/L\) primes in the chosen classes. Indeed ERH for
+cyclotomic fields gives GRH for the Dirichlet factors, and the
+error \(O(\sqrt X\log^2(MX))\) per class is sufficient
+(see \href{https://doi.org/10.1090/mcom/3691}{Ernvall-Hyt\"onen and Paloj\"arvi}).
+
+The index of 2 is odd since 2 is a nonsquare. If it is greater
+than one, a prime \(q>Y\) dividing it forces complete splitting
+of \(p\) in \(K_q=\mathbb Q(\zeta_q,2^{1/q})\). Indeed \(p\equiv1\bmod q\)
+and 2 is a \(q\)-th power modulo \(p\). The degree is \(q(q-1)\)
+by Eisenstein at a prime over 2 in the cyclotomic field, where 2
+is unramified. Put
+\[
+             U=X^{0.44}/L^4,\qquad V=X^{0.53}L^2.
+\]
+For \(Y<q\le U\) use the uniform ERH splitting estimate in
+\href{https://arxiv.org/abs/math/0412262}{Moree's survey},
+Section 6, equation (11), at both endpoints. The total loss is
+\[
+ \ll \frac H L\sum_{q>Y}\frac1{q(q-1)}
+            +U\sqrt X L=o(\rho H/L).
+\]
+
+For \(U<q\le V\) retain the restriction modulo \(M\).
+Each chosen class gives one reduced class modulo \(Mq\)
+after imposing \(p\equiv1\bmod q\). The interval form of the
+Montgomery--Vaughan Brun--Titchmarsh inequality bounds the loss by
+\[
+ \sum_{U<q\le V}\frac{2\rho H}{(q-1)\log(H/(Mq))}
+ \le \left(\frac{2}{0.41}\log\frac{0.53}{0.44}+o(1)\right)
+                 \frac{\rho H}{L}.
+\]
+Here \(\log(H/(MV))\ge(0.41-o(1))L\), and the reciprocal prime
+sum follows from Mertens' theorem. The constant is below \(0.908\).
+Keeping the progression restriction in this range is important
+because \(\rho\) tends to zero.
+
+For \(q>V\), the order is at most \(X/V\). Counting the distinct
+prime divisors of \(\prod_{j\le X/V}(2^j-1)\) by its binary length
+costs \(O(X^{0.94}/L^4)=o(\rho H/L)\).
+
+Finally suppose a prime \(\ell\) divides both \(p-1\) and
+\(2^{p-1}-1\). Then \(\ell>Y\) and \(d=\ord_\ell(2)\) satisfies
+\(\ell d\mid p-1\). Also \(d>Y\), since otherwise \(d\mid4\)
+and \(\ell\mid15\). For \(\ell\le X^{0.2}\), Brun--Titchmarsh
+with modulus \(\ell d\le X^{0.4}\) gives total loss
+\[
+   \ll \frac H L\sum_{\ell\le X^{0.2},\,d>Y}
+       \frac1{(\ell-1)\varphi(d)}
+   \ll \frac H L\frac{\log L}{\sqrt Y}=o(\rho H/L),
+\]
+using \(\varphi(d)\ge\sqrt{d/2}\).
+For \(\ell>X^{0.2}\) and \(d\le X^{0.065}\), the binary length
+argument gives \(O(X^{0.13})\) choices for \(\ell\), each with
+at most \(X^{0.8}\) possible multiples up to \(X\).
+For \(d>X^{0.065}\) count all multiples of \(\ell d\) up to \(X\).
+The two bounds are \(O(X^{0.93})\) and
+\(O(X^{0.935}\log L)\), respectively. This proves the claim.
+\end{proof}
+
+\paragraph{Factors near the short-order bound.}
+Under ERH the extremum of Section~\ref{sec:short-order-extremum}
+satisfies, with \(B(n)\) as defined there,
+\[
+        D(n)=\max\{3n/7,B(n)\}+O(n^{0.94}).
+\]
+Indeed take \(X=n/7,\ H=X^{0.94}\). Each prime above gives
+\(7p<n<8p\) and \(3\nmid p-1\). The squarefree normalized pentanomial
+\[
+             1+T^{2p}+T^{6p}+T^{n-7p}+T^n
+\]
+has a factor of order \(7p\) and degree \(3(p-1)\), by the
+order-seven construction there. These give
+\(\gg n^{0.94}/(\log n\log\log n)\) distinct supports since
+\(6p\) is the largest interior exponent. The upper bound and
+the exceptional power-of-three term follow from the same classification.
+
+\paragraph{More degrees with whole irreducible polynomials.}
+Under ERH all three conclusions of the theorem in
+Section~\ref{sec:artin-twisted-powers} hold for
+\(\gg_B X/(\log X\log\log X)\) primes in \(X<p<2X\).
+Apply Theorem~\ref{thm:short-interval-artin} with upper endpoint
+\(2X\) and length \(X\). For \(n=p-1\), every prime at most
+\(\log(2X)/\log\log(2X)\) dividing \(2^n-1\) has binary order
+dividing four and is therefore 3 or 5. After decreasing \(c_B\)
+this ensures that every indicated power coprime to 30 preserves
+the order. The distinctness proof and both binary digit estimates
+apply unchanged, since they discard only \(o(X/(\log X)^2)\)
+integers. The common root order is at least
+\(\exp((\pi/\sqrt2-o(1))\sqrt n)\). This still leaves its
+primitivity open.
+
+\paragraph{Finite checks independent of ERH.}
+The verifier \path{scripts/check_short_interval_artin.py} uses
+\(H=X^{0.94}\). The columns count successive restrictions on primes
+in the interval, starting with the class 5 modulo eight, excluding
+small odd divisors of \(p-1\), testing the order of 2, testing the
+gcd, then requiring \(7X<8p\) for the displayed construction
+at \(n=7X\). This last restriction is automatic only for sufficiently
+large \(X\). The script verifies the exact order modulo \(7p\)
+for every prime passing the gcd step.
+\[
+\begin{array}{r|rrrrr}
+X & 5\bmod8 & \text{rough odd part} & \text{full order} &
+\text{coprime} & 7X<8p\\ \hline
+10^6&8016&3001&2848&2783&783\\
+10^7&59775&22382&21117&20634&6674\\
+10^8&454061&170116&160613&157010&58878
+\end{array}
+\]
