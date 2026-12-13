@@ -1,0 +1,189 @@
+\clearpage
+\section{Superquadratic orders from cancellations in two rows}
+\label{sec:two-row-trace-sections}
+
+Fix \(0<a<b,\ c\ge1\), and put
+\[
+ A(T)=1+T^a+T^b,\qquad B(T)=1+T^c,\qquad
+ f(X)=A(X^d)+X^mB(X^d).
+\]
+Here \(d,m\) are positive and may vary with the degree \(n\) of \(f\).
+Assume all five exponents are distinct, \(f\) is irreducible and
+the exponent gcd is one. The two rows need not be separated.
+We can absorb \(\gcd(a,b,c)\) into \(d\), so for the finite census
+we take \(\gcd(a,b,c)=1\). Also \(A,B\) must be coprime, since
+a common factor evaluated at \(X^d\) would divide \(f\) and have
+degree less than \(n\).
+
+\begin{theorem}\label{thm:two-row-trace-sections}
+For these pentanomials the root order \(R\) satisfies
+\(R\ge n^{2+\delta}\) for all sufficiently large \(n\), with some
+\(\delta>0\) depending only on \(a,b,c\), in each of the following cases.
+\begin{enumerate}
+\item \(c\) is a power of two, including one.
+\item \(A\) is primitive and \(c<b\).
+\item \(\max(b,c)\le20\), \(\gcd(a,b,c)=1\), except when \(b=c\)
+and this common width is odd.
+\end{enumerate}
+For \(a=1,\ b=2\) the explicit exponents in \(R\ge n^{s-o(1)}\)
+are
+\[
+\begin{array}{c|c|c}
+ c&s&\text{approximate value}\\\hline
+ 1&\log(2+\sqrt3)/\log((2+\sqrt3)/2)&2.111150\\
+ 2&\log((3+\sqrt{17})/2)/\log((3+\sqrt{17})/4)&2.201192
+\end{array}
+\]
+\end{theorem}
+
+For example, the first row applies to every irreducible member of
+\(X^n+X^{n-1}+X^2+X+1\). The second applies to
+\(X^n+X^{n-2}+X^2+X+1\) in odd degree. The assertion concerns
+the orders when irreducibility holds and does not assume either
+family contains infinitely many irreducibles.
+
+\paragraph{Four transitions.}
+Let \(D=\max(b,c)\). For \(\epsilon=0,1\) define
+\(C_\epsilon\big(\sum p_jT^j\big)=\sum_{j\ge0}p_{2j+\epsilon}T^j\).
+On the space \(V\) of binary polynomials of degree less than \(D\)
+use the four linear maps
+\[
+             P\longmapsto C_\epsilon(PH),\qquad H\in\{A,B\}.
+\]
+They preserve \(V\) since \(\deg(PH)\le2D-1\). Define
+\[
+      W_k(P)=\operatorname{wt}\big(P(T)(A(T)+YB(T))^{2^k-1}\big).
+\]
+Then \(W_0(P)=\operatorname{wt}(P)\) and
+\[
+             W_{k+1}(P)=\sum_{H,\epsilon} W_k(C_\epsilon(PH)).
+ \tag{1}
+\]
+Indeed write \(2^{k+1}-1=1+2(2^k-1)\). The parity of the \(Y\)
+exponent chooses \(H\) in the first factor and the parity of the
+\(T\) exponent chooses the section of \(PH\). The remaining power
+is a square.
+
+Suppose every state has a path of length at most \(l\) to zero.
+Since zero is absorbing, at most \(4^l-1\) of the \(4^l\)
+transition strings of length \(l\) from any state have nonzero
+output. Thus
+\[
+  \operatorname{wt}(f^{2^k-1})\le W_k(1)
+           \ll_D \lambda^k,\qquad \lambda=(4^l-1)^{1/l}<4
+\]
+for the least such \(l\). Substitution \(T=X^d,Y=X^m\) can only
+merge terms or cancel them. More generally any bound of this form
+with \(2<\lambda<4\) suffices. Take \(2^k\) minimal with \(2^k\)
+times the largest support gap at least \(R\), so \(2^k\ll R/n\).
+By the full trace period in Section~\ref{sec:sparse-trace-power-gaps}
+and Theorem~\ref{thm:sparse-trace-distance}, for \(R\le n^4\)
+we have
+\[
+      R n^{-o(1)}\le\operatorname{wt}(f^{2^k-1})
+                       \ll_D (R/n)^{\log_2\lambda}.
+\]
+Hence \(R\ge n^{\log\lambda/\log(\lambda/2)-o(1)}\) whenever
+\(3\le\lambda<4\), also valid directly if \(R>n^4\).
+This exponent is strictly above two.
+
+\paragraph{Binomial width a power of two.}
+Take \(L=2^j\ge2D\) minimal. A sequence of \(j\) transitions
+using \(B\) extracts the coefficients of \(PB^{L-1}\) in any
+chosen residue class modulo \(L\), dividing the indices after
+subtracting the residue by \(L\). This follows by iterating
+\(C_\epsilon(FG^2)=C_\epsilon(F)G\), choosing the residue bits
+from lowest to highest. Put \(Q=1+T+\cdots+T^{c-1}\).
+For \(L-c\le r<L\) the extracted polynomial is
+\[
+               Q\sum_{i\equiv r\bmod c} [T^i]P.
+ \tag{2}
+\]
+Indeed \(PB^{L-1}=P(1+T^{cL})/(1+T^c)\).
+For exponents \(r+sL\), \(0\le s<c\), the coefficient is the
+same residue sum since \(r\ge D\) and \(c\mid L\). All later
+coefficients at this residue vanish by degree.
+
+Thus \(j\) steps lead to zero or \(Q\). From \(Q\) at least one
+\(A\) transition gives a polynomial whose reduction modulo \(T^c+1\)
+has a zero coefficient among the first \(c\) positions.
+Otherwise interleaving the two reductions gives
+\[
+         AQ\equiv 1+T+\cdots+T^{2c-1}\pmod{T^{2c}+1}.
+\]
+This is impossible since the multiplicities at one on the left,
+on the right and in the modulus are \(c-1,2c-1,2c\), respectively,
+using \(A(1)=1\). Choose the corresponding missing residue in (2)
+to reach zero. This gives \(l\le2j+1\).
+
+\paragraph{Primitive trinomial and shorter binomial.}
+Here \(D=b\). Let \(U=C_0(A\,\cdot)\), \(V_1=C_1(A\,\cdot)\)
+and let \(\alpha\) be a root of \(A\). Evaluation identifies the
+state space with \(\mathbb F_{2^b}\), and
+\[
+             U(P)(\alpha)^2+\alpha V_1(P)(\alpha)^2=0 .
+\]
+If either image is zero then both are zero and \(AP=0\).
+Thus both maps are permutations. Their positive compositions
+include \(UV_1^{-1}\) since every permutation has finite order.
+It acts by multiplication by \(\sqrt\alpha\), a generator.
+Every nonzero state can therefore be sent to every other nonzero
+state. Since \(c<b\), the odd section of \(PB\) has degree at most
+\(b-2\) and hence the corresponding map has a nonzero kernel.
+Send the state into this kernel and then to zero.
+
+\paragraph{The obstruction at equal odd widths.}
+If \(b=c\) is odd then both \(A,B\) are squarefree.
+For \(A\) this follows from the derivative, since for odd \(a\)
+a nonzero derivative root has \(T^a=T^b\), and for even \(a\)
+the derivative is a monomial. For either \(H=A,B\), if a section
+of \(PH\) is zero then \(PH\) is a square or \(T\) times a square.
+As \(H\) is squarefree with constant one, \(H\mid P\), forcing
+\(P=0\). Thus all four maps are permutations and \(W_k(1)\ge4^k\).
+This identifies a limitation of the bivariate estimate. Cancellations
+after the univariate substitution remain possible.
+
+\paragraph{Explicit rates.}
+For \(a=1,b=2\) order the nonzero states as \(1,T,1+T\).
+Counting transitions from rows to columns and dropping zero gives
+\[
+        M_1=\begin{pmatrix}3&0&1\\1&2&1\\1&1&1\end{pmatrix},
+        \qquad
+        M_2=\begin{pmatrix}1&0&2\\0&1&2\\1&1&2\end{pmatrix}.
+\]
+The characteristic polynomials are
+\((x-2)(x^2-4x+1)\) and \((x-1)(x^2-3x-2)\), respectively.
+Their roots are distinct, so (1) gives the required bounds with
+\(\lambda=2+\sqrt3,(3+\sqrt{17})/2\), respectively.
+
+\paragraph{Exhaustive widths.}
+The verifier \path{scripts/check_two_row_sections.cpp} constructs
+all four arrows from every state and runs breadth-first search
+from zero on the reversed graph. Each row below gives the width
+\(D\), number of admissible triples, count with unreachable states,
+and largest finite radius \(l\) among triples with all states reaching
+zero. Triples are counted with both orientations of the trinomial.
+\[
+\begin{array}{r|rrr@{\qquad}r|rrr}
+ D&\#&\text{fail}&l&D&\#&\text{fail}&l\\\hline
+ 2&2&0&2 &12&118&0&11\\
+ 3&6&2&3 &13&202&12&11\\
+ 4&12&0&4 &14&167&0&12\\
+ 5&24&4&6 &15&224&8&11\\
+ 6&28&0&6 &16&241&0&14\\
+ 7&47&6&8 &17&348&16&14\\
+ 8&55&0&8 &18&274&0&14\\
+ 9&82&6&9 &19&443&18&14\\
+10&87&0&9 &20&372&0&15\\
+11&141&10&11&&&&
+\end{array}
+\]
+There are 2,873 triples. Each of the 82 failures has equal odd
+widths, leaving 2,791 triples with the superquadratic bound.
+
+Run \path{scripts/check_two_row_sections.py} for the full check.
+It builds the C++ verifier, independently enumerates the admissible
+triples and checks the two small transition matrices. Through width
+eight it also computes the radii by forward iteration and compares
+(1) at \(P=1\) with direct bivariate multiplication for exponents
+\(1,3,7,15,31\).
