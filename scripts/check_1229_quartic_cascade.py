@@ -73,7 +73,8 @@ def census(exe, branch, source):
 
 
 def query(exe, values, *args):
-    buf = check_output([exe, *args], input=np.asarray(values, dtype="<i8").tobytes())
+    cmd = exe if isinstance(exe, list) else [exe]
+    buf = check_output([*cmd, *args], input=np.asarray(values, dtype="<i8").tobytes())
     return np.frombuffer(buf, dtype="<i8").reshape(len(values), 2)
 
 

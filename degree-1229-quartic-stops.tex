@@ -1,0 +1,104 @@
+\clearpage
+\section{A sextic pencil and 30,668 further quartic reductions}
+\label{sec:1229-quartic-stops}
+
+Keep the two signed equations, notation and cost convention of
+Section~\ref{sec:1229-quartic-cascade}. The extra identities below
+give the following improvement.
+
+\begin{theorem}
+Adjoining the \(30{,}668\) recorded relations reduces the minimum
+joint quartic support from \(2{,}538{,}974\) to \(2{,}525{,}436\)
+modulo every nontrivial divisor of \(C\). The individual minima
+become \(2{,}334{,}965\) and \(190{,}493\), respectively.
+\end{theorem}
+
+\paragraph{A source with two cubics over each noncube.}
+Use the degree-six map
+\[
+                    F(T)=(T^2+T)^3.
+\]
+For a noncube \(v\in B^\times\), the three solutions to \(y^3=v\)
+are conjugate of degree three. Their sum vanishes, so each has
+absolute trace zero in \(\mathbb F_{q^3}\). Hence \(T^2+T=y\)
+has both roots there. Their degrees must be three, giving exactly
+two irreducible cubics. For a cube \(v\ne0\) the three \(y\)'s
+are rational. Exactly \(85\) such fibres split completely, since
+the three absolute traces vanish together precisely when
+\(\operatorname{Tr}_{B/\mathbb F_4} y=0\), and there are \(255\)
+nonzero elements in this kernel. For the other \(256\) cube fibres,
+two traces are one and the third vanishes. Zero and infinity have
+only rational preimages. Thus the entire projective pencil uses
+\(1{,}364\) irreducible cubics and otherwise only factors of degrees
+one and two. These counts persist under each substitution
+\(T=M(X)=(aX+b)/(cX+d)\) in \(\operatorname{PGL}_2(B)\).
+
+\paragraph{Locating a target.}
+Set \(N=aX+b,\ D=cX+d,\ N'=hN(R),\ D'=hD(R)\).
+Write \(V=N(N+D)(D')^2,\ V'=N'(N'+D')D^2\).
+The compact numerator for \(F\circ M\) is
+\[
+ V^3+(V')^3=(V+V')(V+\omega V')(V+\omega^2 V'),
+ \qquad \omega=[236],\quad \omega^2+\omega+1=0.
+\]
+With \(W=Xh+u,\ \delta=ad+bc\), the first factor is
+\(\delta W(\delta W+DD')\), a product of two polynomials of
+degree at most three. Search the other two sextics for a quartic
+divisor, then check the opposite sextic. The two projectivities
+\(M,M+1\) give the same map, so one representative suffices.
+We also use the degree-four map \(T(T+1)^3\) of
+Section~\ref{sec:1229-seroussi-a4-quartic} with the same
+projective substitutions.
+
+In either case, for numerator \(A\) and denominator \(D^e\)
+of the composed map of degree \(e\), the full compact \(J\) satisfies
+\[
+ J(x)^q=h(x)^{eq}D(x)^e\prod_{t\in B}(A(x)+tD(x)^e).
+\]
+All source logarithms have cost zero in the stated convention.
+For each saved certificate, full factorization of \(J\) leaves only
+the target quartic and possibly one further quartic after dropping
+factors of degree at most three. Every such partner is reducible
+by the previous section alone. In particular no circular use of
+the new equations is needed.
+
+\paragraph{Scalar circles and verification.}
+For the scalar circles of Section~\ref{sec:1229-seroussi-eleven-circle-logs}
+we store \(a,c,\rho\) with \(\operatorname{Tr}_{B/\mathbb F_2}\rho=1\)
+and \(\rho\ne ac\). For \(Z=Xh+auX+ch\) check divisibility of
+\(Z(Z+W)+\rho W^2\) by the indicated quartic. This is the product
+of a compact cubic and its conjugate over \(\mathbb F_{q^2}\).
+The remaining degree is two and all circle sources are scalar norms.
+
+The archive \path{data/degree-1229-quartic-stops.txt.gz} records
+one relation per new label. Each row begins with type \(1,4,6\)
+and the packed quartic, then the three circle parameters or the
+four entries of \(M\) and the partner mask (zero for none).
+The program \path{scripts/check_1229_quartic_stops.py} verifies
+that all these quartics were individually unresolved and checks
+every identity. The counts are
+\[
+\begin{array}{lrr}
+ &\text{no partner}&\text{one partner}\\ \hline
+ \text{scalar circle}&11{,}938&0\\
+ \text{degree four}&7{,}767&2{,}705\\
+ \text{degree six}&5{,}505&2{,}753
+\end{array}
+\]
+Make these labels additional stops in the previous section's trees.
+Only \(2{,}987\) and \(230\) occur directly among the unresolved
+targets, but propagation determines \(12{,}569\) and \(970\)
+additional occurrences, including the direct hits. Repeating the
+edge cut test on the remaining terms gives
+\[
+\begin{array}{lrrrr}
+ &\text{singletons}&\text{pairs costing 0}&
+ \text{pairs costing 1}&\text{pairs costing 2}\\ \hline
+ 11&2{,}334{,}707&3&50&104\\
+ 15&190{,}491&0&0&1\\
+ \text{both}&2{,}525{,}108&3&72&128
+\end{array}
+\]
+This proves the minima for the enlarged system. Unrecorded pencils
+could improve them further. The cubic terms introduced by these
+reductions still need logarithms for the original order problem.

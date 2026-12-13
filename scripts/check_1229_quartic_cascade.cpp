@@ -4,6 +4,8 @@
 #include <cassert>
 #include <cstdint>
 #include <cstdio>
+#include <cstring>
+#include <unordered_set>
 #include <vector>
 using namespace std;
 using U = uint64_t;
@@ -185,7 +187,10 @@ U child(U parent) {
   return r;
 }
 constexpr int fail = 100;
-bool known(U v) { return v == sib(v) || pencil(v) != 0; }
+unordered_set<U> stops;
+bool known(U v) {
+  return v == sib(v) || pencil(v) != 0 || (!stops.empty() && stops.count(v));
+}
 // A failure must terminate at an actual unsolved leaf. Depth exhaustion
 // aborts the verification rather than recording a failure.
 int down(U v, int depth = 0) {
@@ -229,7 +234,19 @@ Row classify(U v) {
   assert(r == fail);
   return {w | (U(d) << 44), mask};
 }
-int main(int argc, char **) {
+int main(int argc, char **argv) {
+  if (argc >= 3 && !strcmp(argv[1], "--stops")) {
+    FILE *file = fopen(argv[2], "rb");
+    assert(file);
+    U v;
+    while (fread(&v, sizeof(v), 1, file))
+      stops.insert(v);
+    assert(feof(file));
+    fclose(file);
+    argc -= 2;
+    argv += 2;
+  }
+  assert(argc == 1 || (argc == 2 && !strcmp(argv[1], "info")));
   init();
   prepare();
   for (int i = 1; i < q; i++)
