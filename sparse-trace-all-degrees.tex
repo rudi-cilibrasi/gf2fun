@@ -1,0 +1,257 @@
+\clearpage
+\section{A five-thirds order bound in every degree}
+\label{sec:sparse-trace-all-degrees}
+
+\begin{theorem}\label{thm:sparse-order-all-degrees}
+Every irreducible binary pentanomial of degree \(n\) with exponent
+gcd one has root order
+\[
+                         R\ge n^{5/3-o(1)} .
+\]
+For exponent gcd \(g\) the bound is \(g(n/g)^{5/3-o(1)}\)
+as \(n/g\to\infty\).
+\end{theorem}
+
+The key is a lower bound on the minimum distance of the associated
+irreducible cyclic code. It does not require a prime divisor of
+full binary degree. All densities below use the uniform probability
+measure on \(\mathbb Z/R\mathbb Z\).
+
+\begin{theorem}\label{thm:sparse-trace-distance}
+Fix \(w\ge3\) and \(C>1\). Let \(z\) have degree \(n>1\) and
+order \(R\le n^C\), and suppose its binary minimal polynomial
+\(f=\sum_{e\in E}X^e\) has weight at most \(w\) and exponent gcd one.
+Then uniformly for every \(c\in\mathbb F_{2^n}^\times\),
+\[
+ S(c)=\{j\bmod R:\operatorname{Tr}_{2^n/2}(cz^j)=1\}
+ \qquad\text{satisfies}\qquad |S(c)|\ge R n^{-o(1)} .
+\]
+\end{theorem}
+
+\paragraph{A basis with small projections.}
+Write \(d(q)=\ord_q(2)\) for \(q\mid R\), with \(d(1)=1\).
+There is a set \(B\subset\mathbb Z/R\mathbb Z\) such that
+\[
+ \{z^b:b\in B\}\text{ is a binary basis},\qquad
+                    |B\bmod q|\le d(q)\quad(q\mid R).
+ \tag{1}
+\]
+Indeed \(n=\operatorname{lcm}_{p\mid R}d(p)\) over the distinct
+prime factors, by the normalization argument in
+Section~\ref{sec:sparse-trace-mixing}, which uses no weight restriction.
+Adjoin \(z^{R/p}\) in any fixed order of these primes, calling
+the successive relative degrees \(m_p\). Take \(B\) to consist of
+the sums \(\sum_p i_pR/p\), \(0\le i_p<m_p\). Successive power
+bases give the first assertion. Modulo \(q\), only those \(p\)
+with \(v_p(q)=v_p(R)\) can contribute. The product of the \(m_p\)
+over these primes is at most the degree obtained by adjoining just
+their elements, since deleting earlier adjunctions can only increase
+a relative degree. This degree divides \(d(q)\). In particular (1)
+also holds when \(R\) has repeated prime factors.
+
+A set of period \(q\mid R\) means the inverse image of a subset
+of residues modulo \(q\). If \(S(c)\) is covered by such sets
+of densities \(\mu_i\) and periods \(q_i\), then
+\[
+                         \sum_i d(q_i)\mu_i\ge1 .
+ \tag{2}
+\]
+In fact each translate of \(B\) meets \(S(c)\), since multiplication
+by a power of \(z\) preserves the basis property and the trace pairing
+is nondegenerate. The probability that a random translate meets the
+\(i\)-th set is at most \(|B\bmod q_i|\mu_i\). No independence of the
+sets or their periods is needed.
+
+\paragraph{Changing the trace coefficient.}
+Partition the primes \(p\mid R\) according to the subset
+\(A=\{e\in E:p\mid e\}\). Each such subset contains zero and is
+proper by normalization. Write \(M_1,\ldots,M_k\) for the products
+of the full prime powers in the nonempty groups and \(A_i\) for
+the corresponding subsets. Thus \(k\le K=2^w\), the \(M_i\)
+are coprime with product \(R\), and
+\[
+           \gcd(a-b,M_i)=1\quad(a\in A_i,\ b\in E\setminus A_i).
+ \tag{3}
+\]
+Put \(H=\langle2\rangle\bmod R\). For any \(h\in H\), let
+\[
+        c'=c\sum_{a\in A_i}z^{ah}
+           =c\sum_{b\in E\setminus A_i}z^{bh}.
+\]
+The equality follows by Frobenius, and \(c'\ne0\) since no proper
+nonempty subsum of \(f(z)\) vanishes. Indeed at most one of two
+complementary subsums contains the leading term. Trace linearity gives
+\[
+ S(c')\subset
+ \bigcup_{\substack{a\in A_i\\ b\in E\setminus A_i}}
+               ((S(c)-ah)\cap(S(c)-bh)).
+ \tag{4}
+\]
+We will choose \(h\) separately at each application. The freedom
+to change \(c\) allows the two sides of (4) to use different taps
+even when no single tap is isolated modulo every prime.
+
+\paragraph{One reduction of a period.}
+Fix \(0<\delta<1\). For a set \(F\) of period \(q\mid R\)
+write \(q=q_0q_1\) with \(q_1=\gcd(q,M_i)\), and let \(\mu(F)\)
+denote its density. For any \(0<\theta<1\) one can cover \(F\) by
+a remainder \(U\subset F\) and at most \(\tau(R)\) sets of periods
+\[
+          q_0 t,\qquad t\mid q_1,\quad d(t)\le n^\delta,
+ \tag{5}
+\]
+each of density at most \(\mu(F)/\theta\). Moreover for every
+cross difference \(a-b\) in (3),
+\[
+ \mathbb E_{h\in H}\mu((U-ah)\cap(U-bh))
+                 \le (\tau(R)\theta+n^{-\eta})\mu(F)
+ \tag{6}
+\]
+for some \(\eta>0\) depending only on \(\delta,C\), for all
+sufficiently large \(n\).
+
+For each period in (5) take all residue classes where the conditional
+density of \(F\) exceeds \(\theta\). Their union for that period has
+the required density by averaging. Remove all these sets from \(F\)
+to obtain \(U\), still of period \(q\). At each period in (5) its
+conditional densities are at most \(\theta\), so the squared norm
+of the conditional expectation of \(1_U\) is at most
+\(\theta\mu(U)\).
+
+Use additive Fourier series with normalized counting measure.
+A character of exact order \(r\mid q\) is constant on classes
+modulo \(r\). For \(t=\gcd(r,M_i)\) with \(d(t)\le n^\delta\),
+this character occurs in the projection onto period \(q_0t\).
+Thus the total squared Fourier mass at such characters is at most
+\(\tau(R)\theta\mu(U)\) by Parseval, including the constant term.
+For each remaining character \(\chi\), the character
+\(x\mapsto\chi((a-b)x)\) has order \(r'=r/\gcd(r,a-b)\)
+divisible by \(t\), by (3). Consequently \(d(r')>n^\delta\).
+The reduction of \(H\) modulo \(r'\) is uniform on a subgroup
+of size \(d(r')>(r')^{\delta/(2C)}\). By
+\href{https://doi.org/10.1016/j.crma.2007.01.019}{Bourgain's
+arbitrary-modulus subgroup bound, Remark (2), equation (1)},
+\[
+            \left|\mathbb E_{h\in H}\chi((a-b)h)\right|
+                       \le n^{-\eta}.
+\]
+Here the additive character on modulus \(r'\) is primitive and
+\(r'>n^\delta\), so the saving in \(r'\) gives a fixed power
+saving in \(n\). Expanding the averaged correlation by Parseval
+now proves (6).
+
+\paragraph{Processing the groups.}
+Suppose for a contradiction that \(\mu(S(c))\le n^{-\epsilon}\)
+for arbitrarily large \(n\), with \(0<\epsilon<1\) fixed.
+Set \(\delta=\epsilon/(4K)\) and take \(\eta\) from (6).
+Choose positive constants \(\lambda_i=3^{i-1}\lambda\)
+for \(1\le i\le K\) with
+\[
+          \sum_{i=1}^K\lambda_i<\min(\epsilon/4,\eta/2).
+\]
+We describe one round starting with a cover of \(S(c)\) by
+sets already of periods with \(d(q)\le n^{K\delta}\), and one
+additional set of unrestricted period and density \(D\).
+Initially the first list is empty and the additional set is \(S(c)\).
+
+At stage \(i=1,\ldots,k\) the active sets have periods \(q\)
+satisfying \(d(\gcd(q,M_j))\le n^\delta\) for \(j<i\).
+Their total density (sum with multiplicities) is at most
+\[
+                         D n^{\sum_{j<i}\lambda_j+o(1)} .
+\]
+Apply (5) to each active set with \(\theta=n^{-\lambda_i}\).
+Use the union \(U_*\) of the remainders. If there are \(L\) active
+sets, the averaged correlation in (6) for \(U_*\) is bounded by
+\(L\) times the sum of the individual right sides. To justify this
+even for different periods, majorize \(1_{U_*}\) by the sum of
+the remainder indicators in the nonnegative correlation. For each
+frequency the squared modulus of the sum of coefficients is at
+most \(L\) times the sum of their squared moduli. The proof of
+(6) bounds the sum of squared moduli weighted by the \emph{absolute}
+multipliers, so the same estimate applies.
+
+Choose \(h\) making the total measure of the intersections in
+(4) using \(U_*\) at most its average. Save their union as an
+error set. Its density is at most
+\[
+ D n^{\sum_{j<i}\lambda_j-\lambda_i+o(1)}
+                         \le D n^{-\lambda+o(1)} .
+\]
+For all other points of (4), it suffices to keep every translate
+by \(-eh\), \(e\in E\), of the sets in (5), the previously saved
+errors and the already completed sets. The translates from (5)
+are the next active sets. Their periods retain all preceding
+restrictions and satisfy the new one, and their total density is
+at most \(D n^{\sum_{j\le i}\lambda_j+o(1)}\). At every stage
+\(L\le(w\tau(R))^K=n^{o(1)}\), accounting for the losses used
+above. Each stage replaces the coefficient by a nonzero one.
+
+At the end of the round the active sets have \(d(q)\le n^{K\delta}\)
+by the lcm formula for coprime moduli. Add them to the completed
+list. The union of saved errors and their required translates
+has density at most \(D n^{-\lambda+o(1)}\), as each error is
+copied at most \(w^K\) times. Use this union as the single
+unrestricted set in the next round.
+
+After a fixed number of rounds greater than \(2/\lambda\),
+the unrestricted density is \(o(1/n)\). The completed sets have
+total density at most \(n^{-3\epsilon/4+o(1)}\), since a fixed
+number of translations per set per round costs only a constant
+and \(D\le n^{-\epsilon}\) throughout. The left side of (2)
+is now at most
+\[
+       n^{\epsilon/4} n^{-3\epsilon/4+o(1)}+n\,o(1/n)=o(1),
+\]
+a contradiction. This proves Theorem~\ref{thm:sparse-trace-distance}.
+
+\begin{corollary}
+For a normalized binary irreducible of any bounded weight, measured
+from either end of the support, the second positive distance to
+a term is at most \(R^{3/4}n^{-1/4+o(1)}\).
+\end{corollary}
+\begin{proof}
+For \(R\ge n^{5/3}\) the assertion is immediate. Otherwise write
+\(X_0=R^{3/4}n^{-1/4}\). Suppose the reciprocal polynomial has at
+most one positive exponent through some \(1\le X<n\).
+The trace prefix argument of Section~\ref{sec:sparse-trace-mixing}
+applies with this \(X\) and any fixed weight bound \(w\).
+Indeed the logarithmic derivative is unchanged through \(X\);
+for tap one, zeros have density at least \(1/w\) since an irreducible
+of degree above one has odd weight. For a prime dividing both the
+tap and \(R\), the partial sum argument uses at most \(w\) shifts.
+Thus for some \(c\ne0\), Chebyshev's inequality and (C) there give
+\[
+ \begin{aligned}
+ \mu(S(c))
+ &\ll_w \frac{R^2}{n^2 X^2}\max_{0\le Y\le X}V_Y\\
+ &\le n^{o(1)}\left[
+    (X_0/X)^2+\frac{R n^{-5/6}+R^{5/6}n^{-7/12}}{X}
+ \right].
+ \end{aligned}
+\]
+Both terms in the numerator of the fraction are at most \(X_0\)
+for \(R\le n^{5/3}\). Theorem~\ref{thm:sparse-trace-distance}
+therefore forces \(X\le X_0 n^{o(1)}\). Take \(X\) one less
+than the second positive exponent, and use reciprocation for
+the other end.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sparse-order-all-degrees}]
+The two distances for a normalized pentanomial sum to \(n\),
+since both reach the middle term. Thus \(n\le R^{3/4}n^{-1/4+o(1)}\),
+giving the stated exponent. For \(f=F(X^g)\) use the normalized
+irreducible \(F\) and multiply its root order by \(g\) as in
+Section~\ref{sec:two-row-order}.
+\end{proof}
+
+\paragraph{Finite checks.}
+The script \path{scripts/check_sparse_trace_all_degrees.py}
+checks every normalized irreducible of degrees two through ten,
+including all weights. Among 223 polynomials, 117 give multiple
+prime groups and six have a repeated prime in the root order.
+The script checks all 1,130 basis projections, tests every translate
+of the basis against all 140,581 nonzero trace words, and verifies
+both partial sum identities and inclusion (4) for 2,146,278
+coefficient changes. These checks concern the exact algebraic
+steps, independently of the asymptotic Fourier estimates.
