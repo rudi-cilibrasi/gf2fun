@@ -114,6 +114,89 @@ preimages of order \(1229(2^{18}-1)\), all of degree
 \nolinkurl{scripts/check_sparse_prescribed_factors.py} checks the
 seed and these order computations.
 
+\paragraph{A single large orbit using a positive proportion of Artin primes.}
+Assume the positive lower proportion of primes \(p\) with
+\(\ord_p(2)=p-1\) asserted for base 2 by
+\href{https://hexagonmath.org/2610.00228v1}{Bhargava's October 2026
+preprint}. This uses the marked Type II estimates of OpenAI.
+Only this paragraph and its proof use the additional hypothesis.
+Then for any
+\[
+             1<s<8/5,\qquad 0<\gamma<1-\frac{5(s-1)}3,
+\]
+a positive lower density of degrees \(n\) admit at least
+\(n^{3-s-2\gamma-\epsilon}\) distinct squarefree pentanomials sharing
+one irreducible factor of degree \(>n^\gamma\) and order \(>n^s\),
+for each fixed \(\epsilon>0\).
+In particular at \(s=3/2\), every fixed \(\gamma<1/6\) with
+\(\gamma>0\) allows at least \(n^{7/6}\) supports.
+Each polynomial has exponent gcd exactly the same prime \(p\mid n\).
+The common factor has degree \(e(p-1)\) and order \(p(2^e-1)\),
+where \(e\) is prime. All the polynomials also share a primitive
+factor of degree \(e\).
+
+\begin{proof}
+Take constants \(\gamma<a<b<1\) and \(u<v\) such that
+\[
+ s-a<u<v<\tfrac85(1-b),\qquad
+ 3(1-b)-v>3-s-2\gamma-\epsilon .
+\]
+These are possible by taking \(a,b\) sufficiently close to \(\gamma\)
+and \(u,v\) just above \(s-a\).
+On \([X,2X)\) use Artin primes in \([X^a,X^b]\). Their reciprocal
+sum is bounded below as in the positive-density argument above.
+Take \(P\) to be the product of all primes in
+\([u\log_2 X,v\log_2 X]\). By the prime number theorem \(P>X^\delta\)
+for some \(\delta>0\). Discard primes \(p\equiv1\bmod P\), costing
+at most \(O((\log X)/P)\) in the reciprocal sum by counting all
+integers \(1+jP,\ j\ge1\). For each remaining \(p\), choose one
+prime \(e\mid P\) not dividing \(p-1\).
+
+Write \(h=n/p,\ q=2^e\), and fix a primitive \(\beta\in\mathbb F_q\)
+for each chosen \(e\). We have \(X^u\le q\le X^v\) and
+\(X/p\le h<2X/p\). In particular \(q/h\) grows by a fixed power of
+\(X\) since \(u+a>s>1\). Also \(q\le (X/p)^{8/5-\xi}\)
+for some fixed \(\xi>0\). The prescribed-factor theorems give
+\(\gg h^3/q\) normalized squarefree degree-\(h\) pentanomials
+with root \(\beta\), except for \(O((X/p)^{1-\eta})\) choices
+of \(h\), with uniform \(\eta>0\). Indeed put \(H=X/p\).
+For \(q<H^{3/2-\xi'}\) use
+Theorem~\ref{thm:jacobi-primitive-factor} with a fixed small
+\(\xi'>0\). In the remaining range the proof of
+Theorem~\ref{thm:prescribed-factors-density-one} applies with
+\(N=H\), replacing its energy estimate by
+\(O(qH^{1+2\xi'+o(1)})\). The summed energies have the same loss,
+so the bound on the number of bad degrees there becomes
+\(O(q^{5/2}H^{-3+3\eta+2\xi'+o(1)})\).
+Taking \(4\eta+2\xi'<5\xi/2\) suffices.
+Summing over \(p\) loses \(o(X)\) pairs as before, and each \(n\)
+has \(O_a(1)\) eligible prime divisors. This gives positive lower
+density. The number of distinct supports after substituting \(X^p\)
+is at least a constant times \(X^{3(1-b)-v}\), as required.
+
+Since \(e\) is coprime to \(p-1\) and \(p-1>e\), we have
+\(p\nmid q-1\). There is exactly one \(\alpha\in\mathbb F_q\)
+with \(\alpha^p=\beta\), and it is primitive. The other roots are
+\(\alpha\zeta\) for \(\zeta\) of order \(p\), all of order
+\(p(q-1)>n^s\). Their binary degree is
+\(\operatorname{lcm}(e,p-1)=e(p-1)>n^\gamma\).
+Thus all \(e(p-1)\) such roots over the \(e\) conjugates of
+\(\beta\) form a single orbit.
+\end{proof}
+
+For a finite instance take \(p=1229\), \(e=23\), and
+\(\beta\) a root of \(X^{23}+X^5+1\). Three normalized squarefree
+degree-1229 seeds have taps
+\((351,1053,1163)\), \((643,765,1077)\) and \((693,735,789)\).
+Substituting \(X^{1229}\) gives degree \(1510441\) and a common
+degree-28244 factor of order \(10309598003\), along with a common
+primitive degree-23 factor. With the primitive seed of degree
+1227 and taps \((15,38,53)\), the same substitution has exactly two
+irreducible factors, of degrees 1227 and 1506756. The latter has
+order \(1229(2^{1227}-1)\). This last example uses only coprimality
+of the seed degree with \(1228\). See
+\path{scripts/check_sparse_prescribed_factors.py}.
+
 \subsection*{Explicit proportions of degrees}
 \begin{corollary}
 Fix \(1<s<8/5\). For small fixed \(\gamma>0\) the lower natural

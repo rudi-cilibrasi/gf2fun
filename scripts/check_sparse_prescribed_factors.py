@@ -1,6 +1,8 @@
 """Verify the examples for the prescribed primitive factor theorem using python-flint."""
 
-from math import gcd, lcm
+import json
+from math import gcd, lcm, prod
+from pathlib import Path
 
 from flint import fmpz, nmod_poly
 
@@ -99,6 +101,33 @@ def main():
     if (p*seed_order, lifted_degree, factor_count, remainder) != (322173747, 11052, 2, 0):
         raise ArithmeticError("degree or order of a lifted factor failed")
     print("Degree 1510441: two factors of degree 11052 have root order 322173747.")
+
+    # A single large orbit above each primitive factor when gcd(e,p-1)=1.
+    mask = (1 << 23) + (1 << 5) + 1
+    if not is_primitive(polynomial(mask)):
+        raise ArithmeticError("degree-23 seed factor is not primitive")
+    rows = list(supports(p, powers(mask, 1, p)))
+    if rows != [(351, 1053, 1163), (643, 765, 1077), (693, 735, 789)]:
+        raise ArithmeticError("degree-23 support census failed")
+    for a, b, c in rows:
+        f = X**p + X**a + X**b + X**c + 1
+        if f % polynomial(mask) or f.gcd(f.derivative()) != 1:
+            raise ArithmeticError("squarefree degree-23 multiple failed")
+    field = X**1227 + X**53 + X**38 + X**15 + 1
+    path = Path(__file__).resolve().parents[1]/"data"/"mersenne-1207-1228-factors.json"
+    divisors = json.loads(path.read_text())["1227"]
+    order = 2**1227 - 1
+    if prod(divisors) != order or not all(fmpz(r).is_prime() for r in divisors):
+        raise ArithmeticError("degree-1227 factorization failed")
+    if X.pow_mod(order, field) != 1 or any(X.pow_mod(order//r, field) == 1 for r in divisors):
+        raise ArithmeticError("degree-1227 generator failed")
+    for e, large in ((23, 28244), (1227, 1506756)):
+        R = 2**e - 1
+        if gcd(p, R) != 1 or lcm(e, p-1) != large or e*p != e+large:
+            raise ArithmeticError("the lift does not have exactly two orbits")
+        if e == 23 and (p*R != 10309598003 or (p*R)**2 <= (p*p)**3):
+            raise ArithmeticError("degree-23 lift order mismatch")
+        print(f"Degree-{e} primitive seed factor lifts to degrees {e} and {large}.")
 
 
 if __name__ == "__main__":

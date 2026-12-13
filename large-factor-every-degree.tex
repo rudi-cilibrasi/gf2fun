@@ -273,3 +273,135 @@ makes \(g(X^p)\) a degree-\(d\) polynomial vanishing at \(z\), a
 contradiction to the preceding paragraph. Finally
 \(d\le\varphi(\operatorname{rad}(m))<\operatorname{rad}(m)\),
 and the other conclusions follow.
+
+\subsection{Exact large factors of order at most the degree}
+\label{sec:short-order-extremum}
+
+For \(n\ge260\) let \(D(n)\) be the largest degree of an irreducible
+factor of a squarefree binary pentanomial of degree \(n\), constant
+term one and exponent gcd one, subject to the root order \(m\le n\).
+Set \(D(n)=0\) if there are no such factors. The order restriction
+excludes primitive degree-\(n\) roots. We first give a finite
+classification independent of any prime-distribution conjecture.
+
+\begin{theorem}
+Let \(1<m\le n\) be odd with \(d=\ord_m(2)>n/3\).
+An order-\(m\) root occurs in such a pentanomial if and only if for
+some \(h\in\{3,7\}\) dividing \(m\), the integer \(k=m/h\) satisfies
+\[
+                \gcd(k,n)=1\qquad\text{or}\qquad k\mid n.
+\]
+\end{theorem}
+
+\begin{proof}
+In the proof of Theorem~\ref{thm:large-factor-small-order-barrier}
+the three exponents of the vanishing triple are congruent modulo
+\(k=m/h\), and the two of the pair are congruent modulo \(m\).
+If \(k\nmid n\), the endpoints occupy different classes modulo \(k\),
+so every exponent is congruent to zero or to \(n\) modulo \(k\).
+Normalization forces \(\gcd(k,n)=1\).
+
+Conversely, for \(h=3\) the order must be a power of three, since
+another prime divisor gives \(d\le\varphi(m)/2<m/3\).
+Thus \(d=2k\) and \(3k\le n<6k\). If \(k\nmid n\), use
+\[
+                  1+X^k+X^{2k}+X^{n-3k}+X^n.
+\]
+The factorization with \(\Phi_{3k}\) above proves squarefreeness,
+and \(\gcd(n,k)=1\) gives normalization. If \(k\mid n\), the
+three rows for \(3k,4k,5k\) above all have exponent gcd one.
+
+For \(h=7\), reduction modulo seven gives \(d\le3k\), hence
+\(7k\le n<9k\). If \(k\nmid n\) use
+\[
+                   1+X^{2k}+X^{6k}+X^{n-7k}+X^n .
+\]
+As above, choose a generator \(x\) of order \(7k\) with
+\(y=x^k\) a root of \(1+Y+Y^3\). The first three terms sum to zero
+and the last two cancel. The derivative is a monomial and the
+exponent gcd is one. For \(n=7k\) use
+\(1+X^{7k}+X^2(1+X^{2k}+X^{6k})\) with the same \(x\).
+Exactly one exponent is odd, and the support contains 2.
+
+For \(n=8k\) choose \(a=1\) unless \(5k\equiv1\bmod7\), when
+\(a=3\). Now \(3\nmid k\), since \(3\mid m\) would force
+\(d\le\varphi(m)/2<m/3\). Use
+\[
+                  1+X^a+X^{5k}+X^{7k+a}+X^{8k}.
+\]
+Its exponent gcd is \(\gcd(a,k)=1\). Choose \(x\) of order \(7k\)
+with \(y=x^k\) a root of \(1+Y+Y^5\) of order seven, obtained by
+inverting a root of \(1+Y+Y^3\). This gives the required vanishing.
+At any repeated root \(z\), the derivative forces \(z^a=z^{5k}\).
+The remaining equation becomes
+\[
+  1+(z^k)^{12}+(z^k)^8=(1+(z^k)^3+(z^k)^2)^4=0 .
+\]
+Thus \(z^k\) has order seven, contradicting \(7\nmid5k-a\).
+All exponents in these constructions are distinct since \(k>3\)
+and the indicated strict inequalities hold.
+\end{proof}
+
+In degree \(1229\) the complete list above the threshold is
+\[
+\begin{array}{r|r|rrr}
+ m&d&\multicolumn{3}{c}{\text{one choice of interior taps}}\\\hline
+ 729&486&243&486&500\\
+ 1043&444&186&298&894\\
+ 1211&516&18&346&1038\\
+ 1225&420&4&350&1050
+\end{array}
+\]
+Thus \(D(1229)=516\). The script
+\path{scripts/check_short_order_extremum.py} tests every odd order
+in degrees \(260\) through \(1229\). For all 2027 qualifying pairs
+it checks squarefreeness and isolates the exact-order part by taking
+the gcd with \(X^m+1\) and removing all roots of \(X^{m/\ell}+1\)
+for each prime \(\ell\mid m\).
+
+\paragraph{The asymptotic consequence of a recent primitive-root preprint.}
+We state the external input explicitly. For each fixed \(0<\eta<1/2\),
+suppose that for every sufficiently large \(z\), some prime
+\(p\in((1-\eta)z,z)\) satisfies \(3\nmid p-1\) and \(\ord_p(2)=p-1\).
+Under this input, put \(k_3=3^{\lfloor\log_3 n\rfloor-1}\) and set
+\(B(n)=2k_3\) if \(3\nmid n\) or \(k_3\mid n\), and zero otherwise.
+Then
+\[
+                 D(n)=\max\{3n/7,B(n)\}+o(n).
+\]
+In particular the lower and upper limits of \(D(n)/n\) are \(3/7\)
+and \(2/3\), respectively.
+
+Indeed take \(z=n/7\) and \(\eta<1/8\). Then \(7p<n<8p\), so
+\(p\nmid n\). The construction with \(k=p\) has a factor of degree
+\(\ord_{7p}(2)=\operatorname{lcm}(3,p-1)=3(p-1)\). Letting
+\(\eta\) be arbitrarily small gives the uniform lower bound
+\((3/7-o(1))n\). The classification shows that only powers of three
+can exceed \(3n/7\), and only the largest power \(3k_3\le n\) can
+contribute above that threshold. Its eligibility then agrees exactly
+with the condition defining \(B(n)\). The upper limit is attained
+asymptotically at \(n=3^j\) and the lower at \(n=2\cdot3^j\).
+
+The prime input here follows from the analytic estimates in OpenAI's
+October 4, 2026 preprint
+\href{https://github.com/openai/math/tree/main/preprints/Primitive-roots-for-every-admissible-integer-base-October-4-2026}{\emph{Primitive roots for every admissible integer base}}.
+We rely on those estimates as preprint results. The abstract's dyadic
+interval alone would not suffice. In the proof of Proposition 2.1
+take \((M,c,u)=(8,4,5)\) and \(x=z/2\). In (12.2) choose the smooth
+nonnegative cutoff \(\Psi\) supported in \((2-2\eta,2)\) with positive
+integral and bounded by one. The final weighted lower bound in
+Section 12 fixes this cutoff before choosing the sieve parameters.
+It gives \(\gg_\eta x/(\log x)^2\) primes in the smaller interval
+with \(p\equiv5\bmod8\) and \(p-1=4rQ\), where \(Q>x^{0.9}\)
+is prime and each prime divisor of \(r\) lies between
+\(\exp((\log x)^{0.1})\) and \(\exp((\log x)^{0.3})\).
+Thus \(3\nmid p-1\) for large \(x\). Since 2 is a nonsquare,
+its index is odd. The two losses in the proof of Theorem 1.1,
+including (2.6) from Proposition 2.2, bound the number of primes
+with index divisible by \(Q\) or a prime of \(r\) by
+\(o(x/(\log x)^2)\) even over the entire dyadic interval.
+This leaves the desired primes. In fact for each fixed
+\(0<\epsilon<1/14\) we get \(\gg_\epsilon n/(\log n)^2\)
+distinct supports with factor degree \(>(3/7-\epsilon)n\)
+by taking \(\eta<\min(1/8,7\epsilon/3)\).
+The largest interior exponent \(6p\) identifies the support.
