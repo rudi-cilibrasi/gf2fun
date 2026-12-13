@@ -1,0 +1,241 @@
+\clearpage
+\section{Four separate order bounds for the elliptic pentanomials}
+\label{sec:elliptic-four-projections}
+Keep \(n=4^k+2,\ p=n+1\) prime, \(k\ge2\), with 2 primitive modulo
+\(p\). Let \(r\) be a root of \(X^n+X^{n-2}+X^3+X+1\), put
+\(q=2^{n/6}\), \(G=q^6-1\), and write
+\[
+ d_i=\ord(r^{G/\Phi_i(q)}),\qquad i=1,2,3,6.
+\]
+Here the four moduli are \(q-1,q+1,q^2+q+1,q^2-q+1\).
+A lower bound on the product of two components need not give any
+useful lower bound on the smaller one.
+
+\begin{theorem}
+For each of the indicated degrees as \(n\) grows,
+\[
+ \log_2\min(d_1,d_2)\ge(1.2989-o(1))n^{1/3},\qquad
+ \log_2\min(d_3,d_6)\ge(1.7862-o(1))n^{1/3}.
+\]
+In degree 262146 both minima exceed \(2^{76}\) and \(2^{109}\),
+respectively. In particular the orders in the second and fourth
+residual groups of Section~\ref{sec:elliptic-seventh-obstruction}
+exceed \(2^{56}\) and \(2^{65}\), respectively. In the following
+larger examples the table gives \(i,j\) such that the two minima
+exceed \(2^{2^i}\) and \(2^{2^j}\).
+\[
+ \begin{array}{c|rrrrr}
+ k&42&114&195&392&555\\\hline
+ i&24&72&126&257&366\\
+ j&25&73&127&258&367
+ \end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Use Section~\ref{sec:elliptic-torsion-layers} with the point \(P\)
+in the kernel of \([(-2)^k]-\phi\), choosing a conjugate if necessary.
+On this kernel \(R=\mathbb Z[\rho]\) acts by reducing \(\rho\)
+to \(c=((-2)^k-1)/2\bmod p\). Write \(\alpha(c)\) for this reduction.
+Set
+\[
+ a=(-2)^{(n-2)/4}\bmod p,\quad
+ \Lambda=\{(\alpha,\beta)\in R^2:\ \beta(c)=a\alpha(c)\},\quad
+ D=N\alpha+2N\beta .
+\]
+Here \(2a^2=-1\bmod p\) by the order of 2.
+Since the elliptic Frobenius satisfies \(\pi^2=[-2]\),
+the half-degree Frobenius on \(P\) is \(\pi[a]\).
+Consequently, writing \(X_\gamma=x(\gamma Q)\) for the function
+on the \(x(Q)\)-line, we have
+\[
+                       X_\alpha(P)^{q^3}=X_\beta(P)^2 .
+\]
+This is an equality at the evaluation point.
+
+Use pairs of cost \(D\le H=\lfloor(n-1)/4\rfloor\), with
+\(N\alpha\) odd, up to common multiplication by an Eisenstein unit.
+Both entries are nonzero since a nonzero element vanishing at \(c\)
+has norm at least \(p\). For a fixed \(\alpha\) there is at most one
+admissible \(\beta\): the difference of two choices has norm at most
+\(2H<p\). Thus the first entries are distinct up to units.
+
+For either choice of sign, the first counting system uses the
+functions \(X_\alpha X_\beta^{\pm2}\), with arbitrary integer
+exponent \(e\) of cost \(D|e|\). Their values lie in
+\(\langle u^{q^3\pm1}\rangle\), where \(u=1+r\); for the minus
+sign take the inverse if necessary. Raising this group to the \(n\)-th
+power loses at most \(\gcd(n,G)\) in size. Since
+\(u^n=r^{q^4+q^2+1}\), the resulting orders are \(d_1,d_2\):
+the exponents of \(r\) are \(G/(q-1)\) times \(\Phi_6(q)\)
+and \(G/(q+1)\) times \(\Phi_3(q)\), with the extra factors units
+modulo \(q-1\) and \(q+1\), respectively.
+
+For the second system use
+\[
+ \prod_{i=0}^2\left((1+\omega^iX_\alpha)
+                   (1+\omega^iX_\beta)^{\pm2}\right)^{e_i},
+ \qquad \sum_i e_i=0 ,
+\]
+at cost \(D\sum_i(e_i)_+\). The three translates for \(\alpha\)
+are conjugates under \(q^2\)-powering. Since \(q^3\equiv2\bmod3\),
+their \(q^3\)-th powers are the squares of the corresponding
+translates for \(\beta\). Thus the values lie in the group generated
+by \(r^{(q^2-1)(q^3\pm1)}\), of order \(d_3,d_6\) respectively:
+the extra factors are \(q+1,q-1\), coprime to \(\Phi_3(q),\Phi_6(q)\).
+
+Within either system all descriptions give distinct rational functions
+modulo constants. In a nonzero relation divide the exponent vectors
+by their common power of two, which preserves the relation modulo
+constants. The \(\beta\) contributions have even valuations. Choose
+a first entry of maximal norm among those having an odd exponent.
+For the first system look at a point of exact annihilator
+\(\alpha\phi\); the zero of \(X_\alpha\) is simple there. For the
+second look at a point of annihilator \(\alpha\phi^2\) giving the
+chosen odd label. Such points exist by the layer counts of
+Section~\ref{sec:elliptic-torsion-layers}. For another first entry
+\(\gamma\) to give a zero there, the annihilator after multiplication
+by \(\gamma\) must be \(\phi\) or \(\phi^2\), respectively.
+Taking the ideal quotient shows that \(\alpha\mid\gamma\).
+Maximality forces associates. Poles in the first system are double,
+and those in the second cancel. Thus one valuation is odd, a
+contradiction. The costs bound degrees on the line, so products of
+total cost at most \(H\) remain distinct at \(P\) by \(2H<n/2\).
+The local series by cost in units of \(D\) are
+\[
+             L_0(t)=\frac{1+t}{1-t},\qquad
+             L_1(t)=\frac{1+4t+t^2}{(1-t)^2}.
+\]
+
+\paragraph{Lattice estimates.}
+Regard pairs as \(\alpha+\beta\theta\), \(\theta^2=-2\).
+This is a domain since \(-2\) is not a square in
+\(\mathbb Q(\sqrt{-3})\). The congruence defines an ideal by
+\(\theta\mapsto-a^{-1}\) (so \(\alpha-\beta/a=0\)).
+The real four-dimensional metric is the squared length \(D\).
+The lattice has covolume \(3p/2\) by the two planar covolumes and
+the index \(p\). Its covering radius is \(O(p^{1/4})\).
+Indeed for \(l=\lfloor p^{1/4}\rfloor\) the \((l+1)^4\) choices of
+coordinates in \([0,l]\) give a nonzero difference \(z\in\Lambda\)
+of cost at most \(3l^2\). The four independent vectors
+\(z,\rho z,\theta z,\rho\theta z\) span a sublattice with the
+asserted covering bound. The sublattice with even \(\alpha\)
+also has this bound by doubling these vectors. It has index four:
+the congruence modulo the odd prime permits all residues of
+\(\alpha\bmod2\), and \(N\alpha\) is even exactly for \(\alpha\in2R\).
+
+At cost \(D\le xp^{2/3}\), for fixed \(x>0\), the ball radius
+therefore dominates the covering radius. Counting fundamental
+Voronoi cells between the balls enlarged and shrunk by the covering
+radius gives, after removing the even entries and dividing by six,
+\[
+ \#\{\text{pairs}\}=(\lambda x^2+o(1))p^{1/3},
+ \qquad \lambda=\frac{\pi^2}{24}.
+\]
+Here the ball volume is \(\pi^2 x^2p^{4/3}/2\).
+
+\paragraph{The exponent.}
+For either local series \(L\) let
+\(f(x)=\log L(e^{-x})\) and \(A=2\lambda\int_0^\infty x f(x)\,dx\).
+At parameter \(s=t p^{-2/3}\) take the product \(Z\) of
+\(L(e^{-sD})\) over pairs with
+\(\epsilon\le D/p^{2/3}\le M\), with fixed positive endpoints.
+By the counting limit,
+\(p^{-1/3}\log Z\to2\lambda\int_\epsilon^M x f(tx)\,dx\),
+and likewise for the first two derivatives in \(t\), since the
+three test functions are continuous on this compact interval.
+As the interval expands the limits approach \(A/t^2\) and its
+derivatives, by the rational formulas for \(L\) (logarithmic
+growth at zero and exponential decay at infinity).
+Weight each choice by \(e^{-sD h}\) for its local height \(h\),
+normalizing independently. Then the mean total cost divided by \(p\)
+approaches \(2A/t^3\) in these successive limits and its variance
+after division of cost by \(p\) is \(O_{\epsilon,M,t}(p^{-1/3})\).
+Choose \(t>(8A)^{1/3}\) and \(0<b<2A/t^3\).
+For wide enough fixed intervals the probability of cost in \([bp,H]\)
+tends to one. The number of choices is at least
+\((1-o(1))Z e^{sbp}\). Expanding the interval, letting
+\(b\uparrow2A/t^3\) and then \(t\downarrow(8A)^{1/3}\) gives the
+lower constant \(3A^{1/3}/(4\log2)\) in the binary logarithm.
+The factor \(\gcd(n,G)\le n\) is negligible.
+For lower integrals use 256 equal panels on each dyadic interval
+from \(2^{-16}\) to \(2^5\). Apply Jensen's inequality to \(f\)
+with measure \(x\,dx\) on each panel; its second derivative is
+a variance.
+
+\paragraph{Finite counts.}
+In degree 262146 enumeration gives 6720 pairs. As in
+Section~\ref{sec:elliptic-torsion-layers} take the cumulative Euler
+products through \(H\), now modulo six primes above \(2^{30}\).
+The two nonnegative CRT representatives are
+\[
+ 360981756243829540430869,\qquad 673221346381379056826780513696221.
+\]
+Divide the first by three for the index loss. Further dividing the
+first lower bound by \(3\cdot349529\) and the second by
+\(3\cdot262147\cdot13893739\) gives the stated residual estimates,
+since these are the known parts of \(q+1\) and \(\Phi_6(q)\).
+For \(n=4098\) the same enumeration gives 120 pairs and count
+residues \(147789,27891349\); the divisor calculation below gives
+a stronger bound in its unresolved component.
+
+For the large degrees use the short vector \(z\) above. While its
+first entry is even divide by \(\theta\), sending the pair to
+\((\beta,-\alpha/2)\) and halving the cost; the congruence persists.
+Multiply this vector by \(\gamma+\eta\theta\), with both entries
+in the hexagon \(\max(|x|,|y|,|x-y|)\le m\) in Eisenstein coordinates
+and \(\gamma\) odd. These products are distinct with odd first entry.
+Each hexagon has \(h(m)=1+3m(m+1)\) points by counting its rings,
+each of norm at most \(m^2\). By the triangle inequality squared,
+\(D(zw)\le2D(z)D(w)\), so each product costs at most \(18l^2m^2\).
+After allowing for units take
+\[
+  S=\min\left(\frac{(h(m)-h(\lfloor m/2\rfloor))h(m)}6,
+                  \left\lfloor\frac{H}{18l^2m^2}\right\rfloor\right).
+\]
+The checker tries the two consecutive integers bracketing the
+crossing of these increasing and decreasing bounds. Choosing
+heights zero or one gives at least \(3^S/n\) and \(7^S\) for the
+respective orders. The degree hypotheses are checked using the
+same Lucas certificates as in Sections~\ref{sec:elliptic-high-degrees}
+and~\ref{sec:elliptic-torsion-layers}. The counting and interval
+checks are in \path{scripts/check_elliptic_four_projections.py}.
+\end{proof}
+
+\subsection{A local divisor bound in degree 4098}
+\label{sec:4098-divisor-floor}
+
+Take \(q=2^{683}\), \(C=(q^2+q+1)/7\), \(K=(2^{4098}-1)/C\).
+The elliptic pentanomial of Corollary~\ref{cor:4098-cubic} has
+root order \(Kd\) for \(d\mid C\) with
+\[
+ d>50\,822\,240\,639\,385\,601=:B,\qquad Kd>2^{2790}.
+\]
+At most 24 primes counted with multiplicity remain in \(C\).
+The primitivity question is still whether \(d=C\).
+
+Indeed every prime \(p\mid C\) has \(\ord_p(2)=2049\). Its order
+divides \(3\cdot683\), and the proper divisors are excluded by
+\(\gcd(C,7(q-1))=1\). Hence \(p=1+4098j\), and \(p\equiv1,7\bmod8\)
+since 2 has odd order and is therefore a square.
+Use \(W=4\cdot5\cdot7\cdot11=1540\) and take the \(480\) offsets
+\(1\le a\le W\) for which \(1+4098a\) has the required residue
+modulo eight and is coprime to \(W\). The count follows by CRT.
+Set
+\[
+ F_0(X)=\prod_a(1+4098(a+WX)),\qquad
+ F_{i+1}(X)=F_i(2X)F_i(2X+1).
+\]
+The product of \(F_{12}(j)\) for \(0\le j<480\cdot2^{12}\)
+is coprime to \(C\). It covers every possible prime through
+\(B=1+4098W\cdot480\cdot4^{12}\). The calculation interpolates at
+consecutive integers as in Section~\ref{sec:1229-prime-pair-front};
+each factorial inversion checks that its denominator is a unit.
+The residue in \path{data/degree-4098-divisor-product.txt} was
+computed by Newton differences and independently reproduced using
+four consecutive panels of height 11 with Lagrange interpolation.
+Now \(B^{25}>C\), \(KB>2^{2790}\), and \(d>1\) by the field test
+of Corollary~\ref{cor:4098-cubic}. For the full replay run
+\path{scripts/check_4098_elliptic_norm.py} and then
+\path{scripts/check_4098_divisor_floor.py} with
+\texttt{--replay} or \texttt{--newton}.
