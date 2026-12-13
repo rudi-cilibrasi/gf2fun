@@ -1,0 +1,125 @@
+\clearpage
+\section{A simultaneous order bound for every factor of a typical pentanomial}
+\label{sec:sparse-factor-order-tail}
+
+\begin{theorem}\label{thm:sparse-factor-order-tail}
+Fix an integer \(k\ge3\). Among the degree-\(n\) binary polynomials
+with constant one and \(k\) interior terms, the total number of
+incidences with distinct irreducible factors of degree \(d\) and
+root order \(m\) satisfying
+\[
+                      m\le d^{3/2}/W
+\]
+is \(O_k(n^k/W^2)\), uniformly for real \(W\ge1\).
+Each factor counts once per polynomial regardless of multiplicity.
+\end{theorem}
+
+In particular, for \emph{any} \(W(n)\to\infty\), almost every
+squarefree pentanomial with exponent gcd one satisfies
+\(m>d^{3/2}/W(n)\) on \emph{every} factor simultaneously.
+Indeed there are \(\gg n^3\) such pentanomials by the proof of
+Theorem~\ref{thm:sparse-individual-root-orders}. The same conclusion
+holds without either restriction. For example, all factors of degree
+at least \(n/3\) have order above \(n^{3/2}/\log\log n\) outside
+\(O(n^3/(\log\log n)^2)\) pentanomials.
+This does not guarantee a factor in that degree range, and the
+exceptional set could include every irreducible pentanomial.
+
+\paragraph{An edge estimate with a rank constraint.}
+Suppose a set of binary vectors is the union of at most \(b\ge1\)
+linearly independent sets, with independence within each set.
+In any fixed basis join two vectors if they differ in a single
+coordinate. Every subset of \(v\) vertices spans at most
+\[
+               C\big(v-\min(v/2,2b)\big)
+              \quad\text{edges},\qquad C=\log_2(8b).
+\]
+First, the ordinary cube bound is \(v\log_2(v)/2\) for \(v>0\).
+Induct by splitting on a varying coordinate. The crossing edges
+form a matching, so for side sizes \(u\le v-u\) they cost at most
+\(u\), covered by the entropy inequality
+\(-p\log_2 p-(1-p)\log_2(1-p)\ge2p\) at \(p=u/v\)
+by concavity on \([0,1/2]\). This proves the stated estimate
+for \(v\le8b\), including the empty set directly.
+
+Proceed by induction for \(v>8b\), supposing the edge count exceeds
+the proposed bound. If \(h\) coordinates vary, the linear span has
+dimension at most \(h+1\), so \(v\le b(h+1)\). Delete edges until exactly
+\(\lfloor C(v-2b)\rfloor+1\) remain and choose a varying
+coordinate with the fewest remaining crossing edges. The larger side has more
+than \(4b\) vertices. If the smaller side has size \(u<4b\), induction
+on both sides leaves room for \(Cu/2\ge u\) crossing edges.
+Otherwise it leaves room for \(2bC\). The smallest cut has size at most
+\[
+              \frac{C(v-2b)+1}{v/b-1}\le bC.
+\]
+In either case even the retained graph cannot exceed the claimed
+bound, a contradiction.
+
+\paragraph{Pairs of powers.}
+Let \(x\ne0\) have degree \(d\) and order \(m\), and let
+\(d\le L\le m\). Uniformly in nonzero \(t\), the number \(P\)
+of ordered pairs \(0\le i,j<L\) with \(x^i+x^j=t\) satisfies
+\[
+                P\ll (L/d)\log(2L/d).
+\]
+Indeed \(t,tx,\ldots,tx^{d-1}\) form a basis. Each unordered
+solution gives \(d\) edges in this basis by multiplying the equation
+by \(1,x,\ldots,x^{d-1}\). The edge direction recovers the shift,
+then division recovers both powers and hence the unordered indices.
+All vertices belong to the list \(1,x,\ldots,x^{L+d-2}\).
+Partition the list into \(b=\lceil(L+d-1)/d\rceil\) consecutive
+blocks of at most \(d\) powers, each independent. Even if powers
+repeat across blocks, the edge estimate gives
+\(dP/2\le (L+d-1)\log_2(8b)\), as desired.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sparse-factor-order-tail}]
+For a possible factor fix one root \(x\) and put \(L=\min(m,n)\),
+so \(d\le L\). For any nonzero prescribed sum, two interior powers
+can realize it in
+\[
+        O\left((n/L)^2(L/d)\log(2L/d)\right)
+\]
+ordered ways. Indeed for \(m<n\) each residue occurs at most
+\(2n/m\) times, and for \(m\ge n\) the taps already lie in the list.
+For a zero sum there are \(O(n^2/L)\) ways since the powers agree.
+
+Choose the first \(k-2\) taps, leaving a prescribed sum for the last
+two. A zero sum occurs for at most \(O(n^{k-2}/L)\) choices, since
+one of the first taps then has prescribed power. This uses \(k\ge3\)
+and works even if \(x^n=1\). Thus the total number of multiples
+of this factor is
+\[
+      \ll_k \frac{n^k}{Ld}\log(2L/d)+\frac{n^k}{L^2}
+      \ll_k \frac{n^k}{Ld}\log(2L/d).
+\]
+There are at most \(m/d\) factors of order \(m\), since each
+uses \(d\) distinct elements of that order and all have the same
+degree. After dividing by \(n^k\) the incidence contribution is
+therefore at most a constant times
+\[
+             \frac{m}{L d^2}\log(2L/d).
+\]
+For the desired tail, \(d\ge(mW)^{2/3}\), so \(W^2\le m\le
+B=n^{3/2}/W\). For \(m\le n\) the sum is bounded by
+\[
+ W^{-4/3}\sum_{m\ge W^2}m^{-4/3}\log(2m/W^2)\ll W^{-2}.
+\]
+For \(m>n\) it is bounded by
+\[
+ \frac{W^{-4/3}}{n}\sum_{1\le m\le B}m^{-1/3}\log(2B/m)
+       \ll \frac{W^{-4/3}B^{2/3}}{n}=W^{-2}.
+\]
+Both comparisons follow by dyadic summation outwards from \(W^2\)
+and \(B\), respectively. This proves the uniform estimate.
+\end{proof}
+
+\paragraph{Finite checks.}
+The script \texttt{scripts/check\_sparse\_factor\_tail.py} checks
+the direction and distinctness of every shifted edge for 21,982
+nonempty pair groups in degrees through eight, taking list lengths
+\(d,\lfloor(m+d)/2\rfloor,m\). For pentanomials of degrees four
+through eighteen and factors through degree twelve, polynomial
+division gives 2,050 incidences with \(m\le n\) and 2,996 with
+\(m>n\). Of these, 279 satisfy \(m^2\le d^3\). The script recovers
+each count from ordered power triples after removing repeated indices.
