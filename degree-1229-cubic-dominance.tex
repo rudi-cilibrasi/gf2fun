@@ -1,0 +1,210 @@
+\clearpage
+\section{Full rational rank for all cubic and quartic logarithms in degree 1229}
+\label{sec:1229-cubic-dominance}
+
+Use the model of Section~\ref{sec:1229-cubic-planes}, with \(q=1024\),
+\(B=\mathbb F_q,\ u=[6],\ h=X^2+X+[246],\ R=u/h,\ x=R(x^q)\).
+Write \(W=Xh+u\) and \(U=(X+[713])(X+[879])\). The roots of \(U\)
+are exchanged by \(R\), and \(W\) has the rational root \([569]\).
+
+\begin{theorem}
+There are explicit integer systems with known right sides modulo \(C\)
+for the logarithms \(L(P)\) of all monic irreducibles over \(B\)
+of degrees three and four. The cubic system alone has full rational
+rank \(357{,}913{,}600\), and the combined system has full rational
+rank \(275{,}235{,}558{,}400\). The cubic system has rank at least
+\(339{,}341{,}592\) modulo every prime dividing \(C\) and admits
+at most \(C^{1{,}340{,}655}\) solutions modulo \(C\).
+\end{theorem}
+
+\paragraph{A sufficient pencil.}
+For \(d=3,4\) and independent \(A,D\in B[X]_{\le d}\) put
+\[
+ J_d(A,D)=h^d(A(X)D(R)+D(X)A(R)).
+\]
+This alternating form is divisible by \(W\), has degree at most \(3d\)
+and is nonzero since composition with \(R\) doubles the degree of a
+nonconstant rational function. At the original coordinate,
+\[
+ J_d(A,D)(x)^q=h(x)^{dq}D(x)\prod_{c\in B}(A(x)+cD(x)).
+\]
+For every target \(P\) of degree \(d\) we will arrange that \(P\)
+occurs once on the compact side and all remaining factors have
+degree below \(d\). On the source side count the degree-\(d\)
+irreducible members of the projective pencil. If there is even one,
+the two generators as binary forms of degree \(d\) have no common
+factor. Each rational point of the projective line lies in exactly
+one rational fibre of \(A/D\), with at most \(d\) points per fibre.
+Thus the number of irreducible members is at most
+\(q+1-\lceil(q+1)/d\rceil\), namely \(683\) or \(768\).
+
+After taking norm logarithms the diagonal block for each \(d\) is
+\(qI-M_d\), with \(M_d\) a zero-one matrix of row sums strictly
+below \(q\). A coordinate of maximum absolute value rules out any
+nonzero rational null vector. The two blocks give a lower triangular
+system by degree, with the scalar table supplying the terms of
+degrees one and two. There are \((q^3-q)/3\) and \((q^4-q^2)/4\)
+columns respectively. These equations determine the logarithms
+uniquely over the cofactor component if both blocks are invertible
+there. Rational rank alone leaves this condition open.
+
+\paragraph{Every quartic by linear algebra.}
+Fix an irreducible quartic \(P\), let \(K=B[X]/P\) and let
+\(H=U B[X]_{\le2}\). The image \(S\) of the map
+\[
+ \bigwedge^2 H\longrightarrow K,\qquad A\wedge D\longmapsto
+ J_4(A,D)\bmod P
+\]
+has dimension three. Indeed after taking out the common factor
+\(U h^2 U(R) W\), the three columns are \(h,W,Xu\). The common
+factor is a unit in \(K\) since \(h^2U(R)\) splits into two
+quadratics, and the columns are independent of degrees below four.
+
+Choose a nonzero \(A\in H\) with \(J_4(A,1),J_4(A,X)\) both
+in \(S\) modulo \(P\). These impose at most two linear conditions
+on three coordinates. Now \(J_4(A,D)\bmod P\) belongs to \(S\)
+for \emph{every} \(D\) of degree at most four, by division by \(U\).
+The kernel in \(D\) has dimension at least two and contains \(A\).
+Take \(D\) independent of \(A\) in that kernel. As \(A\) vanishes
+at both members of the two-cycle, \(U\mid J_4(A,D)\). The coprime
+factors \(W,U,P\) leave degree at most \(12-3-2-4=3\), as required.
+
+\paragraph{Every cubic by a conic.}
+For a cubic \(P\) with root \(\alpha\), the test of
+Section~\ref{sec:1229-quartic-cascade} applies unchanged to the
+degree-four divisor \(P(X)(X+z)\) of \(J_3/W\). Its derivation
+only uses the dimension of the space of multiples of that divisor.
+An exhaustive check gives a solution for every \(P\) with
+\(z\in\{[0],\ldots,[28]\}\). The remaining degree is at most two.
+
+Here is a geometric existence proof independent of the census.
+If \(R(\alpha)\) is conjugate to \(\alpha\), take \(A=P\).
+Then \(P\mid J_3(A,D)\) for every \(D\), and requiring
+\((J_3/(WP))(0)=0\) leaves a choice independent of \(A\).
+Otherwise the three conjugate pairs \((\alpha,R(\alpha))\) consist
+of six distinct points, since \(R(\alpha)\) has degree three.
+In the dual of the four-dimensional coefficient space take the
+three lines joining the two evaluation points of each pair.
+They are pairwise skew by the Vandermonde determinant. Divisibility
+by \(P\) means exactly that the projective annihilator line of the
+pencil meets all three lines, by the two-by-two evaluation determinant.
+
+Over the algebraic closure take the first two lines as complementary
+two-spaces and use the third, a graph of an isomorphism, to identify
+them. A transversal is then spanned by \((v,0),(0,v)\) for a
+projective two-vector \(v\). Its minors trace a smooth conic.
+Passing to the annihilator permutes the minor coordinates up to sign.
+This conic is defined over \(B\) by conjugacy, and has a rational
+point since a ternary quadratic over a finite field has a nontrivial
+zero. Parametrizing from this point gives all pencils with minors
+quadratic in a parameter \(t\in\mathbb P^1\).
+
+Homogenize \(J_3/(WP)\) in \(X\) to degree three. We obtain a form
+\(E(t,X)\) of bidegree \((2,3)\) with no fibre identically zero
+at any \(t\), and the forms in \(X\) span dimension three since
+the compact map on minor coordinates is injective. A common factor
+in \(X\) therefore has degree at most one and would give a rational
+root for every \(t\). Otherwise every geometric component has
+positive degree in both variables. At least one is defined over \(B\),
+since conjugate pairs of components would make the second degree
+even, and the first degree is only two. Its normalization has genus
+at most \((2-1)(3-1)=2\) by adjunction on the product of projective
+lines. The \href{https://math.mit.edu/~poonen/papers/Qpoints.pdf}{Hasse--Weil
+bound} gives at least \(q+1-4\sqrt q=897\) rational points there.
+The map to \(t\) has degree at most three, giving at least \(299\)
+rational pencils with a rational residual root, possibly at infinity.
+A root at infinity means the affine residual already has degree at
+most two.
+
+\paragraph{Bounding the odd part of a full determinant.}
+First take \(r=241{,}048{,}940\) rationally independent incidence
+rows from the \(1022\) planes of Section~\ref{sec:1229-cubic-planes}.
+Extend to \(s=348{,}229{,}556\) independent rows with the secants
+of Section~\ref{sec:1229-cubic-secants}, then to \(n=357{,}913{,}600\)
+using the dominant cubic rows. Let \(\Delta\ne0\) be this determinant.
+
+For an affine plane of order \(1024\), the multiplicities of the
+Smith factors \(1,2,4\) of the full line incidence matrix are
+\(59049,65610,91125\). Indeed by
+\href{https://arxiv.org/abs/math/0312506}{Chandler, Sin and Xiang,
+Theorems 3.3 and 8.2}, the multiplicity for \(2^j\) is
+\[
+ \sum_{\substack{t\in\{1,2\}^{10}\\\#\{i:t_i=1\}=j}}
+        \prod_{i\bmod 10}\binom{3}{2t_{i+1}-t_i}.
+\]
+The extra projective unit cancels the invariant of the line at
+infinity. A minor of size \(k\) is divisible by the product of the
+first \(k\) Smith factors. Expand along the first \(r\) rows,
+grouping by plane. Each plane contributes a minor of a submatrix
+of affine incidence, and hence
+\[
+ v_2(\Delta)\ge 3r-1022(3\cdot59049+2\cdot65610+91125)
+             =314{,}865{,}996.
+\]
+
+For the archimedean bound we sharpen the weight of an incidence
+row. For a degree-three map giving such a row let \(n_i\) count
+rational fibres with exactly \(i\) distinct rational points.
+The weight is \(n_0=n_2+2n_3\) by counting points.
+The off-diagonal curve of equal values, with the diagonal factor
+removed, has bidegree \((2,2)\). Its rational points include
+\(2n_2+6n_3\) ordered distinct pairs and at least \(n_2\) diagonal
+points from ramification. If geometrically integral it has at most
+\(q+1+2\sqrt q=1089\) rational points by the genus-one bound
+(in the singular case the normalization has genus zero and there
+is at most one singularity). Thus \(n_0\le363\).
+
+Otherwise the curve consists of two graphs of projectivities since
+there are no vertical or horizontal components and the cubic map
+is separable. If conjugate, the graphs have at most two common
+points. If both rational they give the two nonidentity deck
+transformations of a cyclic cubic quotient. An order-three
+projectivity has two rational fixed points since \(3\mid q-1\)
+and the eigenvalue ratio is a primitive cube root of unity.
+The unordered pair determines the subgroup and its invariant field,
+so determines the pencil up to change of basis. Thus at most
+\(e=\binom{q+1}{2}=524800\) independent rows need the larger
+bound \(683\).
+
+Hadamard's inequality, with squared row norm at most \(q^2+683\)
+for each dominant row, now yields
+\[
+ \log_2|\Delta| - v_2(\Delta)
+ < 4.252(s-e)+4.710e+10.001(n-s)-314865996
+ = 1{,}262{,}896{,}558.556 .
+\]
+The Smith factors give at most the odd part of \(|\Delta|\)
+solutions modulo \(C\), by multiplying their gcds with \(C\).
+A rank drop of \(j\) modulo \(p\mid C\) costs a factor \(p^j\)
+in this odd part. Use \(C>2^{942}\) and \(p>2^{68}\) as in
+Section~\ref{sec:1229-cubic-secants} to get the stated bounds.
+For example, the projection to the \(12{,}575{,}525\) cubic terms
+in the degree-eleven equation now satisfies at least
+\(C^{11{,}234{,}870}\) distinct equations on those terms alone
+by the same annihilator argument.
+
+\paragraph{All original labels in both branches.}
+Once the cubic table is fixed, the propagation of
+Section~\ref{sec:1229-quartic-stops} leaves at most
+\[
+ (2{,}347{,}590-12{,}569)+(191{,}463-970)=2{,}525{,}514
+\]
+individual quartic entries unspecified across the two input lists.
+This count precedes any use of cancellation between signed terms.
+Consequently the entire cubic table together with \emph{every}
+original quartic logarithm in those lists has at most
+\(C^{3{,}866{,}169}\) possible assignments satisfying the equations.
+Here the lists are the signed exports of
+Sections~\ref{sec:1229-seroussi-eleven-trace-lines}
+and~\ref{sec:1229-seroussi-fifteen-fibre-transfers}.
+
+\paragraph{Reproduction.}
+\path{scripts/check_1229_cubic_dominance.py} checks the arithmetic
+by integer powers, enumerates all cubics by the rational root test,
+and checks all 29 first-success counts. Only one cubic first succeeds
+at \([28]\), namely \(X^3+[494]X^2+[112]X+[964]\).
+The verifier constructs pencils for the last two cases and five
+quartics, multiplying all \(1025\) source members in the original
+field for each. Use \texttt{--bounds} for the numerical inequalities
+alone. The cofactor logarithms and the primitivity of the sparse
+root remain unresolved.
