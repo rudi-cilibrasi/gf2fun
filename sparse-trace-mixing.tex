@@ -1,0 +1,265 @@
+\clearpage
+\section{A five-thirds order bound from a full-degree prime}
+\label{sec:sparse-trace-mixing}
+
+\begin{theorem}\label{thm:sparse-trace-mixing}
+Let \(f\) be a binary irreducible pentanomial of degree \(n\) with
+exponent gcd one. Write \(R\) for the order of a root and put
+\[
+               T=\max_{\ell\mid R,\ \ell\ {\rm prime}}\ord_\ell(2).
+\]
+Then \(R\ge n^{1-o(1)}T^{2/3}\). In particular
+\[
+                  R\ge n^{5/3-o(1)}
+\]
+whenever some prime divisor of \(R\) has binary degree \(n\).
+This holds for every irreducible pentanomial of prime degree.
+\end{theorem}
+
+In prime degree the exponent gcd is automatically one, and each
+prime divisor of \(2^n-1\) has binary degree \(n\). For arbitrary
+degrees the theorem improves the seven-fifths exponent when
+\(T\ge n^{3/5+\delta}\) for fixed \(\delta>0\).
+There is also a consequence depending only on the degree. In fact
+\(n=\operatorname{lcm}_{\ell\mid R,\ \ell\ {\rm prime}}\ord_\ell(2)\).
+For each prime \(p\), passing from the prime factors of \(R\) to
+their powers can increase the \(p\)-part of this lcm only at \(p\)
+itself. If it did, removing one factor \(p\) from \(R\) would lower
+the degree by \(p\), since after the first increase the order lifts
+by \(p\) at every further step by binomial expansion. This contradicts
+normalization. Thus \(T\) is at least the largest prime power
+dividing \(n\). For \(0<\delta<2/5\), a proportion
+\(-\log(1-\delta)\) of all degrees have a prime divisor
+\(p>n^{1-\delta}\), and on these degrees the lower bound for every
+normalized irreducible pentanomial is \(n^{5/3-2\delta/3-o(1)}\).
+Indeed up to \(Y\) count multiples of primes in
+\((Y^{1-\delta},Y]\), which cannot overlap. Their number divided
+by \(Y\) tends to the stated constant by the prime harmonic sum.
+For the upper bound discard \(n<Y/\log Y\) and replace the lower
+endpoint by \((Y/\log Y)^{1-\delta}\), with the same limit.
+
+The proof uses the recurrence to show that a trace word cannot be
+too sparse. This permits a mean square estimate over starting
+residues in place of the bound for every coset separately.
+
+\paragraph{Variance over all residues.}
+Let \(H=\langle 2\rangle\bmod R\), of size \(n\).
+For \(0\le X\le n\) integral put
+\[
+ N_X(j)=\#\{h\in H:hj\bmod R\in[1,X]\},\qquad
+ V_X=\frac1R\sum_{j\bmod R}\left(N_X(j)-\frac{nX}{R}\right)^2 .
+\]
+We include nonunits and count multipliers with multiplicity if
+their images coincide. Then
+\[
+ V_X\le R^{o(1)}n\left[(n/R)^{1/2}
+      +\frac XR\left(n^{1/6}+n^{5/12}R^{-1/6}\right)\right].
+ \tag{C}
+\]
+Here and below we need only \(R\le n^{5/3}\), so subpower losses
+in either variable are interchangeable.
+
+Use Fourier inversion for the interval indicator, grouping nonzero
+frequencies \(ga\) by \(g=\gcd(ga,R)\), \(Q=R/g\), then by sign
+and \(B/2<|a|\le B\) for dyadic ranges up to \(Q/2\).
+As in Section~\ref{sec:sparse-trace-spacing}, let \(U\) be the image
+of \(H\) modulo \(Q\), \(u=|U|\), and \(h=n/u\le g\).
+For a unit \(a\bmod Q\), summing the exponential over multipliers
+gives the function of \(j\)
+\[
+                       h\sum_{v\in U} e_Q(avj).
+\]
+Under uniform averaging over \(j\), functions from different
+unit cosets \(aU\) are orthogonal and each has squared norm \(h^2u\).
+Within a coset they are identical. The Fourier coefficient of the
+interval at \(ga\) is \(O(\min(X,Q/B)/R)\). The sum of squares
+of coset occupancies in this block is at most \(J(B)\) of (A)
+in Section~\ref{sec:sparse-trace-spacing}. Thus the block contributes
+squared norm at most
+\[
+ \ll \frac{h^2u}{R^2}\min(X,Q/B)^2 J(B)
+ \le R^{o(1)}\frac{nh}{g^2}
+ \left[(u/Q)^{1/2}+\frac XQ\left(u^{1/6}+u^{5/12}Q^{-1/6}\right)\right].
+\]
+Substituting \(u=n/h,\ Q=R/g\) gives the three terms in (C)
+with respective extra factors \(h^{1/2}g^{-3/2}\),
+\(h^{5/6}g^{-1}\) and \(h^{7/12}g^{-5/6}\), all at most one.
+The triangle inequality for the norms over \(R^{o(1)}\) blocks
+proves (C), since the zero frequency gives the stated mean.
+
+\paragraph{A sparse word from the taps.}
+For a root \(z\), define the binary words
+\[
+ w_c(j)=\operatorname{Tr}_{2^n/2}(cz^j),\qquad j\bmod R .
+\]
+Let \(\rho(c)\) be the fraction of their entries equal to one.
+Take the reciprocal orientation if necessary so \(f^*\) has at
+most one positive exponent through \(X=\lfloor(n-1)/2\rfloor\).
+We claim that for some \(c\ne0\),
+\[
+                      \rho(c)\le n^{o(1)} R^{3/2}n^{-5/2}.
+ \tag{D}
+\]
+We can assume \(R\ge n^{4/3-o(1)}\) by packing. Thus in (C) the
+last two terms inside the brackets are at most \(n^{o(1)}(n/R)^{1/2}\),
+as their ratios are bounded by \(n^{2/3}R^{-1/2}\) and
+\(n^{11/12}R^{-2/3}\), respectively. For the latter ratio we use
+\(R\ge n^{7/5-o(1)}\) from Theorem~\ref{thm:sparse-trace-spacing}.
+Consequently the fraction of \(j\) for which
+\[
+        |N_Y(j)-nY/R|\ge nX/(5R)
+\]
+is at most \(n^{o(1)}R^{3/2}n^{-5/2}\) for any fixed choice
+\(0\le Y\le X\), by Chebyshev's inequality.
+
+The word \(w_1\) is invariant under \(H\). Through \(X\) it is
+zero unless there is an odd tap \(a\), in which case it indicates
+the multiples of \(a\), by the logarithmic derivative in the
+preceding section. A zero prefix gives (D) with \(c=1\).
+If \(a=1\), the same bound holds for the density of zeros. This
+density is at least \(1/5\), since for the five support exponents
+\(E\) one has \(\sum_{e\in E}w_1(j+e)=0\) in \(\F\) for every
+\(j\). Thus (D) also holds in this case, absorbing a factor five.
+
+If \(a>1\), choose a prime \(p\mid a\). When \(p\nmid R\), a
+trace-one index satisfies
+\(N_X(j)=N_{\lfloor X/p\rfloor}(p^{-1}j)\), since every hit in
+the prefix must be a multiple of \(p\). The means differ by at
+least \(2nX/(3R)\), so the two exceptional sets again give (D).
+When \(p\mid R\), the density in the whole period of trace-one
+indices outside \(p\mathbb Z/R\mathbb Z\) satisfies the same
+bound since all such indices have \(N_X(j)=0\).
+Put \(A=\{e\in E:p\mid e\}\), a nonempty proper subset by
+normalization. The coefficient
+\(c=\sum_{e\in A}z^e\) is nonzero by minimality of \(f\), and equals
+the sum over \(E\setminus A\). For \(p\nmid j\) use the first sum
+to evaluate \(w_c(j)\), and for \(p\mid j\) use the second.
+Only shifts outside the multiples of \(p\) occur. A union bound
+over the five shifts gives (D).
+
+\paragraph{Mixing within a prime component.}
+To prove the theorem it suffices to consider \(R<nT^{2/3}\).
+In view of the seven-fifths bound we may then take \(T\ge n^{1/2}\)
+for sufficiently large \(n\). Choose \(\ell\) attaining \(T\),
+write \(s=R/\ell\), and let
+\[
+ m=\ord_s(2),\qquad D=n/m,\qquad \ord_1(2)=1 .
+\]
+Since \(\ell>T\), we have \(s<nT^{-1/3}\), so \(D>T^{1/3}\).
+If \(\ell\mid s\), the reduction kernel has size \(\ell\), forcing
+\(D=\ell\). Then the minimal polynomial of \(z^\ell\) evaluated
+at \(X^\ell\) is \(f\), contradicting normalization.
+Thus \((s,\ell)=1\). The subgroup of \(H\) reducing to one modulo
+\(s\) projects modulo \(\ell\) to a group \(G\) of size \(D\).
+In particular \(D\ge\ell^{1/10}\) since \(\ell\le n^{5/3}\).
+By the prime-field exponential sum theorem of
+\href{https://doi.org/10.1112/S0024610706022721}{Bourgain, Glibichuk
+and Konyagin}, there is an absolute \(\eta>0\) such that
+\[
+       \max_{k\not\equiv0\bmod\ell}
+       \left|D^{-1}\sum_{v\in G}e_\ell(kv)\right|\le\ell^{-\eta}
+\]
+for all sufficiently large \(\ell\).
+
+At least three classes modulo \(\ell\) occur in \(E\).
+One is excluded by normalization. With two, grouping the relation
+\(f(z)=0\) gives a nonzero power \(z^{a-b}\) in
+\(\F(z^\ell)\) for distinct classes \(a,b\), since neither partial
+sum vanishes. This would put \(z\) itself in that field by B\'ezout,
+contrary to \(D>1\). Hence some class is a singleton, say \(e_0\).
+Write \(L=\{e-e_0:e\in E\setminus\{e_0\}\}\), consisting of four
+integers nonzero modulo \(\ell\).
+
+In CRT coordinates \((b,x)\bmod(s,\ell)\), let \(A_b\) be the set
+of \(x\) where \(w_c(b,x)=1\), and \(r_b=|A_b|/\ell\).
+For each \(v\in G\) raise \(f(z)=0\) to the Frobenius power
+corresponding to \((1,v)\in H\), then divide by the term at \(e_0\).
+Multiplying by \(cz^j\) and taking traces shows that for every
+\(x\in A_b\), some \(a\in L\) has \(x+av\in A_{b+a}\).
+Averaging gives
+\[
+ r_b\le\sum_{a\in L}
+    \left(r_b r_{b+a}+\ell^{-\eta}\sqrt{r_b r_{b+a}}\right).
+\]
+Indeed convolution by the uniform measure on \(aG\) preserves
+constants and has norm at most \(\ell^{-\eta}\) on mean-zero
+functions by the displayed exponential sum bound. Apply
+Cauchy--Schwarz to the centered indicators.
+
+For \(r_b>0\), some neighbor has \(r_{b+a}\ge1/8\) or
+\(r_{b+a}\ge\ell^{2\eta}r_b/64\). Starting from \(r_b\ge1/\ell\)
+and iterating, a density at least \(1/8\) is reached within a
+bounded number of steps. Each such destination has only a bounded
+number of possible starting indices, since there are four steps
+to choose from at each stage.
+
+Finally write \(z=\alpha\beta\) with orders \(\ell,s\), respectively.
+The slice at \(b\) evaluates
+\[
+   \operatorname{Tr}_{2^T/2}
+     \left(\alpha^x\operatorname{Tr}_{2^n/2^T}(c\beta^b)\right).
+\]
+It is nonempty exactly when the inner trace is nonzero, by
+nondegeneracy and the power basis of \(\alpha\).
+Over \(\mathbb F_{2^T}\), \(\beta\) has degree \(n/T\) since
+\(\alpha,\beta\) generate the full field together. Every \(n/T\)
+consecutive powers of \(\beta\) form a basis, so for \(c\ne0\)
+at least a fraction \(T/n\) of the cyclic slices are nonempty.
+The bounded-step argument proves \(\rho(c)\gg T/n\).
+Comparing with (D) yields \(T/n\ll n^{o(1)}R^{3/2}n^{-5/2}\),
+as required.
+
+\paragraph{Exact five-thirds threshold through a million in prime degree.}
+For every prime \(n\le10^6\), every irreducible binary trinomial
+or pentanomial of degree \(n\) satisfies \(R>n^{5/3}\), except
+\(X^2+X+1\) of order three. This finite calculation is independent
+of the asymptotic exponential sum theorem.
+
+Take \(n\) odd. Every prime factor of \(R\) is \(1\bmod 2n\),
+so \(R\le n^{5/3}\) forces \(R\) prime. For even \(k\ge2\) test
+\(R=kn+1\), \(R^3\le n^5\), for \(2^n\equiv1\bmod R\).
+This congruence also certifies primality in the range just proved.
+In 78,497 odd prime degrees the 227,158,787 tests give 34,239 orders.
+
+For prime \(R\) there is a single slice. Each nonzero frequency
+sum over \(H\) has modulus at most \(\sqrt R\) by Parseval and
+constancy on cosets. Thus the mixing argument with the at most
+four nonzero shifts of \(f\) gives
+\[
+       \rho(1)\ge 1/4-\sqrt R/n,
+       \qquad 1-\rho(1)\ge 1/5 .
+\]
+The second bound again follows from odd weight. Label the coset
+of each odd \(j\le(n-1)/2\) by \(j^n\bmod R\), and let \(b\)
+be the number of cosets whose representatives so far have gcd one.
+When \(5b\ge4k\), a first tap of one is impossible since it
+would give at most \(n(k-b)<R/5\) zeros, including the fact that
+\(w_1(0)=1\). Every other prefix allows at most \(M=1+n(k-b)\)
+ones. The integer test
+\[
+              R>4M,\qquad n^2(R-4M)^2>16R^3
+\]
+contradicts the first density bound. This excludes 34,187 orders.
+One more has \(b=k\), impossible by the unit trace theorem.
+
+For the remaining 51 use the binary correlation of the record
+\(t(C)=w_1(j)\) for \(j\in C\). For \(a\) a unit,
+\[
+       \sum_{C}t(C)t(aC)=1+[a\in-H]\qquad\text{in }\F .
+\]
+Indeed summing over all \(j\ne0\bmod R\) instead repeats each
+term \(n\) times. Expanding both traces gives \(n^2\) geometric
+sums, each one except for zero frequency \(h+ah'=0\) with
+\(h,h'\in H\). There are \(n\) such exceptions if \(a\in-H\)
+and none otherwise. Complementing both records preserves this
+correlation since \(k\) is even.
+
+Try each possible odd tap and the zero prefix. Discard inconsistent
+values within a coset. The possible one positions, including all
+unseen cosets, must have quotients covering every coset except
+possibly \(-H\). For tap one apply this to the complement.
+Only \((n,R)=(11,23),(29,233),(43,431)\) remain.
+Splitting \(\Phi_R\) by traces as in
+Section~\ref{sec:sparse-trace-spacing} gives minimum weights
+\(7,13,17\), respectively. Run
+\path{scripts/check_sparse_trace_mixing.py} to reproduce the census.
