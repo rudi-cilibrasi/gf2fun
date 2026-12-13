@@ -303,3 +303,144 @@ asserted gcd and distinguishing the pairs up to negation.
 Run \path{scripts/check_1229_balanced_closure.py} with
 \texttt{--replay} to recompute both modular derivative products.
 The arithmetic bounds and the construction of all tags run by default.
+
+\clearpage
+\subsection{A sixth-root test in large prime degrees}
+\label{sec:sixth-root-closure}
+
+There is a uniform asymptotic version of the signed-mask argument.
+It requires no separation certificate for the frequencies.
+
+\begin{theorem}
+For every sufficiently large odd prime \(n\), a full-degree binary
+element \(r\) is primitive if and only if \(1+r^i\in\langle r\rangle
+\cup\{0\}\) for every odd positive \(i\le 2^k-1\), where
+\[
+               k=\left\lfloor\frac{n+1}{6}\right\rfloor
+                 =\begin{cases}
+                   (n-1)/6 & n\equiv1\pmod6,\\
+                   (n+1)/6 & n\equiv5\pmod6 .
+                 \end{cases}
+\]
+\end{theorem}
+
+We prove a statement allowing composite degrees as well. For any odd
+prime \(p\), set \(d=\ord_p(2)\). For all sufficiently large \(d\)
+and every multiple \(n\) of \(d\), there are disjoint nonempty masks
+\(A,B\) on \(n\) bits with
+\[
+ \gcd(A-B,2^n-1)=(2^n-1)/p,\qquad
+ \max(\mathrm{wt}(A),\mathrm{wt}(B))
+ \le\left\lceil\frac{n}{2d}\left\lceil\frac d3\right\rceil\right\rceil .
+ \tag{3}
+\]
+When \(d\) is odd and \(d\equiv1\bmod3\), the inner ceiling can be
+replaced by a floor. In particular the translate test with exponent
+given by (3) detects any missed prime of sufficiently large order
+when \(T>\sqrt q\).
+
+\begin{proof}
+Write \(U=\langle2\rangle\subset\mathbb F_p^\times\). We need the
+following estimate for any fixed interval \(I\subset[0,1)\).
+Apart from a fraction \(o(1/d)\) of nonzero \(j\bmod p\),
+\[
+ \left|\#\{u\in U:\{ju/p\}\in I\}-d|I|\right|\le\epsilon d
+ \tag{4}
+\]
+for each fixed \(\epsilon>0\), uniformly as \(d\to\infty\).
+We include the details since the small exceptional fraction matters.
+
+For uniform \(j\) including zero let \(S(j)=\sum_{u\in U}e^{2\pi iju/p}\).
+Then \(\|S\|_2^2=d\), and \(\|S\|_4^4\) counts equal sums of two
+members of \(U\) on each side, by orthogonality. The interval count
+minus its mean is a linear combination of \(S(hj)\), \(h\ne0\bmod p\),
+with coefficients of total absolute value \(O(\log d)\) after a
+uniform error \(O(\epsilon d)\), as follows. For \(p\le d^{3/2}\)
+use the exact discrete Fourier expansion of the interval on the
+grid. The nonconstant coefficients are \(O(1/|h|)\) for
+\(1\le|h|\le(p-1)/2\) by geometric summation. Its mean count differs
+from \(d|I|\) by at most \(2d/p\). The centered count has second
+moment \(O(d\log^2 d)\); each nonzero value of \(j\) lies on a
+coset of size \(d\) with the same count. Thus every such deviation
+from the mean is \(O(\sqrt p\log d)=o(d)\).
+
+For \(p>d^{3/2}\) sandwich the interval indicator between two
+continuous periodic piecewise linear functions by taking ramps in
+arcs of length at most \(\epsilon/16\) at its endpoints. Their
+integrals differ from \(|I|\) by less than \(\epsilon/4\).
+Their Fourier coefficients are \(O_{\epsilon,I}((1+|h|)^{-2})\)
+by two integrations on the linear pieces. Truncate both series at
+a fixed frequency with uniform error below \(\epsilon/4\).
+For large \(d\) every retained nonzero frequency is a unit modulo
+\(p\). By the triangle inequality in \(L^4\), it therefore suffices
+that \(\|S\|_4^4=o(d^3)\), since a deviation in (4) then forces a
+centered polynomial sum of magnitude at least \(\epsilon d/2\).
+
+Here is a short auxiliary polynomial proof of this energy estimate.
+For \(s\ne0\) bound the number of solutions to \(u+v=s\) in \(U^2\)
+by counting common roots of \(x^d=(1-x)^d=s^{-d}\).
+Set \(L=\lfloor d^{1/4}\rfloor\), \(m=\lfloor L^{4/3}\rfloor\).
+Use the \(L^3\) polynomials
+\[
+                 x^{a+bd}(1-x)^{cd},\qquad 0\le a,b,c<L.
+\]
+They are linearly independent over \(\mathbb F_p\). Indeed, in a
+relation divide out the least power of \(1-x\) from the \(c\)-blocks.
+The first nonzero block would vanish to order at least \(d\) at one,
+though it has at most \(L^2\le d\) distinct monomials of exponents
+below \(p\). The first \(L^2\) derivative rows give a Vandermonde
+matrix in the falling factorial basis, ruling this out.
+
+Choose a nonzero combination whose derivatives of orders
+\(0\le t<m\) vanish at all the common roots. After multiplying the
+\(t\)-th derivative by \(x^t(1-x)^t\) and replacing both \(d\)-th
+powers by \(s^{-d}\), each summand reduces by Leibniz's rule to
+a polynomial of degree at most \(L-1+t\). Setting all its combined
+coefficients to zero costs at most \(\sum_{t<m}(L+t)<L^3\)
+linear constraints for large \(L\). Since \(m<p\), every common
+root has multiplicity at least \(m\). The degree is below \(2Ld\),
+giving \(o(d)\) solutions uniformly in \(s\ne0\).
+Squaring the representation counts and summing costs \(o(d)d^2\)
+away from zero and at most \(d^2\) at zero. This proves (4).
+
+Apply (4) with \(\epsilon=1/100\) to the two digit intervals and
+the two exchange intervals of Section~\ref{sec:signed-collisions},
+using period \(d\). Outside the exceptions both signs occur and
+\[
+            |P-Q|\le2\epsilon d,\qquad
+            \min(R_+,R_-)\ge(1/24-\epsilon)d .
+\]
+The same inequalities scale on repeating the word \(n/d\) times.
+Thus the exchanges balance the repeated word to within one digit.
+
+Over nonzero \(j\), the mean of \(W\) in a single period is exactly
+\[
+ d\,\frac{\#\{1\le i<p:p/3<i<2p/3\}}{p-1}
+ \le d/3+\frac{2d}{3(p-1)} .
+\]
+This uses the middle-third description of the weight. Discarding
+the exceptional fraction raises the upper bound by at most \(o(1)\).
+Since \(p-1\ge d\), some remaining word has integer weight at most
+\(\lceil d/3\rceil\), by considering the three residues modulo three.
+For odd \(d\) we have \(p-1\ge2d\), giving weight at most
+\(\lfloor d/3\rfloor\) when \(d\equiv1\bmod3\).
+Repeating and exchanging proves (3), since the signed difference
+is \(j(2^n-1)/p\) modulo \(2^n-1\).
+
+Finally for prime \(n\) every missed prime has \(d=n\).
+If \(T>\sqrt q\), use the injectivity argument with
+\(J=\mu_{G/p}\) and the symmetric Vandermonde test above.
+If \(T\le\sqrt q\), the original fourth-root test costs exponent
+at most \(n/8+3\), sufficient for large \(n\).
+\end{proof}
+
+The check in \path{scripts/check_sixth_root_closure.py} enumerates
+doubling cosets for every prime \(5\le p\le10000\). It finds a word
+meeting the stated weight bound and balancing to within one for one,
+two and three copies except at
+\[
+ (p,d)=(7,3),(79,39),(103,51),(223,37),(439,73),(919,153).
+\]
+Balance for two copies means that twice the available exchange count
+in a single period is at least the absolute imbalance, sufficient for
+every repetition. These exceptions concern this construction only.
