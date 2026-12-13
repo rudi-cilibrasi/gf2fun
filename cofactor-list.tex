@@ -1,16 +1,16 @@
 \clearpage
-\section{Pentanomials for nineteen large Mersenne cofactors}
+\section{Pentanomials for twenty large Mersenne cofactors}
 \label{sec:cofactor-list}
 \begin{theorem}
-For each of the nineteen exponents \(n\) selected below from the
+For every exponent \(n\) in the December 13, 2026 snapshot below of the
 \href{https://t5k.org/top20/page.php?id=49}{PrimePages list of the twenty
 largest prime Mersenne cofactors}, there is a primitive binary pentanomial
-\(X^n+X^c+X^b+X^a+1\) with \(0<a<b<c\le 95\).
-Five terms are necessary in degree \(174533\).
+\(X^n+X^c+X^b+X^a+1\) with \(0<a<b<c\le 132\).
+Five terms are necessary in degrees \(174533\) and \(216317\).
 \end{theorem}
 
 \begin{proof}
-Here are three witnesses. The upper interior exponent drops from
+Here are four witnesses. The upper interior exponent drops from
 \(408\) to \(53\) in degree \(130439\) and from \(464\) to \(66\)
 in degree \(136883\). The last column lists the weights of
 \(X^{(2^n-1)/p}\) modulo the pentanomial for all primes \(p\)
@@ -21,6 +21,7 @@ dividing \(2^n-1\) in increasing order.
 130439&32&48&53&65093, 4\\
 136883&29&65&66&68386, 7486\\
 174533&73&78&95&87373, 87073, 87367\\
+216317&11&88&132&108072, 108172, 108100, 108368, 108359\\
 \end{array}
 \]
 Write \(2^n-1=KP\) with \(P\) the largest prime.
@@ -34,17 +35,20 @@ the original certificates.
 \href{https://t5k.org/primes/page.php?id=135686}{130439}&260879&\href{https://factordb.com/cert/1100000000013752311}{2344}\\
 \href{https://t5k.org/primes/page.php?id=141009}{136883}&536581361&\href{https://factordb.com/cert/1100000000013990132}{2066}\\
 \href{https://t5k.org/primes/page.php?id=134576}{174533}&193594572654550537,\ 91917886778031629891960890057&\href{https://factordb.com/cert/1100000000935753133}{2723}\\
+\href{https://t5k.org/primes/page.php?id=142541}{216317}&9551099878153,\ 42354904941257,&\href{https://factordb.com/cert/1100000001403622864}{3439}\\
+&1528559546583299567,\ 6527839497610595205744558551&\\
 \end{array}
 \]
 \end{small}
 As in Section~\ref{sec:large-cofactor-pentanomials}, the full
 power gives one and none of the prime-index powers does.
-This proves primitivity. For the minimum weight, \(174533\) is prime and five modulo eight,
-so Swan's criterion leaves only \(X^{174533}+X^2+1\) up to
-reciprocity. It has factor \(X^4+X+1\), since \(174533\equiv8\bmod15\)
-and \(X^8\equiv X^2+1\) modulo this factor.
+This proves primitivity. For the two minimum weights, both
+degrees are prime and five modulo eight. Swan's criterion
+leaves only the trinomial of middle exponent two up to
+reciprocity. For \(174533\) it has factor \(X^4+X+1\), and
+for \(216317\) it has factor \(X^3+X^2+1\).
 
-Here are the other sixteen selected exponents, with
+Here are the other sixteen exponents in the snapshot, with
 the largest interior exponents of their witnesses.
 \[
 \begin{array}{r|r|l}
@@ -60,7 +64,8 @@ the largest interior exponents of their witnesses.
 \]
 \end{proof}
 
-The three new rows use the data and verifier in
+\noindent\texttt{scripts/check\_mersenne\_cofactor\_list.py} replays all twenty orders.
+The four new rows use the data and verifier in
 Section~\ref{sec:more-cofactor-pentanomials}. The two implementations
 agree on every residue digest. As before, the separate audit of the
 original certificate files checks the chain links, size inequalities

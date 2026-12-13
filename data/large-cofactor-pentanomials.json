@@ -360,5 +360,50 @@
     ],
     "certificate_id": "1100000000911229736",
     "prime_sha256": "71a0c35a5d3a62cab6f791c7dbf6469f63743fb4f5c5317c99836df6ffbca64c"
+  },
+  "216317": {
+    "taps": [
+      11,
+      88,
+      132
+    ],
+    "factors": [
+      9551099878153,
+      42354904941257,
+      1528559546583299567,
+      6527839497610595205744558551
+    ],
+    "count": 3439,
+    "terminal": 8930488654933,
+    "digest": "4bcfa9b46a605cde2f43f76406fa38e8411ee971514f7fa84b65ee9896ce9f3a",
+    "powers": [
+      [
+        1,
+        "aa9bff5d4b7a613d4051015993b02abd0932200f05403037e4b78e1b1ba6059e"
+      ],
+      [
+        108072,
+        "62283f9d8a68a9921c8d18ed2a12aa352b3153497ac83078348db978b4a5b316"
+      ],
+      [
+        108172,
+        "4a39540bb001d84da9dcb4452cdbde94ecd837906e0bb71c6ad00b1e542a8521"
+      ],
+      [
+        108100,
+        "e810dd36fd98c8b0f435709a0ce17ee014551981e4a17987d9bbf9f7f9a57604"
+      ],
+      [
+        108368,
+        "04a9baf564dc7b399e50ab08b96cf92f4ced49e366fe68f9f5b7ec35b221763c"
+      ],
+      [
+        108359,
+        "97efaf6ed6ea45049d91b937cbf0358e82254e0c0af1bba923904b5e493dc95e"
+      ]
+    ],
+    "trinomial_divisor": 13,
+    "certificate_id": "1100000001403622864",
+    "prime_sha256": "66e2a9aaf779ded4846a7740405eed69164ca8fee8dccbff1c4dc33fbce47b3d"
   }
 }
