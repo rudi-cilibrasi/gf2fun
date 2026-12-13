@@ -1,0 +1,63 @@
+\clearpage
+\section{Four more primitive pentanomials with interior exponents at most 75}
+\label{sec:more-cofactor-pentanomials}
+\begin{theorem}
+Each polynomial \(X^n+X^c+X^b+X^a+1\) in the following table is
+primitive over \(\mathbb F_2\).
+\[
+\begin{array}{r|rrr|l}
+ n&a&b&c&\text{weights of the three prime-index residues}\\ \hline
+ 51487&9&39&46&25666,\ 25721,\ 25824\\
+ 78737&7&29&36&39416,\ 39365,\ 39431\\
+ 157457&9&23&42&78948,\ 78864,\ 78781\\
+ 175631&43&58&75&87769,\ 87807,\ 88023
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+In each case \(N=2^n-1\) is the product of three primes
+\(p_1<p_2<P\). The two smaller primes are
+\[
+\begin{array}{r|r|r}
+ n&p_1&p_2\\ \hline
+ 51487&57410994232247&17292148963401772464767849635553\\
+ 78737&23714605956035916529&67059801476528402969297162417\\
+ 157457&4612545359&358012521626153\\
+ 175631&92733169&330463093135534238072561
+\end{array}
+\]
+For \(P=N/(p_1p_2)\) we use the published primality proofs.
+The following links give the reports and corresponding ECPP
+certificates.
+\[
+\begin{array}{r|r|r|r}
+ n&\text{digits of }P&\text{certificate steps}&\text{terminal prime}\\ \hline
+ 51487&\href{https://pzktupel.de/Primetables/ECPP-Primo.php}{15455}
+ &\href{https://factordb.com/cert/1100000001175146824}{1312}&75255640598669177\\
+ 78737&\href{https://t5k.org/primes/page.php?id=133962}{23654}
+ &\href{https://factordb.com/cert/1100000001282415963}{871}&4517603766562507\\
+ 157457&\href{https://t5k.org/primes/page.php?id=141512}{47376}
+ &\href{https://factordb.com/cert/1100000000405161451}{2469}&4403223211433\\
+ 175631&\href{https://t5k.org/primes/page.php?id=142540}{52839}
+ &\href{https://factordb.com/cert/1100000000911229736}{2790}&138602849309
+\end{array}
+\]
+The residue \(x\) of \(X\) satisfies \(x^N=1\).
+The weights above are for \(x^{N/p_1}, x^{N/p_2}, x^{N/P}\),
+respectively, using representatives of degree less than \(n\).
+Since none is one, the order is \(N\), proving primitivity as in
+Section~\ref{sec:large-cofactor-pentanomials}.
+\end{proof}
+
+\begin{sloppypar}
+The additional rows use \path{data/large-cofactor-pentanomials.json}
+and \path{scripts/check_large_cofactor_pentanomials.py}.
+The option \texttt{--backend} accepts the executable built from
+\path{scripts/check_large_cofactor_pentanomials.cpp}.
+The integer-packed and NTL implementations gave identical SHA-256
+digests for all sixteen residues, including the full powers.
+We also checked the certificate digests, candidate integers, chain
+links, child sizes and terminal primes. The published proofs supply
+the elliptic curve calculations.
+\end{sloppypar}

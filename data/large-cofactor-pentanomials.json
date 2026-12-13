@@ -1,4 +1,72 @@
 {
+  "51487": {
+    "taps": [
+      9,
+      39,
+      46
+    ],
+    "factors": [
+      57410994232247,
+      17292148963401772464767849635553
+    ],
+    "count": 1312,
+    "terminal": 75255640598669177,
+    "digest": "6cb23a27aed6691324f037541fffa796419f8cb0ee558453b3ffef64483f5c20",
+    "powers": [
+      [
+        1,
+        "96f525c3b53b46de63b0e58ec9538f09f65d94ea34242b0466d65a398da373f8"
+      ],
+      [
+        25666,
+        "f68159a045cc3736d9539a9002f1ae1a0d3e213ea1e9dd1042c0a68d1b8f8703"
+      ],
+      [
+        25721,
+        "911ab16141d68dcd5570d428554238ee8d4bd5947e14906a296e2c8a8ec427d1"
+      ],
+      [
+        25824,
+        "e6982379d14e5851a8f68da4c50a9402fa6bdde080caf42cfeaebfc411a96619"
+      ]
+    ],
+    "certificate_id": "1100000001175146824",
+    "prime_sha256": "b72ac76a1ecdb64eb9f4aa9733fd784850b2346e4a26ab6c157ee1b826ace5dd"
+  },
+  "78737": {
+    "taps": [
+      7,
+      29,
+      36
+    ],
+    "factors": [
+      23714605956035916529,
+      67059801476528402969297162417
+    ],
+    "count": 871,
+    "terminal": 4517603766562507,
+    "digest": "fdf3e44b34655f11a77df6920fbe7f89f3c2a8b9f145362045135ecd9227bc67",
+    "powers": [
+      [
+        1,
+        "23e48fa59ba1f1e597b159edc66b2d54ed654ba777e4ab18725a088826dba637"
+      ],
+      [
+        39416,
+        "87af63fd53d65aaa8f13779face7f13090cab87f0985bb8e86334320a2089404"
+      ],
+      [
+        39365,
+        "783f9844d7e28a8429a31d587e1ae5ae14429a93800db35a94c309256c0c2229"
+      ],
+      [
+        39431,
+        "35b231b6b67f16fadf2b82338f897332baf74c1fa80c536b02bb34c39199a733"
+      ]
+    ],
+    "certificate_id": "1100000001282415963",
+    "prime_sha256": "73976092b29d5f2d4a0a2a9fabf1381b8b51ba5f3e4470eef0085c01148e9225"
+  },
   "86137": {
     "taps": [
       8,
@@ -130,5 +198,73 @@
     "trinomial_divisor": 19,
     "certificate_id": "1100000000879397383",
     "prime_sha256": "4d964e2fd0629c3dbbf9fde96ce8aadc2945f398b02fd8c6e301b3388d855043"
+  },
+  "157457": {
+    "taps": [
+      9,
+      23,
+      42
+    ],
+    "factors": [
+      4612545359,
+      358012521626153
+    ],
+    "count": 2469,
+    "terminal": 4403223211433,
+    "digest": "f41fdb67e68f13e9de83d3836538274450ab801f30988e6011b2edec4a9542af",
+    "powers": [
+      [
+        1,
+        "e9e6dde42bbd1fa331ef366c1861ea690ca8b4892b511507a20bd2644f4864f1"
+      ],
+      [
+        78948,
+        "7ee5f763bafd34ad2282af77348b30aafbc54cbc37ca77f57ce7cac0aa7dd79f"
+      ],
+      [
+        78864,
+        "5c2c7c5a2d43dc75014cb04c2965eeaad591d6a74472f41637a1aedf32a99ef6"
+      ],
+      [
+        78781,
+        "79d36003f625b109479a05ac3171bb5f9e955ef0c57863776da4ea0b313f16a6"
+      ]
+    ],
+    "certificate_id": "1100000000405161451",
+    "prime_sha256": "14a09f299bd15490f69120542b9b28bbf942e610c2668a48cafe60efbf091acd"
+  },
+  "175631": {
+    "taps": [
+      43,
+      58,
+      75
+    ],
+    "factors": [
+      92733169,
+      330463093135534238072561
+    ],
+    "count": 2790,
+    "terminal": 138602849309,
+    "digest": "f43280a9114ad144218fb65235e8d13f92c9bfc025de0f3ae52b039bbc22af50",
+    "powers": [
+      [
+        1,
+        "8a8d1afed8a47104761e4a02ae0ce06d1b0ae8b3266bb1335ec88892833a00ea"
+      ],
+      [
+        87769,
+        "75f269534f2cc96891af7a2a9901c07d35b4e584d1ab8919009033a4d7788cf5"
+      ],
+      [
+        87807,
+        "f7d76b876c47f2146c92bfc069e65b0c00d25aa82104315d2f5153ad44313178"
+      ],
+      [
+        88023,
+        "473c1de9a1315c4ebec6669585271536278a944c4edf83a4585b4aeef4df4044"
+      ]
+    ],
+    "certificate_id": "1100000000911229736",
+    "prime_sha256": "71a0c35a5d3a62cab6f791c7dbf6469f63743fb4f5c5317c99836df6ffbca64c"
   }
 }

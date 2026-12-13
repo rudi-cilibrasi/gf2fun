@@ -8,6 +8,7 @@ of the largest factor in each row uses the cited published ECPP result.
 import argparse
 import gzip
 import json
+import subprocess
 from hashlib import sha256
 from math import isqrt, prod
 from pathlib import Path
@@ -52,7 +53,21 @@ def audit(path, value, record):
     print(f'Checked {count} links and terminal prime {value}.',flush=True)
 
 
-def check(n,record,directory):
+def powers(n,taps,order,primes,backend):
+    if not backend:
+        for p in primes:
+            yield x_power(n,taps,order//p)
+        return
+    # NTL obtains the final prime by exact division of the group order.
+    request = ' '.join(map(str,[n,*taps,len(primes),*primes[:-1]]))+'\n'
+    raw = subprocess.check_output([backend.resolve()],input=request.encode('ascii'))
+    width = (n+7)//8
+    require(len(raw)==width*len(primes),'incorrect power count')
+    for offset in range(0,len(raw),width):
+        yield int.from_bytes(raw[offset:offset+width],'little')
+
+
+def check(n,record,directory,backend):
     taps = record['taps']
     require(len(taps)==3 and 0<taps[0]<taps[1]<taps[2]<n and fmpz(n).is_prime(), 'invalid support or degree')
     if n%8 in (3,5):
@@ -66,8 +81,8 @@ def check(n,record,directory):
             'changed published cofactor')
     if directory:
         audit(directory/f'{n}.cert.gz',large,record)
-    for p,(weight,digest) in zip([1,*factors,large],record['powers'],strict=True):
-        x = x_power(n,taps,order//p)
+    primes = [1,*factors,large]
+    for p,(weight,digest),x in zip(primes,record['powers'],powers(n,taps,order,primes,backend),strict=True):
         require((x==1)==(p==1) and x.bit_count()==weight and
                 sha256(x.to_bytes((n+7)//8,'little')).hexdigest()==digest, 'incorrect order power')
     print(f'Degree {n} with taps {taps} passed the full power and {len(factors)+1} prime-index tests.',flush=True)
@@ -77,7 +92,8 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--certificates',type=Path)
     parser.add_argument('--degree',type=int)
+    parser.add_argument('--backend',type=Path,help='use the adjacent C++ NTL implementation')
     args = parser.parse_args()
     table = json.loads(TABLE.read_text())
     for degree in ([args.degree] if args.degree else map(int,table)):
-        check(degree,table[str(degree)],args.certificates)
+        check(degree,table[str(degree)],args.certificates,args.backend)
