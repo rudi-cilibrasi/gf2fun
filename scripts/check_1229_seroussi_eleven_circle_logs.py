@@ -179,7 +179,7 @@ def logarithms(rows):
     return values
 
 
-def direct(backend,rows,exponents):
+def direct(backend,rows,exponents,degree=4):
     common,=[z for z in read_data('frobenius-models.json') if z['q']==Q]
     base,=[z for z in read_data('height-two-gauss-bridge.json')['elements'] if z['name']=='W0']
     header=[*model_parameters(common,(6,246)),int(base['power_basis_hex'],16),*PRIMES]
@@ -188,7 +188,8 @@ def direct(backend,rows,exponents):
         masks,coordinates,flags,logs=(t/n for n in ('masks','coordinates','flags','logs'))
         masks.write_bytes(b''.join(struct.pack('<Q',row[0]) for row in rows))
         logs.write_bytes((1).to_bytes(118,'little')+exponents)
-        subprocess.run([backend.resolve(),'--targets',masks,coordinates,flags,logs],
+        mode = ['--targets'] if degree==4 else ['--degree',str(degree)]
+        subprocess.run([backend.resolve(),*mode,masks,coordinates,flags,*([logs] if exponents else [])],
                        input=' '.join(map(str,header))+'\n',text=True,check=True)
         out=coordinates.read_bytes()
         fail=flags.read_bytes()

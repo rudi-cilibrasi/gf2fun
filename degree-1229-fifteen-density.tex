@@ -1,0 +1,115 @@
+\clearpage
+\section{Simultaneous primitive factors in the degree-fifteen equation}
+\label{sec:1229-fifteen-density}
+
+Let \(r\) be the Seroussi root in degree \(1229\), \(G=2^{1229}-1\),
+\(H=\mathbb F_{2^{1229}}\), and \(C\) the remaining cofactor. Use the
+folded equation of Section~\ref{sec:1229-seroussi-fifteen-fibre-transfers}.
+Its whole-root target is \(Y=r^{10\cdot 2^{643+570}}\).
+Write \(\ell\) for the logarithm modulo \(C\) relative to \(W_0\).
+
+\begin{theorem}
+There are \(682\) independently optional numerical substitutions in
+the folded equation after the ten pair reductions below. In more than
+\(99.99\%\) of the \(2^{682}\) choices, both factors in
+\(Y=K_S Z_S\) are primitive in \(H\). This holds even after fixing
+arbitrarily all choices outside the first \(128\). With all substitutions
+performed the signed support has \(1{,}836{,}111\) places, and both
+the degree-fifteen and whole-root numerical multipliers are primitive.
+\end{theorem}
+
+This counts choices. Two primitive factors may have a product of
+smaller order, and the order of \(r\) remains open.
+
+\paragraph{The signed changes.}
+Of the \(682\) single places, \(645\) cubics and \(33\) quartics
+come from the prior compact transfer. Four more cubics occur among the
+additional values of Section~\ref{sec:1229-seroussi-cubic-relation-forest}.
+The same forest gives ten disjoint pairs among the other cubics.
+In each pair subtract the two recorded weights from the signed list,
+eliminating one member. For these reductions only the aggregate
+\(D=\prod_m w(m)^{\delta_m}\) of the twenty changes is needed.
+The verifier evaluates it using the original ten-conjugate norms.
+It checks \(D^{G/C}=(W_0^{G/C})^{\ell(D)}\) directly and checks
+each individual norm in the same manner. The exponents are units
+and all four complementary prime-index powers are nonidentity.
+
+Order the individual places by increasing packed mask, and put
+\(d_i=w(m_i)^{a_i}\) for the signed input weight \(a_i\).
+The degree-fifteen multiplier acquires \(D\prod_i d_i\) and the
+whole-root multiplier acquires its inverse. Both updated orders
+are checked by the same tests. The support drops by \(682+10\)
+from \(1{,}836{,}803\). Denote the fully updated whole-root
+multiplier by \(K\). For any set \(S\) of substitutions undone,
+\[
+                K_S=K\prod_{i\in S}d_i,\qquad Z_S=Y/K_S .
+\]
+
+\paragraph{Separating subsets modulo every large prime.}
+For the first \(24\) terms put \(e_i=\ell(d_i)\).
+Split the indices into odd and even halves. For each half form
+the squares modulo \(C\) of its nonzero sign vectors' sums
+\(\sum_i s_i e_i\), where \(s_i\in\{-1,0,1\}\) and the last
+nonzero sign is positive. Each list \(A,B\) has
+\((3^{12}-1)/2=265{,}720\) entries. With
+\(f(T)=\prod_{a\in A}(T-a)\), multipoint evaluation verifies
+\[
+ \gcd\left(C,\ \prod_{a\in A}a\,\prod_{b\in B}b f(b)\right)=1.
+\]
+A vanishing signed difference modulo any prime dividing \(C\)
+would give a zero entry or equal squares across lists. Thus all
+\(2^{24}\) subset sums are distinct modulo every such prime.
+For each of the two largest known primes \(p\), enumerate instead
+the signed products of \(d_i^{G/p}\) in each half, with both signs.
+Excluding the all-zero vectors, neither list contains the identity
+and they are disjoint. Each is closed under inversion, giving the
+same separation.
+
+\paragraph{Counting failures.}
+Fix all choices outside the first \(128\). For each large prime
+above, further condition on the choices after the first \(24\).
+At most one remaining choice fails the prime-index test for \(K_S\)
+and at most one for \(Z_S\). There are at most thirteen distinct
+primes dividing \(C\), hence at most fifteen such primes in total.
+
+For \(p=36871,46703\) write \(d_i^{G/p}=(W_0^{G/p})^{b_i}\).
+In \(\mathbb Z[T]/(T^p-1)\) the largest coefficients of
+\(\prod_{i=1}^{128}(1+T^{b_i})\) are respectively
+\[
+\begin{aligned}
+ M_{36871}&=9228997502669807259455412652152425,\\
+ M_{46703}&=7286092262187406878859710432521990 .
+\end{aligned}
+\]
+The computation packs each coefficient in \(129\) bits, sufficient
+since the sum is \(2^{128}\). Each failed test prescribes a single
+residue. Thus the fraction failing at least one test is at most
+\[
+ 2\left(\frac{M_{36871}+M_{46703}}{2^{128}}
+               +\frac{15}{2^{24}}\right)<0.000098856 .
+\]
+
+\paragraph{A product of indices.}
+Restrict to \(S\subseteq\{1,\ldots,24\}\). All \(\ell(K_S)\)
+are units modulo \(C\), verified by forming a polynomial with roots
+the negatives of the \(4096\) odd subset sums and evaluating it at
+the \(4096\) even sums shifted by \(\ell(K)\). Each value is a unit.
+Writing \(i_C(z)=\gcd(C,G/\operatorname{ord}(z))\), we have
+\[
+                i_C(r)\prod_{S\subseteq\{1,\ldots,24\}}i_C(Z_S)
+                      \ \mid\ C .
+\]
+Indeed the exponent taking \(r\) to \(Y\) is coprime to \(G\).
+At each prime dividing \(C\), separation permits at most one
+residual index divisible by that prime. If it divides the root
+index, the unit test excludes even that one. This proves the
+divisibility including prime powers.
+
+\begin{sloppypar}
+Run \path{scripts/check_1229_fifteen_density.py} on the folded
+signed export with the backends
+\path{scripts/check_1229_seroussi_quartic_orders.cpp} and
+\path{scripts/check_1229_fifteen_density.cpp}.
+The extra exponents and signed changes are in
+\path{data/degree-1229-fifteen-density.json}.
+\end{sloppypar}
