@@ -1,0 +1,143 @@
+\clearpage
+\section{Independent systems for the cubic norms in degree 1229}
+\label{sec:1229-cubic-planes}
+
+Put \(q=1024\), \(B=\mathbb F_q\), \(h=X^2+X+[246]\),
+\(R=[6]/h\), and take the coordinate \(x=R(x^q)\) in model
+\((6,246)\). Write \(L(P)\) for the logarithm of the binary norm
+of \(P(x)\) to base \(W_0\) on the component of order \(C\), as in
+Section~\ref{sec:1229-height-two-trace-line-descent}.
+The scalar table gives \(L(P)\) for all products of linear and
+quadratic factors over \(B\).
+
+\begin{theorem}
+Apart from the \(349{,}867\) real circle cubics with known
+logarithms, all \(357{,}563{,}733\) irreducible monic cubics over
+\(B\) partition into \(1{,}022\) separate systems with known
+right sides. Each has \(349{,}866\) or \(349{,}867\) columns
+and between \(436{,}569\) and \(437{,}299\) rows. The total
+rank of the incidence matrices is at least \(241{,}048{,}940\)
+over the rationals and at least \(225{,}097{,}698\) modulo
+\emph{every} prime dividing \(C\).
+\end{theorem}
+
+\paragraph{Partition by a two-cycle.}
+Set \(\lambda=[713]\), \(\mu=[879]\), \(U=(X+\lambda)(X+\mu)\).
+The map \(R\) interchanges \(\lambda,\mu\). Divide each monic
+cubic by \(U\) to write it uniquely as
+\[
+         (X+a)U+bL_t,\qquad
+         L_t=X+t\ (t\in B),\qquad L_\infty=1
+\]
+when the remainder is nonzero. The zero remainder and
+\(t=\lambda,\mu\) yield reducible cubics. The class \(t=0\)
+is precisely the real circle class, since the ratio at
+\(\lambda,\mu\) is \(\lambda/\mu\).
+Each remaining \(t\) defines an affine plane with points \((a,b)\).
+
+\paragraph{Lines with known right sides.}
+Take \(f_0=U,\ f_1=XU,\ f_2=L_t\) and write
+\(f_i^*=h^3 f_i(R)\). Define \(D=(Xh+[6])U\) and
+\[
+             E_i=(f_j f_k^*+f_k f_j^*)/D
+       \qquad ((i,j,k)\text{ cyclic in }(0,1,2)).
+\]
+These are polynomials of degree at most four. The alternating
+numerator is divisible by the fixed-point polynomial \(Xh+[6]\)
+by the factor \(X+R(X)\), and it vanishes at both points of the
+two-cycle since \(f_0,f_1\) vanish there. The factors are coprime.
+The polynomial \(D\) has only linear and quadratic factors,
+since \(Xh+[6]\) has root \([569]\).
+
+For \(b=ma+n\) put \(F=f_0+mf_2,\ J=f_1+nf_2\) and
+\(E=mE_0+nE_1+E_2\). The line product gives
+\[
+ F(x)\prod_{a\in B}(J(x)+aF(x))
+ =F(x)J(x)^q+J(x)F(x)^q
+ =\frac{(DE)(x)^q}{h(x)^{3q}}.
+\]
+The last equality uses \(x=R(x^q)\). Here \(E\ne0\), since
+\(J/F\) is nonconstant and composition with \(R\) doubles its
+degree. The verifier retains a line whenever it finds a monic
+quadratic divisor of \(E\) by the following test. For every
+\(Z=X^2+zX+y\) solve
+\[
+                   m E_0+n E_1=E_2\bmod Z
+\]
+over \(B\) in the basis \(1,X\), skipping singular systems and
+marking each successful line only once. This suffices even for
+repeated roots of \(Z\). The remaining quotient has degree at
+most two. Since \(F\) is quadratic and reducible cubics have
+only low-degree factors, the sum of the irreducible cubic
+logarithms on this line is known modulo \(C\).
+Each coefficient is one. The systems never require a cubic
+from a different plane on the right side.
+
+\paragraph{Counting and rank.}
+For a finite \(t\) and \(z\ne t\) mark the reducible points
+\(b=(z+a)U(z)/(z+t)\) for every \(a\). At \(z=t\) mark all
+points with \(a=t\). At \(t=\infty\) use denominator one for
+all \(z\). This exhausts reducibility by the root test.
+For the array \(M(m,n)\) marking retained lines, the column
+weight at an unmarked point is \(\sum_m M(m,b+ma)\).
+The Walsh transform in \(b\) at frequency \(s\) reads the
+two-dimensional transform of \(M\) at \((sa,s)\), using the
+constant bit of a field product for the character pairing.
+The verifier finds \(446{,}520{,}161\) rows and
+\(152{,}442{,}148{,}158\) ones, with every column weight
+between 343 and 487.
+
+For any selection of \(k>0\) columns of a plane let \(A\)
+be the restricted matrix and \(S,T\) the sum and sum of squares
+of its column weights. Two distinct points share at most one
+line. Thus \(2A^\top A-\mathbf1\mathbf1^\top\) has off-diagonal
+entries \(\pm1\), trace \(2S-k\), and squared Frobenius norm
+\(4T-4S+k^2\). Cauchy--Schwarz on its nonzero eigenvalues gives
+\[
+  \operatorname{rank}_{\mathbb Q} A\ge
+  r=\left\lceil\frac{(2S-k)^2}{4T-4S+k^2}\right\rceil-1.
+\]
+A nonzero \(r\)-rowed minor has absolute value at most
+\(487^{r/2}<2^{9r/2}\) for positive \(r\). If its rank drops
+by \(d\) modulo a prime \(p\mid C\), its determinant is divisible
+by \(p^d\) by Smith normal form. As \(p>2^{68}\) by
+Section~\ref{sec:1229-prime-pair-front}, the modular rank is
+at least \(r-\lfloor9r/136\rfloor\). Sum these bounds over the
+planes to obtain the theorem.
+
+There is also a matching covering all columns in each system.
+Indeed for \(s\) points and \(l\) selected lines through them,
+counting incidences with multiplicity and using Cauchy--Schwarz
+gives \(l\ge343^2 s/(487+s-1)\), enough for \(s\le100000\).
+For larger \(s\), among all \(q(q+1)\) affine lines, the sum
+of squared deviations of the intersection sizes from \(s/q\)
+is \(qs-s^2/q\) by counting ordered pairs of points.
+Thus at most \(q^3/s\) lines miss the set. Subtracting these
+from \(436{,}569\) leaves more than \(349{,}867\) lines.
+This proves Hall's condition. It does not imply full numerical rank.
+
+\paragraph{Application to Seroussi's root.}
+Restrict the columns to the \(1{,}048{,}393\) cubics in the
+signed residual of Section~\ref{sec:1229-seroussi-fifteen-fibre-transfers}.
+Exactly \(164{,}050{,}757\) rows meet this set once. Every selected
+column has at least 109 such rows. Choosing one per column gives
+an identity minor, even after deleting any 108 rows.
+For any one target these alternatives have disjoint sets of other
+cubic columns, since two lines through a point meet only there.
+Thus the selected logarithms can be recovered from the outside
+cubics even if up to 108 outside cubic values are missing.
+This is conditional recovery. The outside logarithms remain unknown.
+
+For the \(12{,}575{,}525\) cubic terms of the signed residual of
+Section~\ref{sec:1229-seroussi-eleven-trace-lines}, there are
+\(28{,}031\) rows meeting the set once. The restricted rank is at
+least \(12{,}352{,}907\) over the rationals and \(11{,}535{,}943\)
+modulo each prime of \(C\), by the same argument with \(S,T\).
+Neither restriction resolves the order of the sparse root.
+
+\paragraph{Replay.}
+\path{scripts/check_1229_cubic_planes.py} builds the adjacent C++17
+verifier and checks four entire line products in the original field.
+Its \texttt{--fifteen} and \texttt{--eleven} options take the
+respective signed exports described in the script. A second Walsh
+pass counts lines meeting a prescribed column set exactly once.
