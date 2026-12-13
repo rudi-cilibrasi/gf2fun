@@ -1,0 +1,66 @@
+\clearpage
+\section{Primitive pentanomials in four degrees from 86137 to 151013}
+\label{sec:large-cofactor-pentanomials}
+
+\begin{theorem}
+In each row the binary polynomial
+\(f=X^n+X^c+X^b+X^a+1\) is primitive. In degree \(151013\)
+the minimum primitive weight is five.
+\[
+\begin{array}{r|rrr|l}
+ n&a&b&c&\text{weights of prime-index residues}\\ \hline
+ 86137&8&9&44&43151,\ 43204,\ 42950\\
+ 106391&1&10&21&53087,\ 53136\\
+ 132929&9&19&20&66745,\ 66545,\ 66539,\ 66337\\
+ 151013&8&20&51&75342,\ 75659
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Put \(N=2^n-1\). The following lists give the smaller prime
+factors of \(N\). The last prime \(P\) is \(N\) divided by their
+product. The degree links point to the published primality results
+and the digit counts link to the corresponding certificates.
+\[
+\begin{array}{r|l|r}
+ n&\text{smaller factors}&\text{digits of }P\\ \hline
+ \href{https://t5k.org/primes/page.php?id=133972}{86137}
+ &2584111,\ 7747937967916174363624460881&
+ \href{https://factordb.com/cert/1100000000271167133}{25896}\\
+ \href{https://t5k.org/primes/page.php?id=133882}{106391}
+ &286105171290931103&
+ \href{https://factordb.com/cert/1100000000013690992}{32010}\\
+ \href{https://t5k.org/primes/page.php?id=141471}{132929}
+ &1084700641,\ 497974164019921,&
+ \href{https://factordb.com/cert/1100000008559257627}{39959}\\
+ &3802959533214038452534984269236993&\\
+ \href{https://t5k.org/primes/page.php?id=141043}{151013}
+ &61157791169561859593299975690769&
+ \href{https://factordb.com/cert/1100000000879397383}{45428}
+\end{array}
+\]
+
+For each row, binary powering modulo \(f\) gives \(X^N=1\).
+The first table gives the Hamming weights of \(X^{N/p}\bmod f\)
+for the displayed factors \(p\) in order, followed by \(p=P\).
+Every weight exceeds one. Thus \(X\) has order \(N\), so its
+powers exhaust all nonzero elements of the quotient. The quotient
+is a field and \(f\) is primitive.
+
+The prime \(151013\) is five modulo eight. By Swan's criterion
+the only possible irreducible trinomial up to reciprocity has
+middle exponent two. Modulo \(X^4+X+1\) we have \(X^{15}=1\)
+and \(X^{151013}=X^8=X^2+1\), excluding that case. Even
+weight gives a root at one, proving minimality.
+\end{proof}
+
+The packed binary verifier
+\path{scripts/check_large_cofactor_pentanomials.py}
+uses \path{data/large-cofactor-pentanomials.json}.
+NTL independently gave the same weights. FLINT proves the smaller
+primes. For \(P\) we rely on the published ECPP proofs.
+With \texttt{--certificates} the verifier also checks the original
+file digests, candidates, all \(2006,3362,2036,2346\) respective
+chain links, child sizes and terminal primes. This audit does not
+repeat the elliptic curve multiplications.

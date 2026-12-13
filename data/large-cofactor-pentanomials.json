@@ -1,0 +1,134 @@
+{
+  "86137": {
+    "taps": [
+      8,
+      9,
+      44
+    ],
+    "factors": [
+      2584111,
+      7747937967916174363624460881
+    ],
+    "count": 2006,
+    "terminal": 2536509193837,
+    "digest": "c1790e0dda7af3a58c710861d661170d1e4ee6eba7cfa6368ee0b576fbca2180",
+    "powers": [
+      [
+        1,
+        "8262ad6a2fa9c5e46e48cb282d65f9f4d972adaf0eab7e534a9c9260666a0ff0"
+      ],
+      [
+        43151,
+        "9c808e7a06e37eac5f9cf1c1a5d4902ed2247dd51758b308be7965ccaac303a4"
+      ],
+      [
+        43204,
+        "705a504c3f06d81928d1ec0d3b24b084305fc0be40e82409d06b25e92ca668cd"
+      ],
+      [
+        42950,
+        "1756e30e63e8a22f938dec98fd329c491a2afb2f6de8a1d4e8c33a858ba7af1c"
+      ]
+    ],
+    "certificate_id": "1100000000271167133",
+    "prime_sha256": "bd670914a59250fc5db237aa4d8d983b6b8ed2d59ba8eb3903571377dc74e69b"
+  },
+  "106391": {
+    "taps": [
+      1,
+      10,
+      21
+    ],
+    "factors": [
+      286105171290931103
+    ],
+    "count": 3362,
+    "terminal": 11247829603032769,
+    "digest": "082890c01d3725c94f55d2c383001a7209e7331c7570f951a495f3713adef89b",
+    "powers": [
+      [
+        1,
+        "5b74790aff30efb472c7dbce93d432abb463ab2f079554213c5588b2fad4a662"
+      ],
+      [
+        53087,
+        "29b17c1d604d2109b06abc997f7b8308579c991c0f7934850b6b3028282d6851"
+      ],
+      [
+        53136,
+        "51dcb5cab0398de55e885f67d05abcff9895fd1d5a93377f9c33894668a460a8"
+      ]
+    ],
+    "certificate_id": "1100000000013690992",
+    "prime_sha256": "32eb3a795f6ca2245d1f7bd5b169fcd169c33f1139232b21199b9b6521d59fdd"
+  },
+  "132929": {
+    "taps": [
+      9,
+      19,
+      20
+    ],
+    "factors": [
+      1084700641,
+      497974164019921,
+      3802959533214038452534984269236993
+    ],
+    "count": 2036,
+    "terminal": 141258146256089,
+    "digest": "1e91644a16e283d44703166c977936a62ecb48ab7e824e316acbb4faeaebb75e",
+    "powers": [
+      [
+        1,
+        "01bd2d42989d9fc8c40326582518de255087c06f3537547cb5a857673fdd4d72"
+      ],
+      [
+        66745,
+        "fd11db5df9248df836d4d7d3715703c44d8a404681f669e7f5f85f6c8dfcbac7"
+      ],
+      [
+        66545,
+        "891496958e4af6bd609726ce6dc8c62cd7b2eebf77146b24237e8330f1d0f741"
+      ],
+      [
+        66539,
+        "6620e62387613771b98903689e853208e68ef42cf92f38ac55acf9742e1dab9e"
+      ],
+      [
+        66337,
+        "f68f5ab8d70fe9901753766007b3f6e9a936d36117251f8c798cad7cd5f3e199"
+      ]
+    ],
+    "certificate_id": "1100000008559257627",
+    "prime_sha256": "921fa65e987782712556c02f95b15d30332f44e3e4f63187bca21a3abb9fa0b2"
+  },
+  "151013": {
+    "taps": [
+      8,
+      20,
+      51
+    ],
+    "factors": [
+      61157791169561859593299975690769
+    ],
+    "count": 2346,
+    "terminal": 34435417397,
+    "digest": "2db9dab8fda7065e0363002fd580d535c51296e3fb75e8e6bef1282f1755e43d",
+    "powers": [
+      [
+        1,
+        "03519481eefc5c1af8d13aa8f7aa4c109e0d079e813c1bb05bf7570fc965ff21"
+      ],
+      [
+        75342,
+        "8b528bd3bf3c8e156829515f4560b89e964f09073ff10625d8ca59357353dc81"
+      ],
+      [
+        75659,
+        "99b86a34ab71dc04171d3d078c39a1cb039eaf688e1b6f22fbff2e5f20cd2258"
+      ]
+    ],
+    "trinomial_divisor": 19,
+    "certificate_id": "1100000000879397383",
+    "prime_sha256": "4d964e2fd0629c3dbbf9fde96ce8aadc2945f398b02fd8c6e301b3388d855043"
+  }
+}
