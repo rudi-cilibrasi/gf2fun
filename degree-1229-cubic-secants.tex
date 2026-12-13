@@ -1,0 +1,190 @@
+\clearpage
+\section{Combining 160 partitions of the degree-1229 cubic logarithms}
+\label{sec:1229-cubic-secants}
+
+Keep \(q,B,h,R,x,L,C\) from Section~\ref{sec:1229-cubic-planes}.
+We now include all \(n=(q^3-q)/3=357{,}913{,}600\) monic irreducible
+cubics over \(B\), even those with known logarithms.
+
+\begin{theorem}
+There is a system of \(31{,}069{,}584{,}099\) linear equations with known
+right sides on these \(n\) cofactor logarithms. Its matrix has
+rank at least \(348{,}229{,}556\) over the rationals and at least
+\(324{,}109{,}539\) modulo each prime dividing \(C\).
+The number of solutions modulo \(C\), allowing for repeated prime
+factors, is at most \(C^{11{,}425{,}192}\).
+\end{theorem}
+
+\paragraph{Choosing distinct pencils.}
+For each \(i=0,\ldots,159\), put \(z=[i]\), \(w=R(z)\).
+The verifier checks that \(w\) is finite and different from \(z\).
+Use \(U=(X+z)(X+w)\) in the preceding section's partition and
+take all \(q-1\) choices \(t\in\mathbb P^1(B)\setminus\{z,w\}\).
+Each plane has \(s\le349867\) irreducible cubic points.
+Indeed for a cubic \(P\) with root \(\alpha\), its plane prescribes
+\[
+       P(z)/P(w)=N_{\mathbb F_{q^3}/B}((\alpha+z)/(\alpha+w)).
+\]
+Each nonzero norm fibre has \(q^2+q+1\) elements, the fractional
+linear map is injective on cubic elements, and each cubic
+contributes three roots.
+
+As before put \(f_0=U,f_1=XU,f_2=L_t\) and \(f_i^*=h^3f_i(R)\).
+In the cyclic formulas for \(E_0,E_1,E_2\) replace the common
+divisor by
+\[
+            D=(Xh+[6])(X+z).
+\]
+The fixed-point factor divides as before and \(f_0,f_1\) vanish
+at both \(z,w\). Thus the \(E_j\) have degree at most five.
+For the line \(b=ma+l\), put \(E=mE_0+lE_1+E_2\).
+Use the following selection.
+\begin{enumerate}
+\item Exclude \(m=l=0\). Require \(E\) to have a root in \(B\),
+and no root in \([0],\ldots,[i-1]\).
+\item Require a monic irreducible quadratic divisor of \(E\) for which
+the two equations on \(m,l\) modulo this quadratic are nonsingular.
+Count each retained line only once.
+\end{enumerate}
+The linear and quadratic divisors are coprime, leaving degree at
+most two. Hence the line identity of Section~\ref{sec:1229-cubic-planes}
+gives the desired logarithm sum using only the scalar table.
+
+No pair of cubic columns occurs together twice. Two distinct monic
+cubics determine their affine line in coefficient space. For fixed
+\(i\) the division by \(U\) identifies each irreducible with a
+unique plane and point. Across different \(i\), the polynomial \(DE\)
+is intrinsic to the pencil up to a nonzero constant, since changing
+the basis of the two-dimensional polynomial space multiplies its
+alternating numerator by the determinant. If the same line occurred
+at an earlier index \(j<i\), this polynomial would vanish at \([j]\).
+Neither factor of the current \(D\) vanishes there, contrary to
+the first selection rule.
+
+\paragraph{A bound from counts alone.}
+Set \(k=160,\ N=q^2,\ b=k(q-1)\). Let \(m_{it}\) be the number
+of retained lines in a plane, \(R_i=\sum_t m_{it}\),
+\(M=\sum_i R_i\), \(H=\sum_{it} m_{it}^2\), \(W=M-H/N\).
+The three integer totals are
+\[
+   M=31{,}069{,}584{,}099,\quad H=5{,}939{,}377{,}142{,}426{,}679,\quad \sum_i R_i^2=6{,}075{,}971{,}620{,}883{,}786{,}003 .
+\]
+We give the rank calculation without constructing the full matrix \(A\).
+
+In an affine plane let \(T\) be the \(N\)-by-\(N\) incidence
+matrix of all nonvertical lines against all points. Both row
+and column sums are \(q\). In \(T^\top T\) the diagonal is \(q\),
+distinct points with equal first coordinate have entry zero,
+and all other entries are one. On vectors of sum zero its
+operator norm is thus at most \(q\), by subtracting the all-ones
+matrix and grouping equal first coordinates. Consequently \(T\)
+and \(T^\top\) have norm at most \(\sqrt q\) on that subspace.
+
+For a plane with \(m=m_{it}\) retained lines the sum of squared
+deviations of point degrees from \(m/q\) is at most
+\(qm(1-m/N)\), by applying \(T^\top\) to the centered line indicator.
+Centering instead at \(R_i/(q(q-1))\) adds
+\((m-R_i/(q-1))^2\) over all points. Restrict to cubic points
+and apply Cauchy--Schwarz over the \(k\) partitions. With
+\(\delta=M/(q(q-1))\), the diagonal of \(A^\top A-\delta I\)
+therefore contributes at most
+\[
+       V=k\left(qW+H-\frac{\sum_i R_i^2}{q-1}\right)
+\]
+to its squared Frobenius norm.
+
+For the off-diagonal part, every entry is zero or one. A line
+meeting \(a\) cubic points contributes \(a(a-1)\le a^2\).
+In each plane the deviations \(a-s/q\) over all nonvertical
+lines sum to zero and their squares sum to at most \(qs(1-s/N)\)
+by the bound for \(T\). Over all planes the latter sum is at most
+\(B_0=bq\cdot349867(1-349867/N)\). Since \(s/q<342\), expand
+the squares on the retained lines, bounding the cross term by
+Cauchy--Schwarz against the line indicators centered separately
+in each plane. This bounds the off-diagonal contribution by
+\[
+          U_0=342^2 M+684\lceil\sqrt{B_0W}\rceil+B_0 .
+\]
+Each null direction of \(A\) contributes \(\delta^2\) to the
+squared Frobenius norm. Hence the rational rank is at least
+\(r=n-\lfloor(V+U_0)/\delta^2\rfloor\).
+
+\paragraph{Transfer to the cofactor.}
+A line with a cubic column has coprime pencil generators
+\(F=U+mL_t,\ J=XU+lL_t\). At least \(q-2\) elements \(y\in B\)
+satisfy \(F(y)\ne0\), each giving a reducible member at
+\(a=J(y)/F(y)\), with at most three elements per member.
+Every row thus has weight at most \(q-\lceil(q-2)/3\rceil=683\).
+A nonzero minor of size \(r\) has absolute determinant at most
+\(683^{r/2}<2^{4.71r}\). The Smith form gives rank at least
+\(r-\lfloor471r/6800\rfloor\) at each prime since all exceed
+\(2^{68}\). For the entire modulus, fix the remaining \(n-r\)
+coordinates. The minor gives at most the product of the gcds
+of its Smith factors with \(C\) possibilities for the other
+coordinates. That product is at most the absolute determinant.
+Using \(C>2^{942}\) gives the stated bound with exponent
+\(n-r+\lceil471r/94200\rceil\).
+
+\paragraph{Equations confined to the degree-eleven branch.}
+Even with \emph{all} other cubic logarithms unspecified, the
+\(12{,}575{,}525\) cubic coordinates of
+Section~\ref{sec:1229-seroussi-eleven-trace-lines}
+satisfy at least \(C^{1{,}150{,}333}\) distinct linear equations
+modulo \(C\) involving only these coordinates. Indeed project the
+kernel modulo \(C\) onto these coordinates. Its image has size
+at most \(C^{11{,}425{,}192}\). The annihilator in the character group
+has order equal to the index of this image. Identifying characters
+with coefficient vectors by the ordinary dot product modulo \(C\)
+gives the claim, since the solution set is a nonempty coset.
+Equivalently these coefficients extended by zero belong to the row
+module, by Smith form. This counts equations including their linear
+combinations. It does not show that the particular signed coefficient
+vector in the root equation belongs to that module.
+
+\paragraph{A triangular system on the two branches together.}
+Take the union of the previous cubic set and the \(1{,}048{,}393\)
+cubics in Section~\ref{sec:1229-seroussi-fifteen-fibre-transfers}.
+On these \(13{,}586{,}658\) columns a separate family of equations
+has a triangular minor with unit diagonal modulo \(C\).
+To see this, let \(S(P)=P(X+1)\) and let \(I(P)\) be the minimal
+polynomial of \(R(\alpha)\) for a root \(\alpha\) of \(P\).
+Use the pullback of Section~\ref{sec:1229-seroussi-cubic-fibre-minimum},
+\[
+          q(L(P)+L(S(P)))=L(I(P))-3/2\pmod C.
+\]
+For \(12{,}953{,}821\) targets \(P\) both other labels are outside
+the union. Divide by \(q\), a unit. For the remaining \(632{,}837\)
+columns, return to the two-cycle systems of
+Section~\ref{sec:1229-cubic-planes}. Exactly \(147{,}351{,}757\)
+retained lines meet this remainder in one point. Every remaining
+column has at least 175 such lines. Choose one per column for the
+second diagonal block.
+
+Consequently knowing all outside cubic logarithms determines the
+two sets simultaneously. The same holds if any 43 outside cubics
+are missing. Each missing label can obstruct at most one target
+as a translate and at most two as an image, since \(R\) has
+degree two. Leave these at most 129 first-step targets for the
+second step. For a fixed second-step target from the original
+remainder, at most \(129+43=172\) of its 175 alternative lines
+can meet a missing or postponed point. Solve all the original
+remainder first. For a postponed target all but at most
+\(128+43\) of its at least 343 lines now avoid every other
+unknown, so these too can be solved. The required outside values
+have not all been computed.
+
+\paragraph{Verification.}
+\path{scripts/check_1229_cubic_secants.py} reconstructs the polynomial
+bases and checks ten complete line products at the original field
+coordinate. The C++17 backend marks the lines by rational roots
+in decreasing order of field label, then enumerates irreducible
+quadratics to count each eligible line once. The rank estimates
+use integer and rational arithmetic.
+\path{scripts/check_1229_cubic_recovery.py} takes the two signed
+exports specified for the previous section and uses its line
+counter on the remaining columns.
+
+Use \texttt{--published} for just the rank and solution bounds
+from the archived counts in \path{data/degree-1229-cubic-secants.txt.gz}.
+Each row stores the index \(i\), plane label \(t\) (1024 for infinity)
+and the count \(m_{it}\).
