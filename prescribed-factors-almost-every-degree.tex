@@ -1,118 +1,149 @@
-\section{Prescribed primitive factors above the three-halves power in almost every degree}
+\clearpage
+\section{Counting normalized multiples of a prescribed primitive factor in almost every degree}
 \label{sec:prescribed-factors-density-one}
 \begin{theorem}\label{thm:prescribed-factors-density-one}
 Fix \(3/2\le s<8/5\), let \(N\to\infty\), and choose a power of two
-\(N^s\le q\le 8N^s\) and a primitive \(\alpha\in\mathbb F_q\).
-For all but \(O_s(N^{1-\delta_s})\) integers \(N\le n<2N\),
-there are \(\gg N^3/q\) distinct squarefree binary pentanomials of
-degree \(n\) divisible by the minimal polynomial of \(\alpha\),
-for some \(\delta_s>0\). If \(s<17/11\), these pentanomials can also
-be required to have exponent gcd one. The exceptional-set bounds
-are uniform in the choice of the primitive element. For all
-\(s<8/5\) in the stated range the exponent gcd is automatically one
-in prime degrees, so the first conclusion holds in a proportion tending
-to one of the prime degrees as well.
+\(N^s\le q\le 8N^s\) and any \(\alpha\in\mathbb F_q^\times\)
+of order greater than \(3N\). For some \(\delta_s>0\), outside
+\(O_s(N^{1-\delta_s})\) integers \(N\le n<2N\), the number of
+degree-\(n\) binary pentanomials with constant one, exponent gcd
+one, fifteen distinct unordered exponent pair sums (including
+doubles), and root \(\alpha\) is
+\[
+ (1+O_s(N^{-\delta_s}))\frac{n^3}{6q}
+              \prod_{p\mid n}(1-p^{-3}).
+\]
+Among these, the count with exactly one odd exponent or exactly
+one even exponent is
+\[
+ (1+O_s(N^{-\delta_s}))\frac{n^3}{q}
+ \prod_{\substack{p\mid n\\p>2}}(1-p^{-3})
+ \begin{cases}
+ 1/16 & n\text{ even},\\
+ 1/24 & n\text{ odd}.
+ \end{cases}
+\]
+These latter polynomials are squarefree. In particular one can
+prescribe any primitive minimal polynomial of degree \(\log_2 q\).
+The exceptional set may depend on the chosen root, with uniform bounds.
 \end{theorem}
+
 \begin{proof}
-Put \(J_i=[2iN/10,(2i+1)N/10)\) for \(i=1,2,3\), rounding endpoints
-to integers. Let \(u\) be even with \(0\le u<N/10\). Use triples
-of exponents \(b_i\in J_i\). For even \(n\), require \(b_1\) odd
-and \(b_2,b_3\) even. For odd \(n\), require all three odd.
-A representation
-\[
-  \alpha^{b_1}+\alpha^{b_2}+\alpha^{b_3}
-       =v_{n,u}:=\alpha^u+\alpha^{u+n}
-\]
-gives interior taps \(b_i-u\) in strictly increasing order between
-zero and \(n\). In the first parity pattern the derivative is a
-monomial, and in the second \(f+Xf'=1\). Thus each resulting
-pentanomial is squarefree. At a fixed \(u\) the representations
-give distinct polynomials.
+We count ordered triples of interior taps. Either allow all taps
+or prescribe their individual parities, with at least one odd tap
+when \(n\) is even. Work with one parity of \(n\) at a time.
+In the first case take \(m=1\) and use all divisors of \(n\)
+in M\"obius inversion. In the second take \(m=2\) and use only odd
+divisors. Call these divisors admissible.
 
-For a progression of \(h\) exponents whose powers constitute a set
-\(B\), every nontrivial additive Fourier coefficient of \(1_B\) has
-modulus \(O(\sqrt q\log(2q))\). To see this, expand \(1_B\) in
-multiplicative characters exactly as in
-Theorem~\ref{thm:jacobi-primitive-factor}. The sum of the absolute
-coefficients is \(O(\log(2q))\), and the complete Gauss sums are
-bounded by \(\sqrt q\), including the principal multiplicative
-character at a nonzero additive frequency. All progressions below
-have distinct field elements because their exponent span is less
-than \(q-1\).
+For a set \(I\) of integers in \([0,3N)\) put
+\(A_I=\{\alpha^i:i\in I\}\), with distinct entries by hypothesis.
+For any arithmetic progression \(I\), the unnormalized additive
+Fourier coefficients of \(1_{A_I}\) at nonzero frequencies have
+modulus \(O(\sqrt q\log(2q))\). Indeed, the multiplicative character
+expansion in Theorem~\ref{thm:jacobi-primitive-factor} has absolute
+coefficient sum \(O(\log(2q))\), and each Gauss sum has modulus at
+most \(\sqrt q\). Write \(A=A_{[0,3N)}\), using integer indices.
+Parseval bounds its additive energy by
+\[
+ \mathcal E(A)=\|1_A*1_A\|_2^2
+ \ll N^4/q+qN\log^2(2q)\ll qN\log^2(2q).
+\]
+Convolution and norms here use counting measure.
 
-Write \(R(v)\) for the number of triples representing \(v\) in
-one parity pattern, and put \(H=\prod_i |\{b_i\in J_i\}|\asymp N^3\),
-where the cardinalities include the parity conditions.
-With unnormalized additive Fourier coefficients, Parseval and the
-preceding bound applied to two of the three sets give
+The key estimate sums energies over all congruence classes at once.
+Write \(A_{d,r}\) for the subset with indices congruent to \(r\bmod d\).
+Then
 \[
-  \|R-H/q\|_2\ll q\sqrt N\log^2(2q).
+ \sum_{d\le 2N}\sum_{r\bmod d}\mathcal E(A_{d,r})
+ \le N^{o(1)}\mathcal E(A)+O(N^2)\le qN^{1+o(1)}.
 \]
-Here and below norms over field elements use counting measure.
-Consequently the set \(E\) on which \(R(v)<H/(2q)\) satisfies
-\( |E|\ll q^4N^{-5}\log^4(2q)\).
+Indeed each ordered equal-sum quadruple with two unequal indices
+can occur only for divisors of their nonzero difference, hence at most
+\(N^{o(1)}\) times by the divisor bound. The quadruples with all
+indices equal contribute \(O(N^2)\).
 
-If a given \(n\) has fewer than \(H/(2q)\) qualifying pentanomials,
-then \(v_{n,u}\in E\) for every permitted \(u\).
-All \(\alpha^u,\alpha^{n+u}\) are in the progression
-\(A=\{\alpha^i:0\le i<3N\}\), and each ordered pair identifies
-\(n,u\) uniquely. Its additive energy, the number of ordered
-quadruples of elements of \(A\) with equal pair sums, satisfies
+Choose three fixed progressions \(I_i\) in \([0,3N)\) given by
+intervals with the selected parity restrictions, if any.
+Let \(B_i=A_{I_i}\cap A_{d,r}\), \(H_{d,r}=\prod_i|B_i|\), and
+\(R_{d,r}=1_{B_1}*1_{B_2}*1_{B_3}\).
+Each nonempty intersection is still indexed by a progression.
+Removing frequency zero, applying the Fourier bound to the last
+factor and using \(B_1,B_2\subseteq A_{d,r}\) gives
 \[
-  \mathcal E(A)=q^{-1}\sum_{\xi}|\widehat{1_A}(\xi)|^4
-       \ll N^4/q+qN\log^2(2q)\ll qN\log^2(2q),
+ \|R_{d,r}-H_{d,r}/q\|_2^2
+ \ll q\log^2(2q)\|1_{B_1}*1_{B_2}\|_2^2
+ \ll q\log^2(2q)\mathcal E(A_{d,r}).
 \]
-using \(q\ge N^{3/2}\). By Cauchy--Schwarz, if \(B_N\) counts these
-degrees in the given parity pattern, then
+For even shifts \(0\le u<L\le N\), set \(v_{n,u}=\alpha^u+\alpha^{n+u}\).
+If \(d\mid n\) and \(r=u\bmod d\), both endpoints belong to
+\(A_{d,r}\). The ordered pair identifies \(n,u\) uniquely.
+Consequently, with \(r=u\bmod d\) on the left,
 \[
- B_N N\ll \sum_{v\in E}(1_A*1_A)(v)
-   \le |E|^{1/2}\mathcal E(A)^{1/2}.
+\begin{aligned}
+ \sum_{n,u}\sum_{d\mid n}
+ |R_{d,r}(v_{n,u})-H_{d,r}/q|
+ &\le\sum_{d,r}\|1_{A_{d,r}}*1_{A_{d,r}}\|_2
+                    \|R_{d,r}-H_{d,r}/q\|_2\\
+ &\le q^{3/2}N^{1+o(1)} .
+\end{aligned}
 \]
-This gives \(B_N\ll q^{5/2}N^{-3}\log^3(2q)\), a power saving
-against \(N\) for \(s<8/5\).
+This retains the same power of \(N\) as the estimate for \(d=1\).
 
-For the normalized conclusion require that no odd prime divide both
-\(b_2-b_1\) and \(b_3-b_1\). This implies that no odd prime divides
-all three shifted taps. Their parity already rules out an even gcd.
-Let \(R_d(v)\) count triples having all three exponents congruent
-modulo the odd positive integer \(d\), and let \(H_d=\sum_v R_d(v)\).
-For \(d\le D\le N\), splitting into the \(d\) residue classes makes
-each set in a given class a progression of step \(2d\) and
-length \(O(N/d)\). As above,
+Take \(\eta=(4-5s/2)/6>0\), \(L=\lfloor N^{1-\eta}\rfloor\).
+Partition the degree range into \(O(N^\eta)\) blocks of length
+at most \(L\). In a block starting at \(M\), use the preceding
+estimate twice, choosing the three intervals all equal to
+\((L,M)\) or all equal to \((0,M+2L)\).
+For each shift these intervals bracket \((u,n+u)\).
+At \(v_{n,u}\) the sum of \(\mu(d)R_{d,r}\) over admissible
+divisors counts the triples with shifted indices \(b_i\in I_i\)
+whose taps \(b_i-u\) have gcd one together with \(n\).
+Indeed, shifting multiplies the field equation by \(\alpha^u\)
+and preserves parity. The inner and outer counts therefore bracket
+the desired ordered count, allowing repeated taps for now.
+In either interval the corresponding main term is
 \[
- \big\| R_d-H_d/q\big\|_2\ll q\sqrt{Nd}\log^2(2q).
+ \frac1q\sum_{d\ \mathrm{admissible}}\mu(d)H_{d,r}
+ =\frac{n^3}{m^3q}\prod_{\substack{p\mid n\\p\nmid m}}(1-p^{-3})
+ +O\big((N^2L+N^2)/q\big),
 \]
-For each fixed odd \(d\), \(H_d/H\to d^{-2}\), and
-\(H_d\ll N(N/d+1)^2\) for every \(d\le N\).
-The disjoint tap windows ensure that \(H_d=0\) for \(d>N\).
-Thus, as \(D\to\infty\) with \(D\le N\),
+since each progression has \(n/(md)+O(L/d+1)\) entries
+by coprimality of \(m,d\), and \(\sum d^{-2}\) converges.
+
+Average over the \(\asymp L\) shifts and sum absolute errors from
+the centered convolutions across blocks. The result is at most
+\(q^{3/2}N^{2\eta+o(1)}\). Thus at most
 \[
- \sum_{\substack{d\le D\\d\text{ odd}}}\mu(d)H_d
-   \sim H\prod_{p>2}(1-p^{-2}),\qquad
- \sum_{d>D}H_d\ll N^3/D .
+ q^{5/2}N^{-3+3\eta+o(1)}=N^{1-3\eta+o(1)}
 \]
-The tail bound follows from \(N/d+1\le2N/d\) for \(d\le N\);
-it also justifies the Euler-product limit by dominated convergence.
-The centered truncated M\"obius sum has \(L^2\) norm
-\(\ll q\sqrt N D^{3/2}\log^2(2q)\) by the triangle inequality.
-Chebyshev's inequality for this sum and Markov's inequality for
-\(\sum_{d>D} R_d\) show that the normalized count is
-\(\gg N^3/q\) except on a field set of size
-\[
- |E|\ll q^4 D^3 N^{-5}\log^4(2q)+q/D.
-\]
-Take \(D=\lfloor N^{5/4}q^{-3/4}\rfloor\), which tends to infinity
-in the required range. The same shifted-pair estimate now gives
-\(B_N\ll q^{11/8}N^{-9/8}\log^3(2q)\), a power saving for
-\(s<17/11\). For a prime \(n\) every integer strictly between zero
-and \(n\) is coprime to \(n\), and the prime number theorem transfers
-the first power saving to relative density one among the primes.
+degrees have averaged error exceeding \(N^{3-\eta}/q\) in either
+bound. Repeated taps and collisions between unordered pair sums cost
+\(O(N)\) per degree by Theorem~\ref{thm:jacobi-primitive-factor}.
+This proves the ordered estimates with \(\delta_s=\eta\).
+
+Divide by six for unordered supports. When \(n\) is even there are
+three patterns with exactly one odd tap. When \(n\) is odd the taps
+may be all even or all odd to give the indicated parity condition.
+In these cases either \(f'\) or \(f+Xf'\) is a monomial, proving
+squarefreeness since \(f(0)=1\).
 \end{proof}
 
 Taking \(q\) to be the least power of two above \((2N)^t+1\) for
-\(3/2<t<8/5\) gives an individual root of order greater than \(n^t\)
-in a density-one set of degrees by summing over dyadic intervals.
-The normalized statement applies for \(t<17/11\).
+\(3/2<t<8/5\) and choosing a primitive root gives normalized
+squarefree examples with individual root order greater than \(n^t\)
+in a density-one set of degrees by dyadic summation. The power saving
+also gives relative density one among prime degrees by the prime
+number theorem.
+
+For a finite example take the primitive polynomial \(X^{15}+X+1\).
+The two counts in the theorem at \(n=1228,1229,1230\) are respectively
+\((8393,3415),(9224,2359),(7924,3254)\).
+The script \nolinkurl{scripts/check_prescribed_density.py} verifies
+the multiplicative period and enumerates the supports by solving
+for the third tap. It also checks the summed energy bound and compares
+the shifted M\"obius counts with direct enumeration in fields of
+sizes \(128\) and \(256\), including a root of order \(85\).
 
 \begin{theorem}\label{prop:prescribed-fejer-endpoint}
 There is an absolute \(c>0\) such that in every sufficiently large
