@@ -1,0 +1,139 @@
+\clearpage
+\section{A seventh power in degree 262146 and the remaining translated dilations}
+\label{sec:elliptic-seventh-obstruction}
+
+\begin{theorem}
+For \(n=262146\), the irreducible pentanomial
+\[
+                     F(X)=X^n+X^{n-2}+X^3+X+1
+\]
+is imprimitive. The index of its root subgroup is divisible by seven
+exactly once. Through degree \(2^{30}+1\), the only unresolved
+candidate for a primitive binary polynomial of weight at most five
+whose translate has exponent gcd greater than one is
+\(X^{4098}+X^{4096}+X^3+X+1\).
+The only primitive examples in that range apart from this open
+case are in degrees \(6,20,66\).
+\end{theorem}
+
+\begin{proof}
+Section~\ref{sec:elliptic-torsion-layers} verifies the arithmetic
+hypotheses for irreducibility. Put \(G=2^n-1\), \(u=X\bmod
+(X^n+X^3+1)\), \(r=1+u\). The direct certificate
+\path{data/degree-262146-elliptic-seventh.bin} is a polynomial
+\(v\) of degree below \(n\), with bit \(j\) of byte \(i\) giving
+the coefficient of \(u^{8i+j}\), starting from zero. It satisfies
+\[
+                              v^7=1+u.
+\]
+The verifier checks the equality by polynomial arithmetic modulo the
+trinomial. Thus \(r\) is a seventh power. Since \(7\mid G\) and
+\(49\nmid G\), the claim on the index follows.
+
+For the classification, use the three rows in
+Section~\ref{sec:translated-dilation-classification}.
+In the third row write \(n=2^h+4\), \(h\ge3\) odd. The reciprocal
+of the translate is \(X^n+X^3+1\). If \(h\equiv1\bmod6\), reduce
+at the roots of \(X^6+X^3+1\) in \(\mathbb F_{64}\), where
+\(X^{2^h}=X^2\). If \(h\equiv5\bmod6\), reduce at the roots of
+\(X^3+X+1\) in \(\mathbb F_8\), where \(X^{2^h}=X^4\).
+Both give proper factors. If \(h\equiv3\bmod6\), then
+\(n\equiv3\bmod9\) and \(m=n/3\) is even. Hence
+\(3\mid\gcd(m-1,2^m-1)\), contradicting the norm condition.
+This eliminates the third row in every degree.
+
+In the first row write \(n=2^h+2\) for even \(h\).
+For \(h\equiv2\bmod6\) and \(h>2\), seven divides \(n+1\),
+contradicting the required primality. For \(h\equiv4\bmod6\)
+the norm condition fails at three by
+Theorem~\ref{thm:elliptic-cubic-norm}. The positive multiples of
+six below 30 are \(6,12,18,24\). They respectively give the
+primitive example in degree 66, the open case, the seventh power
+above, and \(n+1=1549\cdot10831\).
+
+In the second row write \(n=2^{4s}+4\). For \(s>1\) the following
+proper factors of \(X^n+X^5+1\) exclude 162 residue classes modulo
+210. Each row applies for \(s\equiv s_0\bmod d/\gcd(4,d)\).
+\[
+\begin{array}{r|r|l}
+d&s_0&\text{binary mask in hexadecimal}\\\hline
+3&2&\mathtt{d}\\
+5&3&\mathtt{3d}\\
+7&5&\mathtt{9d}\\
+14&2&\mathtt{699d}\\
+20&1&\mathtt{100021}\\
+40&7&\mathtt{10840000021}\\
+168&39&\mathtt{122629d4edb597600d4ce0f4c691314c5d817a575ad}
+\end{array}
+\]
+Indeed each mask is irreducible of degree \(d\); the verifier
+checks the remainder at \(s_0\), and Frobenius periodicity gives
+the entire class. For \(2\le s\le7\) this leaves only \(s=4\),
+where the degree-13108 base trinomial has the proper factor
+\(\mathtt{1162300f}\) from the earlier classification.
+The two initial cases \(h=2\) in the first row and \(s=1\)
+in the second are primitive of degrees 6 and 20.
+\end{proof}
+
+Consequently among all primitive binary polynomials of weight at
+most five with a cubic right component through this cutoff, the
+four from Section~\ref{sec:sparse-cubic-components} and the two
+of degrees 6 and 66 exhaust the list up to the single open case.
+In degree 262146 there is a further consequence for every integer
+\(a\). No binary fractional linear image of \(u^a\), when defined,
+is a primitive element with minimal polynomial of weight at most five.
+Indeed \(u^3\) belongs to the degree-\(n/3\) field. If \(u^a\) has
+full degree, its minimal polynomial is a polynomial in \(X^3\),
+by taking the norm of \(X^3-u^{3a}\) from that subfield.
+The element and its inverse have order at most \(3(2^{n/3}-1)\).
+The other four images are the translates of those two and their
+reciprocals, covered by the theorem. A smaller starting degree
+cannot increase under any binary fractional linear map.
+
+\paragraph{The seven inverse images.}
+The power calculation uses
+\(v=r^{7^{-1}\bmod (G/7)}\) and \(w=(1+u^5)^{G/7}\).
+The first formula reproduces the archived witness, and \(w\ne1\),
+\(w^7=1\). Writing \(d=\ord(r)\), the seven elements \(v w^i\)
+have order \(d\) for \(i=0\) and \(7d\) otherwise. All have
+degree \(n\) because their seventh powers do. The seven irreducible
+factors of \(F(Y^7)\) have the following weights in this order:
+\[
+   131365,\quad131265,\quad131435,\quad130807,\quad
+   130895,\quad130553,\quad131187 .
+\]
+In fact if \(V_i(u)=vw^i\), the factor is
+\(\gcd(F(Y^7),Y+V_i(1+Y^7))\). Every root of this gcd is the
+specified polynomial expression at a conjugate of \(u\), and
+every such conjugate gives a root. The checker multiplies all seven
+factors back. No two of the seven elements are conjugate since
+a conjugacy between them would fix \(r\).
+
+\paragraph{Other prime tests.}
+For reproducibility the list below uses factors from
+\href{https://factordb.com/index.php?id=1000000000000262146}{FactorDB},
+checked independently for primality and divisibility. Put
+\(q=2^{43691}\). In each row remove every copy of the listed primes
+from the left side, calling the remainder \(C_i\).
+\[
+\begin{array}{r|l}
+q-1&87383,\ 1398113,\ 4690767254460090160943,\ 1787363373488812416764791\\
+q+1&3,\ 349529\\
+q^2+q+1&7,\ 5242921,\ 217334762761,\ 320522506303\\
+q^2-q+1&3,\ 262147,\ 13893739
+\end{array}
+\]
+For every listed prime except seven, \(r^{G/p}\ne1\), and each
+\(r^{G/C_i}\ne1\). The four remainders are pairwise coprime and
+coprime to the removed product. Thus each contributes a nontrivial
+factor to the order. Their full contributions remain unknown.
+
+Run \path{scripts/check_elliptic_seventh.py} for the direct witness
+and the classification. For the power and factor tables, compile
+\path{scripts/check_elliptic_projection_powers.cpp} and
+\path{scripts/check_elliptic_seventh_factors.cpp} as in
+their headers. Pass the two executable paths with \texttt{--powers PATH --factors PATH}.
+The first backend squares by carryless multiplication, optionally
+multiplies by \(1+X^a\), then folds the high part using
+\(X^n=1+X^3\) twice. The second uses NTL and the binary binomial
+transform for \(V_i(1+Y^7)\).
