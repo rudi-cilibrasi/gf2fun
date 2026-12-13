@@ -1,0 +1,140 @@
+\clearpage
+\section{Minimum quartic support for two degree-1229 equations}
+\label{sec:1229-quartic-cascade}
+
+Use \(q,B,h,R,x,L,C\) from Section~\ref{sec:1229-cubic-planes}.
+Consider the signed residuals of Sections~\ref{sec:1229-seroussi-eleven-trace-lines}
+and~\ref{sec:1229-seroussi-fifteen-fibre-transfers}. How many distinct
+quartic logarithms suffice to write both residual logarithms if we allow
+arbitrary terms of degree at most three?
+
+\begin{theorem}
+Using all cubic pencils over \(B\), translation-fixed reductions and
+quartic sibling equations as defined below, the exact minima are
+\[
+\begin{array}{lrrrr}
+ &\text{input occurrences}&\text{direct reductions}&
+ \text{individually unresolved}&\text{minimum}\\ \hline
+ 11&9{,}707{,}916&4{,}858{,}551&2{,}347{,}590&2{,}347{,}533\\
+ 15&788{,}410&393{,}679&191{,}463&191{,}463\\
+ \text{both}&10{,}496{,}326&5{,}252{,}230&2{,}539{,}053&2{,}538{,}974
+\end{array}
+\]
+The last column counts distinct monic irreducible quartics anywhere
+over \(B\), allowing new labels. The same minima hold modulo every
+divisor of \(C\) greater than one.
+\end{theorem}
+
+The minimization is over linear consequences of these identities.
+It charges nothing for cubic logarithms, which remain unknown in general.
+Other quartic calibrations or identities could decrease the counts.
+
+\paragraph{All pencils in one quadratic test.}
+Put \(u=[6]\), \(W=Xh+u\). For independent \(A,D\in B[X]\) of
+degree at most three set
+\[
+ J=h^3(A(X)D(R)+D(X)A(R)).
+\]
+Since \(R(x)^q=x\),
+\[
+ J(x)^q=h(x)^{3q}D(x)\prod_{c\in B}(A+cD)(x).
+\]
+For the six minors \(p_{ij}=A_iD_j+A_jD_i\) of the coefficient rows
+in order \(01,02,03,12,13,23\), expansion gives
+\[
+ J/W=p\cdot(h^2,Wh,W^2+Xuh,Xuh,XuW,X^2u^2).
+\]
+The six columns are independent by elimination over \(B\).
+A nonzero vector occurs exactly when
+\(F(p)=p_{01}p_{23}+p_{02}p_{13}+p_{03}p_{12}=0\).
+Indeed after permuting and scaling to \(p_{01}=1\), take columns
+\((1,0),(0,1),(p_{12},p_{02}),(p_{13},p_{03})\) in the two rows
+and undo the normalization.
+
+For a quartic \(P\), intersect the column space with
+\(P\langle 1,X,X^2\rangle\). This imposes at most one linear
+condition on three coefficients. In dimension three the quadratic
+has a nonzero zero, since summing \(1-F^{q-1}\) over the space
+gives zero in \(B\) by total degree. In dimension two write the
+restriction as \(as^2+bst+ct^2\). A projective zero exists exactly
+when \(b=0\) or \(\operatorname{Tr}_{B/\mathbb F_2}(ac/b^2)=0\),
+by the Artin--Schreier criterion. Thus we detect precisely the
+irreducible quartics dividing some \(J\). Each occurs once with
+remaining factors \(W\) and a polynomial of degree at most two.
+The product identity determines its logarithm since \(q\) is a unit.
+Also take as direct reductions the fixed points \(P(X+1)=P(X)\),
+using the quadratic formula in
+Section~\ref{sec:1229-seroussi-fifteen-fibre-transfers}.
+
+\paragraph{Propagation in both directions.}
+For every other translation pair \(P,S=P(X+1)\), including pairs
+with a directly reduced member, use the equation
+\[
+ L(I)=q(L(P)+L(S))+2
+\]
+of Section~\ref{sec:1229-seroussi-quartic-sibship}. Each nonfixed
+quartic has exactly one parent \(I\), the minimal polynomial of
+\(R(t)\) at a root \(t\). Each parent has either two children or none.
+To find children at a root \(t\) of the parent, put \(Y=[246]+u/t\).
+If its absolute trace vanishes, solve \(z^2+z=Y\) by taking
+\[
+ z=\sum_{i=0}^{39}\lambda^{2^i}\sum_{j<i}Y^{2^j}
+\]
+with \(\lambda\) of absolute trace one. Squaring verifies the formula.
+Use a scalar multiple of \(Y\) or \(Y^3\), since their relative
+traces cannot both vanish for an irreducible quartic by Newton's
+identities and separability. The basis \(1,Y,z,Yz\) is triangular
+up to reordering in powers of \(z\). Expressing \(Y^2\) in it gives
+the quartic of \(z\). The verifier checks both images on every split.
+
+Stop at each directly reduced label. Call a downward branch open if
+there is a path avoiding stops to a vertex without children. A closed
+branch gives its top value by substitution from below. For each target
+still open, climb to the first stop and test the sibling branches on
+the way. If all are closed, substitution from above determines the
+target. The computation aborts if a search exceeds its depth guard.
+Every unresolved occurrence reaches a stop above and has both an
+open path below and an open sibling branch somewhere on the climb.
+
+\paragraph{Optimality for signed products.}
+Group unresolved occurrences by the first stop above. Below a stop,
+cut again at every stop. Unique parents make the interior a tree.
+For homogeneous variations scale each change at depth \(j\) by \(q^j\).
+The scaled value on an edge equals the sum on its child edges and
+the top sum is zero. Hence a unit can enter at one open leaf and
+leave at another, with all other trees unchanged. For a singleton
+target choose the two paths just certified. Its coefficient is a
+unit modulo \(C\), so one label is necessary.
+
+No group contains more than two occurrences. Mark their paths to
+the stop. Retain one terminal for each open branch off these paths,
+and one below each deepest target. For the joint calculation use
+two-component weights, one coordinate for each equation.
+Give each terminal the sum of the weights on its path, multiplying
+each weight at depth \(j\) by \(q^{D-j}\) for the maximum marked
+depth \(D\). Conservation expresses the variable part of the output
+times \(q^D\) as the weighted sum of the scaled terminal flows.
+
+Equal terminal sums require no label. Two different sums require
+exactly one label if an edge separates the two classes, by subtracting
+the common value on one side and taking the flow across the edge.
+In every other case two labels are necessary. Indeed one label can
+distinguish leaves only by membership below its edge, as witnessed
+by unit transfers. An edge deeper inside a collapsed terminal can
+only split leaves of equal weight or reproduce that terminal's cut.
+The verifier checks that the coordinates of every nonzero difference
+together with \(C\) have gcd one. Thus the classes persist modulo
+every nontrivial divisor. Independent transfers in disjoint trees
+make the minima additive.
+\[
+\begin{array}{lrrrr}
+ &\text{singletons}&\text{pairs costing 0}&
+ \text{pairs costing 1}&\text{pairs costing 2}\\ \hline
+ 11&2{,}347{,}268&3&51&107\\
+ 15&191{,}461&0&0&1\\
+ \text{both}&2{,}538{,}639&3&73&131
+\end{array}
+\]
+The program \texttt{scripts/check\_1229\_quartic\_cascade.py}
+checks the signed input digests, runs the field search and enumerates
+these cuts. The reductions do not determine the Seroussi root order.
