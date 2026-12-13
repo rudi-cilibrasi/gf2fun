@@ -1,0 +1,150 @@
+\clearpage
+\section{Binary updates on a circle for a shorter binomial row}
+\label{sec:two-row-circle}
+
+\begin{theorem}\label{thm:two-row-circle}
+In the notation and under the irreducibility and normalization assumptions
+of Section~\ref{sec:two-row-trace-sections}, take \(\gcd(a,b,c)=1\).
+If \(b>c\), \(c\) is odd and at least one of \(a,b\) is odd, then
+\(R\ge n^{2+\delta}\) for some \(\delta=\delta(a,b,c)>0\)
+in all sufficiently large degrees. There is no width limit.
+\end{theorem}
+
+We prove that some composition of the four section maps is zero,
+which suffices by the preceding section. We may take \(c>1\).
+Write \(V_t\) for polynomials of degree less than \(t\).
+Both \(A\) and \(B\) are squarefree by the derivative test.
+In particular if \(a,b\) are both odd, a nonzero derivative
+root of \(A\) satisfies \(T^a=T^b\), so cannot be a root of \(A\).
+
+\paragraph{Operations on the two spaces.}
+For \(H=A,B\) of degree \(t\), the maps \(U,V\) given by the even
+and odd sections of \(PH\) permute \(V_t\). Indeed
+\(PH=U(P)^2+TV(P)^2\), so a vanishing section forces \(H\mid P\).
+Squaring is bijective modulo \(H\) by squarefreeness, hence
+\(UV^{-1}\) multiplies by \(\sqrt T\) modulo \(H\).
+Thus multiplication by any integral power of \(T\) modulo \(H\)
+is available, since permutations of a finite set have inverses
+given by positive powers. On \(V_c\) the even section for \(B\)
+also sends \(T^i\) to \(T^{i/2\bmod c}\), so its inverse doubles
+the indices.
+
+We can realize the projection \(\pi:V_b\to V_c\) given by reduction
+modulo \(B\). Choose \(L=2^j\ge b\) with \(L\equiv1\pmod c\).
+Taking \(j\) odd sections with \(B\) extracts coefficients at
+\(L-1+sL\) in \(P(1+T^{cL})/(1+T^c)\). For \(0\le s<c\)
+this sums the coefficients of \(P\) at indices congruent to \(s\)
+modulo \(c\), as \(L-1\ge b-1\). Later coefficients vanish by degree.
+
+For \(P=\sum p_iT^i\in V_c\subset V_b\), multiply by \(T^{-1}\)
+modulo \(A\), project and multiply by \(T\) modulo \(B\).
+The result is \(P+p_0A\bmod B\), since the first step gives
+\((P+p_0A)/T\). Instead multiplying by \(T^{b-c+1}\) modulo \(A\)
+produces only one possible overflow term, \(p_{c-1}T^b\).
+Projecting and undoing the shift modulo \(B\) gives
+\(P+p_{c-1}T^{c-1-b}A\bmod B\).
+Conjugating these two maps by rotations and index doubling gives
+\[
+ P\longmapsto P+p_vT^i(1+T^{ha}+T^{hb})\pmod B,\qquad
+ h\in\{1,2\},\quad v\in\{i,i+hb\},
+\]
+with all indices in \(\mathbb Z/c\mathbb Z\).
+
+\paragraph{When \(c\mid b\).}
+With \(h=1\) we can add bit \(i\) to bit \(i+a\).
+Since \(\gcd(a,c)=1\), from any one bit equal to one we can
+walk around the circle setting each subsequent bit to one if needed.
+This gives \(Q=\sum_{i=0}^{c-1}T^i\).
+If \(a\le b-c\), multiply \(Q\) by \(T^b\) modulo \(A\),
+giving \((1+T^a)Q\). Otherwise \(a\ge c\) since \(b\ge2c\),
+and multiplying by \(T^{-a}\) modulo \(A\) gives
+\((1+T^{b-a})Q\). Both displayed representatives have degree
+less than \(b\) in their respective cases, and both project to zero.
+
+\paragraph{The transpose rules when \(c\nmid b\).}
+Transpose the displayed maps in the monomial basis. On a binary
+vector \(x\) we may flip either endpoint \(i,i+hb\) whenever
+\[
+ y_i^{(h)}=x_i+x_{i+ha}+x_{i+hb}=1.
+\]
+Write \(y_i=y_i^{(1)}\). Two facts will be used repeatedly.
+First, \(y=0\) implies \(x=0\) since \(y=A(S)x\) for the shift
+\((Sx)_i=x_{i+1}\), and \(\gcd(A,B)=1,\ B(S)=0\).
+Second, squaring the operator gives
+\[
+                  y_i^{(2)}=y_i+y_{i+a}+y_{i+b}.
+\]
+If \(a\equiv0\) or \(a\equiv b\pmod c\), the first parity equals
+the bit at one endpoint and we can directly clear every bit.
+Otherwise all three positions are distinct for each rule.
+
+Freeze vertices one at a time at zero, allowing flips only at free
+vertices. Draw an arrow \(u\to v\) between distinct free vertices
+if a parity for flipping \(v\) uses \(x_u\).
+If this graph is strongly connected and some flip is possible,
+any specified free bit can be set to zero. For a bit equal to one,
+take a shortest path to it from the set of flippable vertices.
+Flip the first vertex, then each successor using the parity
+witnessing the incoming arrow. That parity was initially zero
+and contains no earlier path vertex except the predecessor,
+since either violation would shorten the path. Thus every flip works.
+
+\paragraph{One cycle.}
+If \(\gcd(b,c)=1\), index vertices in steps of \(b\), so the
+triples become \(i,i+k,i+1\). Reversing direction and exchanging
+endpoints replaces \(k\) by \(1-k\bmod c\), also for the doubled
+rule, so assume \(2\le k\le(c+1)/2\).
+Freeze \(0,1,\ldots,c-1\) in order. After \(r<c\) steps the free
+interval is strongly connected via adjacent endpoints.
+Suppose no flip is possible. Only \(0\le j\le r-2\) can have
+\(y_j\ne0\), since both endpoints must be frozen.
+If \(r\ge k\), use \(x_i=x_{i+1}+x_{i+k}\) backwards from
+\(i=c-1\) down to \(r\). Wrapped indices are frozen, so \(x=0\).
+If \(r<k\), for each such \(j\) the indices \(j-k,j-k+1\)
+modulo \(c\) are free since \(c-k\ge k-1\ge r\).
+Consequently
+\[
+             0=y^{(2)}_{j-k}=y_{j-k}+y_j+y_{j-k+1}=y_j.
+\]
+Again \(x=0\). We can therefore finish the freezing process.
+
+\paragraph{Several cycles.}
+Let \(g=\gcd(b,c)>1\). The cycles of step \(b\) have odd length
+\(c/g\ge3\) and are indexed by residues modulo \(g\).
+First freeze one vertex per cycle, then finish freezing cycle zero
+in consecutive steps of \(b\) from its frozen vertex.
+Until cycle zero is complete, each free part is connected in both
+directions along step \(b\). There is an arrow from cycle \(r+a\)
+to cycle \(r\) via a middle position. Indeed if the target cycle
+has at most one frozen vertex, any free middle has a free endpoint.
+If it has more, take a free endpoint \(v\) there. At least one of
+\(v+a,v-b+a\) is free in the source cycle. Since \(\gcd(a,g)=1\)
+these arrows give strong connectivity.
+
+If no flip is possible, \(y_j\ne0\) can occur only in cycle zero.
+For \(j\) there, the doubled endpoints starting at \(j-a\) are
+distinct in cycle \(-a\), so at least one is free. Hence
+\[
+             0=y^{(2)}_{j-a}=y_{j-a}+y_j+y_{j-a+b}=y_j.
+\]
+Thus \(x=0\) or freezing can proceed. Once cycle zero is cleared,
+clear cycles \(-a,-2a,\ldots\) in turn. Each has a frozen zero.
+Working backwards from it in steps of \(b\), we may set
+\(x_i\) to \(x_{i+b}+x_{i+a}=x_{i+b}\), since cycle \(i+a\bmod g\)
+is already clear.
+
+\paragraph{Returning to the polynomial maps.}
+In each case we can kill any vector. Apply this to the current images
+of successive basis vectors, concatenating the chosen maps.
+Earlier zero images stay zero. In the transpose case transpose the
+resulting zero product, reversing the order of the factors.
+This gives a zero product on \(V_c\) in the original maps.
+Prepending \(\pi\) proves the claim on \(V_b\).
+
+The verifier \path{scripts/check_two_row_circle.py} constructs
+zero products for all 1,804 admissible residue triples with
+\(3\le c\le23\) odd and \(b\not\equiv0\pmod c\), including 144
+with several cycles. It also checks the projection and elementary
+maps on bases for 1,181 triples with \(3\le c<b\le24\) under
+the theorem's parity and coprimality hypotheses, including the
+114 divisible cases and their final projection to zero.
