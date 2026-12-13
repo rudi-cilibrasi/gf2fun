@@ -1,0 +1,109 @@
+\clearpage
+\section{All normalized sparse orders through the quadratic threshold in 2,000 degrees}
+\label{sec:quadratic-trace-sieve}
+
+\begin{theorem}\label{thm:quadratic-trace-sieve}
+For \(19\le n\le2000\) every irreducible binary trinomial or
+pentanomial with exponent gcd one has root order \(R>n^2\).
+In the full range \(2\le n\le2000\) the list with \(R\le n^2\)
+up to reciprocation is as follows. Each entry denotes the interior
+exponents between \(0\) and \(n\).
+\[
+\begin{array}{r|r|l}
+ n&R&\text{interior exponents}\\\hline
+2&3&(1)\\
+3&7&(1)\\
+4&5&(1,2,3)\\
+4&15&(1)\\
+6&21&(1,2,4)\\
+8&17&(3,4,5)\\
+8&51&(1,3,4)\\
+9&73&(1),\ (1,2,4),\ (1,3,6),\ (2,5,6)\\
+10&33&(1,5,9),\ (3,5,7)\\
+10&93&(1,3,8),\ (2,4,5)\\
+11&89&(1,6,7)\\
+12&91&(1,9,10)\\
+14&129&(5,7,9)\\
+18&219&(1,2,10)
+\end{array}
+\]
+\end{theorem}
+
+\paragraph{An exact test for a trace prefix without factoring.}
+For odd \(R>1\), let \(n=\ord_R(2)\). In the binary ring
+\(\F[X]/(X^R+1)\) use
+\[
+       D=\sum_{\substack{0\le i<R\\\gcd(i,R)=R/\operatorname{rad}(R)}}X^i,
+       \qquad
+       S_j=\sum_{i=0}^{n-1}X^{j2^i}.
+\]
+Here \(\operatorname{rad}(R)\) is the product of the distinct prime
+divisors. On the \(R\)-th roots of unity \(D\) indicates exact
+order \(R\). Indeed for each \(p\mid R\) the factor
+\(\sum_{i=1}^{p-1}X^{iR/p}\) takes the value zero if \(X^{R/p}=1\)
+and one otherwise, by the geometric sum. Multiplying these factors
+gives \(D\) by the Chinese remainder theorem. In particular repeated
+prime factors of \(R\) cause no ambiguity.
+
+Since \(S_j(z)=\operatorname{Tr}_{2^n/2}(z^j)\), for any
+prescribed bits \(b_j\) on an index set \(J\),
+\[
+                D\prod_{j\in J}(1+b_j+S_j)\ne0
+\]
+in this ring exactly when some root of order \(R\) realizes every
+bit. This equivalence uses the separability of \(X^R+1\).
+It tests simultaneous consistency even when many doubling orbits
+contain no sampled indices.
+
+For a trinomial or pentanomial choose the orientation whose reciprocal
+has at most one positive exponent through \(B=\lfloor(n-1)/2\rfloor\).
+The logarithmic derivative forces the trace prefix at odd
+\(1\le j\le B\) either to vanish or to equal \([a\mid j]\) for
+some odd \(a\le B\), as in Section~\ref{sec:sparse-trace-spacing}.
+Both orientations have the same order. We apply the exact test to
+all these possibilities, allowing every weight in the test itself.
+
+\paragraph{Computation.}
+Every intermediate polynomial has coefficients constant on the
+doubling orbits modulo \(R\), since squaring fixes every factor.
+To multiply an intermediate record \(v\) by the next factor
+one need only calculate
+\[
+              (1+b_j)v_i+\sum_{t=0}^{n-1}v_{i-j2^t}
+\]
+at one index \(i\) per orbit. The implementation packs 32 possible
+prefixes into the bits of one integer. For taps in increasing order
+a later batch can be discarded if the zero prefix has already failed
+before the last tap of the current batch is reached.
+
+Enumerate the odd orders \(3\le R\le4,000,000\), computing \(n\)
+by starting at \(\varphi(R)\) and dividing out primes whenever
+the modular power of two stays one. There are 57,990 orders with
+\(n\le2000,\ R\le n^2\). Removing those with
+\(n=p\,\ord_{R/p}(2)\) for any \(p\mid R\) leaves 49,268
+by Section~\ref{sec:unit-power-traces}. When \(n=\varphi(R)\),
+normalization forces \(R\) prime and the unique factor is
+\(1+X+\cdots+X^{R-1}\). Retain only 3 and 5 in this case.
+This leaves 49,153 orders.
+
+Exactly 70 orders survive the simultaneous trace test. Splitting
+their cyclotomic polynomials by the method of
+Section~\ref{sec:sparse-trace-spacing} gives 818 irreducible factors.
+Counting the factors of weight three or five up to reciprocity
+gives the 19 entries of the theorem. The search also proves that
+for \(127\le n\le2000\) every normalized binary irreducible of
+order \(R\le n^2\), of any weight, has at least two positive
+distances through \(\lfloor(n-1)/2\rfloor\) from each end.
+Indeed the largest degree in the list of 70 orders is 126 and
+the discarded one-orbit polynomials are dense. At \(n=126\),
+order 9,417 gives a weight-73 factor passing the prefix test,
+so that test alone cannot lower the cutoff further.
+
+Use \path{scripts/check_quadratic_trace_sieve.py} for the full
+enumeration. The \texttt{--quick} option uses the saved 70 pairs
+\((R,n)\) in \path{data/quadratic-trace-orders.txt} and repeats
+the factorization and weight checks. Both modes compare the ring
+test with Newton sums from direct factorization at every odd
+order from 3 through 1,023, including orders outside the search
+conditions. Of 511 orders with 2,732 factors in all, exactly 208
+pass the prefix test and the two methods agree at every order.
