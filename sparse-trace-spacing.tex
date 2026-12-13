@@ -1,0 +1,204 @@
+\clearpage
+\section{A seven-fifths order bound for irreducible pentanomials}
+\label{sec:sparse-trace-spacing}
+
+\begin{theorem}\label{thm:sparse-trace-spacing}
+Let \(f\) be an irreducible binary pentanomial of degree \(n\) with
+exponent gcd one. Its root order satisfies
+\[
+                         R\ge n^{7/5-o(1)} .
+\]
+More generally, for a normalized binary irreducible of any weight
+with \(n\ge R^{5/7}\), both ends of its support have a second
+positive distance from the endpoint at most
+\[
+                        R^{5/4+o(1)}n^{-3/4}
+\]
+as \(n\to\infty\).
+\end{theorem}
+
+The first bound improves the exponent \(4/3\) of
+Corollary~\ref{cor:pentanomial-packing} for large degrees.
+Without normalization, if \(g\) is the exponent gcd and \(n/g\to\infty\),
+the corresponding pentanomial bound is \(R\ge g(n/g)^{7/5-o(1)}\),
+by the order formula in Section~\ref{sec:two-row-order}.
+
+\paragraph{Counting rational numbers in a subgroup.}
+We adapt the products of fractions method of
+\href{https://arxiv.org/abs/1404.5070}{Cilleruelo and Garaev,
+Lemmas 1--2 and Section 3}, keeping track of nonunit frequencies
+for composite moduli. We give the details. All \(R^{o(1)}\) losses
+below are uniform. For \(1<Q\le R\), take a subgroup \(U\) of
+the units modulo \(Q\), with \(u=|U|\). For \(1\le B\le Q\)
+let \(J(B)\) count positive pairs \(a,b\le B\) coprime to \(Q\)
+with \(a/b\bmod Q\in U\). Then
+\[
+ J(B)\le R^{o(1)}\left[
+ B^2(u/Q)^{1/2}+B\left(u^{1/6}+u^{1/4}(u/Q)^{1/6}\right)\right].
+ \tag{A}
+\]
+Indeed, let \(F(Y)\) count the reduced fractions with these conditions
+and numerator and denominator at most \(Y\le Q\). For \(k=2,3\),
+\[
+ F(Y)\le R^{o(1)}u^{1/k}(1+Y^2/Q^{1/k}).
+\]
+To see this, independently color the primes up to \(Y\) red or blue
+with equal probability. Retain a fraction if all its numerator primes
+are red and all denominator primes are blue. The number of distinct
+prime factors of a product at most \(R^2\) is \(o(\log R)\) by the
+factorial bound, so some coloring retains at least
+\(R^{-o(1)}F(Y)\) fractions. Their \(k\)-fold products have no
+cancellation and at most \(R^{o(1)}\) representations each by the
+divisor bound on each coordinate. They are still in \(U\) modulo
+\(Q\). In any one residue, distinct reduced fractions of height
+at most \(Y^k\) and value at most one differ by at least
+\(Q/Y^{2k}\), by cross multiplication. Invert the fractions
+above one for the same bound. Thus the number of products is at
+most \(2u(1+Y^{2k}/Q)\), proving the claim.
+
+Grouping by dyadic reduced height \(Y\le B\), each reduced fraction
+contributes \(O(B/Y)\) pairs. Using also \(F(Y)\le Y^2\) gives
+\[
+\begin{aligned}
+ F(Y)/Y
+ &\le R^{o(1)}\min\{Y,\ u^{1/2}/Y+Y(u/Q)^{1/2},\
+                    u^{1/3}/Y+Y(u/Q)^{1/3}\}\\
+ &\le R^{o(1)}\left[B(u/Q)^{1/2}+u^{1/6}
+                         +u^{1/4}(u/Q)^{1/6}\right].
+\end{aligned}
+\]
+For the last inequality first set aside \(Y(u/Q)^{1/2}\).
+Bound the minimum of \(Y\) and \(u^{1/3}/Y\) by their geometric
+mean, and do the same for \(u^{1/2}/Y\) and \(Y(u/Q)^{1/3}\).
+Summing proves (A).
+
+\paragraph{Short intervals in every coset.}
+Let \(H\) be any subgroup of units modulo \(R\) of size \(n\),
+and \(C\) any coset. For \(1\le X\le R\), any interval of
+\(X\) consecutive integers contains
+\[
+ \frac{nX}{R}
+ +O\left(R^{o(1)}\left[
+ (Rn)^{1/4}+\sqrt X\left(n^{1/12}+n^{5/24}R^{-1/12}\right)
+ \right]\right)
+ \tag{B}
+\]
+members of \(C\), counted modulo \(R\). The same estimate holds
+for a progression of length \(X\) with step coprime to \(R\), by
+scaling the coset.
+
+Write \(e_Q(t)=\exp(2\pi i t/Q)\). In additive Fourier inversion
+the zero frequency contributes \(nX/R\). Group the others as
+\(j=ga\), \(g=\gcd(j,R)\), \(Q=R/g\), \(a\) a unit modulo \(Q\)
+represented with \(|a|\le Q/2\). Let \(U\) be the image of \(H\)
+modulo \(Q\), \(u=|U|\), \(h=n/u\le g\), and \(c\) a representative
+of \(C\). The coset sum at frequency \(j\) equals \(hS(a)\), where
+\[
+ S(a)=\sum_{v\in U}e_Q(acv).
+\]
+This is constant on unit cosets modulo \(U\). Summing its squared
+modulus over one representative per coset gives at most \(Q\),
+since the full Parseval sum over all residues is \(Qu\).
+The number of indices \(1\le a\le B\) in each unit coset has
+sum of squares \(J(B)\). Hence
+\[
+       \sum_{\substack{1\le a\le B\\(a,Q)=1}} |S(a)|
+                   \le\sqrt{QJ(B)} .
+\]
+Negative frequencies give the same estimate. For \(B/2<|a|\le B\)
+the interval sum is \(O(\min(X,Q/B))\) by the geometric series.
+By (A), the absolute contribution after division by \(R\) is at most
+\[
+ R^{o(1)}\frac hg\left[
+ \sqrt Q\,(u/Q)^{1/4}+
+ \sqrt X\left(u^{1/12}+u^{5/24}Q^{-1/12}\right)\right].
+\]
+Here we used \(\min(X,Q/B)\sqrt{B/Q}\le\sqrt X\).
+Substitution of \(u=n/h,\ Q=R/g\) bounds each term by the
+corresponding one in (B). In particular the last term picks up
+\(h^{19/24}g^{-11/12}\le1\). The divisor bound for \(R\) and
+dyadic summation prove (B).
+
+\paragraph{From intervals to two taps at each end.}
+Assume \(n\ge R^{5/7}\), and put \(X_0=R^{5/4}n^{-3/4}\).
+At \(X_0\) the main term is \((Rn)^{1/4}\), and the other two
+quantities in the error bracket divided by this are
+\(R^{3/8}n^{-13/24}\) and \(R^{7/24}n^{-5/12}\), both at most one.
+Consequently for any fixed \(0<\epsilon<1/10\), at
+\(X=\lceil R^\epsilon X_0\rceil<R\) the relative error tends
+uniformly to zero. In particular each coset contains odd representatives
+through \(X\) avoiding any one specified odd prime \(p\). Indeed
+the odd progression contributes \((1/2+o(1))nX/R\).
+If \(p\nmid R\), the odd multiples of \(p\) contribute at most
+\((1/(2p)+o(1))nX/R\) by the same absolute error bound at shorter
+length. If \(p\mid R\) there are none.
+
+Now let \(z\) be a root and \(H=\langle2\rangle\bmod R\).
+The unit traces \(\operatorname{Tr}_{2^n/2}(z^j)\) are constant on
+each coset and by Section~\ref{sec:unit-power-traces} take both
+values if there is more than one coset. In the one-coset case
+normalization forces \(R\) prime, since an odd modulus with cyclic
+unit group is a prime power and a repeated prime would give a
+dilation when \(H\) is the entire group. Then \(f=\Phi_R\) has
+every coefficient one and the second distance is two.
+
+Suppose the reciprocal \(f^*(T)=\prod_{i=0}^{n-1}(1-z^{2^i}T)\)
+has at most one positive exponent through \(X\). In characteristic two
+\[
+ \frac{T(f^*)'(T)}{f^*(T)}
+      =\sum_{j\ge1}\operatorname{Tr}_{2^n/2}(z^j)T^j .
+\]
+Through \(X\) the coefficients vanish if the tap is absent or even.
+For an odd tap \(a\) they are one exactly at multiples of \(a\).
+If \(a=1\) every coset thus has trace one. If \(a>1\), taking
+\(p\mid a\) gives a trace-zero representative in every coset.
+All cases contradict the two trace values. Using \(z^{-1}\) gives
+the same conclusion at the opposite end, proving the spacing bound.
+
+For a pentanomial the second distance at each end reaches the same
+middle exponent, so \(n\le2X\). Thus
+\(n^{7/4}\ll R^{5/4+\epsilon}\) for every such \(\epsilon\).
+When \(n<R^{5/7}\) the order bound holds directly. This proves
+Theorem~\ref{thm:sparse-trace-spacing}.
+
+\paragraph{The exact exponent through degree 19,306.}
+Among normalized irreducible binary pentanomials of order at most
+\(10^6\), the complete list with \(R\le n^{7/5}\) is
+\[
+ \begin{array}{c|r|l}
+ n&R& f\\\hline
+ 4&5&X^4+X^3+X^2+X+1\\
+ 8&17&X^8+X^5+X^4+X^3+1 .
+ \end{array}
+\]
+In particular there are no further exceptions in degrees through
+19,306 since \(19306^7<10^{30}\).
+
+For reproducibility, \path{scripts/check_sparse_trace_spacing.py}
+builds the companion C++ sieve and splits the remaining cyclotomic
+polynomials by binary traces. For odd \(3\le R\le10^6\) compute
+\(n=\ord_R(2)\) by removing prime factors from \(\varphi(R)\)
+while the modular power stays one. Exactly 351,753 orders have
+\(n^7\ge R^5\). Excluding \(n=p\,\ord_{R/p}(2)\) for any
+prime \(p\mid R\) leaves 308,425 by the normalization test in
+Section~\ref{sec:unit-power-traces}. Imposing \(5n^4\le16R^3\)
+leaves 55,694. In the one-coset case retain only \(R=5\).
+Otherwise discard the order if in every coset the odd positive
+representatives through \(\lfloor(n-1)/2\rfloor\) have gcd one
+(empty gcd zero). Indeed at least one end has at most one tap in
+that interval, so the trace contradiction above applies.
+The remaining orders and the minimum weights of their factors
+of exact order \(R\) are
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ R&5&17&23&55&57&87&281&287&1099&1553&1609\\
+ n&4&8&11&20&18&28&70&60&156&194&201\\
+ \min\operatorname{wt}&5&5&7&13&9&19&33&31&55&77&93 .
+\end{array}
+\]
+For each order start with \(X^R+1\) and divide out its successive
+gcds with \(X^d+1\) for proper divisors \(d\mid R\).
+Split by gcds with \(\sum_{i=0}^{n-1} X^{a2^i\bmod R}\)
+for successive odd \(a\) until every piece has degree \(n\).
+This certifies irreducibility since every root left has degree \(n\).
+Counting all weight-five pieces gives exactly the two displayed.
