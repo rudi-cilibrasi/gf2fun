@@ -1,0 +1,146 @@
+\clearpage
+\section{Two rotated shells and a smaller weight bound}
+\label{sec:rotated-shells}
+
+\begin{theorem}
+For every sufficiently large \(n\), at least \(2^{0.54429n}\) primitive
+binary polynomials of degree \(n\) have at most \(0.219019n\) terms.
+The same count holds within \(0.219019n\) coefficient changes of any
+monic constant-one template of degree \(n\).
+\end{theorem}
+
+\begin{proof}
+As in Section~\ref{sec:tilted-shell}, prescribe the first \(d\) interior
+coefficients from the low end and weight the differences in the next
+\(d\) positions. Here \(d=\lfloor\delta n\rfloor\), \(\delta=0.420972\).
+We construct a probability distribution on these \(d\) bits by taking
+two independent blocks and uniformly permuting all their positions.
+The two blocks have different angles at which their Fourier generating
+functions are largest. Averaging over positions lets us bound their
+product at a \emph{common} angle.
+
+\paragraph{One block.}
+Use the following parameters, taking lengths \(m_1=\lfloor w_1d\rfloor\)
+and \(m_2=d-m_1\).
+\[
+\begin{array}{c|rrr}
+ j&w_j&r_j&c_j\\ \hline
+ 1&0.71543&0.02896&-0.02764\\
+ 2&0.28457&0.02885& 0.06958
+\end{array}
+\]
+Suppress the block index. Put \(s=\sqrt{1-c^2}\), \(k=\lfloor rm\rfloor\).
+In the real vector space on binary words of length \(m\), write \(e_j\)
+for the unit vector constant and positive on words of weight \(j\) and
+zero elsewhere. Take the probability of \(x\) to be the squared entry at
+\(x\) of \(U^{\otimes m}e_k\), where
+\[
+ U=\begin{pmatrix}
+ \sqrt{(1+c)/2}&\sqrt{(1-c)/2}\\
+ \sqrt{(1-c)/2}&-\sqrt{(1+c)/2}
+ \end{pmatrix},
+ \qquad U^t\operatorname{diag}(1,-1)U=
+ \begin{pmatrix}c&s\\s&-c\end{pmatrix}=Q .
+\]
+Orthogonality gives total probability one. The variable \(1-2|x|/m\)
+converges in law to
+\[
+ c(1-2r)+2s\sqrt{r(1-r)}\cos\theta,\qquad
+ \theta\ \text{uniform on }[0,\pi].
+\]
+Indeed its moments are the \(k,k\) entries of powers of the average
+of \(Q\) acting on one position at a time. In the shell basis this
+average has diagonal \(c(1-2j/m)\) and off-diagonal
+\(s\sqrt{(j+1)(m-j)}/m\) between \(j,j+1\), by counting bit flips.
+For fixed power only bounded offsets from \(k\) occur. Replacing the
+entries there by their limits gives the constant Laurent coefficient
+of the corresponding power of
+\(c(1-2r)+s\sqrt{r(1-r)}(T+T^{-1})\), as claimed by integration on the
+unit circle and polynomial approximation.
+
+\paragraph{Fourier bound.}
+The block generating polynomial is
+\[
+\begin{aligned}
+ P_m(z)&=\mathbb E\prod_{i=1}^m(1+z(-1)^{x_i})
+       =e_k^t(I+zQ)^{\otimes m}e_k\\
+ &=\binom mk^{-1}[u^kv^k]\big(A+B(u+v)+Duv\big)^m,\qquad
+ A=1+cz,\quad B=sz,\quad D=1-cz .
+\end{aligned}
+\]
+The two variables count the weights of the row and column words.
+For \(|z|=1\) set
+\[
+ \lambda=\frac{AD}{B^2}=\frac{\bar z^2-c^2}{s^2},\qquad
+ t=\frac{2r}{1-2r+\sqrt{(1-2r)^2+4r(1-r)\lambda}},
+ \qquad a=2t,\quad b=\lambda t^2 .
+\]
+The square root has positive real part. In Cauchy's estimate put
+\(u=(At/B)\xi,\ v=(At/B)\eta\), with \(|\xi|=|\eta|=1\).
+The maximum modulus of \(1+t(\xi+\eta)+b\xi\eta\) occurs with
+\(\xi=\eta\). Indeed write them as \(e^{i(\alpha\pm\beta)}\) and
+maximize the convex function of \(\cos\beta\) at an endpoint.
+
+In fact the maximum is \(|1+a+b|\). To see this, \(t\) solves
+\((1-r)\lambda t^2+(1-2r)t-r=0\), so \(a+2b=2r(1+a+b)\).
+Consequently \(C=a+b\bar a+2b\) is real, by taking the imaginary
+part of \((a+2b)\overline{(1+a+b)}\). For \(|\xi|=1\) we have
+\[
+ |1+a\xi+b\xi^2|^2-|1+a+b|^2
+   =-C|\xi-1|^2+2\Re(b(\xi-1)^2)\le0 ,
+\]
+where \(C>2|b|\) is checked below. It follows uniformly that
+\[
+ |P_m(z)|\le 2^{m E(r,c,z)+O(\log m)},\quad
+ E=(1-2r)\log_2|A|+r\log_2(s^2)
+       +\log_2|1+a+b|-2r\log_2|t|-h(r)
+\]
+by Stirling, with \(h\) binary entropy. All moduli inside logarithms
+are bounded away from zero.
+
+Write \(W(x)\) for \(2^d\) times the probability after permutation.
+Its Walsh coefficients of the same weight agree, and
+\(\sum_S\widehat W(S)z^{|S|}=P_{m_1}(z)P_{m_2}(z)\).
+Thus Cauchy's estimate gives
+\[
+ \sum_S|\widehat W(S)|\le (d+1)\max_{|z|=1}|P_{m_1}(z)P_{m_2}(z)|
+ \le 2^{0.187724d+O(\log d)} .
+\]
+For the numerical inequality \(\sum_j w_j E(r_j,c_j,z)<0.187724\),
+\path{scripts/check_rotated_shells.py} uses 80-bit ball arithmetic
+on the 25,000 closed intervals of equal length partitioning
+\([0,\pi]\) for \(\arg z\). It checks the discriminant's positive
+real part and \(C>2|b|\) throughout each interval. Conjugation
+covers the other semicircle.
+
+\paragraph{Transfer of the limiting law.}
+Write \(N=2^n-1\). On primitive field elements satisfying the prescription
+give each root mass \(2^d W(x)/\phi(N)\). The resulting measure on
+\(|x|/d\) has the same weak limit as under our permuted distribution.
+Indeed multiplication of \(W\) by any fixed polynomial in \(|x|/d\)
+increases the absolute Walsh mass by at most a constant factor since
+\(|x|/d\) has absolute Walsh mass one. Applying the character estimate
+of Section~\ref{sec:tilted-shell} to each such test gives the desired
+expectation with exponentially small error, since
+\((1+0.187724)\delta<1/2\). The constant test gives mass tending to
+one, so polynomial approximation suffices.
+
+The lower endpoint of the limiting difference fraction is \(1-g\),
+where
+\[
+ g=\sum_j w_j\left(\frac{1+c_j(1-2r_j)}2+
+               \sqrt{(1-c_j^2)r_j(1-r_j)}\right).
+\]
+Every fixed neighborhood of this endpoint has positive limiting mass,
+by independence and the two cosine laws. Restrict to distance less than
+\(\epsilon\) from the endpoint and to difference fraction \(1/2\pm\epsilon\)
+in the free bits. The second restriction loses exponentially little mass
+by the binomial tail, counting all words with multiplicity \(n\).
+On these layers \(W(x)\le2^d/\binom d{|x|}\) by permutation symmetry.
+Dividing the retained mass by the maximum mass per polynomial gives
+log count at least \((1-(2-h(g))\delta-O(\epsilon)-o(1))n\), with
+distance at most \((1/2-g\delta+O(\epsilon)+o(1))n\).
+The checker gives \(1-(2-h(g))\delta>0.54429\) and
+\(1/2-g\delta<0.219019\). Take \(\epsilon\) sufficiently small.
+For template \(X^n+1\) the strict slack also pays for the endpoints.
+\end{proof}
