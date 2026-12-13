@@ -1,0 +1,246 @@
+\clearpage
+\section{Recovering both Seroussi cubic lists with 2,009 outside values missing}
+\label{sec:1229-cubic-distance}
+
+Use the cubic logarithms in model \((6,246)\) of
+Section~\ref{sec:1229-cubic-planes}. Let \(T\) be the union of the
+two sets of cubic labels in Section~\ref{sec:1229-cubic-secants},
+so \(|T|=13{,}586{,}658\).
+
+\begin{theorem}
+For every divisor \(D>1\) of the unresolved cofactor \(C\), two
+distinct solutions of the cubic equations below modulo \(D\)
+differ on at least \(4{,}156\) cubic labels, including at least
+\(2{,}010\) outside \(T\). Consequently the outside values determine
+the entire table even if \(2{,}009\) of them are missing. More
+generally \(a\) erasures and \(b\) erroneous outside entries still
+permit unique recovery whenever \(a+2b<2{,}010\).
+\end{theorem}
+
+The proof also gives recovery by successive single-variable equations
+for \(971\) erasures, or by majority votes for \(346\) errors.
+These guarantees are conditional on the availability of the other
+outside entries.
+
+\paragraph{An incidence bound in large characteristic.}
+Call a collection of subsets of a finite point set linear if no
+two points occur together in more than one subset. Call the subsets
+lines, and require that each point is on at least \(d\) lines.
+
+\begin{lemma}
+Over \(\mathbb F_p\) with \(p>4d^2\), a nonzero point vector whose
+sum on every line is zero has support of size at least \(2d\).
+\end{lemma}
+\begin{proof}
+Suppose its support has size \(s<2d\). Through a nonzero point of
+value \(y\) choose \(d\) lines. They meet only at that point, and
+each contains another support point. If \(b\) of them have exactly
+two support points, then
+\(s-1\ge b+2(d-b)\), so \(b\ge 2d-s+1\).
+In particular the set \(A\) of occurring nonzero values is closed
+under negation.
+
+Let \(m\) be the smallest multiplicity of a value in \(A\), and
+now choose \(y\) with \(-y\) of multiplicity \(m\). Thus \(b\le m\).
+Writing \(k_\ell\) for the support size on a chosen line and
+\(u\) for the number of support points outside their union, we have
+\[
+ u+\sum_{k_\ell\ge4}(k_\ell-3)=s-1-2d+b\le m-2 .
+\]
+Put \(B_0=A\cup\{0\}\). For each other value \(z\) on a two-point
+or three-point line through the chosen point, \(y+z\in B_0\).
+Thus the number of support positions whose value \(z\) violates
+this inclusion is at most
+\[
+  1+u+\sum_{k_\ell\ge4}(k_\ell-1)\le 1+3(m-2)<3m.
+\]
+Each offending value accounts for at least \(m\) positions.
+Zero is harmless, so at most two elements of \(B_0\) leave \(B_0\)
+under addition by \(y\).
+
+Scale by \(1/y\). The resulting proper subset of \(\mathbb Z/p\)
+is a union of at most two runs of consecutive residues, since each
+run contributes one exit under addition by one. Negation preserves
+the run through zero, hence also the other run if present. In any
+such run \(a,a+1,\ldots,a+l-1\), negation interchanges the ends,
+so \(2a=1-l\bmod p\). After doubling, its entries therefore have
+integer representatives of magnitude at most \(l-1\le s\).
+Lift the scaled vector using these representatives. Every line sum
+has magnitude at most \(s^2<p\), so vanishes over the integers.
+A positive point requires \(d\) distinct negative points, and a
+negative point requires \(d\) distinct positive points. This
+contradicts \(s<2d\).
+\end{proof}
+
+\paragraph{Which rows are used.}
+Write \(S(P)=P(X+1)\) and let \(I(P)\) be the cubic of \(R(\alpha)\)
+for a root \(\alpha\) of \(P\). Let \(G\) consist of those \(P\in T\)
+with both \(S(P),I(P)\) outside \(T\). As in
+Section~\ref{sec:1229-cubic-secants}, \(|G|=12{,}953{,}821\)
+and \(F=T\setminus G\) has \(632{,}837\) elements. Impose the
+known circle values, the sibling equations for \(G\), the two-cycle
+lines of Section~\ref{sec:1229-cubic-planes}, and the secant lines of
+Section~\ref{sec:1229-cubic-secants} for the first 32 anchors.
+All the line equations have coefficient one on their cubic points.
+Distinct projective pencil lines meet in at most one point.
+
+Consider a homogeneous solution over a prime \(p\mid C\).
+The verifier marks the secant lines meeting \(F\) and counts, for
+each anchor, the minimum number of lines avoiding \(F\) through
+a point outside \(F\), over all its planes. The 32 minima sum to
+\(1{,}948\). Similarly the minima through points in \(F\) for
+lines meeting \(F\) only there sum to \(2{,}226\).
+Thus a nonzero solution has nonempty support outside \(F\).
+Write \(s\) for this outside support size.
+
+In the two-cycle partition every point outside \(F\) in a plane
+other than the known circle plane has at least 162 lines avoiding
+\(F\). At most 32 of these through a given point can duplicate
+secant lines. Indeed, for each anchor the point belongs to just
+one plane, distinct from its two-cycle plane. Their defining
+linear functionals use ratios at different pairs of rational
+points. Any four distinct evaluations on cubics are independent
+by Vandermonde, so the planes cannot coincide. Their intersection
+is just one projective line. Delete duplicate lines and the
+known circle columns, whose homogeneous values vanish. Applying
+the lemma with \(d=1948+162-32=2078\) yields \(s\ge4156\).
+Here \(p>2^{68}\) suffices for all uses of the lemma.
+
+Let \(k\) be the number of two-cycle planes meeting this support.
+Within plane \(i\) let \(d_i\) denote the minimum number of lines
+avoiding \(F\) through a remaining point. Applying the lemma within
+each active plane gives \(s\ge2\sum_{\rm active} d_i\).
+The thirteen smallest \(d_i\)'s sum to \(2164\), so \(k\ge13\)
+implies \(s\ge4328\).
+
+\paragraph{Counting the effects of an outside change.}
+Let \(e\) count nonzero entries outside \(T\). For \(P\in G\)
+the homogeneous pullback is
+\[
+             L(P)=q^{-1}L(I(P))-L(S(P)).
+\]
+A changed outside label \(Y\) can affect at most one target
+\(S(Y)\in G\), and at most one target \(P\in G\) with \(I(P)=Y\).
+Indeed two inverse images would be siblings, whereas a member of
+\(G\) has its sibling outside \(T\). Assign each changed member of
+\(G\) to one changed input. Hence \(s\le3e\), and
+\(s\le2e+t\) if \(t\) bounds the number of inputs assigned twice.
+
+For every \(P\in G\) with \(S(I(P))\in G\), record the three
+two-cycle plane indices of \(I(P),S(I(P)),P\). There are \(488{,}758\)
+triples, with multiplicities retained. An input assigned twice
+requires a triple entirely in the active set \(K\).
+For each index \(i\) form a symmetric matrix \(M_i\) by enumerating
+all six permutations of each triple. A permutation \((i,j,l)\)
+increments \(M_i(j,l)\), including repetitions.
+Set \(w_i=(I+M_i)^{10}\mathbf1\) and
+\[
+        c_i=\max_j\left\lceil 100(M_i w_i)_j/(w_i)_j\right\rceil .
+\]
+Conjugation by the diagonal of \(w_i\) bounds the spectral radius
+by \(c_i/100\) using row sums. Thus the triple count inside \(K\)
+is at most
+\[
+ \frac16\sum_{i\in K}\mathbf1_K^\top M_i\mathbf1_K
+ \le \frac{k}{600}\sum_{i\in K} c_i .
+\]
+The first expression counts the triples exactly. The 12 and 18
+largest caps sum to \(6805\) and \(9799\), respectively.
+
+If \(e\le2009\), then \(324k\le s\le6027\), giving \(k\le18\).
+For \(k\le12\) the triple bound gives \(t\le136\), whence
+\(s\le4154<4156\). For \(13\le k\le18\) it gives \(t\le293\),
+whence \(s\le4311<4328\). Both are impossible.
+For a nonzero difference modulo \(D\), project to a prime power
+where it is nonzero, divide out the common power of that prime
+and reduce modulo the prime. This preserves the homogeneous equations
+and can only decrease support. Finally, two candidate tables within
+the specified error and erasure budget could differ on at most
+\(a+2b\) outside positions, proving the claim.
+
+\paragraph{Recovering erasures without factoring.}
+Substitute for \(G\) using the inhomogeneous pullbacks, then keep
+the line equations avoiding \(F\) and the known circle entries
+outside \(F\). The distance argument through the bound on \(e\)
+only used these equations once \(s>0\). Thus the matrix on the
+erased inputs alone has full column rank at each prime dividing
+\(D\), for any \(a\le2009\). Its Smith factors are all units
+modulo \(D\), so integer row and column operations suffice.
+Reconstruct \(G\), then use one line per member of \(F\) meeting
+\(F\) only there.
+
+For \(a\le971\), one can instead repeatedly solve any equation
+with a single missing entry, using pullbacks for \(G\), known
+circle values and lines avoiding \(F\). Suppose this stops with
+\(s>0\) unknowns outside \(F\). The same assignment to missing
+outside inputs works because a still missing member of \(G\)
+must have a missing input. A point on \(d\) lines must now have
+at least \(d\) distinct missing neighbours. Consequently
+\[
+   2079\le s\le 3\cdot971,\qquad
+   s\ge\sum_{i\in K}(d_i+1)\ge163k .
+\]
+If \(k\le12\), then \(s\le1942+136=2078\). At \(k=13\) the
+largest 13 caps sum to \(7308\), so \(s\le1942+158<2164+13\).
+For \(14\le k\le17\) we have \(s\le1942+293<14\cdot163\).
+These exhaust the possibilities. Finish on \(F\) as before.
+
+\paragraph{Majority correction.}
+With no erasures and at most \(346\) corrupt outside inputs,
+first evaluate all pullbacks for \(G\), overwriting the known
+circle values with their certified values. This leaves at most
+\(3\cdot346=1038\) errors outside \(F\). For each uncalibrated
+point there, use the other entries on each of its \(2078\) lines
+avoiding \(F\) to predict its value. Each error elsewhere affects
+at most one vote. The strict majority is correct, independently
+for every point. Again finish on \(F\) by its individual lines.
+The larger uniqueness radius need not be attainable by this
+particular majority algorithm.
+
+\paragraph{Selecting a smaller set of outside logarithms.}
+Impose also the equations of Section~\ref{sec:1229-cubic-dominance}.
+After excluding all of \(T\) and any prescribed \(2{,}009\) other
+labels, one can select at most \(18{,}556{,}726\) of the remaining
+cubic coordinates whose values modulo \(C\) determine the entire
+cubic table. The selected information can be encoded in at most
+\(1{,}262{,}896{,}559\) bits.
+
+Indeed let \(H\) be the homogeneous kernel modulo \(C\). Its size
+is at most the odd part of the determinant in that section, so
+\(\log_2|H|<1{,}262{,}896{,}558.556\). Start with \(H_0=H\).
+While \(H_i\ne0\), some allowed coordinate is nonzero on \(H_i\)
+by the distance theorem. Select the first such coordinate in
+packed order and let \(H_{i+1}\) be its kernel on \(H_i\).
+The image order \(m_i=[H_i:H_{i+1}]\) is a nontrivial divisor
+of \(C\), hence greater than \(2^{68.056}\) by
+Section~\ref{sec:1229-prime-pair-front}. The indices multiply
+to \(|H|\), proving the selection bound. Only the homogeneous
+equations and the excluded set enter the selection.
+
+For a selected value \(0\le v_i<C\), record the digit
+\(\lfloor v_i/(C/m_i)\rfloor\) in radix \(m_i\). If two solutions
+agree at the preceding coordinates, their difference at this one
+is a multiple of \(C/m_i\). Equal digits therefore force equal
+values. Packing the digits in mixed radix proves the bit bound.
+Smith form and gcd computations suffice to specify the selection
+without factoring \(C\). The selection itself has not been run
+at this scale.
+
+In particular, these cubic digits and at most \(2{,}525{,}436\)
+full quartic residues suffice for the two signed residual logarithms
+of Section~\ref{sec:1229-quartic-stops}. At 943 bits per quartic,
+the combined bound is \(3{,}644{,}382{,}707\) bits. Obtaining
+the requisite values remains open.
+
+\paragraph{Verification.}
+\path{scripts/check_1229_cubic_distance.py} uses the two signed
+exports of Section~\ref{sec:1229-cubic-secants}. For each plane it
+deletes lines through \(F\) before the Walsh transform and checks
+the resulting counts against
+\path{data/degree-1229-cubic-distance.txt.gz}. The first block uses
+the two-cycle counter in avoidance mode. Each second-block row gives
+the anchor, plane, original line count, size of \(F\) in the plane,
+number of lines meeting it once, minimum such degree on \(F\),
+remaining column count, minimum avoiding degree and total avoiding
+incidences. The option \texttt{--counts} uses the saved counts and
+still recomputes the triples and integer bounds.

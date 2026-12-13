@@ -4,6 +4,7 @@
 #include <cassert>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <vector>
 using namespace std;
 constexpr int q=1024, N=q*q;
@@ -52,7 +53,7 @@ static pair<int,int> reduce(const Poly& p,int z,int y,int z2,int z3,int yz,int t
             p[1]^prod(p[2],z)^prod(p[3],z2^y)^prod(p[4],z3)};
 }
 using Stats=array<long long,11>;
-static Stats run(int t,const array<Poly,3>& basis,const vector<pair<int,int>>& targets){
+static Stats run(bool avoid,int t,const array<Poly,3>& basis,const vector<pair<int,int>>& targets){
     vector<int> lines(N);
     int count=0;
     for(int z=0;z<q;z++){
@@ -69,8 +70,10 @@ static Stats run(int t,const array<Poly,3>& basis,const vector<pair<int,int>>& t
             count+=1-lines[m*q+n];lines[m*q+n]=1;
         }
     }
+    if(avoid)for(auto [a,b]:targets)
+        for(int m=0;m<q;m++)lines[m*q+(prod(m,a)^b)]=0;
     vector<int> private_lines;
-    if(!targets.empty()){
+    if(!avoid && !targets.empty()){
         private_lines=lines;
         for(auto [a,b]:targets)for(int m=0;m<q;m++)
             private_lines[m*q+(prod(m,a)^b)]++;
@@ -89,6 +92,10 @@ static Stats run(int t,const array<Poly,3>& basis,const vector<pair<int,int>>& t
         if(t<q)slope=prod(slope,inv[t^z]);
         for(int a=0;a<q;a++)reducible[a*q+prod(slope,a^z)]=1;
     }
+    if(avoid)for(auto [a,b]:targets){
+        assert(!reducible[a*q+b] && lines[a*q+b]==0);
+        reducible[a*q+b]=1;
+    }
     long long square=0;
     int cols=0,lo=q,hi=0,total=0;
     for(int i=0;i<N;i++)if(!reducible[i]){
@@ -96,8 +103,8 @@ static Stats run(int t,const array<Poly,3>& basis,const vector<pair<int,int>>& t
         ++cols;lo=min(lo,lines[i]);hi=max(hi,lines[i]);total+=lines[i];
     }
     long long ts=0,ts2=0,unique=0;
-    int least=q;
-    for(auto [a,b]:targets){
+    int least=avoid?0:q;
+    if(!avoid)for(auto [a,b]:targets){
         int i=a*q+b;
         assert(!reducible[i]);
         ts+=lines[i];ts2+=lines[i]*lines[i];
@@ -105,7 +112,9 @@ static Stats run(int t,const array<Poly,3>& basis,const vector<pair<int,int>>& t
     }
     return {count,cols,lo,hi,total,square,(long long)targets.size(),ts,ts2,unique,least};
 }
-int main(){
+int main(int argc,char**argv){
+    bool avoid=argc==2 && !strcmp(argv[1],"--avoid");
+    assert(avoid || argc==1);
     init();
     vector<int> ids;
     vector<array<Poly,3>> bases;
@@ -126,7 +135,7 @@ int main(){
 
     vector<Stats> rows(ids.size());
     #pragma omp parallel for schedule(dynamic)
-    for(int i=0;i<(int)ids.size();++i)rows[i]=run(ids[i],bases[i],points[ids[i]]);
+    for(int i=0;i<(int)ids.size();++i)rows[i]=run(avoid,ids[i],bases[i],points[ids[i]]);
     for(int i=0;i<(int)ids.size();++i){
         printf("%d",ids[i]);for(auto v:rows[i])printf(" %lld",v);puts("");
     }

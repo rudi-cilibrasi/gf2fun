@@ -20,14 +20,14 @@ N = Q**2
 CUBICS = (Q**3-Q)//3
 
 
-def generate():
+def generate(anchors=ANCHORS):
     from check_1229_seroussi_large_places import read_model, packed
     _, field, sc, _, _ = read_model()
     ring = field.context()
     x = ring.gen()
     u = sc[6]
     h = x*x+x+sc[246]
-    for i in range(ANCHORS):
+    for i in range(anchors):
         z = sc[i]
         w = u/(z*z+z+sc[246])
         assert w != z

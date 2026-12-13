@@ -40,6 +40,7 @@ def bounds():
     print("2-adic valuation at least", twos, "odd part log2 below", cost, "/ 1000")
     print("prime rank, exponent bound", rank, free)
     assert (rank, free) == (339341592, 1340655)
+    return cost
 
 
 def kernel(columns, height):

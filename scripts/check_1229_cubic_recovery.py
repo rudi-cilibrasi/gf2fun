@@ -26,7 +26,7 @@ def masks(blocks, field):
     return np.concatenate(result)
 
 
-def recover(eleven, fifteen):
+def partition(eleven, fifteen):
     field = CubicPullbacks()
     left = targets(eleven, True)
     right = targets(fifteen, False)
@@ -45,6 +45,11 @@ def recover(eleven, fifteen):
     rest = [a[~d] for a,d in zip(blocks,np.split(done,cuts[:-1]))]
     assert (len(joint),int(done.sum())) == (13586658,12953821)
     print('joint, pullbacks, remaining',len(joint),done.sum(),len(joint)-done.sum(),flush=True)
+    return joint, done, rest
+
+
+def recover(eleven, fifteen):
+    joint, done, rest = partition(eleven, fifteen)
     with TemporaryDirectory() as tmp:
         exe = Path(tmp)/'planes'
         run(['g++','-std=c++17','-O3','-march=native','-fopenmp',
