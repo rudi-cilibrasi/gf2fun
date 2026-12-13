@@ -1,0 +1,130 @@
+\clearpage
+\section{A smaller weight bound by tilting a Krawtchouk shell}
+\label{sec:tilted-shell}
+
+\begin{theorem}
+In every sufficiently large degree \(n\), every monic binary template
+with constant one is within \(0.2192n\) coefficient changes of at least
+\(2^{0.5437n}\) primitive polynomials. In particular that many primitive
+polynomials have at most \(0.2192n\) terms.
+\end{theorem}
+
+\begin{proof}
+Take
+\[
+ r=0.0277,\quad p=0.3358882,\quad t=0.00084,\quad
+ \delta=0.422821,\qquad d=\lfloor\delta n\rfloor .
+\]
+Prescribe the lowest \(d\) interior coefficients and write \(x\in\F^d\)
+for the differences from the template in the next \(d\) positions.
+Set \(k=\lfloor rd\rfloor,\ l=\lfloor tpd\rfloor,\ m=\lfloor t(1-p)d\rfloor\).
+Write \((i)_j=i(i-1)\cdots(i-j+1)\). With \(i=|x|\), use the weight
+\[
+ K_k(i)=[u^k](1-u)^i(1+u)^{d-i},\qquad
+ W(x)=K_k(i)^2\,\frac{(i)_l(d-i)_m}{(d)_{l+m}} .
+\]
+The extra factor is the probability that a random ordered sample of
+distinct positions starts with \(l\) ones followed by \(m\) zeros.
+It suppresses the extreme layers. We will bound the resulting signed
+Fourier coefficients by exploiting cancellation before taking absolute values.
+
+\paragraph{Size and location.}
+By Walsh orthogonality \(K_k(i)^2/\binom dk\) has uniform mean one.
+Under this density \(i/d\) converges in law to
+\(1/2-\sqrt{v}\cos\theta\), with \(v=r(1-r)\) and \(\theta\) uniform
+on \([0,\pi]\). Indeed the normalized shell vector at \(k\) transforms
+to \(K_k/\sqrt{\binom dk}\). As in Section~\ref{sec:primitive-weight-localization},
+multiplication by \(1-2i/d\) corresponds to the tridiagonal matrix
+with zero diagonal and off-diagonal entries \(\sqrt{(j+1)(d-j)}/d\).
+For fixed power \(a\) its \(k,k\) entry tends to zero for odd \(a\)
+and to \(\binom a{a/2}v^{a/2}\) for even \(a\), by counting returning
+walks. These are the moments of \(2\sqrt v\cos\theta\), sufficient
+by polynomial approximation on a compact interval.
+
+Write \(h\) for binary entropy. For any sequence of feasible layers with \(i/d\to s\), the
+base-two logarithm of the sampling probability divided by \(d\) tends to
+\[
+ s h(tp/s)+(1-s)h(t(1-p)/(1-s))-h(t)-t h(p).
+\]
+Indeed the probability is
+\(\binom il\binom{d-i}m/(\binom d{l+m}\binom{l+m}l)\), so this follows from Stirling and continuity.
+Strict concavity gives a unique maximum \(-t h(p)\) at \(s=p\).
+Since \((1/2-p)^2<v\), every fixed neighborhood of \(p\) has positive
+limiting shell mass. Thus
+\[
+ \mathbb E W=2^{d(h(r)-t h(p)+o(1))},
+\]
+and the fraction of this mean outside any fixed neighborhood is
+exponentially small.
+
+\paragraph{Fourier cancellation.}
+Put \(\widehat W(S)=\mathbb E_x W(x)(-1)^{\sum_{j\in S}x_j}\).
+By symmetry all coefficients of a given size agree. Hence
+\(\sum_S|\widehat W(S)|\le(d+1)\max_{|z|=1}|P(z)|\), where
+\[
+\begin{aligned}
+ P(z)&=\sum_S\widehat W(S)z^{|S|}
+      =[u^kw^k]A^{d-l-m}B^lD^m,\\
+ A&=1+uw+z(u+w),\\
+ B&=(1-z)(1-u)(1-w)/2,\qquad
+ D=(1+z)(1+u)(1+w)/2.
+\end{aligned}
+\]
+Indeed each bit contributes \(1+z(-1)^{x_j}\) in the generating
+function. Fix the sampled positions by symmetry. Their contributions
+are \(B,D\), and an unrestricted position gives \(A=B+D\).
+
+Use Cauchy's coefficient bound at \(|u|=|w|=R=r/(1-r)\).
+Set \(z=e^{i\phi},\ u=R e^{i\alpha},\ y=\sin^2(\phi/2)\).
+After division by \((1+R)^2\), the bounds for \(|B|,|D|\) are
+\(\sqrt y,\sqrt{1-y}\). Writing \(A=1+zu+w(z+u)\) gives
+\[
+\begin{aligned}
+ \frac{|A|^2}{(1+R)^4}
+ &\le (1-r)\left|\frac{1+zu}{1+R}\right|^2
+       +r\left|\frac{z+u}{1+R}\right|^2\\
+ &=1-2v+2v\big((1-r)\cos(\alpha+\phi)+r\cos(\alpha-\phi)\big)\\
+ &\le 1-2v+2v\sqrt{1-4v\sin^2\phi}
+ \le 1-4v^2\sin^2\phi .
+\end{aligned}
+\]
+Thus the normalized modulus of \(A\) is at most
+\(\exp(-8v^2 y(1-y))\). As \(l\le m\), reflection lets us maximize
+the bound on \(0\le y\le1/2\). The Cauchy prefactor
+\(R^{-2k}(1+R)^{2d}=2^{2dh(r)+O(1)}\) now yields
+\[
+ \frac1d\log_2\frac{\sum_S|\widehat W(S)|}{\mathbb E W}
+ \le h(r)+\max_{0<y\le1/2}
+ \left[t h(p)+\frac t2\log_2(y^p(1-y)^{1-p})
+ -\frac{8v^2(1-t)y(1-y)}{\ln 2}\right]+o(1).
+\]
+Rounding does not affect this limit since \(l/d\) stays bounded
+away from zero, so the maxima stay away from zero.
+The bracket is below \(-0.000190\). On each interval of length
+\(1/1000\) replace the logarithm by its midpoint tangent and maximize
+the resulting convex quadratic at the endpoints. The rational checks
+in \path{scripts/check_tilted_shell.py} give this bound and
+\(h(r)-0.000190<0.182533=b\).
+
+\paragraph{Transfer.}
+On the prescribed coset the change to template differences preserves
+absolute Fourier mass as in Theorem~\ref{thm:weight-entropy-rate}.
+With \(N=2^n-1\), the primitive field sum has main term
+\(\phi(N)2^{-d}\mathbb E W\). The character estimate and inclusion-exclusion give error
+\(O(n 2^{n/2+\omega(N)}\sum_S|\widehat W(S)|)\).
+This is exponentially smaller since \((1+b)\delta<1/2\),
+\(\omega(N)=o(n)\) by the factorial bound and
+\(\phi(N)/N\ge 2^{-\omega(N)}\).
+
+For any fixed \(\epsilon>0\), discard \(|i/d-p|>\epsilon\) and
+free blocks of length \(L=n-1-2d\) having difference fraction outside
+\(1/2\pm\epsilon\). Even counting all words with multiplicity \(n\)
+costs exponentially little by the shell concentration and the independent
+binomial tail. On the retained layers \(W(x)\le 2^d\mathbb E W/\binom di\)
+by symmetry. Dividing by this bound and the \(n\) roots per polynomial
+gives log count at least \((1-(2-h(p))\delta-O(\epsilon)-o(1))n\)
+and distance at most \((1/2-(1-p)\delta+O(\epsilon)+o(1))n\).
+The limiting constants exceed \(0.5437\) and fall below \(0.2192\),
+respectively. Choose \(\epsilon\) sufficiently small and for the weight
+assertion take template \(X^n+1\), absorbing both endpoints in the slack.
+\end{proof}
