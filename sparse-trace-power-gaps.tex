@@ -1,0 +1,232 @@
+\clearpage
+\section{Root orders from gaps in Frobenius powers}
+\label{sec:sparse-trace-power-gaps}
+
+\begin{theorem}\label{thm:sparse-trace-power-gaps}
+Let \(f\) be an irreducible binary polynomial of degree \(n>1\)
+with exponent gcd one, fixed weight \(w\), and root order \(R\).
+Put
+\[
+             \gamma=\log_2 w,\qquad
+             \sigma=\frac{\gamma}{\gamma-1}.
+\]
+Then \(R\ge n^{\sigma-o(1)}\). Moreover, measuring from either
+end of the support, let \(a,b\) be the first two positive distances
+and put \(Y=b\,a^{1/(\gamma-1)}\). Then
+\[
+               R\ge n^{-o(1)}\min\{nY,\ n^{1/3}Y^{4/3}\}.
+\]
+\end{theorem}
+
+In particular we have the following exponents in \(R\ge n^{s-o(1)}\).
+The last two rows require the indicated distances at just one end.
+\[
+\begin{array}{l|c|c}
+ \text{family}&s&\text{approximate value}\\\hline
+ \text{all pentanomials}&\log 5/\log(5/2)&1.756471\\
+ \text{all trinomials}&1+\log 3/\log(3/2)&3.709511\\
+ \text{pentanomials with }a\gg n&(1+4\log 5/\log(5/2))/3&2.675294\\
+ \text{pentanomials with }b\gg n,\ a\ge n^{1/3}
+                  &5/3+4/(9\log_2(5/2))&2.002876
+\end{array}
+\]
+For trinomials one can take \(b=n,\ a\ge n/2\) by reciprocation.
+Normalization matters here. For exponent gcd \(g\), apply the bounds
+to the base of degree \(n/g\) with distances \(a/g,b/g\) and
+multiply its order by \(g\) as in Section~\ref{sec:two-row-order}.
+
+\paragraph{A full trace period in a polynomial power.}
+Write \(E\) for the support. Fix any consecutive exponents \(u<v\)
+and take \(L\) a power of two with \(L(v-u)\ge R\).
+Let \(P=f^{L-1}\), writing \(P_j\) for its coefficients extended
+by zero outside its degree range. Since \(fP=f(X^L)\),
+\[
+        \sum_{e\in E}P_{j-e}=0\qquad(Lu<j<Lv).
+\]
+The initial \(n\) coefficients \(P_{Lu-n+1},\ldots,P_{Lu}\)
+are not all zero. Otherwise for \(Q\) the truncation of \(P\)
+through \(Lu\) we would have \(\deg(fQ)\le Lu\) and
+\[
+             fQ=\left(\sum_{e\in E,\ e\le u} X^e\right)^L ,
+\]
+contradicting irreducibility since the inner sum has degree below \(n\).
+For a root \(z\) of \(f\), every sequence
+\(\operatorname{Tr}_{2^n/2}(cz^{-j})\) satisfies this recurrence.
+The initial \(n\) values determine \(c\) uniquely by the trace
+pairing and the power basis. Since \(0\in E\), the recurrence
+then determines the sequence forwards. Thus \(P_{Lu},\ldots,P_{Lu+R-1}\)
+form one full period for some \(c\ne0\).
+
+Take the largest gap, at least \(n/(w-1)\), and the least qualifying
+\(L\), so \(L\ll_w R/n\). We may suppose \(R\le n^5\)
+throughout the proof, since \(\sigma\le\log 3/\log(3/2)\)
+and \(Y\le n^\sigma\). By Theorem~\ref{thm:sparse-trace-distance}
+and the identity \(P=\prod_{i=0}^{\log_2 L-1} f(X^{2^i})\),
+\[
+             R n^{-o(1)}\le\operatorname{wt}(P)
+                       \le L^\gamma\ll_w(R/n)^\gamma.
+\]
+Rearrangement proves the first bound.
+
+\paragraph{A variance estimate for longer intervals.}
+Use the notation \(N_X,V_X\) in
+Section~\ref{sec:sparse-trace-mixing}. For every integer
+\(1\le X\le R\) we have
+\[
+ V_X\le R^{o(1)}n\left[\frac nR+
+              \frac XR\left(1+n^{3/4}R^{-1/4}\right)\right].
+ \tag{E}
+\]
+To see this, revisit the count \(J(B)\) from
+Section~\ref{sec:sparse-trace-spacing} for a subgroup \(U\)
+of size \(u\) modulo \(Q\mid R\), \(Q>1\). We claim
+\[
+        J(B)\le R^{o(1)}\left[B^2u/Q+B T\right],\qquad
+        T=\max(1,u^{3/4}Q^{-1/4}).
+\]
+For reduced fractions of height at most \(Z\), the same coloring
+and spacing proof works for each fixed positive integer \(k\),
+including \(k=1\), giving
+\[
+       F(Z)/Z\le R^{o(1)}
+              \left[u^{1/k}/Z+Z(u/Q)^{1/k}\right].
+\]
+If \(Z\ge u/T\) use \(k=1\). Otherwise take the first
+\(k\ge2\) such that \(u^{1/k}/Z\le T\), stopping at an arbitrary
+fixed cutoff \(K\ge2\). When this inequality holds we have
+\[
+  Z(u/Q)^{1/k}< u^{1/(k-1)}(u/Q)^{1/k}/T\le T .
+\]
+Indeed the last comparison after taking logarithms is piecewise
+linear in \(\log_Q u\) and holds at \(0,1/3,1\).
+If the cutoff is exhausted without success, the trivial
+\(F(Z)/Z\le Z\) costs at most \(R^{1/K}\).
+Since \(K\) can be arbitrarily large, we obtain
+\(F(Z)/Z\le R^{o(1)}(T+Zu/Q)\). Summing over dyadic reduced
+heights proves the claim.
+
+In the Fourier calculation for (C) the block of frequencies
+\(ga\) with \(\gcd(ga,R)=g\), \(Q=R/g\) and \(B/2<|a|\le B\)
+of a fixed sign has squared norm at most
+\[
+ \ll \frac{nh}{R^2}\min(X,Q/B)^2 J(B)
+ \le R^{o(1)}\frac{nh}{g^2}\left[\frac uQ+\frac XQ T\right],
+\]
+where \(u\) is the size of the image of \(\langle2\rangle\)
+modulo \(Q\), \(h=n/u\le g\). This calculation uses only the
+geometric sum bound and orthogonality, valid up to \(X=R\).
+Substituting for \(u,Q\) gives the three terms in (E) with
+extra factors \(1/g,\ h/g,\ h^{1/4}g^{-3/4}\), all at most one.
+The triangle inequality over the \(R^{o(1)}\) blocks proves (E).
+
+\paragraph{Counting the trace ones before a second tap.}
+Orient \(f\) to start with exponents \(0,a,b\), and write
+\[
+             \frac{Xf'(X)}{f(X)}=\sum_{j\ge1}t_jX^j,\qquad
+             t_j=\operatorname{Tr}_{2^n/2}(z^{-j}).
+\]
+For any \(b\le X_1\le R\) the first \(X_1\) coefficients contain
+at most
+\[
+                       O_w\left((X_1/b)^\gamma\, b/a\right)
+ \tag{F}
+\]
+ones. Indeed choose \(2^k>X_1/a\) and \(2^l>X_1/b\) minimally.
+Through \(X_1\) the series equals
+\[
+              X f'(X)\prod_{i=0}^{k-1} f(X^{2^i})
+\]
+since \(f(X^{2^k})\) is one to this precision. Only the first
+\(l\) factors of the product can contribute more than two terms
+each. Hence there are at most \(w^{l+1}2^{k-l}\) terms before
+cancellations, proving (F).
+
+Put \(X_0=\max\{R/n,R^{3/4}n^{-1/4}\}\).
+We claim \(Y\le X_0 n^{o(1)}\). If instead \(Y\ge X_0 n^\epsilon\)
+along a subsequence for fixed \(0<\epsilon<1/4\), take
+\(X_1=\lceil X_0 n^{\epsilon/2}\rceil\). This is at most \(R\)
+for large \(n\), since \(R\ge n\). Also \(X_1\ge b\) by the
+second-distance corollary of Section~\ref{sec:sparse-trace-all-degrees}.
+By (F) the proportion of ones through \(X_1\) is
+\[
+                  \ll_w (X_1/Y)^{\gamma-1}
+                      \ll_w n^{-\epsilon(\gamma-1)/2}.
+\]
+But (E) gives
+\[
+       \frac{V_{X_1}}{(nX_1/R)^2}
+       \le n^{o(1)}\left[\frac R{X_1^2}+
+           \frac{R/n+R^{3/4}n^{-1/4}}{X_1}\right]
+       \ll n^{-\epsilon/2+o(1)}
+\]
+since \(X_0\ge\sqrt R\). Outside a fraction
+\(O(n^{-\epsilon/2+o(1)})\) of residues we therefore have
+\(N_{X_1}(j)\ge nX_1/(2R)\). The full trace word has density
+at least \(n^{-o(1)}\) by Theorem~\ref{thm:sparse-trace-distance}.
+Taking \(t_0\) to be the trace of one, Frobenius invariance gives
+\[
+      \frac1{X_1}\sum_{j=1}^{X_1}t_j
+       =\frac1{nX_1}\sum_{j\bmod R}t_jN_{X_1}(j)
+       \ge n^{-o(1)}
+\]
+as a real inequality, a contradiction. Thus \(Y\le X_0 n^{o(1)}\);
+solving for \(R\) proves the second bound.
+
+\paragraph{Counting small orders on the quadratic scale.}
+For every fixed \(2\le s\le 2.13\), the number of degree-\(n\)
+irreducible pentanomials of root order at most \(n^s\), with
+\emph{no} exponent gcd restriction, is at most
+\[
+          n^{\,9(s-1)/(4\sigma-2)+o(1)},\qquad
+                   \sigma=\log 5/\log(5/2).
+\]
+In particular the count for \(s=2\) is \(O(n^{1.791})\),
+and the count is \(o(n^2)\) for every
+\(s<1+(8/9)(\sigma-1/2)=2.116862\ldots\).
+Consequently on any sequence of degrees with \(n^{2-o(1)}\)
+or more irreducible pentanomials, almost all of them exceed
+\(n^s\) in root order for each such fixed \(s\). This is conditional
+on the count of irreducibles, which the order bounds do not supply.
+
+To prove the estimate put \(m=n/g\) for exponent gcd \(g\), and
+\[
+       M=n^{3(s-1)/(4\sigma-2)},\qquad
+       \kappa=\log_2(5/2)=1/(\sigma-1).
+\]
+The base of degree \(m\) has order at most \(m n^{s-1}\).
+For \(m\le M\) use the trivial \(O(M^3)\) count per divisor.
+For \(m>M\) we have \(m^2\ge n^{s-1}\), so the base order is at
+most \(m^3\). Thus the estimate for \(Y\) in the proof above
+gives, at both ends,
+\[
+       b\,a^{1/\kappa}\le
+        m^{1/2}n^{3(s-1)/4+o(1)}
+          = M^\sigma(m/M)^{1/2}n^{o(1)}=:Z .
+\]
+Orient the base with middle exponent \(b\ge m/2\).
+The first positive exponent has at most
+\((2Z/m)^\kappa\) possibilities. At the opposite end count
+both positive distances \(i<j=m-b\) jointly. The number of pairs is
+\[
+ \le\sum_{j\ge1}\min\{j,(Z/j)^\kappa\}
+                       \ll Z^{2/\sigma},
+\]
+by splitting at \(Z^{1/\sigma}\) and using \(\kappa>1\).
+These three integers determine the support. Multiplying the
+bounds, including the two orientations, gives at most
+\[
+         M^3(m/M)^{1/\sigma-\kappa/2}n^{o(1)}
+                      \le M^3 n^{o(1)},
+\]
+since \(\kappa\sigma=\kappa+1>2\).
+Sum over the \(n^{o(1)}\) divisors to conclude.
+
+\paragraph{Exact checks.}
+For every normalized irreducible of degrees two through twelve,
+\path{scripts/check_sparse_trace_power_gaps.py} constructs the
+powers by shifts and binary addition. For each gap it checks that
+the extracted period is nonzero and belongs to the binary span of
+the shifts of the inverse trace. It also compares the logarithmic
+derivative with field traces and checks the coefficient count at
+the last index of each range with fixed \(k,l\) in (F).
+The 742 polynomials give 4,394 periods and 9,413 prefix ranges.
