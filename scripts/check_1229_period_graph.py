@@ -105,7 +105,7 @@ def graph(inputs, eligible, rows):
     return core, optional, edges, bases, counts
 
 
-def forest_count(optional, edges, degree, bits):
+def forest_count(optional, edges, degree, bits, holes=10):
     require(len(edges) == 315*degree//2 == len({frozenset(e) for e in edges.values()}),
             "incorrect number of undirected edges")
     require(set(Counter(x for pair in edges.values() for x in pair).values()) == {degree}
@@ -125,9 +125,9 @@ def forest_count(optional, edges, degree, bits):
     # The mean determinant ratio at each deletion is at least
     # 2^(-loss)/(degree+2). Clear all fractional powers.
     loss = Fraction(4*degree, degree+1)-Fraction(2*degree+2, degree+2)
-    num = 576*comb(305, 10)*trees
-    den = (degree+2)**10 << bits
-    require(num**loss.denominator > den**loss.denominator << (10*loss.numerator),
+    num = 576*comb(305, holes)*trees
+    den = (degree+2)**holes << bits
+    require(num**loss.denominator > den**loss.denominator << (holes*loss.numerator),
             "insufficient forest count")
     print("Degree", degree, "determinant", trees, "lists above 2^"+str(bits))
 
