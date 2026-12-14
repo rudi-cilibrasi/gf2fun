@@ -1,0 +1,214 @@
+\clearpage
+\section{Hermitian equations and the limit of symmetric biquadratics}
+\label{sec:1229-q256-hermitian}
+
+Keep \(q=256\), \(B=\mathbb F_q\), \(k=\mathbb F_{q^2}\),
+\(G=2^{1229}-1\), \(x=R(x^q)\) and the two fixed degree-256
+numerator expansions of Section~\ref{sec:1229-q256-forest}.
+As before, we count the distinct degree-32 labels with nonzero
+exponent, and minimize the union separately.
+
+\begin{theorem}
+Adding 49253 Hermitian equations to the retained cubic pencils
+gives 13089504 unit pivots on degree-32 labels. The third row
+gives lower bounds for the larger family described below.
+\[
+\begin{array}{l|r|r|r}
+ & (27,50,77)&(2,6,15)&\text{union}\\\hline
+ \text{previous minima}&17360241&17398830&32210521\\
+ \text{new minima}&17357903&17396369&32205400\\
+ \text{untouched}&9153540&9176634&17067392
+\end{array}
+\]
+Of the 6790 additional individual reductions, 3256 are outside
+the reach of every cubic pencil over \(B\). Of these, 423
+occur in the first numerator and 453 in the second, with
+824 distinct labels between them.
+\end{theorem}
+
+The untouched counts apply even allowing arbitrary combinations
+of all Hermitian equations and all symmetric nonzero
+\(F(Y,Z)\in B[Y,Z]\) of bidegree at most \((2,2)\) whose
+source \(F(W^q,W)\) has all roots in
+\(k\cup\mathbb F_{q^3}\). Thus its binary coefficient norm
+uses factors of degrees dividing 16 or 24. No condition is
+imposed on the other compact factors. This is a restriction
+on formal descent from the fixed products. The orders of the
+two pentanomial roots remain open.
+
+\clearpage
+\paragraph{Hermitian sources.}
+Take \(a,d\in B\), \(c\in k\), \(ad\ne c^{q+1}\), and write
+\[
+ S(W)=aW^{q+1}+cW^q+c^qW+d,\qquad
+ D(T)=(aT+c^q)h(T)+(cT+d)l(T),
+\]
+where \(R=h/l\), \(h=T^6+T^5+T^2+T+1\), \(l=T^2\).
+With \(N\) the product of the sixteen binary coefficient
+conjugates, the identity is
+\[
+                  N(D)(x)^q=x^{8192} N(S)(x).
+\]
+Indeed \(D(x^q)=l(x^q)S(x)\), and the same holds on
+conjugating coefficients. If \(a=1\), then
+\((W+c)^{q+1}=d+c^{q+1}\) gives \(q+1\) distinct roots
+in \(k\). For \(a=0\), the trace equation has \(q\) roots
+in \(k\) and the projective source also contains infinity.
+
+Scale by \(B^\times\). Take \(a=1\) when possible. Otherwise
+normalize \(d=1\) if nonzero and \(c^{q+1}=1\) if \(d=0\),
+using bijectivity of squaring on \(B\). Choose the least
+\((c,d)\) in each binary orbit using the polynomial basis modulo
+\(\mathtt{1002d}\). This gives 1052726 representatives.
+
+Require the monic associate of \(D\) to divide \(T^{2^{32}}+T\).
+The numbers with one, two and three irreducible quadratic
+factors over \(k\) are 4400, 23213 and 21640 respectively.
+Each quadratic gives one degree-32 binary label since
+\(e/\gcd(e,16)=2\) forces \(e=32\). Retain multiplicities
+after taking norms. All linear factors, including the entire
+source, reduce by Section~\ref{sec:1229-all-degree-sixteen}
+and the cubic linear base.
+
+\clearpage
+\paragraph{Exact elimination.}
+Start with the 6318143 individually resolved labels of
+Section~\ref{sec:1229-q256-bulk}. Scan the retained cubic rows
+followed by the new rows, immediately eliminating any single
+remaining distinct label. Its coefficient after dividing the
+row by \(q\) is between one and three, a unit modulo \(G\).
+Successive passes add 6201, 552, 37 and zero labels.
+
+Project away all resolved coordinates. Of the remaining
+equations, 5619137 have two labels and 1145561 have three,
+all with multiplicity one. Each label belongs to at most three
+equations. The bipartite incidence graph on equations and
+labels has 5884271 nonempty connected components. Of these,
+127 contain cycles. Every component has at most 14 labels.
+
+In one component write \(M\) with one row per label, one
+column per equation, and entries zero or one. Its possible
+final weights are \(e+Mz\), where \(e\) is the original
+vector and \(z\) ranges over row shifts. For the union, use
+two columns for \(e,z\). Every square minor of \(M\) has
+absolute value at most \(3^7=2187\) by the row norms.
+Thus every nonzero minor is a unit modulo \(G\), whose
+smallest prime divisor is 36871. The sum of the ranks
+is 6764571, giving the claimed total with the earlier pivots.
+
+For rank \(r\), enumerate the independent sets of \(r\) label
+rows. Force those labels to zero by solving on a unit minor.
+This determines the entire final vector, since every other
+row depends on the chosen rows. These trials contain an
+optimum: take a maximal independent subset among the labels
+vanishing at an optimum and extend it to a row basis.
+Forcing the basis to zero preserves all the original zeros,
+as their dependencies held at the optimum. The argument
+works for both columns simultaneously.
+
+\clearpage
+The solver uses fraction-free elimination. The input weights
+have absolute value below \(2^{40}\). A determinant involving
+one weight column and at most 13 ordinary columns is bounded
+by \(14\cdot 2^{40} 3^{13/2}<2^{56}\), so the scaled residuals
+can be tested for integer zero. The solver checks exact
+divisions and the size bounds.
+
+\paragraph{Incidence without the compact factor restriction.}
+For \(z\) of binary degree 32 and \(v=R(z)\), a compact
+Hermitian incidence requires
+\[
+                    azv+c^qv+cz+d=0 .
+\]
+If \(v\in k\) no nonsingular form works, since a projectivity
+over \(k\) cannot take \(z\) into \(k\). Otherwise a singular
+nonzero solution is impossible: when \(a=1\) it would give
+\((z+c^q)(v+c)=0\), and when \(a=0\) it forces \(c=d=0\).
+
+Test singularity of the four-row matrix starting with
+\[
+                 (zh(z),h(z),zl(z),l(z)).
+\]
+Obtain each successive row by raising to \(q\) and interchanging
+the middle two entries. This is the ordinary conjugate-row
+test after an invertible change of columns: write
+\(c=u+\theta w\) for \(u,w\in B\), \(\theta\in k\setminus B\),
+and replace the middle pair of variables by
+\((u+\theta^q w,u+\theta w)\). Thus the reduced system descends
+to \(B\) as in Section~\ref{sec:1229-q256-forest}.
+Among labels missed by every cubic pencil, the numbers
+admitting a Hermitian incidence are 35924, 36123 and 67023
+for the two products and their union. Subtracting gives the
+untouched counts. Conjugating coefficients preserves the
+family, so the test covers every occurrence in a binary norm.
+
+\clearpage
+\paragraph{Why this covers the symmetric family.}
+First suppose the source of \(F\) has a root \(w\) of
+degree three over \(B\), with minimal polynomial \(U\).
+By symmetry \(F\) vanishes on every pair of distinct roots
+of \(U\). The space of symmetric biquadratics with this
+property consists exactly of
+\[
+           \frac{U(Y)V(Z)+V(Y)U(Z)}{Y+Z},
+           \qquad \deg V\le2 .
+\]
+Indeed evaluation on the three roots identifies polynomials
+of degree at most two with triples over the splitting field,
+so the vanishing condition on symmetric matrices leaves just
+three diagonal entries. The displayed map is injective and
+has this dimension. Uniqueness descends \(V\) to \(B\).
+This is a cubic pencil.
+
+Otherwise all source roots lie in \(k\). Suppose \(F\) is
+absolutely irreducible of bidegree \((2,2)\). Its coefficient
+of \(Z\) cannot vanish identically, since by symmetry it
+would then be a square. The polynomial \(F(W^q,W)\) has
+degree at least \(2q\), and a repeated root requires the
+coefficient of \(Z\) to vanish at \(W^q\). There are at most
+two such roots, each of multiplicity two: the quadratic
+coefficient cannot also vanish there, since this would
+give a common vertical factor. Terms varying with \(W^q\)
+only enter at order at least \(q\).
+
+This gives at least 510 distinct points \((W^q,W)\) fixed
+by the factor-exchanged Frobenius. The twisted-curve bound
+of Section~\ref{sec:1229-quintic-subline-relations} gives
+at most \(257+32=289\) such points on an absolutely irreducible
+curve of bidegree \((2,2)\), a contradiction. Here the bound
+uses only the arithmetic genus one and applies to distinct
+points regardless of intersection multiplicities.
+
+\clearpage
+Consequently every mixed absolute component is bilinear:
+a component of bidegree \((2,1)\) would also require its
+transpose, exceeding the degree bound. For any unmixed
+factor, symmetry permits us to choose the orientation
+\(Z+u\). Its source root \(u\) lies in \(k\), and symmetry
+supplies the factor \(Y+u\) as
+well. The product of these paired factors and their
+\(q\)-conjugates is a cubic pencil: for the monic minimal
+polynomial \(P\) of \(u\) over \(B\), take
+\(U=P\), \(V=TP\). This gives \(P(Y)P(Z)\), since
+\(\deg P\le2\).
+
+For a mixed bilinear component its nonsingular projective
+equation has the form \(W^q=M(W)\) on the source, with
+\(M\) a projectivity. There are \(q+1\) distinct projective
+solutions: the two sides have differentials zero and nonzero,
+respectively. All lie in \(k\), so mapping three of them to
+their conjugates determines \(M\) over \(k\). Applying
+Frobenius twice gives \(M^{(q)}M=1\) projectively. Equivalently
+the bilinear coefficient matrix is proportional to its
+conjugate transpose, since both equations contain these
+same points. Scale it to a Hermitian matrix: the multiplier
+has norm one and every norm-one element is a \((q-1)\)-st
+power in \(k^\times\). This is exactly the family tested
+above. Clearing any extra denominators introduces only
+powers of \(T\), proving the claim.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_q256_hermitian.py} for the
+49253 original-field checks. Its help lists the compiled
+scan, incidence and component checks and the retained input
+directory needed to repeat the two optimizations.

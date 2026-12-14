@@ -7,6 +7,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <vector>
+#include <string>
 using U=uint32_t;
 using L=uint64_t;
 
@@ -42,6 +43,25 @@ struct Field {
     }
     U quadric(const U* x) const {
         return mul(x[0],x[5])^mul(x[1],x[4])^mul(x[2],x[3]);
+    }
+    bool hermitian() const {
+        // z*h, h, z*l, l. The coefficients of h and z*l are conjugates.
+        U m[4][4]={{0xce,0x67,8,4}};
+        for(int i=1;i<4;i++) {
+            for(int j=0;j<4;j++) m[i][j]=power2(m[i-1][j],8);
+            std::swap(m[i][1],m[i][2]);
+        }
+        // A nonsingular projectivity cannot send a quartic into the half field.
+        if(mul(m[2][1],4)==mul(m[2][3],0x67)) return false;
+        for(int j=0;j<4;j++) {
+            int i=j;
+            while(i<4 && !m[i][j]) ++i;
+            if(i==4) return true;
+            std::swap(m[i],m[j]);
+            for(int k=j+1;k<4;k++) for(int h=j+1;h<4;h++)
+                m[k][h]=mul(m[k][h],m[j][j])^mul(m[k][j],m[j][h]);
+        }
+        return false;
     }
     int classify() const {
         U m[4][6]={{0x10,0x1bc,0x176d,0x338,0x2e5a,0x5054}};
@@ -87,7 +107,8 @@ struct Field {
 };
 
 int main(int argc,char** argv) {
-    if(argc!=3) return 2;
+    bool both=argc==4 && std::string(argv[3])=="--hermitian";
+    if(argc!=3 && !both) return 2;
     std::vector<L> entries;
     for(int i=1;i<=2;i++) {
         std::ifstream input(argv[i]);
@@ -107,16 +128,24 @@ int main(int argc,char** argv) {
         else entries[n++]=e;
     }
     entries.resize(n);
-    long counts[12]={};
+    long counts[18]={};
     int failed=0;
-    #pragma omp parallel for schedule(static) reduction(+:counts[:12],failed)
+    #pragma omp parallel for schedule(static) reduction(+:counts[:18],failed)
     for(size_t i=0;i<n;i++) {
-        int result=Field(U(entries[i]>>2)).classify();
+        Field field(U(entries[i]>>2));
+        int result=field.classify();
         if(result<0) {++failed;continue;}
         if(entries[i]&1) counts[result]++;
         if(entries[i]&2) counts[4+result]++;
         counts[8+result]++;
+        if(both && field.hermitian()) {
+            int k=result==0?12:15;
+            if(entries[i]&1) counts[k]++;
+            if(entries[i]&2) counts[k+1]++;
+            counts[k+2]++;
+        }
     }
     if(failed) {std::cerr<<failed<<" failures\n";return 5;}
     for(int j=0;j<12;j++) std::cout<<counts[j]<<(j%4==3?'\n':' ');
+    if(both) for(int j=12;j<18;j++) std::cout<<counts[j]<<(j%3==2?'\n':' ');
 }
