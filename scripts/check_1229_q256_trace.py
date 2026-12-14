@@ -2,7 +2,7 @@
 
 Pass target, block, coverage, trace and peel executables, then replay
 directories from bulk (--forest), quartic, paired, coverage and completion.
-Use --classes 7 or 11 for the ordered reduction, or 3 for the earlier proof.
+Use --classes 7, 11 or 16 for the ordered reduction, or 3 for the earlier proof.
 Use --hits to reuse the target scanner's hit0, hit1, ... streams.
 --output keeps all regenerated streams. Requires a little-endian host.
 """
@@ -38,6 +38,16 @@ CLASSES = (
      '241619fd3daa304ae832aded2345b7f2e3d4c2c4d007c289b0c4117e63213539'),
     (48, '73c2b91fb4c4652038fbccb69178b8d9a8b1cb8c5d6bdcc8231f63a850d6c94a',
      '30ed1014131cdf085c49aa05c9b2e9564d121ed4f9161bc909c591b6bae42c55'),
+    (49, '696c154746e343dfe12e055b1c24f8efd89ee19a448009acecb0d25ed8441eab',
+     'bae28a48e675be829e30155b4e51bb3f042917f0e77d562e88937376cced3769'),
+    (50, 'de953b30ce64137165c97e451fdf7656d7251fe0ebf5f3d2d9afdb47e86e0953',
+     '6a57b5952da7a5265e405f17aa5511498774b4181059b21269c55af921c95dc3'),
+    (51, '8de6d4bbd472f96471c4464bdbc94c1d1585d2b0c2e41468ef325c5691f5a528',
+     '564b2c1683df165953e2a6a7fc32d8c047f3c75628d75efeb2b06adc36c450fc'),
+    (110, 'cbb4be2d3144069571a3aa60ac838a888edc7b82a5b096598fc730ec451e0a0d',
+     '42386b3e2c50a8ef38f55886afeaf7e362ef9d2657d7cbe5133ffea50fbb20af'),
+    (111, 'a72e332069a38f840169f140258b5bb523f668426e519ff17ba0759e7da25a1b',
+     '7abdf6dc8ca62fa5fba294b827ca3dce5bcd03d4665457d94bc7f5804a33b0ff'),
 )
 
 EXPECTED = {
@@ -55,6 +65,11 @@ EXPECTED = {
         72786043,
         'c455bc501b25b3289ccd02201f9cb5c85760ad964c76a6a30d7c30d1f969d166',
         '65491ad1e5d52c3c8f8edd0e193b0cf016f4f5cd6b04cfa10ee4c39576d67dbe',
+    ),
+    16: (
+        80105387,
+        '2486f340c2b2eb35f09fa99a304b1f3aa568e64e4048aecb1b229a007f46df38',
+        '05ca63c912ee14e93a6c3a1a6dccf1533233ddc4736c638507a2dd6ea053498d',
     ),
 }
 
@@ -138,7 +153,7 @@ if __name__ == '__main__':
     for name in ('target', 'block', 'cover', 'trace', 'peel', 'bulk', 'quartic', 'paired',
                  'coverage', 'completion', '--hits', '--output'):
         parser.add_argument(name, type=Path)
-    parser.add_argument('--classes', type=int, choices=(3, 7, 11), default=3)
+    parser.add_argument('--classes', type=int, choices=sorted(EXPECTED), default=3)
     args = parser.parse_args()
     if args.output:
         args.output.mkdir()
