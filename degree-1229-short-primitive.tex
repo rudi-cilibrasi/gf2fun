@@ -1,0 +1,190 @@
+\clearpage
+\section{Primitive values in a window of 31 powers}
+\label{sec:1229-short-primitive}
+
+Let \(G=2^{1229}-1=KC\) as in Section~\ref{sec:1229}. For an
+element \(x\) of binary degree 1229, consider values \(P(x)\)
+where \(P\) is a binary monic irreducible polynomial. Weight
+counts the nonzero coefficients of \(P\).
+
+\begin{theorem}
+For every such \(x\), the following are lower bounds on the
+number of distinct primitive values:
+\[
+\begin{array}{cc|r}
+\deg P\text{ at most}&\text{weight at most}&\#\text{ primitive}\\\hline
+24&\text{unrestricted}&24561\\
+25&13&6581\\
+30&11&17286
+\end{array}
+\]
+For any root \(r\) of an irreducible binary pentanomial of
+degree 1229, at least \(300072682\) distinct primitive elements
+are sums of at most eleven powers of \(r\) with exponents in
+\([0,1228]\) lying within a window of 31 consecutive integers.
+For every one of the 639144 survivors of the four known tests
+the bound improves to \(552942594\).
+\end{theorem}
+
+All the sums in the second assertion have the form \(r^j P(r)\).
+The weight restriction applies to this expression in the power
+basis. It does not bound the weight of the minimal polynomial
+of the primitive element.
+
+\paragraph{Sieving several subgroups at once.}
+For a prime \(p\mid G\) let \(H_p\) be the subgroup of index \(p\).
+Use a nonnegative vector \(c=(c_0,\ldots,c_L)\) with \(L<1229\)
+and put
+\[
+ W_k=\sum_{i=0}^{L-k}c_i c_{i+k},\quad
+ t_k=2^{1-k/2} W_k\ (k>0),\quad
+ A_d=d\sum_{1\le k\le L,\ d\mid k}t_k .
+\]
+Write
+\[
+ B(c,J)=1227W_0+\sum_{k=1}^L t_k\left(\frac{1+2^k}{J}-1\right).
+\]
+For any family of the indicated polynomials of degree at most
+\(L\), we have
+\[
+                   \sum_{P(x)\in H_p} A_{\deg P}\le B(c,p).
+\]
+
+\clearpage
+Indeed apply the inverse-root calculation in
+Theorem~\ref{thm:factor-moments} to the characters of the
+quotient by \(H_p\), using the minimal polynomial of \(x\) as
+conductor. Average over all \(p\) characters. The trivial
+character contributes \((1+2^k)/p\) at step \(k\). The other
+characters cost at most \(1227(1-1/p)W_0\) in total after
+averaging, which we round up to \(1227 W_0\).
+Orthogonality counts the constant one and the primes with
+\(P(x)^{k/\deg P}\in H_p\) for \(\deg P\mid k\), with their
+degree weights. Retaining only the specified polynomials with
+\(P(x)\in H_p\) proves the inequality.
+
+Group the primes to avoid into classes. A class of \(m\) primes
+uses one vector and a number \(J\) with
+\(\sum_p1/p\le m/J\). Its total cost is at most \(m B(c,J)\).
+If there are fewer primes than budgeted, one may use the same
+bound for a class with individual floors \(p\ge J\) since all
+costs used below are positive. For a family containing \(N_d\)
+members in degree \(d\), put
+\[
+ b_d=\min\big(1,\min_{\rm classes} A_d\big).
+\]
+Each excluded polynomial is charged at least \(b_d\) in some
+class, and each surviving polynomial weighs at most one.
+Consequently at least
+\[
+          \left\lceil\sum_d N_d b_d-\sum_{\rm classes}
+                         m B(c,J)\right\rceil
+\]
+polynomials avoid every specified subgroup. In the case of an
+empty sieve we may retain any of the caps \(b_d\le1\).
+
+For primitivity use the two classes
+\[
+\begin{array}{c|rrr}
+ &m&J&L\\\hline
+ \text{large}&15&3\cdot10^{21}&156\\
+ \text{small}&2&41200&54
+\end{array}
+\]
+since \(1/36871+1/46703<2/41200\).
+The two other known primes exceed the large floor, and by
+Section~\ref{sec:1229-order-358111} so does every prime of \(C\),
+which has at most thirteen factors with multiplicity.
+Using separate lengths limits the contribution of the two small
+primes at large \(k\). Evaluation is injective by degree, giving
+the first table from the three sets of weights described below.
+
+\clearpage
+\paragraph{Joint generation and shifts.}
+Call a prime inactive if \(r\in H_p\). For a four-test survivor
+all inactive primes divide \(C\), and there are at most twelve:
+\(K\mid\ord(r)\) and \(\ord(r)>K\), so its index consumes at
+most twelve of the thirteen possible prime factors of \(C\).
+Sieve just the \(m\le12\) inactive primes with the large floor
+and length 156. This gives the following numbers of polynomials
+with \(\langle P(r),r\rangle=\mathbb F_{2^{1229}}^\times\).
+\[
+\begin{array}{cc|rr}
+ D&\text{weight at most}&\#\text{ joint}&
+                         \#\text{ primitive shifts}\\\hline
+ 23&\text{unrestricted}&39259&47148858\\
+ 26&11&6073&7275454\\
+ 30&11&463101&552942594
+\end{array}
+\]
+Here \(\deg P\le D\). For every active prime, at most one
+\(0\le j<1229-D\) has \(r^j P(r)\in H_p\), since the image
+of \(r\) generates the quotient of order \(p>1229\). No
+inactive prime excludes any shift. Thus each joint generator
+contributes at least \(1229-D-(17-m)\) primitive shifts.
+Omit \(P=X\) in the first row at a cost of at most one polynomial.
+All products are distinct by unique factorization and degree.
+The last column minimizes the resulting count over \(0\le m\le12\),
+using the corresponding joint bound for each \(m\).
+
+The eleven remaining reciprocal pairs miss one small prime each
+and have a nontrivial order component from \(C\) by
+Sections~\ref{sec:1229-uniform-order-348} and
+\ref{sec:1229-uniform-order-349}. Use the same large floor for
+at most twelve primes and a separate small vector for one prime
+with \(J=36871\). At \(D=30\) and weight at most eleven this
+gives at least 253654 joint generators. There are at most sixteen
+active primes, giving \(253654(1199-16)=300072682\) primitive
+shifts, as claimed.
+
+\paragraph{A longer run from the same short sum.}
+For a four-test survivor each joint generator above also starts,
+after a shift by at most \(2839066\), a run of 36870 consecutive
+primitive elements of ratio \(r\). This length is maximal since
+the prime 36871 always excludes one term of any 36871 consecutive
+terms.
+
+\clearpage
+Indeed put \(p=36871,q=46703\). The first prime allows one
+starting residue \(j_0\bmod p\) for a run of length \(p-1\).
+Take \(0\le j_0<p\) and try \(j_0+ip\) for \(0\le i<77\).
+The second prime permits a circular interval of \(q-p+1\)
+starting residues. Every such interval contains at least 16
+of the residues \(ip\bmod q\): it suffices to test intervals
+beginning just after each of the 77 points, since moving a
+start back along empty positions cannot increase the count.
+The runs are disjoint in exponent and lie within a range shorter
+than any large prime. Thus at most fifteen of these runs can be
+spoiled by large primes. The largest start is at most
+\(77p-1=2839066\).
+
+\paragraph{Reproduction.}
+The archive \path{data/degree-1229-short-primitive.json} stores
+the first halves, including midpoints, of symmetric integer
+vectors. Reflect each half, divide by \(10^7\), and divide
+odd-indexed coordinates by \(\sqrt2\). The first six halves
+are three large--small pairs in order of the first table.
+The next three are the individual vectors for the second table.
+The final pair handles the eleven exceptional pairs.
+The coefficients were found numerically. All claims are checked
+with integer correlations and rational arithmetic.
+
+For unrestricted counts use \(\sum_{d\mid k}dN_d=2^k\).
+For restricted counts enumerate the interior ones of a monic
+polynomial with constant one, in increasing bit-mask order at
+each weight and highest interior position. Only odd weights
+occur above degree one. For a candidate \(f\) of degree \(d\),
+check \(X^{2^d}=X\bmod f\) and
+\(\gcd(X^{2^i}+X,f)=1\) for every proper divisor \(i\mid d\),
+with an optional early rejection at \(i=6<d\). This tests
+irreducibility since the first condition gives distinct factors
+of degrees dividing \(d\). The sparse counts omit degree one.
+The enumeration checks unrestricted counts through degree 24.
+
+Compile \path{scripts/check_1229_short_counts.cpp} with C++17
+and 128-bit integer support, optionally enabling OpenMP.
+Run \path{scripts/check_1229_short_primitive.py} with
+\texttt{--counter} followed by the executable path to regenerate
+the counts. Without that option it uses the archived counts.
+Neither the sieve nor the count identifies which evaluations
+are primitive for a given root.
