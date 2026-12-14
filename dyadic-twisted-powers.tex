@@ -1,0 +1,113 @@
+\clearpage
+\section{Sparse powers of twisted roots just above powers of two}
+\label{sec:dyadic-twisted-powers}
+
+\begin{theorem}
+For \(k=141,191\), put \(n=2^k+4\) and \(A=2^{(k-1)/2}\).
+There are more than \(3A/10\) distinct irreducible binary polynomials
+of degree \(n\) with fewer than \(4\sqrt n\) terms whose roots have
+exactly the order of a root of the pentanomial
+\[
+             C_k=X^{2^k+4}+X^{2^k+1}+X^{2^k}+X^5+1 .
+\]
+In particular the counts exceed \(2^{68}\) and \(2^{93}\), respectively.
+\end{theorem}
+
+\begin{proof}
+More generally let \(p=2^k+m\), \(0<m<2^k\), be a prime congruent
+to 5 modulo eight with \(\ord_p(2)=n=p-1\). Use the irreducible
+\(D_p\) of Section~\ref{sec:twisted-torus} and a root \(x\).
+Let \(G=2^n-1\). For odd \(a\le A\) coprime to \(G\), the minimal
+polynomial \(F_a\) of \(x^a\) has degree \(n\) and the same root order.
+Whenever \(2A^2<n\), the \(F_a\) and their reciprocals are all distinct
+by the half-degree Frobenius argument of Section~\ref{sec:artin-twisted-powers}.
+
+Every exponent of \(D_p\) is a submask of \(p\), so it lies in
+\([0,m]\) or \([2^k,2^k+m-1]\), the latter upper bound using the
+degree. In the identity
+\[
+           F_a(T^a)=\prod_{\zeta^a=1}D_p(\zeta T)
+\]
+a term using the second interval \(j\) times has exponent between
+\(j2^k\) and \(j2^k+am-j\). Only multiples of \(a\) survive.
+Thus
+\[
+ \mathrm{wt}(F_a)\le\sum_{j=0}^a(1+m-j/a)=(a+1)(m+1/2).
+\]
+At \(m=5\) the two primes and orders are certified in
+Section~\ref{sec:twisted-torus}. Here \(D_p=C_k\),
+\(2A^2<n\) and \(11(A+1)<8\sqrt n\).
+
+We count the permitted \(a\) without factoring \(G\). List 2 and
+all odd primes through \(B=10^6\) dividing \(G\) in increasing order.
+For the first \(h\) entries, taking up to sixteen, inclusion-exclusion
+gives a surviving fraction at least \(\prod(1-1/q)-2^h/A\).
+Subtract \(1/q\) for each remaining entry. For primes \(q>B\)
+group by \(d=\ord_q(2)\mid n\). At most \(\lfloor d/19\rfloor\)
+such primes divide \(2^d-1\), since \(B>2^{19}\). They are distinct
+integers \(1+jd\), so their reciprocal sum is at most
+\[
+ \min\left(\frac{\lfloor d/19\rfloor}{B},
+             \frac{1+\operatorname{bitlength}(d)}{d}\right)
+\]
+by the harmonic sum bound. The exact checks in
+\path{scripts/check_dyadic_twisted_powers.py} give the following
+outward bounds. In both rows the surviving fraction exceeds \(3/20\).
+\[
+\begin{array}{r|rr|cc}
+ k&\#\{d:d\mid n\}&\#\{q\le B:q\mid G,\ q\text{ prime}\}
+ &\text{after small primes}&\text{large-prime loss}\\\hline
+141&24&4&>0.21098&<0.000013\\
+191&7680&72&>0.18219&<0.024533
+\end{array}
+\]
+Including reciprocals proves the result.
+\end{proof}
+
+\paragraph{An infinite family conditional on ERH.}
+Assume the hypothesis of Theorem~\ref{thm:short-interval-artin}.
+For all sufficiently large \(k\), write \(R=2^k\).
+There are \(\gg R^{0.94}/(\log R\log\log R)\) primes
+\(R<p<R+2R^{0.94}\) with \(p\equiv5\bmod8\),
+\(\ord_p(2)=n=p-1\), \(\gcd(n,2^n-1)=1\) and
+\[
+ \mathrm{wt}(D_p)=n^{0.47+o(1)}.
+\]
+For each fixed \(0<\eta<0.06\), in each such degree the powers and
+reciprocals above give at least
+\((8/15-o(1))n^\eta\) distinct irreducible polynomials of weight
+\(O(n^{0.94+\eta})\). All have the same root order, at least
+\(\exp((\pi/\sqrt2-o(1))\sqrt n)\) by
+Section~\ref{sec:twisted-partition-order}. Neither assertion about
+orders establishes primitivity.
+
+\begin{proof}
+Set \(H=2R^{0.94}\), \(X=R+H\). For large \(k\),
+\(X^{0.94}\le H\le X/2\), so the short-interval theorem applies.
+Write \(L=\log X,\ Y=L/\log L\). The odd part of \(p-1\) has no
+prime divisor at most \(Y\). Except for \(o(H/(L\log L))\) choices
+of \(m=p-R\), its binary weight is \(0.47k+O(\sqrt{k\log k})\)
+by the binomial tail bound on words of length \(\lceil\log_2 H\rceil\).
+The submask count of Section~\ref{sec:artin-twisted-powers} then
+gives the stated weight of \(D_p\).
+
+For each prime \(5<q\le X^{0.06}\) dividing \(G\), the order
+\(d=\ord_q(2)\) must exceed \(Y\), since otherwise \(d\mid4\)
+and \(q\mid15\). For fixed \(q\) with such an order, the condition
+\(p\equiv1\bmod d\) allows \(O(H/(\phi(d)L))\) primes in the
+interval by Brun--Titchmarsh, as \(d<X^{0.06}\).
+Summing over the primes \(p\) supplied by the theorem gives
+\[
+ \sum_p \sum_{\substack{5<q\le X^{0.06}\\ q\mid 2^{p-1}-1\\q\text{ prime}}}
+ \frac1q
+ \ll\frac{H\log L}{L\sqrt Y}
+\]
+using \(\phi(d)\ge\sqrt{d/2}\) and Mertens' bound.
+Discarding those with inner sum above \(Y^{-1/4}\) costs
+\(o(H/(L\log L))\) primes. Among the first
+\(A=\lfloor n^\eta\rfloor\) integers the fraction coprime to
+30 is \(4/15+O(1/A)\), and at most \(AY^{-1/4}\) further integers
+are lost to larger primes dividing \(G\). Now \(2A^2<n\).
+Apply the interval support bound above with \(m<H\) and count
+both orientations.
+\end{proof}
