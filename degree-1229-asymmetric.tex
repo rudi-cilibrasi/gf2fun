@@ -1,0 +1,179 @@
+\clearpage
+\section{Products of 199 conjugates against 200}
+\label{sec:1229-asymmetric}
+
+\begin{theorem}
+A binary element $r$ of degree $1229$ is nonprimitive exactly
+when some product of $199$ distinct conjugates equals a product
+of $200$ others, with the index sets disjoint. One can delete any
+three conjugates in advance.
+
+Before deletions a nonprimitive survivor of the four known tests
+has more than $1.4\cdot10^{18}$ such pairs, common to all elements
+missing the same prime. After the three deletions more than
+$3.6\cdot10^{16}$ remain.
+\end{theorem}
+
+\paragraph{Reduction.}
+Use $n=1229$, $M=2^n-1$. For a prime $p\mid C$, take $j$ uniform
+modulo $p$. We prove that, except for possible removal of zero,
+a fraction greater than $0.002299$ satisfies
+\[
+      350\le W\le399,\qquad P-T_+\le199,\qquad Q-T_-\le199
+\]
+in the notation of Section~\ref{sec:1229-balanced-202}.
+Use the exchanges there to reduce a side exceeding $200$ to
+$200$. The other then has size at most $199$. Interchanging the
+signs if necessary gives sizes at most $199,200$ in that order.
+The original nonadjacent form ensures both available maxima are
+at least $350$, so grow the sides to these precise sizes.
+For each known prime the table at $j=1$ in
+Section~\ref{sec:1229-balanced-203} suffices in the same way.
+
+The resulting masks $A,B$ have $\gcd(A-B,M)=M/p$.
+Thus $r^A=r^B$ for every $r$ missing $p$, and each pair recovers
+$j$ up to sign. For $p\mid C$ this gives more than
+$(0.002299p-1)/2>1.4\cdot10^{18}$ pairs. At least
+$1229-3\cdot399=32$ rotations avoid the deletions, so averaging
+as in Section~\ref{sec:1229-four-deletions} gives the stated bound.
+Primitivity precludes any such equality by binary expansion.
+
+\clearpage
+\paragraph{A shorter translate test.}
+Writing $H=\langle r\rangle$, primitivity is equivalent to
+\[
+       1+r^i\in H\cup\{0\}\qquad
+       (i\text{ odd},\ 1\le i\le3\cdot2^{198}-3).
+\]
+This uses $3\cdot2^{197}-1$ indices, down from $2^{199}-1$.
+It still involves exponentially many membership tests.
+
+Indeed use the translate proof of Section~\ref{sec:1229-four-deletions}
+with these masks. For $|H|>\sqrt{2^n}$ and a missed prime $p$,
+some $1+r^i$ lies outside $\mu_{M/p}\cup\{0\}$ by the same Gauss
+sum estimate. Consequently
+\[
+                  (1+r^i)^A+(1+r^i)^B
+\]
+is a nonzero sequence. Its expansion in exponentials has at most
+$2^{199}+2^{200}-4=3\cdot2^{199}-4$ distinct bases because both
+constant and both leading terms cancel. Success on the stated
+odd indices implies success by squaring through $3\cdot2^{198}-2$
+and by division on their negatives, also including zero. This is
+a longer zero interval than Vandermonde invertibility permits.
+The smaller-order case follows as before from
+Section~\ref{sec:short-additive-closure-criterion}.
+
+More generally in the notation of
+Section~\ref{sec:1229-four-deletions}, every interval of
+$3\cdot2^{199}-2$ consecutive indices contains a failure for
+$1+cr^{di}\in zJ\cup\{0\}$ if $\ord(r^d)>\sqrt{2^n}$.
+The two pairs of terms still share bases. When $c,z\in J$ they
+cancel and $3\cdot2^{199}-4$ indices suffice.
+
+\clearpage
+\paragraph{Adding 39 fifth moments.}
+Retain the five variables $(x,y,z,w,v)$ of
+Section~\ref{sec:1229-balanced-200}. Add every fifth moment with
+at least three factors from $x,v$ to the earlier list, retaining
+each only once. This gives $178$ moments. The new calculations
+pair a first-harmonic cubic with a quadratic in all five variables.
+
+Let $D$ contain the signed orbit keys $a^{2n}\bmod C$ for the
+nonzero cyclic nonadjacent forms of weight at most three.
+Let $E$ consist of the keys for the quadratic frequencies
+$a+2^i b$ with both frequency signs allowed as in
+Section~\ref{sec:1229-balanced-202}. We obtain
+\[
+     |D|=1000827,\qquad |E|=1094611,\qquad |D\cap E|=23148.
+\]
+These key sets each separate modulo every $p\mid C$ by
+Sections~\ref{sec:1229-sparse-exponents} and
+\ref{sec:1229-balanced-202}. Every nonzero signed triple sum
+belongs to a class in $D$, by cyclic nonadjacent reduction.
+For three terms this also follows by combining repeated positions,
+replacing adjacent opposite signs by a single term and rewriting
+$2^i+2^{i+1}=2^{i+2}-2^i$. If this last move meets a third term
+above the pair it can propagate once more, while three consecutive
+equal signs combine to $2^{i+3}-2^i$.
+
+Sort $D\setminus E$ and $E$ separately and distribute each by
+zero-based rank modulo twelve. For every pair of blocks $L,R$,
+one from each list, the residue
+\[
+              \prod_{b\in R}\prod_{a\in L}(b-a)\pmod C
+\]
+is a unit. Thus no further matches are possible modulo any
+$p\mid C$. For the common keys, the calculation below finds all
+$23148$ matches already modulo $M$. These matches retain their
+sign and rotation since $2$ has order $n$ and $-1$ is outside
+its group modulo each $p$.
+
+\clearpage
+\paragraph{Counting the cubic contributions.}
+For each quadratic label $r$ we need the ordered triples of
+signed powers summing to $r$ modulo $M$. As before, remove powers
+of two for close shifts. At shifts $14\le i\le614$ the two
+blocks of at most seven bits each in $a+2^i b$ can be treated
+independently, so we need only $i=14$ with multiplicity $601$.
+
+Here are details justifying the truncations. Use cyclic carries
+$2c_{j+1}=c_j+s_j$, with $s_j$ the triple digits less the target
+digits. Their absolute values are bounded by four, and so are
+the carries. In a gap of seven positions free of target digits
+some carry must vanish. Otherwise summing
+$|s_j|\ge 2|c_{j+1}|-|c_j|$ over the gap would cost at least
+$7+1-4=4$ triple terms. Cutting in both gaps separates the
+two ordinary integer sums. Each block needs a term and so uses
+at most two. Two terms giving an odd block can extend at most
+one place below it, and cannot reach beyond its top by more
+than one position. Hence changing the separation has no effect.
+
+All nonzero odd targets now have absolute value below $2^{21}$.
+Cut in the long empty gap to obtain an ordinary sum allowing
+negative exponents. Unless two terms cancel, its least exponent
+is at least $-2$, since repeated lowest powers must combine to
+remove a denominator. At a largest exponent $h$ the absolute sum
+is at least $2^{h-2}$, since two opposite contributions of size
+$2^{h-1}$ would give zero and the next largest subtraction is
+$2^{h-1}+2^{h-2}$. Thus we can count triples summing to $4r$
+with exponents $0$ through $25$. For $r=\pm1$ restore cancelling
+pairs at the other $n-26$ positions. At zero the pattern is two
+equal terms against their double, with $25$ translates in the
+window. Divide by $25$ to use one copy per orbit.
+
+\clearpage
+\paragraph{From triples to the certificate.}
+Counting both signs, the nonzero quadratic labels hit by these
+triples number $46296$, exactly twice the intersection above.
+In the cubic $x^{3-k}v^k$ each ordered triple has coefficient
+$50^{-3}(-i)^k$ times the product of the signs in the $k$
+slots for $v$, with $i$ here the imaginary unit. Pair these
+coefficients with the conjugate quadratic coefficients and take
+real parts. Nonzero orbit sums have squared norm $n$, while
+the constant orbit has squared norm $n^2$. The verifier checks
+agreement with every overlapping fifth moment obtained by the
+earlier carry method.
+
+Apply the same Gram matrix test as in
+Section~\ref{sec:1229-balanced-200} with the same two bases but
+with the enlarged polynomial and the new affine slacks
+\[
+       y-29/30,\qquad 91/15-y,\qquad
+       5681/1200-z,\qquad 5681/1200-w .
+\]
+Indeed $Y_g=n/3-W$ and $Y_h=2(P-T_+)-11n/48$ away from
+zero. Strict positivity at the true coordinates gives exactly
+the three required integer conditions. As before use one cost
+$c$ for both ends of the first interval and $d$ for each other
+coordinate. Exact substitution in the certificate yields
+\[
+             \mathbb E P-0.00414c-0.048576d>0.0022997.
+\]
+This proves the probability bound.
+
+Run \path{scripts/check_1229_asymmetric.py} for the moments and
+the integer certificate in \path{data/degree-1229-asymmetric.json}.
+Add \texttt{--replay} to repeat the 144 modular products in
+\path{data/degree-1229-fifth-products.json}. The two within-list
+checks are those cited above.
