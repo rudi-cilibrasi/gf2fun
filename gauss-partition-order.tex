@@ -1,0 +1,249 @@
+\clearpage
+\section{Signed Gauss fractions and the size of the norm correction}
+\label{sec:gauss-partition-order}
+
+Let $p=2m+1$ be prime with two generating the residue group modulo
+sign, let $z$ be a primitive $p$-th root in characteristic two and
+put $t=z+z^{-1}$. Write
+\[
+ \Delta=\prod_{\ell\ge5}\left(1+\frac1{\ell(\ell-1)}\right),
+\]
+over primes. We give a bound for the Gauss period $t$ and use it
+to strengthen the norm part of Section~\ref{sec:twisted-cyclotomic-order}.
+
+\begin{theorem}
+For $m\ge2^{140}+1$ one has $\log\ord(t)>3.5697\sqrt m$.
+If $-2$ is primitive modulo $p$, then for $n=2m$ and
+a root $x$ of $D_p$ one has
+\[
+ \log\ord(x)>3.463\sqrt n.
+\]
+In the two pentanomial degrees $n=2^k+4$ the coefficient
+can be replaced by $3.504$ at $k=141$ and $3.769$ at $k=191$.
+\end{theorem}
+
+\begin{theorem}
+As $m$ tends to infinity through the respective families,
+\[
+\begin{aligned}
+ \log\ord(t)&\ge \left(\pi\sqrt{7\Delta/6}-o(1)\right)\sqrt m,\\
+ \log\ord(x)&\ge \left(\frac{\pi}{2}\sqrt\Delta
+                       (1+\sqrt{7/3})-o(1)\right)\sqrt n .
+\end{aligned}
+\]
+In particular $\log\ord(x)>4.184\sqrt n$ for sufficiently large
+eligible degrees. This last assertion has no explicit threshold.
+\end{theorem}
+
+Neither result assumes ERH. The asymptotic bound also applies
+whenever the prime hypotheses are obtained conditionally, as in
+Section~\ref{sec:short-interval-large-factor}. It transfers directly
+to powers coprime to the root order and to the reciprocal polynomials.
+These estimates leave open whether the orders are maximal.
+
+\clearpage
+\subsection*{Independent numerator and denominator budgets}
+
+For odd $j>1$ let $U_j(T)$ be the trace polynomial of
+Section~\ref{sec:1229-cyclotomic-trace-orders}. Its degree is
+$\varphi(j)/2$. The roots for different $j$ are disjoint, since
+each trace specifies a pair of inverse roots of unity.
+For $p\nmid j$, $U_j(t)\in\langle t\rangle$ even without assuming
+$m$ prime. Indeed the Dickson identity
+\[
+ z^j+z^{-j}=t\prod_{d\mid j,\ d>1}U_d(t)^2
+\]
+has a conjugate of $t$ on the left. Induct on $j$ and use the
+bijectivity of squaring on the odd-order multiplicative group.
+
+Take signed exponents $v_j$ on these factors, imposing separately
+\[
+ \sum_{j>1\ \mathrm{odd}}\varphi(j)(v_j)_+\le m-1,
+ \qquad
+ \sum_{j>1\ \mathrm{odd}}\varphi(j)(v_j)_-\le m-1 ,
+\]
+where $v_+=\max(v,0)$ and $v_-=\max(-v,0)$.
+Multiples of $p$ are automatically absent.
+Different vectors give distinct rational functions by their divisors.
+Each fraction has numerator and denominator of degree at most
+$(m-1)/2$. Cross multiplication has degree below $m$, the degree
+of $t$, so every fraction counts toward the order.
+
+Set $R=\sqrt{m-1}$. Use the bin argument of
+Section~\ref{sec:twisted-cyclotomic-order} with $j>1$ odd,
+including multiples of three. The new upper bound on $\varphi(j)$
+and density are
+\[
+ w(j)=j\prod_{\substack{3\le\ell\le67\\\ell\mid j}}(1-1/\ell),
+ \qquad D=\frac12\prod_{3\le\ell\le67}
+                   \left(1+\frac1{\ell(\ell-1)}\right).
+\]
+The interval count error is at most $4\cdot3^{18}+1$ by the
+same inclusion-exclusion, with one extra deletion for $j=1$.
+Use $\tau=0.8927$ and the same $8000$ bins, with endpoints
+$t_i=(i/2000)^2$ for $\tau w(j)/R$.
+
+\clearpage
+At an index in bin $i$ write $y=\exp(-t_i)$. Choose $v\in\mathbb Z$
+independently with probability $y^{|v|}/F(y)$,
+$F(y)=(1+y)/(1-y)$. The two costs $t_i v_+$ and $t_i v_-$ have
+the same expectation $E_i$. The entropy is $H_i$, where
+\[
+ E_i=\frac{t_i y}{1-y^2},\qquad H_i=2E_i+\log F(y).
+\]
+The second moment of the sum of the two costs is
+$2t_i^2 y/(1-y)^2\le2$, since $2\sinh(t_i/2)\ge t_i$.
+The individual second moments are therefore at most two.
+Write $W_+,W_-$ for the two total costs. Summing both expectations
+and entropies with the bin counts uses
+\[
+ \frac D\tau\sum_i(t_i-t_{i-1})E_i<0.8926,\qquad
+ \frac D\tau\sum_i(t_i-t_{i-1})H_i>3.5698 .
+\]
+The error in either estimate for the corresponding total divided
+by $R$ is below $10^{-6}$ since $E_i,H_i<18$.
+There are fewer than $13R$ indices. By Chebyshev's inequality,
+both costs lie within $10^{-5}R$ of their expectations with joint
+probability above $1/2$, since $52R/(10^{-5}R)^2<1/2$.
+In particular both are below $\tau R$, giving the two budgets.
+The negative log probability differs from the total entropy by
+$W_++W_--\mathbb E(W_++W_-)$, so
+\[
+ \log\ord(t)>(3.5698-10^{-6}-2\cdot10^{-5})R-\log2
+               >3.5697\sqrt m.
+\]
+
+\subsection*{A uniform correction estimate}
+
+For any positive integer $m$ and $j\ge2$ put
+$D_j=\gcd(2^m-1,2^j-3)$. We claim
+\[
+ \log D_j\le\sqrt{(4/3)\log 2\log 3}\sqrt m,
+ \qquad \sup_{j\ge2}\log D_j=o(\sqrt m).
+\]
+The first bound is effective.
+
+\clearpage
+As in Section~\ref{sec:twisted-correction-lattice}, the lattice
+$\Lambda=\{(a,b):a+jb\equiv0\bmod m\}$ has determinant $m$.
+For a nonzero lattice vector the rational number $u=2^a3^b$
+is different from one and congruent to one modulo $D_j$, which
+is coprime to six. Consequently
+\[
+ \log D_j\le h(u)
+ =\max\{|a|\log2,|b|\log3,|a\log2+b\log3|\}.
+\]
+Here $h$ is the logarithm of the larger of the numerator and
+denominator of the reduced positive fraction.
+The unit ball for this norm on $(a,b)$ is a hexagon of area
+$3/(\log2\log3)$. Minkowski's convex body theorem gives the first
+bound.
+
+For the second, suppose along a sequence $m\to\infty$ that
+$\log D_j\ge c\sqrt m$ for a fixed $c>0$.
+The shortest Euclidean length of $\Lambda$ is then
+$\gg_c\sqrt m$ and also $O(\sqrt m)$ by the area argument.
+A shortest vector extends to a lattice basis since it is primitive
+in the lattice. Reduce the parallel component of the other basis
+vector to at most half the shortest length. Its perpendicular
+component has length $m$ divided by the shortest length.
+Thus both vectors have length $O_c(\sqrt m)$.
+
+The two corresponding rational numbers $u,v$ are multiplicatively
+independent $S$-units for $S=\{2,3,\infty\}$, of heights at most
+$C_c\sqrt m$. Both are one modulo $D_j$. Use
+\href{https://arxiv.org/pdf/math/0311030}{Corvaja and Zannier,
+\emph{A lower bound for the height of a rational function at
+$S$-unit points}, Proposition 4, equation (2.23)}
+with both polynomials equal to $X-1$.
+The sum of negative log absolute values in that inequality,
+using $\log^- x=\min(0,\log x)$, is at most $-\log D_j$
+by the primes dividing $D_j$. Take $0<\epsilon<c/C_c$.
+Apart from finitely many points, the pairs lie on finitely many
+translates $u^A v^B=\gamma$, $(A,B)\ne(0,0)$.
+A translate containing a pair has rational $S$-unit constant
+$\gamma\ne1$ by independence. But then $D_j$ divides the fixed
+nonzero numerator of $\gamma-1$. The finite exceptional points
+also bound $D_j$, a contradiction.
+
+\clearpage
+\subsection*{Transfer to twisted roots}
+
+Choose $j\ge2$ with $2^j\equiv\pm3\pmod p$.
+Since $z^3+z^{-3}=t(t+1)^2$ and $b(z)=1+1/t$, we have
+$b(z)^2=t^{2^j-3}$. Thus
+\[
+ \log\ord(x)\ge\log\ord(u(z))+\log\ord(t)-\log D_j.
+\]
+Here $u(z)=x^{2^m-1}$ is the projection of
+Section~\ref{sec:twisted-cyclotomic-order}.
+Its log order exceeds $1.65149\sqrt{2(m-1)}-\log 2$.
+Together with the effective hexagon estimate this gives the
+coefficient $3.463$ of $\sqrt{2m}$. For the two large pentanomials
+use the actual logarithms of three from
+Section~\ref{sec:twisted-correction-lattice}.
+In the two lattices the following vectors give respective upper
+bounds $0.94945,0.57485$ on $\log D_j/\sqrt m$:
+\[
+\begin{array}{r|r|r}
+ k&a&b\\\hline
+ 141&-784169660537458262876&1020293940097887841477\\
+ 191&-26235478696409301964620497596&-4175296775862029012356001333
+\end{array}
+\]
+This proves the stated special bounds.
+Run \path{scripts/check_gauss_partition_order.py} for the finite
+estimates and an enumeration of $4286$ fractions at the eligible
+conductors through $37$.
+
+\subsection*{Passing to the limiting constants}
+
+For the period use the same count with a fixed prime cutoff $Y$
+instead of $67$. For $u(z)$ use one signed coordinate for each
+odd $i=3^a j$ from Section~\ref{sec:twisted-cyclotomic-order}.
+Its degree cost is $3^a\varphi(j)$, bounded by
+$i\prod_{5\le\ell\le Y,\ \ell\mid i}(1-1/\ell)$.
+Thus each problem uses odd indices and weights with interval
+count $Dy+O_Y(1)$ on intervals of length $y$. As $Y\to\infty$,
+the densities tend to $7\Delta/12$ for the period and
+$\Delta/2$ for $u$. In the latter count we use the single
+budget $m-1$ on the sum of both signs.
+
+\clearpage
+Continue to put $R=\sqrt{m-1}$. For any fixed finite partition
+of $[0,T]$, put the modified weights scaled by $\tau/R$ in the
+corresponding bins and use the signed geometric distribution at
+each right endpoint $s$. For fixed partition, the number of indices
+is $O(R)$ and the variances of the total costs are $O(R)$.
+It follows just as above that both costs differ from their means
+by $o(R)$ with probability tending to one, for example by taking
+tolerance $R^{2/3}$. The same holds for the negative log
+probability.
+
+The integral controlling these right-endpoint sums is
+\[
+ I=\int_0^\infty\log\frac{1+e^{-s}}{1-e^{-s}}\,ds
+   =2\sum_{j\ \mathrm{odd}}j^{-2}=\frac{\pi^2}4 .
+\]
+The integrand is positive decreasing with an integrable logarithmic
+singularity. The total mean integrand $s/\sinh s$ also integrates
+to $I$ by integration by parts. The entropy integrand is their
+sum. Hence by first choosing $T$ large and then refining the
+partition we can make the limiting means divided by $R$
+arbitrarily close to $DI/(2\tau)$ per sign, and the limiting
+entropy divided by $R$ arbitrarily close to $2DI/\tau$.
+Each choice of cutoff and partition is fixed before taking
+$m\to\infty$.
+
+For the period take $\tau>\sqrt{DI/2}$, so each scaled cost
+has mean strictly below $\tau R$ for sufficiently fine partitions.
+For $u$ take $\tau>\sqrt{DI}$ so their sum has mean strictly
+below $\tau R$. The positive margins guarantee the required
+budgets with probability tending to one, and counting by maximum
+probability on this event with the entropy tolerance gives the
+claimed log counts. Letting $\tau$ decrease to the corresponding
+thresholds and $Y$ increase gives coefficients of $\sqrt m$
+equal to $\pi\sqrt{7\Delta/6}$ and $\pi\sqrt{\Delta/2}$,
+respectively. Adding and using $\log D_j=o(\sqrt m)$ proves
+the second theorem. The partial product through $5000$ already
+gives a coefficient above $4.184$ of $\sqrt n$.
