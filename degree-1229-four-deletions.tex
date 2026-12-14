@@ -1,0 +1,146 @@
+\clearpage
+\section{Four deletions and a shorter translate test in degree 1229}
+\label{sec:1229-four-deletions}
+
+Let $r$ be any binary element of degree $n=1229$. Index its
+conjugates by $\mathbb Z/n\mathbb Z$ with $i$ representing
+$r^{2^i}$. There are three patterns
+\[
+      \{0,1,2,4\},\qquad\{0,1,2,5\},\qquad\{0,1,5,7\}.
+\]
+Delete the indices in any one pattern after any affine change
+$i\mapsto u+vi$ with $v\ne0$ modulo $n$.
+
+\begin{theorem}
+The element $r$ is primitive if and only if all products of
+exactly 200 of the remaining conjugates are distinct. One can
+instead take any single size from 200 through 1025.
+At size 200 a nonprimitive root passing the four known prime tests
+gives more than $1.46\cdot10^{16}$ unordered disjoint collisions
+after the deletions.
+\end{theorem}
+
+\begin{proof}
+Take the disjoint equal-product pairs of size 200 from
+Section~\ref{sec:1229-balanced-200}. For each pair the union $S$
+has size 400. At least 15 rotations of $S$ avoid the deleted
+indices, as proved below. The same rotations of the pair preserve
+the equality by squaring. For the count, average over all rotations
+of the family of all disjoint collisions. This gives more than
+$1.2\cdot10^{18}\cdot15/1229$ pairs. For larger sizes append a
+common set of at most $1229-4-400=825$ unused indices.
+For primitive $r$, distinct subsets of a fixed size strictly
+between zero and $n$ have distinct binary exponents modulo $2^n-1$.
+\end{proof}
+
+The affine change here acts on the forbidden positions. Only
+translations of a collision are needed.
+
+\clearpage
+\paragraph{Sharp rotation counts.}
+For a cyclic binary word $b$ of length $n$ write $w=\sum_i b_i$.
+For one of the displayed patterns $P$ let $z$ count positions $i$
+with $b_{i-j}=0$ for every $j\in P$. We claim
+\[
+                             3w+2z\ge n.
+\]
+For $w=400$ this gives $z\ge15$. Taking the support of $b$ to be
+$-v^{-1}S$ counts precisely the rotations avoiding $u+vP$ as $i$
+varies.
+
+Here is a finite proof for words of any length. Put $d=\max P$.
+A state $x$ stores the previous $d$ bits with the newest in
+the low bit. Appending $b_i$ gives $y=(2x+b_i)\bmod 2^d$.
+Give the edge cost $3b_i-1$ plus two if $i$ is counted by $z$.
+Start every state potential at zero and for $2^d$ sweeps
+replace the potential at each edge destination by the smaller
+of its current value and the source potential plus the cost.
+The checker then verifies on every edge that the increase
+in potential is at most the cost. Summing around a cyclic word
+proves the inequality. The largest graph has 128 states.
+
+The bound 15 is attained for each pattern. The checker gives
+a binary prefix of length 71, 110 or 107 respectively, followed
+by repetitions of $100$ to length 1229. It checks all rotations
+directly. The three patterns also give a classification within
+span ten. Normalize a four-point set to $(0,a,b,d)$ by subtracting
+its least entry, dividing by the gcd and reflecting if necessary
+so $a+b\le d$. For $d\le10$ there are 62 such lists. For each of
+the other 59 lists the checker constructs a word of weight at most
+400 with $z=0$. One can add ones to reach 400. Thus the size of
+the union alone cannot guarantee even one avoiding rotation in
+those cases. These covering examples make no assertion about
+which supports actually occur as product collisions.
+
+\clearpage
+\paragraph{Short translates.}
+Write $q=2^n$, $G=q-1$, $H=\langle r\rangle$ and $T=|H|$.
+For every degree-$1229$ element, primitivity is equivalent to
+\[
+  1+r^i\in H\cup\{0\}\qquad
+  \text{for all odd }1\le i\le 2^{200}-3 .
+\]
+This uses $2^{199}-1$ indices, improving the $2^{202}$ tests for
+four-prime survivors in Section~\ref{sec:balanced-closure-203}.
+The representing powers in $H$ are unrestricted. Finding them
+may itself require significant computation.
+
+More generally, suppose $r$ misses the prime $p\mid G$ and put
+$J=\mu_{G/p}$. Take any $c,z\in\mathbb F_q^\times$ and any step
+$d$ with $\ord(r^d)>\sqrt q$. Every interval of $2^{201}-2$
+successive integers $i$ has an index with
+\[
+                       1+c r^{di}\notin zJ\cup\{0\}.
+\]
+For $c,z\in J$ the length reduces to $2^{201}-4$.
+
+\begin{proof}
+Let $L=\langle r^d\rangle$ and $l=|L|$. Choose a character $\chi$
+of order $p$ with kernel $J$, extended by zero. If all of $1+cL$
+lay in $zJ\cup\{0\}$, then
+\[
+ \left|\sum_{x,y\in L}\chi(x+cy)\right|\ge l(l-1)
+\]
+since $L\subseteq J$. The additive Fourier transform of $\chi$
+is zero at zero and has magnitude $\sqrt q$ elsewhere. By
+Cauchy--Schwarz and Parseval on the two translated-sum factors
+the upper bound is $(ql-l^2)/\sqrt q$, strictly smaller for
+$l>\sqrt q$. This is the same Gauss sum estimate as in
+Section~\ref{sec:short-additive-closure-criterion}.
+
+\clearpage
+Choose disjoint nonempty masks $A,B$ of weight 200 each with
+$\gcd(A-B,G)=G/p$, regarding masks as binary integers.
+These exist by the construction in Section~\ref{sec:1229-balanced-200}
+applied to $p$. The signed value is a nonzero multiple of $G/p$
+modulo $G$, and padding the two sides to size 200 preserves it.
+For known primes the same construction starts from $G/p$.
+Consequently $t\in zJ\cup\{0\}$ is equivalent to
+$t^A=z^{A-B}t^B$.
+
+For $t=1+c r^{di}$ the difference of the two sides is an
+exponential sum in $i$, with bases powers of $r^d$.
+The two binary expansions each contribute $2^{200}$ terms.
+The two constant terms have the same base, and the two leading
+terms have the same base since $r^{A-B}=1$.
+There are thus at most $2^{201}-2$ distinct bases.
+For $z\in J$ both constant terms cancel. For $c\in J$ the leading
+terms then cancel too. For general $c$ and $z\in J$ the leading
+terms need not cancel.
+
+By the preceding paragraph at least one coefficient survives
+after collecting equal bases. Vandermonde invertibility precludes
+a zero run as long as the number of remaining bases.
+
+Finally if $T>\sqrt q$ and $r$ is nonprimitive, take a missed
+prime and set $c=z=1$, $d=1$. Success on the stated odd indices
+implies success through $2^{200}-2$ by squaring. Negative
+indices follow by dividing by $r^i$, and zero passes. This gives
+$2^{201}-3$ consecutive successes, a contradiction.
+If $T\le\sqrt q$ the fourth-root test of
+Section~\ref{sec:short-additive-closure-criterion} suffices since
+$\lfloor\log_2 T\rfloor+1\le615$. The converse is immediate.
+\end{proof}
+
+The rotation checks and length comparisons are in
+\path{scripts/check_1229_four_deletions.py}.
