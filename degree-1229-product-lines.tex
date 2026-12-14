@@ -1,0 +1,151 @@
+\clearpage
+\section{The entire Product root in relative degree seven}
+\label{sec:1229-product-lines}
+
+Take the Product root $r$ of $X^{1229}+X^{77}+X^{50}+X^{27}+1$
+and the single degree-$56$ norm $P$ of
+Section~\ref{sec:1229-degree56}. Put $G=2^{1229}-1$,
+$q=1024$, $H_1=T(T+1)^2$, $H_0=T^5+T^2+1$ and
+$h=\log_g H_1(g)$. Write $e$ for the known exponent there, so that
+$r^{2^{489}}=g^e P(g)$.
+
+\begin{theorem}
+Every one of the $1058841$ relative degree-$14$ occurrences
+in that reduction admits a line on which all $1025$ source roots
+and all four compact cofactor roots have binary degree exactly $140$.
+There is a signed equation
+\[
+ r^{2^{519}}=g^z \prod_{j=0}^3\prod_{F\in\mathcal S_j}F(g)^{(-q)^j},
+ \qquad z=q^3e+1051679928320 h,\quad \gcd(z,G)=1 ,
+\]
+where the multisets consist entirely of binary irreducibles
+of relative degree seven over $\mathbb F_{2^{20}}$. Their sizes are
+\[
+ \begin{array}{c|rrrr}
+ j&0&1&2&3\\\hline
+ |\mathcal S_j|&1076890625&12607500&49200&64
+ \end{array}
+\]
+These are $1089547389$ occurrences before collecting repetitions.
+\end{theorem}
+
+\begin{proof}
+We give the degree test first. Let $D$ be any third-round input,
+a binary irreducible of degree $280$, and put $K=\mathbb F_{2^{140}}$.
+Use the recorded line index to construct the nonsingular matrix
+$\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)$
+over $K$ as in Section~\ref{sec:dyadic-1229}. Put
+$A=aT+b$, $B=cT+d$. Its source is
+\[
+ A^q B+B^q A=u(T)T^q+v(T),\qquad
+ u=a^q B+c^q A,\quad v=b^q B+d^q A.
+\]
+The checker finds $\deg u=1$, so the inverse images under $A/B$
+of the $1025$ points of $\mathbb P^1(\mathbb F_q)$ are finite.
+They are distinct and belong to $K$. To detect any point in a
+proper subfield it suffices to test the three maximal ones.
+
+\clearpage
+For $k=20,28,70$, use $[k]$ for coefficientwise $2^k$-th
+power. A source root $x\in\mathbb F_{2^k}$ would satisfy
+both the source equation and its coefficient conjugate.
+Eliminating $x^q$ gives
+\[
+                 (u v^{[k]}+v u^{[k]})(x)=0 .
+\]
+In every instance this eliminant is nonzero and has gcd one
+with the source. The check uses just ten squarings of $T$ modulo
+a polynomial of degree at most two in the nonconstant case.
+
+The compact polynomial is
+\[
+ (aH_0+bH_1)(c^q T+d^q)+(cH_0+dH_1)(a^q T+b^q).
+\]
+Dividing by the relative quadratic of a root of $D$ leaves a
+quartic $E$. The checker verifies that the division is exact,
+$E\mid T^{2^{140}}+T$ and
+$\gcd(E,T^{2^k}+T)=1$ for the same three $k$.
+Hence all four roots have degree $140$ as well.
+Each source and residual root therefore contributes one copy
+of its minimal polynomial under the coefficient norm to
+$\mathbb F_2$. This argument needs no enumeration of the final
+billion occurrences.
+
+For a parent of degree $2m$ the signed equation for its $q$-th
+power contributes $H_1(g)^{mq}$ and weights $1,-q$ for the two
+sides. Let $w=1025-4q$. The first and second lines have the
+same multiplicity pattern by direct expansion. Substitution
+three times gives the exponent of $H_1(g)$
+\[
+       560q^3+280q^2w+140qw^2=1051679928320 .
+\]
+The number of paths using $j$ residual edges is
+$\binom3j1025^{3-j}4^j$, proving the table.
+The complete linear logarithms give $h$, and Euclid's algorithm
+verifies the gcd for $z$.
+\end{proof}
+
+Let $L(F)=\log_g F(g)$. In particular, since $r$ passes the
+four known prime tests, the remaining condition for primitivity is
+\[
+ \gcd\left(C,z+\sum_{j=0}^3(-q)^j\sum_{F\in\mathcal S_j}L(F)\right)=1.
+\]
+These septic logarithms modulo $C$ are still unknown.
+
+\clearpage
+\subsection*{Products formed by stopping early}
+
+Strip the displayed scalar $g^z$ from the full reduction.
+One can also leave some degree-$14$ occurrences unchanged,
+carrying them to the same overall power of the root.
+The incoming weights of the third round have counts
+\[
+\begin{array}{c|rrr}
+\text{weight}&1&-q&q^2\\\hline
+\text{count}&1025^2&8200&16 .
+\end{array}
+\]
+If $t$ is the sum of the weights left unchanged, the resulting
+product is
+\[
+            Y_t=r^{2^{519}}g^{-z+140qht}.
+\]
+Indeed each omitted halving removes $140q$ times the incoming
+weight from the exponent of $H_1(g)$ in the scalar.
+
+\begin{corollary}
+At least $26223353$ distinct $Y_t$ are primitive. At least seven
+are primitive among the twenty choices of counts leaving at most
+three occurrences unchanged.
+\end{corollary}
+\begin{proof}
+All integers in $[-8200q,1025^2+16q^2]$ occur by overlapping
+intervals, and the checker gives $\gcd(140qh,G)=1$.
+Thus these $N=26224642$ products are distinct.
+Each unknown prime dividing $C$ exceeds $2^{71}>N$ and excludes
+at most one $t$. There are at most thirteen such primes.
+Each known prime $p$ excludes at most $\lceil N/p\rceil$ choices.
+Subtracting these bounds proves the first count.
+
+For $t=i-qj+q^2k$ with $i,j,k\ge0$ and $i+j+k\le3$,
+test the twenty shifts $z-140qht$ along with
+\[
+             0,\qquad q^3e,\qquad q^3(e+560h),\qquad z-140qhw^2.
+\]
+The four extra shifts correspond to the original root and
+the products after zero, one and two rounds, all at the common
+Frobenius power. Every difference of two of the $24$ shifts
+is a unit modulo $G$. For each shift $s$ and each known prime $p$
+the checker verifies
+$(r^{2^{519}})^{G/p}\ne(g^{G/p})^s$.
+Only the thirteen possible unknown primes remain, each excluding
+at most one of the $24$. This proves the second count.
+\end{proof}
+
+Run \path{scripts/check_1229_product_lines.py} with
+\texttt{--dyadic} and \texttt{--lines} pointing to builds of
+\path{scripts/degree_1229_dyadic.cpp} and
+\path{scripts/check_1229_product_lines.cpp}. Set \texttt{--jobs}
+for parallelism. The archive stores unsigned little-endian
+16-bit indices in increasing child mask order within each of the
+first two levels.
