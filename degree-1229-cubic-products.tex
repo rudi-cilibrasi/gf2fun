@@ -1,0 +1,143 @@
+\clearpage
+\section{One fraction fails, three suffice in degree 1229}
+\label{sec:1229-cubic-products}
+
+Use $g$ from Section~\ref{sec:1229-fraction-density} and put
+$k=\mathbb F_{2^{20}}$. Measure height by the larger of the
+numerator and denominator degrees.
+
+\begin{theorem}
+No root of any irreducible binary pentanomial of degree 1229 is
+$A(g)/B(g)$ with $A,B\in k[T]$ of height at most 614 and all
+irreducible factors of degree at most three over $k$.
+
+Every nonzero $x\in\mathbb F_{2^{1229}}$ is a product of three
+primitive fractions evaluated at $g$, in more than $2^{1414}$
+ordered ways. Each of the six polynomials is a product of eight
+binary irreducibles of degree 60 and one of degree 30, hence has
+degree 510 and splits into cubics over $k$. All 54 irreducibles
+are distinct. Every nonconstant binary divisor of each of the six
+polynomials evaluates to a primitive element.
+\end{theorem}
+
+\paragraph{Excluding one fraction.}
+Section~\ref{sec:1229-fraction-height} supplies a reduced binary
+fraction of height at most 614 for each root. It remains reduced
+over $k$ by B\'ezout's identity. Since $\gcd(1229,20)=1$, the degree
+of $g$ over $k$ is still 1229. Cross multiplication has degree
+at most 1228, so every proposed fraction reduces to the same one
+up to a scalar. A binary irreducible of degree $d$ splits into
+factors of degree $d/\gcd(d,20)$ over $k$. This is at most three
+exactly when $d\mid40$ or $d\mid60$. Thus the numerator $A$ must divide
+\[
+       \big((T^{2^{40}}+T)(T^{2^{60}}+T)\big)^{1024}.
+\]
+The exponent allows every possible multiplicity. We tested this
+by modular squaring for all $319583\cdot1229=392767507$ numerators
+in the orientation of the height scan. None passed. In the reciprocal
+orientation the same obstruction occurs in the denominator.
+The height array agreed byte for byte with the previous scan.
+
+This exclusion survives replacing $g$ by any fractional linear
+transformation over $k$ with nonzero determinant. Homogenize both
+polynomials to the same height and substitute the linear forms.
+A factor of degree at most three stays of degree at most three
+after dehomogenization, including any factors from clearing denominators.
+
+\clearpage
+\paragraph{Drawing the six polynomials.}
+Use $G,S,b,\tau,\rho_d,n_d$ of Section~\ref{sec:1229-quadratic-products}.
+Its norm estimate applies also to $d=30$, since $30$ is coprime to
+1229. Among $n_{30}=35790267$ binary irreducibles at least
+\[
+ m=n_{30}(1-S-17\rho_{30})>12967209
+\]
+have primitive value. Indeed there are at most 17 distinct primes
+dividing $G$, with reciprocal sum bounded by $S$. For each prime
+$p\mid G$, averaging the characters of order dividing $p$ tests
+membership in the subgroup of index $p$.
+
+Draw the six blocks of nine factors independently with replacement,
+uniformly among all $b$ choices at degree 60 and among the primitive
+choices at degree 30. Give the blocks alternating signs, starting
+positive. Write $Y$ for the signed product of their values and define
+the mass of an event $E$ as $G\Pr(E,\ Y=x)$.
+
+\paragraph{A moment just beyond the field degree.}
+On each side take 19 degree-60 draws and all three degree-30 draws.
+Their unsigned product is monic of degree 1230. At most two such
+polynomials give any fixed value, since their difference has degree
+at most 1229 and is divisible by the minimal polynomial of $g$.
+There are at most $19!\,3!$ orderings per polynomial. Thus for the
+product value $Z$ on one side the largest atom is bounded by
+\[
+ H=\frac{2\cdot19!\,3!}{b^{19}m^3}.
+\]
+For a complex weight $w$ on those draws, bounded in modulus by
+one and supported on an event of probability at most $u$, we get
+\[
+ \sum_\chi|\mathbb E[w\chi(Z)]|^2
+ =G\sum_z|\mathbb E[w\,{\bf1}_{Z=z}]|^2\le GHu .
+\]
+Indeed each absolute term before squaring is at most $H$ and their
+sum is at most $u$. Inverting $Z$ gives the same bound.
+
+Expand the indicator of $Y=x$ by character orthogonality. Each of
+the ten unused degree-60 draws contributes at most $\tau$ in modulus
+for $\chi\ne1$. By Cauchy--Schwarz on the two sides, the total mass is
+at least $1-D$, where
+\[
+                 D=GH\tau^{10}<0.00975 .
+\]
+If $E$ concerns just one block and $\Pr(E)\le u$, include that block
+in the corresponding side and use its indicator as $w$ there. The
+principal term is at most $u$, so its mass is at most $u+D\sqrt u$.
+
+\clearpage
+\paragraph{Removing bad tuples.}
+For a divisor specified by a subset containing $j\ge1$ degree-60
+draws, the probability of a nonprimitive value is at most
+$u_j=S+17\tau^j$ by the subgroup test and independence. The degree-30
+draw alone is already primitive. There are 16 subsets per block
+with $j=1$ and 494 with $j\ge2$. Writing $L(u)=u+D\sqrt u$, the
+total loss is at most
+\[
+               6(16L(u_1)+494L(u_2))<0.360 .
+\]
+
+For a fraction $V$ formed from two adjacent blocks of opposite sign,
+insert $p^{-1}\sum_{\psi^p=1}\psi(V)$ into the mass expansion for
+each prime $p\mid G$. The principal $\chi$ term is at most
+$1/p+\tau^{16}$. Include the two blocks in their respective sides,
+so none of the ten unused draws enters $V$. For fixed $\psi$, the
+extra weights on the two sides have modulus one, hence the same
+moment bound with $u=1$ applies. Averaging costs at most $D$ for
+the nonprincipal $\chi$ terms. The three designated fractions together
+therefore lose at most
+\[
+                     3(S+17(\tau^{16}+D))<0.498 .
+\]
+
+Finally fix a pair of equal draws and condition on their common
+value. The remaining draws are independent and the target changes
+by a fixed multiplier. In bounding absolute character expectations
+their signs are immaterial, so we can regroup them freely.
+For a degree-60 repetition there are eight unused draws in place
+of ten. For a degree-30 repetition take just two degree-30 draws
+per side. The degree is now 1200, giving at most one polynomial
+per value, and the atom bound becomes $Hm/6$. The loss is at most
+\[
+ \binom{48}{2}\frac{1+D/\tau^2}{b}
+ +\binom{6}{2}\frac{1+Dm/6}{m}<0.025 .
+\]
+Together the exact bounds leave mass above $0.108$. The fractions
+are reduced and determined by their values since $1020<1229$.
+Removing internal permutations leaves more than
+$0.108\,b^{48}m^6/(G(8!)^6)>2^{1414}$ ordered triples.
+
+\paragraph{Reproduction.}
+Run \path{scripts/check_1229_fraction_height.py} with its compiled
+backend, coordinate archive and \verb|--smooth|, then
+\path{scripts/check_1229_cubic_products.py} for the inequalities.
+The count leaves the two-fraction question open and gives no order
+certificate for the product $x$.

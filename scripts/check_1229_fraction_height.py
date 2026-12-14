@@ -3,6 +3,8 @@
 By default inspect the recorded short fractions. Supply --backend and
 --coordinates to repeat all 392767507 height calculations. Generate the
 coordinate file with check_1229_common_roots.py --write-coordinates.
+Add --smooth to test each numerator for relative factor degrees at most
+three over the constant field of degree 20.
 Compile check_1229_fraction_height.cpp with C++17, -O3 -march=native,
 -fopenmp, NTL and GMP. Use NumPy and python-flint for this driver.
 """
@@ -20,7 +22,7 @@ import numpy as np
 
 from check_1229_projection_classes import support_table
 from check_degree_1229 import N
-from check_factor_base import DATA, polynomial
+from check_factor_base import DATA, irreducible, polynomial
 from period_coordinate import mask_of
 
 FILE = DATA/'degree-1229-fraction-height.json'
@@ -190,16 +192,52 @@ def summarize(path, coords, count):
                 short=short)
 
 
+def test_factors(backend):
+    x = polynomial(2)
+    examples = [polynomial(1), x**614, (x+1)**614, (x**2+x+1)**307]
+    for d in range(2, 66):
+        y = next(f for a in range(1, 1<<d, 2) if irreducible(f := polynomial((1<<d)+a)))
+        examples.extend([y, y**(614//d), y*(x+1)**(614-d)])
+    source = ''.join(f'{mask_of(y)}\n' for y in examples)
+    out = subprocess.run([backend, '--test-factors'], input=source, check=True,
+                         stdout=subprocess.PIPE, text=True)
+    expected = [int(all(p.degree()//gcd(20, p.degree()) <= 3 for p, e in y.factor()[1]))
+                for y in examples]
+    require(list(map(int, out.stdout.split())) == expected, 'factor predicate')
+    print(f'Checked {len(examples)} test polynomials with {sum(expected)} positive cases.')
+
+
+def scan(backend, coords, count, dest, m, period, smooth):
+    command = [backend, coords, str(count), dest]
+    if smooth:
+        command.append('--smooth')
+    run = subprocess.run(command, input=f'{m} {period}\n', text=True, check=True,
+                         stdout=subprocess.PIPE)
+    return run.stdout.splitlines()
+
+
+def test_scan(backend, m, period, tmp):
+    # The sum of the normal-basis vectors is 1. Every shift must report
+    # numerator 1, with reconstructed degree bound zero.
+    coords = tmp/'one.bin'
+    coords.write_bytes(((1 << N)-1).to_bytes(320, 'little'))
+    dest = tmp/'one-heights.bin'
+    lines = scan(backend, coords, 1, dest, m, period, True)
+    require(lines == [f'0 {j} 0' for j in range(N)] + [f'tested {N}'] and
+            dest.read_bytes() == bytes(2*N), 'positive control')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--backend', type=Path)
     parser.add_argument('--coordinates', type=Path)
+    parser.add_argument('--smooth', action='store_true')
     parser.add_argument('--jobs', type=int, default=4)
     args = parser.parse_args()
     data = json.loads(FILE.read_text())
     taps = support_table()
     m, period = field()
-    if args.backend or args.coordinates:
+    if args.backend or args.coordinates or args.smooth:
         if not (args.backend and args.coordinates):
             parser.error('specify both --backend and --coordinates')
         old = json.loads((DATA/'degree-1229-common-root-coordinates.json').read_text())
@@ -207,8 +245,13 @@ def main():
                 'wrong coordinate archive')
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)/'results'
-            subprocess.run([args.backend.resolve(), args.coordinates, str(len(taps)), dest],
-                           input=f'{m} {period}\n', text=True, check=True)
+            backend = args.backend.resolve()
+            if args.smooth:
+                test_factors(backend)
+                test_scan(backend, m, period, Path(tmp))
+            lines = scan(backend, args.coordinates, len(taps), dest, m, period, args.smooth)
+            if args.smooth:
+                require(lines == [f'tested {len(taps)*N}'], f'unexpected scan output {lines[:4]}')
             require(summarize(dest, args.coordinates, len(taps)) == data, 'scan mismatch')
     hist = {int(k): v for k, v in data['histogram'].items()}
     require(sum(hist.values()) == N*len(taps) and all(0 < h <= 614 for h in hist),
