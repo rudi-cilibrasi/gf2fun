@@ -1,0 +1,181 @@
+\clearpage
+\section{Sharp primitive runs with a sparse root as ratio}
+\label{sec:1229-primitive-runs}
+
+Let $r$ be a root of any of the $639\,166$ irreducible binary
+pentanomials of degree $1229$. Put $q=2^{1229}$, $G=q-1$,
+$H=\langle r\rangle$, and write $kH$ for the set of sums of
+$k$ powers of $r$, allowing repetitions.
+
+\begin{theorem}
+The maximum length of a sequence
+$z,zr,zr^2,\ldots$ of consecutive primitive elements is $36\,870$,
+except for the ten pentanomials missing the order prime $36\,871$,
+where it is $46\,702$. The maximum is attained with every term in
+$7H$. For the $639\,144$ pentanomials passing all four known tests,
+it is attained with every term in $6H$.
+\end{theorem}
+
+\begin{proof}
+Fix a generator and let $e$ be the discrete log of $r$. Call a prime
+$u\mid G$ active if $u\nmid e$. The smallest active prime $p$ is
+either $36871$ or $46703$ as claimed, since both occur to exponent
+one in $G$ and the other primes are larger. Every $p$ consecutive
+terms have one log divisible by $p$. Conversely, in any coset $zH$
+containing a primitive element, all inactive primes are automatically
+avoided. For an active $u$, the starting position $j$ of a run of
+$p-1$ terms in $zr^j,zr^{j+1},\ldots$ must avoid exactly $p-1$
+distinct classes modulo $u$. Each active prime divides $|H|$.
+The Chinese remainder theorem gives the exact fraction of good
+starts in such a coset:
+\[
+ \prod_{u\ \mathrm{active}}\left(1-\frac{p-1}{u}\right)
+ \ \ge\ \frac1p\left(1-\frac{13(p-1)}{B}\right)
+ \prod_{\substack{u\mid K\ \mathrm{prime}\\u>p}}
+                \left(1-\frac{p-1}{u}\right)=:\rho_p,
+\]
+where $B=675272797510261798345$ is the prime floor of
+Section~\ref{sec:1229-floor-69} and $K$ is the four-prime product.
+
+Use the following lower bounds $m$ for $|H|$ from
+Sections~\ref{sec:1229-uniform-order} and~\ref{sec:1229-floor-69}:
+\[
+ m_0=\frac K{46703}(1+2458\cdot3990575232791347200)
+ \quad\text{for all roots},\quad
+ m_1=KB\quad\text{for four-test survivors}.
+\]
+By Section~\ref{sec:1229-primitive-additive-translates}, lower bounds
+for $|6H|,|5H|$ respectively are
+\[
+ V_6=\left\lfloor\frac{m^2G}{G+(m-1)^2}\right\rfloor,
+ \qquad V_5=\lfloor(mV_6^4)^{1/5}\rfloor .
+\]
+For $A=kH$ put $V=V_k$. Define
+\[
+ D_V(t)=\frac tV+\sum_{u\mid K\ \mathrm{prime}}\frac1u+
+ \frac{13}B+17\left(\frac{2q/m^2+(4t-1)\sqrt q}{V}\right)^{1/4}.
+\]
+At least $(1-D_V(1))V$ distinct elements of $r+A$ are primitive by
+the same section. They belong to $(k+1)H$, which is invariant under
+multiplication by $H$. Thus at least $\rho_p(1-D_V(1))V$ starts in
+$(k+1)H$ attain the maximum. For $k=6$ this exceeds $2^{670}$ at
+$m_0,p=36871$ and $2^{672}$ at $m_0,p=46703$.
+At $m_1,p=36871$ it exceeds $2^{693}$ for $k=6$ and $2^{622}$ for
+$k=5$. All terms stay in the same coset.
+\end{proof}
+
+\clearpage
+\subsection*{Primitive rational functions and conjugate sums at the same input}
+
+For $z\in\mathbb F_q$ let $U_j(z)$ denote the span of the first $j$
+binary conjugates starting with $z$. Height means the larger of the
+reduced numerator and denominator degrees.
+
+\begin{theorem}
+Among elements $z=r+a$ with $a\in6H$, more than $2^{684}$ have
+both of the following properties.
+\begin{enumerate}
+\item Every nonconstant binary rational function of height at most
+six takes a primitive value at $z$.
+\item The space $U_{10}(z)$ has dimension ten and all its nonzero
+elements are primitive.
+\end{enumerate}
+For four-test survivors, more than $2^{707}$ inputs work with
+height seven and dimension twelve simultaneously. If only the space
+condition is required, more than $2^{684}$ inputs work in dimension
+twelve for all roots and more than $2^{704}$ in dimension fifteen for
+survivors.
+\end{theorem}
+
+In particular, for a survivor one can take an input which is a sum
+of seven powers of $r$ and for which every quotient of distinct
+nonzero members of $\langle 1,z,\ldots,z^7\rangle_{\mathbb F_2}$
+is primitive. The assertions leave primitivity of $r$ itself open.
+
+\begin{proof}
+Let $R$ be a nonconstant binary rational function whose finite zeros
+and poles number at most $t$, with all multiplicities below $36871$.
+Suppose their splitting field $E$ has degree prime to $1229$ over
+$\mathbb F_2$. A finite zero or pole $u$ gives the point $h(r+u)$
+in the divisor of $R(r+X/h)$. An overlap $h(r+u)=h'(r+v)$ with
+$h,h'\in H$ distinct requires $u,v\in\mathbb F_2$. Indeed,
+write $b=h/h'$. Applying $q$-Frobenius and subtracting gives
+$b(u^q+u)=v^q+v$. Since $E\cap\mathbb F_q=\mathbb F_2$ and
+$b\notin\mathbb F_2$, both differences vanish, proving the claim.
+
+Fix a prime $p\mid G$. For any four labels $h_1,\ldots,h_4\in H$,
+the quotient of the first two scaled functions by the last two
+cannot be a $p$th power unless the two label multisets agree.
+Cancel shared labels. Each remaining label has signed count $\pm1$
+or $\pm2$, nonzero modulo $p$. A nonbinary finite zero or pole thus
+settles the claim immediately, as does a single binary support point.
+If the finite support consists of both zero and one, the remaining
+labels give distinct edges from $hr$ to $h(r+1)$ on cycles of the
+permutation $x\mapsto x(r+1)/r$ of $\mathbb F_q^\times$. Each cycle
+has length greater than four since $(r+1)/r$ has degree $1229$.
+At most four edges give a forest with a leaf. Its valuation in the
+quotient is nonzero modulo $p$.
+
+For a multiplicative character $\chi$ of order $p$ put
+$W(x)=\sum_{h\in H}\chi(R(r+x/h))$, with zero assigned at zeros
+and poles. At most $2|H|^2$ diagonal tuples in the fourth moment
+cost $q$ each. For all others the multiplicative Weil bound costs
+at most $(4t-1)\sqrt q$ per tuple. Indeed reduce exponents modulo
+$p$ at each finite point, assigning exponent $p$ at removed support
+points of residue zero to retain the vanishing convention. This gives
+a polynomial over $\mathbb F_q$ with at most $4t$ distinct roots
+and at least one multiplicity prime to $p$.
+Invariance of $A=6H$ and H\"older's inequality now bound the mean
+of $\chi(R(r+a))$ over $A$ in absolute value by
+\[
+ \left(\frac{\sum_{x\in\mathbb F_q}|W(x)|^4}{|A|\,|H|^4}\right)^{1/4}
+ \le\left(\frac{2q/m^2+(4t-1)\sqrt q}{V_6}\right)^{1/4}.
+\]
+Averaging characters at each prime as for the linear translates
+and charging at most $t$ undefined or zero values bounds the total
+failure fraction by $D_{V_6}(t)$.
+
+\paragraph{The two test lists.}
+For height $d\le7$ the splitting degrees divide the least common
+multiple of $1,\ldots,d$. There are $4^d-1$ reciprocal pairs of
+nonconstant functions. Indeed the number of ordered coprime nonzero
+polynomial pairs is
+$(2^{d+1}-1)^2-2(2^d-1)^2$, by grouping by their monic gcd.
+Remove the constant ratio and divide by two. Squares of functions
+of height at most $\lfloor d/2\rfloor$ are redundant.
+The remaining $4^d-4^{\lfloor d/2\rfloor}$ tests each use $t=2d$.
+
+For the space of dimension $j$ use just the linearized polynomials
+$X+\sum_{i=1}^{j-1}c_i X^{2^i}$ as in
+Section~\ref{sec:1229-seven-conjugates}. At degree $2^i$ there are
+$\max(1,2^{i-1})$ tests. Their roots are simple and form a binary
+space of dimension $i$. Frobenius acts invertibly, so the splitting
+degree divides $|\mathrm{GL}_i(2)|$, prime to $1229$ through $i=14$
+by the order of two modulo $1229$. Use $t=2^i$. Primitivity of all
+tested combinations excludes any dependence.
+
+Subtract the sum of the indicated $D_{V_6}$ bounds from one and
+multiply by $V_6$. The resulting fractions and counts, including
+the progression bounds above, are checked with outward rounding by
+\path{scripts/check_1229_primitive_runs.py}.
+\end{proof}
+
+\paragraph{A much longer run for the projected ratio.}
+Take the step $r^K$, where $K$ is again the known part of $G$.
+Every root above has $\ord(r^K)>B$ since this order is a nontrivial
+divisor of $C=G/K$. In each coset $zH$ containing a primitive element,
+at the known primes the step now leaves the logs unchanged.
+More precisely, start with the primitive elements of the coset.
+Conditional on primitivity, the log residues at active primes are
+independent and uniform on the nonzero classes by the same Chinese
+remainder calculation. For an active prime $u\mid C$ we must now
+exclude $L-1$ further classes among $u-1$ to keep
+\[
+                    z,\ zr^K,\ \ldots,\ zr^{K(L-1)}
+\]
+primitive, where $L=2^{69}<B$. Inactive primes require no exclusions.
+Thus at least $(1-L/B)^{13}$ of the primitive starts suffice.
+Multiplying by $(1-D_V(1))V$ proves more than $2^{649}$ such starts
+in $7H$ for every sparse root. For four-test survivors the counts
+exceed $2^{672}$ in $7H$ and $2^{600}$ in $6H$.
+The $L$ terms are distinct and stay in the indicated sumset.
