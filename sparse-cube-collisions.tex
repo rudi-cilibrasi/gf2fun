@@ -1,0 +1,207 @@
+\clearpage
+\section{Root orders from collisions in the cube of a pentanomial}
+\label{sec:sparse-cube-collisions}
+
+Write $E=\{e_0,\ldots,e_4\}$ for the support, with
+$0=e_0<\cdots<e_4=n$. The 25 terms before cancellation in
+$f^3=f(X)f(X^2)$ have exponents $e_i+2e_j$. Each equality
+between two of these sums gives a linear relation on the five
+exponents. Let $r$ be the rank over $\mathbb Q$ of these relations.
+
+\begin{theorem}
+Let $f$ be irreducible with exponent gcd one. Set
+$S(t)=\log(t)/\log(t/2)$. The root order $R$ satisfies
+$R\ge n^{S(t)-o(1)}$ with the following choices.
+\[
+\begin{array}{l|c|c}
+\text{condition}&t&S(t)\ \text{approximately}\\\hline
+r\ge1 &4.480&1.859477\\
+r\ge2 &3.798&2.080801\\
+f\text{ self-reciprocal}&(3+\sqrt{17})/2&2.201192
+\end{array}
+\]
+In particular $\operatorname{wt}(f^3)\le19$ suffices for the
+second bound. Two different three-term arithmetic progressions
+in the support also suffice. These estimates are unconditional.
+\end{theorem}
+
+\paragraph{Recognizing the rank.}
+Let $D$ be the number of distinct sums. Up to sign, every
+nontrivial relation compatible with distinct exponents has one of
+the following coefficient lists, omitting zeros:
+\[
+       (2,-1,-1),\qquad (3,-2,-1),\qquad (2,1,-2,-1).
+\]
+Indeed combine the coefficients $1,2,-1,-2$ at repeated indices.
+The last two lists each recover the unordered pair of sums uniquely.
+The first arises twice, once for each choice of which $-1$ comes
+from $1-2$. These are precisely three-term progressions.
+All lists are primitive. Thus $r=0$ for $D=25$ and $r=1$ for
+$D=24$ or for $D=23$ with a progression. In the latter case the
+two equalities use disjoint pairs of sums as their values differ
+by the step. All other cases have $r\ge2$.
+Rank one therefore gives cube weight 23 or 21.
+
+In fact $r\ge3$ forces $n\le27$. In three independent rows
+delete column zero, preserving independence by the zero row sums.
+The signed maximal minors span the kernel and are proportional
+to $(e_1,\ldots,e_4)$ with a nonzero integral multiplier by
+normalization. Each row is a sum of three differences of coordinate
+vectors before column deletion. By multilinearity each minor is a
+sum of 27 determinants of size at most one in absolute value.
+Indeed expand along any row with at most one nonzero entry, or
+use zero row sums if every row has two entries.
+
+\clearpage
+\paragraph{Keeping the cancellations under specialization.}
+Take five different lattice points $u_i$ in any fixed dimension
+such that $e_i$ is a rational affine function of $u_i$. Put
+$F=\sum_i \mathbf T^{u_i}$. We have
+\[
+          \operatorname{wt}(f^m)\le \operatorname{wt}(F^m).
+\]
+Equal sums of $m$ lattice points give equal sums of exponents,
+so projection can only introduce additional cancellations.
+
+For $P$ a nonzero binary Laurent polynomial write
+$W_k(P)=\operatorname{wt}(P F^{2^k-1})$. Split $PF$ into sections
+according to the parity vector of each exponent, subtracting that
+vector and dividing by two. Retain all nonempty sections, with
+multiplicity, up to translation. Translation of $P$ merely
+permutes and translates these sections. Since
+$F^{2^{k+1}-1}=F(F^{2^k-1})^2$, we get
+\[
+ W_{k+1}(P)=\sum_{Q\text{ section of }PF} W_k(Q),
+ \qquad W_0(P)=\operatorname{wt}(P).
+\]
+Start at $P=1$. Each coordinate width stays at most that of $F$
+by induction, so the reachable set is finite. With $M$ the
+nonnegative matrix counting sections, $W_k=M^k W_0$.
+If $W_j\le tW_{j-1}$ componentwise at one step, then
+$W_k(1)\ll t^k$ for all $k$.
+
+Recall the full period argument of
+Section~\ref{sec:sparse-trace-power-gaps}. For the largest gap
+$G\ge n/4$ take $L=2^k$ least with $LG\ge R$. A full nonzero
+trace period occurs in $f^{L-1}$. We may restrict to $R\le n^3$,
+so Theorem~\ref{thm:sparse-trace-distance} gives
+\[
+       R n^{-o(1)}\le W_k(1)\ll t^k
+                    \ll (R/n)^{\log_2 t}.
+\]
+This proves the claimed exponent whenever the indicated growth
+bound holds for a fixed finite list of models.
+
+\paragraph{Self-reciprocal case.}
+After centering at $n/2$ the support consists of zero and two
+opposite pairs. Take $F=1+X+X^{-1}+Y+Y^{-1}$.
+Up to translation and coordinate exchange, the states $1,1+X$
+have section matrix
+\[
+                  \begin{pmatrix}1&2\\2&2\end{pmatrix}.
+\]
+Indeed the first product gives one singleton and two adjacent
+pairs. Multiplication by $1+X$ cancels the terms at $1,X$,
+leaving two singletons and two adjacent pairs after sectioning.
+The larger eigenvalue is $(3+\sqrt{17})/2$.
+
+\clearpage
+\paragraph{The finite list for one or two relations.}
+For one relation the respective models in the order of the three
+coefficient lists above are
+\[
+ 1+X+X^2+Y+Z,\qquad 1+X+X^3+Y+Z,\qquad
+ 1+X+Y+X^2Y+Z .
+\]
+For two independent rows $x,y$ use the plane of solutions modulo
+constant vectors. More explicitly, write
+$[i,j]=x_i y_j-x_j y_i$ and choose $[i,j]\ne0$.
+Of the three other coordinates fix the last at zero by translation.
+For each of the other two indices $h$ form the vector $v^{(h)}$
+with entries
+\[
+       v_h=[i,j],\qquad v_i=[j,h],\qquad v_j=[h,i]
+\]
+and zero elsewhere. These vectors solve both equations and are
+independent by their free coordinates. Together with the constant
+vector they span all solutions over $\mathbb Q$. Read the two
+vectors as columns of five lattice points. Repeated points force
+equal exponents and discard the pair of rows.
+
+The complete check in \path{scripts/check_sparse_cube_collisions.py}
+takes differences of the 25 formal sums and discards equations
+forcing equal exponents. There are 150 rows up to sign, giving
+11,175 unordered pairs. Exactly 1,440 force repeated points.
+The remaining 9,735 give 6,675 distinct labelled row spaces and
+66 classes up to permutation of the five coordinates.
+For this reduction use the ten minors $[i,j]$, $i<j$, divided
+by their gcd up to overall sign. They determine the row space
+since a vector lies in it exactly when adjoining the vector gives
+vanishing three-row minors. Permuting the coordinates just relabels
+the points, so a single model per class suffices.
+
+The largest section system used for these classes has 510 states.
+Every one satisfies $1000W_j\le3798W_{j-1}$ for some
+$4\le j\le16$. The three single-relation models pass with 4480
+in place of 3798. The verifier uses integer counts and compares
+the first four steps with direct multiplication. This completes
+the proof.
+
+\paragraph{Degree 1229.}
+The verifier checks the rank shortcut against all 150 equations
+on the 27,405 supports through degree 30. In the saved degree-1229
+irreducible census, 312,155 reciprocal pairs have rank zero,
+7,381 have rank one and 47 have rank two. Of the last group,
+6 have cube weight 17, 16 have weight 19 and 25 have weight 21.
+All 47 pass the four known prime tests. The asymptotic estimates
+alone do not certify any of their exact orders.
+
+\clearpage
+\paragraph{How many small orders can have a collision?}
+Combining the support conditions with the four-distance estimate
+of Section~\ref{sec:sparse-trace-characters} gives a separate
+counting result. Retain normalization and irreducibility.
+For $2\le s\le5/2$ put $d=\log_2(3/2)$,
+$k=\log_2(5/2)$, $v=k(3s-5)/4$. Under the GRH hypothesis
+of that section one may instead use $v=k(s-2)$.
+
+\begin{corollary}
+Of the degree-$n$ pentanomials with $R\le n^s$, at most
+$n^{1+v+o(1)}$ have a collision in the cube.
+Except for supports of the form
+\[
+                0,\ a,\ b,\ n-i,\ n,
+       \qquad a=2i\ \text{or}\ i=2a ,
+\]
+the upper bound improves to $n^{v+(d+v)/(1+d)+o(1)}$.
+This latter bound holds for all supports containing a three-term
+progression, even if the support has the displayed form.
+\end{corollary}
+
+\begin{proof}
+Orient with $b\ge n/2$ as before, and set $j=n-b$.
+From the preceding section,
+\[
+ a\le n^{v+o(1)},\qquad
+ i^{1+d}\le i j^d\le n^{d+v+o(1)}.
+\]
+Both $a$ and $i$ are $o(n)$ since $v<1$.
+If a relation uses $b$ with nonzero coefficient, choosing it and
+the two distances $a,i$ fixes $b$. This gives the stronger count.
+
+Otherwise the relation uses only $0,a,n-i,n$. The coefficients
+at $n-i,n$ sum to zero, since after division by $n$ all other
+contributions tend to zero and these coefficients are bounded
+integers. The same is true at $0,a$ since the whole sum of
+coefficients vanishes. Both pairs must occur since there are no
+equal exponents. Only the list $(2,1,-2,-1)$ is possible,
+forcing the displayed ratio and leaving at most $n$ choices
+for $b$ per $a$ and ratio. A progression always supplies a
+relation of the first type using $b$.
+\end{proof}
+
+For $s=2$ this gives unconditional counts $O(n^{1.331})$ for
+all collisions and $O(n^{0.909})$ for progressions. In particular
+even with the order cutoff raised to $n^{2.056}$ the number
+with a progression is $o(n)$. At $s=2$ the respective conditional
+bounds are $n^{1+o(1)}$ and $O(n^{0.370})$.
