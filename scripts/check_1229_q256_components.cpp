@@ -1,5 +1,5 @@
 // g++ -std=c++17 -O3 -fopenmp scripts/check_1229_q256_components.cpp -o components
-// Arguments: equations solutions product.txt seroussi.txt circles newly-solved changes
+// Arguments: equations solutions product.txt seroussi.txt extra-rows newly-solved changes
 #include <algorithm>
 #include <array>
 #include <sstream>
@@ -81,7 +81,7 @@ int main(int argc,char** argv) {
         require(n>0 && tokens.eof());
         eqs.push_back(e);
     }
-    require(extra.eof() && eqs.size()-old_count==49253);
+    require(extra.eof() && (eqs.size()-old_count==49253 || eqs.size()-old_count==104975));
     std::vector<U> masks{0};
     for(const auto& r:eqs) for(U h:r.labels) if(h) masks.push_back(h);
     std::sort(masks.begin(),masks.end());
@@ -140,12 +140,12 @@ int main(int argc,char** argv) {
     }
     new_hits.print("additional-individual");
     remaining.print("remaining");
-    std::vector<std::array<U,3>> adjacent(masks.size());
+    std::vector<std::array<U,5>> adjacent(masks.size());
     std::vector<unsigned char> degree(masks.size()),seen(eqs.size());
     for(U i=0;i<eqs.size();i++) {
         int count=0;
         for(U v:eqs[i].labels) if(v) {
-            require(degree[v]<3);
+            require(degree[v]<5);
             for(int j=0;j<degree[v];j++) require(adjacent[v][j]!=i);
             adjacent[v][degree[v]++]=i;
             count++;
