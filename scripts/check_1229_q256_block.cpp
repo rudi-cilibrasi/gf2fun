@@ -76,7 +76,8 @@ U square(U p) {
     return r;
 }
 template <int D>
-void project(const Row *a, U n, std::vector<U> *out, const Lookup &bin, const Lookup &ext) {
+void project(const Row *a, U n, std::vector<U> *out, const Lookup &bin, const Lookup &ext,
+             std::array<U, 5> *compact = nullptr) {
     static_assert(D == 20 || D == 21);
     alignas(32) Byte packed[6][32] = {};
     for (U j = 0; j < n; j++) {
@@ -137,6 +138,11 @@ void project(const Row *a, U n, std::vector<U> *out, const Lookup &bin, const Lo
         auto q = gcd(f, g), sm = gcd(q, h);
         int d = degree(q) - degree(sm);
         check(d % 4 == 0);
+        if (compact) {
+            if (d)
+                separate(quotient(q, sm), compact[j].data());
+            continue;
+        }
         auto &row = out[j];
         row.reserve(6);
         if (d) {
@@ -242,7 +248,34 @@ void pencils(const std::vector<Row> &rows, const Lookup &bin, const Lookup &ext,
     }
 }
 
+// The trace calculation needs only the compact quartics. All source
+// quartics lie in the class determined by the leading two coefficients.
+int trace_rows(const char *input, const char *output, U coefficient) {
+    std::ifstream in(input, std::ios::binary);
+    std::vector<Row> rows;
+    U p, c;
+    check(coefficient < 256);
+    while (in.read((char *)&p, 4)) {
+        check(bool(in.read((char *)&c, 4)));
+        check((p >> 16) == (coefficient << 8) && c < 65536);
+        rows.push_back({0, p, c});
+    }
+    check(in.eof() && !in.gcount() && !rows.empty());
+    std::vector<std::array<U, 5>> result(rows.size());
+    Lookup unused(0);
+#pragma omp parallel for schedule(dynamic, 128)
+    for (size_t i = 0; i < rows.size(); i += 32)
+        project<20>(rows.data() + i, std::min<size_t>(32, rows.size() - i), nullptr, unused, unused,
+                    result.data() + i);
+    std::ofstream out(output, std::ios::binary);
+    check(bool(out.write((char *)result.data(), result.size() * 20).flush()));
+    return 0;
+}
 int main(int argc, char **argv) {
+    if (argc == 5 && std::string(argv[1]) == "--trace") {
+        setup();
+        return trace_rows(argv[2], argv[3], std::stoul(argv[4]));
+    }
     if (argc != 5) {
         std::cerr << "usage: block labels projected certificate samples\n";
         return 2;

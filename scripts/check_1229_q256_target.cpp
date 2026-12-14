@@ -71,7 +71,55 @@ unsigned batch(U p, int start) {
         bad |= t[i];
     return _mm256_movemask_epi8(_mm256_cmpeq_epi8(bad, rep(0)));
 }
+struct Hit {
+    U p, v;
+};
+int scan_traces(int first, int last, const char *prefix) {
+    if (first < 0 || last > 16 || first >= last)
+        return 2;
+    std::vector<U> traces;
+    for (U a = 0; a < 256; a++) {
+        U b = a, t = 0, low = 255;
+        for (int j = 0; j < 8; j++) {
+            low = std::min(low, b);
+            t ^= b;
+            b = mul[b][b];
+        }
+        if (a == low && t == 1)
+            traces.push_back(a);
+    }
+    for (auto a : traces)
+        std::cout << a << " ";
+    std::cout << std::endl;
+    for (int index = first; index < last; index++) {
+        U a = traces.at(index);
+        std::vector<std::vector<Hit>> out(65536);
+#pragma omp parallel for schedule(dynamic, 8)
+        for (U i = 0; i < 65536; i++) {
+            U p = (a << 24) | i;
+            for (U k = 0; k < 65536; k += 32) {
+                U pass = batch(p, k);
+                while (pass) {
+                    U j = __builtin_ctz(pass);
+                    out[i].push_back({p, k + j});
+                    pass &= pass - 1;
+                }
+            }
+        }
+        std::ofstream f(std::string(prefix) + std::to_string(index), std::ios::binary);
+        for (auto &v : out)
+            f.write((char *)v.data(), v.size() * sizeof(Hit));
+        if (!f.flush())
+            return 3;
+        std::cout << index << " " << a << " " << f.tellp() / 8 << std::endl;
+    }
+    return 0;
+}
 int main(int argc, char **argv) {
+    if (argc == 5 && std::string(argv[1]) == "--trace") {
+        setup();
+        return scan_traces(std::stoi(argv[2]), std::stoi(argv[3]), argv[4]);
+    }
     if (argc != 2)
         return 2;
     setup();

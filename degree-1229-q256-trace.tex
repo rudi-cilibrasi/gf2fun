@@ -1,0 +1,166 @@
+\clearpage
+\section{Separating degree-32 factors by their relative traces}
+\label{sec:1229-q256-trace}
+
+Work in the \(q=256\) coordinate \(x=R(x^q)\) of
+Section~\ref{sec:1229-q256-block}, with \(B=\mathbb F_q\)
+and \(G=2^{1229}-1\). As before a label is a monic binary
+irreducible of degree 32. Its value is its evaluation at \(x\).
+
+\begin{theorem}
+For both the product and Seroussi roots together,
+87973436 label values and the same 699252 linear norms suffice.
+This eliminates 11093931 more labels than
+Section~\ref{sec:1229-q256-completion}.
+\end{theorem}
+
+\paragraph{The trace partition.}
+Each label splits over \(B\) into eight conjugate quartics.
+For a root \(z\) the coefficient of \(T^3\) in its monic
+quartic is
+\[
+                  z+z^q+z^{q^2}+z^{q^3}.
+\]
+Attach to the label the least byte in the binary squaring
+orbit of this coefficient, using the basis modulo
+\(\mathtt{11b}\). This is independent of the chosen root.
+Compute it from the exhaustive quartic table in
+Section~\ref{sec:1229-q256-coverage}, verifying agreement on
+duplicates. The index formed by omitting the leading and
+two lowest bits uniquely identifies the label since its
+constant term is one and its value at one is one.
+
+Reserve all labels with attached byte \(32,33,34\) in decimal.
+These are the first three orbit representatives with absolute
+trace one. For each such \(a\) use every pencil
+\[
+ U=T^4+aT^3+bT+c,\qquad V=T^2+eT+f,\qquad
+ b,c,e,f\in B .
+\]
+Replacing a monic quartic by a translate by \(kV\) makes it
+possible to set its quadratic coefficient to zero without
+changing its cubic coefficient.
+
+\clearpage
+\paragraph{Short equations after projection.}
+Write \(R=h/l\) and set
+\[
+ F(Y,Z)=\frac{U(Y)V(Z)+U(Z)V(Y)}{Y+Z},\qquad
+ S=F(T^q,T),\qquad D=l^3 F(T,R(T)).
+\]
+As in Section~\ref{sec:1229-q256-block}, the binary coefficient
+norm satisfies
+\[
+ N(D)(x)^q=x^{12288}N(S)(x),\qquad
+ (T^q+T)S=V\prod_{k\in B}(U+kV).
+\]
+All irreducible quartics on the right have cubic coefficient \(a\).
+Thus every source label is reserved, regardless of how many
+quartics occur. This remains true for pencils with a common
+factor. Smaller factors reduce to the earlier linear norms.
+
+The compact polynomial \(D\) is monic of degree 20. Keep it
+when \(D\mid(T^{2^{32}}+T)(T^{2^{24}}+T)\), so all its
+irreducible factors over \(B\) have degree at most four.
+Extract its quartics by the two gcds and trace separation
+of the block section. Retain repeated labels after norming.
+The three scans of \(2^{32}\) tuples each give
+\[
+\begin{array}{r|r}
+a&\text{equations}\\\hline
+32&5265728\\
+33&5259899\\
+34&5269190
+\end{array}
+\]
+
+First use the full 14090206 pivots of
+Section~\ref{sec:1229-q256-completion}. Treat all labels
+appearing in those short equations, including the free
+ones, as parameters for this step. Also treat all reserved
+labels as parameters. After dividing by \(q\) modulo \(G\)
+the only remaining terms in each new equation are at most
+five compact occurrences of weight one.
+
+\clearpage
+\paragraph{Signed substitutions.}
+Use additive notation for the multiplicative group. Keep
+each still free component in the form
+\[
+                    y_j=\epsilon_j u+c_j,\qquad
+                    \epsilon_j\in\{-1,1\},
+\]
+where \(u\) is its representative and \(c_j\) depends only
+on parameters and linear norms. Initially every variable
+represents itself. Substitute into a row and combine equal
+representatives, dropping zero coefficients. A single
+nonzero coefficient fixes that component. Two coefficients
+of equal absolute value merge their components, since one
+representative is the other up to sign and a parameter term.
+Every division is valid since nonzero coefficients have
+absolute value at most five and the least prime divisor of
+\(G\) is 36871. Each fixing or merger eliminates one variable.
+It suffices to store just the signs and the component forest
+to verify the number of eliminations.
+
+In increasing \(a\), scan in lexicographic order on
+\((b,c,e,f)\). After each class, repeat scans of the pending
+rows in order until no further substitution applies. The
+counts are cumulative.
+\[
+\begin{array}{r|r|r|r}
+a&\text{eliminated}&\text{in fixed components}&\text{pending rows}\\\hline
+32&3291606&1497733&1105796\\
+33&6641859&3083897&2125196\\
+34&10066144&4774261&3054702
+\end{array}
+\]
+
+Freeze the substitutions and count occurrences of each free
+representative across pending rows, once per nonzero
+combined coefficient. Repeatedly scan in the same order,
+removing a row if a representative occurs only in it and
+immediately updating the counts. Reverse removal order
+permits substitution on these representatives, since each
+chosen representative is absent from all later rows. This
+eliminates one variable for each of the 3054702 pending rows.
+
+\clearpage
+\paragraph{Combining the eliminations.}
+Exclude from further pivots every label in the full short
+equations, every reserved label, and every compact label
+in the three scans. This covers every dependency of the
+preceding steps. Use the paired equations and the same
+queue priorities and discard rule as in
+Section~\ref{sec:1229-q256-completion}. The first stall
+comes after 1109013 pivots. Discarding 144576 rows gives
+14527020 pivots, verified by checking the unit occurrence
+and absence of all earlier pivots in each selected row.
+
+The paired equations avoid the old block \(A\) of
+Section~\ref{sec:1229-q256-block}. Of its labels 4504172
+survive the new exclusions. The original block certificate
+works on any subset by taking all other labels as parameters
+and retaining the corresponding subsequence of the original
+substitution order. Thus these 4504172 pivots can be used
+last. The total number of simultaneous eliminations is
+\[
+\begin{aligned}
+ &14090206+10066144+3054702\\
+ &\qquad{}+14527020+4504172=46242244 .
+\end{aligned}
+\]
+Subtract from 134215680 and use the whole-root expansions
+of Section~\ref{sec:1229-q256-complete-frontier}. The
+orders of the two roots remain unknown.
+
+\paragraph{Verification.}
+Run \texttt{scripts/check\_1229\_q256\_trace.py} with the
+executables for \texttt{target}, \texttt{block},
+\texttt{coverage}, \texttt{trace} and \texttt{peel}. Then
+supply the replay directories for bulk (with
+\texttt{--forest}), quartic, paired, coverage and completion.
+The driver checks the streams, 48 independent field
+identities and compact factorizations, and the ordered
+paired pivots. Use \texttt{--hits} to reuse the three
+scanner outputs after checking their digests.

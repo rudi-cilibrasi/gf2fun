@@ -1,5 +1,5 @@
 // g++ -O3 -march=native -std=c++17 -fopenmp scripts/check_1229_q256_peel.cpp -o peel
-// Arguments: paired-equations cubic-equations joint product.txt seroussi.txt pivots
+// Arguments: paired-equations cubic-equations joint product.txt seroussi.txt pivots [excluded]
 #include <algorithm>
 #include <array>
 #include <deque>
@@ -65,7 +65,7 @@ template <class Fn> void each(const Equation &e, Fn fn) {
             fn(u);
 }
 int main(int argc, char **argv) {
-    if (argc != 7)
+    if (argc != 7 && argc != 8)
         return 2;
     for (int i = 0; i < 256; i++)
         for (int j = 0; j < 256; j++) {
@@ -162,7 +162,8 @@ int main(int argc, char **argv) {
         check(is.eof() && n >= 1 && n <= 5);
         old_count++;
     }
-    check(more.eof() && (old_count == 106366 || old_count == 1032873));
+    check(more.eof() &&
+          (old_count == 106366 || old_count == 1032873 || (argc == 8 && old_count == 1106908)));
     for (int i = 4; i <= 5; i++) {
         std::ifstream input(argv[i]);
         L h;
@@ -172,6 +173,15 @@ int main(int argc, char **argv) {
         check(input.eof());
     }
     std::vector<U>().swap(idx);
+
+    if (argc == 8) {
+        std::vector<B> tags(1u << 30);
+        std::ifstream f(argv[7], std::ios::binary);
+        check(bool(f.read((char *)tags.data(), tags.size())));
+        for (U i = 1; i < masks.size(); i++)
+            if (tags[masks[i] >> 2])
+                deg[i] = OLD;
+    }
     // In deg, the high byte counts occurrences and the low 24 bits
     // hold the XOR of their row indices. OLD disables a coordinate.
     const U one = 1 << 24;
@@ -210,7 +220,7 @@ int main(int argc, char **argv) {
         if (k < 0) {
             if (pivots + discarded == R)
                 break;
-            check(old_count == 1032873);
+            check(old_count == 1032873 || (argc == 8 && old_count == 1106908));
             if (!discarded)
                 std::cout << "before stall " << pivots << std::endl;
             // Discarding a row exposes every label of degree two in it.

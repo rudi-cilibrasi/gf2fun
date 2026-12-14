@@ -1,0 +1,110 @@
+"""Verify the trace classes used for simultaneous degree-32 elimination.
+
+Pass target, block, coverage, trace and peel executables, then replay
+directories from bulk (--forest), quartic, paired, coverage and completion.
+Use --hits to reuse the target scanner's hit0, hit1, ... streams.
+--output keeps all regenerated streams. Requires a little-endian host.
+"""
+import argparse
+import struct
+import subprocess
+import tempfile
+from pathlib import Path
+
+from check_1229_q256_block import B, RING, T, H, L, CORRECTION, MODULUS, binary_norm
+from check_1229_q256_bulk import DIGESTS, check_digest
+
+CLASSES = (
+    (32, '1bce9580b539294ba978c9dafcd358a7f9756329a3d537d2155cf8a9b9d1f5ef',
+     'cdc557061f1c12e33dabb9453fa94f39dcc3bd3919868821eb647a0b6c06d740'),
+    (33, 'a57b1a37bf19e384a8df8184d9077705db2a4503e862edd94843c2271ebf1425',
+     '906cea313decce0175e3106777ffd3492fb748e3da7f8b3b2f02c9b13e4ba2a1'),
+    (34, 'cdcb32fbe42cb74eab67ca59fdd8ef4404b6406f2462436cb5625663e64f662f',
+     '2936849aa42cebeb5672d825393e1653e6d9b939c8dcaf8f1eaa93659a3ee1bc'),
+)
+
+
+def samples(hit, rows):
+    def substitute(f):
+        return sum((f[i]*H**i*L**(4-i) for i in range(f.degree()+1)), RING.zero())
+
+    with hit.open('rb') as a, rows.open('rb') as b:
+        for j in range(16):
+            i = j*(hit.stat().st_size//8-1)//15
+            a.seek(8*i)
+            b.seek(20*i)
+            p, c = struct.unpack('<2I', a.read(8))
+            expected = sorted(h for h in struct.unpack('<5I', b.read(20)) if h)
+            u = RING([B[x] for x in p.to_bytes(4, 'little')]+[B[1]])
+            v = RING([B[c & 255], B[c >> 8], B[1]])
+            source, rem = divmod(u**256*v+v**256*u, T**256+T)
+            if rem != RING.zero():
+                raise ArithmeticError('source division')
+            compact, rem = divmod(u*substitute(v)+v*substitute(u), T*L+H)
+            if rem != RING.zero() or compact.degree() != 20:
+                raise ArithmeticError('compact division')
+            d = binary_norm(compact, RING)
+            if d.pow_mod(256, MODULUS) != CORRECTION*binary_norm(source, RING) % MODULUS:
+                raise ArithmeticError('field identity')
+            actual = []
+            for f, e in d.factor()[1]:
+                if 32 % f.degree() and 24 % f.degree():
+                    raise ArithmeticError('unsupported compact factor')
+                if f.degree() == 32:
+                    actual.extend([sum(int(f[k]) << k for k in range(32))]*e)
+            if sorted(actual) != expected:
+                raise ArithmeticError('compact multiplicity')
+
+
+def run(args, path):
+    paired, extra = args.paired/'equations', args.coverage/'extra'
+    cubic, joint, full = args.bulk/'equations', args.quartic/'joint', args.completion/'full'
+    for name, digest in DIGESTS.items():
+        check_digest(args.bulk/name, digest)
+    check_digest(cubic, '59178cf65359ee28615553ad60681aade640355878ba1078202b3a78338757c2')
+    check_digest(paired, '04b7dd1d73d73ac6a79c06e94673f909182c96f79d086e0b808d2e9708eb1374')
+    check_digest(extra, '29f5c23f7c2cbc44299b44e18211a434c85910d0f638c678676d17cde643e73e')
+    check_digest(joint, 'b201bece2822db3c16651da1e56258b77cc947549de80ea0caecaeb429555c35')
+    check_digest(full, '5fffbd9d1be134deb10305104ef6c86d1306b51ba08bde8bf9a0af9e5dc2f671')
+    block, table, tags, pivots = (path/s for s in ('block', 'table', 'tags', 'pivots'))
+    subprocess.run([args.cover.resolve(), paired, extra, cubic, joint, path/'missing',
+                    path/'projected', path/'previous', block, table], check=True)
+    check_digest(block, 'd82671b8991ebfd78609efc8f272b745872b38592f7a56c564f6dd4dbc03ca89')
+    check_digest(table, '954894015da1e5d9abe1e1e53172ebf7c7d77d5f08691730f5f1e82460ef7178')
+    if not args.hits:
+        subprocess.run([args.target.resolve(), '--trace', '0', str(len(CLASSES)), path/'hit'],
+                       check=True)
+    streams = []
+    for i, (coefficient, digest, compact) in enumerate(CLASSES):
+        hit, row = (args.hits or path)/f'hit{i}', path/f'row{i}'
+        check_digest(hit, digest)
+        subprocess.run([args.block.resolve(), '--trace', hit, row, str(coefficient)], check=True)
+        check_digest(row, compact)
+        samples(hit, row)
+        streams.append(row)
+    result = subprocess.check_output([args.trace.resolve(), cubic, full, table, block, tags,
+                                      *streams], text=True)
+    print(result, end='', flush=True)
+    other = int(result.split()[-1])
+    check_digest(tags, '03e7fee9f9b66eb47ec2b9055a7c0775acb310e98ab6e4e6f43f12ed35eab884')
+    subprocess.run([args.peel.resolve(), paired, cubic, full, args.bulk/'product.txt',
+                    args.bulk/'seroussi.txt', pivots, tags], check=True)
+    check_digest(pivots, '3204d51ed2fb96f3e7d81d646c8ba52c4c4cdb72cc944c6c8a2e79b4cecbe0d7')
+    total = other+pivots.stat().st_size//8
+    if total != 46242244:
+        raise ArithmeticError('elimination total')
+    print('Combined pivots', total, 'remaining', 134215680-total)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ('target', 'block', 'cover', 'trace', 'peel', 'bulk', 'quartic', 'paired',
+                 'coverage', 'completion', '--hits', '--output'):
+        parser.add_argument(name, type=Path)
+    args = parser.parse_args()
+    if args.output:
+        args.output.mkdir()
+        run(args, args.output)
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            run(args, Path(tmp))

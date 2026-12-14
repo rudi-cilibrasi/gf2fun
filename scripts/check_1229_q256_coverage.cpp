@@ -1,5 +1,5 @@
 // g++ -std=c++17 -O3 -march=native -fopenmp scripts/check_1229_q256_coverage.cpp -o coverage
-// Arguments: paired extra cubic joint missing projected pivots [block]
+// Arguments: paired extra cubic joint missing projected pivots [block [trace-table]]
 #include <algorithm>
 #include <array>
 #include <fstream>
@@ -83,7 +83,7 @@ template <class F> void each(U id, F fn) {
 }
 void peel(const char *path, const char *output);
 int main(int argc, char **argv) {
-    if (argc != 8 && argc != 9)
+    if (argc != 8 && argc != 9 && argc != 10)
         return 2;
     for (int i = 0; i < 256; i++)
         for (int j = 0; j < 256; j++) {
@@ -168,6 +168,27 @@ int main(int argc, char **argv) {
         for (U k = starts[g]; k < (g == M - 1 ? old.size() : starts[g + 1]); k++)
             each(rows[k].id, [&](U j) { occur[g * T + j] = 1; });
     }
+    if (argc == 10) {
+        // Code each orbit of the cubic coefficient by one plus its minimum.
+        std::vector<B> trace(1 << 30);
+        U countDistinct = 0;
+        for (U i = 0; i < masks.size(); i++) {
+            U t = polys[i] >> 24, u = t;
+            for (int j = 0; j < 7; j++) {
+                u = s[u];
+                t = std::min(t, u);
+            }
+            auto &v = trace[masks[i] >> 2];
+            if (!v) {
+                countDistinct++;
+                v = 1 + t;
+            }
+            check(v == 1 + t);
+        }
+        check(countDistinct == 134215680);
+        std::ofstream f(argv[9], std::ios::binary);
+        check(bool(f.write((char *)trace.data(), trace.size()).flush()));
+    }
     for (U i = 0; i < M * T; i++)
         if (occur[i])
             prior.mark(masks[i]);
@@ -182,12 +203,12 @@ int main(int argc, char **argv) {
     std::cout << "prior " << prior.count() << " total " << covered.count() << std::endl;
     std::ofstream out(argv[5]);
     std::ofstream block;
-    if (argc == 9)
+    if (argc >= 9)
         block.open(argv[8]);
     long miss = 0;
     for (U i = 0; i < masks.size(); i++) {
         U h = masks[i];
-        if (argc == 9 && !seen.test(h) && !prior.test(h))
+        if (argc >= 9 && !seen.test(h) && !prior.test(h))
             block << h << " " << polys[i] << "\n";
         if (!seen.test(h) && !covered.test(h)) {
             out << h << " " << polys[i] << "\n";
@@ -198,7 +219,7 @@ int main(int argc, char **argv) {
     std::cout << "seen " << seen.count() << " missing " << miss << std::endl;
     check(seen.count() == 134215680 && seen.count() == covered.count() + miss);
     check(bool(out.flush()));
-    if (argc == 9)
+    if (argc >= 9)
         check(bool(block.flush()));
     std::ofstream fresh(argv[6], std::ios::binary);
     for (U g = M; g < M + K; g++)
