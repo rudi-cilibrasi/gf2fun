@@ -1,0 +1,102 @@
+\clearpage
+\section{Ten odd exponents and weight at most 343 in degree 1229}
+\label{sec:odd-343}
+
+\begin{theorem}
+More than \(2^{613}\) primitive binary polynomials of degree 1229
+have at most 343 terms, with at most ten odd exponents, all at least
+1193. At most one of \(1219,1221,1223,1225,1227\) occurs.
+\end{theorem}
+
+\begin{proof}
+Write \(F=A^2+XB^2\), with \(A(0)=1\), \(\deg A\le614\) and
+\(B\) monic of degree 614. Take \(n=1229,\ N=2^n-1,\ g=596\),
+\(X_0=N/2^g,\ P=n2^{n-1}/N\). As in Section~\ref{sec:sparse-odd-ends}
+require \(X^g\mid B\) and let \(J\) require at most one of the five
+displayed terms. This leaves thirteen unobserved bits of \(B\).
+
+\paragraph{Counting primitive roots.}
+In the reciprocal polynomial \(J\) reads coefficients \(2,4,6,8,10\).
+Its absolute Fourier mass on the truncated group \(U_{10}\) is less
+than \(8.383\). For this calculation write each unit modulo \(X^{11}\)
+as a product of powers of \(1+X^j\) for \(j=1,3,5,7,9\), with respective
+orders \(16,4,4,2,2\). Indeed their powers of two give factors
+\(1+X^i\) for each \(1\le i\le10\), with unique binary choices by
+successive coefficient comparison. The verifier checks the enumeration
+and sums the moduli of the discrete Fourier transform of \(J\) along
+these five axes, dividing by 1024. The interval obtained with 80-bit
+ball arithmetic lies between \(8.38259\) and \(8.38260\).
+
+Consequently the number of primitive roots satisfying both restrictions,
+divided by \(X_0\), is at least
+\[
+ \frac6{32}-\frac1{20000}
+ -\frac{1+\lfloor 2^{n/2}\rfloor}{X_0}
+       \left(1201\cdot8.383+17\cdot1191\right).
+\]
+Here the low square subgroup uses length \(2g-1=1191\).
+As in Section~\ref{sec:sparse-odd-ends}, omit \(J\) when removing
+the at most seventeen prime-index subgroups. The two lengths sum
+to less than \(n\), and all coefficient conditions are invariant
+under conjugation.
+
+\paragraph{Removing heavy polynomials.}
+For each fixed \(B\) write \(b\) for its weight. Let \(R_b\) bound
+\(P\) times the fraction of the \(2^{614}\) choices of \(A\) that
+give irreducible polynomials failing either weight bound.
+For \(b>10\) take \(R_b=P/(619/4)\) by the fixed-derivative sieve
+of Section~\ref{sec:sparse-odd-ends} at level 307. In that Euler product
+argument, replacing the factor at \(X+1\) first multiplies
+\((1-u/2)/(1-u)\) by \(1+(u-u^2)/2\). This raises the cumulative
+coefficient through 307 by \(1/4\) from \(1+307/2\). Subsequent
+replacements cannot decrease it.
+
+For \(b\le10\), write \(i\) for the number of ones among the 614
+free coefficients of \(A\). Irreducibility forces \(i+b\) odd,
+so the excess region \(1+i+b>343\) consists of
+\[
+ i=y,y+2,\ldots\le614,\qquad y=344-b .
+\]
+Apply the comparison square of Section~\ref{sec:weight-295} in just
+one block, of length 614. The amplitude for threshold \(y\) is
+\(H(i)=\sum_{j=0}^{30}h_j K_j(i;614)\) with integer numerators
+over \(2^{150}\) in \path{data/degree-1229-odd-343.json}.
+Use the divisor levels
+\[
+ z_j=282-\left\lceil\tfrac12\log_2\binom{614}j\right\rceil .
+\]
+Explicitly, with the same divisor averages \(L_z\), on irreducibles
+the square of \(\sum_j h_j K_j(i;614)L_{z_j}(F)\) equals \(H(i)^2\).
+Average this nonnegative square over all choices of \(A\) with
+\(F(1)=1\), retaining the denominator \(2^{614}\).
+
+The residue-character argument still applies to this block. Modulo
+each squarefree modulus coprime to \(X\), the map from the polynomial
+of free bits to \(F\) is \(V\mapsto 1+X^2V^2+XB^2\).
+Its linear part is an additive bijection, preserving the exact set
+of nontrivial local components by the Chinese remainder theorem.
+The translation contributes only phases. In particular each resulting
+character on the bits of \(V\) has the same minimal modulus as before,
+and the parity character adds \(X+1\) as in the original argument.
+Thus the same recurrence counts and absolute bounds apply uniformly
+in \(B\), with the second block empty and degree budget 564.
+
+For \(R_b\) add the three contributions
+\[
+ \frac P2\sum_j\frac{h_j^2\binom{614}j}{G_{z_j}},\qquad
+ \text{the nonconstant character bound},\qquad
+ \frac P{2^{614}}\sum_{i=y,y+2,\ldots}\binom{614}i(1-H(i)^2)_+ .
+\]
+The second and third are below \(10^{-4}\) and \(10^{-7}\),
+respectively, for each of the ten rows.
+There are \(\binom5j\binom{13}k\) choices of \(B\) of weight
+\(1+j+k\) with \(j\) selected ones and \(k\) other free ones.
+Thus the normalized loss is at most
+\[
+ 2^{-18}\sum_{j=0}^1\sum_{k=0}^{13}
+ \binom5j\binom{13}k R_{1+j+k}.
+\]
+Subtracting this from the primitive lower bound leaves more than
+\(0.0012\). Multiplying by \(X_0/n\) proves the claim.
+Run \path{scripts/check_1229_odd_343.py} to reproduce the bounds.
+\end{proof}
