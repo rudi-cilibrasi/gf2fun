@@ -31,15 +31,17 @@ def high_mass():
     assert mass < arb('8.383')
 
 
-def tail_bounds():
+def tail_bounds(first=334, extra=None):
     # Use the adaptive sieve on one block, with no second block.
     params = sieve.D, sieve.U, sieve.Z
     try:
         sieve.D, sieve.U, sieve.Z = 614, 0, 282
         costs, counts = sieve.factor_data()
         table = json.loads(DATA.read_text())
+        if extra is not None:
+            table.update(json.loads(extra.read_text()))
         result = {}
-        for y in range(334, 344):
+        for y in range(first, 344):
             coeff = table[str(y)]
             assert len(coeff) == 31
             column = np.array(coeff, dtype=object)[:, None]
