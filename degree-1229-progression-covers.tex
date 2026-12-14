@@ -1,0 +1,149 @@
+\clearpage
+\section{Sharp uniform covers with the sparse root as common ratio}
+\label{sec:1229-progression-covers}
+
+Use the set $S$ of all $785535014$ sparse roots of
+Section~\ref{sec:1229-optimal-multipliers}. Fix $r\in S$ and require
+the primitive multipliers to form the progression
+\[
+                     z,zr,\ldots,zr^{k-1}.
+\]
+In the signed version include their inverses as well. Require $k$
+distinct members, or $2k$ in the signed version. Every pair must
+cover $S$, meaning that for each $s\in S$ at most one member
+multiplied by $s$ gives a nonprimitive product.
+
+\begin{theorem}
+For every root of every one of the $639144$ irreducible pentanomials
+passing the four known prime tests, one can take $k=6$ in the
+ordinary version and $k=4$ in the signed version. Both uniform bounds
+are sharp, simultaneously witnessed by
+\[
+                    X^{1229}+X^{576}+X^{466}+X^{128}+1 .
+\]
+For both the Seroussi and Product pentanomials the exact maxima
+are seven and four, respectively for the ordinary and signed
+versions. For each of the $22$ irreducible pentanomials missing a
+known prime, even two consecutive terms cannot cover by pairs.
+\end{theorem}
+
+The starting multipliers in the positive assertions can be chosen
+in $7H$, where $H=\langle r\rangle$. The two versions need not
+use the same starting value. For the signed version with four terms
+and their inverses, every sparse root gives at least seven primitive
+products among the eight.
+
+There is a distinction between this property and a primitive
+quotient condition. For $2\le k\le 8$, the quotient of any two
+different ordinary terms is a power of $r$ with nonzero exponent of
+absolute value at most seven, hence has exactly the order of $r$.
+Requiring those quotients also to be primitive would settle the
+original order question for the chosen ratio.
+
+\clearpage
+\subsection*{Projection constraints and the sharpness tests}
+
+Use $P=36871$, $Q=46703$ and the coordinates and counts $w$ of
+Section~\ref{sec:1229-optimal-multipliers}. Let $(u,v)$ be the
+coordinates of $r$. If either vanishes, consecutive terms have
+a common coordinate and fail the pair test. This covers all $22$
+exceptions. For each remaining ratio the ordinary coordinates are
+\[
+                 (a_i,b_i)=((t+i)u,b+iv),\qquad 0\le i<k .
+\]
+Every starting pair is obtained this way. Include their negatives
+for the signed test. Require nonzero first and second coordinates,
+with no repetitions on either side, and
+$w(a_i,b_j)=0$ for all different columns $i,j$ including signs.
+These are necessary and the lifting argument below proves sufficiency.
+
+The test is invariant under simultaneous signed rotation of all
+coordinates, so it suffices to consider the $256511$ occupied
+nonzero joint classes in the atlas. For each such class the
+archive gives $(t,b)$ for the ordinary and signed cases at lengths
+six and four. Direct testing verifies every pair. The following
+counts are over all $PQ$ starting pairs for each indicated ratio.
+\[
+\begin{array}{c|c|rrr|rr}
+ & &\multicolumn{3}{c|}{\text{ordinary }k}
+    &\multicolumn{2}{c}{\text{signed }k}\\
+ \text{taps}&(u,v)&6&7&8&4&5\\\hline
+ (128,466,576)&(1,255)&1980&0&0&4888&0\\
+ (2,6,15)&(95,44274)&2078&20&0&4970&0\\
+ (27,50,77)&(95,14495)&2034&4&0&4840&0\\
+ (36,110,625)&(95,1601)&2032&18&2&4818&0\\
+ (85,782,933)&(1,2)&1986&6&0&4818&6
+\end{array}
+\]
+The fourth row has zero ordinary starts at length nine and the
+last row has zero signed starts at length six. Thus eight ordinary
+terms are possible in the fourth row and ten multipliers in five
+inverse pairs in the last row. Zero at length $k$ rules out every longer progression by truncation.
+The verifier identifies each projected ratio independently by its
+minimal polynomial up to reciprocation.
+
+For the exhaustive check, let $R_x$ consist of the nonzero $y$ with
+$w(x,y)=0$. Store it as a bit vector and generate the rows by
+$R_{2x}=2R_x$ and $R_{-x}=-R_x$. For $1\le t\le P-k$ and each
+$j$, intersect the $R_{a_i}$ over $i\ne j$. In the signed case
+also intersect every $R_{-a_i}$, including $i=j$.
+Rotate the result by $-jv$ and intersect over $j$. Finally, in the
+signed case, exclude $2t+d=0\bmod P$ or $2b+dv=0\bmod Q$
+for $0\le d\le2k-2$. These are precisely the opposite-sign
+coordinate repetitions. Counting the remaining bits gives the table.
+
+\clearpage
+\subsection*{Lifting a complete cycle of starting coordinates}
+
+In fact for each survivor and any prescribed starting coordinates,
+more than $2^{670}$ elements $z\in7H$ with those coordinates
+satisfy the following simultaneous condition. At every prime of
+$G=2^{1229}-1$ other than $P,Q$, every product
+\[
+                s z r^i,\quad s\in S\cup\{1\},\qquad
+                0\le i<L=908PQ+8=1563563572212
+\]
+passes the prime-index test. Inverting the multipliers preserves
+this condition since $S$ is closed under inversion. The small
+coordinates run through all $PQ$ possibilities exactly once per
+cycle by the Chinese remainder theorem. Thus even a single such
+segment realizes the projection tests for every starting pair at
+least $908$ times, with room for progressions of length eight.
+The terms are distinct by the order bound on $r$.
+
+\begin{proof}
+As in Section~\ref{sec:1229-long-covers}, write $G=KC$,
+$B_*=1228583860386900057077$, $m=KB_*$ and $D=|S|+1$.
+Choose $x\in r+6H$ and set $z=xh$ with $h$ uniform in $H$.
+At inactive cofactor primes the shifts $r^i$ and the factor $h$
+have zero log coordinate. Forbid the negatives of the log residues
+of $S\cup\{1\}$ at each such prime. With $V=V_6(m)$ and
+$\epsilon=51\cdot10^{-9}$, the same fourth moment and Fourier
+estimates apply since
+\[
+ (2(G+1)/m^2+3\sqrt{G+1})/V<\epsilon^4.
+\]
+The fraction lost to zero and these conditions is at most
+$1/V+13(D/B_*+\sqrt D\,\epsilon)<0.03$.
+
+The primes of $K$ are active. Enforcing the prescribed first two
+coordinates costs a factor $1/(PQ)$. At each other active prime
+there are at most $LD$ forbidden residues, smaller than each of
+$p_3,p_4,B_*$. Conditional on $x$, the active coordinates are
+independent and uniform. If $a$ cofactor primes are active, then
+$|H|\ge KB_*^{\max(1,a)}$. Each $z$ has at most $|H|$ preimages,
+so the number of distinct starts is at least
+\[
+ V_6(KB_*^{\max(1,a)})\frac{0.97}{PQ}
+ (1-LD/p_3)(1-LD/p_4)(1-LD/B_*)^a >2^{670}
+\]
+for $0\le a\le13$. This proves the assertion.
+\end{proof}
+
+\begin{flushleft}
+\path{scripts/check_1229_progression_covers.py} checks the
+inequalities, the sharpness examples and the archive
+\path{data/degree-1229-progression-covers.bin.gz}. The latter
+contains four little-endian unsigned 16-bit integers per occupied
+class in row order, omitting both coordinate axes.
+\end{flushleft}
