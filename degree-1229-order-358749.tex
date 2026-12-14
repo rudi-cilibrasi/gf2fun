@@ -1,0 +1,104 @@
+\clearpage
+\section{Thirty root orders under the thirteen-factor hypothesis}
+\label{sec:1229-order-358749}
+
+\begin{theorem}
+Every prime factor of \(C\) exceeds
+\(J=5701120896139468118629\). The 639144 four-test
+survivors have order above \(2^{358.749}\).
+For each of the other 22 irreducible pentanomials and
+the eight specified in Section~\ref{sec:1229-order-clusters},
+\[
+                    \Omega(C/\ord(r^K))\le11.
+\]
+If \(\Omega(C)=13\), the first 22 have order above
+\(2^{415.509}\) and the eight have order above \(2^{431}\).
+\end{theorem}
+
+Continue Section~\ref{sec:1229-order-358701}, retaining
+\(U=801414524366033796\). For the next two prefixes
+use the first 49 products each, with requested endpoints
+\((9622+377i)10^{14}\), \(34\le i\le36\). The effective intervals are
+\[
+\begin{array}{rr}
+2243999996681624964&2281714522587618336\\
+2281699996526662494&2319414522432655866 .
+\end{array}
+\]
+All 98 products are units modulo \(C\). The intervals
+overlap and reach \(V=2319414522432655866<3U\).
+As before a prime factor through \(J=1+2458V\) would have
+the form \(1+2458tq\), with \(q>U\) prime. This forces
+\(t\le2\). Multiplier two is impossible modulo eight.
+For multiplier one the prefixes force \(q\) into classes
+\(8,11,13,14\bmod15\), making the factor divisible by
+three or five. This proves the floor. Each survivor order
+contains \(K\) and at least one such cofactor prime.
+Check \((KJ)^{1000}>2^{358749}\).
+
+\clearpage
+\paragraph{The thirty roots.}
+Write \(d=\ord(r^K)\mid C\). For the 22 exceptions,
+Section~\ref{sec:1229-uniform-order-349} gives
+\(d\ge292303250881593716244481\). For the other eight
+Section~\ref{sec:1229-order-clusters} gives an even larger
+lower bound. In both cases
+\[
+ d>\lfloor C/(J+1)^{12}\rfloor
+   =45285686611068366239051.
+\]
+Thus the part of the index supported on \(C\) has at most
+eleven factors with multiplicity. For the exceptions the
+full index also contains the missing known prime.
+
+If \(\Omega(C)=13\), we get \(d\ge(J+1)^2\).
+Each exception misses just one of 36871 and 46703.
+The conditional bounds now follow from
+\[
+ (K(J+1)^2)^{1000}>46703^{1000}2^{415509},
+ \qquad K(J+1)^2>2^{431}.
+\]
+Under the same hypothesis at least \(9,12,12,13\) factors
+with multiplicity lie below \(2^{73},2^{74},2^{75},2^{76}\),
+respectively. Indeed for each pair \((b,k)\) of exponent
+and count, having fewer than \(k\) gives
+\(C\ge(J+1)^{k-1}2^{b(14-k)}>C\).
+
+\clearpage
+\paragraph{A longer cubing period.}
+Now suppose \(\omega(C)=13\), so the factors are distinct
+since \((J+1)^{14}>C\). Use the notation of
+Section~\ref{sec:1229-order-358701}. If at least \(k\)
+primes of \(C\) divide a survivor order, the product \(Q\)
+of the distinct marked prime orders \(q\) and the period
+\(T\) under cubing up to conjugacy and inversion satisfy
+\(Q>U^h\) and \(T>2^e\) for each applicable row.
+\[
+\begin{array}{r|r|r}
+ k&h&e\\\hline
+1&1&308\\
+4&2&368\\
+6&3&427\\
+7&4&487\\
+9&5&546\\
+10&6&605\\
+11&7&665\\
+12&8&724\\
+13&9&784
+\end{array}
+\]
+In particular a primitive root has period above \(2^{784}\).
+
+Repeat the marked group enumeration in that section.
+The upper bound on each factor gives \(t\le22\).
+Using the new \(V,J\) leaves 38 options for one group and
+23698 final keys. The minimizing pair in each row is
+\((h,0)\), so \(2458A Q>2458A U^h>2^e\).
+For the last row eight groups would give a trial lower
+bound at most \(V^8<U^9\), so at least nine are necessary.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_order_358749.py} to check
+the products, integer inequalities and both enumerations.
+Use \texttt{--replay} with GMP-ECM 7.0.5 to regenerate
+the two prefixes.
