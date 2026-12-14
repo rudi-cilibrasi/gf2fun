@@ -1,0 +1,115 @@
+\clearpage
+\section{Reducing both roots to the source parameters alone}
+\label{sec:1229-q256-components}
+
+\begin{theorem}
+For the product and Seroussi roots together, all 134215680
+degree-32 values can be expressed using just 41812193
+of the source parameters and the 699252 linear norms.
+\end{theorem}
+
+The saving of 838804 values over
+Section~\ref{sec:1229-q256-forward} comes from retaining
+the signs and the groups of related labels when changing
+from the short equations to the paired equations.
+
+\paragraph{Where to change systems.}
+Use the same twenty stages and the same source choices as
+in that section. Stop immediately after stabilization of
+class 8. At this point there are 74145120 short pivots.
+Discard the 28605 pending rows, including those used for
+the last 28511 short pivots in the previous calculation.
+
+The total number of parameters introduced by the twenty
+stages before recovery is 51531605. We can compute each
+one from the 41812193 supplied parameters and the linear
+norms because
+\[
+                 51531605-9719412=41812193.
+\]
+This uses forward or reverse substitution separately in
+each class, as before. At the end of the twenty stages,
+9529449 labels still depend on a free component. These
+give 8538955 distinct representatives, in agreement with
+\[
+            134215680-74145120-51531605=8538955 .
+\]
+We show that all these representatives can be recovered.
+
+\clearpage
+\paragraph{Projecting the paired equations.}
+Freeze the signed components before any degree-one
+removal on the pending rows. In each of the 14671596
+paired equations, substitute each remaining label by
+\(\epsilon u+c\), where \(u\) is its representative,
+\(\epsilon=\pm1\), and \(c\) is known from the preceding
+stages. Omit already determined labels from the list.
+Keep each occurrence of \(u\), even if the same
+representative occurs with both signs. Use the order
+of Section~\ref{sec:1229-q256-forward} throughout.
+
+This gives 68186350 occurrences of 8057070 distinct
+representatives. Whenever only one unavailable occurrence
+remains in a row, its coefficient is a unit. The sign of
+the substitution can only change the sign of the original
+unit coefficient. Thus the row determines its remaining
+representative, hence the whole component.
+
+The first stall occurs after 8056573 such steps.
+Only 497 occurring representatives remain, in 250 rows.
+There are also \(8538955-8057070=481885\)
+representatives absent from these equations. Stop here,
+before supplying any extra inputs to restart the algorithm.
+
+\paragraph{Reserving the final block.}
+The 474995 block labels outside the exclusion table of
+Section~\ref{sec:1229-q256-twenty} have never occurred
+in a short equation or a reserved class, so each still
+forms a singleton. They also avoid all paired equations.
+Set these aside. The number of other representatives
+still to be determined is
+\[
+                  497+481885-474995=7387.
+\]
+
+\clearpage
+\paragraph{Isolating each remaining representative.}
+Mark every label in any as yet undetermined component,
+including the reserved block. This marks 484953 labels.
+It matters here that all members are marked. A second
+label in the same component could change the coefficient
+of the representative.
+
+For each of the 7387 representatives use the archived
+quartic \(U\) and cubic \(V=T^3+eT+f\) as in
+Section~\ref{sec:1229-q256-forward}. Verify that
+the representative itself is the only marked label in
+the union of the source and compact supports. Its
+coefficient is a unit by Section~\ref{sec:1229-q256-block},
+including when it occurs on both sides. Each of these
+equations now determines one component without using
+any of the others. Check them against the same marked
+set throughout.
+
+Finally solve the reserved block in the previous order,
+since every label outside it is now available. This
+accounts for all
+\[
+                8056573+7387+474995=8538955
+\]
+free components. The combined pivot count is
+\[
+               74145120+9719412+8538955=92403487,
+\]
+proving the theorem. Both exact orders remain open.
+
+\paragraph{Verification.}
+Rebuild the trace and paired executables and use
+\path{scripts/check_1229_q256_trace.py} with
+\texttt{--classes 20 --recover --forward --components}.
+The option \texttt{--workers} controls parallel checks
+of the 7387 rows of \path{data/degree-1229-q256-components.txt}.
+Their format is the same as in the preceding forward
+calculation. The verifier checks the signed representatives,
+the target list and the marked set, and recomputes
+each field identity and both supports.

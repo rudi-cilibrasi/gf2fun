@@ -65,7 +65,125 @@ template <class Fn> void each(const Equation &e, Fn fn) {
         if (u)
             fn(u);
 }
+// Arguments after --components are the paired rows, component roots,
+// label table, exclusion table, block list, target output and forbidden bitmap.
+int components(char **argv) {
+    std::vector<U> root(134215681);
+    std::ifstream input(argv[2], std::ios::binary);
+    check(input.read((char *)root.data(), root.size() * 4) && input.peek() == EOF);
+    std::vector<L> bits(1 << 24);
+    std::vector<U> off(bits.size()), mask(root.size());
+    std::ifstream table(argv[3], std::ios::binary);
+    U index = 0, n = 0;
+    std::vector<U> orig(1);
+    for (U j = 0; j < bits.size(); j++) {
+        B tags[64];
+        check(bool(table.read((char *)tags, 64)));
+        off[j] = index;
+        for (U k = 0; k < 64; k++)
+            if (tags[k]) {
+                U hi = 64 * j + k;
+                bits[j] |= L(1) << k;
+                check(++index < root.size());
+                if (root[index] >> 1 == index) {
+                    n++;
+                    mask[index] = n;
+                    orig.push_back(hi * 4 + 3 - 2 * __builtin_parity(hi));
+                }
+            }
+    }
+    check(index == 134215680 && table.peek() == EOF);
+    auto lookup = [&](U h) {
+        L b = L(1) << (h >> 2 & 63), m = bits[h >> 8];
+        check(m & b);
+        U representative = root[off[h >> 8] + 1 + __builtin_popcountll(m & (b - 1))] >> 1;
+        check(representative < mask.size() && (!representative || mask[representative]));
+        return mask[representative];
+    };
+    for (U &h : masks)
+        if (h)
+            h = lookup(h);
+    for (auto &e : rows)
+        for (U &h : e.labels)
+            if (h)
+                h = lookup(h) + N + 1;
+
+    std::vector<U> data, offset(1);
+    data.reserve(140000000);
+    deg.resize(n + 1);
+    for (U i = 0; i < R; i++) {
+        each(rows[i], [&](U u) {
+            U v = u > N ? u - (N + 1) : masks[u];
+            if (v) {
+                deg[v]++;
+                data.push_back(v);
+            }
+        });
+        offset.push_back(data.size());
+    }
+    std::cout << "labels " << n << " occurrences " << data.size() << std::endl;
+    std::vector<Equation>().swap(rows);
+    std::vector<U>().swap(masks);
+    using namespace std;
+
+    FirstStall stall;
+    U seen = 0;
+    for (U x : deg)
+        seen += x > 0;
+    vector<U> order(n + 1);
+    U got = 0;
+    U r = minimum_rows(offset, data, deg, [&](U i, U x) { order[x] = ++got; }, &stall);
+    cout << "present " << seen << " pivots " << r << " stall " << stall.pivots << " unresolved "
+         << stall.columns << " in " << stall.rows << " rows" << endl;
+
+    // All block labels outside the exclusion are untouched singleton
+    // components. No such label can participate in a paired equation.
+    ifstream tags(argv[4], ios::binary), blocklist(argv[5]);
+    vector<B> flags(1u << 30);
+    check(tags.read((char *)flags.data(), flags.size()) && tags.peek() == EOF);
+    U h, p, keep = 0;
+    while (blocklist >> h >> p)
+        if (!flags[h >> 2]) {
+            U j = lookup(h);
+            check(j && orig[j] == h && !deg[j] && !order[j]);
+            order[j] = ~0u;
+            keep++;
+        }
+    check(blocklist.eof() && keep == 474995);
+    ofstream targets(argv[6]);
+    U extra = 0;
+    for (U j = 1; j <= n; j++) {
+        if (order[j] == ~0u || (order[j] && order[j] <= stall.pivots))
+            continue;
+        targets << orig[j] << "\n";
+        extra++;
+    }
+    check(bool(targets.flush()));
+    // Forbid every member of each unresolved component, including
+    // block labels to be solved last. The target itself is allowed.
+    U number = 0;
+    for (U i = 0; i < flags.size(); i++) {
+        flags[i] = 0;
+        if (bits[i >> 6] >> (i & 63) & 1) {
+            U j = lookup(i << 2);
+            if (j && (!order[j] || order[j] > stall.pivots)) {
+                flags[i] = 1;
+                number++;
+            }
+        }
+    }
+    ofstream out(argv[7], ios::binary);
+    check(bool(out.write((char *)flags.data(), flags.size()).flush()));
+    cout << "extra " << extra << " blocked " << number << " block " << keep << endl;
+    return 0;
+}
+
 int main(int argc, char **argv) {
+    bool grouped = argc == 9 && std::string(argv[1]) == "--components";
+    if (grouped) {
+        argc--;
+        argv++;
+    }
     bool minimum = argc > 1 && std::string(argv[1]) == "--minimum";
     if (minimum) {
         argc--;
@@ -120,6 +238,8 @@ int main(int argc, char **argv) {
             for (int k = 0; k < 128; k++)
                 masks[1 + g * 16384 + j * 128 + k] = norm(a, b, ts[b][j], ws[k]);
     }
+    if (grouped)
+        return components(argv);
     // The missing two low bits are determined by irreducibility:
     // constant term one, and odd population including the leading bit.
     masks.reserve(135000000);

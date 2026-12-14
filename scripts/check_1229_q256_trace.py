@@ -5,7 +5,8 @@ directories from bulk (--forest), quartic, paired, coverage and completion.
 Use --classes 7, 11, 16 or 20 for the ordered reduction, or 3 for the earlier proof.
 Add --recover to --classes 16 or 20 to solve for source parameters.
 Add --forward with --classes 20 --recover for the forward substitution and
-the supplementary pencils.
+the supplementary pencils. Add --components to retain the signed components
+for the paired calculation. Use --workers to check its pencils in parallel.
 Use --hits to reuse the target scanner's hit0, hit1, ... streams.
 --output keeps all regenerated streams. Requires a little-endian host.
 """
@@ -233,6 +234,56 @@ def source_samples(hit, table, coefficient):
                     raise ArithmeticError('quartic lookup mismatch')
 
 
+def component_pencil(row):
+    from check_1229_q256_block import polynomial, support
+    h, a, n = row
+    if not (0 <= h < 2**32 and 0 <= a < 2**32 and 0 <= n < 65536):
+        raise ArithmeticError('invalid component pencil')
+    target = polynomial(2**32+h)
+    if target.factor()[1] != [(target, 1)]:
+        raise ArithmeticError('reducible component label')
+    return h, support(h, a, n, True)
+
+
+def check_components(targets, blocked, cert, workers):
+    from concurrent.futures import ProcessPoolExecutor
+    check_digest(targets, '55d07aaefee112a7683034de36b747334acbd7fa5ede7d13bfdd5393df86c792')
+    check_digest(blocked, '8222c2490d412cd6ee250672ec0bfcecaa3e9bc71d36fe8b6febf37658401359')
+    missing = set(map(int, targets.read_text().splitlines()))
+    flags = blocked.read_bytes()
+    rows = [tuple(map(int, line.split())) for line in cert.read_text().splitlines()]
+    if len(missing) != 7387 or len(rows) != len(missing) or flags.count(1) != 484953:
+        raise ArithmeticError('component counts')
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        for h, labels in pool.map(component_pencil, rows, chunksize=8):
+            if h not in missing or {v for v in labels if flags[v >> 2]} != {h}:
+                raise ArithmeticError('unresolved component support')
+            missing.remove(h)
+    if missing:
+        raise ArithmeticError('missing component pencil')
+
+
+def grouped(args, path, paired, table, tags, block, roots, other):
+    from check_1229_q256_block import DATA
+    check_digest(roots, '6eebc6af711bca3bad008417f43be7d831db355e748c6d0991034c3dad3fdbcd')
+    targets, blocked = path/'targets', path/'blocked'
+    log = subprocess.check_output([args.peel.resolve(), '--components', paired, roots,
+                                   table, tags, block, targets, blocked], text=True)
+    print(log, end='', flush=True)
+    for line in ('labels 8538955 occurrences 68186350',
+                 'present 8057070 pivots 8056823 stall 8056573 unresolved 497 in 250 rows',
+                 'extra 7387 blocked 484953 block 474995'):
+        if line not in log.splitlines():
+            raise ArithmeticError('component pivots')
+    cert = DATA/'degree-1229-q256-components.txt'
+    check_components(targets, blocked, cert, args.workers)
+    # The trace program already included the 474995 retained block labels.
+    total = other+8056573+7387
+    if total != 92403487:
+        raise ArithmeticError('component total')
+    print('Combined pivots', total, 'remaining', 134215680-total)
+
+
 def run(args, path):
     paired, extra = args.paired/'equations', args.coverage/'extra'
     cubic, joint, full = args.bulk/'equations', args.quartic/'joint', args.completion/'full'
@@ -267,6 +318,9 @@ def run(args, path):
         mode = ['--recover', *maps, (args.hits or path)/'hit', *mode]
     if args.forward:
         mode.insert(0, '--minimum')
+    if args.components:
+        roots = path/'roots'
+        mode = ['--components', roots, *mode]
     result = subprocess.check_output([args.trace.resolve(), *mode, cubic, full, table, block, tags,
                                       *streams], text=True)
     print(result, end='', flush=True)
@@ -286,6 +340,10 @@ def run(args, path):
             raise ArithmeticError('source pivots')
         expected += sum(r for a, m, r in counts)
     check_digest(tags, tags_digest)
+    if args.components:
+        if 'free 8538955 nonzero 9529449' not in result.splitlines():
+            raise ArithmeticError('component counts before projection')
+        return grouped(args, path, paired, table, tags, block, roots, other)
     cmd = [args.peel.resolve(), paired, cubic, full, args.bulk/'product.txt',
            args.bulk/'seroussi.txt', pivots, tags]
     if args.forward:
@@ -321,7 +379,13 @@ if __name__ == '__main__':
     parser.add_argument('--classes', type=int, choices=sorted(EXPECTED), default=3)
     parser.add_argument('--recover', action='store_true')
     parser.add_argument('--forward', action='store_true')
+    parser.add_argument('--components', action='store_true')
+    parser.add_argument('--workers', type=int, default=1)
     args = parser.parse_args()
+    if args.components and not args.forward:
+        parser.error('--components requires --forward')
+    if args.workers < 1:
+        parser.error('--workers must be positive')
     if args.forward and not (args.recover and args.classes == 20):
         parser.error('--forward requires --classes 20 --recover')
     if args.recover and args.classes not in (16, 20):

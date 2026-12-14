@@ -323,12 +323,19 @@ U recover(bool minimum, Forest &g, U a, const std::string &prefix, const std::st
 }
 int main(int argc, char **argv) {
     std::string maps, hits;
+    std::string roots;
+    if (argc > 2 && std::string(argv[1]) == "--components") {
+        roots = argv[2];
+        argv += 2;
+        argc -= 2;
+    }
     bool minimum = argc > 1 && std::string(argv[1]) == "--minimum";
     if (minimum) {
         argc--;
         argv++;
         check(argc > 3 && std::string(argv[1]) == "--recover");
     }
+    check(roots.empty() || minimum);
     U recovered = 0;
     if (argc > 3 && std::string(argv[1]) == "--recover") {
         maps = argv[2];
@@ -433,9 +440,24 @@ int main(int argc, char **argv) {
         std::cout << argv[i] << std::endl;
         g.close();
     }
-    g.peel();
-    if (ordered)
-        g.finish();
+    if (!roots.empty()) {
+        // Before the pending-row peel, keep the signed components intact.
+        std::vector<U> values(g.par.size());
+        U free = 0, nonzero = 0;
+        for (U i = 1; i < values.size(); i++) {
+            U v = g.find(i);
+            values[i] = v;
+            nonzero += v != 0;
+            free += (v >> 1) == i;
+        }
+        std::ofstream out(roots, std::ios::binary);
+        check(bool(out.write((char *)values.data(), values.size() * 4).flush()));
+        std::cout << "free " << free << " nonzero " << nonzero << std::endl;
+    } else {
+        g.peel();
+        if (ordered)
+            g.finish();
+    }
     if (ordered) {
         // Restore the same exclusion table as in separate reduction.
         for (auto &v : tags)
