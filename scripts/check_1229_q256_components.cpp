@@ -64,7 +64,16 @@ struct Component {
 
 int main(int argc,char** argv) {
     if(argc!=8) return 2;
-    auto eqs=read_equations(argv[1]);
+    // Read the original three-label binary format unchanged. New compact
+    // polynomials can have as many as five quartics, with multiplicity.
+    struct WideEquation { U labels[5]; };
+    std::vector<WideEquation> eqs;
+    {
+        auto base=read_equations(argv[1]);
+        eqs.reserve(base.size()+120000);
+        for(const auto& e:base)
+            eqs.push_back({e.labels[0],e.labels[1],e.labels[2],0,0});
+    }
     size_t old_count=eqs.size();
     std::ifstream extra(argv[5]);
     std::string line;
@@ -72,16 +81,16 @@ int main(int argc,char** argv) {
         std::istringstream tokens(line);
         uint64_t v;
         for(int j=0;j<3;j++) require(bool(tokens>>v));
-        Equation e{};
+        WideEquation e{};
         int n=0;
         while(tokens>>v) {
-            require(n<3 && (v>>32)==1 && (v&1));
+            require(n<5 && (v>>32)==1 && (v&1));
             e.labels[n++]=v;
         }
         require(n>0 && tokens.eof());
         eqs.push_back(e);
     }
-    require(extra.eof() && (eqs.size()-old_count==49253 || eqs.size()-old_count==104975));
+    require(extra.eof() && (eqs.size()-old_count==49253 || eqs.size()-old_count==104975 || eqs.size()-old_count==106366));
     std::vector<U> masks{0};
     for(const auto& r:eqs) for(U h:r.labels) if(h) masks.push_back(h);
     std::sort(masks.begin(),masks.end());
@@ -145,8 +154,8 @@ int main(int argc,char** argv) {
     for(U i=0;i<eqs.size();i++) {
         int count=0;
         for(U v:eqs[i].labels) if(v) {
+            if(degree[v] && adjacent[v][degree[v]-1]==i) continue;
             require(degree[v]<5);
-            for(int j=0;j<degree[v];j++) require(adjacent[v][j]!=i);
             adjacent[v][degree[v]++]=i;
             count++;
         }
@@ -157,11 +166,12 @@ int main(int argc,char** argv) {
     for(U i=0;i<eqs.size();i++) if(!seen[i]) {
         Component t;
         int incidences=0;
+        uint64_t norm_product=1;
         t.row[t.m++]=i;
         seen[i]=1;
         for(int j=0;j<t.m;j++) {
+            unsigned norm2=0;
             for(U v:eqs[t.row[j]].labels) if(v) {
-                incidences++;
                 int h=0;
                 while(h<t.n && t.label[h]!=v) h++;
                 if(h==t.n) {
@@ -175,8 +185,12 @@ int main(int argc,char** argv) {
                         t.row[t.m++]=s;
                     }
                 }
-                t.data[h][j]=1;
+                if(!t.data[h][j]) incidences++;
+                norm2+=2*t.data[h][j]+1;
+                t.data[h][j]++;
             }
+            norm_product*=norm2;
+            require(norm_product<=2187U*2187U);
         }
         for(int h=0;h<t.n;h++) {
             t.data[h][t.m]=w[t.label[h]].x;
