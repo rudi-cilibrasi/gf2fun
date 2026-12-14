@@ -1,0 +1,93 @@
+\clearpage
+\section{An index interval and 3652 ways to finish the period test}
+\label{sec:1229-period-3200}
+
+\begin{theorem}
+Let \(r\) be any of the 639144 four-test survivors in degree
+1229 and \(a\) the period coordinate. Take the 3201 masks of
+Section~\ref{sec:1229-order-358111} and remove mask 11341.
+If the remaining 3200 projected logarithms are supplied and
+verified, then \(\ord(r)>2^{1157.298}\).
+Either \(r\) is primitive or its index is a single prime in
+\[
+        3662455704519218646349 < I \le 3839005727392467942512 .
+\]
+Any one additional logarithm from a fixed list of 3652 choices
+proves primitivity. In the prime-index case every one of these
+3652 values generates the full multiplicative group together with
+\(r\).
+\end{theorem}
+
+\begin{proof}
+Write \(H=\langle r\rangle\), and use \(a=z+z^{-1}\) for
+\(z\) of order 2459. Each verified projected logarithm places its
+value in \(H\) since the kernel of powering by \(K\) lies in \(H\).
+The previous substitution rules recover 6942 masks. We give 3509
+additional rules.
+
+\paragraph{Affine changes of exponents.}
+For a finite support \(S\subseteq[0,169]\) let
+\[
+       N_S(T)=(|S|\bmod 2)+\sum_{i<j,\ i,j\in S}D_{j-i}(T).
+\]
+At \(a\) this is the product of the sums of \(z^i\) and of
+\(z^{-i}\) over \(S\). For \(S'=qS+b\bmod2459\) and
+\(2^j\equiv\pm q\bmod2459\), we have
+\(N_{S'}(a)=N_S(a)^{2^j}\) since the shifts cancel.
+For example \(q=27,\ b=2\) sends
+\(\{0,4,6,91,93,97\}\) to
+\(\{0,2,54,110,162,164\}\).
+Factor both polynomials over the binary field and subtract the
+first multiplicity vector times \(2^j\) from the second.
+Thirteen such relations each have a single new mask with unit
+coefficient modulo \(2^{1229}-1\), meaning invertible there.
+Thus its projected logarithm follows by linear substitution.
+
+\clearpage
+\paragraph{Further compositions.}
+Use the relation \(P(D_k(a))=P(a)^{2^j}\) with
+\(2^j\equiv\pm k\bmod2459\). The supplied sources and multipliers
+give the following numbers of additional single pivots.
+\[
+ \begin{array}{c|rrrrr}
+ k&3&5&7&11&13\\\hline
+ \text{new masks}&2028&1375&78&10&5
+ \end{array}
+\]
+All new pivots are the largest masks in their rows, so a single
+increasing pass suffices. In total 10451 masks are covered.
+
+\paragraph{The index test.}
+Keep the directed weights from Section~\ref{sec:1229-order-358111}.
+With these counts the quotient \(Q(J)\) is increasing in the
+putative lower bound \(J\) for the index, since it subtracts a
+positive constant divided by \(J\).
+For \(B=3839005727392467942512\) the exact rational checks give
+\[
+                       Q(B)\le1227<Q(B+1).
+\]
+Thus \(I\le B\). With \(J_0=3662455704519218646349\), every
+prime of \(I\) exceeds \(J_0\), and \(B<J_0^2\).
+Also \((2^{1229}-1)^{1000}>B^{1000}2^{1157298}\).
+These prove the index and order bounds.
+
+Among the irreducible masks through degree 16 outside the closure,
+increase the listed count in any one occupied degree by one and
+recompute the multiplicities of unlisted factors in the directed
+test. The scores at \(J_0\), rounded down to three decimals, are
+\[
+ \begin{array}{c|rrr}
+ \text{degree}&13&15&16\\\hline
+ \text{choices}&5&1601&2046\\
+ Q&1227.168&1227.046&1227.007
+ \end{array}
+\]
+Hence if \(H\) is proper none of these values is in it.
+Every nonidentity element of the prime-order quotient generates
+that quotient, proving the last assertion.
+\end{proof}
+
+Run \path{scripts/check_1229_period_3200.py} to check the
+relations, counts and rational inequalities. It accepts the same
+logarithm submission options as the preceding verifier. The 3200
+logarithms remain unknown.
