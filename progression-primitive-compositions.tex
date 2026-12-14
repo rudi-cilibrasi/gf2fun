@@ -1,0 +1,225 @@
+\clearpage
+\section{Primitive compositions with three exponents in arithmetic progression}
+\label{sec:progression-primitive-compositions}
+
+For $j\ge0$ put
+\[
+ u_j=\frac{2^{j+2}-(-1)^j}{3},\qquad
+ \lambda=\sum_{j\ge1}\frac{\log_2 u_j}{2^{j+2}},\qquad
+ \alpha=\frac{1+\lambda}{2}.
+\]
+Then $0.81014151496<\alpha<0.810141514965$. The inner polynomial
+\[
+                h(X)=X^{2b}+X^{b+1}+X^2
+                    =X^2(1+X^{b-1}+X^{2(b-1)})
+\]
+makes it possible to count cancellations within each power of $h$.
+This improves the exponent $209/250$ for the original polynomial
+in Sections~\ref{sec:dyadic-sublinear-primitive-compositions}
+and~\ref{sec:mixed-even-primitive-compositions} in the cases below.
+
+\begin{theorem}
+Let $d=2b$ be divisible by four, $n=dk$, $k\to\infty$, and assume
+\[
+                  \limsup (d+1)\log_2(d)/k<1/4 .
+\]
+There are $2^{k-o(k)}$ distinct primitive binary polynomials
+$F=M(h)$ of degree $n$ with
+\[
+                  \operatorname{wt}(F)\le k^{1+\lambda+o(1)} .
+\]
+All six binary fractional linear images of a root have distinct
+primitive minimal polynomials. If $d=k^{1-o(1)}$, the same count holds
+with $\operatorname{wt}(F)=k^{1+\lambda+o(1)}$ in the sense that
+$\log_k\operatorname{wt}(F)\to1+\lambda$ uniformly on the selected family.
+\end{theorem}
+
+\begin{corollary}
+For each fixed odd $m$, in all sufficiently large degrees $n=m2^a$
+one can take
+\[
+ \operatorname{wt}(F)=n^{\alpha+o(1)},\qquad
+ \operatorname{wt}(F(X+1))\le n^{1/2+(\log_2 3)/4+o(1)}.
+\]
+The first bound and the six primitivity conclusions also hold uniformly
+for $n=2^a s^2$ with $s$ odd and $2^a\ge64\log_2 n$.
+In particular the minimum primitive weight in both classes is at most
+$n^{0.810142}$ eventually.
+\end{corollary}
+
+\paragraph{The splitting group.}
+Over an algebraic closure the derivative $h'=X^b$ has its only zero at
+zero. The local degree there is two and the other $d-2$ roots over zero
+are simple. The simple roots lift to the geometric completion and the
+ramified separable quadratic gives a transposition.
+
+The action is primitive. Otherwise an intermediate field gives a
+decomposition $h=A(B)$ with both degrees greater than one by
+L\"uroth's theorem and the unique pole at infinity. Indeed one can
+move the intermediate place below infinity to infinity, so both maps
+are polynomials. If $A'$ has a zero $z$, every root of $B-z$ must be
+zero. Then $B-z$ is a monomial, impossible because the positive
+exponents of $h$ have gcd one. Otherwise $A'$ is a nonzero constant,
+so $\deg B\ge b+1$ by the derivative, contradicting $\deg B\le d/2$.
+The conjugates of the transposition therefore give a connected graph
+and generate $S_d$. The arithmetic group is also $S_d$.
+
+\paragraph{Sign and coefficient conditions.}
+For $t\in\mathbb F_{2^k}^\times$ the fibre sign is
+\[
+            \eta(t)=(-1)^{\operatorname{Tr}(t^{1-b}+b/2)} .
+\]
+To check it, take the integer lift $f=X^{2b}+X^{b+1}+X^2+T$.
+The resultant of its even and odd parts in $X^2$, squared, gives
+$\operatorname{disc}_+(f)=T^b$. Write $B=(b+1)X^b+2X$.
+At the nonzero roots $\beta$ of $B$ one has
+$\beta^{b-1}=-2/(b+1)$ and
+$f(\beta)=T+c\beta^2$ for $c=1-2/(b+1)+4/(b+1)^2$.
+Since $b-1$ is odd, the squared roots are all the roots of
+$Y^{b-1}=4/(b+1)^2$. Consequently, working with odd denominators,
+\[
+ \operatorname{Res}(f,B)=
+ T(b+1)^{2b}\bigl(T^{b-1}+4c^{b-1}/(b+1)^2\bigr)
+ \equiv T^b+4T\pmod8 .
+\]
+In replacing $B$ by $f'=B+2bX^{2b-1}$ only the linear correction
+in $2b$ matters. Relative to the displayed resultant its coefficient
+modulo two is $\sum_{\rho:f(\rho)=0}\rho^{b-1}=1$ by Newton's identity,
+working with $T$ inverted. The ordinary discriminant sign is
+$(-1)^b=1$. Thus $\operatorname{disc}(f)\equiv(1+2b)T^b+4T\bmod8$.
+The Berlekamp formula used in
+Section~\ref{sec:scattered-coefficient-primitive-compositions} gives the
+stated trace. The sign character has Swan conductor $b-1$ at zero.
+
+Put $M_t(Y)=\prod_{i=0}^{k-1}(Y+t^{2^i})$ and prescribe
+\[
+                  M_t(Y)\equiv 1+\epsilon Y\pmod {Y^b},
+          \qquad \epsilon=1+kb/2\bmod2.
+\]
+The coefficients at the low end are the elementary symmetric functions
+of the conjugates of $t^{-1}$. Newton's recurrence gives
+$\operatorname{Tr}(t^{-j})=\epsilon^j$ for $1\le j<b$.
+This enforces the negative sign of the $d$-cycle.
+
+We record the count with any additional zero coefficients giving
+$r=o(k)$ fixed bits in total below the leading term. The prime estimate
+of Section~\ref{sec:scattered-coefficient-primitive-compositions} gives
+$\gg 2^{k-r}$ parameters of full degree with these bits, on which
+$1-\eta=2$. Apply the three simultaneous prime-index tests of
+Section~\ref{sec:dyadic-sublinear-primitive-compositions} to the
+$d$-cycle twist. The required valuations are unchanged. Over zero any
+pair of labels can be the two vanishing roots of valuation one, and
+over one exactly one translated root vanishes simply since
+$h(1)=h'(1)=1$. These force both Kummer exponents to vanish in any
+geometrically trivial mixed term, by the pair and singleton tests
+there. The abelianization contributes only the sign besides the
+principal term. The larger sign conductor is $O(d)$, absorbed in the
+base estimate since $d=o(k)$. The splitting genus bound uses only
+$d$ rational root fields of degree $d$. Hence the same sieve error
+\[
+       (d^{d+1}+d!k)2^{3k/4}
+                \exp(O(\log n\log\log(3n)))
+\]
+is exponentially smaller than $2^{k-r}$. The relative norms of $z,z+1$
+are $t,t+1$, so the same removal of coincident projective orbits costs
+$O(d!k2^{k/2})$. Dividing by at most $n$ points per polynomial leaves
+\[
+          \gg \frac{2^{k-r}}{n(1+\log n)^3}
+          \tag{*}
+\]
+distinct compositions with the asserted primitivity properties.
+
+\paragraph{Weights from binary runs.}
+Write $D(Z)=1+Z+Z^2$. If the maximal runs of ones in $i$ have
+lengths $j_1,\ldots,j_s$, then
+\[
+        w(i)=\operatorname{wt}(h^i)=\operatorname{wt}(D^i)
+                    =\prod_{\nu=1}^s u_{j_\nu}.
+\]
+Indeed the lower part below a separating zero at position $v$ has
+degree at most $2(2^v-1)$, while all upper exponents are multiples
+of $2^{v+1}$. For one run put $q=2^j$. Below degree $q$ the coefficients
+of $D^{q-1}$ agree with $(1+Z)/(1+Z^3)$, by $D^q=1+Z^q+Z^{2q}$.
+Reflection about $q-1$ gives the other half. Counting residues zero
+and one modulo three, with the middle counted once, gives $u_j$.
+
+For a uniform $L$-bit word, $\log_2 w(i)$ has mean $\lambda L+O(1)$.
+Indeed an interior run of length $j$ starts with probability
+$2^{-j-2}$ at each eligible position. Boundary corrections and the
+tail contribute $O(1)$ since $\log_2 u_j\le j+1$.
+Changing one bit joins or separates two runs, with ratio
+$u_{a+c+1}/(u_a u_c)$ or its inverse, allowing empty runs.
+As $2^j\le u_j\le 2^{j+1}$, the logarithm changes by at most two.
+Revealing the bits successively gives martingale differences bounded
+by two, hence variance at most $4L$. The number of ones has variance
+$L/4$.
+
+Take $L=\lceil\log_2(k+1)\rceil$. Outside the low congruence require
+zero at indices $i<k$ where either
+\[
+     \log_2 w(i)>\lambda L+2L^{2/3}
+      \quad\text{or}\quad
+     \operatorname{popcount}(i)>L/2+2L^{2/3}.
+\]
+By Chebyshev these cost $o(k)$ bits. The leading contribution
+$h^k$ has weight at most $2k+1$ by the degree of $D^k$.
+Adding all weights proves the upper bound.
+
+\paragraph{How much cancellation between powers is possible?}
+Suppose $d=k^{1-o(1)}$. Take the interval $b\le i\le2b-2$ and
+$J=\lceil\log_2(2b)\rceil\le L$. All but $o(b)$ of these indices
+have $\log_2 w(i)$ within $J^{2/3}$ of $\lambda J$ and popcount
+within $J^{2/3}$ of $J/2$. They are free bits. Each has its own
+residue $2i\bmod(b-1)$ since $b-1$ is odd, and every term of $h^i$
+lies in that residue. Fix all the other free coefficients.
+For each selected bit, at least one choice gives weight at least
+$w(i)/2$ in its residue, by the triangle inequality for Hamming
+distance. These choices act on disjoint sets of exponents. Under
+uniform free bits, fewer than a quarter succeeding has probability
+$\exp(-\Omega(b))$ by the binomial tail bound. This is negligible
+compared with the fraction in~$(*)$. Hence the same exponential count
+attains weight at least $b^{1+\lambda-o(1)}$. This lower estimate
+concerns the selected family, not the minimum over primitive polynomials.
+
+\paragraph{The translated chart and the degree classes.}
+When $b$ is a power of two, write $U=X^b,V=X$. Then
+\[
+ h(X+1)=1+U^2+UV+V^2+U+V .
+\]
+In the $i$th power, each one bit contributes at most one binary unit
+in either coordinate of an exponent pair, or one in both at the
+same position. Adding any of these contributions increases the
+number of occupied positions in the bitwise union by at most one.
+For simultaneous addition at position $v$, let the carries stop
+at $p\le q$ after interchanging coordinates if needed. If $p<q$,
+position $p$ was already occupied in the second coordinate, so only
+$q$ can be new. This also proves the bound if there is no carry.
+
+Thus the nonleading contributions use pairs with at most
+$L/2+2L^{2/3}$ occupied positions among $L+1$ bits. There are at most
+$2^{L+1}3^{L/2+2L^{2/3}}$ such pairs by choosing the occupied
+positions and assigning one of three patterns to each.
+For $n=m2^a$ take the largest power of two $d\le\sqrt{n/(4\log_2 n)}$.
+Eventually $d\mid n$, the leading translated term has weight at most
+$6^{\operatorname{popcount}(m)}$, and $k=n^{1/2+o(1)}$.
+For $n=2^as^2$ take the largest $d=2^j s$ below or equal to the
+same cut-off. The hypothesis makes $4s$ available and $j\le a$.
+In both cases $(d+1)\log_2 d/k\le1/8+o(1)$ and
+$d=k^{1-o(1)}$. These choices prove the corollary.
+
+\paragraph{Finite checks.}
+In degree 256 the following rows give six distinct primitive
+polynomials each. The final columns give the weights of $F$, $F(X+1)$
+and $F^*(X+1)$, with $F^*$ the reciprocal.
+\[
+\begin{array}{r|l|rrr}
+ b&M(Y)& & &\\\hline
+ 16&Y^8+Y^6+Y^3+Y^2+1&17&41&99\\
+ 4&Y^{32}+Y^{16}+Y^5+Y^3+Y^2+Y+1&23&29&121
+\end{array}
+\]
+The verifier \path{scripts/check_progression_primitive_compositions.py}
+checks the complete order factorizations and field powers, 16 integral
+discriminants, 456 fibre signs and the two support arguments on small
+powers. It bounds $\lambda$ by rational logarithm intervals through
+$j=48$ with tail at most $52/2^{50}$.
