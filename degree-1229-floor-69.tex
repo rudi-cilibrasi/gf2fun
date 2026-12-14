@@ -1,0 +1,63 @@
+\clearpage
+\section{A 69-bit lower bound on degree-1229 cofactor primes}
+\label{sec:1229-floor-69}
+
+\begin{theorem}
+Every prime divisor of the composite cofactor $C$ of $2^{1229}-1$
+exceeds the bound
+\[
+  675\,272\,797\,510\,261\,798\,345>2^{69}.
+\]
+All $639\,144$ irreducible pentanomials passing the four known prime
+tests have root order greater than $2^{355}$.
+\end{theorem}
+\begin{proof}
+Keep the notation of Section~\ref{sec:1229-small-factor-floor}.
+If $p\mid C$ is prime and $p\le2^{73}$, write
+$p=1+2458tq$ with $q$ prime, $q>V=124724492279140068$.
+Since the order of 2 is odd, $p\equiv\pm1\bmod8$.
+This rules out $t=2$. We will extend the bound on $q$ to
+$U=274724490443556468$ for $t=1$. Since $U<3V$, all $t\ge3$
+already give $p>1+2458U$.
+
+Use the same base $z$ as in the nine earlier windows.
+It has order $q$ modulo $p$. Six further GMP-ECM 7.0.5 $P-1$
+windows use the wheel $1450103655$, transform length $2^{24}$
+and first set size $7907328$. In each row the first column gives
+the requested lower endpoint in units of $10^{15}$, with requested
+width $25$ in those units. The other columns give the effective
+interval from the transform parameters.
+\[
+\begin{array}{r|r|r}
+ &\text{lower}&\text{upper}\\\hline
+124&123999998320294782&149724491006473698\\
+149&148999999947835722&174724492634014638\\
+174&173999998675169352&199724491361348268\\
+199&198999997402502982&224724490088681898\\
+224&223999999030043922&249724491716222838\\
+249&248999997757377552&274724490443556468
+\end{array}
+\]
+These intervals overlap and every possible $q$ is coprime to the wheel.
+For $t=1$, a prime $q\equiv2\bmod3$ would make $p$ a multiple of
+three. The CRT decomposition of the evaluation sets in
+Section~\ref{sec:1229-small-factor-floor} excludes exactly thirty
+of the sixty blocks per window on this ground. The retained block
+numbers, starting at one, are
+\[
+  1,\ldots,20,\quad 22,23,24,26,27,29,31,33,36,40.
+\]
+Every one of the $180$ corresponding evaluation products is coprime
+to $C$. If $V<q\le U$ for $t=1$, one of those products would
+vanish modulo $p$. This proves the bound for small $p$, and the
+remaining primes exceed $2^{73}>1+2458U$.
+
+For the four-test survivors the root order is divisible by the
+four-prime product $K$ and at least one prime of $C$, as in
+Section~\ref{sec:1229-fourteen}. Now $K(1+2458U)>2^{355}$.
+\end{proof}
+
+The receipt is \path{data/degree-1229-floor-69.json}. Run
+\path{scripts/check_1229_floor_69.py} to check it together with
+the previous intervals. Option \texttt{--replay} repeats the new
+windows through their fortieth products.

@@ -159,8 +159,8 @@ def check_full(row, base, lower, upper, previous_end):
     return bounds[1]
 
 
-def replay(i, *, args, base, archive, full_count):
-    lo, hi = EDGES[i:i+2]
+def replay(i, *, args, base, archive, full_count, edges=EDGES):
+    lo, hi = edges[i:i+2]
     if i < full_count:
         row = run_window(args, f'selective-{i+1}', lo, hi, base, 6500 if i < 4 else 12500)
     else:
