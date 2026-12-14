@@ -1,0 +1,178 @@
+\clearpage
+\section{Two hundred conjugates suffice in degree 1229}
+\label{sec:1229-balanced-200}
+
+\begin{theorem}
+For any irreducible binary polynomial of degree 1229, delete any
+three conjugates. The polynomial is primitive if and only if the
+products on the 200-element subsets of the remaining conjugates
+are distinct. Without deletions, a single exterior power of any
+fixed rank from 200 through 1029 has squarefree characteristic
+polynomial if and only if the polynomial is primitive.
+
+Fix $200\le a,b\le360$. Any nonprimitive root passing the four
+known prime tests admits more than $1.2\cdot10^{18}$ unordered
+pairs of disjoint subsets of conjugates of sizes $a,b$ giving
+equal products. The same pairs work simultaneously for all
+roots missing the same prime.
+\end{theorem}
+
+We use a joint polynomial inequality for five real variables.
+It treats the signed weight and the two capacities together,
+using the fifth and sixth moments of just the first harmonic.
+
+\paragraph{Reduction.}
+Keep $n=1229$, $M=2^n-1$, $p\mid C$ prime, $j$ uniform modulo $p$,
+and the notation of Section~\ref{sec:1229-balanced-202}. It suffices
+to show that with probability greater than $0.00197$ we have
+\[
+ 13/15<Y_g(j)/10<76/15,\qquad
+ Y_h(\pm j)/25<5777/1200.                                      \tag{1}
+\]
+Indeed, except at zero, these are precisely $360\le W\le400$,
+$P-T_+\le200$ and $Q-T_-\le200$. After exchanges, both sizes
+are at most 200 and each can be increased to any desired size
+through 360. There are more than
+$(0.00197p-1)/2>1.2\cdot10^{18}$ unordered pairs.
+For a missed known prime, the table of
+Section~\ref{sec:1229-balanced-203} already gives both sides at
+most 200 with both available maxima above 360.
+
+For equal sizes 200 the unused 829 positions permit common
+padding through size 1029. At least $1229-3\cdot400=29$
+rotations avoid three prescribed positions. Thus the number of
+unordered disjoint collisions after those deletions for a
+nonprimitive four-test survivor exceeds
+$1.2\cdot10^{18}\cdot29/1229>2.83\cdot10^{16}$.
+The rest follows as in Section~\ref{sec:1229-balanced-202}.
+Even with these reductions, enumeration remains impractical.
+
+\clearpage
+\paragraph{The joint moments.}
+Write $U_a=\sum_{t\in\langle2\rangle}\exp(2\pi i atj/p)$.
+Use variables, in the indicated order,
+\[
+ (x,y,z,w,v)=
+ \left(\frac{U_1+U_{-1}}{50},\frac{X_g(j)}{10},
+ \frac{X_h(j)}{25},\frac{X_h(-j)}{25},\frac{U_1-U_{-1}}{50i}\right).
+\]
+The rounded polynomials are exactly those of
+Section~\ref{sec:1229-balanced-202}. The middle three coordinates
+approximate the three quantities in (1) with respective mean
+squared errors below $0.00414,0.024288,0.024288$.
+
+We compute every joint moment through total degree four. There
+is a short way to use the 2189221 verified keys of the preceding
+section without rebuilding the large tables. The signed frequency
+list $A$ has 60 entries. Single frequencies and products of two
+orbit sums require just
+\[
+ a,\qquad a+2^i b,\quad a,b\in A,\quad 0\le i\le614,
+\]
+since larger shifts can be swapped and rotated. For $i=0$ keep
+the ordered pair once, and for $i>0$ include both orders of the
+two coefficient vectors. This uses
+$U_a U_b=\sum_{i=0}^{1228}U_{a+2^i b}$.
+
+For $0\le i<14$ remove powers of two from the integer frequency,
+leaving zero unchanged. Including the singles gives 25621 labels.
+For each $14\le i\le614$ give all 3600 ordered pairs different
+fresh labels. Since every label maps to one key and
+\[
+                 25621+601\cdot3600=2189221,
+\]
+the map is bijective. The longer shifts therefore need just one
+copy with multiplicity 601. The zero orbit has $U_0=n$.
+All other orbit sums are orthogonal with squared norm $n$.
+Inner products of the expansions of linear and quadratic
+monomials give all required moments by Gaussian integer
+arithmetic after scaling the five coordinates by $5\cdot10^6$.
+
+\clearpage
+\paragraph{Higher moments on two coordinates.}
+We also need the moments $\mathbb E x^{k-t}v^t$ for $k=5,6$.
+In these expansions a signed sum of $k$ powers of two contributes
+exactly when it vanishes modulo $p$. By
+Section~\ref{sec:1229-sparse-exponents} this is equivalent to
+vanishing modulo $M$, since $p$ is outside the two small primes.
+
+Here is a cyclic integer carry calculation. Write $s_i$ for the
+net signed count at position $i$. We require
+\[
+                2c_{i+1}=c_i+s_i,\qquad c_n=c_0 .
+\]
+Indeed $c_0=\sum_i 2^i s_i/M$ by telescoping. If this quotient
+is integral, the corresponding quotients for the rotated lists
+are integral as well and give the unique solution. All carries
+are in $[-6,6]$ by the recurrence at a position of maximum
+absolute carry.
+
+Count labelled tuples with at most six entries by carrying the
+start and current carry, total number of entries and total
+negative count. If $l$ entries have already been placed, adding
+$r$ entries at a position with $h$ negative has multiplicity
+$\binom{l+r}r\binom rh$, interleaving the new labels and assigning
+their signs. Use $s_i=r-2h$ and retain integral carries.
+After $n$ steps close the cycle. Divide the count at total $k$
+and negative count $b$ by $\binom kb$ to prescribe any particular
+sign pattern with $b$ minuses. In the moment expansion each such
+tuple has coefficient $50^{-k}(-i)^t(-1)^q$ where $q$ of the
+last $t$ signs are negative. Odd $t$ gives zero by negation.
+The verifier compares this independent calculation with all the
+overlapping moments through degree four. For example,
+\[
+ \mathbb E x^6=14.34354062272,\qquad
+ \mathbb E x^4v^2=2.857088116352,\qquad
+ \mathbb E v^6=14.16980682304.
+\]
+
+\clearpage
+\paragraph{A certificate for the intersection.}
+Let $P$ be the polynomial with the 139 coefficients in
+\path{data/degree-1229-balanced-200.json}, after dividing by the
+recorded positive denominator. Use all monomials through degree
+four followed by the degree-five and degree-six monomials in
+$x,v$. Write $c,d$ for the two positive penalty coefficients.
+
+We check $P\le1$ globally. For each desired strict inequality on
+the approximating coordinates let $L$ be its affine slack,
+positive on the desired side, and $e$ its penalty:
+\[
+\begin{array}{c|c}
+ L&e\\\hline
+ y-13/15,\quad 76/15-y&c\\
+ 5777/1200-z,\quad 5777/1200-w&d
+\end{array}
+\]
+For each row and each slack the certificate proves
+\[
+ P\le0\ \ (L\le0),\qquad P\le e L^2\ \ (L\ge0).
+\]
+If (1) fails, take a failed inequality. If its approximate slack
+is positive it is bounded by the absolute error in that coordinate.
+Thus the indicator of (1) is at least $P$ minus the sum of the
+three squared errors weighted by $c,d,d$. The same error pays for
+either end of the interval on $y$. Exact substitution gives
+\[
+          \mathbb E P-0.00414c-0.048576d>0.0019713,
+\]
+which proves (1).
+
+For clarity, each nonnegative difference on a half-space $H\ge0$
+is given identically as
+\[
+                 B^\intercal R B + H D^\intercal S D .
+\]
+Here $B$ consists of all monomials through degree two plus the
+cubics in $x,v$, and $D$ consists of all monomials through degree
+one plus the quadratics in $x,v$. The global bound needs only
+the first matrix. The 17 symmetric matrices and all coefficients
+use a common denominator. The search used numerical semidefinite
+optimization followed by rational correction. Verification uses
+only exact polynomial comparisons and positive leading principal
+minors for this step.
+
+Run \path{scripts/check_1229_balanced_200.py} for the joint moments
+and the certificate. It uses the prior separation results from
+Sections~\ref{sec:1229-sparse-exponents} and
+\ref{sec:1229-balanced-202}.
