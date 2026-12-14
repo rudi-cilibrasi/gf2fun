@@ -1,0 +1,219 @@
+\clearpage
+\section{A Frobenius argument for grids and an additive basis of 69 powers}
+\label{sec:1229-frobenius-grid}
+
+\begin{theorem}
+Every element of $\mathbb F_{2^{1229}}$ is a sum of at most 69 powers
+of any fixed root of any irreducible binary pentanomial of degree 1229.
+Exactly 70 powers also suffice with repetitions. For four-test survivors
+the bound is 63, for Product it is 58, and for Seroussi and the
+seventh-power pair it is 54.
+\end{theorem}
+
+The key is to remove the size hypothesis from the growth lemma of
+Section~\ref{sec:1229-extra-row}. First consider its original grid
+with $m=|H|$ and $v$ points on the second axis.
+In the small-degree case that proof found
+\[
+       c^{1+mL}=c\qquad(c\in H+H),\qquad
+       L=((q-1)/m)\bmod B,\qquad 0<L<v\le B ,
+\]
+where $B$ is a power of two and $mv\le q-1$.
+Here $1+mL<q$, and $B\mid 1+mL$ since $B\mid q$.
+Put $u=(1+mL)/B<m$. For $h\in H$ we have
+$(1+h)^u=1+h^u$ by taking $B$th powers, since $1+mL$ fixes
+both $h$ and $1+h$. The polynomial
+$(1+X)^u+1+X^u$ therefore has more roots than its degree.
+It is identically zero, so $u$ is a power of two by binary expansion.
+This is impossible since $1+mL$ would give a nonidentity Frobenius
+fixing the additive span of $H$, which is the field.
+
+We give a general version below. It needs neither an explicit remainder
+formula nor a group on either axis. Throughout, $q$ is a power of two.
+For sets in $\mathbb F_q$ all ratios omit zero denominators.
+
+\clearpage
+\paragraph{A grid with one additional row.}
+Let $A,B\subseteq\mathbb F_q$ have sizes $a,b\ge2$. Let $S$ be any
+set spanning the field additively, for instance a binary basis. Put
+\[
+ D=\frac{A+A}{B+B}\ \cup\ \frac{A+A+S}{B},\qquad
+ c_b=\min_{s=1,2,4,8,\ldots}\max(s,b-s).
+\]
+Then
+\[
+                       |D|\ge\min(q,a c_b),\qquad c_b\ge b/2 .
+\]
+For $t$ the largest power of two at most $b$ one has
+$c_b=\min(t,b-t/2)$ by considering $s=t,t/2$.
+
+\begin{proof}
+Take the forms $x+Yy$ with $x\in A$, $y\in B$ and all constant forms
+from $A+S$, discarding duplicates. All collisions occur at parameters
+in $D$. As in Section~\ref{sec:1229-extra-row}, the remainder $R(X,Y)$
+of $X^q-X$ on division by the product of $X$ minus these forms has
+$X$-degree at most $|D|$. Indeed the coefficient of $X^i$ has
+$Y$-degree at most $q-i$ and vanishes at every missing parameter.
+
+Suppose $|D|<\min(q,a c_b)$. Then $ab\le q$ by injectivity at a
+missing parameter. Set $U(X)=R(X,0)+X$, so $\deg U\le |D|$ since
+$0\in D$. On specializing at zero each $x\in A$ occurs at least
+$b$ times. Hence
+\[
+ U(X)\equiv X^q\equiv x\pmod{(X-x)^b}\quad(x\in A),
+ \qquad U(z)=z\quad(z\in A+S).
+\]
+The polynomial is nonconstant. Write $U=V^s$ with $s$ the largest
+power of two possible, so $V'\ne0$. If $s<b$, every $V(X)-V(x)$
+vanishes at $x\in A$ to order at least $\lceil b/s\rceil$.
+Thus
+\[
+ \deg U=s\deg V\ge s\big(1+a(\lceil b/s\rceil-1)\big)>a(b-s).
+\]
+
+\clearpage
+If $\deg V\ge a$, then $\deg U\ge as$, which together with the last
+estimate gives $\deg U\ge a c_b$ whether or not $s<b$.
+Consequently $\deg V<a$. For $z\in S$ write $z^{1/s}$ for its unique
+$s$th root. The polynomial
+\[
+                   V(X+z)+V(X)+z^{1/s}
+\]
+vanishes on $A$ and has degree below $a$. It is identically zero.
+Raising to power $s$ gives $U(X+z)=U(X)+z$. Composing translations
+gives this identity for every $z\in\mathbb F_q$, so $U$ fixes the
+whole field because it fixes $A$. Its degree is below $q$, forcing
+$U=X$. This contradicts the congruence at any $x\in A$ since
+$b\ge2$.
+\end{proof}
+
+\paragraph{Four sums of products.}
+If $A$ spans the field additively, choose $S=A$. For
+$AB=\{xy:x\in A,\ y\in B\}$, put $G=q-1$. Then
+\[
+                  |4(AB)|\ge\min(ab/3,G/2).
+\]
+Indeed a slope in $(A+A+A)/B$ outside $(A+A)/(B+B)$ gives $ab$
+distinct values $x+\lambda y$ on $A\times B$. Multiplying by its
+denominator places them in $4(AB)$. Otherwise $D=(A+A)/(B+B)$.
+Average over its $d$ nonzero slopes. Each off-diagonal pair differing
+in both coordinates contributes once, so some image has at least
+\[
+                 \frac{ab}{1+(a-1)(b-1)/d}
+\]
+points by Cauchy--Schwarz. Multiplication by the denominator again
+puts this image in $4(AB)$. For proper $D$ use
+$2d\ge ab-2\ge(a-1)(b-1)$, and otherwise use $d=G$.
+In particular $v_{4ij}\ge\min(v_i v_j/3,G/2)$ for the subgroup below,
+since $iH$ spans the field by invariance under $H$ and contains a
+nonzero element.
+
+\clearpage
+\paragraph{Unrestricted growth.}
+Let $H$ be a multiplicative subgroup spanning the field additively,
+$m=|H|>1$, $v_j=|jH|$ with repetitions allowed. For every
+$j\ge1$ and every nonempty $Z\subseteq jH$,
+\[
+             |Z+3jH|\ge \frac{|Z|}{3}\min(m,G/v_j).
+\]
+Use $A=S=H$ and $B=jH$. If some $y=d/e\in3H/B$ lies outside
+$D_0=2H/(B+B)$, the map $(h,z)\mapsto h+yz$ is injective on
+$H\times Z$. Write $d=h_1+h_2+h_3$. Multiplying by $e/h_1$ places
+the image in $jH+Z+2jH$.
+
+Otherwise $D_0=D$. Its nonzero size is at least
+$\min(G,mv_j/2)$: for a proper set, the nonzero size is a multiple
+of $m$ by scaling, and the grid bound gives at least $m c_{v_j}-1$
+before rounding up.
+
+\clearpage
+Average collisions on $H\times Z$ over these nonzero slopes.
+With $w=|Z|$ and $L=\min(G,mv_j/2)$, Cauchy--Schwarz gives an image
+of size at least
+\[
+         \frac{mw}{1+mw/L}\ge\frac w3\min(m,G/v_j)
+\]
+since $w\le v_j$. Each off-diagonal pair contributes to at most
+one slope. Write the chosen slope as $(h_1+h_2)/e$ with $e\in B+B$.
+Multiplication by $e/h_1$ puts the image in $2jH+Z+jH$.
+This proves the estimate.
+
+Taking $Z=jH$, then taking $Z$ minimizing $|Z+H|/|Z|$ and using
+the iterated growth estimate of Section~\ref{sec:1229-uniform-order-348},
+gives respectively
+\[
+ v_{4j}\ge \min(mv_j,G)/3,\qquad
+ v_{j+1}\ge v_j\big(\min(m,G/v_j)/3\big)^{1/(3j)} .
+\]
+The first inequality can be sharpened to $\min(mv_j/3,G/2)$ by
+using $Z=jH$ in the full-slope case. For the second, the minimizing
+ratio is at most $v_{j+1}/v_j$ and its $3j$th power bounds
+$|Z+3jH|/|Z|$ from above. Both right sides are nondecreasing in
+the two size inputs.
+
+\paragraph{A consequence in general binary fields.}
+For $m>3$ and $k\ge1$ such that $m^{k+1}>3^{k-1}G$, every field element
+is a sum of $2\cdot4^k$ elements of $H$. Indeed take the least such
+$k$. The first inequality gives
+$v_{4^{k-1}}\ge m^k/3^{k-1}$ by induction up to that point.
+Then $mv_{4^{k-1}}>G$ and hence $mv_{4^{k-1}}\ge q$.
+In fact $T=mv_{4^{k-1}}>q$ since $m$ is odd. Every slope occurs
+and the exact collision bound gives
+\[
+ v_{4^k}\ge
+ \frac{TG}{G+T-m-v_{4^{k-1}}+1}>q/2 ,
+\]
+where the strict inequality follows from $T>q$ and
+$m+v_{4^{k-1}}>2$. This set meets every translate of itself.
+For larger $k$ pad with equal pairs.
+
+\clearpage
+\begin{proof}[Proof of the degree-1229 theorem]
+Keep the four order bounds $M$ and row numbering of
+Section~\ref{sec:1229-translated-directions}. Use integer floors on
+the following lower bounds $V_i$ for $v_i$:
+\[
+ \begin{aligned}
+ V_4&=\lfloor M^2/3\rfloor,&
+ V_5&=\lfloor(V_4^{12}M/3)^{1/12}\rfloor,\\
+ V_{16}&=\lfloor MV_4/3\rfloor,&
+ V_{20}&=\lfloor MV_5/3\rfloor .
+ \end{aligned}
+\]
+Here $MV_4,MV_5\le G$. Interpolation from $H$ gives
+$V_{15}=\lfloor(MV_{16}^{14})^{1/15}\rfloor$.
+For $j=16,17$ use
+$V_{j+1}=\lfloor(V_j^{3j-1}G/3)^{1/(3j)}\rfloor$
+since $MV_j\ge G$.
+\[
+\begin{array}{c|l|r}
+ \text{row}&\text{lengths}&\text{total}\\\hline
+ 0&16,16,16,20&68\\
+ 1&15,16,16,16&63\\
+ 2&18,20,20&58\\
+ 3&17,17,20&54
+\end{array}
+\]
+
+For each of the last three rows, with $s$ lengths, the integer
+comparison $M^{s-2}\prod_i V_i>q^s$ holds, counting repeated indices.
+This gives every target by the invariant-set Fourier bound of
+Section~\ref{sec:1229-extra-row}. In row 0 we have
+\[
+            1229^2 M^2 V_{16}^3 V_{20}>24^2 q^4 .
+\]
+The four sets are invariant under squaring and multiplication by $H$.
+Section~\ref{sec:1229-fourier-cancellation} gives either zero or
+one extra power, and separately either zero or two extra powers.
+Padding by two equal powers in the latter case gives exactly 70.
+\end{proof}
+
+Run \path{scripts/check_1229_frobenius_grid.py} for the integer
+comparisons, 590 subgroup grids, 93 checks of the short Frobenius
+argument and 9276 grids with a binary basis of shifts.
+The driver also checks both growth bounds by enumerating sumsets in
+390 cases. For another 762 cases outside the previous size hypothesis
+it uses groups of order $m$ with $\ord_m(2)=m-1$. Their only binary
+relation is the full sum, by the degree of a generator. Thus
+$v_j$ counts subsets of size at most $j$ of the same parity as $j$,
+since complementary subsets have opposite parity.
