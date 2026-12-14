@@ -1,0 +1,125 @@
+\clearpage
+\section{Simultaneous order tests from 46 degree-57 norms}
+\label{sec:1229-norm-orbits}
+
+Take the two roots $r$ of Section~\ref{sec:1229-degree57} in turn.
+Their taps are $(27,50,77)$ for Product and $(2,6,15)$ for Seroussi.
+Write $G=2^{1229}-1=KC$ with $K$ the product of the four known
+primes. Put $D=\{\pm2^t:0\le t<1229\}$ and $[z]=\{z^d:d\in D\}$.
+The order and the index $I(z)=G/\ord(z)$ are constant on $[z]$.
+
+For each $r$ take $z_0=r$ and the 23 values $z_i$ constructed below.
+Each $[z_i]$, $i>0$, contains the value at $g$ of a binary irreducible
+of degree 1140, hence a norm of a degree-57 place over
+$\mathbb F_{2^{20}}$. Use the following list of orbits:
+\[
+ [z_i]\quad(0\le i<24),\qquad
+ [z_i/z_j^d]\quad(0\le i<j<24,\ d\in D).
+\]
+Call an orbit retained if its index is coprime to $K$.
+
+\begin{theorem}
+All $2\cdot678432$ orbits in the two lists are disjoint, each of size
+2458. Exactly 38 Product orbits and 34 Seroussi orbits fail retention.
+In each list separately the indices of retained orbits are pairwise
+coprime divisors of $C$. In particular any two distinct retained orbits
+in that list jointly generate the full multiplicative group.
+
+All single orbits are retained. For either sparse root one has
+\[
+ \prod_{\substack{[w]\ \mathrm{retained\ in\ its\ list}\\{}[w]\ne[r]}}
+ I(w)\ \bigm|\ \frac{\ord(r)}{K}.
+\]
+Among the $3\,335\,171\,712$ field elements in the two lists at least
+$3\,334\,930\,828$ are primitive.
+\end{theorem}
+
+Indeed pairwise coprimality gives the divisibility after cancelling
+$I(r)$ from $C$. By Section~\ref{sec:1229-floor-70}, $C$ has at most
+thirteen prime factors with multiplicity, each above $2^{70}$.
+This gives at most thirteen further failures per list. If $h$ other
+retained orbits in a list are imprimitive, then
+$\ord(r)\ge K\,2^{70h}$. Finding thirteen such orbits would certify
+primitivity of $r$. The count by itself leaves $I(r)$ undetermined.
+
+\clearpage
+\paragraph{Constructing the orbits.}
+Each record consists of an index $1229a+j$, $0\le j<1229$, and two
+binary masks $U,V$ of degrees 40 and 60. With $s=149a$, recover
+$P$ by reducing $r^{2^j}g^sV(g)$ to its representative of degree
+below 1229 and dividing the resulting polynomial by $U$.
+The verifier checks exact division and irreducibility in degree
+1140. Each such $P$ splits over $\mathbb F_{2^{20}}$ into twenty
+conjugate degree-57 factors, so the coefficient norm of one is $P$.
+
+Using the logarithms of Section~\ref{sec:1229-complete-factor-base-logs},
+verified here by exponentiation for each factor of $UV$, put
+\[
+ e_i=2^{-j}\big(\log_g U(g)-\log_g V(g)-s\big)\bmod G,\qquad
+ z_i=r g^{-e_i}.
+\]
+Then $z_i^{2^j}=P(g)$. Set $e_0=0$. For each pair the verifier
+finds $\gcd(e_i-e_j,G)=1$, proving primitivity when $d=1$.
+
+\paragraph{Known prime tests.}
+Let $X=\log_g r$ formally. Modulo each of the first three primes
+the recorded residue of $X$ is checked by taking powers in the
+field. With $y_i=X-e_i$ the exponents to test are $y_i$ and
+$y_i-dy_j$. No single vanishes. The counts of zeros among the
+pairs for $36871$ and $46703$ respectively are $(20,18)$ for
+Product and $(19,15)$ for Seroussi. The failing triples $(i,j,d)$
+are disjoint between the two primes in each list.
+
+Modulo the third prime $10543179280661916121033$, raising all
+$1\,356\,864$ exponents to power 2458 gives that many distinct
+nonzero residues. The signed powers of two form a group of order
+2458 modulo every prime dividing $G$, since 2 has odd
+prime order 1229. Thus each orbit has full size and the orbits
+are disjoint even after projection to the third prime.
+For the fourth prime $p$, form $w_i=z_i^{G/p}$ directly.
+All are nonidentity, and none of the $w_i$ with $i\ne j$ equals
+any signed Frobenius power of $w_j$. This proves the retention counts.
+
+\clearpage
+\paragraph{Separating all remaining prime tests.}
+For a prime $\ell\mid C$ the single $z_i$ fails exactly when
+$X=e_i\bmod\ell$. For a pair with $d\ne1$ the test is
+\[
+ (1-d)X=e_i-de_j\bmod\ell.
+\]
+The coefficient $1-d$ is a unit modulo $C$ by the same order
+argument. Thus all possible failures are described by
+$24+\binom{24}{2}\cdot2457=678156$ nodes in $\mathbb Z/C\mathbb Z$,
+\[
+ e_i,\qquad e_j+\frac{e_i-e_j}{1-d}\quad(i<j,\ d\ne1).
+\]
+For each list separately form the monic polynomial $F$ with these
+nodes as roots, including multiplicities. A balanced product tree
+and multipoint evaluation give
+\[
+             \gcd\left(C,\prod_t F'(t)\right)=1,
+\]
+where $t$ runs over all nodes. The product is up to sign the
+squared product of all pairwise differences. Consequently each
+$\ell$ divides at most one orbit index in the list. This proves
+the coprimality assertion, including when $C$ has repeated factors.
+
+\paragraph{Order bounds within each list.}
+Order the retained orbits by increasing element order $o_j$.
+The first $j$ indices have product at most $C$, so $o_j^j\ge G^j/C$.
+Some consequences are
+\[
+\begin{array}{c|rrrr}
+ j&2&3&5&13\\\hline
+ \text{strict lower bound for }o_j&2^{757}&2^{914}&2^{1040}&2^{1156}
+\end{array}
+\]
+In particular, if the sparse root has order at most $2^{757}$,
+every other retained orbit in its list has order above that threshold.
+
+\paragraph{Reproduction.}
+The records are in \path{data/degree-1229-norm-orbits.json}.
+Run \path{scripts/check_1229_norm_orbits.py} with
+\verb|--derivative| to recompute both products. Without the flag
+the verifier uses stored residues for those two gcds and recomputes
+the field identities, projections, orbit counts and order bounds.
