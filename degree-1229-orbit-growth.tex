@@ -1,0 +1,259 @@
+\clearpage
+\section{Counting slope orbits and shortening sums of powers}
+\label{sec:1229-orbit-growth}
+
+\begin{theorem}
+Every element of \(\mathbb F_{2^{1229}}\) is a sum of exactly
+68 powers of any fixed root \(r\) of an irreducible binary
+pentanomial of degree 1229. Repetitions are allowed. For every
+root passing the four known order tests, 60 suffice. For Product
+the bound is 56, and for Seroussi and the seventh-power pair it
+is 52, including reciprocals and conjugates.
+\end{theorem}
+
+\paragraph{Growth from a small two-term sumset.}
+Let \(H\) be a multiplicative subgroup of size \(m>1\) spanning
+a binary field of size \(q\) additively. Write \(jH\) for the
+sums of exactly \(j\) members of \(H\) and \(v_j=|jH|\).
+Put \(R=v_{j+1}/v_j\). Then
+\[
+  \min(q/v_j,m/2)\ \le\ (v_2/m)R^j+R^{j+1}.
+\]
+In particular,
+\[
+                 v_2^2\ge \min(m^3/4,mq/2).
+\]
+The point of keeping \(v_2\) in the first inequality is that a
+small upper bound on it forces growth at later steps.
+
+\begin{proof}
+Among nonempty \(X\subseteq jH\) minimize
+\(\rho=|X+H|/|X|\), breaking ties by maximum size. This makes
+\(X\) invariant under multiplication by \(H\). Indeed, \(hX\)
+is also a minimizer for \(h\in H\), and
+\[
+ |(X\cup hX)+H|+|(X\cap hX)+H|\le |X+H|+|hX+H|.
+\]
+Both terms on the left are bounded below by \(\rho\) times
+their corresponding input sizes, so equality holds and the
+union minimizes too. Put \(x=|X|\). We have \(\rho\le R\)
+and \(|X+tH|\le x\rho^t\) by the minimal expansion argument of
+Section~\ref{sec:1229-uniform-order-348}.
+
+\clearpage
+If \(x=1\) then \(R\ge m\) and the assertion holds. Otherwise
+apply the grid lemma of Section~\ref{sec:1229-frobenius-grid}
+with first axis \(X\), second axis \(H\) and shifts \(H\).
+The set
+\[
+       \frac{X+X}{H+H}\ \cup\ \frac{X+X+H}{H}
+\]
+has size at least \(\min(q,xm/2)\), omitting zero denominators.
+Each pair in the first ratio set has \(m\) distinct simultaneous
+scalings representing the same ratio, even for a zero numerator.
+The second set equals \(X+X+H\). Since \(X\subseteq jH\),
+\[
+ \min(q,xm/2)\le |X+X|v_2/m+|X+X+H|
+              \le x\big((v_2/m)R^j+R^{j+1}\big).
+\]
+Divide by \(x\) and use \(x\le v_j\). Taking \(j=1\) now gives
+the second assertion.
+\end{proof}
+
+\begin{proof}[Proof of the additive basis theorem]
+Set \(H=\langle r\rangle\), \(q=2^{1229}\) and \(G=q-1=KC\).
+Let \(M\le m\) be the order lower bound for the row in question.
+Use the smaller exceptional bound from
+Section~\ref{sec:1229-uniform-order-349} for the first row
+and the three survivor bounds from
+Section~\ref{sec:1229-four-powers} for the rest.
+The table gives \(T\) and the lists of lengths to add.
+\[
+\begin{array}{l|r|c|c}
+ r&T&v_2\le T&v_2>T\\\hline
+ \text{any root}&2^{530}&16,16,16,20&16,16,16,16\\
+ \text{any survivor}&2^{558}&20,20,20&16,16,16\\
+ \text{Product}&2^{558}&16,20,20&16,16,16\\
+ \text{Seroussi or seventh-power pair}&2^{558}&16,16,20&16,16,16
+\end{array}
+\]
+In the last column apply the four-sums-of-products bound of
+Section~\ref{sec:1229-frobenius-grid} with both axes \(2H\).
+This set spans the field since it contains a nonzero multiple
+of \(H\). As \((2H)(2H)\subseteq4H\), we can use
+\(V_{16}=\lfloor T^2/3\rfloor\le v_{16}\).
+
+\clearpage
+For \(v_2\le T\), start with \(V_4=\lfloor M^2/3\rfloor\)
+by the same bound on \(H,H\). At \(j=4\) at least one term
+on the right of the growth inequality accounts for at least half
+its left side. Hence
+\[
+ v_5\ge v_4\min\left\{
+   \left(\frac mT\min\left(\frac q{2v_4},\frac m4\right)\right)^{1/4},
+   \left(\min\left(\frac q{2v_4},\frac m4\right)\right)^{1/5}
+                       \right\}.
+\]
+The full right side increases in \(v_4,m\). Since \(MV_4<q\),
+we may use
+\[
+ V_5=\left\lfloor V_4\min\left\{
+         (M^2/(4T))^{1/4},(M/4)^{1/5}
+                    \right\}\right\rfloor .
+\]
+The four-sums-of-products bound with axes \(H,jH\) now gives
+\(V_{4j}=\lfloor MV_j/3\rfloor\) for \(j=4,5\).
+In every use of that bound the chosen integer is below \(G/2\).
+
+For each list of \(s\) lengths the verifier checks
+\[
+                   M^{s-2}\prod_i V_i>q^s,
+\]
+including repetitions. Thus the invariant-set Fourier estimate
+of Section~\ref{sec:1229-extra-row} gives every target. Add
+equal pairs of powers to reach the larger total in each row.
+\end{proof}
+
+\paragraph{When two or three powers suffice for primitivity.}
+For a root \(r\) as above put \(d=\ord(r^K)\), the part of
+\(m\) supported on \(C\). We have \(d>1\) by the order bounds
+and \(\gcd(K,C)=1\). If \(r\) passes the four tests then
+\(m=Kd\). Otherwise \(m=Kd/u\) for one missing prime
+\(u\in\{36871,46703\}\). Write \(\Omega\) for the number of
+prime factors with multiplicity.
+
+\clearpage
+\begin{theorem}
+In each row below there are more than \(2^b\) primitive elements
+in \(kH\), and more than \(2^e\) starts in \(kH\) of primitive
+runs of maximum length and ratio \(r\). Every term of such a
+run belongs to \(kH\).
+\[
+\begin{array}{l|r|r|r}
+\text{hypothesis}&k&b&e\\\hline
+m\ge 2^{422}&3&629&612\\
+r\text{ passes all four tests and }\Omega(d)\ge2&3&643&626\\
+\Omega(d)\ge3&3&728&710\\
+m\ge 2^{619}&2&617&600\\
+\Omega(d)\ge5&2&629&612
+\end{array}
+\]
+In particular, if no sum of three powers of a four-test survivor
+is primitive, then \(d\) is a prime below \(2^{422}/K\).
+\end{theorem}
+
+\begin{proof}
+Use \(J=3847788903757423143829\) from
+Section~\ref{sec:1229-order-358182}. In table order the lower
+bounds \(M\) on \(m\) are
+\[
+ 2^{422},\quad KJ^2,\quad (K/46703)J^3,\quad
+ 2^{619},\quad (K/46703)J^5.
+\]
+For \(k=3\), sample \(z\) uniformly from \(1+2H\).
+The sample has size at least \(V=\lfloor\sqrt{M^3/4}\rfloor\)
+by the two-sum estimate, since \(M^2<q\) in these rows.
+For any nontrivial multiplicative character \(\chi\) of prime
+order, extended by zero, Section~\ref{sec:1229-primitive-additive-translates}
+gives
+\[
+         |\mathbb E\chi(z)|\le
+            \epsilon=\left((2q/M^2+3\sqrt q)/V\right)^{1/4}.
+\]
+For \(k=2\) sample from \(1+H\) with \(V=M\).
+Here use \(\epsilon=\sqrt q/M\).
+
+\clearpage
+Indeed expand the indicator of \(H\) as the average of the
+characters \(\psi\) trivial on \(H\), each extended by zero.
+Then \(\sum_{h\in H}\chi(1+h)\) is the average of the Jacobi sums
+\[
+                    \sum_x\psi(x)\chi(1+x).
+\]
+Each has magnitude at most \(\sqrt q\). For trivial \(\psi\)
+the magnitude is one, and the same holds for trivial \(\psi\chi\)
+by the substitution \(x\mapsto x/(1+x)\). Otherwise the product
+of the two Gauss sums for \(\psi,\chi\) equals this Jacobi sum
+times the Gauss sum for \(\psi\chi\), grouping by the sum of
+the two arguments. Each nontrivial Gauss sum has magnitude
+\(\sqrt q\) by additive orthogonality.
+
+As in Section~\ref{sec:1229-four-powers}, first avoid failure
+at the inactive primes. There are at most twelve from \(C\)
+and at most one known prime, which is at least \(P=36871\).
+Excluding zero, the successful sample size is at least
+\[
+           B=V(1-1/V-1/P-12/J-13\epsilon).
+\]
+Every coset of \(H\) meeting this successful set lies in \(kH\)
+and retains the inactive tests. Put \(Q=46703\). The active
+primes are among \(P,Q\) and at most fifteen primes above \(J\).
+At least one of \(P,Q\) is active. Joint uniformity at active
+primes within each coset therefore gives the respective bounds
+\[
+ B(1-1/P)(1-1/Q)(1-15/J),
+ \qquad
+ B\min\{1/Q,(1-(P-1)/Q)/P\}(1-15(Q-1)/J).
+\]
+The run length is one less than the smallest active prime.
+The five comparisons prove the claims. The hypotheses on \(d\)
+remain unverified for the individual roots.
+\end{proof}
+
+Run \path{scripts/check_1229_orbit_growth.py} for the integer
+and rational comparisons and 390 checks of the growth inequality
+on small binary fields.
+
+\clearpage
+\paragraph{A necessary concentration of ratios.}
+Suppose \(3H\) contains no primitive element. For \(\alpha\)
+in the field put
+\[
+ X_\alpha=H\cap(\alpha+H),\qquad
+ W_\alpha=\{(\alpha+b)/(1+c): b,c\in H,\ c\ne1\}.
+\]
+Then \(v_2<2^{631}\). Moreover in each applicable row, more than
+half the ordered pairs \((x,y)\in H^2\) have
+\(\alpha=x+y\ne0\) and \(|X_\alpha|\ge2^a\).
+For \emph{every} such \(\alpha\), \(|W_\alpha|<2^t\).
+\[
+\begin{array}{l|rrr}
+ r&a&k&t\\\hline
+ \text{any root}&66&10&693\\
+ \text{any survivor}&84&8&676\\
+ \text{Product}&94&7&669\\
+ \text{Seroussi or seventh-power pair}&100&6&683
+\end{array}
+\]
+
+\begin{proof}
+If \(v_2\ge2^{631}\), use the preceding \(1+2H\) estimate with
+\(V=2^{631}\) and the uniform order bound. The loss is below one,
+so the coset argument gives a primitive element. Now
+\(|X_\alpha|\) counts ordered representations. Discarding zero
+and all sums with fewer than \(2^a\) representations costs at
+most \(m+2^{631+a}<m^2/2\) pairs by the order bounds.
+
+For each \(\lambda\in W_\alpha\) fix a representation as above.
+Take independent uniform \(\lambda\in W_\alpha\) and
+\(h\in X_\alpha\). Then
+\[
+      z=(1+c)(\lambda+h)=(\alpha+h)+b+ch\in3H .
+\]
+Zero costs at most \(2^{-a}\). For a nontrivial character of
+inactive prime order the denominator again contributes only a phase.
+If \(|W_\alpha|\ge2^t\), H\"older gives
+\[
+ |\mathbb E\chi(z)|^{2k}
+       \le 2^{-t}\big(k!\,q\,2^{-ak}+(2k-1)\sqrt q\big).
+\]
+Indeed complete the moment of \(\sum_h\chi(\lambda+h)\) over all
+field slopes. At most \(k!|X_\alpha|^k\) diagonal tuples cost \(q\)
+each. All others have an uncancelled multiplicity of magnitude
+between one and \(k\), below the character order. The same Weil
+bound as in the fourth moment costs at most \((2k-1)\sqrt q\)
+each, counting all distinct roots even after coincidences.
+The loss at inactive primes plus zero is below one in every row.
+Scaling a successful value by \(H\) now gives a primitive member
+of \(3H\), a contradiction.
+\end{proof}
