@@ -1,0 +1,137 @@
+\clearpage
+\section{Two restricted lists for the rank-199 product test}
+\label{sec:1229-shifted-products}
+Index the conjugates \(r_i=r^{2^i}\) by the cycle of length
+\(n=1229\). Read masks in order of increasing index, including
+across the last position. Let \(\mathcal A,\mathcal B\) consist
+of weight \(k=199\) masks obtained by concatenating the respective
+binary strings cyclically, with any number of extra zeros between
+strings.
+\[
+       \mathcal A:\quad 10,\qquad
+       \mathcal B:\quad 10,\ 1100,\ 110100 .
+\]
+Write \(r_S=\prod_{i\in S}r_i\).
+\begin{theorem}
+A degree-1229 binary element is nonprimitive if and only if
+\(r_A=r_B\) for some disjoint \(A\in\mathcal A,B\in\mathcal B\).
+It suffices to keep one rotation of each mask in \(\mathcal B\).
+With this normalization the two lists together contain fewer
+than \(2^{762}\) entries, a reduction by a factor exceeding
+492694 relative to listing all weight-199 masks.
+
+Without normalization one may forbid any six positions, each
+specified on either one of the two sides. For a nonprimitive
+survivor of the four known tests there are more than
+\(4.97\cdot10^{17}\) ordered witness pairs before such restrictions
+and more than \(1.4\cdot10^{16}\) afterward.
+\end{theorem}
+These lists are still too large for direct enumeration.
+
+\paragraph{Input words.}
+By Section~\ref{sec:1229-balanced-199}, for each missed prime
+\(p\mid C\) more than \(0.0002718p-1\) nonzero residues \(j\)
+give a cyclic nonadjacent signed expansion of \(j(2^n-1)/p\)
+with
+\[
+ 349\le W\le398,\qquad P-T_+\le199,\quad Q-T_-\le199 .
+\]
+Here \(P,Q\) count the two signs, \(W=P+Q\), and the exchange
+capacities are as in Section~\ref{sec:1229-balanced-202}.
+For the four known primes use \(j=1,11,1,1\) respectively.
+The verifier checks the construction directly in these cases.
+It suffices in general that \(5k/3\le W\le2k\) and both
+capacity inequalities hold with right side \(k\).
+Negate the word if needed so that \(P\ge Q\).
+
+\clearpage
+\paragraph{When the positive count exceeds \(k\).}
+In increasing order of binary place use
+\[
+ (+,0,-)\longmapsto(-,-,0),\qquad
+ (+,0,+,0,-)\longmapsto(-,-,0,-,0).
+\]
+These identities preserve the signed exponent modulo \(2^n-1\).
+Use disjoint exchanges reducing \(P\) by exactly \(P-k\).
+This is possible because the long pattern also allows a short
+exchange at its high end, and the patterns anchored at distinct
+negative digits are disjoint. The remaining positives are
+nonadjacent. Each exchange gives a negative block \(1100\)
+or \(110100\), including the zero just above the original top
+digit.
+
+There are now \(W-k\) negatives. Split \(2k-W\) of the remaining
+positives by \((+,0)\mapsto(-,+)\).
+Choose them so that if a selected positive has another remaining
+positive two positions above, that one is selected too.
+This is possible by taking terminal points first in the chains
+with step two. There is no cycle of positives since \(n\) is odd
+and at least one position is empty. Each split uses the empty
+position immediately above its original positive.
+The new positives are still nonadjacent by the choice of chains.
+Each new negative gives a singleton block \(10\) on the negative
+mask, as does each untouched negative. The blocks cannot overlap
+since the original nonzero digits had at least one zero between
+them. This proves the required restrictions in this case.
+
+\paragraph{When both counts are at most \(k\).}
+We can make \emph{both} final masks nonadjacent.
+We need to split \(u=k-Q\) positives and \(v=k-P\) negatives,
+using the previous split or its sign reversal. Each sign occurs
+at least \(W-k\ge2(2k-W)=2(u+v)\) times.
+Cut the step-two cycle at an empty position and read the remaining
+positions in that order. If just one quota is positive take the
+last required occurrences of that sign. If both quotas are positive,
+stop at the first position where either quota is reached.
+Extend the prefix through any immediately following run of that
+same sign. Select the last required occurrences of this sign in
+the extended prefix. Leave the next position unselected.
+At most the other quota's worth of its sign has been passed,
+so we may select its last required occurrences in the remaining
+suffix.
+
+\clearpage
+Thus a selected digit followed at distance two by its own sign
+has that successor selected too. No two selected digits of
+opposite signs are at distance two. The cut position ensures both
+rules across the boundary. After splitting, a sign moves up one
+place and the opposite sign appears at its old place.
+The only possible new same-sign adjacency across two original
+digits would require a split followed at distance two by either
+an unsplit digit of the same sign or a split digit of the opposite
+sign. Both are excluded. In all cases the resulting masks are
+disjoint and each has size \(k\).
+
+\paragraph{Rotations and counts.}
+Each ordered pair recovers \(j\) up to sign by its binary
+difference. Since \(p>3662455704519218646349\) by
+Section~\ref{sec:1229-order-358111}, this gives the stated count
+before restrictions. Each forbidden position on a specified side
+rules out \(k\) rotations. At least \(n-6k=35\) rotations remain.
+Average over rotations of the entire set of valid pairs, which is
+rotation invariant by squaring. Without restrictions one can
+rotate \(B\) to its chosen representative and rotate \(A\)
+alongside it. Conversely no primitive element gives the equality
+since the two binary exponents are distinct modulo \(2^n-1\).
+
+The parsing of a mask in \(\mathcal B\) is unique. At a pair
+of consecutive ones, a one three places from the start forces
+the long block, otherwise the short block is forced. The remaining
+ones are singletons. With \(x\) short and \(y\) long blocks and
+\(b=k-x-2y\) blocks in all, the number of masks is
+\[
+        \frac nb\binom bx\binom{b-x}y
+                     \binom{n-2k+b-1}{b-1}.
+\]
+Indeed distinguish one block start, order the blocks and distribute
+\(n-2k\) padding zeros. Divide by the number of possible marks.
+Sum over \(2x+3y\le k\) to get \(|\mathcal B|\), taking just
+\(x=y=0\) for \(|\mathcal A|\). Each rotation orbit has size \(n\)
+by primality. Exact summation gives
+\[
+ 2^{761}<|\mathcal A|+|\mathcal B|/n<
+ \min\left(2^{762},\binom nk/492694\right).
+\]
+Run \path{scripts/check_1229_shifted_products.py} to verify the
+integers, four known-prime cases and small examples on odd cycles
+through length 19.
