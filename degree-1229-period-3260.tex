@@ -1,0 +1,57 @@
+\clearpage
+\section{A 3,260-input test with higher Dickson factors}
+\label{sec:1229-period-3260}
+
+\begin{theorem}
+For any one of the $639144$ degree-$1229$ survivors it suffices
+to supply the same $3260$ period-coordinate logarithms modulo $C$.
+This count is minimal for the particular forward substitutions
+and scalar moment used here.
+\end{theorem}
+
+\begin{proof}
+Use $J=2365402177675132365641$ by
+Section~\ref{sec:1229-floor-71}. Reorder the same $436$ equations
+as in Section~\ref{sec:1229-period-flow}, now tagging $426$ masks
+in the block of $1097$. This removes $171$ pivots. From the $3260$
+listed masks the remaining rules recover $6589$ masks in total.
+
+For each listed pair $(m,P)$ factor the composition $P(D_m)$,
+where $D_m(z+z^{-1})=z^m+z^{-m}$. If $a$ is the Gauss period
+and $2^j\equiv\pm m\pmod{2459}$, then
+\[
+           P(D_m(a))=P(a)^{2^j}.
+\]
+In each composition exactly one irreducible factor is new.
+Its multiplicity is a unit modulo $2^{1229}-1$, so the equation
+recovers its logarithm. The additional counts are
+\[
+\begin{array}{c|rrrrr|r}
+ &18&23&33&36&39&\text{total}\\\hline
+ m=3&0&0&62&112&210&384\\
+ m=5&0&0&0&55&0&55\\
+ m=37&1&0&0&1&0&2\\
+ m=47&0&1&0&0&0&1
+\end{array}
+\]
+This gives $7031$ masks. The supplied weights with $L=159$,
+using the same odd-index normalization as before, yield
+$Q>1227.0061$ by exact rational evaluation. Apply
+Theorem~\ref{thm:factor-moments}.
+
+For the converse within this calculation use the same network
+construction with all $23412$ masks and $11300$ rules. The new
+integral flow has value $1310129652$. For any choice of at most
+$3259$ inputs, the same cut gives
+\[
+ Q\le Q(\varnothing)+
+ \frac{1745817729-1310129652+3259\cdot241690}{10^6}
+ <1226.7825 .
+\]
+The restriction to this scalar moment is essential.
+\end{proof}
+
+The verifier \path{scripts/check_1229_period_3260.py} checks the
+prime bound, substitutions, rational inequalities and flow. It accepts
+\texttt{--taps A B C --logs FILE --projected} for numerical submissions.
+Only the target masks are supplied here.

@@ -25,10 +25,10 @@ def require(ok, message):
         raise ArithmeticError(message)
 
 
-def schedule(record, pivots):
+def schedule(record, pivots, *, omitted=419, discarded=168):
     block, omit = set(record["block"]), set(record["omit"])
     require(len(block) == 1097 and all(x.bit_length() == 16 for x in block)
-            and omit < block and len(omit) == 419, "invalid degree-15 block")
+            and omit < block and len(omit) == omitted, "invalid degree-15 block")
     tag = 1 << 33
     rows = {}
     for p in sorted(block & pivots.keys()):
@@ -36,20 +36,20 @@ def schedule(record, pivots):
         require(insert(row, rows, ORDER, fixed_x=False), "nonunit or dependent pivot")
     result = {x: r for x, r in pivots.items() if x not in block}
     result.update((x, r) for x, r in rows.items() if x < tag)
-    require(len(rows) == 436 and len(result) == 10861
+    require(len(rows) == 436 and len(result) == 11029-discarded
             and all(max(r) == x and r[x] == 1 for x, r in result.items()), "bad schedule")
     return result
 
 
-def score(masks, weights):
-    return moment_bound(Counter(x.bit_length()-1 for x in masks), FLOOR, 157, weights=weights)
+def score(masks, weights, floor=FLOOR):
+    return moment_bound(Counter(x.bit_length()-1 for x in masks), floor, len(weights)-1, weights=weights)
 
 
-def network(masks, rows, weights):
+def network(masks, rows, weights, floor=FLOOR):
     index = {x: 2*i for i, x in enumerate(sorted(masks))}
     source = 2*len(masks)
-    base = score([], weights)
-    costs = {d: ceil(SCALE*(score([1 << d], weights)-base))
+    base = score([], weights, floor)
+    costs = {d: ceil(SCALE*(score([1 << d], weights, floor)-base))
              for d in {x.bit_length()-1 for x in masks}}
     for x, i in index.items():
         yield source, i, costs[x.bit_length()-1]
@@ -61,20 +61,20 @@ def network(masks, rows, weights):
             yield i+1, source+1, 10**8
 
 
-def dual(masks, rows, weights):
+def dual(masks, rows, weights, *, floor=FLOOR, path=FLOW, limit=3263):
     source = 2*len(masks)
     balance = [0]*(source+2)
     total = 0
-    with gzip.open(FLOW, "rb") as stream:
+    with gzip.open(path, "rb") as stream:
         values = struct.iter_unpack("<I", stream.read())
-    for (u, v, cap), (amount,) in zip(network(masks, rows, weights), values, strict=True):
+    for (u, v, cap), (amount,) in zip(network(masks, rows, weights, floor), values, strict=True):
         require(amount <= cap, "flow exceeds capacity")
         balance[u] -= amount
         balance[v] += amount
         if u == source:
             total += cap
     require(not any(balance[:source]) and balance[-1] == -balance[source], "unbalanced flow")
-    bound = score([], weights) + Fraction(total-balance[-1]+3263*PRICE, SCALE)
+    bound = score([], weights, floor) + Fraction(total-balance[-1]+limit*PRICE, SCALE)
     print(total, balance[-1], float(bound))
     require(bound < 1227, "flow bound too weak")
 
@@ -87,6 +87,7 @@ def main():
     args = parser.parse_args()
     record = json.loads(CERT.read_text())
     weights, supplied = record["weights"], set(record["inputs"])
+    require(len(weights) == 158, "invalid moment length")
     audit(json.loads(ARCHIVE.read_text()))
     small = small_irreducibles()
     pivots = read_relations(small)
