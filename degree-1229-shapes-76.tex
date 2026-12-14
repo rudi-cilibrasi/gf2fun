@@ -1,0 +1,237 @@
+\clearpage
+\section{Separating powers of all sparse roots in degree 1229}
+\label{sec:1229-shapes-76}
+
+For a root $r$ of an irreducible binary pentanomial of degree
+1229, consider the array
+\[
+          r^{a^i},\qquad i\ge1,\qquad 1\le a<2^{20}
+          \text{ odd}.
+\]
+As in Section~\ref{sec:1229-power-grid}, entries are compared up
+to conjugacy and inversion. Thus each entry represents a pair of
+reciprocal irreducibles. There are $524288$ columns.
+
+\begin{theorem}
+For each such $r$, in each of the first $2^{204}$ rows all
+columns are distinct. In any one nonconstant column the entries
+in those rows are also distinct. If the order of $r$ has a prime
+factor $p\mid C$ through $2^{76}$, both conclusions hold for
+the first $2^{262}$ rows.
+\end{theorem}
+
+We prove the unconditional statement first.
+Write $p_1,\ldots,p_4$ for the known primes in increasing order.
+Every such $r$ has order divisible by both $p_3$ and $p_4$.
+The key computation is a separate injectivity test at each
+of three primes $\ell$. For each line, $\ell\mid (P-1)/2458$.
+\[
+\begin{array}{c|r|r}
+ P & \ell & \#\{a^{(P-1)/\ell}\bmod P\}\\\hline
+ p_3&357444374852926367&524288\\
+ p_4&36202654120499&524288\\
+ p_4&2121364923632841668784432462661&524288
+\end{array}
+\]
+Let $Q$ be the product of the three primes in the middle column,
+so $Q>2^{204}$. For $a\ne b$ and any positive integer $j$, if
+$r^{a^j}$ and $r^{b^j}$ agree up to conjugacy and inversion,
+then
+\[
+                   (a/b)^j\equiv\pm2^s\bmod P .
+\]
+
+\clearpage
+Raising to $(P-1)/\ell$ kills the right side since $2$ has
+order 1229 modulo $P$. On the left the ratio of the two
+tabulated residues has order exactly $\ell$. Hence $Q\mid j$.
+For agreement within a column $a>1$ at indices $i>i'$,
+divide the exponents modulo $P$ to get the same constraint
+with $b=1$ and $j=i-i'$. This proves the unconditional claim.
+
+\subsection*{Simultaneous separation across the census}
+
+Keep only the $m=524262$ columns $a>1$ coprime to $p_1p_2$.
+They preserve the order of every root since every other prime
+dividing $2^{1229}-1$ exceeds $2^{20}$. Use rows $i=Dh$ with
+\[
+ D=\operatorname{lcm}(p_1-1,p_2-1)=700530,\qquad 1\le h<Q .
+\]
+In each such row take these $m$ columns for all 319583 sparse
+classes at once.
+
+\begin{theorem}
+For more than $2^{167}$ consecutive values of $h$, every entry
+has weight at least seven. Furthermore one can select more than
+$2^{148}$ values of $h$ for which all entries across all selected
+rows are pairwise distinct and have weight at least seven.
+This gives more than $2^{185}$ classes with the orders of the
+original sparse roots.
+\end{theorem}
+
+\begin{proof}
+Every power used fixes the projection to order $p_1p_2$.
+By Section~\ref{sec:1229-cube-period} there are only $N=73020$
+unordered pairs of distinct starting classes in the same
+projected class. Since $\gcd(D,Q)=1$, each fixed class in a
+fixed retained column can hit a given target at most once as
+$h$ varies. It never hits its own starting class.
+
+Thus at most $2Nm$ indices hit any sparse class. The gaps,
+including the ends, give at least $\lfloor (Q-1)/(2Nm+1)\rfloor$
+consecutive good indices, proving the first assertion.
+
+\clearpage
+For collisions inside a row the same starting class cannot
+give a collision, by the first theorem. The same column for
+different classes is also impossible by invertibility. Fix two
+different starting classes in the same projected class and
+assign different columns $a,b$ to them. If they meet at $h,h'$
+with $h>h'$, project to order $P$ in each line of the table.
+Both starting projections have order $P$, so the ratio of their
+discrete logarithms cancels upon division of the two equations.
+This gives
+\[
+                (a/b)^{D(h-h')}\equiv\pm2^s\bmod P .
+\]
+Consequently $Q\mid h-h'$, a contradiction. We discard at most
+$Nm(m-1)$ more rows.
+
+Choose any remaining row and remove every remaining row that
+meets it, including itself. For meetings from distinct starting
+classes we have at most $2Nm^2$ choices of ordered classes and
+columns, each excluding at most one index. For the same starting
+class and two fixed columns, the constraints at $p_3,p_4$ are
+independent of that class. Indeed at each $P$ the condition is
+\[
+                     a^{Dh}\equiv\pm2^s b^{Dh'}\bmod P,
+\]
+where $h'$ is fixed. Any two solutions for $h$, even from
+different starting classes, give $Q\mid h_1-h_2$ by division.
+This costs only $m^2$ further indices. Repetition selects at least
+\[
+ \left\lceil\frac{Q-1-2Nm-Nm(m-1)}{(2N+1)m^2}\right\rceil
+       >2^{148}
+\]
+rows. All entries have degree 1229, which admits no irreducible
+trinomials. Avoiding the initial census therefore gives the
+claimed weights.
+\end{proof}
+
+\clearpage
+\subsection*{A fourth prime component}
+
+Write $L_n=\operatorname{lcm}(1,\ldots,n)$ and put
+\[
+ U=499830699913303522,\qquad E=156032892854052 .
+\]
+\begin{theorem}
+For every prime $p\mid C$ through $2^{76}$ we have
+\[
+        p-1=2458tq,\qquad q>U\text{ prime},\quad
+        \ord_q(2)>1229,\quad t\le61,\quad t\not\equiv2\bmod4 .
+\]
+This leaves 46 possible multipliers. If $C$ has thirteen prime
+factors with multiplicity, at least eight satisfy this description.
+\end{theorem}
+\begin{proof}
+Here $k=(p-1)/2458\le J=30739570270917137273<2^{65}$.
+Section~\ref{sec:1229-cube-period} gives a unique prime $q>10^7$
+in $k$, occurring once, with $q>E$, $\ord_q(2)>1229$ and
+$q\mid\ord_p(3^{2458})$. Thus $t=k/q\le307395$ and
+$3^{2458L_{307395}}$ has order $q$ modulo $p$.
+
+Four GMP-ECM 7.0.5 $P-1$ windows for this base use wheel
+$470434965$ and 80 products each. Their effective ranges are
+\[
+\begin{array}{r|r}
+99999888214664&2173337563610776\\
+2099999571456224&4173337246852336\\
+4099999254697784&6173336930093896\\
+6099999878809274&8173337554205386
+\end{array}
+\]
+All products are units modulo $C$, so $q>81\cdot10^{14}$.
+This gives $t\le3795$, and now the order for $3^{2458L_{3842}}$
+is $q$. The completed windows of Section~\ref{sec:1229-power-grid}
+give $q>U$, so $t\le61$. Since two has odd order modulo $p$,
+$p\equiv\pm1\bmod8$, excluding $t\equiv2\bmod4$.
+Finally $(2+2458U)^7(2^{76})^6>C$, and every prime divisor
+is at least $2+2458U$ by Section~\ref{sec:1229-floor-70}.
+\end{proof}
+
+\clearpage
+\subsection*{An exponent valid for primes of any size}
+
+We can also increase the exponent in
+Section~\ref{sec:1229-stripped} to the following 2378-bit integer:
+\[
+ G'=\gcd\left(\frac{L_{2955727}}{L_{3203}},
+              \frac{L_{307395}}{L_{1233}},
+              \frac{L_{3842}}{L_{61}}\right).
+\]
+It is divisible by $L_{127}$ and by the earlier exponent $G$.
+For every prime $p\mid C$ we have
+\[
+                   \ord_p(3^{2458G'})>U .
+\]
+Indeed put $d=\ord_p(3^{2458})$, $g=\gcd(d,G')$ and suppose
+$s=d/g\le U$. The order $L_p$ of the linear base of
+Section~\ref{sec:1229-cube-period} divides $d$ and is coprime
+to $G'$, so $L_p\mid s$. That section gives $L_p=q$ prime
+above $E$, since $s<2^{65}$.
+
+Write $s=bq$. The table gives successive strict bounds on $q$.
+\[
+\begin{array}{r|r|r|r}
+ q\text{ above}& b\text{ at most}&a& q\text{ now above}\\\hline
+ E&3203&2955727&405344966936976\\
+ 405344966936976&1233&307395&8100000000000000\\
+ 8100000000000000&61&3842&U
+\end{array}
+\]
+In each row $b\le U/q$, and $gb\mid L_a$ by construction
+of $G'$. Thus $3^{2458L_a}$ has order exactly $q$, since
+$q\mid d$ and $q>a$. The first row uses the effective endpoint
+of the sixteen products of Section~\ref{sec:1229-shapes-75}.
+The second uses the four new windows, and the third uses the
+completed windows as before. This contradicts $s\le U$.
+
+In particular $k>U\gcd(k,G')$ for $k=(p-1)/2458$, since
+$d\mid k$ implies $d/\gcd(d,G')\mid k/\gcd(k,G')$.
+
+\clearpage
+\subsection*{Separating columns modulo the cofactor}
+
+For each odd $a$ in the array put $y_a=a^{2458G'}\bmod C$.
+With $F(X)=\prod_a(X-y_a)$, polynomial multiplication and
+multipoint evaluation as in Section~\ref{sec:1229-power-grid} give
+\[
+                   \gcd\left(C,\prod_a F'(y_a)\right)=1.
+\]
+Thus for any prime $p\mid C$ these residues are all distinct
+modulo $p$. For any field element whose order has a factor
+$p\mid C$, the columns within row $i$ are therefore distinct
+for every $i\mid G'$. Indeed a collision would imply
+$(a/b)^i=\pm2^s\bmod p$, contradicting the gcd after raising
+to $2458G'/i$. There are more than $2^{250}$ such row indices,
+including the first 127. This applies even to elements having
+neither $p_3$ nor $p_4$ in their order.
+
+Finally assume $p\le2^{76}$ and return to a sparse root with
+$p\mid\ord(r)$. For distinct columns the order of $a/b$ modulo
+$p$ must be divisible by $q$, since otherwise it divides
+$2458t\mid2458G'$, contradicting the same gcd. Hence the
+comparison $(a/b)^j=\pm2^s\bmod p$ forces $q\mid j$.
+The two smaller prime factors of $Q$ are below $U$ and the
+largest exceeds $J$. Thus $q\nmid Q$. In the first theorem
+we may require $qQ\mid j$ in both comparisons, giving
+$qQ>UQ>2^{262}$ as asserted.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_shapes_76.py} to check the
+three prime projections, the window archive, the exponent,
+the derivative gcd and the counts. Use \texttt{--derivative}
+to regenerate the derivative product and \texttt{--replay}
+to repeat the four new windows. The data are in
+\path{data/degree-1229-shapes-76.json}.
