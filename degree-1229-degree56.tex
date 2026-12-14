@@ -1,0 +1,63 @@
+\clearpage
+\section{The Product root via one degree-56 norm}
+\label{sec:1229-degree56}
+
+Keep $g,G,K,C$ from Section~\ref{sec:1229-degree57}, let $r$ be the
+Product root, and write $L$ for the logarithm to base $g$ modulo $G$.
+The advantage of reducing 57 to 56 is that three successive halvings
+would reach relative degree seven. We certify the first two here.
+
+\begin{theorem}
+There is a binary irreducible $P$ of degree 1120, the coefficient norm
+of an irreducible of degree 56 over $\mathbb F_{2^{20}}$, with
+\[
+ r^{2^{489}}g^{142956560}V(g)=P(g)U(g),\qquad
+ U=\mathtt{160cba416b42541f},\quad V=\mathtt{17904ef8aee72359}
+\]
+in hexadecimal mask notation. Put $a=L(U(g))$, $b=L(V(g))$ and
+$e=a-b-142956560$. Then $a,b,a-b,142956560,e$ are all units modulo
+$G$. The indices of $P(g)$ and $r$ are coprime divisors of $C$, and
+\[
+ r\text{ is primitive}\quad\Longleftrightarrow\quad
+ \gcd(C,L(P(g))+e)=1.
+\]
+One can express $L(P(g))$ using known logarithms and $1029^2$
+occurrences of relative-degree-14 logarithms.
+\end{theorem}
+
+\begin{proof}
+At search index $1179152249$ in the enumeration of
+Section~\ref{sec:1229-degree57}, the two cofactors both have degree 60.
+Factoring them gives the following decimal masks with multiplicities
+shown by repetition:
+\[
+ U:(41,55,37,37,1162521,1971417),\qquad
+ V:(1184329,1724439,1821627).
+\]
+For each mask the checker exponentiates the complete logarithm back
+to the factor. It recomputes the coefficient norm, checks irreducibility
+over both fields and multiplies out the displayed identity.
+It checks the five gcds and the four known prime tests on both elements.
+Thus a prime common to their indices would divide both logarithms,
+hence also $e$, which is impossible. The criterion follows since
+$2^{489}$ is a unit modulo $G$.
+
+For a binary parent $A$ of degree $2m$, use the split pencil
+identity with $h_1=T(T+1)^2$. With $S$ running through its 1025
+source factors and $R$ through its four residual factors this gives
+\[
+ L(A(g))=mL(h_1(g))+1024^{-1}\sum_S L(S(g))-\sum_R L(R(g)).
+\]
+Indeed the checker raises $A(g)\prod_R R(g)$ to power 1024 and
+compares with $h_1(g)^{1024m}\prod_S S(g)$ in the full field.
+Pencil 24 for $P$ gives 1029 distinct factors of degree 560.
+For each, in increasing mask order, the recorded second pencil gives
+1029 distinct factors of degree 280. Since $20\mid280$, each has
+relative degree 14. No distinctness across pencils is required.
+\end{proof}
+
+Run \path{scripts/check_1229_degree56.py} with \texttt{--backend}
+pointing to the executable built from \path{scripts/degree_1229_dyadic.cpp}.
+Use \texttt{--expand} for the full second-level multiplication and
+degree checks. The shorter replay checks splitting and degree bounds.
+The remaining logarithms modulo $C$ are unknown.
