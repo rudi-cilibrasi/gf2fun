@@ -1,0 +1,146 @@
+\clearpage
+\section{Two cofactor primes suffice for a long cubing period}
+\label{sec:1229-common-period}
+
+Use the notation of Section~\ref{sec:1229-cube-period} and set
+\[
+       H=10^7,\qquad E=156032892854052,\qquad
+       U=499830699913303522 .
+\]
+For each prime $p\mid C$ put $b_p=\ord_p(y)$, where $y=z^A$
+is the base from that section. Recall that $b_p>E$ and all its
+prime factors exceed $H$.
+
+\begin{theorem}
+There are two distinct primes $p,p'\mid C$ such that
+\[
+                 \operatorname{lcm}(b_p,b_{p'})>E^2 .
+\]
+If $C$ has a prime divisor through $2^{76}$, one may take
+any such prime as $p$ and obtain a bound of $UE$ instead.
+\end{theorem}
+
+In particular, among the 319572 reciprocal pairs passing the
+four known tests, every root whose order contains both primes has
+cubing period above $2458AE^2>2^{343}$. If $C$ has a prime
+divisor through $2^{76}$ the improved bound for the indicated
+pair is $2458AUE>2^{355}$. These are necessary conditions for
+primitivity. They also constrain nonprimitive roots.
+
+For example, if $s$ of the 319572 pairs have cubing period
+at most $2458AE^2$, then a single prime of $C$ is absent from
+the orders of at least $\lceil s/2\rceil$ of them. Indeed each
+of these $s$ pairs misses at least one of the same two primes.
+No measurement of $s$ is assumed here.
+
+The period assertions follow because $2458A$ divides the period
+$T$ of a four-test survivor and $b_p$ divides $T/(2458A)$ for
+every $p\mid C$ in its root order. We now prove the theorem.
+
+\clearpage
+\paragraph{Two order tests.}
+Use the 102 intervals of Section~\ref{sec:1229-cube-period},
+starting at $H+1$, each of length $60000000$ except for
+the last which ends at $\lfloor\sqrt{2^{65}}\rfloor$. For
+each interval $I$ write $P_I$ for the product of its primes.
+
+First apply the same windows as in that section to the new
+bases $y^{P_I}$. All 217 products are units, as are the
+differences of the starting residues from one. Thus
+\[
+              b_p\text{ is prime or } b_p>2^{65}.
+\]
+Indeed a composite $b_p\le2^{65}$ would be a product of two
+primes since $H^3>2^{65}$. Taking the interval containing the
+smaller would leave order one or the larger prime, excluded by
+the gcd and the window for this interval.
+
+Next let $w=y^{C-1}$. The earlier gcd test gives $w\ne1\bmod p$
+for every $p\mid C$. For the first eleven intervals take
+$w^{P_I}$, obtained by raising the new starting residues to
+$C-1$. Each resulting residue minus one is coprime to $C$.
+For each residue three further GMP-ECM 7.0.5 $P-1$ products
+with wheel 58905 cover $[9932552,1034806528]$. All are units.
+Put
+\[
+            B=\lfloor E^2/2^{65}\rfloor=659906798 .
+\]
+Therefore $\ord_p(w)$ cannot divide a product of at most two
+primes in $(H,B]$. Otherwise taking an interval containing one
+of them would leave order one or a prime in the covered range.
+The first eleven intervals cover up to $670000000$.
+
+\paragraph{If some $b_p$ is prime.}
+Then $b_p\nmid C-1$, so there exists a prime $p'\mid C$ with
+$b_p\nmid p'-1$. Thus $b_p$ and $b_{p'}$ are coprime and
+their product exceeds $E^2$. For $p\le2^{76}$ we have $b_p=q>U$
+by Sections~\ref{sec:1229-cube-period} and \ref{sec:1229-shapes-76},
+which gives the stronger assertion.
+
+\clearpage
+\paragraph{The common period when all $b_p$ are composite.}
+Let $M$ and $d$ be the lcm and gcd, respectively, of the $b_p$.
+Since $d\mid p-1$ for every $p\mid C$, we have $d\mid C-1$.
+Consequently
+\[
+                  \ord_p(w)\mid b_p/d.
+\]
+Suppose $M\le E^2$. The integers $h_p=M/b_p$ are at most $B$.
+Their prime factors exceed $H$, and $B<H^2$, so each is one
+or a prime. They cannot all be one since $\ord_p(w)>1$.
+Moreover
+\[
+               M/d=\operatorname{lcm}_{p\mid C} h_p
+\]
+is a product of at most four distinct primes, since $H^5>E^2$.
+If there are four, each is at most $E^2/H^3<70000000$.
+Thus $M/d$ divides the prime product of the first interval.
+This contradicts the unit test on $w^{P_I}-1$ for that interval.
+If there are at most three, take $p$ with $h_p>1$. Now
+$b_p/d=(M/d)/h_p$ divides a product of at most two primes
+in $(H,B]$, again impossible. Hence $M>E^2$.
+
+\paragraph{Reducing to a pair.}
+Suppose nevertheless that every two distinct indices give lcm
+at most $E^2$. There are at least two indices since the $b_p$
+cannot all be equal. For any two indices the reduced numerator
+and denominator of their ratio are at most $B$, by dividing
+the lcm by one of the two orders. Thus each reduced part is
+one or a prime above $H$.
+
+Fix one index with order $b_0$ and write
+\[
+                  b_i=b_0\,u_i/v_i,\qquad \gcd(u_i,v_i)=1
+\]
+over all indices, including the fixed one. Since
+$\operatorname{lcm}_i v_i=b_0/d$ (by prime valuations),
+there must be at least three distinct nonunit denominators.
+Otherwise the order of $w$ at the fixed prime contradicts the
+second order test.
+
+\clearpage
+For two distinct nonunit denominators $v_i,v_j$ compare
+\[
+                    \frac{b_i}{b_j}
+                      =\frac{u_i v_j}{u_j v_i}.
+\]
+If $u_i\ne u_j$, the right side is already reduced by
+coprimality and the prime conditions. At least one of its parts
+then exceeds $H^2$, a contradiction. Comparing across different
+denominators shows that all nonunit denominators have a common
+numerator $u$. For $v_k=1$ the same comparison with a nonunit
+denominator gives $u_k=1$ or $u_k=u$, since otherwise
+$u_k v_i/u$ is reduced with numerator above $H^2$.
+
+It follows that $M=b_0u$, attained by the fixed index and any
+index having a nonunit denominator. This contradicts $M>E^2$
+and proves the theorem.
+
+\paragraph{Verification.}
+The archive \path{data/degree-1229-common-period.json}
+contains the new 217 and 33 products. Run
+\path{scripts/check_1229_common_period.py} for the interval,
+gcd and inequality checks. Use \texttt{--extra} to replay
+the eleven short windows, \texttt{--bases} to regenerate the
+102 starting residues, or \texttt{--replay} for all new
+residues and products.

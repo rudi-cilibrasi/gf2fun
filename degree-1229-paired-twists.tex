@@ -1,0 +1,132 @@
+\clearpage
+\section{Three twist ratios for the degree-1229 cofactor}
+\label{sec:1229-paired-twists}
+
+For the unresolved cofactor $C$ of $2^{1229}-1$, we construct
+120 more elliptic curves with six starts per curve. For each
+prime $p\mid C$ with $p\not\equiv1\bmod48$, the starts include
+\emph{both} quadratic twists on each of the 120 curves modulo
+$p$. In particular one of the two has a subgroup
+$\mathbb Z/2\times\mathbb Z/12$. The same prime $p$ works for
+all 120 curves. This statement concerns the curves containing
+the starting points, without any claim that a starting point
+generates the subgroup.
+
+\paragraph{Parameters.}
+With $S,T$ as in Section~\ref{sec:1229-mixed-modular-ecm}
+take the parameters
+\[
+           iS\pm jT,\qquad 16\le i\le19,\quad 1\le j\le15
+\]
+on $X_1(2,12)$. Use increasing $i$, then increasing $j$, with
+the plus sign first. Apply the same specialization and Montgomery
+change of coordinates as in that section. The verification
+checks the torsion, all denominators and good reduction at every
+$p\mid C$. The 120 invariants avoid zero and 1728 and are
+pairwise distinct and different from the previous 1909
+invariants of the
+\href{https://github.com/rudi-cilibrasi/gf2fun/blob/15ef0d5/scripts/check_1229_modular_grid.py}{modular search}
+at every $p\mid C$.
+
+For a Montgomery cubic $F(X)=X^3+AX^2+X$ the starting coordinate
+$x$ specifies the twist
+\[
+                 F(x)Y^2=F(X)
+\]
+with point $(x,1)$. The original curve with the stated subgroup
+is one of the two twist classes, by the change of coordinates.
+Use the following three choices of $c$ modulo $C$:
+\[
+        -4,\qquad -3,\qquad 2+2^{615}.
+\]
+For each take $u=-A/(1+c)$ and $v=cu$. The six coordinates
+are distinct and all six values of $F$ are units.
+
+\clearpage
+\paragraph{Why the pairs work.}
+Since $u+v=-A$ we have $F(v)=cF(u)$. Thus whenever $c$ is
+a nonsquare modulo $p$, the two coordinates give opposite twists.
+As two has odd order modulo $p$, we have $p\equiv\pm1\bmod8$.
+The first two ratios are squares precisely when $p\equiv1\bmod4$
+and $p\equiv1\bmod3$, respectively.
+
+These are the same three square classes as the Lucas
+discriminants of Section~\ref{sec:1229-neighbor-cover}.
+For the third put $s=2^{615}\bmod p$, so $s^2=2$. In an
+algebraic closure choose a primitive sixteenth root $\zeta$ with
+$\zeta^2+\zeta^{-2}=s$. This is possible since the two signs of
+the square root are interchanged by replacing $\zeta$ by $\zeta^3$.
+Then
+\[
+         2+s=(\zeta+\zeta^{-1})^2.
+\]
+The sum on the right before squaring belongs to $\mathbb F_p$
+precisely when Frobenius preserves the unordered pair
+$\{\zeta,\zeta^{-1}\}$, by the quadratic with that sum and
+product one. Thus the third ratio is a square exactly when
+$p\equiv\pm1\bmod16$. All three are squares together precisely
+for $p\equiv1\bmod48$. In fact the eight possible residue
+classes modulo 48 give all eight sign patterns. In particular
+two products of these ratios could not give the same guarantee,
+since two linear conditions on three sign bits have a nonzero
+common solution.
+
+\paragraph{Coverage.}
+Since $C\equiv31\bmod48$, some prime of odd multiplicity
+lies outside $\{1,23\}\bmod48$, a subgroup. At this prime the
+three ratios give both signs and the two-sided Lucas bounds
+of Section~\ref{sec:1229-neighbor-cover} also hold. For $p\le2^{76}$,
+Section~\ref{sec:1229-shapes-76} gives $p-1=2458tq$ with
+$q>U=499830699913303522$ prime and $t\le61$. Hence
+$p\equiv1\bmod48$ requires $24\mid t$, leaving only 24 and 48.
+Every exceptional prime therefore satisfies
+\[
+             p\ge D=1+2458\cdot24(U+1)
+                       =29486012649285601428817>2^{74}.
+\]
+If $C$ has thirteen prime factors with multiplicity, at least
+seven lie outside the exception, since
+$D^7(2+2458U)^6>C$ and every prime divisor is at least
+$2+2458U$.
+
+\clearpage
+\paragraph{Search and controls.}
+Use GMP-ECM 7.0.5 with $B_1=10^6$ and $B_2=1045563762$.
+All 720 starts completed both stages without finding a factor.
+Each recorded stage-two product is coprime to $C$.
+Twist coverage alone gives no guarantee of success, since the
+point orders need not have the required prime factorizations.
+
+For the first parameter, $16S+T$, the six starts also represent
+both twist classes separately at each of the four known primes.
+The following controls used the first four starts on the first
+parameter, adjoining one known prime $P$ to $C$ at a time.
+Here are the exact point orders modulo $P$.
+\[
+\begin{array}{r|rr|rr}
+  &\multicolumn{2}{c|}{c=-4}&\multicolumn{2}{c}{c=-3}\\
+ P&u&v&u&v\\\hline
+ 36871&9304&18264&18608&18608\\
+ 46703&23388&23316&11694&7772
+\end{array}
+\]
+All eight runs recovered $P$ in stage two with bounds 30
+and 20000.
+
+For a larger control we searched for a stage-two hit with
+$P=10543179280661916121033$ and bounds 10000 and 2000000.
+The first coordinate of the 113th parameter, $19S+12T$,
+gave such a hit. Its exact point order modulo $P$ is
+\[
+             2^4\cdot3^2\cdot5\cdot37\cdot109\cdot941
+                    \cdot5749\cdot7193\cdot23327 .
+\]
+Only 23327 survives the first stage. The archive includes
+this selected control, the eight smaller controls and all
+production runs.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_paired_twists.py} to check the
+parameters, point orders and archived transcripts in
+\path{data/degree-1229-paired-twists.log.gz}. Use
+\texttt{--ecm} with a path to the executable for native replay.
