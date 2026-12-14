@@ -1,0 +1,167 @@
+\clearpage
+\section{Introducing quartic trace classes one at a time}
+\label{sec:1229-q256-ordered}
+
+Keep the notation of Section~\ref{sec:1229-q256-trace}.
+A label is a binary irreducible of degree 32. Its class is
+the least byte in the squaring orbit of the relative trace
+of one root down to \(B=\mathbb F_{256}\). The base of
+699252 linear norms is unchanged.
+
+\begin{theorem}
+For the product and Seroussi roots together, 72659210 label
+values suffice in addition to the linear norms. This saves
+15314226 further labels.
+\end{theorem}
+
+\paragraph{When is a source value needed?}
+The degree-four pencil with
+\[
+ U=T^4+aT^3+bT+c,\qquad V=T^2+eT+f
+\]
+has all its source labels in the class of \(a\), since every
+monic quartic \(U+kV\) has cubic coefficient \(a\). This
+lets us delay choosing free parameters for a class until
+its own pencils are needed. For example, an equation with
+source class 32 can solve for a label of class 38. Its
+expression is then available when class 38 is introduced.
+
+Use all \(2^{32}\) choices of \((b,c,e,f)\) for each
+\(a=32,\ldots,38\), with the compact test of the previous
+section. These seven bytes represent distinct orbits of
+length eight. Each trace has \(256^3\) preimages in
+\(\mathbb F_{256^4}\) by surjectivity. All have degree
+32 over the binary field for these traces, since elements
+of the half field have relative trace zero. Thus each class
+contains \(8\cdot256^3/32=4194304\) labels.
+
+\clearpage
+\paragraph{One signed system.}
+Begin with all 14657313 short equations through
+Section~\ref{sec:1229-q256-completion}, in the order of its
+full calculation. On dividing by \(q\) modulo \(G=2^{1229}-1\),
+each occurrence on the compact side has weight one.
+Their source contributions are already in the linear base.
+Apply the signed substitutions of the previous section,
+including its repeated scans of pending rows.
+
+Every label now has an expression using the available
+parameters and at most one additional free representative
+with coefficient \(+1\) or \(-1\). To introduce the next
+class, visit its labels in order of increasing binary mask
+with the lowest two bits omitted. If the representative is
+still free, take the visited label itself as a parameter.
+Its coefficient on the representative is a unit, so this
+determines every label of that component in terms of the
+enlarged parameter set. This operation adds no pivot.
+A label already expressed needs no new parameter.
+
+At this point all source values for the class are available.
+Process the new compact rows in lexicographic order on
+\((b,c,e,f)\). Each fixing or merger adds one pivot.
+Append any pending rows to the earlier ones and rescan in
+order to stabilization. Coefficients after collecting the
+remaining signs have absolute value at most five, so all
+the nonzero coefficients used for division are units.
+Parameter choices and substitutions therefore yield valid
+expressions in the full multiplicative group.
+
+In particular constants carried along a component may
+depend on earlier source values. Their expressions involve
+only earlier parameters and linear norms. No subsequent
+step eliminates a chosen parameter in this system.
+
+\clearpage
+\paragraph{The seven stages.}
+The seven scans retain 36849577 equations in total.
+For each class the two middle columns count new parameter
+choices and the other labels already determined when visited.
+They sum to 4194304 in every row. In particular the latter
+column is not an additional pivot count.
+\[
+\begin{array}{r|r|r|r}
+a&\text{parameters}&\text{determined}&\text{rows added}\\\hline
+32&3973080&221224&5265728\\
+33&3920353&273951&5259899\\
+34&3856198&338106&5269190\\
+35&3775603&418701&5260626\\
+36&3676921&517383&5266952\\
+37&3557697&636607&5261055\\
+38&3414381&779923&5266127
+\end{array}
+\]
+Here are the cumulative pivots and the number of pending
+rows at stabilization, starting with the short equations.
+\[
+\begin{array}{l|r|r}
+\text{through}&\text{pivots}&\text{pending}\\\hline
+\text{short}&12875884&1214381\\
+32&15906051&2833967\\
+33&19253756&4075199\\
+34&22917404&4940810\\
+35&26862127&5435018\\
+36&31063961&5575539\\
+37&35459136&5395342\\
+38&39982256&4939852
+\end{array}
+\]
+Freeze the substitutions, collect coefficients on the free
+representatives and use the degree-one removal procedure
+of Section~\ref{sec:1229-q256-trace}. This adds 4901321
+pivots, leaving 38531 rows.
+
+\clearpage
+\paragraph{Finishing the short rows.}
+When no representative occurs just once, take the interval
+of 64 indices beginning with the first remaining row of
+this residual list, truncated at the end. Discard one live
+row maximizing \(32n_2+4n_3+n_4\) there, taking the first
+in a tie. Here \(n_i\) counts representatives in that row
+occurring in exactly \(i\) live rows. After each removal
+update the counts and enqueue newly unique representatives
+in row order, retaining first occurrence order within each
+row. Process this queue first, skipping entries of degree
+zero. When selecting a representative, verify it occurs
+exactly once in the sole remaining row containing it.
+
+This saves 1235 further pivots after 37296 discards.
+As before reverse removal order solves the retained rows.
+Together with the signed substitutions the total is
+\[
+ 39982256+4901321+1235=44884812.
+\]
+This includes the pivots obtained from the earlier short
+equations. No separate rank for those equations is added.
+
+\clearpage
+\paragraph{Joining the paired and block systems.}
+For the paired rows exclude the entire union of the old
+short supports, the seven source classes and all compact
+supports just scanned. Thus neither a new parameter nor a
+label used in any substitution can become a paired pivot.
+Use the same queue priorities, discard rule and final
+triangular verification as in
+Section~\ref{sec:1229-q256-completion}. The first stall comes
+after 635788 pivots. Discarding 785919 rows leaves 13885677
+pivots. Each occurs once in its row and in no later row.
+
+The earlier block of Section~\ref{sec:1229-q256-block} avoids
+all paired rows. Exactly 2785981 of its labels are outside
+the exclusion set. As before, the corresponding subsequence
+of its substitution order works upon treating the rest as
+parameters. This gives
+\[
+ 44884812+13885677+2785981=61556470
+\]
+simultaneous pivots. Subtracting from 134215680 proves the
+claim by the whole-root expansions of
+Section~\ref{sec:1229-q256-complete-frontier}. Determining
+the two root orders remains open.
+
+\paragraph{Replay.}
+Add \texttt{--classes 7} to the command for
+\path{scripts/check_1229_q256_trace.py} in
+Section~\ref{sec:1229-q256-trace}. This selects the ordered calculation,
+checks the seven streams and tests 112 original field
+identities and compact factorizations independently.
+The default remains the three-class calculation.

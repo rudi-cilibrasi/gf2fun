@@ -2,6 +2,7 @@
 
 Pass target, block, coverage, trace and peel executables, then replay
 directories from bulk (--forest), quartic, paired, coverage and completion.
+Use --classes 7 for the ordered reduction, or 3 for the earlier proof.
 Use --hits to reuse the target scanner's hit0, hit1, ... streams.
 --output keeps all regenerated streams. Requires a little-endian host.
 """
@@ -21,6 +22,14 @@ CLASSES = (
      '906cea313decce0175e3106777ffd3492fb748e3da7f8b3b2f02c9b13e4ba2a1'),
     (34, 'cdcb32fbe42cb74eab67ca59fdd8ef4404b6406f2462436cb5625663e64f662f',
      '2936849aa42cebeb5672d825393e1653e6d9b939c8dcaf8f1eaa93659a3ee1bc'),
+    (35, 'e1461ca127a3cca4ac23fab464f29003bbe3614721a4255978fe2523fa1624bd',
+     '600f5bfa98cc1ac3453039ae2abac2c5f89cdfd20ee1e781d15e12cdf3512038'),
+    (36, '54c4b498ac561586c5994ed80b20395b219a5e09eb32705bc78ae15c36f2cb3c',
+     '1602e76f6ba8563fc8f8996a26c23a65f4d5ecfc52debca9163178741a6e1645'),
+    (37, '3735a0397649bd2b7d58f835d3fb93b06c4289fa46fca71696098816a52b9402',
+     'fa3be80cddcf85ad9b78cb86a3be6080451e019d831a5790dbc8e27baa2579d2'),
+    (38, '9430811155c28037ca4d56bd7f67cad6bbdaa4fe6a53abe5a7c261928f14cd41',
+     '70240ff38042fc92a628478dfc73a97a819293a73005e40865355bc08ddeea3d'),
 )
 
 
@@ -72,26 +81,35 @@ def run(args, path):
     check_digest(block, 'd82671b8991ebfd78609efc8f272b745872b38592f7a56c564f6dd4dbc03ca89')
     check_digest(table, '954894015da1e5d9abe1e1e53172ebf7c7d77d5f08691730f5f1e82460ef7178')
     if not args.hits:
-        subprocess.run([args.target.resolve(), '--trace', '0', str(len(CLASSES)), path/'hit'],
+        subprocess.run([args.target.resolve(), '--trace', '0', str(args.classes), path/'hit'],
                        check=True)
     streams = []
-    for i, (coefficient, digest, compact) in enumerate(CLASSES):
+    for i, (coefficient, digest, compact) in enumerate(CLASSES[:args.classes]):
         hit, row = (args.hits or path)/f'hit{i}', path/f'row{i}'
         check_digest(hit, digest)
         subprocess.run([args.block.resolve(), '--trace', hit, row, str(coefficient)], check=True)
         check_digest(row, compact)
         samples(hit, row)
         streams.append(row)
-    result = subprocess.check_output([args.trace.resolve(), cubic, full, table, block, tags,
+    mode = ['--ordered'] if args.classes == 7 else []
+    result = subprocess.check_output([args.trace.resolve(), *mode, cubic, full, table, block, tags,
                                       *streams], text=True)
     print(result, end='', flush=True)
     other = int(result.split()[-1])
-    check_digest(tags, '03e7fee9f9b66eb47ec2b9055a7c0775acb310e98ab6e4e6f43f12ed35eab884')
+    if args.classes == 7:
+        expected = 61556470
+        pivots_digest = 'a428b962364645ad62fb7e5624a5d1976cc27d5bec87e26362a8a0da0b901754'
+        tags_digest = '132d33909d9f76f0b165224694fc9c68ed9a7ccb3ef0f49534a15e065f0e79e6'
+    else:
+        expected = 46242244
+        pivots_digest = '3204d51ed2fb96f3e7d81d646c8ba52c4c4cdb72cc944c6c8a2e79b4cecbe0d7'
+        tags_digest = '03e7fee9f9b66eb47ec2b9055a7c0775acb310e98ab6e4e6f43f12ed35eab884'
+    check_digest(tags, tags_digest)
     subprocess.run([args.peel.resolve(), paired, cubic, full, args.bulk/'product.txt',
                     args.bulk/'seroussi.txt', pivots, tags], check=True)
-    check_digest(pivots, '3204d51ed2fb96f3e7d81d646c8ba52c4c4cdb72cc944c6c8a2e79b4cecbe0d7')
+    check_digest(pivots, pivots_digest)
     total = other+pivots.stat().st_size//8
-    if total != 46242244:
+    if total != expected:
         raise ArithmeticError('elimination total')
     print('Combined pivots', total, 'remaining', 134215680-total)
 
@@ -101,6 +119,7 @@ if __name__ == '__main__':
     for name in ('target', 'block', 'cover', 'trace', 'peel', 'bulk', 'quartic', 'paired',
                  'coverage', 'completion', '--hits', '--output'):
         parser.add_argument(name, type=Path)
+    parser.add_argument('--classes', type=int, choices=(3, 7), default=3)
     args = parser.parse_args()
     if args.output:
         args.output.mkdir()

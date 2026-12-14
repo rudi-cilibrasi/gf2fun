@@ -130,6 +130,61 @@ struct Forest {
         std::cout << "peeled " << rank - before << " unresolved rows " << pending.size()
                   << std::endl;
     }
+    // After singleton removal stalls, discard rows until it can resume.
+    // Reuse the degree array and keep the XOR of the live incident rows.
+    void finish() {
+        if (pending.empty())
+            return;
+        std::vector<U> ids(par.size()), queue;
+        std::vector<bool> removed(pending.size());
+        for (U i = 0; i < pending.size(); ++i)
+            for (U v : pending[i])
+                if (v) {
+                    check(par[v] >= 2);
+                    ids[v] ^= i;
+                }
+        U before = rank, dropped = 0, first = 0, head = 0;
+        for (U left = pending.size(); left; --left) {
+            while (head < queue.size() && !par[queue[head]])
+                ++head;
+            U i;
+            if (head < queue.size()) {
+                U v = queue[head++];
+                i = ids[v];
+                check(par[v] == 1 && !removed[i] &&
+                      std::count(pending[i].begin(), pending[i].end(), v) == 1);
+                ++rank;
+            } else {
+                while (removed[first])
+                    ++first;
+                i = first;
+                U best = 0;
+                for (U j = first; j < std::min<U>(first + 64, pending.size()); ++j) {
+                    if (removed[j])
+                        continue;
+                    U score = 0;
+                    for (U v : pending[j]) {
+                        int k = par[v];
+                        score += 32 * (k == 2) + 4 * (k == 3) + (k == 4);
+                    }
+                    if (score > best) {
+                        best = score;
+                        i = j;
+                    }
+                }
+                ++dropped;
+            }
+            removed[i] = true;
+            for (U v : pending[i])
+                if (v) {
+                    ids[v] ^= i;
+                    check(--par[v] >= 0);
+                    if (par[v] == 1)
+                        queue.push_back(v);
+                }
+        }
+        std::cout << "rescued " << rank - before << " discarded " << dropped << std::endl;
+    }
     void add(const Row &r) {
         if (!impose(r))
             pending.push_back(r);
@@ -149,6 +204,11 @@ struct Forest {
     }
 };
 int main(int argc, char **argv) {
+    bool ordered = argc > 1 && std::string(argv[1]) == "--ordered";
+    if (ordered) {
+        argc--;
+        argv++;
+    }
     check(argc >= 7 && argc <= 22);
     std::vector<Row> base;
     for (auto &e : read_equations(argv[1]))
@@ -178,14 +238,48 @@ int main(int argc, char **argv) {
     bool used[256] = {};
     for (int i = 6; i < argc; i++)
         used[cores[i - 6] + 1] = true;
+    // Tags 1 and 2 exclude old equations and compact hits. Keep the
+    // codes of reserved classes distinct until we reach their source rows.
     for (auto &v : tags)
-        v = used[v];
-    for (auto &r : base)
+        v = used[v] ? (ordered ? v : 1) : 0;
+    // Use tag 3 for a non-reserved old label during joint reduction.
+    for (auto &r : base) {
+        if (ordered)
+            g.add(r);
         for (U h : r)
-            if (h)
-                tags[h >> 2] = 1;
+            if (h) {
+                auto &v = tags[h >> 2];
+                if (!ordered)
+                    v = 1;
+                else if (!v)
+                    v = 3;
+            }
+    }
+    if (ordered)
+        g.close();
+    std::vector<Row>().swap(base);
 
     for (int i = 6; i < argc; i++) {
+        if (ordered) {
+            // Fix one arbitrary parameter for each free component meeting
+            // the new source class. All other labels in it are now known.
+            unsigned code = cores[i - 6] + 1;
+            U parameters = 0, saved = 0;
+            for (U j = 0; j < tags.size(); ++j) {
+                if (tags[j] != code)
+                    continue;
+                tags[j] = 1;
+                U x = g.find(g.index(j << 2));
+                if (x) {
+                    ++parameters;
+                    g.par[x >> 1] = 0;
+                } else {
+                    ++saved;
+                }
+            }
+            std::cout << "class " << code - 1 << " parameters " << parameters << " saved " << saved
+                      << std::endl;
+        }
         std::ifstream rows(argv[i], std::ios::binary);
         Row r;
         while (rows.read((char *)&r, sizeof r)) {
@@ -194,7 +288,7 @@ int main(int argc, char **argv) {
                     auto &v = tags[h >> 2];
                     if (v == 1)
                         h = 0;
-                    else
+                    else if (!v)
                         v = 2;
                 }
             g.add(r);
@@ -204,6 +298,14 @@ int main(int argc, char **argv) {
         g.close();
     }
     g.peel();
+    if (ordered)
+        g.finish();
+    if (ordered) {
+        // Restore the same exclusion table as in separate reduction.
+        for (auto &v : tags)
+            if (v == 3)
+                v = 1;
+    }
     std::ifstream block(argv[4]);
     U h, p, n = 0, keep = 0;
     while (block >> h >> p) {
@@ -211,8 +313,8 @@ int main(int argc, char **argv) {
         keep += !tags[h >> 2];
     }
     check(n == 6461648 && block.eof());
-    std::cout << "remaining block " << keep << " other total " << keep + 14090206 + g.rank
-              << std::endl;
+    std::cout << "remaining block " << keep << " other total "
+              << keep + (ordered ? 0 : 14090206) + g.rank << std::endl;
     std::ofstream out(argv[5], std::ios::binary);
     check(bool(out.write((char *)tags.data(), tags.size()).flush()));
 }
