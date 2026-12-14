@@ -1,0 +1,230 @@
+\clearpage
+\section{Cubing periods and disjoint copies of the degree-1229 census}
+\label{sec:1229-cube-period}
+
+At round $j\ge0$ replace each root $r$ of each irreducible binary
+pentanomial of degree 1229 by $r^{3^j}$. This preserves the order
+since $3\nmid 2^{1229}-1$. Identify minimal polynomials with their
+reciprocals. Each round therefore contains 319583 classes, since
+cubing is invertible and commutes with squaring and inversion.
+
+\begin{theorem}
+For every such $r$ the period of its class under cubing equals
+the period of the root itself. It exceeds $2^{292}$ and, for
+every root passing the four known prime tests, exceeds $2^{296}$.
+
+The following sets of rounds give pairwise disjoint copies of
+the entire census.
+\begin{enumerate}
+\item Take $j=2144666249117558202\,i$ for $0\le i<2^{231}$.
+\item For at least 165736 primes $l$ between $2^{21}$ and
+20000000 one can take $j=233510\,l\,i$ for $0\le i<2^{253}$.
+\item There is a set of more than $2^{261}$ rounds, including
+round zero, with no spacing requirement.
+\end{enumerate}
+\end{theorem}
+
+Thus in each construction every positive round used has minimum
+polynomial weight at least seven. Indeed all the pentanomials
+occur at round zero and there are no irreducible trinomials of
+this degree. These families retain the unknown orders of the
+original roots.
+
+\paragraph{Known components.}
+Write $2^{1229}-1=KC$, and let $p_1,\ldots,p_4$ be the primes
+of $K$ in increasing order. Put $a_i=\ord_{p_i}(3^{2458})$.
+In order, these are
+\[
+ 5,\quad19,\quad2144666249117558202,\quad
+ 3879694611600647917004097443108455288160543810428432 .
+\]
+
+\clearpage
+Let $A$ be their least common multiple and $A_r$ that of the
+entries for primes dividing $\ord(r)$. By the census only
+$p_1$ or $p_2$ can be absent, and they cannot both be absent.
+If the class returns after $j$ steps then
+\[
+              3^j\equiv \pm2^s\pmod{\ord(r)}
+\]
+with one common sign and shift. Raising to 2458 gives $A_r\mid j$.
+The following residues are checked by modular powering.
+\[
+\begin{array}{c|c|rr}
+ \text{absent prime}&A_r&3^{A_r}\bmod p_3&3^{A_r}\bmod p_4\\\hline
+ \text{none}&A&2^{743}&-2^{23}\\
+ p_1&A/5&2^{886}&-2^{742}\\
+ p_2&A/19&2^{880}&-2^{454}
+\end{array}
+\]
+At both primes two has order 1229, so the signs must agree
+after raising these entries to $j/A_r$. Thus this quotient is
+even. The shifts must agree modulo 1229, forcing $1229\mid j/A_r$
+since each row has unequal shifts. Hence $2458A_r\mid j$,
+the common signed power is $+2^0$, and the root itself returns.
+
+\paragraph{An extra factor from the unresolved cofactor.}
+The order bound of Section~\ref{sec:1229-uniform-order-349}
+exceeds $K$, so choose a prime $p\mid\gcd(C,\ord(r))$.
+Let $z$ be the linear-group base of
+Section~\ref{sec:1229-cofactor-shapes}. It is a power of
+$3^{2458}$ and $\ord_p(z)$ has no prime divisor through $10^7$.
+For $y=z^A\bmod C$ the gcd of $y-1$ with $C$ is one.
+A GMP-ECM 7.0.5 $P-1$ window with wheel 73258185 covers
+\[
+       [8410188,E],\qquad E=156032892854052 .
+\]
+All 25 evaluation products are units. Every candidate order is
+odd and coprime to the wheel, so the progression argument in
+Section~\ref{sec:1229-small-factor-floor} applies even to a
+composite order. Thus $b=\ord_p(y)>E$.
+
+\clearpage
+Since $y$ is a power of $3^{2458A_r}$ and the root returns,
+$b\mid j/(2458A_r)$. In particular the return time exceeds
+$2458A_r E$. The three bounds in the order of the table exceed
+$2^{296},2^{293},2^{292}$.
+
+\paragraph{An explicit spacing.}
+By Section~\ref{sec:1229-sparse-norm-prime-orbits} the projection
+to order $p_3$ distinguishes all 319583 signed classes. Cubing
+$a_3$ times preserves the signed projected class, since
+$3^{a_3}$ lies in the subgroup of 2458th roots of unity modulo
+$p_3$, precisely $\langle-1,2\rangle$. Thus if two rounds at
+this spacing overlap, the starting classes must coincide.
+Their round difference would then be a return time, impossible
+since $a_3 2^{231}<2458A_r E$.
+
+\paragraph{Shorter spacings.}
+Take $D=233510=2458\cdot95$ and count in steps of $D$ rounds.
+Any return time $Di$ satisfies
+\[
+       i\ \ge\ \frac{2458A_r}{\gcd(2458A_r,D)}\, b
+          \ >\ B:=\frac A{95}E>2^{278},
+\]
+since $b$ is coprime to $D$ and the displayed quotient is $A/95$
+in all three cases. The exponent $3^D$ equals one modulo $p_1p_2$.
+Thus a meeting can occur only within one class of the joint
+projection to order $p_1p_2$.
+
+Section~\ref{sec:1229-projection-classes} gives the following counts.
+\[
+\begin{array}{c|rrrrrrr}
+m&1&2&3&4&5&6&8\\\hline
+\text{classes of size }m&202340&46265&7050&777&81&7&1
+\end{array}
+\]
+Summing $\binom m2$
+over all multiplicities $m$ gives 73020 unordered pairs.
+Call $i$ bad if round $Di$ meets round zero. For
+$1\le i\le B/2$ a class cannot return to itself.
+Each unordered pair can account for at most one bad $i$.
+Two hits in the same direction give a return by subtraction,
+and opposite hits give a return by addition.
+
+\clearpage
+Each bad $i$ in this half interval has at most 13 prime factors
+above $2^{21}$ since $B/2<2^{294}$. A sieve gives 1114996 primes
+in $(2^{21},20000000]$, leaving at least
+\[
+                 1114996-13\cdot73020=165736
+\]
+which divide none of these bad indices. For such a prime $l$,
+a meeting of two rounds in the second construction would, by
+undoing the earlier cubings, give a bad index divisible by $l$
+and less than $20000000\cdot2^{253}\le B/2$.
+
+For the last assertion use $0\le i<B$. Each ordered pair of
+distinct classes in one projected class contributes at most one
+bad difference, so there are at most 146040 forbidden positive
+differences. Repeatedly choose the smallest remaining index and
+remove it and its translates by these differences. This includes
+zero and gives at least $B/146041>2^{261}$ indices with no bad
+difference, as required.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_cube_period.py} for the orders,
+signed residues, projection counts, sieve and interval checks.
+The 25 products are in \path{data/degree-1229-cube-period.json}.
+Use \texttt{--replay} to repeat the new window.
+
+\clearpage
+\subsection*{When the remaining order is composite}
+
+Put $H=10^7$. For each prime $p\mid C$ let $R_p$ be the product
+of the prime factors of $p-1$ above $H$, counted with multiplicity.
+Let $S_p$ be the same product restricted to primes $s$ for which
+$\ord_s(2)>1229$. With the bases from above write
+\[
+ b_p=\ord_p(y)\mid L_p=\ord_p(z)\mid S_p\mid R_p .
+\]
+Here the divisibility $L_p\mid S_p$ follows from the construction
+in Section~\ref{sec:1229-cofactor-shapes}.
+
+\begin{theorem}
+Each of $L_p,S_p,R_p$ is either a single prime exceeding $E$
+or greater than $2^{65}$. In particular, whenever
+$p\le 1+2458\cdot2^{65}$, all four quantities including $b_p$
+equal the same prime.
+\end{theorem}
+\begin{proof}
+Since $b_p>E$ and $HE>2^{65}$, any entry of the chain at most
+$2^{65}$ must equal $b_p$. Also $R_p\mid(p-1)/2458$.
+It remains to exclude composite $L_p\le2^{65}$.
+As $H^3>2^{65}$, this would give $L_p=sq$ with primes
+$H<s\le q$.
+
+Partition $(H,\lfloor\sqrt{2^{65}}\rfloor]$ into 102 consecutive
+integer intervals of length 60000000, truncating the last.
+For each $I=[u,v]$ take $z_I=z^{\prod_{\ell\in I}\ell}$,
+where the product runs over primes. In the interval containing
+$s$, the order of $z_I$ modulo $p$ is one or $q$, even if $s=q$.
+The gcd of $z_I-1$ with $C$ is one in every interval.
+For each $I$ a $P-1$ window covers
+\[
+        [H,\max(4\cdot10^{10},\lfloor2^{65}/u\rfloor)] .
+\]
+The wheels have no prime divisor above $H$, and all 217 products
+are units. This excludes $q\le2^{65}/s$ and proves the claim.
+\end{proof}
+
+\clearpage
+\subsection*{A necessary condition for primitivity}
+
+Suppose the order of a degree-1229 pentanomial root contains
+every prime dividing $2^{1229}-1$. This holds in particular if
+the root is primitive. Then its cubing period $T$ satisfies
+\[
+\begin{array}{ll}
+ T>2^{319} &\text{always},\\
+ T>2^{343} &\text{if some }p\mid C\text{ satisfies }p\le1+2458\cdot2^{65},\\
+ T>2^{355} &\text{if some }p\mid C\text{ satisfies }p\le2^{75}.
+\end{array}
+\]
+The last hypothesis holds if $C$ has at least 13 prime factors
+counted with multiplicity, since $C<2^{75\cdot13}$.
+
+Indeed $T$ is a multiple of $2458A\operatorname{lcm}_{p\mid C} b_p$.
+Modular powering gives
+\[
+                  \gcd(y^{C-1}-1,C)=1.
+\]
+Thus no $b_p$ divides $C-1$. If all $b_p$ were equal, their
+common value would divide every $p-1$ and hence $C-1$.
+For two different values, the lcm divided by the smaller
+is a nontrivial integer supported on primes above $H$.
+This gives $T>2458AEH$.
+
+Under the second hypothesis $b_p$ is a prime $q>E$.
+Some other prime $p'\mid C$ has $q\nmid p'-1$, since otherwise
+$C\equiv1\bmod q$. Thus $q$ and $b_{p'}$ are coprime and
+$T>2458AqE$. Under the last hypothesis the unique prime
+above $H$ in $p-1$ exceeds $499830699913303522$ by
+Section~\ref{sec:1229-power-grid}, giving the stated improvement.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_large_orders.py} to check the
+intervals, gcds and inequalities. The archive is
+\path{data/degree-1229-large-orders.json}. Use \texttt{--bases}
+to recompute the interval powers and \texttt{--replay} for
+these powers and the GMP-ECM products.
