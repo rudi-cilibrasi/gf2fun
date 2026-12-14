@@ -1,0 +1,133 @@
+\clearpage
+\section{Short primitive representatives of all fourteen partial logarithms}
+\label{sec:1229-projected-cover}
+
+Put $G=2^{1229}-1$, $M=18155210416805005140772877421329$,
+$D=G/M=p_4 C$ and $H=\langle g^M\rangle$. Here $g$ is the generator
+of Section~\ref{sec:1229-complete-factor-base-logs} and $M$ is the
+product of the first three known primes. Write
+$\lambda(x)=\log_g(x)\bmod M$. Use only the first 52 irreducibles
+in the ordering of Section~\ref{sec:1229-fraction-cover}, all of
+degree at most ten.
+
+\begin{theorem}
+Every residue $t\bmod M$ is $\lambda(y)$ for a reduced fraction
+$y=A(g)/B(g)$ of height at most 395. At height 459 one can give
+31 such fractions with every pairwise quotient generating $H$.
+At least 17 of the 31 have order $G/\gcd(t,M)$, the largest possible.
+
+For any $x$ with $\lambda(x)=t$, at least three of these 31 choices
+simultaneously have this largest order and satisfy
+$\operatorname{ord}(x/y)=D$.
+\end{theorem}
+
+There is a shorter construction for the fourteen fixed sparse roots
+with known $\lambda$. Take $32$ different Frobenius positions $j$
+per root $r$. At each position the numerator, denominator and quotient
+$y_j$ are all primitive and $\lambda(y_j)=2^j\lambda(r)$.
+The following are the smallest and largest heights among the 32
+witnesses per row.
+\[
+\begin{array}{c|rr@{\qquad}c|rr}
+\text{taps}&\min&\max&\text{taps}&\min&\max\\\hline
+(27,50,77)&142&165&(256,461,922)&134&169\\
+(2,6,15)&145&167&(613,622,1190)&151&170\\
+(77,646,861)&143&169&(625,958,1104)&143&169\\
+(166,249,332)&131&171&(310,620,919)&132&169\\
+(332,726,1089)&143&169&(26,51,615)&151&170\\
+(136,683,819)&153&169&(221,442,504)&143&170\\
+(29,58,400)&133&170&(3,9,768)&151&170
+\end{array}
+\]
+Set $Y_j=y_j^{2^{1229-j}}$. Each $r/Y_j$ lies in $H$, any two
+generate $H$, and at least 19 individually generate $H$.
+Thus each row has at least 19 factorizations of $r$ into a primitive
+element and a generator of $H$. Their product can lose order at primes
+dividing $D$, so this leaves the sparse root's primitivity open.
+
+\clearpage
+\paragraph{A covering bound in blocks.}
+Use degree coordinates $w_i=d_i a_i$ and append $-\sum w_i$ as in
+Section~\ref{sec:1229-fraction-cover}. The archived basis before
+extension has absolute determinant $M\prod_i d_i$. Each row has
+$\sum_i a_i e_i=0\bmod M$, with $e_i=\log_g P_i(g)$.
+As $e_1=1$, these rows give the full lattice preserving $\lambda$.
+
+Partition the extended rows into consecutive blocks of sizes
+$4,4,5,5,5,5,5,5,5,5,4$. Project each block orthogonally off the
+span of all earlier rows. For a block of size $b$ let $J$ be the
+Gram matrix of these projected rows. Its inverse is the trailing
+$b$-by-$b$ submatrix of the inverse Gram matrix for the prefix through
+this block, by the Schur complement.
+
+For each unit coordinate vector $z$, and for one small integer vector
+in each remaining nonzero parity class, impose
+\[
+                         |2uJz^{\mathsf T}|\le zJz^{\mathsf T}
+\]
+on the row of projected coefficients $u$. For the additional vectors
+minimize $zJz^{\mathsf T}$ within the class in $[-2,2]^b$, choosing
+the lexicographically first vector in a tie. No assertion about
+optimal vectors outside this box is needed. Whenever a constraint
+fails, subtracting $z$ or $-z$ strictly decreases $uJu^{\mathsf T}$.
+The bounded ellipsoid contains only finitely many translates by
+integer vectors. Thus a representative satisfying all constraints
+is always reached.
+
+Start at $(t,0,\ldots,0)$ in degree coordinates and reduce the
+blocks in reverse order. Subtract the corresponding integer
+combinations of the original extended rows. Each step leaves the
+later projections unchanged. The projected block spaces are
+orthogonal and together span the hyperplane of coordinate sum zero.
+Writing $R$ for the sum, over all blocks, of the maxima of
+$uJu^{\mathsf T}$ under the constraints gives
+\[
+           \|\widehat w\|^2\le R<11835,\qquad
+           h=\|\widehat w\|_1/2\le\sqrt{53R}/2<396 .
+\]
+
+\clearpage
+\paragraph{Exact polytope computation.}
+Clear denominators by writing $J=U/d$. In the coordinates $y=2uU$
+the initial unit constraints form the box $|y_i|\le U_{ii}$.
+Clip by the remaining half spaces one at a time. Keep the feasible
+vertices and the intersection of each crossing edge with the new
+boundary. For the latter step it suffices to use all pairs strictly
+on opposite sides sharing at least $b-1$ active constraints, since
+every edge of this full-dimensional polytope has that many.
+Extra intersections lie in the clipped polytope. The checker keeps
+integer homogeneous coordinates and records the active planes.
+The convex function $yU^{-1}y^{\mathsf T}/(4d)$ attains its maximum
+at a vertex. Exact rational evaluation gives $11834<R<11835$.
+
+\paragraph{Corrections and indices.}
+The archive provides 30 further rows $v$ preserving $\lambda$ with
+$\|\widehat v\|^2\le4084$. For each one choose a sign with
+$\langle\widehat w,\pm\widehat v\rangle\le0$ and include that
+correction as well as the original representative. The resulting
+height is below $\sqrt{53(11835+4084)}/2<460$.
+Among zero and both signs of every correction, each difference of
+full logarithms has gcd exactly $M$ with $G$. This gives the claimed
+quotient orders for every possible sign choice.
+
+Since $\gcd(D,M)=1$, the $M$ component of each representative's order
+is $M/\gcd(t,M)$. For each prime $p\mid D$, at most one representative
+has logarithm zero modulo $p$. The same holds for the residuals $x/y$
+since their pairwise quotients have order $D$ as well.
+Section~\ref{sec:1229-floor-70} gives at most thirteen distinct primes
+in $C$, hence at most fourteen in $D$. This proves both counts
+$31-14$ and $31-28$.
+
+For the sparse witnesses the checker verifies each pentanomial
+equation and each projected logarithm by powering. It checks the
+three primitivity claims by gcds of the full logarithms and verifies
+$\gcd(\log_g Y_i-\log_g Y_j,G)=M$ for every distinct pair per row.
+Moreover $r^{G/p_4}\ne Y_j^{G/p_4}$ in every case. Only the thirteen
+possible cofactor primes remain, giving $32-13=19$.
+
+\begin{sloppypar}
+Run \path{scripts/check_1229_projected_cover.py} with
+\path{data/degree-1229-projected-cover.json.gz}. The optional
+\verb|--residue| argument constructs a maximum-order representative
+for any decimal residue and prints its signed powers by polynomial mask.
+\end{sloppypar}
