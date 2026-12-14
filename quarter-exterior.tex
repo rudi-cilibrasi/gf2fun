@@ -1,0 +1,106 @@
+\clearpage
+\section{A sharp quarter-degree test for binary primitivity}
+\label{sec:quarter-exterior}
+
+\begin{theorem}
+For an irreducible binary polynomial $f$ of any degree $n\ge3$ put
+\[
+                  k=\lfloor n/4\rfloor+1,\qquad u=\lceil n/3\rceil .
+\]
+The following tests are each equivalent to primitivity.
+\begin{enumerate}
+\item Fix any one $r$ with $k\le r\le u$. No two disjoint sets
+of $r$ conjugates have equal products.
+\item Fix any one $r$ with $k\le r\le n-k$. The characteristic
+polynomial of the $r$th exterior power of the companion matrix
+is squarefree.
+\end{enumerate}
+In every even degree $n\ge4$ the lower endpoint $k$ is best possible
+in both tests. In degrees divisible by three with $n\ge6$ the
+upper endpoint $u$ is best possible in the disjoint test.
+\end{theorem}
+
+The proof uses just cyclic binary subtraction. Write $M=2^n-1$,
+and for $0<v<M$ let $B$ denote its ordinary binary weight.
+A signed representation of sizes $a,b$ means $v=A-C\bmod M$
+for disjoint $n$-bit masks of those weights.
+
+\paragraph{An exact difference set.}
+For any $r\ge k$, a signed representation of sizes $r,r$ exists
+if and only if $r\le B\le n-r$. Necessity follows from the
+borrow identities of Section~\ref{sec:1229-balanced-202}.
+For sufficiency consider all cyclic intervals of length $B$ in
+the bits of $v$, read from low to high. The maximum number $q$
+of ones on an interval satisfies $q\ge B^2/n$ by averaging.
+If the counts are nonconstant, choose a maximizing interval just
+before a decrease. Its low bit is one and the next higher bit
+after the interval is zero. For constant counts, sliding by one
+shows that bits at distance $B$ are identical. Choose an interval
+starting with a one immediately above a zero. The last bit is then
+zero by periodicity. Shorten the interval by one at its high end,
+preserving all $q$ ones. Constant counts are impossible for $B=1$.
+
+\clearpage
+In both cases let $L$ be the resulting length, either $B$ or
+$B-1$. Rotate to put the low bit at position zero. For the rotated
+word write $v'=2^L h+l$ with $l$ odd and $h$ even. Then
+\[
+                 v'=2^L(h+1)-(2^L-l).
+\]
+The masks are disjoint, with respective weights $B-q+1$ and
+$L-q+1$. The second weight follows by complementing $l-1$
+on $L$ positions. Both are at most
+$1+B(n-B)/n\le1+n/4$, hence at most $k$.
+Undo the rotation and use the independent increases
+of Section~\ref{sec:1229-balanced-202} to reach $r,r$.
+
+\paragraph{Meeting the middle weights.}
+Suppose a root $z$ is nonprimitive. Take any prime $p$ dividing
+its index in the multiplicative group, and write $e=M/p$.
+For $r\le u$ at least one nonzero multiple of $e$ modulo $M$
+has weight in $[r,n-r]$. If $e$ is already in this range we are done.
+Otherwise, if necessary negate $e$ to start
+with a weight $b<r$, since negation complements all bits. Add
+this starting residue repeatedly, stopping at the first weight
+at least $r$. Such a step exists since step $p-1$ is the complement
+of the start. Weight is subadditive modulo $M$. Combine equal
+powers of two, wrapping from position $n$ to zero, and replace
+the all-ones word by zero if needed. Thus at the stopping time
+the weight is at most $2r-2\le n-r$.
+
+For $k\le r\le u$ the difference set now gives a disjoint
+collision since $z^e=1$. Starting at $k$ we may pad
+both sets with the same unused indices through rank $n-k$.
+The exterior eigenvalues are precisely the subset products.
+For primitive $z$ all nonempty proper subsets have distinct
+products, proving both equivalences.
+
+\clearpage
+\paragraph{Sharpness.}
+In even degree take an element of order $M/3$. In degree divisible
+by three take one of order $M/7$. In the stated ranges each has
+degree $n$, since the order exceeds $2^{n/2}-1$, an upper bound
+for every proper subfield. In the second case the nonzero multiples
+of $M/7$ repeat a three-bit block of weight one or two, so
+the difference set excludes disjoint collisions above $n/3$.
+
+In the first case a nontrivial equality between two equal-size
+subsets would give, after removing the intersection and choosing
+the sign, a signed representation of $M/3$. Its ordinary bits
+are $1,0$ repeated from low to high. In binary subtraction group
+these bits into pairs. Each pair costs at least one signed nonzero
+digit. Indeed an incoming borrow of zero requires a nonzero digit
+at the one, while an incoming borrow of one passes through that
+bit and requires a nonzero digit at the zero. A pair changing the
+borrow from zero to one costs two. If the total cost is $n/2$,
+cyclicity therefore forces the borrow at pair boundaries to be
+constant. With constant zero each pair uses just a positive digit,
+and with constant one each uses just a negative digit. Neither is
+balanced. Thus a balanced representation has cost strictly larger
+than $n/2$, and equal subsets must have size at least $k$.
+
+\paragraph{Verification.}
+\path{scripts/check_quarter_exterior.py} enumerates
+326,182 ordered disjoint equal-size pairs in degrees 3 through 13, compares their complete
+difference sets with the stated weight interval for $r\ge k$,
+and checks the construction on 131,036 masks through degree 16. It also checks the sharpness examples through degree 13.

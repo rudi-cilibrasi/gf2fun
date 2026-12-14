@@ -1,0 +1,286 @@
+\clearpage
+\section{A one-sixth primitivity test in prime degree}
+\label{sec:prime-sixth-exterior}
+
+\begin{theorem}
+Let $n$ be prime with $5\le n\le1229$ or $n\ge2^{80}$, and $k=\lfloor(n+1)/6\rfloor$.
+For any irreducible binary polynomial of degree $n$ the following
+conditions are equivalent.
+\begin{enumerate}
+\item It is primitive.
+\item No two disjoint sets of $k$ conjugates have equal products.
+\item The characteristic polynomial of the $k$th exterior power
+of its companion matrix is squarefree.
+\end{enumerate}
+In the second condition one can delete any two conjugates first,
+or any three when $n\equiv1\pmod6$. In the third condition any
+single rank between $k$ and $n-k$ works.
+\end{theorem}
+
+\begin{theorem}
+Suppose $n\ge5$ and $p=2n+1$ are primes with $p\mid 2^n-1$.
+Then there exists a nonprimitive irreducible of degree $n$ whose
+first exterior power with a repeated eigenvalue has rank exactly
+$(n+1)/6$. This statement holds without a lower cutoff beyond
+$n\ge5$. It makes no assumption about an infinite supply of
+such prime pairs.
+\end{theorem}
+
+\paragraph{The order to detect.}
+Write $M=2^n-1$. For any missed prime $p$, meaning $z^{M/p}=1$
+for a root $z$, the order of 2 modulo $p$ is $n$ since $n$ is
+prime. We seek a nonzero residue $j\bmod p$ for which $jM/p$
+has a signed representation of sizes $k,k$ as in
+Section~\ref{sec:quarter-exterior}. This gives disjoint sets with
+equal products. They can be rotated off two prescribed indices
+since $4k<n$, and off three when $6k<n$. Enlarging both sets by
+the same unused positions gives collisions at all ranks from $k$
+through $n-k$. The converse again follows by binary expansion.
+
+We first prove a large-degree estimate which works for composite
+$n$ as well when $\ord_p(2)=n$. We give the constants because
+the integer rounding uses a bound on the exceptional probability
+strictly below $1/n$.
+
+\clearpage
+\paragraph{Fourth moments on a multiplicative subgroup.}
+Let $H\subset\mathbb F_p^\times$ have size $n\ge2^{80}$.
+For $j$ uniform on $\mathbb F_p^\times$ set
+$S(j)=\sum_{x\in H}\exp(2\pi i jx/p)$. We claim
+\[
+                      \mathbb E|S(j)|^4\le32 n^{5/2}.            \tag{1}
+\]
+We include a polynomial proof of the subgroup energy estimate
+of Heath-Brown and Konyagin (see also
+\href{https://doi.org/10.1017/S0004972714000227}{Chang and
+Shparlinski, Section 2}). For $p<n^{3/2}$, Parseval and constancy
+on cosets give $|S(j)|^2\le p$ and mean square at most $2n$.
+So take $p\ge n^{3/2}$.
+
+For a nonzero $w$ the number of representations $w=x-y$ with
+$x,y\in H$ depends only on $wH$. Sort the coset counts
+$r_1\ge r_2\ge\cdots$. Then $\sum r_i=n-1$. For
+$1\le t\le\lfloor\sqrt n\rfloor$ we show
+\[
+                        \sum_{i\le t}r_i\le3(nt)^{2/3}.          \tag{2}
+\]
+Take $B=\lfloor(nt)^{1/3}\rfloor$, $A=\lfloor n/B\rfloor$ and
+$D=\lfloor7A/10\rfloor$. Consider linear combinations over
+$\mathbb F_p$ of
+\[
+      X^{a+bn}(X-1)^{cn},\qquad 0\le a<A,\quad 0\le b,c<B.
+\]
+These are independent. In a relation take the smallest active
+$b$ and divide by $X^{bn}$. Its block must vanish to order at
+least $n$ at zero. In $X-1$ its possible exponents are the $AB$
+distinct integers $cn+i$, $0\le i<A$, below $p$ because
+$B\le\sqrt n$ and $A\le n$. The first $AB\le n$ derivative
+conditions at zero are invertible by Vandermonde, using falling
+factorials and removing column and row signs. Hence the block
+vanishes identically, impossible since these exponent intervals
+are disjoint.
+
+\clearpage
+For each of the first $t$ cosets choose a representative $w$.
+The corresponding differences count the solutions
+\[
+              X^n=(X-1)^n=w^{-n},\qquad X=x/w .
+\]
+The right sides for distinct cosets are distinct. To impose a
+zero of multiplicity $D$ on all solutions, take derivatives of
+orders $l<D$ of the combination and multiply by $(X(X-1))^l$.
+Every term is its original monomial times a polynomial of
+degree at most $l$, by Leibniz's rule. Replacing the two $n$th
+powers by the common constant leaves degree below $A+l$.
+Setting all coefficients to zero uses at most
+\[
+ t\sum_{l<D}(A+l)\le0.945tA^2<AB^2
+\]
+conditions, since $B^3\ge0.999^3 nt$ and $AB\le n$.
+Thus a nonzero polynomial exists. As $D<p$ and neither zero
+nor one is a solution, each solution contributes multiplicity
+at least $D$. Its degree is below $2nB$, and $D\ge0.69n/B$,
+proving (2).
+
+With $T=\lfloor\sqrt n\rfloor$, (2) gives
+$r_i\le3n^{2/3}i^{-1/3}$ for $i\le T$, and the trivial sum
+gives $r_i\le n/i$ thereafter. Hence
+\[
+ n^2+n\sum_i r_i^2
+ \le n^2+27n^{7/3}T^{1/3}+n^3/T\le30n^{5/2}.
+\]
+The left side counts pairs of equal differences, hence is the
+fourth moment including $j=0$. Conditioning on $j\ne0$ costs at
+most $p/(p-1)$, proving (1).
+
+\paragraph{Interval counts.}
+For an interval $I$ on the unit circle write
+$N_I(j)=\sum_{x\in H}[jx/p\in I]$, with arguments taken modulo
+one. Use a trapezoid majorant equal to one on $I$ and falling
+linearly to zero over width $\delta=1/256$ outside each end.
+The minorant rises and falls just inside instead. All intervals
+below permit both. The integrals are $|I|\pm\delta$.
+By convolution of an interval of length $|I|\pm\delta$ with
+the uniform density on $[-\delta/2,\delta/2]$, the coefficient
+at $m\ne0$ is bounded by
+$\min(1/(\pi|m|),1/(\pi^2\delta m^2))$.
+
+\clearpage
+Splitting at $256$, the sum of absolute nonconstant coefficients
+is below $4.38$. For either trapezoid, the $L^4$ norm of the sum
+over $H$ less $n$ times the integral is at most
+\[
+                 4.38(32n^{5/2})^{1/4}+86n/p^2 .
+\]
+Indeed apply (1) termwise for $p\nmid m$. For $m$ a nonzero
+multiple of $p$, the contribution is bounded by
+$n/(3\delta p^2)$, hence the
+displayed error.
+
+\paragraph{Signed digits and the exact integer threshold.}
+Take $H=\langle2\rangle$, and now put $k=\lfloor(n+3)/6\rfloor$,
+unchanged for primes above three. Apply the cyclic nonadjacent
+construction and the short exchanges of
+Section~\ref{sec:signed-collisions} to $jM/p$. The identity for
+the digits uses only $2^n=1\bmod p$ and $p>3$.
+The counts $P,Q$ of the two signs correspond to
+$(1/6,1/3)$ and its negative, and the capacities $R_+,R_-$ to
+$(19/24,20/24)$ and its negative. The weight $W=P+Q$ is the
+count for $(1/3,2/3)$, since doubling permutes $H$.
+
+Declare $j$ bad at least one of the following holds:
+\[
+       P-R_+>k,\qquad Q-R_->k,\qquad W<k.
+\]
+For each difference use a majorant minus a minorant. Its integral
+is $1/8+2\delta$, less than $k/n$ by more than $1/30$ since
+$k\ge n/6-1/3$. For $W$ use the minorant, with integral
+$1/3-\delta>k/n+1/30$. Each bad event forces an absolute
+deviation above $n/30$. The norm bound above, using the strict
+coefficient estimate
+\[
+ \frac2\pi\sum_{m=1}^{256}\frac1m+\frac2{\pi^2}<4.38,
+\]
+gives a combined fourth norm below $8.8(32n^{5/2})^{1/4}$
+even with the two error terms. Thus the bad fraction is at most
+\[
+               3\cdot32\cdot264^4 n^{-3/2}<1/(2n).
+\]
+
+\clearpage
+The exact mean of $W$ is $n/3$ if $p\equiv1\pmod3$, otherwise
+$n/3+2n/(3(p-1))$. This follows by counting the integers strictly
+between $p/3$ and $2p/3$. The latter excess is at most $2/3$
+and at most $1/3$ for odd $n$ since then $2n\mid p-1$.
+On the good set the mean is at most the full mean divided by
+$1-1/(2n)$, increasing the bound by less than $1/5$.
+For even $n$ we also have $W$ even since $-1\in H$ exchanges
+the signs. Rounding down with these restrictions gives a good
+$j$ with
+\[
+\begin{array}{c|rrrrrr}
+ n-6m&0&1&2&3&4&5\\\hline
+ W-2m\text{ at most}&0&0&0&1&2&2 .
+\end{array}
+\]
+In particular $k\le W\le2k$. Short exchanges reduce both
+sides to at most $k$, and the nonadjacent starting form gives
+ordinary weight and complementary weight at least $W$. Increase
+both sides to $k$ by Section~\ref{sec:1229-balanced-202}.
+This proves the large-prime assertion.
+
+\begin{corollary}
+In every degree $n\ge2^{80}$, a full-degree root is primitive
+if and only if the following tests both pass.
+\begin{enumerate}
+\item Its norm to each maximal proper subfield is primitive there.
+\item The products on subsets of size $\lfloor(n+3)/6\rfloor$
+of its conjugates are distinct.
+\end{enumerate}
+\end{corollary}
+Indeed if a missed prime has $\ord_p(2)=d<n$, take a prime
+$q\mid n/d$. Its norm to degree $n/q$ raised to
+$(2^{n/q}-1)/p$ is one. The full-order case is precisely the
+argument above. Conversely a generator has primitive norms and
+all products in the indicated rank are distinct.
+
+\clearpage
+\paragraph{Sharpness when $p=2n+1$ divides $M$.}
+Here $n\equiv5\pmod6$, since otherwise $3\mid p$.
+Take $z$ of order $M/p$. This is larger than one since
+$2^n-1>2n+1$ for $n\ge5$, so $z$ has degree $n$.
+The nonzero differences of equal-product subset exponents
+are multiples $jM/p$ modulo $M$. For every $j\ne0$ the orbit
+$jH$ contains one of each pair of opposite nonzero residues,
+as $|H|=n$ is odd. Hence the middle-third count is
+$W=(p+1)/6=(n+1)/3=2k$.
+
+For clarity, this cyclic nonadjacent weight is minimal.
+For ordinary integers let $w(a)$ be the minimum number of signed
+powers of two with nonnegative exponents summing to $a$.
+Combining repeated positions gives
+\[
+ w(2a)=w(a),\qquad w(2a+1)=1+\min(w(a),w(a+1)).
+\]
+Of two consecutive integers the even one has no larger weight,
+by these recurrences and $|w(a+1)-w(a)|\le1$.
+Thus choosing the low sign to leave an even quotient realizes
+the minimum, which proves optimality of ordinary nonadjacent
+digits by induction on length.
+
+Repeat a cyclic nonadjacent word and a competing signed word
+each $l$ times. Their integer values differ by $c(2^{ln}-1)$
+with $c$ fixed, by summing a geometric progression. The first
+word is still nonadjacent, so if the competing weight per period
+is $V$ then $lW\le lV+2w(c)$. Letting $l$ grow gives $W\le V$.
+A collision at rank $r$ therefore forces $2r\ge2k$.
+
+\paragraph{Attaining this bound.}
+Here $H$ is the square subgroup. Take $j=1$.
+The imbalance $P-Q$ is the sum of the quadratic character over
+$p/6<a<p/3$. Each exchange capacity is at least
+$(p/24-1-D_p)/2$ if $D_p$ bounds the absolute character sum
+over any interval. Thus $2D_p\le p/24-1$ suffices to transfer
+half the imbalance. This leaves exactly $k$ digits of each sign.
+
+\clearpage
+One may take
+\[
+ D_p=\sqrt p\left(\frac2\pi(1+\log(p/2))+1\right).
+\]
+Indeed the nonprincipal quadratic character has zero mean and
+Fourier sums of magnitude $\sqrt p$ at nonzero frequencies, by
+scaling and Parseval. The interval sum at frequency
+$1\le a\le(p-1)/2$ is bounded by $1/\sin(\pi a/p)$ by the
+geometric sum. Use $1/\sin x\le1/x+1$ for $0<x\le\pi/2$,
+from $\sin x\ge x-x^3/6\ge x/(1+x)$. Summing over both signs,
+dividing by $p$ and bounding the harmonic sum proves the estimate.
+At $p=200000$ we have $2D_p<p/24-1$ using $\log(100000)<11.52$
+and $\pi>3.14$. The ratio $D_p/p$ decreases thereafter.
+For smaller $p$ the verifier enumerates all 580 qualifying pairs
+by sieving and modular powering. It constructs the required
+signed masks at $j=1$ using short exchanges in every case.
+The largest tested degree here is 99839. This completes sharpness.
+
+\paragraph{The finite prime degrees.}
+The file \path{data/cunningham-components.txt} supplies 216 prime
+degrees from 5 through 1489, including all primes from 5 through
+1228. The verifier checks the factorizations by multiplication
+and primality tests. In the 13 cases with $M$ prime the claim is
+automatic. For the 798 proper prime factor entries, try
+$j=1+\lfloor ip/257\rfloor$ with $0\le i<257$.
+Short exchanges and independent increases give the required
+disjoint masks in all but two cases. The following decimal masks
+$A,B$ work for these at $j=1$:
+\[
+\begin{array}{r|r|r|r}
+ n&p&A&B\\\hline
+ 37&223&637552641&21234464\\
+ 73&439&78403739033330013185&56889540933696094216
+\end{array}
+\]
+In each case the verifier checks disjointness, both weights
+and the difference modulo $M$. Degree 1229 follows from
+Section~\ref{sec:1229-balanced-200} with $a=b=205$.
+Run \path{scripts/check_prime_sixth_exterior.py} with
+\texttt{--workers 12} for the finite checks.
