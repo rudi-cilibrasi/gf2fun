@@ -7,7 +7,8 @@ Add --recover to --classes 16 or 20 to solve for source parameters.
 Add --forward with --classes 20 --recover for the forward substitution and
 the supplementary pencils. Add --components to retain the signed components
 for the paired calculation. Add --mixed to admit compact occurrences of new
-source parameters. Use --workers to check its pencils in parallel.
+source parameters. Add --scored to --mixed to choose one input at each stall.
+Use --workers to check its pencils in parallel.
 Use --hits to reuse the target scanner's hit0, hit1, ... streams.
 --output keeps all regenerated streams. Requires a little-endian host.
 """
@@ -163,6 +164,30 @@ MIXED = {
     8: (83681, 54841116, 559010, 341698),
 }
 
+# Forward pivots with the scored choice at a stall.
+SCORED = {
+    32: 190367,
+    33: 239722,
+    34: 300871,
+    35: 375327,
+    36: 446990,
+    37: 485974,
+    38: 516912,
+    39: 542300,
+    46: 564418,
+    47: 582165,
+    48: 595196,
+    49: 605200,
+    50: 611084,
+    51: 613248,
+    110: 612493,
+    111: 608185,
+    3: 602349,
+    6: 594090,
+    7: 584135,
+    8: 572278,
+}
+
 FORWARD_DIGEST = 'fc9b41be3c60181204d06f9042d9e1a45e7ab7fcb85ac4ed961b82d8f86b20fc'
 
 
@@ -304,7 +329,8 @@ def grouped(args, path, paired, table, tags, block, roots, other):
     check_components(targets, blocked, cert, args.workers)
     # The trace program already included the 474995 retained block labels.
     total = other+8056573+7387
-    if total != (92759828 if args.mixed else 92403487):
+    expected = 92759828 if args.mixed else 92403487
+    if total != (92928658 if args.scored else expected):
         raise ArithmeticError('component total')
     print('Combined pivots', total, 'remaining', 134215680-total)
 
@@ -345,7 +371,7 @@ def run(args, path):
         mode.insert(0, '--minimum')
     if args.components:
         if args.mixed:
-            mode.insert(0, '--mixed')
+            mode.insert(0, '--scored' if args.scored else '--mixed')
         roots = path/'roots'
         mode = ['--components', roots, *mode]
     result = subprocess.check_output([args.trace.resolve(), *mode, cubic, full, table, block, tags,
@@ -365,6 +391,8 @@ def run(args, path):
             expected_rows = [(a, m+MIXED[a][0], MIXED[a][3]) for a, m, r in expected_rows]
         if args.forward:
             forward = {k: v[2] for k, v in MIXED.items()} if args.mixed else FORWARD
+            if args.scored:
+                forward = SCORED
             stats = [line.split() for line in result.splitlines() if line.startswith('forward ')]
             if [(int(z[1]), int(z[3]), int(z[5])) for z in stats] != [
                     (a, forward[a], r) for a, m, r in expected_rows]:
@@ -415,8 +443,11 @@ if __name__ == '__main__':
     parser.add_argument('--forward', action='store_true')
     parser.add_argument('--components', action='store_true')
     parser.add_argument('--mixed', action='store_true')
+    parser.add_argument('--scored', action='store_true')
     parser.add_argument('--workers', type=int, default=1)
     args = parser.parse_args()
+    if args.scored and not args.mixed:
+        parser.error('--scored requires --mixed')
     if args.mixed and not args.components:
         parser.error('--mixed requires --components')
     if args.components and not args.forward:

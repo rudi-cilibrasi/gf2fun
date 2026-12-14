@@ -207,7 +207,7 @@ struct Forest {
 // Before fixing the new class, project onto its free source components.
 // In mixed mode the compact side can involve these parameters too.
 // A single occurrence gives a unit even when it carries weight 256.
-U recover(bool minimum, bool mixed, Forest &g, U a, const std::string &prefix,
+U recover(bool minimum, bool mixed, bool scored, Forest &g, U a, const std::string &prefix,
           const std::string &hits, const char *compact) {
     using namespace std;
     vector<U> map(1 << 24), keys;
@@ -288,7 +288,8 @@ U recover(bool minimum, bool mixed, Forest &g, U a, const std::string &prefix,
     if (mixed)
         cout << "added " << a << " rows " << extra << " occurrences " << rows.size() << endl;
     U count = offset.size() - 1;
-    U forward = minimum ? minimum_rows(offset, rows, deg, [](U, U) {}) : 0;
+    U forward =
+        minimum ? minimum_rows(offset, rows, deg, [](U, U) {}, nullptr, scored ? 32 : 0) : 0;
     vector<U> queue, order(count), pivot(n + 1);
     for (U v = 1; v <= n; v++)
         if (deg[v] == 1)
@@ -354,7 +355,8 @@ int main(int argc, char **argv) {
         argv += 2;
         argc -= 2;
     }
-    bool mixed = argc > 1 && std::string(argv[1]) == "--mixed";
+    bool scored = argc > 1 && std::string(argv[1]) == "--scored";
+    bool mixed = scored || (argc > 1 && std::string(argv[1]) == "--mixed");
     if (mixed) {
         argv++;
         argc--;
@@ -435,7 +437,7 @@ int main(int argc, char **argv) {
             // the new source class. All other labels in it are now known.
             unsigned code = cores[i - 6] + 1;
             if (!maps.empty())
-                recovered += recover(minimum, mixed, g, code - 1, maps,
+                recovered += recover(minimum, mixed, scored, g, code - 1, maps,
                                      hits + std::to_string(i - 6), argv[i]);
             U parameters = 0, saved = 0;
             for (U j = 0; j < tags.size(); ++j) {

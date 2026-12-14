@@ -12,7 +12,8 @@ struct FirstStall {
 
 template <class Emit>
 uint32_t minimum_rows(const std::vector<uint32_t> &offset, const std::vector<uint32_t> &rows,
-                      const std::vector<uint32_t> &deg, Emit emit, FirstStall *stall = nullptr) {
+                      const std::vector<uint32_t> &deg, Emit emit, FirstStall *stall = nullptr,
+                      uint32_t width = 0) {
     using namespace std;
     using U = uint32_t;
     auto check = [](bool ok) {
@@ -75,21 +76,48 @@ uint32_t minimum_rows(const std::vector<uint32_t> &offset, const std::vector<uin
         if (first == 262)
             break;
         U i = head[first], x = 0;
-        for (U j = offset[i]; j < offset[i + 1]; j++) {
-            U y = rows[j];
-            if (solved[y])
-                continue;
-            if (std::count(rows.begin() + offset[i], rows.begin() + offset[i + 1], y) == 1) {
-                x = y;
-                break;
+        if (width && first > 1) {
+            // Supply a single column that shortens many small rows.
+            uint64_t best = 0;
+            U seen = 0;
+            for (U v = i; v != none && seen < width; v = next[v]) {
+                for (U j = offset[v]; j < offset[v + 1]; j++) {
+                    U y = rows[j];
+                    if (solved[y])
+                        continue;
+                    seen++;
+                    uint64_t score = 1;
+                    for (U k = freq[y]; k < freq[y + 1]; k++) {
+                        U size = left[idx[k]];
+                        check(size >= 2);
+                        if (size <= 7)
+                            score += 1u << (3 * (7 - size));
+                    }
+                    if (score > best) {
+                        x = y;
+                        best = score;
+                    }
+                }
             }
+            check(x);
+        } else {
+            for (U j = offset[i]; j < offset[i + 1]; j++) {
+                U y = rows[j];
+                if (solved[y])
+                    continue;
+                if (std::count(rows.begin() + offset[i], rows.begin() + offset[i + 1], y) == 1) {
+                    x = y;
+                    break;
+                }
+            }
+            if (x) {
+                pivot[x] = order[i] = ++rank;
+                emit(i, x);
+            }
+            x = 0;
         }
-        if (x) {
-            pivot[x] = order[i] = ++rank;
-            emit(i, x);
-        }
-        for (U j = offset[i]; j < offset[i + 1]; j++) {
-            U y = rows[j];
+        for (U j = offset[i]; j < (x ? offset[i] + 1 : offset[i + 1]); j++) {
+            U y = x ? x : rows[j];
             if (solved[y])
                 continue;
             solved[y] = 1;

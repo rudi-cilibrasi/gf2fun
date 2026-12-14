@@ -1,0 +1,76 @@
+\clearpage
+\section{Choosing one input when forward substitution stalls}
+\label{sec:1229-q256-scored}
+
+\begin{theorem}
+For the two roots of Section~\ref{sec:1229-q256-mixed},
+41287022 degree-32 source parameters and the same
+699252 linear norms suffice.
+\end{theorem}
+
+\paragraph{Choosing the next column.}
+Use the same mixed rows, with the lists and update order
+of Section~\ref{sec:1229-q256-forward}. Write \(d_i\)
+for the number of unavailable occurrences in row \(i\).
+Whenever some \(d_i=1\), use the first such row to
+solve for its last unavailable column.
+
+Otherwise, if there are still positive counts, consider
+the list of rows with smallest positive count. Scan from
+its front until we have seen at least 32 unavailable
+occurrences or exhausted the list. Finish the last row
+visited. For each unavailable column \(v\) seen, let
+\(m_{iv}\) be its multiplicity in row \(i\). Score it
+over \emph{all} rows by
+\[
+            1+\sum_{i:\,2\le d_i\le7}m_{iv}8^{7-d_i}.
+\]
+Supply the first column of highest score in scan order
+as an input. Update its incident rows and start again.
+This favors columns that leave several rows with a single
+unknown. The scores only guide the choice of inputs.
+
+\clearpage
+\paragraph{Verification.}
+Every pivot has exactly one occurrence in its row and
+all other occurrences there are inputs or earlier pivots.
+The verifier checks this directly on the original rows.
+The isolated coefficient is a unit by
+Section~\ref{sec:1229-q256-mixed}. Supply absent columns
+as before. Each class is therefore available in full at
+the same stage, and all subsequent component calculations
+apply unchanged.
+
+The table compares the previous best count with the new
+forward count. The gain includes the option of using the
+previous reverse order, which wins in class 36.
+\[
+\begin{array}{r|r|r|r}
+a&\text{previous best}&\text{new forward}&\text{gain}\\\hline
+32&190367&190367&0\\
+33&239722&239722&0\\
+34&300871&300871&0\\
+35&375327&375327&0\\
+36&448269&446990&0\\
+37&479247&485974&6727\\
+38&508919&516912&7993\\
+39&533513&542300&8787\\
+46&554706&564418&9712\\
+47&571892&582165&10273\\
+48&584223&595196&10973\\
+49&593828&605200&11372\\
+50&599232&611084&11852\\
+51&601051&613248&12197\\
+110&599665&612493&12828\\
+111&595581&608185&12604\\
+3&589155&602349&13194\\
+6&580531&594090&13559\\
+7&570644&584135&13491\\
+8&559010&572278&13268
+\end{array}
+\]
+The gain sums to 168830, leaving
+\(51531605-10075753-168830=41287022\) inputs.
+Recompile the trace executable and add \texttt{--scored}
+to the preceding verification command. The orders of the
+roots remain open.
