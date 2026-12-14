@@ -1,0 +1,195 @@
+\clearpage
+\section{Growth from subsets and longer runs of optimal covers}
+\label{sec:1229-long-covers}
+
+\begin{theorem}
+Every element of $\mathbb F_{2^{1229}}$ is a sum of $116$ powers of
+any one root of any irreducible binary pentanomial of degree $1229$,
+with repetitions allowed.
+\end{theorem}
+
+We first strengthen the growth lemma of
+Section~\ref{sec:1229-uniform-order-348}. Let $H$ be a multiplicative
+subgroup of order $m$ spanning a finite field of characteristic two
+additively. Write $G$ for the order of the multiplicative group and
+$v_j=|jH|$. For $j\ge1$ we have
+\[
+ v_{j+1}\ge v_j
+ \left(\frac{mG}{G+(v_j-1)(m-1)}\right)^{1/(3j+2)} .
+\]
+The gain from $4j+2$ to $3j+2$ comes from retaining a copy of the
+initial subset in the image of the slope map.
+
+\begin{proof}
+Put $A=jH$ and $D_0=(A+A)/(H+H)$, excluding zero denominators.
+Take $m>1$, the case $m=1$ being immediate.
+For every nonempty $X\subseteq A$, with $u=|X|$, we claim
+\[
+ |X+(3j+2)H|\ge \frac{umG}{G+(u-1)(m-1)}.
+\]
+If $D_0$ is proper, its $H$-invariance and the spanning assumption
+give $a/b\in D_0$ with $1+a/b\notin D_0$, as in the earlier proof.
+Then $(x,y)\mapsto bx+(b+a)y$ is injective on $X\times H$.
+Write $b=h+h'$ with $h,h'\in H$. The image lies in
+\[
+ hX+h'X+bH+aH \ \subseteq\ hX+jH+2H+2jH.
+\]
+Scaling by $h^{-1}$ puts it in the desired sumset.
+If $D_0$ is the field, the mean number of collisions of $x+\lambda y$
+for $x\in X,y\in H$ over nonzero slopes is
+$um(1+(u-1)(m-1)/G)$. Take a slope $\lambda=a/b$ with at most this
+many collisions. Cauchy--Schwarz gives the claimed image size.
+Scaling by $b/h$ now puts the image in $X+3jH$, which is contained
+in $X+(3j+2)H$ by adding two equal elements.
+
+Choose $X$ minimizing $|X+H|/|X|$ among nonempty subsets of $A$.
+By the minimal expansion argument in the earlier section,
+$|X+(3j+2)H|\le u(v_{j+1}/v_j)^{3j+2}$.
+Combine the bounds, using $u\le v_j$ in the denominator.
+\end{proof}
+
+\clearpage
+\begin{proof}[Proof of the theorem]
+Use the lower bound $M$ for the order of every sparse root from
+Section~\ref{sec:1229-uniform-order-348}, and $G=2^{1229}-1$.
+For an order lower bound $m$ set
+\[
+ W_m(v)=\frac{vmG}{G+(v-1)(m-1)},\qquad
+ V_6(m)=\lfloor W_m(m)\rfloor,\qquad
+ V_7(m)=\left\lfloor\big(V_6(m)^{19} W_m(V_6(m))\big)^{1/20}\right\rfloor .
+\]
+These bound $|6H|,|7H|$ from below by the earlier six-summand
+estimate and the new inequality. The function $W_m(v)$ is
+nondecreasing in each variable for $1\le m\le G$, $1\le v\le G+1$.
+In particular $V_7(M)>2^{713}$.
+The original slope bound gives $|(4j+2)H|\ge W_M(v_j)$.
+Direct integer comparison gives
+\[
+ M^2\lfloor W_M(V_6(M))\rfloor
+       \lfloor W_M(V_7(M))\rfloor^3 > (G+1)^4.
+\]
+The invariant-set Fourier criterion of
+Section~\ref{sec:1229-uniform-order-348} therefore applies with
+$26H,30H,30H,30H$, giving $26+3\cdot30=116$ powers.
+\end{proof}
+
+\begin{theorem}
+Fix any of the $785535014$ sparse roots $r$ in
+Section~\ref{sec:1229-conjugate-cover}, and let $H=\langle r\rangle$.
+For each of the optimal steps and versions there, more than
+$2^{693}$ distinct $z\in8H$ attain the corresponding pairwise cover
+at every one of the primitive starts
+\[
+                 zr^{Ki},\qquad 0\le i<L=773\,000\,000\,000\,000.
+\]
+Here $K$ is the product of the four known primes of $G$.
+\end{theorem}
+
+Thus for example, at step $231$ each of these starts gives a family
+of $22$ primitive multipliers (eleven conjugates and their inverses).
+For every sparse root at most one of its $22$ products is nonprimitive.
+This does not give primitivity of the sparse root itself.
+
+\begin{proof}
+Put $P=36871$, $Q=46703$, $B=1228583860386900057077$,
+$C=G/K$ and $n=1229$. As before let $S$ be the sparse roots,
+$D'=|S|+1$ and call a prime active if it does not divide the
+discrete log of $r$ in a fixed generator. Choose any successful
+small-prime coordinate pair for the given family. Allow its $2n$
+simultaneous signed rotations. Write $E$ for the exponents of the
+multipliers relative to a start, so $E$ consists of powers of two
+and possibly their negatives.
+
+\clearpage
+\paragraph{The small primes and all fixed residues.}
+Use $x\in r+7H$ followed by multiplication by uniform $h\in H$,
+as in Section~\ref{sec:1229-uniform-order-348}. With $V=V_7(M)$,
+the fourth moment bound for any nontrivial prime-order character
+on the translate is at most
+\[
+ \left((2(G+1)/M^2+3\sqrt{G+1})/V\right)^{1/4}
+       <\epsilon=46\cdot10^{-9}.
+\]
+As in that section discard zero and forbid, at each inactive
+prime of $C$, the negatives of the log residues of $S\cup\{1\}$.
+These sets are invariant under signed doubling. Fourier expansion
+costs in total at most
+\[
+ \delta=1/V+13(D'/B+\sqrt{D'}\epsilon)<0.017.
+\]
+If one of $P,Q$ is inactive, its required signed orbit has density
+at least $2n/Q-\sqrt{2n}\epsilon$ before this loss, counting zero
+against the $1/V$ allowance. The other coordinate then matches with
+probability at least $1/Q$. If both are active the corresponding
+joint fraction is $(1-\delta)2n/(PQ)$. Either way at least
+$0.035/Q$ of the pairs $(x,h)$ remain. At $p_3,p_4$, the other two
+known primes, forbid all $D'$ possible residues as above. This
+contributes a factor at least $F=(1-D'/p_3)(1-D'/p_4)$.
+All conditions so far persist at every start because $r^{Ki}$
+does not change any of the coordinates in question.
+
+\paragraph{Only protecting products that need protection.}
+Fix the resulting small coordinates of $z=xh$. Let $U\subset S$
+consist of those $s$ for which $sz$ fails at $P$ or $Q$.
+The single-prime projections of Section~\ref{sec:1229-projection-classes}
+have maximum nonidentity orbit occupancies $21636$ and $17120$.
+Each reciprocal pair contributes at most one root to a specified
+nonzero residue at either prime. Thus $|U|\le38756$.
+If $s(zr^{Ki})^e$ fails at either small prime, then
+$s^{1/e}\in U$, since $S$ is closed under inversion and Frobenius.
+For $f\in E$ distinct from $e$, failure of $s(zr^{Ki})^f$ at an
+active prime $p\mid C$ requires
+\[
+ \log z\equiv -Ki\log r-(e/f)\log(s^{1/e})\pmod p .
+\]
+There are at most $38$ ratios $e/f$ in the unsigned case and
+$2(2\cdot11-1)-1=41$ in the signed case. Including the start's own
+primitivity, we need forbid at most
+$J=1+41\cdot38756=1588997$ residues per start at each such prime.
+
+\clearpage
+\paragraph{The remaining two-prime events.}
+If there are $a$ active primes of $C$, keeping the allowed residues
+costs a factor no worse than $(1-LJ/B)^a$. Indeed the remaining
+active coordinates of $h$ are independent and uniform by the
+Chinese remainder theorem, conditional on $x$ and its already
+specified multiplier coordinates. After restriction they are
+independent and uniform on their allowed sets, each of size at
+least $B-LJ>0$.
+
+The same prime cannot spoil two different products for one root
+at one start, since the start is primitive and the exponents are
+distinct modulo each prime of $G$. The latter follows from the
+order $1229$ of two and its oddness. Two small-prime failures are
+excluded by the successful coordinate pair. The previous step
+handles a small and an active failure together. Thus only two
+distinct active primes of $C$ need attention. For fixed primes,
+start, root and assignment of exponents, two specified residues
+are required. The conditional union bound is
+\[
+          \binom{13}{2} L |S|\,22^2/(B-LJ)^2 < 10^{-6}.
+\]
+
+\paragraph{Counting starts.}
+Every $z=xh$ has at most $|H|$ preimages, and belongs to $8H$.
+With a lower bound $v$ on $|7H|$ and a lower bound $b$ on the
+active cofactor primes, the resulting count is at least
+\[
+          v\frac{0.035}{Q} F (1-LJ/b)^a(1-10^{-6}).
+\]
+Use $b=B$ unless specified. For $a=0$ take $v=V$.
+For $2\le a\le13$ take $v=V_6((K/Q)B^a)$ by a fixed translation
+and divisibility of $|H|$ by all active primes. For $a=1$ and a
+four-test survivor take $v=V_7(KB)$. Otherwise, for $a=1$ the
+order of $r^K$ is either composite, giving $v=V_6((K/Q)B^2)$,
+or prime, in which case the sole active prime is that order and
+we can take $v=V$, $b=166750176677419234099201$ by
+Section~\ref{sec:1229-uniform-order-348}. All bounds exceed
+$2^{693}$. The starts are distinct since $\ord(r^K)>B>L$.
+\end{proof}
+
+\begin{flushleft}
+\path{scripts/check_1229_long_covers.py} checks the inequalities.
+Use \texttt{--census} with the projection file or \texttt{--generate}
+with the compiled projection backend to check both occupancies.
+\end{flushleft}
