@@ -1,0 +1,232 @@
+\clearpage
+\section{A sharp lower bound of 198 and a matching conditional test}
+\label{sec:1229-balanced-198}
+
+Put \(n=1229\), \(M=2^n-1=KC\), with the four known primes
+in \(K\). A prime \(p\mid M\) is missed by a root \(r\)
+when \(r^{M/p}=1\). Use the keys of
+Section~\ref{sec:1229-asymmetric-198}, adjoining
+\[
+ T=\left\{a^{2n},\ (2^i a\pm1)^{2n}\bmod C:
+      161\le a\le1023\text{ odd},\quad 0\le i<n\right\},
+\]
+where all entries are reduced modulo \(C\).
+For \(p\mid C\) call the prime separated if the distinct
+members of \(D\cup E_{159}\cup T\) remain distinct modulo \(p\).
+Declare the four known primes separated.
+
+\begin{theorem}
+If a degree-1229 binary element misses a separated prime,
+two disjoint sets of 198 conjugates have equal products, even
+after deleting any three positions. For a missed separated
+prime dividing \(C\) there are more than \(1.76\cdot10^{17}\)
+unordered pairs before deletions and \(5.8\cdot10^{15}\)
+afterwards, common to all elements missing that prime.
+\end{theorem}
+
+Consequently if all primes dividing \(C\) are separated, any
+single exterior rank from 198 through 1031 tests primitivity
+by squarefreeness of the characteristic polynomial. Append
+common unused positions to the two sets. A primitive root
+has distinct subset products at every such rank by binary
+expansion.
+
+\begin{theorem}
+Unconditionally, there is an irreducible binary polynomial of
+degree 1229 whose first exterior power with a repeated eigenvalue
+has rank exactly 198.
+\end{theorem}
+
+\clearpage
+\paragraph{The obstruction.}
+Take a root of order \(M/46703\), necessarily of degree \(n\)
+since \(n\) is prime and the order exceeds one.
+Any collision between distinct sets of size \(k\) gives a
+nonzero multiple of \(M/46703\) modulo \(M\) of signed weight
+at most \(2k\). The 19 nonzero orbits modulo 46703 under
+doubling and negation have cyclic nonadjacent weights
+\[
+\begin{gathered}
+396,396,398,399,399,402,404,407,407,409,409,\\
+411,414,414,421,422,423,424,429 .
+\end{gathered}
+\]
+The verifier counts the two sign intervals on each orbit.
+Minimality from Section~\ref{sec:prime-sixth-exterior} forces
+\(k\ge198\). The multiplier 11 has exactly 198 of each sign.
+This proves the second theorem and handles the second known
+prime in the first. For the other known primes use the
+multiplier one and the padding argument of
+Section~\ref{sec:1229-balanced-199}.
+
+\paragraph{Keeping two frequency ranges.}
+Return to the five real coordinates \((x,y,z,w,v)\) of
+Section~\ref{sec:1229-asymmetric-198}, with positive odd
+frequencies through 159 and their negatives. Append
+\((y',z',w')\) equal to ten times the additional contributions
+to \((y,z,w)\) from positive odd frequencies 161 through 1023
+and their negatives, with exactly the same rounding.
+Write \(Y=y+y'/10\), \(Z=z+z'/10\), \(U=w+w'/10\).
+These are more accurate approximations, but taking all their
+fourth moments would require many more separation checks.
+
+Instead take the following list \(A\) of 34 monomials:
+all 21 monomials of degree at most two in the old coordinates,
+the four cubics in \(x,v\), and each of \(y',z',w'\)
+multiplied by each of \(1,x,v\).
+The distinct products of two entries number 367.
+
+\clearpage
+\paragraph{Why these moments transfer.}
+Let \(j\) be uniform modulo a separated \(p\mid C\).
+Each coordinate is a sum of frequencies \(2^i a\), with
+the indicated signed odd labels \(a\). Every frequency of
+a monomial in \(A\) is zero or, up to sign and doubling,
+has a key in the union above. Indeed cubics use only
+signed powers of two, and the new products have at most
+one additional signed power beside the large label.
+
+For the old keys, equality of keys agrees with equality of
+signed doubling orbits modulo \(M\) by
+Section~\ref{sec:1229-asymmetric-198}.
+For the added keys the verifier stores one integer representative
+per key. For each repeated key, including matches with the
+old lists, it checks that the length-\(n\) binary string of
+one residue or its negative occurs in two consecutive copies
+of the other. This checks signed rotation modulo \(M\) directly.
+No new key is zero. Thus whenever two frequencies agree
+modulo \(p\), their keys agree and they differ modulo \(M\)
+by at most a signed rotation. On a nonzero orbit all \(2n\)
+signed rotations are distinct modulo \(p\) since 2 has odd
+prime order \(n\). The rotation must therefore be the identity.
+The zero case follows from separation from the zero key.
+The converse follows from \(p\mid M\).
+
+By character orthogonality, each of the 367 means can
+therefore be computed on the full grid modulo \(M\).
+This includes the sample at zero. The next calculation uses
+only small integer carries and avoids enumerating that grid.
+
+\clearpage
+\paragraph{An exact carry calculation.}
+Use eight formal variables \(t\), truncating above total degree
+six. Let \(F_a\) be the vector of signed-frequency coefficients
+at one position, multiplied by \(S=5000000\) so its entries
+are Gaussian integers. Form
+\[
+ E(X)=\exp\left(\sum_a(t\cdot F_a)X^a\right),\qquad
+ L_{b,c}=[X^{2b-c}]E(X)
+\]
+for integer carries \(|b|,|c|\le 6\cdot1023\).
+The trace of \(L^n\) is the exponential generating function
+of the scaled moments. In fact choosing exponents \(a_i\)
+requires \(c_i+a_i=2c_{i+1}\), cyclically. A solution exists
+exactly when \(\sum_i2^ia_i\) is divisible by \(M\),
+with unique initial carry given by that quotient. Integrality
+at all steps follows by the same quotient formula after rotation.
+Every carry stays in range by this formula.
+
+At \(t=0\), the matrix \(L_0\) sends an even carry to its
+half and kills odd carries. Its thirteenth power projects
+onto the zero carry. There is a formal eigenvector \(h\)
+with zero-carry entry one and constant term the unit vector
+at zero, with eigenvalue \(\lambda\) of constant term one.
+Indeed at each positive derivative index \(r\), form
+\[
+ B_r=\sum_{0<u\le r}\binom ru L_u h_{r-u}
+ -\sum_{0<u<r}\binom ru \lambda_u h_{r-u},
+\]
+where the indices are componentwise, strict meaning unequal,
+and subscripts denote derivatives at zero. Then
+\(\lambda_r=B_r(0)\), and
+\(h_r=\sum_{i=0}^{12} L_0^i(B_r-\lambda_r h_0)\).
+This solves the eigenvector equation. In the basis replacing
+the zero unit vector by \(h\), the complementary diagonal
+block has thirteenth power of positive degree. Its 91st power
+vanishes through degree six. Hence the required trace equals
+\(\lambda^n\) to this precision.
+
+\clearpage
+The verifier obtains derivatives of \(A_*=\lambda^n\) from
+\(\lambda\,\mathcal D A_*=nA_*\mathcal D\lambda\),
+where \(\mathcal D\) multiplies by total degree. Divide
+the resulting derivatives by \(S^{|r|}\). The 367 indices
+are closed under decreasing any component. As a cross-check
+the 178 old means agree exactly with the earlier enumeration.
+
+\paragraph{The probability certificate.}
+Use the true coordinates of
+Section~\ref{sec:1229-asymmetric-198}, with errors \(e\)
+equal to true minus approximate values \((Y,Z,U)\).
+The three approximate slacks are
+\[
+     Y-19/15,\qquad 5585/1200-Z,\qquad 5585/1200-U .
+\]
+Away from zero, strict positivity at the true coordinates means
+\[
+              W\le396,\quad P-T_+\le198,\quad Q-T_-\le198 .
+\]
+The archived polynomial \(P_*\) is at most one globally.
+For each slack \(s\), it is at most zero on \(s\le0\)
+and at most \(c_i s^2\) on \(s\ge0\), with the same cost
+for the last two. Each difference between the bound and
+\(P_*\) is certified by a positive definite Gram matrix on
+\(A\), plus on a half space its defining nonnegative linear
+form times a positive definite Gram matrix on the old
+linear monomials including one and the quadratics in \(x,v\).
+The verifier checks the polynomial identities over the rationals.
+Put
+\[
+ B=10^{-5}\begin{pmatrix}
+ 91912&-13815&-13815\\
+ -13815&11425&2224\\
+ -13815&2224&11425
+ \end{pmatrix}.
+\]
+Subtracting \(c_i\) at diagonal position \(i\) leaves a
+positive definite matrix for each \(i\). Thus on failure
+\(P_*\le e^\intercal B e\).
+
+\clearpage
+Using the three directions of
+Section~\ref{sec:1229-balanced-199} for this matrix and the
+full frequency range gives squared error bounds
+\(0.00012883,0.00383521,0.00297037\), respectively.
+The unrounded calculation gives
+\[
+ \mathbb E P_*>0.00059859,\qquad
+ \mathbb E(e^\intercal B e)<0.00043716.
+\]
+We may also require \(W\ge198\). Otherwise the true first
+coordinate away from zero is at least \((n/3-197)/10\).
+Either the old approximation has \(y\ge14\), costing at most
+\(\mathbb E(y^2-1)^2/195^2\), or the old error exceeds
+\((n/3-197)/10-14\), with mean square below \(0.00182232\).
+The combined loss is below \(0.000081\).
+Removing zero leaves more than \(0.00008p-1\) multipliers.
+Use the exchanges and padding of Section~\ref{sec:1229-balanced-202}
+to obtain exact sizes 198 and 198. The unordered pair recovers
+the multiplier up to sign. Use
+\(p>4403788501472036636269\) and average over rotations,
+at least \(n-3\cdot396=41\) of which avoid three deletions.
+This proves the claimed counts.
+
+\paragraph{The remaining arithmetic condition.}
+In addition to the 69 products of
+Section~\ref{sec:1229-asymmetric-198}, split the sorted new
+keys of \(T\) outside the old union by rank modulo ten.
+There are 1050196 keys in \(T\), of which 20542 are old.
+Use each block's derivative product together with all old blocks,
+the next four new blocks cyclically, and the opposite block for
+the first five blocks only. This covers every new pair once.
+The ten resulting residues and the earlier 69 must all be
+units modulo \(C\) to certify separation for every prime.
+
+{\raggedright
+Run \path{scripts/check_1229_balanced_198.py} for the Gram
+certificate and unconditional obstruction. Run
+\path{scripts/check_1229_transfer.py} for the moment cross-check.
+Use \path{scripts/check_1229_tail_blocks.py} with
+\texttt{--keys-only} to verify the new orbit matches or
+\texttt{--output tail.json} to include the ten additional products.
+\par}

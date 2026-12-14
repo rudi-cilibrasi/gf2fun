@@ -86,15 +86,16 @@ def reduce_product(h, f, inv, n):
     return h.truncate(n)-quotient.mul_low(f, n)
 
 
-def evaluate(i, *, directory):
+def evaluate(i, *, directory, adjacent=neighbors):
     roots = load(directory/f"roots{i}")
     f = RING(load(directory/f"poly{i}"))
     n = len(roots)
     assert f.degree() == n
     inv = f.reverse().inverse_series_trunc(n+1)
     rem = f.derivative()
-    for j in neighbors(i):
+    for j in adjacent(i):
         g = RING(load(directory/f"poly{j}"))
+        assert g.degree() <= n+1
         rem = reduce_product(rem*g, f, inv, n)
     value = int(modular_product(rem.multipoint_evaluate(roots), C))
     print("Block", i, "gcd", gcd(value, COFACTOR), flush=True)
