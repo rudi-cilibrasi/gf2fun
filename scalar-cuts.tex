@@ -1,0 +1,274 @@
+\clearpage
+\section{When a prime of the root order must cross a partition}
+\label{sec:scalar-cuts}
+
+Write \(M_d=2^d-1\) and \(F_d=\mathbb F_{2^d}\).
+A prime \(\ell\) crosses a coprime factorization \(n=st\) if
+\(\ord_\ell(2)\) has a prime factor from each side.
+
+\begin{theorem}\label{thm:scalar-cuts}
+Let \(s,t>1\) be coprime odd integers. Suppose
+\[
+                   \gcd(s,M_t)=1,\qquad 7\nmid\gcd(t,M_s).
+\]
+For any binary irreducible trinomial or pentanomial of degree \(st\),
+its root order has no prime crossing this factorization if and only
+if the polynomial is \(G(X^t)\).
+\end{theorem}
+
+In particular, for \(n=p^a q^b\) with odd primes \(p<q\)
+and \(a,b\ge1\), except for \((p,q)=(3,7)\), some prime of
+the root order has binary degree divisible by \(pq\) exactly
+when at least one tap is not divisible by \(q^b\). Indeed
+\(p\nmid M_{q^b}\) and \(\ord_7(2)=3\). The conclusion concerns
+divisibility by \(pq\), not necessarily degree \(n\).
+For \(a=b=1\) the same criterion holds for \emph{every} odd
+prime pair, including \(3,7\), by combining
+Theorems~\ref{thm:sparse-semiprime-primes} and~\ref{thm:scalar-lattice}.
+Thus for every normalized irreducible of these semiprime degrees
+there is a full-degree prime, even when \(q\mid M_p\).
+
+For example take \(s=3\cdot5\), \(t=31^b\).
+The first gcd is one since the orders modulo three and five
+are even. An irreducible with any tap outside the multiples of
+\(31^b\) must have an order prime whose degree is divisible
+by \(93\) or \(155\). This includes arbitrarily high lifts at
+31 even though 31 already divides \(M_s\).
+
+\paragraph{Normalization.}
+For \(f=G(X^g)\) with \(g\) the exponent gcd, \(G\) is irreducible
+and the root \(z^g\) has degree \(n/g\).
+The root orders of \(z,z^g\) have identical prime support.
+Indeed each prime \(r\mid g\) divides \(\ord(z^g)\), since
+\(X^g-z^g\) is irreducible over \(F_{n/g}\) by degree, and
+an element of order prime to \(r\) is an \(r\)-th power there.
+Consequently \(t\mid g\) suffices for absence of crossing primes.
+Conversely write \(n/g=s't'\) with \(s'\mid s,\ t'\mid t\).
+If \(s'=1\), every prime of \(s\) would divide \(M_t\).
+If \(t'>1\) both hypotheses pass to the smaller factors, as
+does absence of crossing primes. Thus it suffices to rule out a
+normalized example.
+
+\clearpage
+\paragraph{The only possible lifts.}
+Assume now that the exponent gcd is one and no order prime crosses.
+Split \(z=uv\) into parts supported at primes dividing \(M_s,M_t\)
+respectively. These integers are coprime. The second part lies in
+\(B=F_t\) by \(\gcd(s,M_t)=1\) and lifting the exponent.
+The first has degree \(sL\) with \(L\mid t\), since the lcm of the
+two component degrees is \(st\). Each prime \(q\mid L\) divides
+\(M_s\), as passage from a prime to its powers only adds factors
+of that prime to its degree. If \(L=1\), we have the impossible
+split of Theorem~\ref{thm:scalar-lattice}.
+For \(q\mid L\) the order \(\ord_q(2)>1\) is odd. Below 37
+the only such primes are \(7,23,31\), and seven is excluded here.
+
+\paragraph{Rows with an adjustable step.}
+Take \(q\mid L\) and set \(A=F_{sL/q}\), \(D=F_{L/q}=A\cap B\).
+We have \(u^q\in A\) and \([A(u):A]=q\). Indeed only the
+\(q\)-primary part contributes a factor \(q\) to the degree of
+\(u\), and reducing its exponent by one removes one such factor
+by lifting. Consider a relation over \(B\) on columns
+\[
+                           u^r a_{rj},\qquad a_{rj}\in A,
+                  \qquad 0\le r<q .
+\]
+Choose the \(a_{rj}\) independently over \(D\) within each
+residue class. Suppose the total column count is \(k\).
+Apply rows with powers \(2^{tci}\) for \(0\le i<k\), where
+\(\gcd(c,s)=1\). A unique assignment of rows to residue labels
+by weighted sum modulo \(q\), with the rows of each label
+consecutive, proves independence. Indeed the determinant expansion
+groups by powers of \(u\) modulo \(q\) over \(A\). The isolated
+assignment gives a nonzero power times a product of nonzero Moore
+minors. Here \(A\cap F_{tc}=D\), so the original independence
+persists over \(F_{tc}\) by linear disjointness over \(D\).
+This is the argument of Lemma~\ref{lem:sparse-kummer-descent}.
+
+One can prescribe the weights \(2^{ji}\bmod q\) for any \(j\)
+coprime to \(d=\ord_q(2)\). Choose \(tc\equiv j\bmod d\)
+and \(c\) prime to \(s\) by the Chinese remainder theorem,
+since \(d\mid s\). For \(q\ge37\) take \(j=1\) and use the
+five-row calculation in Section~\ref{sec:sparse-kummer-orders}.
+For \(q=23\), \(d=11\), use \(j=1,2,3\) as needed.
+
+\clearpage
+Apply this to \(f(uv)=0\). At least two residues occur since
+the support is normalized, and at most four since both endpoints
+are zero modulo \(q\). Write \(u^e=u^r(u^q)^{(e-r)/q}\).
+Within each class take a \(D\)-basis of the coefficients and extend
+the combined list to five columns within the occupied classes.
+There is room since \([A:D]=s\ge3\). Independence forces each
+residue sum separately to vanish, impossible for any nonzero
+residue by the minimal degree of \(z\).
+This rules out every \(q\ge37\) and \(q=23\).
+
+\paragraph{Projection for the remaining prime 31.}
+We are left with \(L=31^h,\ h\ge1,\ 5\mid s\).
+Write \(u=\alpha y\) where \(y\) has order \(31^{h+1}\)
+and \(\alpha\in F_s\). Indeed \(M_5=31\), and the degree
+of the 31-part is \(5\cdot31^h\).
+Set \(K=F_5\), \(C=F_{5L}\). The fields \(F_s,C\) are
+linearly disjoint over \(K\). Hence any \(K\)-linear functional
+on \(F_s\) extends by \(C\)-linearity on their compositum.
+For applying it to the equation, use the larger field \(F_{5t}\)
+in place of \(C\), still disjoint over \(K\), since \(v\in B\).
+
+Suppose \(s>5\). The support powers \(\alpha^e\) include two
+independent over \(K\). Otherwise they all lie in \(K\) since
+the constant term occurs, forcing \(\alpha\in K\) by the exponent
+gcd and contradicting \(\deg u=sL\).
+Take a basis of \(F_s\) over \(K\) containing those two powers.
+Each coordinate functional kills at least one support term.
+It gives a relation
+\[
+                      \sum_e a_e y^e v^e=0,\qquad a_e\in K,
+\]
+with at most four terms. Every such relation splits by residues
+modulo 31. Indeed use the preceding row argument with \(u\)
+replaced by \(y\), \(s\) by 5 and \(A\) by \(F_{5L/31}\).
+The within-class coefficients \(a_e(y^{31})^{(e-r)/31}\)
+belong to this \(A\). Take bases without extending them.
+For two to four columns the weights \(2^i\) always suffice
+when more than one class occurs. Reassembling all coordinates
+gives separate vanishing for each class of the original equation,
+again impossible.
+
+\clearpage
+\paragraph{When the scalar degree is five.}
+Here \(u=y\) since \(M_5=31\).
+The columns \(y^e\) are in \(C\). Within each residue class
+take a basis over \(F_L\). For a fixed residue this amounts to
+taking a basis of the coefficients in \(F_{5L/31}\) over
+\(F_{L/31}\) by linear disjointness. If the total number of basis
+columns is at most four, the four-column argument again splits
+the relation by classes. Thus there are five columns independent
+within each class, and every four are independent over \(B\)
+by the same argument, including the single-class case by
+linear disjointness.
+
+Consequently the dependence with coefficients \(v^e\) is unique
+after setting the constant coefficient to one. It is defined
+over \(F_L\), since \(C\cap B=F_L\) and rank does not change
+on extending scalars to \(B\). Hence all \(v^e\in F_L\), forcing
+\(v\in F_L\) by the exponent gcd. Now \(z\in C\) and \(t=L\).
+Theorem~\ref{thm:five-31-tower} gives a substitution by \(31^h\),
+contradicting normalization. This proves Theorem~\ref{thm:scalar-cuts}.
+
+\paragraph{Small row calculations.}
+Run \path{scripts/check_scalar_cuts.py}. Sort the multiplicities
+of the labels, translate and scale the first two distinct labels
+to zero and one, then enumerate all remaining distinct labels.
+For each step count all assignments of the row weights to this
+multiset and check for a sum of multiplicity one with consecutive
+blocks. The counts by first successful step are
+\[
+\begin{array}{cc|rrr}
+q&k&1&2&3\\\hline
+23&5&402&56&6\\
+31&2&1&0&0\\
+31&3&30&0&0\\
+31&4&843&0&0
+\end{array}
+\]
+The five-column test requires at most four labels. The shorter
+tests allow as many labels as columns.
+
+\clearpage
+\subsection*{A product count for the primes three and seven}
+\begin{theorem}\label{thm:three-seven-cut}
+For \(s=3^a,\ t=7^b,\ a,b\ge1\), the same tap criterion
+holds if \(b=1\), if \(3^{a-1}\ge6t\), or if \(st\le567\).
+In these ranges a prime of binary degree divisible by 21 occurs
+in the root order exactly when at least one tap is not a multiple
+of \(t\).
+\end{theorem}
+
+It suffices to prove the assertion for normalized support.
+In fact the exponent gcd is a power of seven since \(3\nmid M_{st}\).
+After removing that power, if the second factor is still nontrivial
+the hypotheses persist, and the prime support is unchanged.
+
+First consider \(d=s/3\ge6t\). If no prime crosses, write
+\(z=\alpha yv\) as before, where
+\[
+ \alpha\in F_s,\qquad \ord(y)=7^{h+1},\quad 1\le h\le b,
+ \qquad v\in F_t .
+\]
+Here the part \(y\) carries the entire seven-power and \(h=0\)
+would give the excluded coprime split. This uses \(\ord_7(2)=3\)
+and lifting from \(M_3=7\). Put \(w=yv\in F_{3t}\),
+\(K=F_3\), so \(K(\alpha)=F_s\) by the degree of \(z\).
+
+Every \(K\)-linear relation among at most three support powers
+of \(w\) splits by residue modulo seven. To see this use the
+row calculation with \(u=y,\ s=3,\ L=7^h,\ B=F_t\).
+Absorb the \(K\)-coefficients and powers of \(y^7\) into
+\(A=F_{3L/7}\) and use within-class bases over \(F_{L/7}\).
+For two or three columns the weights \(1,2,4\) truncated to the
+number of columns suffice. With three distinct labels normalize
+to \(0,1,r\) and check \(2\le r\le6\). With two labels place the
+singleton in the first row, leaving consecutive rows.
+
+Thus the span of the \(w^e\) has dimension at least three over
+\(K\). Otherwise express all columns in a basis of at most two
+of them. Each expansion splits by class, so the spans of the
+classes form a direct sum. This persists over \(F_s\), by linear
+disjointness of \(F_s,F_{3t}\) over \(K\). The relation
+\(\sum_e\alpha^e w^e=0\) would then vanish separately in each
+class, impossible since some tap is nonzero modulo seven.
+
+\clearpage
+In coordinates over \(K\) the two matrices with columns
+\(\alpha^e\) and \(w^e\) have orthogonal row spaces by the same
+disjointness. Hence the first matrix has rank at most two.
+Its columns include one and generate \(F_s\) over \(K\) by the
+support gcd, so the rank is two and there are five terms.
+There must be at least three distinct directions among the
+\(\alpha^e\), since with only two directions the relation would
+split along those independent directions, giving a proper subsum
+vanishing at \(z\). Any such subsum contradicts minimality after
+removing its lowest monomial, or by using its complement.
+
+Choose a basis \(1,x\) of this plane. Then \(x\) has degree
+\(d\) over \(K\). Select one support power from each of \(r\)
+distinct directions. All products of exactly \(d-1\) of the
+selected powers, with repetition and ignoring order, are distinct
+modulo \(K^\times\). Indeed these are evaluations at \(x\) of
+products of affine linear forms. Proportionality at \(x\) would
+be a polynomial identity by degree. Unique factorization recovers
+the counts of all nonconstant factors and the total recovers the
+possible constant count.
+
+If any direction repeats, the order of \(\alpha\) modulo \(K^\times\)
+is at most \(st=3dt\) by the corresponding gap. Yet \(r=3\)
+already gives \(d(d+1)/2>3dt\) distinct classes.
+If all directions differ, \(r=5\) gives
+\[
+                     \binom{d+3}{4}>(d-1)3dt+1
+\]
+since \(d\ge6t\ge42\). But every product is a power of \(\alpha\)
+with exponent between zero and \((d-1)st\). This finishes the
+large-\(d\) argument.
+
+\paragraph{Checking the small cases.}
+For \(b=1\) the remaining \(d<42\) give degrees \(21,63,189,567\).
+Include also \(147,441\) to exhaust the stated finite range.
+For each degree test irreducibility of all trinomials and
+pentanomials up to reciprocation. From \(M_{st}\) remove all
+factors supported on \(M_s M_t\) by repeated gcd, leaving \(J\).
+A root order lacks a crossing prime exactly when
+\(X^{M_{st}/J}=1\bmod f\). In every case this occurs exactly for
+the supports divisible by \(t\). The following counts are of
+reciprocal pairs, with the second row counting all irreducibles
+and the third counting those missing a crossing prime.
+\[
+ \begin{array}{c|rrrrrr}
+ n&21&63&147&189&441&567\\\hline
+ \text{all}&94&1293&5583&8741&80654&135123\\
+ \text{missing}&1&9&1&144&9&2068
+ \end{array}
+\]
+Compile \path{scripts/check_scalar_cut_orders.cpp} with C++17
+and NTL, optionally enabling OpenMP. The final output column
+counts disagreements with the tap test and is zero throughout.
