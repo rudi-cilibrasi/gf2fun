@@ -1,0 +1,302 @@
+\clearpage
+\section{Classification of coprime subfield splits in every degree}
+\label{sec:scalar-lattice}
+
+\begin{theorem}\label{thm:scalar-lattice}
+Let a binary irreducible of weight at most five and degree \(st\)
+have a root \(\alpha\beta\) with coprime binary degrees
+\(1<s<t\) respectively. If its exponent gcd is one, it belongs to
+one of the two dyadic families of
+Section~\ref{sec:dyadic-trinomial-lifts} or is
+\(1+X+X^3+X^8+X^{10}\) or its reciprocal.
+In particular no such split exists in odd degree, even with
+arbitrary exponent gcd.
+\end{theorem}
+
+For degree \(pq\) with distinct odd primes \(p<q\), the root order
+therefore has a prime-power divisor \(M\) with \(\ord_M(2)=pq\).
+Otherwise each prime power in the order divides \(2^p-1\) or
+\(2^q-1\), giving the forbidden split. One can take \(M\) prime
+unless \(\ord_q(2)=p\), since lifting from a prime to its powers
+can only multiply its degree by powers of that prime.
+This does not establish primitivity.
+
+Section~\ref{sec:twice-prime-splits} handles \(s\le10000\).
+The descent of Section~\ref{sec:odd-scalar-descent} gives the
+odd-degree assertion from the normalized classification since
+both new degrees exceed one and divide the original degrees.
+We prove the exclusion for \(s>10000\) by placing two sets of
+constraints on the same rank-two lattice.
+
+\paragraph{Heights on the scalar side.}
+For any element \(\xi\) of binary degree \(s>10000\), let
+\(A=|\langle\xi,1+\xi\rangle|\) and put
+\[
+ \Lambda=\{(m,l,-m-l)\in\mathbb Z^3:\xi^m(1+\xi)^l=1\}.
+\]
+Its index in the sum-zero plane over the integers is odd and
+equals \(A\). For a finite nonempty set \(S\) in that plane put
+\(H(S)=-\sum_j\min_{z\in S}z_j\).
+It is translation invariant and subadditive under set addition.
+For \(z=(m,l,-m-l)\) write \(M_z=X^m(1+X)^l\).
+Clearing the two coordinate minima gives polynomials of degree
+at most \(H(S)\). Thus every nonzero lattice vector has
+\(\|z\|_\infty=H(\{0,z\})\ge s\), since \(M_z\ne1\) as a function.
+
+\paragraph{Three points in prescribed residue classes.}
+Write \(e_0,e_1,e_2\) for the triples with first two coordinates
+\((0,0),(1,0),(0,1)\). For \(h=2,4\), if lattice points
+\(\lambda_i\) satisfy \(\lambda_i+r+e_i\equiv0\bmod h\)
+for some integral sum-zero translation \(r\), then
+\[
+                     H(\{\lambda_0,\lambda_1,\lambda_2\})\ge hs-1.
+\]
+For \(h=2\) any three distinct residues qualify after ordering,
+since any three of the four residues are a translate of the given set.
+
+\clearpage
+Indeed put \(z_i=(\lambda_i+r+e_i)/h\).
+The sum of the three \(M_{z_i}\) vanishes at \(\xi\) by taking
+its \(h\)-th power. Their height is at most
+\((H(\{\lambda_i\})+1)/h\). If this is below \(s\), the sum must
+vanish identically. Divide by the zeroth term to obtain \(R+T=1\)
+with \(R(\xi)^h=\xi,\ T(\xi)^h=1+\xi\).
+Both are nonconstant since their constant field is binary.
+Over the algebraic closure the three fibers of \(R\) over
+\(0,1,\infty\) are nonempty and supported on those same three
+points, by the monomial forms of \(R,T\). Hence each is a singleton.
+The zero and pole give \(R=\phi^k\) with \(\phi\) a binary
+fractional linear permutation of the three points and
+\(1\le k=\deg R<s\). The singleton fiber over one forces \(k\)
+to be a power of two. Iterating \(\phi(\xi)^{hk}=\xi\) through
+the order of \(\phi\), at most three, gives
+\(s\le3\log_2(hk)<s\), a contradiction.
+
+\paragraph{Reduction and a determinant bound.}
+Choose a shortest nonzero vector \(U\) in the maximum norm.
+It is primitive in the lattice, so extend it to a basis. By a
+permutation and simultaneous sign change of coordinates as needed,
+then choosing the second vector up to sign and multiples of \(U\),
+write
+\[
+ U=(a,-b,b-a),\quad V=(x,y,-x-y),\quad
+ 0\le2b\le a,\quad 0\le x<a,\quad ay+bx=A.
+\]
+Here \(a\ge s\). If \(y\le0\), positivity of the determinant gives
+\(y>-b\) and \(V\) is shorter. Thus \(y>0\), \(x+y\ge a\), and
+\(y+b\ge a\) by considering \(V-U\) when \(x>0\).
+Consequently \(A=(a-b)y+b(x+y)\ge(a-b)^2+ab\ge3a^2/4\).
+In fact
+\[
+                    A\ge 5s^2/4-s>6s^2/5 .
+\]
+Put \(L=s-1/2\). For \(a\ge4L/3\) use \(A\ge4L^2/3\).
+Otherwise the heights of \((0,U,V)\) and \((0,U,V-U)\) give
+\[
+ x+y+b\ge2L,\qquad \max(2a-x,y+2b)\ge2L
+\]
+by odd index. When \(y\ge2L-2b\),
+\[
+ A\ge(a-b)(2L-2b)+b(2L-b)
+ \ge 2La-3a^2/4\ge 2Ls-3s^2/4.
+\]
+Otherwise \(x\le2a-2L,\ y\ge4L-2a-b\), giving
+\(A\ge(2a-b)(2L-a)\ge3a(2L-a)/2\ge4L^2/3\).
+
+\clearpage
+\paragraph{Returning to the split.}
+Suppose \(s>10000\) and write \(n=st\). We now reuse \(a,b\)
+for support positions. By Section~\ref{sec:scalar-all-parities}
+and the proof of Theorem~\ref{thm:scalar-diamond}, there are pairs
+\((a,a+g),(b,b+h)\) and a singleton \(c\), with
+\(A=\ord(\alpha)<2s^2,\ A\mid G=\gcd(g,h),\ G\le2s^2\).
+The Laurent exceptions there have \(s=2,4\).
+Dividing the plane points by the singleton gives
+\[
+ \xi=\alpha^{a-c},\quad 1+\xi=\alpha^{b-c},\qquad
+ 1+\beta^g=\beta^{c-a},\quad 1+\beta^h=\beta^{c-b}.
+\]
+The first two generate the scalar group by the exponent gcd,
+so \(\xi\) has degree \(s\). The determinant bound gives \(G=A\).
+
+Put \(u=g/A,\ v=h/A,\ Y_0=\beta^A,\ B=\ord(\beta)\).
+Since \(\gcd(A,B)=1\), \(Y_0\) generates the same group as
+\(\beta\) and has degree \(t\). Arrange \(v\ge u\).
+If the odd parts coincide then \(u=1,\ v=K\) a power of two.
+Now \(1+Y_0\in\langle\beta\rangle\), so the same determinant
+bound gives \(B>6t^2/5\). But \(B\mid K(c-a)-(c-b)\) and the
+absolute value is at most \(Kn\le n^2/A<B\), by comparing
+\(Ka\) with \(b+(K-1)c\). Equality of these integers either
+gives \(a=b\) or forces the Laurent composition of
+Section~\ref{sec:scalar-all-parities}. Thus the odd parts differ.
+
+\paragraph{Widths on the second side.}
+For \(z=(m,l,-m-l)\in\Lambda\) put
+\[
+ k_z=((a-c)m+(b-c)l)/A,\qquad
+ R_z(Y)=Y^{k_z}(1+Y^u)^m(1+Y^v)^l .
+\]
+The exponent \(k_z\) is integral and \(R_z(Y_0)=1\).
+The functions are distinct by valuation at zero and the unequal
+root sets of the two binomials. All three bases are units at \(Y_0\).
+For a finite set \(S\) let \(W\) be the sum of the ranges of
+\(m,l\) on \(S\). Clearing the minima of the three exponents
+gives polynomials of degrees at most \(nW/A\).
+Indeed let \(z_*\) minimize \(k_z\). The contribution from \(m\)
+to \(A\) times the cleared degree is
+\[
+ (a+g-c)(m-\min m)-(a-c)(m_*-\min m),
+\]
+bounded by \(n\) times the range since \(0,a+g-c,a-c\)
+have diameter at most \(n\). Likewise for \(l\). Negating \(S\)
+gives the same bound for the reciprocal family.
+Taking \(S=\{0,z\}\) with \(z\ne0\) and subtracting gives
+\[
+                        |m|+|l|\ge A/s .
+\]
+
+\clearpage
+\paragraph{Any three distinct lattice points satisfy \(W\ge2A/s-3\).}
+Write \(R_i\) for the three functions and \(L_i=R_i'/R_i\).
+They have logarithmic derivatives with common denominator
+\(Y(1+Y^u)(1+Y^v)\) and numerator degrees at most
+\(E=1+u+v\le3n/A\). If two logarithmic derivatives agree,
+the corresponding difference of functions has a double zero at
+\(Y_0\). Otherwise consider
+\[
+                \sum_{\rm cyc}(L_j+L_k)R_i^{\pm1}.
+\]
+Both signs give double zeros. Indeed the coefficients sum to
+zero, their derivatives sum to zero and
+\(\sum_{\rm cyc}(L_j+L_k)L_i=0\) in characteristic two.
+At least one function is nonzero since the rows
+\((1)_i,(R_i)_i,(1/R_i)_i\) are independent by Vandermonde.
+After clearing, the square of the separable minimal polynomial
+divides the nonzero polynomial. Hence \(2t\le nW/A+E\).
+
+\paragraph{Five separated points satisfy \(W\ge4A/s-100\).}
+Take \(0,\pm P,\pm Q\) with the five values of each of \(m,l\)
+pairwise separated by at least \(s/4\) and of range at most \(8s\).
+Write \(R_i=S_i^4 F_i\) by rounding each of its three exponents
+down after division by four to form \(S_i\). The remainders give
+polynomials \(F_i\) of degree at most \(3E\). Write
+\[
+                   F_i=\sum_{j=0}^3Y^j F_{ji}^4.
+\]
+The four by five polynomial matrix \((F_{ji})\) has a nonzero
+polynomial null vector \((c_i)\) with degrees at most \(3E\).
+Use a nonzero minor of maximal size and one additional column,
+taking signed minors on those rows. Each entry has degree at
+most \(3E/4\). Thus \(\sum_i c_i^4 F_i=0\), giving
+\[
+                         \sum_i c_i(Y_0)/S_i(Y_0)=0.
+\]
+
+This sum is nonzero as a rational function. Among nonzero
+coefficients select the term of largest rounded \(l\).
+At each root of \(1+Y^v\) other than one, the other binomial is
+a unit by coprimality. The pole order of the selected reciprocal
+before multiplying by its coefficient exceeds each other such
+order by at least \(s/16-1\) times the root multiplicity, counting
+zeros as negative poles. Cancellation requires at least this
+multiplicity of vanishing of its coefficient at every such root.
+If \(v\) has odd part greater than one the total root multiplicity
+away from one is at least \(2v/3\), and
+\((s/16-1)2v/3>3E\) since \(E\le3v\).
+
+\clearpage
+If \(v\) is a power of two, \(u\) is odd and at least three.
+For \(v<64\) use largest rounded \(m\) instead, with
+\((s/16-1)(u-1)>9v\). For \(v\ge64\) use largest rounded \(l\)
+at one. The first binomial has multiplicity one there, and
+the gap in pole orders is at least
+\(v(s/16-1)-(2s+1)>3E\) by the range of \(m\).
+This proves nonvanishing in every case.
+
+Clearing the minima for \(1/S_i\) costs degree at most
+\(nW/(4A)+E\), since each exponent of \(1/R_i\) divided by
+four is rounded up with error less than one. Consequently
+\(t\le nW/(4A)+4E\), even giving \(W\ge4A/s-48\).
+
+\paragraph{The remaining compact calculation.}
+Return to the reduced basis notation \(a,b,x,y\), now divided
+by \(s\), and likewise divide the vectors by \(s\). Then
+\[
+ 1\le a\le2,\quad 0\le b\le1,\quad 0\le x,y\le2,\qquad
+ 3/4\le d=ay+bx=A/s^2\le2 .
+\]
+These bounds follow from reduction, \(3a^2/4\le d\) and
+\(ay\le d\). The original \(m,l\) are recovered up to scale,
+order and simultaneous sign by omitting one of three coordinates.
+We test all three choices.
+
+First exclude the closed box of radius \(1/128\) in maximum norm
+about \((4,2,2,2)/3\).
+In the original coordinates take \(\lambda_0=0\) and prescribe
+\(\lambda_1,\lambda_2\equiv-e_1,-e_2\pmod4\).
+Their coefficient columns in the unscaled basis form an ordered
+basis modulo four since \(A\) is odd. At the center the scaled
+matrix is
+\[
+                \frac13\begin{pmatrix}4&2\\-2&2\\-2&-4\end{pmatrix}.
+\]
+For each of the 96 ordered bases modulo four enumerate all lifts
+of the four entries to \([-3,3]\). Multiply the matrix by the
+two columns and sum the row maxima including zero. The largest
+of the 96 minima is \(10/3\). The same holds for negative maxima
+by negating the prescribed basis and its lifts. This covers either
+global sign and all row permutations. Perturbation adds at most
+\((6+6+12)/128\), so some lift has scaled height below
+\(4-1/s\), contradicting the residue bound for \(h=4\).
+
+\clearpage
+\paragraph{Interval certificate.}
+Use \(N=8192<s\). The following tests are necessary in scaled
+coordinates. Write \(D=U-V\).
+\begin{enumerate}
+\item For \(U,V,D\) the sum of absolute values in the two
+retained coordinates is at least \(d\).
+\item For each pair
+\((U,V),(U,-D),(V,D),(U,-V)\) adjoin zero.
+The sum of the three row maxima and the sum of the three
+negated row minima must each be at least \(2-1/N\), by the
+residue bound for \(h=2\) applied in both signs. Each pair
+is unimodular in the basis. The width on the retained rows
+must be at least \(2d-3/N\).
+\item For \(Q=V,D\) take \(0,\pm U,\pm Q\).
+When the separation on each retained row is at least \(1/4\),
+the width must be at least \(4d-100/N\).
+The range condition is automatic since every entry of \(U,V,D\)
+has absolute value at most four on the reduced domain.
+\end{enumerate}
+
+Start with four closed cubes of side one by splitting both
+\(x,y\) at one. Use interval subtraction
+\([a,b]-[c,d]=[a-d,b-c]\) throughout.
+Discard cubes violating a reduction inequality or determinant
+bound, or contained in the excluded central box.
+Bound the determinant by evaluation at opposite corners since
+all parameters are nonnegative. Use upper endpoints for maxima,
+lower endpoints for minima, and distance from zero for the
+separation lower bounds on \(U,Q,U-Q,U+Q\) in each retained
+row. These suffice since the remaining differences are doubles.
+Discard when an upper bound falls strictly below a required
+lower bound. Bisect every axis of any remaining cube.
+
+The verifier \path{scripts/check_scalar_lattice.cpp} uses integers
+in units of \(1/N\) and \(1/N^2\) for parameters and determinants
+respectively. Compile with a C++17 compiler and run without
+arguments. Counts of discarded cubes by reason are
+\[
+\begin{array}{c|rrrrrrr}
+\text{omitted}&\text{reduction}&d&\text{center}&H&
+ \text{single}&\text{triple}&\text{five}\\\hline
+0&19442&414&429&4789&21366&581&173\\
+1&26373&747&1096&40606&18132&37026&614\\
+2&16565&258&697&18275&4341&18889&304
+\end{array}
+\]
+Here the single test precedes the loop testing heights and
+triple widths together. No cube remains unresolved at side
+\(1/N\). This excludes all larger scalar degrees and completes
+the proof of Theorem~\ref{thm:scalar-lattice}.
