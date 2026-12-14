@@ -1,0 +1,54 @@
+\clearpage
+\section{The first two drops below weight 523}
+\label{sec:1229-first-511}
+
+Use the same certified generator $g$ as in
+Section~\ref{sec:1229-odd-trace-scan}. Let $W(M)$ be the least
+minimal-polynomial weight among primitive $g^m$ with $1\le m\le M$.
+
+\begin{theorem}
+For the indicated inclusive ranges,
+\[
+ W(M)=
+ \begin{cases}
+ 523 & 8\,767\,467\le M\le48\,409\,062,\\
+ 517 & 48\,409\,063\le M\le134\,630\,112,\\
+ 511 & 134\,630\,113\le M\le134\,649\,471.
+ \end{cases}
+\]
+In particular the minimum on $\mathcal L_{27}$ is still $517$.
+\end{theorem}
+
+\begin{proof}
+Even exponents can be halved without changing the polynomial.
+Use the odd trace algorithm of Section~\ref{sec:1229-odd-trace-scan}
+with blocks of $65536$ consecutive indices $i$ for $m=2i+1$.
+The initial scan covers $0\le i<33554432$. Append $516$ blocks
+starting at $33508160$, overlapping the initial scan. These end
+at $i=67324735$. The first $515$ new blocks have minimum $521$
+and the final one has minimum $511$ at $m=134630113$.
+
+A block winner alone could conceal an earlier improvement in its
+own block. For each proposed drop at $m$, take one further block
+ending at exponent $m-2$.
+\[
+\begin{array}{r|r|r|r}
+m&\text{start index}&\text{weight}&\text{attaining exponent}\\ \hline
+48409063&24138995&531&48293045\\
+134630113&67249520&541&134609891
+\end{array}
+\]
+These overlap the preceding complete blocks and rule out intervening
+records. The earlier minimum $523$ is attained at $8767467$.
+This proves the formula. As before, rotations and negation preserve
+weight. There are $67\,311\,789$ odd units below $134630113$ after
+removing multiples of $36871$ and $46703$. Including these symmetries
+therefore gives $165\,452\,377\,362$ distinct primitive elements
+of weight at least $517$, by the same collision argument.
+\end{proof}
+
+The extension minima are in \path{data/degree-1229-first-511.txt}.
+Run \path{scripts/check_1229_first_511.py} with \texttt{--backend}
+pointing to the compiled odd trace scanner to repeat both ranges and
+the two boundary blocks. Without this option it checks the stored
+bounds and directly evaluates the two new record polynomials.
