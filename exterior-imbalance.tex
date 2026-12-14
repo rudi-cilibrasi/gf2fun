@@ -1,0 +1,282 @@
+\clearpage
+\section{A uniform six-rank allowance for the one-sixth test}
+\label{sec:exterior-imbalance}
+
+For a binary irreducible of degree \(n\), call a rank \(k\)
+sufficient if primitivity is equivalent to distinct products
+on the \(k\)-subsets of the conjugates. Equivalently the
+characteristic polynomial of the \(k\)th exterior power of the
+companion matrix must be squarefree. The criterion below works
+for all irreducibles of the indicated degree.
+
+\begin{theorem}
+In every prime degree \(n\ge1231\) a sufficient rank is
+\[
+                  k=\lfloor(n+1)/6\rfloor+6 .
+\]
+In every degree \(n\ge39\) one can use
+\(k=\lfloor(n+3)/6\rfloor+6\) together with primitivity of the
+norms to all maximal proper subfields.
+\end{theorem}
+
+The first statement fills the intermediate range in
+Section~\ref{sec:prime-sixth-exterior} with an additive allowance
+of six. That section removes the allowance from \(2^{80}\)
+onwards. We next dispense with the norms in degrees coprime
+to six.
+
+\begin{theorem}
+For \(n\ge7\) coprime to six, take
+\[
+ k=\begin{cases}
+ 5& n=25,\\
+ \lfloor 2n/11\rfloor &11\mid n,\\
+ \lfloor 4n/23\rfloor &\text{otherwise}.
+ \end{cases}
+\]
+This rank is sufficient. It is optimal for \(n=25\) and
+whenever \(11\mid n\) or \(23\mid n\).
+\end{theorem}
+
+In both theorems one may use any single rank from \(k\)
+through \(n-k\). For the test on products it even suffices
+to compare disjoint subsets at rank \(k\).
+The bounds address the cost of testing a candidate. They do
+not give existence of a primitive pentanomial.
+
+\clearpage
+\paragraph{The signed representation to be proved.}
+Let \(p\) be an odd prime, \(d=\ord_p(2)\) odd, \(d\ge7\).
+Some nonzero multiple of \((2^d-1)/p\) modulo \(2^d-1\)
+has a representation by two disjoint binary masks, subtracted,
+with each weight at most
+\[
+   \min\left(\lfloor(d+3)/6\rfloor+6,\ \lfloor 2d/11\rfloor\right).
+   \tag{1}
+\]
+When \(3\nmid d\) and \(d\ne11\) include
+\(\lfloor 4d/23\rfloor\) in this minimum as well.
+
+For \(d\ge1229\) only the first bound needs proof since
+\(1/6+6.5/1229<4/23\). Choose \(j\) uniformly from
+\(1,\ldots,p-1\). Use the cyclic nonadjacent digits of
+\(j(2^d-1)/p\) from Section~\ref{sec:signed-collisions}.
+Reading high to low, the signs correspond to
+\(2^i j/p\bmod1\) in \((1/6,1/3)\) and \((2/3,5/6)\).
+Write \(P,Q\) for their counts and \(W=P+Q\). As in
+Section~\ref{sec:odd-exterior},
+\[
+                  \mathbb E W\le d/3+1/3
+\]
+since \(p\ge2d+1\).
+
+A negative followed by \(k\) copies of \(0,+\), \(1\le k\le3\),
+can transfer any number from one through \(k\) of the positive
+digits to the negative side. Indeed for the chosen prefix use
+\[
+              -4^k+\sum_{a=0}^{k-1}4^a
+                      =-1-2\sum_{a=0}^{k-1}4^a .
+\]
+Distinct such starts use disjoint blocks if one takes the
+longest available prefix at each start. Let \(T_+\) be their
+total capacity and \(T_-\) its sign reversal. To make both
+counts at most \(r\) it suffices that
+\[
+            W+(P-Q-2T_+)_+ +(Q-P-2T_-)_+\le2r .
+            \tag{2}
+\]
+Here \(v_+=\max(v,0)\). Indeed only the larger side can need
+a reduction and the opposite side has room for it.
+
+\clearpage
+\paragraph{Bounding the mean cost of the exchanges.}
+Put \(H=\langle 2\rangle\bmod p\) and \(L=384\).
+On cell \(i\), the interval \([i/L,(i+1)/L)\), use the value
+\[
+ f_i=[64\le i<128]-[256\le i<320]
+                   -2\sum_{s\in\{304,316,319\}}[s\le i<320].
+\]
+The last three intervals are the negative starts permitting
+at least one, two or three transfers respectively, as checked
+by multiplying the argument by \(4,16,64\) modulo one.
+Thus \(P-Q-2T_+=\sum_{h\in H}f(jh/p)\), with functions read
+periodically. Negating \(j\) gives the other orientation.
+
+Use the integer arrays of \path{data/exterior-imbalance.json},
+divided by their common scale. Interpolate \(x_i\) linearly
+and periodically to obtain a continuous function \(F\).
+Interpolate \(u_i,v_i\) as the left and right values on cell
+\(i\) to obtain a possibly discontinuous function \(U\).
+On each half cell the certificate gives
+\[
+                F(t)\ge f(t)+U(t)-U(2t).
+\]
+Both endpoint inequalities use the limits from inside the half
+cell. No sample hits a boundary. The last two terms telescope
+on the orbit. We show that \(Y(j)=\sum_{h\in H}F(jh/p)\)
+satisfies
+\[
+         \mathbb E (Y+0.05495d)_+^2
+             \le \frac p{p-1}\frac d2\cdot 2.698 .             \tag{3}
+\]
+Consequently \(Y_+\le(Y+0.05495d)_+^2/(4\cdot0.05495d)\)
+bounds the expected loss. The two positive parts in (2) together
+have expectation below
+\[
+                  \frac{2459}{2458}\frac{2.698}{4\cdot0.05495}
+                     <12.3 .
+\]
+For \(d\equiv1,3,5\bmod6\), \(d/3+1/3+12.3\) is strictly
+below \(2(\lfloor(d+3)/6\rfloor+6)+1\).
+Some integer left side of (2) therefore suffices.
+
+\clearpage
+\paragraph{A Fourier calculation with arbitrary coincidences.}
+Write \(h_a=\sin^2(\pi a/L)\) and
+\[
+ b_a=\frac{h_a}{L}\sum_{l=0}^{L-1}x_l\exp(-2\pi i al/L).
+\]
+These arrays have period \(L\). The Fourier coefficients of
+\(F\) are \(c_0=L^{-1}\sum x_l<-0.05499\) and
+\(c_m=L^2 b_m/(\pi^2 m^2)\) for nonzero \(m\), by linear
+interpolation or convolution with a tent function. The series
+converges absolutely. The frequencies divisible by \(p\),
+including zero, contribute the constant
+\[
+ d\left(c_0+\frac1{p^2}\sum_{a=1}^{L-1}
+                      \frac{\Re b_{pa}}{h_a}\right)
+             \le -0.05495d .
+\]
+Here and below we use
+\(\sum_{m\equiv a\bmod L}m^{-2}=\pi^2/(L^2h_a)\) for
+\(a\not\equiv0\), the partial fraction identity for squared
+cosecant. The finite sum inside the parentheses before scaling
+by \(p^{-2}\) has magnitude below 200 for every unit \(p\bmod L\).
+
+Let \(S_m(j)=\sum_{h\in H}\exp(2\pi i mjh/p)\).
+For odd \(m>0\) combine all positive frequencies \(2^e m\),
+since \(S_{2m}=S_m\), writing
+\[
+ B_a=\sum_{e\ge0}4^{-e}b_{2^ea},\qquad
+ z_m=2L^2 B_m/(\pi^2m^2).
+\]
+After seven doublings the subscripts repeat with period dividing
+two, so \(B_a\) uses just a geometric tail. Including negative
+frequencies, the remaining sum is
+\(\sum_{m\ {\rm odd},\,m>0,\,p\nmid m}\Re(z_m S_m)\).
+Group these terms by cosets of \(\pm H\) modulo \(p\).
+For a chosen orientation of each coset, sum the \(z_m\),
+conjugating the terms in the opposite orientation, to obtain
+\(Z_i\) for group \(i\).
+
+\clearpage
+Since \(d\) is odd, \(H\) and \(-H\) are disjoint. On the
+whole grid including zero, additive orthogonality gives mean
+square \(d\sum_i|Z_i|^2/2\). Restriction to nonzero \(j\)
+costs at most the factor \(p/(p-1)\). Together with the constant
+term this proves (3) once \(\sum_i|Z_i|^2<2.698\).
+
+\paragraph{Partitioning vectors in a half plane.}
+Replace each summand by the vector
+\((\Re z_m,|\Im z_m|)\). This can only increase the length
+of each group sum. Add omitted multiples of \(p\) in a separate
+group. For each odd \(1\le a<L/2\), all positive odd
+\(m\equiv\pm a\bmod L\) now give parallel vectors in the
+same direction. Their sum, by the same cosecant identity, is
+\[
+                v_a=\frac2{h_a}(\Re B_a,|\Im B_a|).
+\]
+When maximizing the sum of squared group lengths, we may put
+each \(v_a\) entirely in one group. Indeed distributing it in
+fractions gives a convex function on a simplex, bounded by its
+largest vertex value. This treats all coincidences without
+knowing \(p\).
+
+At most two groups suffice. Among three nonzero sums in the
+closed upper half plane some two have nonnegative dot product,
+so merging them does not decrease the objective. Zero sums
+may also be merged. For two groups with sums \(A,B\), a vector
+\(v\) in the first must satisfy
+\(v\cdot(A-B)\ge |v|^2\) at a maximum, by moving it to the
+other group. The reverse inequality with \(A,B\) exchanged
+holds in the second group. The two groups are therefore a
+prefix and suffix in angular order, up to swapping them and
+ignoring zero vectors.
+
+The verifier encloses both coordinates of each of the 96 vectors
+within \(10^{-8}\) of rational values. For the rounded vectors
+the maximum over all cuts is below \(2.697\). For any fixed
+partition the square root of the objective changes by at most
+\(192\cdot10^{-8}\) by the triangle inequality. This gives the
+claimed bound for the original vectors.
+
+\clearpage
+\paragraph{Small odd orders.}
+The components in \path{data/cunningham-components.txt}
+multiply over divisors to \(2^d-1\) for every odd \(3\le d<1229\).
+There are 2208 distinct primes, with primality checked by FLINT.
+The first degree in which each occurs gives its order.
+Excluding orders three and five leaves 2206 cases.
+The verifier uses \(j=1,\ldots,5\) and short exchanges,
+checking each resulting signed exponent directly. In the two
+exceptions \((d,p)=(37,223),(73,439)\) the explicit masks of
+Section~\ref{sec:prime-sixth-exterior} suffice. This proves (1)
+with the additional bound where stated.
+
+\paragraph{Passing to a degree \(n\).}
+A nonprimitive root misses a prime \(p\mid 2^n-1\), meaning its
+order divides \((2^n-1)/p\). For \(d=\ord_p(2)\mid n\),
+repeating a signed word of length \(d\) exactly \(n/d\) times
+gives the corresponding multiple of \((2^n-1)/p\).
+It still gives a nonzero residue. A signed relation with both
+sizes at most \(k\le\lceil n/3\rceil\) gives two disjoint
+\(k\)-sets by the first argument of Section~\ref{sec:odd-exterior}.
+Appending common unused positions works through rank \(n-k\).
+For a primitive root, distinct proper subsets of fixed positive
+size give distinct exponents modulo \(2^n-1\).
+
+In prime degree \(n\ge1231\) we have \(d=n\), proving the first
+claim. For \(n\ge39\) the proposed rank is at most
+\(\lceil n/3\rceil\). If \(d<n\), a norm to a maximal proper
+subfield fails as in Section~\ref{sec:prime-sixth-exterior}.
+If \(d=n\) is even, the orbit contains \(-1\), so both signs
+occur equally often. The mean weight at most \(n/3+2/3\)
+suffices. The odd case follows from (1).
+Primitive roots pass the norm tests since a generator maps to
+a generator under each field norm.
+
+\clearpage
+Now let \(n\ge7\) be coprime to six. For \(d\ge7\) use (1)
+and its additional bound, repeating the word as above.
+The only other possibility is \(d=5,\ p=31\). Write \(n=5t\).
+Taking \(j=1\) gives \(t\) isolated positive digits. The
+balancing argument of Section~\ref{sec:odd-exterior} bounds
+both counts by \(\lfloor4t/5\rfloor+1\).
+For \(t=5\) this gives five. For \(t=7,11,13\) and all
+\(t\ge15\) the result is at most \(\lfloor20t/23\rfloor\),
+covering every remaining case.
+
+\paragraph{Sharpness.}
+For \(11\mid n\) take \(d=11,p=23\), and for
+\(23\mid n,\ 11\nmid n\) take \(d=23,p=47\).
+In either case take a root of order \((2^n-1)/p\); it has full
+degree since this exceeds the multiplicative orders in proper
+subfields. Each coset of \(\langle2\rangle\bmod p\)
+contains one of each opposite pair. Thus every nonzero multiple
+of \((2^n-1)/p\) modulo \(2^n-1\) has cyclic nonadjacent
+weight \(4n/11\) or \(8n/23\), respectively.
+This weight is minimal by Section~\ref{sec:prime-sixth-exterior}.
+After cancellation an equal-product pair at rank \(r\) gives
+such a multiple of weight at most \(2r\), proving optimality.
+
+At \(n=25\) use order \((2^{25}-1)/31\), again of full degree.
+For each \(1\le j<31\) the verifier reads the 25 bits of
+\(j(2^{25}-1)/31\) from low to high. For bit \(b\) and
+incoming and outgoing borrows \(a,c\in\{0,1\}\), the signed
+digit must be \(b+a-2c\). Keep digits in \(\{-1,0,1\}\),
+track both counts, and close the borrow cyclically.
+Every path has at least five digits of one sign.
+
+Run \path{scripts/check_exterior_imbalance.py} to check the
+piecewise linear certificate, Fourier bounds, factorizations,
+signed masks and sharpness calculations.
