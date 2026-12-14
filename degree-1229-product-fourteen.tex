@@ -1,0 +1,161 @@
+\clearpage
+\section{Screening directions and eliminating a full line of septics}
+\label{sec:1229-product-fourteen}
+
+In Section~\ref{sec:1229-product-septic} the denominator
+$B=s+D$ led to a test of all $s\ne0$ at once. We can also
+screen the coefficients of $D$ by interpolation.
+
+\begin{theorem}
+Keep the full column rank assumption on $M_1$ and suppose $m\ge3$.
+For $D=T+tT^2+bT^3$, every successful pair $(t,b)$ lies on the
+zero set of an explicit polynomial of total degree at most
+$m(2m+1)-1$. The polynomial may vanish identically.
+The degree bound is attained for both $m=4$ and $m=6$.
+\end{theorem}
+
+\begin{proof}
+Allow $D=aT+tT^2+bT^3$ with indeterminates $a,t,b$.
+With $n=2m+1$, form the $(n-1)\times n$ matrix
+\[
+ W=\begin{pmatrix}\ell\\ \ell C\\ \vdots\\ \ell C^{n-2}\end{pmatrix}.
+\]
+The row operations reducing $M_1$ are fixed. Hence $C,\ell$
+are linear homogeneous in $a,t,b$, and the maximal minors have
+degree $1+\cdots+(n-1)=m(2m+1)$ if nonzero.
+Since $CD=0$ and $\ell D=0$, the coordinate vector of $D$ lies
+in the kernel. At a solution with $s\ne0$ the eigenvector for $s$
+also lies there and is independent of $D$. All maximal minors
+therefore vanish at such a solution with $a=1$.
+
+Let $\Delta$ omit the column of $T$. When $a=0$ the remaining
+columns satisfy a nontrivial relation over $\mathbb F_q(t,b)$
+with coefficients given by $tT^2+bT^3$. Thus $a$ divides
+$\Delta$. Taking $a=1$ proves the asserted bound on total degree.
+
+For fixed $b$ interpolate in $t$ at successive powers of
+$Z^{q+1}$, using one more value than the degree bound. Take
+the gcd with $T^q+T$ to find the field roots. For the first septic
+and first quintic in the preceding certificate, fixing the recorded
+$b$ gives the following exact results in polynomial basis notation:
+\[
+\begin{array}{c|c|l}
+ m&\deg_t\Delta(1,t,b)&\text{roots}\\\hline
+ 4&35&629949\\
+ 6&77&46362,\ 353144,\ 553575,\ 572192
+\end{array}
+\]
+In particular the first quintic has only one possible $t$.
+The rank and factorization tests still apply to each surviving pair.
+\end{proof}
+
+\clearpage
+\subsection*{The first degree-fourteen parent}
+
+Start at the degree-$56$ Product norm in
+Section~\ref{sec:1229-degree56}. Choose the smallest child mask on
+line $24$ and then the smallest on line $69$. Denote the resulting
+binary polynomial of degree $280$ by $D_0$.
+Line $18$ on $D_0$ gives all $1029$ septics $S_i$ used below.
+The first is the example of Section~\ref{sec:1229-product-septic}.
+
+\begin{theorem}
+For $G=2^{1229}-1$ there is an identity
+\[
+ D_0(g)^{q^2}=g^e\prod_F F(g)^{a_F},\qquad \gcd(e,G)=1,
+\]
+where the $F$ are distinct binary irreducibles. The numbers of
+nonzero exponents by relative degree are
+\[
+\begin{array}{c|rrrrr}
+d&2&3&4&5&6\\\hline
+\#&527450&352069&901234&210994&970576
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+For each $S_i$ verify a pencil with $m=6$, including the Krylov
+trace. Across all compact quotients $E$ the factor counts with
+multiplicity over $\mathbb F_{q^2}$ are
+\[
+\begin{array}{c|rrrrrrrr}
+d&1&2&3&4&5&6&8&12\\\hline
+\#&1324&767&604&587&363&611&619&772
+\end{array}
+\]
+The source terms have relative degree at most six. In the equation
+for $S_i(g)^q$, each binary factor $P$ of higher relative degree
+has exponent $-q$ and binary degree $160$ or $240$.
+For each such occurrence the recorded line gives
+\[
+ P(g)^{-q}=H_1(g)^{-q\deg(P)/2}
+       \prod_L L(g)^{qv_L-u_L},
+\]
+where $u_L,v_L$ are the source and residual multiplicities.
+The child degrees divide $80$ or $120$ respectively. Thus we get
+$S_i(g)^q=\prod_F F(g)^{c_{i,F}}$ using only relative degrees
+at most six, including the factors of $H_1$.
+
+Put $w_i=1$ on the $1025$ source septics and $w_i=-q$ on the four
+residual septics. Raising the line equation to power $q$ gives
+\[
+ D_0(g)^{q^2}=H_1(g)^{140q^2}
+                 \prod_F F(g)^{\sum_i w_i c_{i,F}} .
+\]
+The checker expands $H_1=T(T+1)^2$, combines equal masks with
+signs and multiplies out this last identity. It uses the complete
+logarithms of 52488 relative linears to compute $e$,
+checks their product against $g^e$ and verifies the gcd.
+\end{proof}
+
+\clearpage
+\subsection*{Leaving one septic in place}
+
+For each $i$ collect the linear part of its equation separately:
+\[
+       S_i(g)^q=g^{e_i}R_i .
+\]
+Here $R_i$ is a signed product of factors of relative degrees two
+through six. Each $e_i$ is a unit modulo $G$ by direct computation.
+Define $1030$ products by
+\[
+ Y_0=\prod_i R_i^{w_i},\qquad
+ Y_j=S_j(g)^{qw_j}\prod_{i\ne j} R_i^{w_i}
+ \quad (1\le j\le 1029).
+\]
+Thus each $Y_j$ with positive index retains just one septic.
+
+\begin{corollary}
+At least 1017 of these $1030$ products are primitive.
+\end{corollary}
+
+\begin{proof}
+Put $z_0=e$ and $z_j=e-w_j e_j$ for positive $j$. Then
+\[
+   D_0(g)^{q^2}=g^{z_j}Y_j
+   \qquad (0\le j\le1029).
+\]
+For the remaining cofactor $C$ of $G$ the checker finds
+\[
+ \gcd\left(C,\prod_{0\le i<j\le1029}(z_i-z_j)\right)=1 .
+\]
+If $p\mid C$ is prime and $Y_j^{G/p}=1$, then
+$z_j$ is the logarithm of $D_0(g)^{q^2}$ modulo $p$.
+So at most one index fails for each such prime. By
+Section~\ref{sec:1229-floor-71}, each of these primes exceeds $2^{71}$.
+Since $C<2^{943}$, there are at most thirteen.
+For each of the four known primes $p$, the checker verifies
+$D_0(g)^{q^2G/p}\ne (g^{G/p})^{z_j}$ for every $j$.
+This excludes all four as causes of failure.
+\end{proof}
+
+This count does not certify a particular $Y_j$ as primitive.
+It also does not determine the order of $D_0(g)$.
+
+\paragraph{Reproduction.}
+Run \path{scripts/check_1229_product_fourteen.py} with the same
+\texttt{--backend}, \texttt{--dyadic} and \texttt{--jobs} options
+as for the septic. Halving indices within each row follow increasing
+binary mask order. This handles one of the $1029^2$ degree-fourteen
+occurrences. The remaining logarithms are unknown.

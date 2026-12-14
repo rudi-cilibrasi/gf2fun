@@ -97,8 +97,8 @@ def eliminate(rows, n):
     return pivots
 
 
-def krylov(row):
-    """Recover the denominator constant from the restricted linear map."""
+def restricted_map(row):
+    """Reduce the two direction matrices, with the constant direction first."""
     p, a, b = (K([element(x) for x in row[name]]) for name in ("p", "a", "b"))
     m = a.degree()
     n = 2*m+1
@@ -124,8 +124,15 @@ def krylov(row):
             cols.append([x for i in range(m+1) for x in pair(w[i])])
     rows = [list(r) for r in zip(*cols)]
     require(len(eliminate(rows,n)) == n, "constant direction is deficient")
-    c = [r[n:] for r in rows[:n]]
-    orbit = [rows[-1][n:]]
+    return [r[n:] for r in rows], s
+
+
+def krylov(row):
+    """Recover the denominator constant from the restricted linear map."""
+    matrix, s = restricted_map(row)
+    n = len(matrix)-1
+    c = matrix[:n]
+    orbit = [matrix[-1]]
     for _ in range(n-1):
         orbit.append([sum((v*u for v,u in zip(orbit[-1],col)),F.zero()) for col in zip(*c)])
     pivots = eliminate(orbit,n)
@@ -137,7 +144,7 @@ def krylov(row):
     require(trace == s, "Krylov trace differs from the constant term")
 
 
-def pencil(row, source, field, m):
+def pencil(row, source, field, m, *, bound=6):
     p, a, b = (K([element(x) for x in row[name]]) for name in ("p", "a", "b"))
     require(p.degree() == m+1 and p.leading_coefficient().is_one() and p.is_irreducible()
             and a.degree() == m and b.degree() <= 3 and a.gcd(b).is_one(), "invalid pencil")
@@ -151,7 +158,7 @@ def pencil(row, source, field, m):
     rest, rem = divmod(lift(a)*bar(b)+lift(b)*bar(a), p)
     require(rem.is_zero() and not rest.is_zero(), "target does not divide compact")
     degrees = sorted(f.degree() for f, e in rest.factor()[1] for _ in range(e))
-    require(degrees == row["degrees"] and max(degrees) <= 6, "wrong residual")
+    require(degrees == row["degrees"] and max(degrees) <= bound, "wrong residual")
     parent = coefficient_norm(p)
     require(parent.degree() == 20*(m+1) and irreducible(parent), "wrong target norm")
     terms = source.copy()
