@@ -1,5 +1,5 @@
 #pragma once
-// Scalar quartic splitting and 32-lane arithmetic modulo monic degree-14 polynomials.
+// Scalar quartic splitting through degree 21 and 32-lane arithmetic modulo monic degree-14 polynomials.
 #include <immintrin.h>
 #include <algorithm>
 #include <array>
@@ -11,11 +11,11 @@
 #include "q256_bulk_rows.hpp"
 using V = __m256i;
 using Byte = unsigned char;
-using Poly = std::array<Byte,15>;
+using Poly = std::array<Byte,22>;
 
 Byte mul[256][256], inv[256];
 int degree(const Poly &p) {
-    for(int i=14;i>=0;--i) if(p[i]) return i;
+    for(int i=21;i>=0;--i) if(p[i]) return i;
     return -1;
 }
 Poly gcd(Poly a, Poly b) {
@@ -72,7 +72,7 @@ void separate(Poly f, uint32_t* labels) {
         Poly trace={},v={};
         v[j]=k;
         for(int i=0;i<32;i++) {
-            Byte r[23]={};
+            Byte r[41]={};
             for(int l=0;l<n;l++) {
                 trace[l]^=v[l];
                 r[2*l]=mul[v[l]][v[l]];

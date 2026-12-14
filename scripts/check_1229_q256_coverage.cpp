@@ -1,5 +1,5 @@
 // g++ -std=c++17 -O3 -march=native -fopenmp scripts/check_1229_q256_coverage.cpp -o coverage
-// Arguments: paired extra cubic joint missing projected pivots
+// Arguments: paired extra cubic joint missing projected pivots [block]
 #include <algorithm>
 #include <array>
 #include <fstream>
@@ -83,7 +83,7 @@ template <class F> void each(U id, F fn) {
 }
 void peel(const char *path, const char *output);
 int main(int argc, char **argv) {
-    if (argc != 8)
+    if (argc != 8 && argc != 9)
         return 2;
     for (int i = 0; i < 256; i++)
         for (int j = 0; j < 256; j++) {
@@ -181,9 +181,14 @@ int main(int argc, char **argv) {
             covered.mark(masks[i]);
     std::cout << "prior " << prior.count() << " total " << covered.count() << std::endl;
     std::ofstream out(argv[5]);
+    std::ofstream block;
+    if (argc == 9)
+        block.open(argv[8]);
     long miss = 0;
     for (U i = 0; i < masks.size(); i++) {
         U h = masks[i];
+        if (argc == 9 && !seen.test(h) && !prior.test(h))
+            block << h << " " << polys[i] << "\n";
         if (!seen.test(h) && !covered.test(h)) {
             out << h << " " << polys[i] << "\n";
             miss++;
@@ -193,6 +198,8 @@ int main(int argc, char **argv) {
     std::cout << "seen " << seen.count() << " missing " << miss << std::endl;
     check(seen.count() == 134215680 && seen.count() == covered.count() + miss);
     check(bool(out.flush()));
+    if (argc == 9)
+        check(bool(block.flush()));
     std::ofstream fresh(argv[6], std::ios::binary);
     for (U g = M; g < M + K; g++)
         for (U k = starts[g]; k < starts[g + 1]; k++) {

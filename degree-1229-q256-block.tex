@@ -1,0 +1,142 @@
+\clearpage
+\section{Eliminating a block of 6461648 quartic norms}
+\label{sec:1229-q256-block}
+
+Use \(B=\mathbb F_{256}\), \(q=256\), \(R=h/l\) and
+\(x=R(x^q)\) as in Section~\ref{sec:1229-q256-coverage}.
+Call a binary irreducible of degree 32 a label. The equations
+through Section~\ref{sec:1229-q256-paired} use 127754032 of
+the 134215680 labels. Let \(A\) be the complementary set.
+
+\begin{theorem}
+All 6461648 labels in \(A\) can be eliminated simultaneously.
+Together with the 27816962 earlier pivots this leaves
+99937070 degree-32 values and the same 699252 linear norms
+sufficient for both the product and Seroussi roots.
+\end{theorem}
+
+This replaces the 980567 pivots obtained within \(A\) in
+Section~\ref{sec:1229-q256-coverage}. The net improvement is
+5481081. In particular the remaining number of degree-32
+values is below one hundred million. The orders of the two
+roots are still unknown.
+
+\paragraph{The extra equations.}
+Keep the 1135615 additional pole equations of that section.
+In its exhaustive table select the first monic representative
+\(U\in B[T]\) for each label in \(A\), in table order.
+Use pencils with
+\[
+ V=T^m+eT+f,\qquad m\in\{2,3\},\qquad e,f\in B.
+\]
+In particular the cubic choice changes the coefficient of
+\(T^3\) in \(U+kV\) as \(k\) ranges over \(B\). The quadratic
+choice leaves it fixed.
+
+\clearpage
+Set
+\[
+ F(Y,Z)=\frac{U(Y)V(Z)+U(Z)V(Y)}{Y+Z},\qquad
+ S=F(W^q,W),\quad D=l^3F(T,R(T)).
+\]
+The bidegrees of \(F\) are at most three. The coefficient of
+\(Z^3\) is \(V(Y)\), so \(D\) is monic of degree \(18+m\).
+The terms with lower powers of \(Z\) have degree at most
+\(3+12+2=17\) after clearing denominators. As before,
+\[
+ N(D)(x)^q=x^{12288}N(S)(x).
+\]
+Indeed \(D(x)^q=D(x^q)=l(x^q)^3F(x^q,x)\) since
+the coefficients lie in \(B\). The same calculation holds
+for each of the eight coefficient conjugates, and
+\(6\cdot8q=12288\).
+
+The source factorization is explicit:
+\[
+ (W^q+W)S=V(W)\prod_{k\in B}(U(W)+kV(W)).
+\]
+Every quartic factor comes from one of the monic quartics
+in this product, since \(\deg V<4\). Each such irreducible
+quartic occurs once. To find its column it suffices to look
+up the packed coefficients in the table of all eight
+conjugates of each representative of \(A\). Lower degrees
+reduce to the earlier linear base.
+
+On the compact side require
+\[
+ D\mid(T^{2^{32}}+T)(T^{2^{24}}+T).
+\]
+With \(g=\gcd(D,T^{2^{32}}+T)\) the product of its quartic
+factors is \(g/\gcd(g,T^{2^{16}}+T)\). These factors are
+simple, since none divides the second factor of the
+divisibility test. Split this quotient by binary traces and
+retain its norms in \(A\).
+
+\clearpage
+\paragraph{Why the supports suffice.}
+The coefficient of a label is \(256j-k\), with \(j\le5\)
+compact and \(k\le8\) source occurrences. The latter bound
+uses the eight conjugates and distinctness of the finite
+quartics. When \(j+k>0\), the coefficient has absolute value
+between 1 and 1280. It is a unit modulo \(2^{1229}-1\),
+whose least prime factor is 36871. The pole equations have
+the same unit property by Section~\ref{sec:1229-q256-coverage}.
+Thus the union of the two supports, with repetitions removed,
+is exactly the set of nonzero columns.
+
+Start with all columns of \(A\) unresolved. Whenever a row
+has a single unresolved column, solve for it and remove that
+column from all rows. The verifier stores the number and the
+bitwise exclusive-or of the remaining column indices in
+each row. When the count drops to one the latter identifies
+the unique surviving index, including when that index is zero.
+
+The certificate supplies 5762575 quadratic and 371866
+cubic pencils. Together with the additional pole equations
+they resolve every column of \(A\) by this rule. The selected
+rows in resolution order give a triangular matrix whose
+diagonal entries are units modulo \(2^{1229}-1\). The previous 27816962 pivot rows are zero
+on \(A\), so the two triangular systems can be used together.
+This proves the theorem.
+
+\paragraph{How the pencils were found.}
+First scan codes \(256e+f\) for each representative until
+the compact divisibility test succeeds. Propagate single
+columns. At a stall, temporarily treat a column occurring
+in many two-column rows as given and continue. Further
+passes seek different pencils for these temporary inputs.
+
+\clearpage
+To focus the search, record the first step in the provisional
+order at which a selected row uses each temporary input.
+Try to supply that input by a pencil whose other columns are
+all available strictly before that step. This permits searching
+many inputs in parallel. After adding the new rows, forget
+the provisional order and run the single-column rule again.
+The final verification starts with no temporary inputs.
+
+\paragraph{Verification.}
+Compile the coverage and block programs with the commands in
+\path{scripts/check_1229_q256_coverage.cpp} and
+\path{scripts/check_1229_q256_block.cpp}. Pass these executables
+to \path{scripts/check_1229_q256_block.py}, followed by the
+bulk, quartic, paired and coverage replay directories.
+The coverage program regenerates the table for \(A\) and the
+projected pole rows. The verifier checks the input and table
+digests.
+
+In \path{data/degree-1229-q256-block.bin.gz}, each consecutive
+representative has a one-byte header giving the numbers of
+quadratic and cubic codes in its low and high nibbles,
+respectively. The header is followed by those codes in that
+order, each a little-endian 16-bit integer. The certificate
+does not specify which column to solve for. The verifier
+recomputes the supports and discovers its own elimination
+order, rejecting any unresolved column.
+
+As a separate check, for 16 pencils of each kind the Python
+verifier computes both norms by polynomial division, checks
+the identity in the degree-1229 field, factors the compact
+norm and tests all 256 finite fibres for irreducibility.
+It compares each resulting support on \(A\) with the
+corresponding row from the simultaneous calculation.
