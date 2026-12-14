@@ -1,0 +1,58 @@
+\clearpage
+\section{A three-trace cover for the plus side of degree-1229 factors}
+\label{sec:1229-plus-cover}
+
+Let $C$ be the unresolved cofactor of $2^{1229}-1$.
+Write $R_b(m)$ for the product, with multiplicity, of primes $r\mid m$
+such that $r>b$ and $\operatorname{ord}_r(2)>1229$, using $b\ge10^6$.
+For each prime $p\mid C$ outside $1\bmod48$ we have
+\[
+ R_{10^6}(p+1)>W,\qquad W=637\,672\,906\,556\,050 .
+\]
+For $p\le 2^{73}$ outside this residue class, $R_{10^8}(p+1)>W$.
+In particular the latter bound holds without exceptions for
+$p\le7\,357\,747\,248\,531\,030\,950\,448$, including the smallest
+prime if $\Omega(C)=13$. At least one prime of odd multiplicity is
+covered in any case since $C\equiv31\bmod48$ and every prime divisor has square one modulo $48$
+(by the modulo-eight condition below and coprimality to three).
+
+\paragraph{Choosing a nonsquare.}
+All such $p$ satisfy $p\equiv\pm1\bmod8$ since $2$ has odd order.
+Put $s=2^{615}$, so $s^2=2\bmod C$.
+If $p\equiv3\bmod4$ use $D=-4$.
+If $p\equiv2\bmod3$ use $D=-12$, a nonsquare by quadratic reciprocity.
+The remaining primes outside $1\bmod48$ satisfy $p\equiv9\bmod16$.
+For these use $D=2+s$.
+
+Indeed let $\zeta$ have order eight in $\mathbb F_p^\times$.
+Possibly replacing $\zeta$ by $-\zeta$ gives
+$\zeta+\zeta^{-1}=s$ since the square of that sum is two. Then
+$2+s=(1+\zeta)^2/\zeta$ is a nonsquare because $8\Vert p-1$.
+Thus all three starts can be computed modulo $C$ before knowing $p$.
+
+\paragraph{Order calculation.}
+Use the trace $A=2(D+1)/(D-1)$, with
+$A^2-4=16D/(D-1)^2$. All denominators and discriminants are units.
+For the chosen nonsquare, Frobenius interchanges the roots
+$u,u^{-1}$ of $T^2-AT+1$, hence $u^{p+1}=1$.
+Use exactly the exponent $m=EG^{47}$ of
+Section~\ref{sec:1229-small-factor-floor}. It removes all powers of
+primes through $10^6$, or through $10^8$ when $p\le2^{73}$,
+as well as all primes dividing some $2^j-1$ for $1\le j\le1229$.
+The order of $u^m$ divides the corresponding product $R_b(p+1)$.
+For each of the three traces the Lucas value $V_m(A,1)-2$ has gcd
+one with $C$. The Williams $P+1$ stage-two windows cover odd orders
+from $10^6$ through $W$ coprime to their wheel. All $72$
+evaluation products have gcd one with $C$.
+This excludes order one and every possible remaining order through $W$.
+
+Finally, for $p\le 2^{73}$ we have $p=1+2458tq$ with
+$q>124724492279140068$ prime. If $48\mid p-1$ then $24\mid t$,
+so $p>24\cdot2458\cdot124724492279140069$.
+The thirteenth power of this last threshold exceeds $C$.
+
+Run \path{scripts/check_1229_plus_cover.py} for the archive checks.
+Option \texttt{--replay} regenerates all three traces and products
+with GMP-ECM 7.0.5. Option \texttt{--controls} independently tests
+the three starts by adjoining the known 16-, 183- and 74-bit
+primes to $C$, respectively, and targeting remaining point orders after short initial exponents.

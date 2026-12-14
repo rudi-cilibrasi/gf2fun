@@ -29,7 +29,7 @@ EFFECTIVE_UPPER = 159_416_421_930_130
 INITIAL = -11 * pow(6, -1, COFACTOR) % COFACTOR
 
 
-def lucas_trace():
+def lucas_trace(initial=INITIAL):
     """Apply each layer of the maximal prime powers dividing the exponent."""
     bound, small_bound = COFACTOR+1, 2**73+1
     # All prime powers <= bound with prime base <= SMALL, and all prime powers
@@ -37,7 +37,7 @@ def lucas_trace():
     layers = Counter(max(min(SMALL, int(gmpy2.iroot(bound, k)[0])),
                          min(SIEVE, int(gmpy2.iroot(small_bound, k)[0])))
                      for k in range(1, bound.bit_length()))
-    trace = INITIAL
+    trace = initial
     for cutoff, multiplicity in layers.items():
         if cutoff >= 2:
             power = gmpy2.primorial(cutoff)**multiplicity
@@ -47,8 +47,8 @@ def lucas_trace():
     return int(gmpy2.lucasv_mod(trace, 1, odd_group**47, COFACTOR))
 
 
-def native_window(ecm, modulus, base, low, high):
-    return subprocess.run([ecm, '-v', '-v', '-pp1', '-x0', str(base), '-maxmem', '1600', '1', f'{low}-{high}'],
+def native_window(ecm, modulus, base, low, high, memory=1600):
+    return subprocess.run([ecm, '-v', '-v', '-pp1', '-x0', str(base), '-maxmem', str(memory), '1', f'{low}-{high}'],
                           input=f'{modulus}\n', text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                           env={**os.environ, 'OMP_NUM_THREADS': '1'})
 
