@@ -1,0 +1,64 @@
+\clearpage
+\section{Every unknown prime factor exceeds two to the power 71}
+\label{sec:1229-floor-71}
+
+\begin{theorem}
+Every prime factor of $C=(2^{1229}-1)/K$ exceeds
+$B=2365402177675132365641>2^{71}$. Every root of the $639144$
+irreducible pentanomials passing the four known prime tests has
+order greater than $2^{357}$.
+\end{theorem}
+\begin{proof}
+Write $U=499830699913303522$, $V=962327981153430580$.
+By Section~\ref{sec:1229-power-grid}, a prime $p\mid C$ through
+$2^{75}$ satisfies $p=1+2458tq$, where $q>U$ is prime,
+$\ord_q(2)>1229$ and either $t=1$ or $t\ge3$.
+Since $V<3U$, only $t=1$ can give $p\le B=1+2458V$.
+In that case the base of Section~\ref{sec:1229-floor-70} has
+order $q$ modulo $p$.
+
+Use thirteen GMP-ECM 7.0.5 $P-1$ windows with requested endpoints,
+in units of $10^{14}$, given by
+\[
+    4998+377i\quad(0\le i\le12),\qquad 9622.
+\]
+The effective intervals cover every integer from $U+1$ through $V$.
+For the first twelve windows the wheel is $2119382265$.
+The CRT test of Section~\ref{sec:1229-small-factor-floor} excludes
+$44$ of $88$ blocks modulo three and another eleven modulo five
+because $1+2458q$ would be composite. For the last window the
+wheel is $1191785595$. Of $96$ blocks the corresponding exclusions
+modulo three, five and seven remove $48,12,6$ respectively.
+The prime $q$ exceeds both wheels. All $12\cdot33+30=426$
+remaining evaluation products are units modulo $C$, excluding
+the required order throughout the interval. This proves the prime
+bound. Every survivor has order divisible by $K$ and greater than
+$K$ by Section~\ref{sec:1229-uniform-order-348}. Thus it also has
+an order factor from $C$, giving order above $KB>2^{357}$.
+\end{proof}
+
+\begin{corollary}
+If $\Omega(C)=13$, the numbers of prime factors below the indicated
+powers, with multiplicity, satisfy
+\[
+\begin{array}{c|rrrrrrr}
+ b&73&74&75&76&78&90&91\\\hline
+ \#\{p<2^b\}&\ge4&\ge7&\ge9&\ge10&\ge11&\ge12&13 .
+\end{array}
+\]
+At least eight satisfy both
+$R_{10^8}(p-1)>1267672796495470$ and
+$R_{10^8}(p+1)>1267672796495470$.
+\end{corollary}
+\begin{proof}
+For each column with lower bound $k$ one has
+$(B+1)^{k-1}2^{b(14-k)}>C$.
+Also $(B+1)^7(1+24\cdot2458U)^6>C$, so at least eight primes
+are below $1+24\cdot2458U<2^{75}$. For these $t<24$, so
+$24\nmid tq$ and $p\not\equiv1\pmod{48}$. Apply
+Section~\ref{sec:1229-neighbor-cover} to $p+1$.
+For $p-1$ the factor $q>U$ alone suffices.
+\end{proof}
+
+Run \path{scripts/check_1229_floor_71.py} for the archived checks or
+add \texttt{--replay} to regenerate the thirteen new windows.
