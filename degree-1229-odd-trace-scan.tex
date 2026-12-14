@@ -1,0 +1,113 @@
+\clearpage
+\section{Exact minima for short logarithms by odd traces}
+\label{sec:1229-odd-trace-scan}
+
+Let $n=1229$, $G=2^n-1$, and take $g$ to be the residue of $X$
+in the certified primitive $q=1024$ model of the degree-$n$ field.
+The choice of generator matters here.
+
+\begin{theorem}
+The minimal polynomial of $g^{134630113}$ is primitive with exactly
+$511$ terms.
+\end{theorem}
+\begin{proof}
+The exponent is coprime to $G$, so this power generates the field's
+multiplicative group. The mask in \path{degree-1229-primitive-511.json}
+has highest set bit $1229$ (numbered from zero) and population $511$.
+Its polynomial vanishes at this power by binary modular evaluation,
+so it must be the minimal polynomial. The option \texttt{--record-only}
+checks these calculations independently of the search.
+\end{proof}
+
+For smaller exponents we can also prove optimality. Consider the sets
+\[
+ \mathcal L_b=\{g^{\pm 2^k m}:0\le k<n,\quad
+ 1\le m<2^b,\quad m\text{ odd},\quad (m,G)=1\}.
+\]
+These are the primitive elements whose logarithm or negative logarithm
+has all its nonzero binary digits in a cyclic interval of $b$ positions.
+Indeed, multiplication by two modulo $G$ rotates the digits, and one
+can start the interval at its first one.
+
+\begin{theorem}
+The minimum weight of the minimal polynomial on $\mathcal L_{26}$ is
+$517$. The set has $82\,472\,792\,232$ elements. The table gives the
+minima for shorter intervals as well, with the least positive odd
+representative attaining each minimum.
+\[
+\begin{array}{c|r|r}
+ b&\text{weight}&m\\ \hline
+ 17\text{--}19&539&74\,573\\
+ 20&537&738\,503\\
+ 21\text{--}23&529&1\,136\,055\\
+ 24\text{--}25&523&8\,767\,467\\
+ 26&517&48\,409\,063
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Frobenius preserves the minimal polynomial and inversion reverses it.
+In a collision, exchanging representatives if necessary, we would have
+$2^k m_1\equiv\pm m_2\bmod G$ with $0\le k\le614$.
+The sum of the positive magnitudes is less than $G$, so only equality
+with positive sign is possible, forcing $k=0$ by parity.
+The only prime factors of $G$ below $2^{26}$ are $36871,46703$,
+whose product exceeds this bound. Removing their odd multiples
+leaves $33\,552\,804$ choices. Each gives $2n$ elements.
+
+For any element $z$ of degree $n=2h+1$, put $s_j=\operatorname{Tr}(z^j)$
+and write
+\[
+ f(T)=\prod_{i=0}^{n-1}(1+z^{2^i}T)=E(T)^2+T O(T)^2.
+\]
+We have $E(0)=1$, $\deg E\le h$, $\deg O=h$, and $(E,O)=1$
+by squarefreeness. Set $V=\sum_{j\ge0}s_jT^j$ and
+$U=\sum_{j\ge0}s_{2j+1}T^j$. The logarithmic derivative gives
+\[
+ V=1+Tf'/f=E^2/f,\qquad V=V^2+T U^2,\qquad U=EO/f.
+\]
+The middle identity uses $s_{2j}=s_j$. Thus $s_0=1$ and the first
+$n$ odd traces determine both series modulo $T^n$.
+
+For a nonzero row $(A,B)$ of degree at most $h$, the condition
+$AV+BU=0\bmod T^n$ forces $AE+BO=0$ since $E/f$ is a unit and
+$\deg(AE+BO)<n$. Coprimality and $\deg O=h$ force $(A,B)=(O,E)$.
+Hence one can simply add the two row weights.
+
+Start with the identity matrix and a degree bound of zero on each row.
+At step $j$ the two residuals are the row products with $(V,U)^t$
+divided by $T^j$. The first residual is always a unit.
+If the second is also a unit, put the row with smaller bound first
+(break ties by keeping the order), then add it to the second row.
+This cancels the second constant coefficient without increasing its
+degree bound. In either case multiply the first row by $T$ and
+increase its bound by one. At step $j+1$ both residuals are defined
+and the first is still a unit. The determinant is $T^{j+1}$ and the
+bounds sum to $j+1$. After $n$ steps the row of smaller bound therefore
+solves the required problem. The implementation batches up to 63 steps
+using the low residual bits, then applies the resulting polynomial
+matrix by carryless multiplication.
+
+For each odd $d$ from $1$ through $2n-1$, form the above fraction $U$
+once for $z=g^d$ (of degree $n$ since $n$ is prime and $d<G$).
+Its coefficient of index $i$ supplies precisely the trace at $d$ for
+$g^{2i+1}$. To skip $D$ coefficients, multiply the numerator by
+$T^{-D}$ modulo $f$ and take the remainder. Indeed,
+subtracting the truncated series from $U$ and dividing by $T^D$
+gives that numerator over $f$, still a proper fraction.
+Transpose these expansions in blocks of $D=65536$ columns and apply
+the row calculation to each column. Keeping the least pair
+$(\text{weight},m)$ among units per block and taking prefix minima
+over $2^{b-17}$ blocks gives the table.
+\end{proof}
+
+\paragraph{Reproduction.}
+The archive \path{degree-1229-odd-trace-scan.json.gz} gives the
+block index, weight, exponent and ordinary minimal polynomial mask.
+The Python checker \path{check_1229_odd_trace_scan.py} verifies
+all 512 witnesses by evaluation in the certified field. To verify
+minimality, use \texttt{--backend} with the compiled C++ file of the
+same stem. It scans all $2^{25}$ odd exponents and compares full
+polynomials against direct NTL computations at the two ends and a
+third sample in each block.
