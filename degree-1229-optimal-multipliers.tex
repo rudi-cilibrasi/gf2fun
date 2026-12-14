@@ -1,0 +1,215 @@
+\clearpage
+\section{Optimal primitive multipliers and a family of thirty-two}
+\label{sec:1229-optimal-multipliers}
+
+Let $S$ consist of all $785535014$ roots of the irreducible binary
+pentanomials of degree $n=1229$. For a primitive multiplier $u$
+let $\ell(u)$ count the $s\in S$ with $su$ nonprimitive.
+Say that a family of primitive multipliers covers by pairs if for
+each $s$ at most one member gives a nonprimitive product.
+
+\begin{theorem}
+The least loss $\ell(u)$ is $37676$, so a single primitive
+multiplier gives at most $785497338$ primitive products, and this
+is attainable. Among families covering by pairs with every member
+attaining the minimum loss, the largest inverse-closed family has
+size $14$. Without inverse closure, size $16$ is attainable.
+\end{theorem}
+
+\begin{theorem}
+There are $32$ primitive multipliers in sixteen inverse pairs
+covering by pairs. Exactly $784314912$ roots in $S$ give primitive
+products with all $32$ of these multipliers. Each remaining root
+gives exactly $31$ primitive products.
+\end{theorem}
+
+In each construction the quotient of any two distinct multipliers
+is primitive. There is also freedom to vary each input separately.
+Fix any $r\in S$, put $H=\langle r\rangle$, and let $K$ be the
+product of the four known primes of $G=2^n-1$. For each inverse
+pair take one input, and for the family of sixteen individually
+optimal multipliers take sixteen independent inputs. The inputs
+can be chosen successively in $8H$, with more than $2^{680}$
+choices at each stage, so that each chosen $z$ can then be replaced by
+\[
+                  zr^{Ki},\qquad 0\le i<1564000000000.
+\]
+Each index may vary independently, taking the inverse after the
+replacement when required. The conclusions for each family persist.
+These results describe translated products. They do not decide
+whether a member of $S$ itself is primitive.
+
+\clearpage
+\subsection*{Counting unavoidable losses}
+
+Let $P=36871$, $Q=46703$. In the coordinates of
+Section~\ref{sec:1229-projection-classes}, write the projection of
+$u$ as $u^{G/(PQ)}=(g^{G/P})^a(g^{G/Q})^b$ for the certified
+generator $g$. Thus if $u=g^e$ then $a=e/Q\bmod P$ and
+$b=e/P\bmod Q$, with division in the indicated prime fields.
+Let $w(a,b)$ count the roots in $S$ at those coordinates, and let
+$A(a),B(b)$ count roots at the individual coordinates.
+These counts are invariant under simultaneous signed doubling.
+The loss forced by $P,Q$ for $a,b\ne0$ is
+\[
+                     A(a)+B(b)-w(a,b).
+\]
+Indeed the forbidden coordinates are $-a$ and $-b$, and negation
+preserves the counts. For two inputs with coordinates
+$(a_i,b_i)$ and $(a_j,b_j)$, their forced losses are disjoint
+exactly when both coordinates differ and
+\[
+                      w(a_i,b_j)=w(a_j,b_i)=0.
+\]
+Here every nonzero individual coordinate occurs, as is also verified
+by the census. We show below that additional prime losses can all
+be avoided.
+
+For the finite count, map each of the $319583$ reciprocal pairs
+to its joint projection orbit in the atlas of the earlier section.
+Each pair contributes one root at every position of that orbit,
+since every nonzero coordinate has signed doubling orbit length
+$2458$. There is no pair at the origin. Record the orbit
+multiplicities as bytes, with $15$ rows of length $Q$ and the
+$20$ classes with first coordinate zero appended. Sum over each
+row for $A$. For $B$, add the entries from every row over a fixed
+nonzero signed orbit of the second coordinate, including the one
+entry for that orbit with first coordinate zero.
+
+For each row representative and every $1\le b<Q$, compute
+$A(a)+B(b)-w(a,b)$. The minimum is $37676$ at precisely
+\[
+                 (93,13783),\quad(93,25555),\quad(93,39939).
+\]
+The two marginal counts there are $21092,16588$ and the overlap
+is four. Write $b_0,b_1,b_2$ for these three second coordinates.
+
+\clearpage
+\subsection*{The finite families}
+
+For inverse closure a candidate pair of minimum-loss coordinates
+comes from one of the three types and its negative. Since
+$(w(93,-b_t))_{t=0}^2=(0,1,0)$ only types zero and two are possible.
+Make one vertex for each pair
+$\pm 2^j(93,b_t)$, $0\le j<n$, $t=0,2$. Join two vertices when
+all cross tests above pass with either choice of signs. This is
+equivalent, at relative displacement $h=j'-j$, to
+\[
+        w(93,\pm2^h b_{t'})=w(93,\pm2^{-h}b_t)=0
+\]
+for both signs. Equal individual coordinates would already give
+a nonzero cross count because these types have positive overlap.
+
+The maximum clique has seven vertices. Number the vertices
+$j$ for type zero and $n+j$ for type two. One witness is
+\[
+                        0,12,75,166,447,857,1363.
+\]
+For the upper bound, rotate one vertex to $0$ or $n$. Starting
+with its neighbors, branch over the remaining candidates in increasing
+order, intersecting the later candidates with the chosen vertex's
+neighbors. The counts of anchored cliques of sizes one through seven
+are $2, 878, 34206, 160784, 109490, 13110, 266$, with none larger.
+Each clique of size $k$ can be marked at one of its $k$ vertices
+and rotated uniquely to one of the two anchors. Conversely an
+anchored clique and a rotation recover the marked clique. The number
+of different optimal inverse-closed coordinate sets of size fourteen
+is therefore $266n/7=46702$.
+
+Without inverse closure use the following indices, decoding
+$2nt+n\sigma+j$ as $(-1)^\sigma2^j(93,b_t)$ with $\sigma=0,1$
+and $0\le j<n$:
+\[
+\begin{array}{rrrrrrrr}
+7165&3294&1378&3117&1394&4390&2615&1792\\
+3840&57&4567&5628&7124&41&872&5587 .
+\end{array}
+\]
+For the family of $32$, use the following pairs and their negatives:
+\[
+\begin{array}{rrrr}
+(1191,24487)&(13304,8227)&(13648,9310)&(17989,22739)\\
+(11925,44863)&(362,11942)&(6280,15281)&(16289,21584)\\
+(12275,1660)&(8569,17900)&(6974,21385)&(8538,14757)\\
+(376,16636)&(12116,3057)&(17607,12762)&(16726,39444).
+\end{array}
+\]
+The verifier tests every cross entry and both coordinate
+distinctness conditions. The $32$ disjoint forced losses sum
+to $1220102$.
+
+\clearpage
+\subsection*{Lifting the coordinates with no further losses}
+
+Write $C=G/K$, $B_*=1228583860386900057077$,
+$L=1564000000000$. Use the active primes, $M$, $V_6,V_7$ and
+$\epsilon=46\cdot10^{-9}$ of Section~\ref{sec:1229-long-covers}.
+We construct each input $z$ with its exact prescribed coordinates.
+At every prime other than $P,Q$ we want all $L$ shifts to avoid
+the negatives of the log residues of $S\cup\{1\}$. This handles
+inverse multipliers too since the forbidden sets are symmetric.
+To make quotients primitive, avoid equality with the log residues
+of all earlier shifted inputs and their inverses at these primes.
+At $P,Q$ the required inequalities already hold between distinct
+columns of each family. The quotient within an inverse pair
+is a square or inverse square of a primitive element.
+
+Choose $x\in r+7H$ and multiply by uniform $h\in H$. At inactive
+cofactor primes, shifts by $r^K$ have no effect. In addition to
+the sparse-root exclusions, forbid all signed rotations of the
+earlier input residues, at most $32n$ extra classes. These exclusions
+are stable under Frobenius. Put
+\[
+ d=|S|+1+32n,\qquad
+ \delta=\frac1{V_7(M)}+13(d/B_*+\sqrt d\,\epsilon).
+\]
+As in the preceding section the fraction of $x$ lost including zero
+is at most $\delta$. If both $P,Q$ are active, imposing the desired
+coordinates keeps a fraction at least $(1-\delta)/(PQ)$ of all
+pairs $(x,h)$. Otherwise require the inactive small coordinate of
+$x$ to lie in the ordinary doubling orbit of its target. This
+retains at least $n/Q-\sqrt n\,\epsilon-\delta$ of the $x$ by
+the same Fourier estimate. That coordinate determines a unique
+rotation needed to reach the target. Require the other coordinate
+of $xh$ to match under this rotation, at cost at most a factor $Q$.
+After rotation each output has at most $n|H|$ preimages, and still
+belongs to $8H$ because squaring preserves $H$. Thus the effective
+fraction for counting outputs in both cases is at least
+\[
+       f=\min\left\{\frac{1-\delta}{PQ},
+       \frac{n/Q-\sqrt n\,\epsilon-\delta}{nQ}\right\}.
+\]
+
+\clearpage
+At $p_3,p_4$ all shifts are fixed, so at most $d$ residues
+are forbidden at each. At each active cofactor prime the sparse
+exclusions cost at most $L(|S|+1)$ classes. For each earlier
+input $z'$ we must also avoid
+\[
+      \log z=\pm\log z'+(\pm i'-i)K\log r,\qquad 0\le i,i'<L
+\]
+modulo that prime. Differences and negative sums each take at most
+$2L-1$ values. This costs fewer than $64L$ classes in total
+over the earlier inputs. Thus $J=L(|S|+1+64)<B_*$ suffices.
+Conditional on $x$, the rotation and the small coordinates,
+the other active coordinates are independent and uniform by the
+Chinese remainder theorem. A fixed rotation preserves this fact.
+
+Consequently with $a$ active cofactor primes bounded below by $b$
+and $|7H|\ge v$, the number of distinct choices is at least
+\[
+             vf(1-d/p_3)(1-d/p_4)(1-J/b)^a.
+\]
+Use exactly the cases for $(a,b,v)$ at the end of
+Section~\ref{sec:1229-long-covers}. The smallest bound exceeds
+$2^{680}$. The shifts are distinct because $\ord(r^K)>B_*$.
+This proves the lifting assertion and completes both proofs.
+
+\begin{flushleft}
+\path{scripts/check_1229_optimal_multipliers.py} verifies the counts,
+clique bound, explicit families and lifting inequalities using
+\path{data/degree-1229-cover-occupancy.bin.gz}.
+Use \texttt{--tables} with the census and atlas files or
+\texttt{--generate} with the compiled projection backend to
+reconstruct the byte counts.
+\end{flushleft}
