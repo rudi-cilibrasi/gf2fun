@@ -1,0 +1,223 @@
+\clearpage
+\section{The exact exterior ranks for primitivity in degree 1229}
+\label{sec:1229-sharp-198}
+
+Put \(n=1229,\ q=2^n,\ G=q-1=KC\), and let \(r\) have degree
+\(n\) over \(\mathbb F_2\). Write \(r_i=r^{2^i}\).
+A prime \(p\mid G\) is missed when \(r^{G/p}=1\).
+
+\begin{theorem}
+For any fixed \(198\le k\le1031\), the \(k\)-th exterior
+power of multiplication by \(r\) has squarefree characteristic
+polynomial if and only if \(r\) is primitive. No other rank
+in \(0\le k\le n\) gives this equivalence for all \(r\).
+At rank 198 one need only compare products on disjoint sets.
+\end{theorem}
+
+\begin{proof}
+The ten remaining products of Section~\ref{sec:1229-balanced-198}
+are units modulo \(C\). In detail, removing the 20542 overlaps
+from the 1050196 tail keys leaves 1029654 new keys, bringing
+the total to 9764643. Deal the sorted new keys cyclically from
+block zero. Four blocks have 102966 entries and six have 102965.
+Write \(f_i\) for the monic polynomial with roots in block \(i\).
+For each new block the archived residue is
+\[
+ \prod_{a\text{ in block }i}
+ \left(f_i'(a)\prod_{j\in N_i}f_j(a)\right)\pmod C .
+\]
+Use all 95 earlier blocks, the next four new blocks cyclically
+and, for \(0\le i<5\), the opposite new block. This checks
+\(950+45\) cross pairs of blocks and every internal difference.
+Together with Section~\ref{sec:1229-orbit-lists} this proves
+separation at every prime of \(C\).
+
+The exterior eigenvalues are the products of \(k\) distinct
+conjugates. Every nonprimitive root now has a disjoint collision
+of size 198 on each side by Section~\ref{sec:1229-balanced-198}.
+Append up to \(n-396\) common indices. For primitive roots
+binary expansion excludes all collisions. A root of order
+\(G/46703\) has none below rank 198 by the same section.
+Taking complements gives the identical obstruction above 1031.
+\end{proof}
+
+\clearpage
+\paragraph{Deletions and counts.}
+One can delete any three conjugates, or any affine image
+modulo \(n\) with nonzero slope of one of
+\[
+ \{0,1,2,4\},\qquad\{0,1,2,5\},\qquad\{0,1,5,7\}.
+\]
+With \(d\) deletions the subset product test works from
+198 through \(1031-d\). Indeed the support of a disjoint
+collision has size 396. At least \(n-3\cdot396=41\)
+rotations avoid three deletions. For the four-point patterns
+the inequality of Section~\ref{sec:1229-four-deletions}
+gives at least \(\lceil41/2\rceil=21\) rotations. Now append
+common indices among the survivors.
+
+For any missed \(p\mid C\), put \(J=4774454899948445631229\)
+as in Section~\ref{sec:1229-order-358493}. Before deletion
+the number of unordered disjoint pairs at rank 198 exceeds
+\[
+       (0.00008J-1)/2>1.90\cdot10^{17}
+\]
+by the multiplier count of Section~\ref{sec:1229-balanced-198}.
+Average over rotations of all pairs for the subgroup of order
+\(G/p\). After the respective deletions more than
+\(6.3\cdot10^{15}\) and \(3.2\cdot10^{15}\) pairs remain.
+These pairs work simultaneously for every root missing \(p\).
+
+\paragraph{A translate criterion.}
+Writing \(H=\langle r\rangle\), primitivity is equivalent to
+\[
+ 1+r^i\in H\cup\{0\}
+   \quad(1\le i\le 2^{198}-3,\ i\text{ odd}).
+\]
+For \(|H|\le\sqrt q\) use Section~\ref{sec:short-additive-closure-criterion}
+as in Section~\ref{sec:1229-four-deletions}. Otherwise for a missed
+prime \(p\) use the two rank-198 masks \(A,B\) constructed for
+order \(G/p\). As binary integers they satisfy
+\(\gcd(A-B,G)=G/p\). Thus \((1+r^i)^A-(1+r^i)^B\)
+is nonzero for some \(i\) by the character estimate there.
+The two constant terms and two leading terms cancel, leaving
+at most \(2^{199}-4\) distinct exponential bases.
+The stated \(2^{197}-1\) tests imply vanishing through
+\(2^{198}-2\) by squaring, and at the negatives by division,
+as well as at zero. This gives \(2^{199}-3\) consecutive zeros,
+contradicting Vandermonde invertibility.
+
+\clearpage
+\paragraph{A gap in minimum signed weights.}
+Consider nonempty signed selections of distinct \(r_i\)
+with product one. For a nonprimitive root the minimum number
+of factors is 396 exactly at order \(G/46703\). At every
+other nonprimitive order it is at most 394. In particular
+395 never occurs.
+
+Indeed the exceptional minimum follows from
+Section~\ref{sec:1229-balanced-198}. Since \(46703^2\nmid G\),
+every other proper order misses a different prime. For the
+three other known primes the multiplier one gives weights
+390, 383 and 342. At order \(G/36871\) the minimum really is
+390. The 15 nonzero orbits under doubling and negation have
+nonadjacent weights
+\[
+390,402,402,405,407,408,409,412,412,413,413,414,417,418,423 .
+\]
+Apply minimality as in Section~\ref{sec:prime-sixth-exterior}.
+
+For \(p\mid C\) take uniform \(j\bmod p\). Let \(V\) be
+the true first coordinate, equal off zero to \((n/3-W)/10\)
+for the cyclic nonadjacent weight \(W\) of \(jG/p\).
+Use \(x,y,y'\) of Section~\ref{sec:1229-balanced-198} and put
+\[
+       s=y+y'/10-22/15,\qquad e=V-y-y'/10 .
+\]
+As in Section~\ref{sec:1229-orbit-lists}, certify a polynomial
+\(P\le1\) globally, \(P\le0\) on \(s\le0\) and \(P\le cs^2\)
+on \(s\ge0\). Use the same multiplier basis \(1,y,x,x^2\),
+adding \(y',xy'\) to the main basis. All 32 product means
+belong to the 367 already justified. On \(V\le22/15\) one
+has \(P\le ce^2\). The exact rational checks give
+\[
+ \Pr(V>22/15)\ge\mathbb E P-c\mathbb E e^2
+ >0.000010145-0.000005738>0.0000044 .
+\]
+Off zero this event means \(W\le394\). Discard zero and divide
+by \(2n\) to get more than \(8.5\cdot10^{12}\) distinct words
+up to rotation and sign, using \(p>J\). In the fixed windows of
+Section~\ref{sec:1229-signed-windows} one may thus require
+\(a\le196,\ b\le197\) outside the exceptional order.
+
+\clearpage
+\paragraph{Halving the orbit lists.}
+In Section~\ref{sec:1229-orbit-lists} keep list A and the
+nonadjacent part of list B. Change the tiled part of B to
+weight 187, requiring \(x+y>0\) and
+\[
+                 y=0\quad\text{or}\quad y\ge12
+                         \quad\text{or}\quad x\le1 .
+\]
+The two lists of minimal polynomials still intersect exactly
+for nonprimitive \(r\).
+
+For a missed \(p\mid C\) we can impose \(W\ge210\) in the
+rank-198 construction before padding. In fact if \(W\le209\)
+away from zero, then \(V\ge(n/3-209)/10\). Splitting at
+\(y=14\) as in Section~\ref{sec:1229-balanced-198} costs at most
+\[
+ \frac{\mathbb E(y^2-1)^2}{195^2}+
+ \frac{\mathbb E(V-y)^2}{((n/3-209)/10-14)^2}<0.000094 .
+\]
+The original lower bound exceeds \(0.0001614\), leaving
+nonzero multipliers. Orient the signs so \(P\ge Q\), now
+denoting sign counts. For \(P\le209\) split \(209-P\)
+negatives as before. There are enough since \(W\ge210\),
+and \(Q\le198\). For \(P>209\) put \(d=P-209\).
+The short and long counts now satisfy \(s+l\ge d+11\).
+The same exchange rule gives either no long blocks, at least
+12 long blocks or at most one short block. Split \(396-W\)
+remaining positives to reach 187 negatives. For the known
+primes the verifier constructs the masks directly.
+The enumeration formula there gives a total between
+\(2^{731}\) and \(2^{732}\), less than half the former total
+and smaller by a factor exceeding 801233546 than the lists in
+Section~\ref{sec:1229-shifted-products}. These tests remain
+too large to enumerate.
+
+\paragraph{Reproduction.}
+Run \path{scripts/check_1229_sharp_198.py} for the Gram identities,
+counts, obstruction and archived unit checks. The new signed
+archive uses the format of Section~\ref{sec:1229-orbit-lists}.
+Run \path{scripts/check_1229_tail_blocks.py} with
+\texttt{--keys-only} for the orbit comparison or
+\texttt{--replay} to regenerate the ten residues in
+\path{data/degree-1229-tail-blocks.json}. The default unit
+checks alone do not recompute the residues.
+
+\clearpage
+\paragraph{Exact multiplicities at the first repetition.}
+For order \(G/p\) with \(p=46703,36871\) the first nonsquarefree
+ranks are respectively \(198,195\). At that rank every repeated
+eigenvalue has multiplicity exactly two. Their numbers are
+respectively
+\[
+ 989823596570352223836143136111,\qquad
+ 5915705803473471263734008941315171 .
+\]
+
+Indeed write \(k\) for the stated rank. A collision must be
+disjoint by minimal weight \(2k\). Its ordered difference is a
+signed expansion of \(R=jG/p\bmod G\) with \(k\) of each sign.
+Only the following minimum orbits occur up to doubling and
+negation. The last column counts balanced expansions for one
+fixed multiplier, allowing adjacent digits.
+\[
+\begin{array}{r|r|r}
+p&j&\text{expansions}\\\hline
+46703&11&280184022692957411928848676\\
+46703&25&525205396810990695342219783\\
+36871&1&4813430271337242688148095151599
+\end{array}
+\]
+To reproduce the counts write \(R_i\) for the binary digits of
+\(0<R<G\). Enumerate closed paths of carries \(c_i\in\{0,1\}\)
+with \(d_i=R_i+c_i-2c_{i+1}\in\{-1,0,1\}\).
+Every expansion of value \(D\equiv R\bmod G\) occurs exactly
+once since \(c_0=(R-D)/G\) is zero or one and successive
+division by two forces the remaining carries. For each initial
+and current carry keep only paths of minimum weight, tabulating
+them by positive count. Ties add the tables.
+
+Also track the union and intersection of positive supports
+over all minimum paths, taking unions and intersections on ties.
+For both signs of each representative and every relative
+rotation, the verifier checks that for distinct multipliers
+one intersection has a bit outside the other union in at least
+one direction. Thus no positive mask can have partners at two
+different differences. At a fixed difference the other mask
+is unique modulo \(G\), hence unique. This excludes triples.
+Multiply the column sums for each prime by \(n\), accounting
+for all rotations and identifying reversed pairs.
+Run \path{scripts/check_1229_first_repetitions.py}.

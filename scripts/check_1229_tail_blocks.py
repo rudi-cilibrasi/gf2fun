@@ -8,11 +8,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from check_1229_frequency_blocks import (
-    C, N, OLD, NEW, build, evaluate, key,
+    C, N, OLD, NEW, build, check_products, evaluate, key,
     representatives, split, store,
 )
 from check_degree_1229 import GROUP
+from check_factor_base import DATA
 
+FILE = DATA / "degree-1229-tail-blocks.json"
 TAIL = 10
 
 
@@ -81,11 +83,23 @@ def small():
     assert same(31, -31 << 802) and not same(7, 5)
 
 
+def check_tail():
+    check_products()
+    small()
+    values = json.loads(FILE.read_text())
+    assert isinstance(values, list) and len(values) == TAIL
+    assert all(type(v) is int and 0 < v < int(C) and gcd(v, int(C)) == 1
+               for v in values)
+    print("All ten remaining products are units")
+    return values
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("verification requires Python assertions")
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group(required=True)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--replay", action="store_true")
     mode.add_argument("--output", type=Path, help="compute and save the ten residues")
     mode.add_argument("--keys-only", action="store_true", help="check signed rotations and overlaps only")
     parser.add_argument("--workers", type=int, default=1)
@@ -94,6 +108,13 @@ if __name__ == "__main__":
     if args.keys_only:
         extra()
         raise SystemExit(0)
-    results = compute(args.workers)
-    args.output.write_text(json.dumps(results, indent=2)+"\n")
-    assert len(results) == TAIL and all(gcd(x, int(C)) == 1 for x in results)
+    if not args.output:
+        archive = check_tail()
+    if args.replay or args.output:
+        results = compute(args.workers)
+        assert len(results) == TAIL and all(gcd(x, int(C)) == 1 for x in results)
+        if args.replay:
+            assert results == archive
+            print("All ten recomputed products match")
+        else:
+            args.output.write_text(json.dumps(results, indent=2)+"\n")

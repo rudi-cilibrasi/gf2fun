@@ -56,6 +56,8 @@ def verify_word(k):
     mean = sum(v*values[x] for x, v in zip(keys, poly, strict=True))/scale
     loss = error((1, 0, 0), vec, FREQ[:80] if k == 395 else FREQ)
     lower = mean-cost*loss/scale
+    if k == 394:
+        assert mean > F(10145, 10**9) and mean-lower < F(5738, 10**9)
     print(k, "mean", float(mean), "penalty", float(mean-lower), "bound", float(lower))
     assert lower > (F(286, 10**7) if k == 395 else F(44, 10**7))
     print("Normalized pairs above", int((lower*FLOOR-1)/(2*N)))

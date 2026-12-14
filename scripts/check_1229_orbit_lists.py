@@ -31,7 +31,7 @@ def construct(word, t=209, k=188, limit=199):
         moves = terminal(q, t-len(p))
         a = p | moves
         b = (q-moves) | {(i+1) % N for i in moves}
-        assert 1 <= len(b) <= limit-1 and independent(b, N)
+        assert 1 <= len(b) <= (t+k)//2 and independent(b, N)
     else:
         short = {i for i in q if (i-2) % N in p}
         long = {i for i in short if (i-4) % N in p}
@@ -67,7 +67,7 @@ def count(t, k, limit):
         return q
 
     a = necklaces(t)
-    b = sum(necklaces(i) for i in range(1, limit))
+    b = sum(necklaces(i) for i in range(1, (t+k)//2+1))
     b += sum(necklaces(k, x, y) for x in range(k//2+1) for y in range((k-2*x)//3+1)
              if x+y and (not y or y > t-limit or x <= 1))
     return a+b

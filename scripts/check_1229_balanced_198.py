@@ -90,6 +90,7 @@ def verify():
     assert count > 176*10**15 and count*(N-3*396) > N*58*10**14
     print("Short-word loss at most", float(loss))
     sharpness()
+    return expectation-penalty, dev, err
 
 
 if __name__ == "__main__":
