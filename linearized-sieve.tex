@@ -1,0 +1,253 @@
+\clearpage
+\section{Independent tests for growing primitive spaces}
+\label{sec:linearized-sieve}
+
+\begin{theorem}
+For some absolute $c>0$ and every sufficiently large $n$, more than
+$2^{0.544329n}$ primitive binary polynomials of degree $n$ and weight at
+most $0.219009n$ have the following property. The first $k$ conjugates
+$z,z^2,\ldots,z^{2^{k-1}}$ of a root span a $k$-dimensional binary
+space all of whose nonzero elements are primitive, where
+\[
+ k=1+\left\lfloor\log_2\frac{cn}{\log n\log\log n}\right\rfloor .
+\]
+For sufficiently large \emph{prime} $n$ one can take
+\[
+ k=1+\left\lfloor\log_2\frac{cn^2}{\log n\log\log n}\right\rfloor
+     =(2-o(1))\log_2 n .
+\]
+The counts hold also within distance $0.219009n$ of any monic
+constant-one template. The constant $c$ need not be the same below.
+\end{theorem}
+
+\paragraph{Triangular divisors.}
+For $h=\sum_j h_j X^j\in\mathbb F_2[X]$ write
+$L_h(T)=\sum_j h_jT^{2^j}$. Use the $m=2^{k-1}$ polynomials with
+$h(0)=1$ and $\deg h<k$. Each is separable. The other nonzero
+linear combinations are powers of two of these values.
+In particular it is enough that all $m$ values be primitive,
+which implies independence as well.
+
+For each $h$ there is a monic irreducible $D_h$ such that
+\[
+                   D_h\mid L_f \quad\Longleftrightarrow\quad h\mid f .
+\]
+Indeed on the $\deg h$ dimensional space of roots of $L_h$ in the
+algebraic closure, squaring is a linear map killed by $h$.
+No polynomial of degree smaller than $\deg h$ can annihilate the
+space by the root count for its linearized polynomial. Thus the map
+has minimal polynomial of degree the dimension, so admits a cyclic
+vector. Take $D_h$ to be the binary minimal polynomial of this vector,
+using zero when $h=1$.
+The factor multiplicity matrix on these columns, ordered by degree of
+$h$, is triangular with diagonal one.
+
+Consequently in the formal logarithm model of
+Section~\ref{sec:sparse-primitive-spaces-growing} the logs of the
+$L_h$ are jointly uniform modulo $G=2^n-1$, even conditionally on
+the other columns. In this model \emph{all} $H=m\omega(G)$ failures,
+one for each $h$ and each prime $p\mid G$, are independent with
+probabilities $1/p$. The independence is a statement about the model.
+Transferring a truncated count to the actual field incurs an error.
+
+\paragraph{Truncating by the sum of probabilities.}
+Put $\lambda=m\sum_{p\mid G}1/p$. For arbitrary $n$ the sum is
+$O(\log\log n)$ by Mertens' theorem through $n$ and at most $n$
+remaining primes. For prime $n$ it is $O((\log\log n)/n)$ by
+the progression estimate in Section~\ref{sec:sparse-primitive-spaces-growing}.
+Thus in both cases $\lambda=O(cn/\log n)$.
+The model probability of success is at least $e^{-2\lambda}$ since
+$p\ge3$. Stop inclusion-exclusion after the first odd order
+$J\ge 10(\lambda+1)$. The result $B$ is a pointwise minorant.
+In the model its loss is bounded by
+\[
+              \frac{\lambda^{J+1}}{(J+1)!}
+     \le \left(\frac{e\lambda}{J+1}\right)^{J+1}
+     < \tfrac12 e^{-2\lambda}.
+\]
+Every intersection is an indicator of a subgroup of the formal log
+group and has absolute Fourier sum one. Thus
+$\|B\|_{\mathcal F}\le\sum_{i\le J}\binom Hi
+\le\exp(O(cn)+O(\log n))$, since $H\le n^3$ eventually.
+
+Apply the field comparison of
+Section~\ref{sec:sparse-primitive-spaces-growing} to this minorant
+and the weight of Section~\ref{sec:laurent-shell}, including the
+prescribed low bits. The larger number and degree of the functions
+still give total divisor degree at most $m^2=O(n^4)$, so the
+conductor factor and cost of omitting zeros are polynomial in $n$.
+Relative to the coefficient-group mean, the error is at most
+\[
+  2^{((1+b)\delta-1/2)n+O(\log n)}\,\|B\|_{\mathcal F},
+  \qquad b=0.1880054,\quad \delta=0.42087345 .
+\]
+Choose $c$ small enough that the error is exponentially small.
+The minorant leaves a fraction at least $2^{-o(n)}$ of the weighted
+mass. Since the discarded layers in Section~\ref{sec:laurent-shell}
+cost exponentially little, its final count and distance estimates
+apply with the same strict margins. This proves the theorem.
+
+\paragraph{Lists with dependencies.}
+In sufficiently large prime degree the same weight and count bounds
+hold for any list including $T$ of at most $m=cn^2/(\log n)^2$
+nonconstant binary rational functions of height at most $n^2$
+whose logarithmic linear forms admit a common nonvanishing assignment
+separately at every $p\mid G$. Here the height is the maximum of
+the two degrees after cancellation.
+Indeed the model probability $\mu$ satisfies
+\[
+ -\log\mu\le m\sum_{p\mid G}\frac{\log p}{p-1}
+       \ll m\frac{\log n\log\log n}{n}.
+\]
+The first bound is the leading-monomial argument of
+Section~\ref{sec:sparse-primitive-spaces-growing}. For the second,
+use the same reciprocal estimate up to $n^2$ and at most
+$O(n/\log n)$ larger primes, on which $(\log p)/(p-1)$ decreases.
+
+Order the tests. In each prime separately call a minimally dependent
+set of forms a circuit, and remove its largest member to obtain a
+broken circuit. Keep in inclusion-exclusion only subsets containing
+no broken circuit. To check this pointwise, fix the set of failures.
+If it is nonempty, the retained subsets of these failures pair by
+toggling the largest failed test. Indeed no broken circuit contained
+in the failures can include that test, since its deleted larger member
+would be forced to fail too. Thus the full sum is exact and the odd
+and even truncations still bound from below and above by the signs
+of the unpaired terms. Every retained subset is independent within
+each prime, so the next-term bound $\lambda^{J+1}/(J+1)!$ still holds
+with $\lambda=m\sum_{p\mid G}1/p$.
+
+Here $\lambda\ll cn\log\log n/(\log n)^2$. Choose $J$ the first
+odd integer at least $Acn/\log n$ for a sufficiently large absolute
+$A$. Then $\log((J+1)/(e\lambda))\ge(\log\log n)/2$ eventually.
+The loss is below $\mu/2$ and the Fourier cost is again
+$\exp(O(Acn)+O(\log n))$. Taking $c$ sufficiently small proves the
+claim by the same transfer.
+
+\clearpage
+\section{A primitive space of dimension nineteen in degree 1229}
+\label{sec:1229-linearized-sieve}
+
+In the table below more than $2^a$ monic binary polynomials of
+degree $1229$ and weight at most $w$ have their first $d$ interior
+coefficients zero from the low end and a root whose first $k$
+conjugates span a $k$-dimensional space of primitive elements away
+from zero. In particular the last row gives $524287$ simultaneous
+nonzero primitive combinations. These are existence counts.
+\[
+\begin{array}{r|rrrrrr}
+ k & w & a & d & z & J & \text{model lower bound}\\\hline
+ 15&329&631&488&10&1&0.20482\\
+ 16&349&658&479&10&3&0.12829\\
+ 17&393&721&428&12&7&0.02949\\
+ 18&463&819&332&16&13&0.000957\\
+ 19&601&1001&173&20&25&0.000001003
+\end{array}
+\]
+\begin{proof}
+Put $n=1229$, $G=2^n-1$, $m=2^{k-1}$.
+The prescribed coefficient coset excludes $0,1$ as in
+Section~\ref{sec:1229-weight-295-primitive-space}. No $L_h$ in
+Section~\ref{sec:linearized-sieve} vanishes at a remaining element:
+the order of $2$ modulo $1229$ is $1228$, so $X^{1229}-1$
+has only $X-1$ and a degree-$1228$ irreducible factor.
+A vector killed both by $h$ and by $X^{1229}-1$ under squaring
+would therefore be fixed by squaring.
+
+\paragraph{A polynomial in the number of failed tests.}
+Use the $m$ separable functions $L_h$ and let $X$ count failures
+at just $p_1=36871,p_2=46703$. Use the polynomial
+\[
+ P(X)=(1-X)\prod_{j\in A}(1-X/j)(1-X/(j+1))
+      =\sum_{s=0}^J c_s\binom Xs .
+\]
+The five sets $A$ are respectively
+\[
+ \varnothing,\quad\{3\},\quad\{3,5,9\},\quad
+ \{3,5,8,11,15,20\},\quad
+ \{3,5,8,11,13,16,20,23,27,32,37,43\}.
+\]
+On the nonnegative integers $P$ minorizes the indicator of zero,
+since the roots after one occur in consecutive pairs.
+By triangular independence the model mean and Fourier cost bound are
+\[
+ \mu=\sum_{s=0}^J c_s\sum_{j=0}^s
+       \frac{\binom mj\binom m{s-j}}{p_1^j p_2^{s-j}},
+ \qquad C_P=\sum_{s=0}^J |c_s|\binom{2m}s .
+\]
+Indeed $\binom Xs$ sums the indicators of all $s$-fold intersections.
+Subtract the individual failure indicators at all other primes.
+There are at most $15m$ by Section~\ref{sec:1229-floor-69}
+and the thirteen-factor bound. With $p_3,p_4$ the other two known
+primes and $B_0=675272797510261798345$, their total model cost
+is at most $U=m(1/p_3+1/p_4+13/B_0)$.
+
+\paragraph{Coefficient weight and field comparison.}
+For $i$ ones in the next $d$ coefficients put
+\[
+ W_i=\left(\sum_j b_j K_j(i;d)\right)^2/M,\quad
+ M=\sum_j\binom dj b_j^2,\qquad
+ L=\left(\sum_j\binom dj|b_j|\right)^2/M ,
+\]
+where the integer vectors $b$ are in
+\path{scripts/check_1229_linearized_sieve.py}.
+Orthogonality gives mean one, and $L$ bounds both the absolute Walsh
+sum and the maximum. Normalize the field sum by $G/2^d$.
+As in Section~\ref{sec:1229-weight-295-primitive-space} the field error
+is at most
+\[
+ E=\frac{2^d(1+\lfloor\sqrt G\rfloor)}{G}
+ \left(2d+3+\left\lfloor\frac{J(2m+1)}3\right\rfloor\right)
+ L(C_P+15m).
+\]
+Indeed an intersection with selected functions of degree sum $s'$
+costs conductor factor at most $2d+s'+2$ by the same Hayes bound.
+Any nontrivial log character has nonzero tame part by triangularity.
+For intersections of size $s$ take the average of $s'$ since all
+coefficients for that size agree. The mean function degree is
+$(1+\sum_{i=1}^{k-1}2^{2i-1})/m=(2m^2+1)/(3m)\le(2m+1)/3$.
+The same average applies to each list of single failures.
+
+\paragraph{Charging large weights.}
+Put $u=n-1-2d$, and let $y$ count ones in the remaining $u$ bits.
+Under uniform independent bits write
+$V=\mathbb E[W_i{\bf1}_{i+y\ge w,\ i+y\ \mathrm{odd}}]$.
+An irreducible above the weight limit satisfies both conditions.
+Use the square of the divisor sieve $L_z$ of
+Section~\ref{sec:weight-297}, excluding $T$ and $T+1$ as polynomial
+factors, with level $z$ in the table. Its constant coefficient is
+$1/G_z\le1/H$, where $H=(z+3)/4$.
+Its absolute Fourier sum is at most $(2^{z-1}/H)^2$:
+each normalized Ramanujan sum has absolute Fourier sum one and there
+are at most $2^{z-1}$ monic divisors of degree at most $z$ coprime
+to both linear primes, including one.
+
+Every nonconstant character has nontrivial squarefree modulus of
+degree at most $2z$ prime to both linear primes. Even after multiplying
+by the parity character its restriction to the free bits is nontrivial
+on every $2z+1$ consecutive positions: these positions span all
+residues modulo the product of that modulus and $T+1$, by
+invertibility of the variable. The same applies without the parity
+character. Thus its Walsh weight and complementary weight are both at
+least $t=\lfloor u/(2z+1)\rfloor$. For fixed $i$ the heavy indicator
+is symmetric in the free bits, so Parseval bounds its coefficient
+there by $\binom ut^{-1/2}$. Averaging with $W_i$ of mean one gives
+a total normalized heavy charge at most
+\[
+ D=\frac{n2^{n-1}}G
+ \left(\frac{V}{H}+\frac{(2^{z-1}/H)^2}{\lfloor\sqrt{\binom ut}\rfloor}\right).
+\]
+Here the parity condition is already included in $V$.
+The integers $b_j$ came from minimizing a quadratic form
+in the normalized Krawtchouk basis combining the binomial heavy tail and the
+square of a linear form bounding the field cost on vectors of one sign.
+The bound uses only the resulting integers.
+The checker takes exact finite differences to obtain the $c_s$,
+evaluates the binomial sums and verifies
+\[
+                 (\mu-U-E-D)G/(2^d nL)>2^a
+\]
+in each row, allowing $n$ roots per polynomial.
+It also factors the $128$ polynomials $L_h$ for $k=8$ and checks
+the triangular divisibility pattern directly. This proves the counts.
+\end{proof}
