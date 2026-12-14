@@ -1,0 +1,54 @@
+\clearpage
+\section{Extending the quadratic order test to degree 2,500}
+\label{sec:quadratic-trace-extension}
+
+\begin{theorem}
+For \(19\le n\le2500\), every binary irreducible trinomial or
+pentanomial of exponent gcd one has order greater than \(n^2\).
+For \(127\le n\le2500\), every binary irreducible of exponent gcd
+one and order at most \(n^2\) has at least two interior terms
+within distance \(\lfloor(n-1)/2\rfloor\) of each end.
+\end{theorem}
+
+\begin{proof}
+It suffices to extend Section~\ref{sec:quadratic-trace-sieve}
+to \(2001\le n\le2500\). Enumerate odd \(R\le 2500^2\) in
+increasing order, storing \(d(R)=\ord_R(2)\), with \(d(1)=1\).
+For primes use successive prime divisions of \(R-1\) as before.
+For composite \(R=pm\) with least prime factor \(p\), use
+\[
+ d(R)=\begin{cases}
+ \operatorname{lcm}(d(p),d(m))&p\nmid m,\\
+ d(m)&p\mid m,\quad 2^{d(m)}\equiv1\pmod R,\\
+ p\,d(m)&\text{otherwise}.
+ \end{cases}
+\]
+The first case follows by the Chinese remainder theorem.
+When \(p\mid m\), reduction on units modulo \(pm\) to units
+modulo \(m\) has kernel of size \(p\), giving the other two cases.
+
+With \(n=d(R)\) in the desired range and \(R\le n^2\)
+there are 25,606 orders. Excluding dilations leaves 21,613.
+The 25 primes with \(d(R)=R-1\) give dense factors. For each
+of the remaining 21,588 orders, the exact simultaneous trace
+test of Section~\ref{sec:quadratic-trace-sieve} rejects every
+prefix arising from zero or one interior term in the indicated
+range. Applying this also to reciprocals proves the second
+claim. The two intervals of interior exponents are disjoint,
+so these polynomials have at least six terms in total.
+\end{proof}
+
+\paragraph{Reproduction.}
+Run the following command to check the original range and the extension.
+\begin{verbatim}
+python3 scripts/check_quadratic_trace_sieve.py --extend-to 2500
+\end{verbatim}
+Adding \texttt{--quick} uses the
+saved survivors through 2,000 and still runs the full extension.
+The C++ program accepts \texttt{--list 2001 2500} to print
+the candidate pairs, or \texttt{--range 2001 2500} to print
+only survivors. It sorts each list of cyclic shifts and computes
+the same coefficient sum at up to 32 nearby orbit representatives
+together. Sorting preserves repeated shifts with their multiplicity.
+The 32 prefix bits at each representative are independent of
+this grouping.

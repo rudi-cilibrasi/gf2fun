@@ -1,15 +1,13 @@
 // Search normalized irreducible binary trinomials and pentanomials of order <= n^2.
 // Run check_quadratic_trace_sieve.py to build this and factor the survivors.
 #include <cstdint>
+#include <cstdlib>
 #include <algorithm>
 #include <iostream>
 #include <numeric>
 #include <string>
 #include <utility>
 #include <vector>
-
-constexpr int max_degree = 2000;
-constexpr int limit = max_degree * max_degree;
 
 int pow2(int exponent, int modulus) {
     long long base = 2, value = 1;
@@ -26,9 +24,10 @@ int pow2(int exponent, int modulus) {
 // Coefficients are constant on doubling orbits. One bit per prefix.
 bool passes_filters(int r, int n) {
     std::vector<int> reps;
-    std::vector<int> label(r, -1);
+    std::vector<uint16_t> label(r, UINT16_MAX);
     for (int a = 0; a < r; ++a) {
-        if (label[a] != -1) continue;
+        if (label[a] != UINT16_MAX) continue;
+        if (reps.size() >= UINT16_MAX) std::abort();
         int x = a;
         do {
             label[x] = reps.size();
@@ -66,15 +65,32 @@ bool passes_filters(int r, int n) {
                 x += x;
                 if (x >= r) x -= r;
             }
+            // Group nearby representatives to reuse cache lines from the orbit table.
+            std::sort(shifts.begin(), shifts.end());
             uint32_t active = 0;
-            for (size_t i = 0; i < reps.size(); ++i) {
-                uint32_t word = current[i] & zeros;
+            for (int i = 0; i < int(reps.size()); ) {
+                int batch = 1;
+                while (batch < 32 && i+batch < int(reps.size()) &&
+                       reps[i+batch]-reps[i] < 256) ++batch;
+                uint32_t accum[32] = {};
                 for (int shift : shifts) {
-                    int y = reps[i] - shift;
-                    word ^= current[label[y < 0 ? y+r : y]];
+                    int start = reps[i]-shift;
+                    if (start >= 0 || reps[i+batch-1] < shift) {
+                        int add = (start < 0 ? r : 0)-shift;
+                        for (int t = 0; t < batch; ++t)
+                            accum[t] ^= current[label[reps[i+t]+add]];
+                    } else {
+                        for (int t = 0; t < batch; ++t) {
+                            int y = reps[i+t]-shift;
+                            accum[t] ^= current[label[y<0 ? y+r : y]];
+                        }
+                    }
                 }
-                next[i] = word;
-                active |= word;
+                for (int t = 0; t < batch; ++t) {
+                    next[i+t] = accum[t] ^ (current[i+t] & zeros);
+                    active |= next[i+t];
+                }
+                i += batch;
             }
             if (!active) {
                 // If a later tap in this batch still had a zero prefix,
@@ -98,34 +114,58 @@ int main(int argc, char** argv) {
         }
         return 0;
     }
-    if (argc != 1) return 2;
-    std::vector<int> phi(limit + 1), orders(limit + 1, 1);
-    std::vector<std::vector<int>> primes(limit + 1);
-    std::iota(phi.begin(), phi.end(), 0);
-    for (int p = 2; p <= limit; ++p) {
-        if (phi[p] != p) continue;
-        for (int j = p; j <= limit; j += p) {
-            phi[j] -= phi[j] / p;
-            primes[j].push_back(p);
-        }
-    }
+    int lower = 2, upper = 2000;
+    bool list = false;
+    if (argc == 4 && (std::string(argv[1]) == "--range" || std::string(argv[1]) == "--list")) {
+        list = std::string(argv[1]) == "--list";
+        lower = std::stoi(argv[2]);
+        upper = std::stoi(argv[3]);
+        if (lower < 2 || upper < lower || upper > 3000) return 2;
+    } else if (argc != 1) return 2;
+
+    const int limit = upper*upper;
+    std::vector<int> first(limit+1), orders(limit+1);
+    for (int p = 2; p <= limit; ++p)
+        if (!first[p])
+            for (int j = p; j <= limit; j += p)
+                if (!first[j]) first[j] = p;
+
     int range = 0, normalized = 0;
     std::vector<int> candidates;
+    orders[1] = 1;
     for (int r = 3; r <= limit; r += 2) {
+        int p = first[r], m = r/p;
         int& n = orders[r];
-        n = phi[r];
-        for (int p : primes[phi[r]])
-            while (n % p == 0 && pow2(n / p, r) == 1) n /= p;
-        if (n > max_degree || n*n < r) continue;
+        if (p == r) {
+            n = p-1;
+            for (int a = p-1; a > 1; a /= first[a]) {
+                int l = first[a];
+                if (n%l == 0 && pow2(n/l, p) == 1) n /= l;
+            }
+        } else if (m%p == 0) {
+            // The reduction kernel has order p, so the order stays or grows by p.
+            n = orders[m];
+            if (pow2(n, r) != 1) n *= p;
+        } else {
+            n = std::lcm(orders[m], orders[p]);
+        }
+        if (n < lower || n > upper || n*n < r) continue;
         ++range;
         bool dilation = false;
-        for (int p : primes[r]) dilation |= orders[r / p] * p == n;
+        for (int a = r; a > 1; a /= first[a])
+            if (orders[r/first[a]] * first[a] == n) dilation = true;
         if (dilation) continue;
         ++normalized;
-        if (n != phi[r] || r <= 5) candidates.push_back(r);
+        // A normalized single orbit requires a prime modulus.
+        if (p == r && n == r-1 && r > 5) continue;
+        candidates.push_back(r);
     }
     std::cerr << range << " in range, " << normalized << " normalized, "
               << candidates.size() << " after single-orbit test\n";
+    if (list) {
+        for (int r : candidates) std::cout << r << ' ' << orders[r] << '\n';
+        return 0;
+    }
     std::vector<std::pair<int,int>> possible;
 #pragma omp parallel
     {

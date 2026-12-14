@@ -1,4 +1,4 @@
-"""Verify the normalized order <= n^2 classification in degrees through 2000."""
+"""Verify the normalized order <= n^2 classification in degrees through 2000 with an optional extension."""
 
 from argparse import ArgumentParser
 from math import gcd
@@ -89,6 +89,8 @@ if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument("--quick", action="store_true",
                         help="use saved orders instead of repeating the full order search")
+    parser.add_argument("--extend-to", type=int, choices=(2500,),
+                        help="also search degrees above 2000, even with --quick")
     args = parser.parse_args()
     saved = Path(__file__).resolve().parents[1] / "data/quadratic-trace-orders.txt"
     with TemporaryDirectory() as tmp:
@@ -101,3 +103,7 @@ if __name__ == "__main__":
             computed = check_output([binary], text=True)
             assert computed == orders
         classify(orders.splitlines())
+        if args.extend_to:
+            extra = check_output([binary, "--range", "2001", str(args.extend_to)], text=True)
+            assert not extra, extra
+            print(f"No passing orders in degrees 2001 through {args.extend_to}")
