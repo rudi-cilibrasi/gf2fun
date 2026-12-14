@@ -1,0 +1,309 @@
+\clearpage
+\section{A forced tap pattern in the three--seven case}
+\label{sec:three-seven}
+
+Retain the notation of Section~\ref{sec:scalar-cuts}.
+The exceptional pair of primes admits a much narrower test.
+
+\begin{theorem}\label{thm:three-seven-pattern}
+Let \(s=3^a,\ t=7^b,\ a,b\ge2,\ d=s/3,\ n=st\).
+Suppose a binary irreducible of degree \(n\), exponent gcd one
+and weight at most five has no root-order prime of binary degree
+divisible by 21. Then its support is
+\[
+           0,\ kt,\ n,\ i,\ j,\qquad 0<k<s,\quad
+           7\nmid i,\qquad j\equiv 2^t i\pmod t
+\]
+after ordering the taps suitably. Moreover
+\[
+      d^2<72t,\qquad t\le (s/\gcd(k,s))^2,\qquad
+      \gcd(2^t-1,|i-j|)\ge 6t+1 .
+\]
+In particular the crossing prime is forced for every normalized
+trinomial in these degrees, and for all normalized pentanomials
+outside this pattern.
+\end{theorem}
+
+For a support with nontrivial gcd first remove that gcd as in
+Theorem~\ref{thm:three-seven-cut}. The new result leaves open
+degrees with \(s=3\) and does not assert that any support passing
+these tests gives an exception.
+
+\paragraph{Setup.}
+Use the decomposition and rank argument of
+Theorem~\ref{thm:three-seven-cut}, which up to the product
+estimate only needs \(s>3\). Write
+\[
+ z=\alpha yv,\quad \alpha\in F_s,\quad 7\nmid\ord(\alpha),
+ \quad \ord(y)=7L,\quad L=7^h,\quad 1\le h\le b,
+ \quad v\in B=F_t .
+\]
+Here \(F_m=\mathbb F_{2^m}\), \(K=F_3\), and \(w=yv\).
+There are five terms. Over \(K\) the columns \(a_e=\alpha^e\)
+have rank two and at least three directions, while the \(w^e\)
+have rank three. Use two coordinates for the \(a_e\). The equation is
+\(\sum_e a_e y^e v^e=0\) in \(F_{3t}^2\).
+No nonempty proper subsum vanishes, by minimality.
+The degree of \(v\) is \(t\), since otherwise \(z^7\in F_{n/7}\)
+and the minimal polynomial of \(z^7\) evaluated at \(X^7\)
+would give a substitution by degree.
+
+\clearpage
+\paragraph{Why the full lift is necessary.}
+Over \(T=F_L\) the columns \(a_e y^e\in F_{3L}^2\) have the
+same rank as over \(B\), by linear disjointness. If this rank is
+four, the normalized relation is unique and defined over \(T\),
+so all \(v^e\in T\). The exponent gcd gives \(v\in T\), hence
+\(L=t\).
+
+Suppose the rank is at most three. Any minimal dependent subset
+over \(T\) has at most four members. If it contains two distinct
+directions of \(a_e\), project onto each coordinate using those
+directions as basis. Each projected relation has at most three
+terms, so splits by residue modulo seven by the three-column
+calculation of Section~\ref{sec:scalar-cuts} (with coefficients
+in \(T\) and columns \(y^e\) times scalars in \(K\)).
+Reassembly and minimality put the subset in one residue class.
+For a single direction the same holds directly for at most three
+members. Four in one direction would already have rank three
+there by minimality, leaving no room for another direction.
+Thus every minimal dependence lies in one class. Expressing each
+nonbasis column in a basis now gives a direct sum by classes,
+also over \(B\). This contradicts the original relation and the
+presence of a tap prime to seven. Hence \(L=t\).
+
+In fact any relation of at most three terms on \(y^e\) with
+coefficients in \(K\) times elements of \(B\) splits modulo \(t\).
+After splitting modulo seven, remove a common power in each
+class and repeat with \(y^7\), using the same three-column
+argument with smaller lift and unchanged \(B\). Continue down
+to order seven.
+
+\paragraph{Two order bounds.}
+Put \(A=\ord(\alpha),\ D=\ord(v)\). Some prime of \(D\)
+has binary degree \(t\): the lcm of the prime-power degrees
+is \(t\), and seven does not divide \(2^t-1\). Such a prime is
+one modulo \(2t\). The candidate \(2t+1\) is divisible by three,
+and \(4t+1\equiv5\pmod8\) would make two a quadratic nonresidue,
+impossible for odd order. Thus \(D\ge6t+1\).
+
+Also \(A\ge3d^2/4\). Choose three directions including one,
+and rescale their representatives over \(K\) to \(1,x,1+x\).
+Here \(K(x)=F_s\) by the exponent gcd. The lattice of pairs
+\((m,l)\) with \(x^m(1+x)^l\in K^\times\) has index at most
+\(A\). Clearing denominators as in Section~\ref{sec:scalar-lattice}
+gives \(\max(|m|,|l|,|m+l|)\ge d\) off zero. The open hexagon
+with this maximum below \(d\) has area \(3d^2\), so Minkowski's
+theorem gives the bound.
+
+\clearpage
+\paragraph{No repeated directions.}
+Within one direction the powers of \(\alpha\) are equal since
+\(7\nmid A\). With three directions of multiplicities \(2,2,1\),
+killing either repeated direction leaves three terms, necessarily
+all congruent modulo \(t\) since no singleton can vanish. This
+puts all five in one class. For multiplicities \(3,1,1\),
+killing the triple leaves a pair with gap divisible by \(t\)
+and by \(D\), since their \(w\)-powers are proportional over
+\(K\) and \(B^\times\) has order prime to seven. Hence
+\(s\ge D\) as \(\gcd(D,t)=1\). But the triple gives
+\(3dt\ge2A\ge3d^2/2\), forcing \(s\le6t\).
+
+With four directions kill the repeated one. The remaining three
+exponents are congruent modulo \(t\). Removing common factors
+leaves a dependence over \(K\) among three powers of \(v^t\)
+with exponents between zero and \(s\). Since \(v^t\) has degree
+\(t\) over \(K\), we have \(s\ge t\). The product count in
+Section~\ref{sec:scalar-cuts} gives
+\[
+                \binom{d+2}{3}\le A\le3dt,
+\]
+so \(d^2<18t\), whence \(t<162\). Only \(t=49,d=27\)
+remains, and no integer from 3654 through 3969 divides \(2^{81}-1\).
+
+Thus all five directions differ. The same product count gives
+\(\binom{d+3}{4}\le(d-1)3dt+1\), implying \(d^2<72t\).
+Nor can four exponents be congruent modulo \(t\).
+Indeed killing the fifth again gives \(s\ge t\), and the
+products from just these four have exponents in one residue
+modulo \(t\), so
+\[
+               \binom{d+2}{3}\le(d-1)s+1.
+\]
+This fails for \(d\ge 27\), while \(s\ge t\ge49\) requires
+at least that much.
+
+\paragraph{Determinant test.}
+Write \(H=2^t\), so \(H\equiv30\pmod{49}\) and
+\(1+H+H^2\equiv0\pmod{7t}\) by lifting.
+Apply the three conjugations over \(B\) to the two coordinate
+equations, giving six rows in three pairs. In pair \(p=0,1,2\)
+the column entries are \(a_e^{H^p} y^{eH^p}\), with powers taken
+entrywise. The common kernel contains \((v^e)_e\).
+
+\clearpage
+Use both first pairs and either last row. Group the two zero
+determinants together. Assign the labels \(0,0,1,1,2\) to the
+five columns in each of the 30 possible ways. For columns
+\(a,b\) receiving zero, \(c,d'\) receiving one and \(l\)
+receiving two, the contribution is
+\[
+  y^{\sum_e eH^{p_e}}
+  \det(a_a,a_b)\det(a_c,a_{d'})^H a_l^{H^2}.
+\]
+Here subscripts identify columns by their exponents.
+The powers \(1,y,\ldots,y^{t-1}\) form a basis over \(K\)
+by lifting, with \(y^t\in K\). Thus contributions must cancel
+within each exponent sum modulo \(t\). No singleton can occur,
+and a pair must have the same last column since directions differ.
+
+Label the endpoints first and scale the exponent residues by
+the inverse of a unit tap, obtaining \((0,0,1,x,y')\) modulo
+\(t\). Sort the last two by residues modulo 49.
+The verifier \path{scripts/check_three_seven.py} groups the
+assignments first modulo 49. The singleton and pair tests
+exclude 1174 of the 1225 pairs. Moreover a group of size
+two or three must stay together modulo \(t\), since splitting
+would leave a singleton. This yields linear equations by
+subtracting the corresponding sums.
+\begin{itemize}
+\item For 48 pairs \((0,y')\) modulo 49 with \(y'\ne0\)
+there is an equation with just a unit coefficient of \(x\)
+and other coefficients identically zero, so \(x=0\bmod t\).
+\item For \((1,1)\) and \((18,30)\) there are two equations
+with determinant prime to seven. Thus the unique lifts are
+\((1,1)\) and \((H^2,H)\), respectively. Indeed those choices
+solve the equations: the ten multisets of three entries from
+\(1,H,H^2\) have distinct sums modulo 49 and \(H^3=1\bmod t\).
+\item The last pair is \((0,0)\) modulo 49.
+\end{itemize}
+
+\paragraph{Four exponents divisible by seven.}
+This includes the last pair and any case with \(7\mid y'\)
+and \(x=0\bmod t\). The first four such columns \(a_e y^e\)
+are defined over \(F_{3t/7}\). Their \(B\)-span contains the
+remaining column \(a_i y^i\) by the original relation.
+
+\clearpage
+For a unit exponent \(i\), the three coordinates of \(y^i\)
+in a binary basis of \(K\), viewed as a basis over \(B\),
+are independent over \(F_{t/7}\). Indeed the three conjugates
+are related to the coordinates by an invertible Moore matrix
+over \(K\), and their exponents have distinct residues modulo
+seven, giving independence over \(F_{3t/7}\).
+In coordinates the span of the four columns is defined over
+\(F_{t/7}\). Apply its defining linear equations to \(a_i y^i\).
+Independence forces it to contain \(a_i F_{3t}\) in full.
+Since its dimension is at most four over \(B\), projection
+killing \(a_i\) leaves dimension at most one. The four projected
+columns are nonzero and proportional over \(B\), so all four
+exponents agree modulo \(t\): a power of \(y\) in
+\(K^\times B^\times\) has order dividing seven. This was excluded.
+
+\paragraph{The orbit of three unit taps.}
+In the case \((H^2,H)\) order the taps by residues
+\(i,Hi,H^2i\). Change the two coordinates over \(K\) to put
+the endpoint columns (including their powers of \(y\)) at
+\((1,0),(0,1)\). The taps then have columns
+\[
+       Y^{H^j} m_j(1,r_j),\qquad j=0,1,2,
+\]
+where \(Y\in K^\times y^i\), the \(r_j\in K^\times\) are
+distinct and \(m_0=1\) by choice of \(Y\).
+The same determinant test now groups by the multiset of
+\(j+p_e\bmod3\) on the taps, by the ten distinct sums above.
+Within each group the power of \(Y\) is identical since
+\(Y^{H^3}=Y\). On \(K\), raising to \(H\) is squaring.
+The verifier sums the displayed determinant coefficients for
+all \(7\cdot6\cdot5\cdot7^2=10290\) choices using
+\(K=\mathbb F_2[X]/(X^3+X+1)\). Exactly six survive, all with
+\(m_1=m_2=1,\ r_1=r_0^2,\ r_2=r_1^2\).
+
+Thus conjugation cycles the taps and fixes the endpoint columns.
+The relation over \(B\) normalized at zero is unique by the
+rank-four argument, so the three tap coefficients \(v^e\) agree.
+Write the taps in increasing order as \(u,u+pD,u+qD\). Then
+\(0<p<q\le st/D<d\), but
+\[
+ (\alpha^{u+pD})^q=(\alpha^u)^{q-p}(\alpha^{u+qD})^p,
+\]
+contradicting distinctness of products of degree below \(d\).
+
+\clearpage
+\paragraph{Three exponents in one residue.}
+The remaining patterns have three exponents in one class modulo
+\(t\), and two whose differences from that class are units.
+Subtract a common exponent of the triple from all five, dividing
+the relation by the corresponding power of \(w\).
+The three shifted powers belong to \(K^\times B^\times\).
+The other two, say \(y^u v^u,y^l v^l\), are each in their
+\(K\)-span by projecting away the other direction.
+Consequently their coordinate triples in the binary basis of
+\(K\) span the same binary space: each has dimension three by
+the coordinate argument above, and both lie in the binary
+span of the three shifted \(v\)-powers.
+
+The two elements are therefore related by an invertible binary
+map of \(K\) extended over \(B\). Every such map has the form
+\(X\mapsto\sum_{j=0}^2 c_j X^{H^j}\) with \(c_j\in K\),
+by Moore inversion on the basis. Hence
+\[
+                   v^{l-u}=\sum_{j=0}^2 c_j y^{uH^j-l}.
+\]
+The nonzero terms have distinct exponent residues modulo \(t\).
+Since the sum is in \(B\), these residues are stable under
+multiplication by \(H\). The only fixed residue is zero and
+the other orbits have length three. Three terms are impossible:
+their residue sum would be \(-3l\ne0\bmod t\), whereas an
+orbit sums to zero. Thus there is one term, with residue zero,
+giving \(v^{l-u}\in K\cap B=\mathbb F_2\), hence \(D\mid l-u\).
+If the triple consists of all three taps, the remaining two
+are endpoints and \(D\mid n\), impossible since \(D>1\)
+is prime to 21. Thus the triple is \(0,kt,n\).
+The other two taps satisfy \(j\equiv H^p i\bmod t\);
+we still need to exclude \(p=0\).
+
+If \(p=0\), the two powers of \(w\) are proportional over \(K\).
+But the kernel of the matrix of the five \(w\)-powers has dimension
+two over \(K\), and is spanned by the two rows of the \(a_e\).
+No nonzero combination can vanish in two positions since all
+directions differ. This rules out proportionality. Interchanging
+\(i,j\) if necessary gives the claimed congruence.
+
+\clearpage
+\paragraph{A lower bound on the scalar degree.}
+In the last case take the triple without shifting.
+The coordinate argument gives
+\[
+       \langle 1,v^{kt},v^{st}\rangle_{\mathbb F_2}
+       =v^i\langle \text{three coordinates of }y^i
+                    \rangle_{\mathbb F_2}.
+\]
+By the invertible Moore matrix there are three independent
+linear forms \(L_0,L_1,L_2\) over \(K\) whose values on
+\((y^i,y^{iH},y^{iH^2})\) are
+\(v^{-i},v^{kt-i},v^{st-i}\), respectively. Put
+\(S=s/\gcd(s,k),\ R=k/\gcd(s,k)\).
+Then the nonzero homogeneous polynomial
+\[
+                   L_1^S-L_0^{S-R} L_2^R
+\]
+vanishes there. It is nonzero by unique factorization.
+Thus two distinct degree-\(S\) monomials must have the same
+exponent residue modulo \(t\), by the power basis and \(7\nmid i\).
+
+Write the difference of their exponent triples as
+\((m,l,-m-l)\). We have
+\[
+ m+lH-(m+l)H^2\equiv0\pmod t.
+\]
+Multiplying by the expression with \(H,H^2\) interchanged gives
+\(3(m^2+ml+l^2)\equiv0\pmod t\). The positive quadratic form
+is at most \(S^2\) since \(|m|,|l|,|m+l|\le S\)
+(use \((m+l)^2-ml\) for equal signs and the larger square
+for opposite signs). Hence \(t\le S^2\), completing the proof.
+
+For example this excludes normalized exceptions for each fixed
+\(a\ge2\) once \(7^b>9^a\). Together with the opposite bound
+\(3^{2a-2}<72\cdot7^b\), it leaves at most four candidate
+values of \(b\ge2\) for any such \(a\), since \(7^4>648\).
