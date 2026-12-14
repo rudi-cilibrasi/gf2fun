@@ -1,0 +1,134 @@
+\clearpage
+\section{Seven traces close the case of two or more factors of three}
+\label{sec:seven-traces}
+
+\begin{theorem}\label{thm:seven-traces}
+Let \(n=3^a7^b\) with \(a\ge2,\ b\ge1\).
+For any binary irreducible trinomial or pentanomial of degree
+\(n\), the order of a root has a prime of binary degree divisible
+by 21 if and only if some tap is not divisible by \(7^b\).
+\end{theorem}
+
+By normalization in Section~\ref{sec:scalar-cuts}, removing the
+exponent gcd leaves \(a\) unchanged and preserves prime support.
+If all taps are divisible by \(7^b\) this gives the easy direction.
+For the converse we can therefore take normalized support, and
+Theorem~\ref{thm:three-seven-cut} handles \(b=1\).
+Suppose a normalized exception exists with \(b\ge2\).
+Use the proof of Theorem~\ref{thm:three-seven-pattern} with
+\(s=3^a,t=7^b,H=2^t,K=F_3,B=F_t\). In particular
+\[
+   D=\ord(v)\mid i-j,\quad D<st,\quad s^2<648t,
+   \quad Y=y^i\text{ has order }7t.
+\]
+The coordinate argument on the last page of that proof says
+\(v^{-i}\) is a nonzero binary linear combination of the three
+coordinates of \(Y\) in a binary basis of \(K\) extended over
+\(B\). By nondegeneracy of the trace pairing on \(K\), this gives
+\[
+ v^{-i}=\operatorname{Tr}_{F_{3t}/B}(cY),\qquad c\in K^\times .
+\]
+Indeed the relative trace on elements of \(K\) is their binary
+trace since \(H\) acts there by squaring.
+
+\paragraph{All seven values belong to one cyclic group.}
+The automorphism \(\sigma:x\mapsto x^{2^{3t/7}}\) fixes \(K\)
+and \(Y^7\) and has orbit of size seven on \(Y\) by its degree.
+Consequently its orbit there consists of all \(uY\) for
+\(u\in K^\times\). The trace commutes with \(\sigma\), so
+\[
+   \operatorname{Tr}_{F_{3t}/B}(uY)\in\langle v\rangle
+                  \qquad (u\in K^\times).
+\]
+Here we use that every binary Frobenius power preserves
+\(\langle v\rangle\). In fact the seven values all have the
+same multiplicative order.
+
+\clearpage
+\paragraph{Counting products.}
+These trace values are evaluations at \((Y,Y^H,Y^{H^2})\)
+of the seven linear forms
+\[
+                  uX_0+u^2 X_1+u^4 X_2,\qquad u\in K^\times .
+\]
+They are pairwise nonproportional by the ratio of the first
+two coefficients. Put \(m=\lfloor\sqrt{t-1}\rfloor\).
+All products of exactly \(m\) forms with repetitions allowed
+are distinct polynomials by unique factorization. They remain
+distinct upon evaluation: the quadratic form argument ending
+Section~\ref{sec:three-seven} shows that a collision between
+distinct monomials of degree \(m\) modulo \(t\) requires
+\(t\le m^2\). Thus the evaluated monomials are independent over
+\(K\) by the power basis of \(Y\), and no nonzero homogeneous
+polynomial of that degree can vanish there.
+
+We conclude
+\[
+                 \frac{t^3}{720}
+                 < \binom{m+6}{6}\le D<st<\sqrt{648t^3}.
+\]
+The first inequality follows from \(m+1\ge\sqrt t\).
+This is impossible for \(t\ge2401\) since
+\(2401^3>648\cdot720^2\). For \(t=343\) the binomial is
+134596 while \(s\le243\) gives \(st\le83349\).
+For \(t=49\) we have \(s\le81\) and \(D<3969\).
+Yet \(D\) must have a prime of binary degree 49, as shown
+in Section~\ref{sec:three-seven}. None of the candidates
+\(p=1+98k\), \(1\le k\le40\), satisfy both
+\(2^{49}=1\bmod p\) and \(2^7\ne1\bmod p\).
+This finishes the proof. Run \path{scripts/check_seven_traces.py}
+for the integer checks.
+
+Combining this with Theorem~\ref{thm:scalar-cuts}, for odd
+primes \(p<q\) and \(a\ge2,b\ge1\) the criterion now holds
+without any exception: an order prime whose binary degree is
+divisible by \(pq\) occurs exactly when some tap is not divisible
+by \(q^b\). Among all positive \(a,b\), the only family still
+unsettled by these results is \(3\cdot7^b\) with \(b\ge3\).
+The criterion concerns the occurrence of a prime and does not
+give the full order required for primitivity.
+
+\clearpage
+\subsection*{What is left when there is just one factor of three}
+There is also a restriction in the remaining case. Suppose
+\(n=3t,\ t=7^b\), and a normalized binary irreducible of weight
+at most five lacks a crossing prime. Then it is a pentanomial
+and the seven-part of its root order is exactly \(7^{b+1}\).
+In particular even in this case some prime power in the root
+order has full binary degree.
+
+Indeed write \(z=yv\) with \(\ord(y)=7L,\ L=7^h,\ 1\le h\le b\),
+and \(v\in B=F_t\), as in Section~\ref{sec:scalar-cuts}.
+The seven-part must supply the factor three of the degree, and
+\(h=0\) gives the excluded coprime split. Again \(v\) has
+degree \(t\), since otherwise \(z^7\in F_{n/7}\).
+Thus \(D=\ord(v)\) has a prime divisor of binary degree \(t\)
+at least \(6t+1\) by the two order bounds in
+Section~\ref{sec:three-seven}.
+
+Every relation of at most three terms on \(y^e\) with coefficients
+in \(B\) splits modulo seven by the three-column argument.
+This excludes a trinomial since its only tap must be a unit
+modulo seven. It also forces the five columns of a pentanomial
+to have rank three over \(B\): at rank at most two all basis
+expansions would split by residue, contradicting minimality of
+the polynomial via the relation with coefficients \(v^e\).
+
+Suppose \(h<b\). Now \(7L\mid n\), so combine the two endpoint
+columns, leaving four columns
+\[
+                   1,\ y^i,\ y^j,\ y^k
+\]
+of rank three for the three taps \(i,j,k\). Their relation has
+coefficients \(1+v^n,v^i,v^j,v^k\). As they belong to
+\(F_{3L}\), the relation is unique up to scaling and defined
+over \(F_L=F_{3L}\cap B\) by linear disjointness.
+Hence \(v^{i-j}\in F_L\). The prime of binary degree \(t\)
+in \(D\) cannot divide \(2^L-1\), so it divides \(i-j\),
+impossible since \(0<|i-j|<3t\). This forces \(h=b\).
+
+Thus, among degrees with exactly two distinct odd prime factors,
+the tap criterion is proved for all irreducible trinomials.
+For pentanomials the remaining normalized configuration has
+degree \(3\cdot7^b\) with \(b\ge3\), and a root of the form
+\(yv\) with \(\ord(y)=7^{b+1}\) and \(\deg(v)=7^b\).
