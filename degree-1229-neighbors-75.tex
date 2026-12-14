@@ -1,0 +1,179 @@
+\clearpage
+\section{Two-sided restrictions through \texorpdfstring{$2^{75}$}{2 to the power 75} and projected Lucas traces}
+\label{sec:1229-neighbors-75}
+
+Write $R_b(N)$ for the product with multiplicity of the prime
+factors $r>b$ of $N$ with $\ord_r(2)>1229$. Put
+\[
+ V=274724490443556468,\quad U=499830699913303522,
+ \quad W=1102703131530.
+\]
+
+\begin{theorem}
+Every prime $p\mid C$ with $p\le2^{75}$ satisfies
+\[
+ p-1=2458tq,\qquad q>V\text{ prime},\quad \ord_q(2)>1229,
+ \qquad t\le55,\quad t\ne31,\quad t\not\equiv2\pmod4.
+\]
+For $t=1,16$ we have $q>U$, and $t=16$ requires $p>2^{74}$.
+Also $R=R_{2^{22}}(p+1)>W$ without exception.
+Thus $R$ has one, two or three prime factors with multiplicity,
+and $(p+1)/R\le34260292532$, falling to $511$ for three factors.
+If $\Omega(C)=13$, at least seven factors obey these restrictions
+by Section~\ref{sec:1229-floor-70}.
+\end{theorem}
+
+\begin{proof}[Proof on the minus side]
+Use Section~\ref{sec:1229-shapes-75}, with $J=\lfloor(2^{75}-1)/2458\rfloor$.
+Its high base $3^{2458\operatorname{lcm}(1,\ldots,38424)}$
+has order $q$ modulo $p$. A further GMP-ECM 7.0.5 $P-1$ window
+requested from $10^{15}$ to $4\cdot10^{15}$ covers
+\[
+               [999999607478108,4120699807673212].
+\]
+The thirty products are units modulo $C$ and the lower endpoint
+overlaps the preceding window. Hence $t\le3729<3842$.
+The fifteen complete windows now apply in every case, giving
+$q>V$ and $t\le55$. As before $p\equiv\pm1\pmod8$ excludes
+$t\equiv2\pmod4$.
+
+For $t\equiv1\pmod{15}$ every block omitted in
+Section~\ref{sec:1229-floor-70} is still excluded.
+Indeed $1+2458tq$ agrees with $1+2458q$ modulo both three and five.
+So $q>U$ and $t\le\lfloor J/(U+1)\rfloor=30$, or $t\le15$
+through $2^{74}$. This proves the refinements.
+\end{proof}
+
+\clearpage
+\begin{theorem}
+The following bounds apply independently of the size of $t$:
+\[
+\begin{array}{rcl}
+ p\le2^{100},\ p\not\equiv1\pmod{960}
+   &\Longrightarrow& R_{10^6}(p+1)>W,\\
+ p\le2^{100},\ p\not\equiv1\pmod{240}
+   &\Longrightarrow& R_{2^{22}}(p+1)>W.
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Section~\ref{sec:1229-neighbor-cover} already handles
+$p\not\equiv1\pmod{48}$ with the larger cutoff $10^8$.
+Assume $p\equiv1\pmod{48}$. We give four trace tests.
+In each case a split algebra over $\mathbb F_p$ supplies one or
+more traces $A$ of elements $u$ satisfying $u^{p+1}=1$.
+
+\paragraph{Two tests from the fifth roots.}
+If $p\equiv2,3\pmod5$, take $A=7$. If $p\equiv4\pmod5$ take
+$A=(29+b)/22$ with $b^2=5$.
+Section~\ref{sec:1229-universal-pplus} gives the order property
+for both choices of $b$. Use its archived $V_E(A)$, where
+$V_d(u+u^{-1})=u^d+u^{-d}$. The exponent $E$ includes all prime
+powers through $H=2^{73}+1$ on primes through $S=2^{22}$ and the
+cube of $\prod_{i=1}^{1229}(2^i-1)$.
+
+\paragraph{Two tests from higher roots of unity.}
+Take $s=2^{615}$, a square root of two modulo $C$. For
+$k=2,4$ and $p\equiv1+8k\pmod{16k}$ respectively take
+\[
+ b^2=2+s\quad(k=2),\qquad (b^2-2)^2=2+s\quad(k=4).
+\]
+In either case every root $b$ is a trace $z+z^{-1}$ of a primitive
+$8k$-th root of unity. Indeed reversing the recurrence
+$T(z^2)=T(z)^2-2$ for $T(z)=z+z^{-1}$ doubles the order at
+each step starting with a primitive eighth root trace $s$.
+All $k$ roots are distinct and lie in $\mathbb F_p$.
+But $2+b=(1+z)^2/z$ is a nonsquare since $8k\Vert p-1$.
+Thus $A=2+4/(1+b)$ has nonsquare discriminant
+$16(2+b)/(1+b)^2$, so Frobenius inverts the two roots of
+$X^2-AX+1$. Here $b\ne-1$ since $z$ does not have order three.
+
+\clearpage
+Now take $H=2^{75}+1$, $S=10^6$ and use
+\[
+ E=\prod_{r\le S,\ r\ \mathrm{prime}}r^{\lfloor\log_r H\rfloor}
+   \cdot\operatorname{lcm}_{1\le i\le1229}(2^i-1)^3,
+\]
+where the cube applies to the entire least common multiple.
+We compute $V_E(A)$ by the binary Lucas recurrence modulo $C$
+in the indicated polynomial algebra.
+
+\paragraph{One coefficient suffices.}
+For every branch let $L=(p+1)/\gcd(p+1,E)$.
+In \emph{every} component the order of $u^E$ divides the same
+$L$. Thus if $i\equiv\pm j\pmod L$ then $V_i(V_E(A))$ and
+$V_j(V_E(A))$ agree in all components. Since the defining polynomial
+splits with distinct roots, their reduced constant coefficients
+agree modulo $p$. Write $c_i$ for this coefficient computed modulo
+$C$, using the ordinary scalar value for the rational case.
+
+Take $h=1531530$, $J'=360000$. Each of the four products
+\[
+ \prod_{j=0}^{J'}\ \prod_{\substack{1\le i\le h\\(i,2h)=1}}
+               (c_{2hj}-c_i)
+\]
+is a unit modulo $C$. The verifier uses a product tree on $276480$
+linear factors and multipoint evaluation at $360001$ arguments.
+
+\paragraph{Higher prime powers.}
+Put $N=2^{100}+1$. For each prime $5\le r\le S$ other than
+$1229$, let $B_r$ be its largest power through $H$.
+For $r\le17$ or $2B_r(W+1)\le N$, check every candidate
+\[
+       p=t r B_r-1,\qquad 0<t\le N/(r B_r),\qquad
+       t r B_r\equiv2\pmod{58992}.
+\]
+The modulus is $\operatorname{lcm}(48,2458)$.
+None of the $17832878$ candidates for the fifth-root tests or
+$5377206$ for the other two tests divides $C$.
+As $p+1$ is twice an odd number and is prime to three and
+$1229$, it follows first that $L$ is coprime to $2h$.
+Indeed any surviving prime through seventeen would require
+$r B_r\mid p+1$ for a tested $r$.
+
+Rounding $L$ to the nearest multiple of $2h$ now shows $L>W$.
+Otherwise $L=|2hj\pm i|$ for indices in the product, since
+$W=(2J'+1)h$, forcing a zero factor modulo $p$.
+
+If any prime $r\le S$ still divides $L$, then $r B_r\mid p+1$
+and $2 B_r\mid\gcd(p+1,E)$. Thus $2B_r(W+1)\le N$, so this
+case was also excluded. Finally a prime $r>S$ with $\ord_r(2)\le1229$
+dividing $L$ would imply $2r^3\mid\gcd(p+1,E)$, impossible since
+$2(S+1)^3(W+1)>N$. Therefore $L\mid R_S(p+1)$.
+
+\clearpage
+\paragraph{Combining the classes.}
+For $p\equiv1\pmod{48}$ the fifth-root tests apply unless
+$p\equiv1\pmod{240}$. The other tests apply unless
+$p\equiv1\pmod{192}$, since the two remaining valuations of
+$p-1$ at two are four and five.
+The least common multiple of $192$ and $240$ is $960$.
+This proves the second theorem.
+\end{proof}
+
+\begin{proof}[Completion of the first theorem]
+Through $2^{75}$ the class $p\equiv1\pmod{48}$ forces $24\mid t$,
+so $t=24$ or $48$. Neither is a multiple of five, and $q>V$,
+so $p\not\equiv1\pmod5$. In particular $p\equiv1\pmod{240}$
+is impossible and $R>W$ in all cases. The complementary bounds
+follow by dividing $2^{75}+1$ by $W+1$ and by $(2^{22}+1)^3$,
+respectively. Four primes above $2^{22}$ already exceed the range
+when multiplied together.
+\end{proof}
+
+\paragraph{Reproduction.}
+The two new trace algebras are tested at all primes below $4000$
+in the specified congruence classes with both signs of $s$,
+giving $64$ quadratic and $32$ quartic tests. Two reduced examples
+use $h=6$, exponent two, and moduli $241\cdot1009$ and $97\cdot1009$.
+The products recover exactly $241$ and $97$ and agree with direct
+multiplication.
+
+\begin{flushleft}
+\path{scripts/check_1229_neighbors_75.py} checks the bounds,
+controls, divisibility tests and stored residues in
+\path{data/degree-1229-neighbors-75.json}.
+Use \texttt{--minus} to repeat the new GMP-ECM window and
+\texttt{--plus} to regenerate the power traces and products.
+\end{flushleft}
