@@ -22,10 +22,18 @@ P multiply(const P& a,const P& b,int m,int n) {
     return out;
 }
 
-GF2X compact(uint32_t code) {
+GF2X compact(uint32_t code, unsigned chart=0) {
     B a=code>>24,b=code>>16,c=code>>8,d=code;
     // U=b+dT+T^2, V=a+cT+T^3 realize the six minors.
     P u{b,d,1}, v{a,c,0,1};
+    switch(chart) {
+    case 0: break;
+    case 1: u={b,1}; v={d,0,c,1}; break;
+    case 2: u={1}; v={0,d,c,1}; break;
+    case 3: u={c,1}; v={d,0,1}; break;
+    case 4: u={1}; v={0,d,1}; break;
+    default: throw std::runtime_error("invalid chart");
+    }
     P h{1,1,1,0,0,1,1}, l{0,0,1};
     P h2=multiply(h,h,6,6), l2=multiply(l,l,2,2), hl=multiply(h,l,6,2);
     P f{};
@@ -70,15 +78,16 @@ void strip_small(GF2X& f) {
     }
 }
 
-void check_equation(const Equation& row) {
-    GF2X f=compact(row.id);
-    if(deg(f)!=112 || !row.labels[0]) throw std::runtime_error("invalid compact polynomial");
+void check_equation(const Equation& row, unsigned chart=0) {
+    GF2X f=compact(row.id,chart);
+    constexpr int degrees[]={14,13,12,9,8};
+    if(deg(f)!=8*degrees[chart] || !row.labels[0]) throw std::runtime_error("invalid compact polynomial");
     for(uint32_t h:row.labels) if(h) {
         GF2X t(32,1);
         for(int i=0;i<32;i++) if((h>>i)&1) SetCoeff(t,i);
         if(!IterIrredTest(t) || !divide(f,f,t)) throw std::runtime_error("invalid quartic");
     }
-    strip_small(f);
+    if(!IsOne(f)) strip_small(f);
     if(!IsOne(f)) throw std::runtime_error("unsupported compact residual");
 }
 
@@ -103,12 +112,29 @@ void check(const std::vector<Row>& rows, const Row& row) {
     }
 }
 int main(int argc,char** argv) {
-    if(argc!=4 && argc!=5) return 2;
+    bool completion=argc==3 && std::string(argv[1])=="--completion";
+    if(!completion && argc!=4 && argc!=5) return 2;
     for(int i=0;i<256;i++) for(int j=0;j<256;j++) {
         unsigned p=0;
         for(int k=0;k<8;k++) if(i>>k&1) p^=j<<k;
         for(int k=14;k>=8;k--) if(p>>k&1) p^=0x11b<<(k-8);
         table[i][j]=p;
+    }
+    if(completion) {
+        struct Extra {uint32_t chart; Equation row;};
+        static_assert(sizeof(Extra)==20);
+        std::vector<Extra> extra(1000542);
+        std::ifstream in(argv[2],std::ios::binary);
+        if(!in.read((char*)extra.data(),extra.size()*sizeof(Extra))||in.peek()!=EOF) return 3;
+        long failed=0;
+        #pragma omp parallel for schedule(dynamic,128) reduction(+:failed)
+        for(size_t j=0;j<extra.size();j++) {
+            try {check_equation(extra[j].row,extra[j].chart);}
+            catch(const std::exception&) {++failed;}
+        }
+        if(failed) {std::cerr<<failed<<" invalid equations\n";return 8;}
+        std::cout<<"Verified "<<extra.size()<<" supplementary equations\n";
+        return 0;
     }
     std::vector<Row> rows;
     std::ifstream input(argv[1]);

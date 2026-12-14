@@ -8,12 +8,12 @@
 
 struct Component {
     int n=0, m=0;
-    U label[14],row[16];
-    I data[14][18]={};
+    U label[16],row[16];
+    I data[16][18]={};
     // Rows of this small matrix correspond to labels. Columns are shifts
     // followed by the two input weights. Choose independent label equations.
     int eliminate(unsigned allowed,Counts& cost) const {
-        I t[14][18];
+        I t[16][18];
         for(int i=0;i<n;i++) std::copy_n(data[i],m+2,t[i]);
         unsigned pivots=0;
         I scale=1;
@@ -90,7 +90,9 @@ int main(int argc,char** argv) {
         require(n>0 && tokens.eof());
         eqs.push_back(e);
     }
-    require(extra.eof() && (eqs.size()-old_count==49253 || eqs.size()-old_count==104975 || eqs.size()-old_count==106366));
+    const auto added=eqs.size()-old_count;
+    require(extra.eof() && (added==49253 || added==104975 || added==106366 ||
+                            added==1032873 || added==1106908));
     std::vector<U> masks{0};
     for(const auto& r:eqs) for(U h:r.labels) if(h) masks.push_back(h);
     std::sort(masks.begin(),masks.end());
@@ -149,13 +151,13 @@ int main(int argc,char** argv) {
     }
     new_hits.print("additional-individual");
     remaining.print("remaining");
-    std::vector<std::array<U,5>> adjacent(masks.size());
+    std::vector<std::array<U,8>> adjacent(masks.size());
     std::vector<unsigned char> degree(masks.size()),seen(eqs.size());
     for(U i=0;i<eqs.size();i++) {
         int count=0;
         for(U v:eqs[i].labels) if(v) {
             if(degree[v] && adjacent[v][degree[v]-1]==i) continue;
-            require(degree[v]<5);
+            require(degree[v]<8);
             adjacent[v][degree[v]++]=i;
             count++;
         }
@@ -175,7 +177,7 @@ int main(int argc,char** argv) {
                 int h=0;
                 while(h<t.n && t.label[h]!=v) h++;
                 if(h==t.n) {
-                    require(t.n<14);
+                    require(t.n<16);
                     t.label[t.n++]=v;
                     for(int k=0;k<degree[v];k++) {
                         U s=adjacent[v][k];
@@ -191,6 +193,7 @@ int main(int argc,char** argv) {
             }
             norm_product*=norm2;
             require(norm_product<=2187U*2187U);
+            if(added>106366) require(norm_product<=5832);
         }
         for(int h=0;h<t.n;h++) {
             t.data[h][t.m]=w[t.label[h]].x;

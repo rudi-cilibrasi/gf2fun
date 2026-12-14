@@ -162,7 +162,7 @@ int main(int argc, char **argv) {
         check(is.eof() && n >= 1 && n <= 5);
         old_count++;
     }
-    check(more.eof() && old_count == 106366);
+    check(more.eof() && (old_count == 106366 || old_count == 1032873));
     for (int i = 4; i <= 5; i++) {
         std::ifstream input(argv[i]);
         L h;
@@ -200,26 +200,54 @@ int main(int argc, char **argv) {
               << (todo[0].size() + todo[1].size() + todo[2].size()) << std::endl;
     std::ofstream out(argv[6], std::ios::binary);
     std::vector<U> order(R), pivot(R);
-    U pivots = 0;
+    U pivots = 0, discarded = 0, first = 0;
     long selected[4] = {};
     for (;;) {
         int k = 2;
         while (k >= 0 && todo[k].empty())
             k--;
-        if (k < 0)
-            break;
-        auto item = todo[k].front();
-        todo[k].pop_front();
-        U i = item.row, key = item.key;
-        if (used[i])
-            continue;
-        check(deg[key] == (one ^ i));
-        U mask = masks[key];
-        out.write((char *)&i, 4);
-        out.write((char *)&mask, 4);
-        selected[target[key]]++;
-        pivot[i] = key;
-        order[i] = ++pivots;
+        U i;
+        if (k < 0) {
+            if (pivots + discarded == R)
+                break;
+            check(old_count == 1032873);
+            if (!discarded)
+                std::cout << "before stall " << pivots << std::endl;
+            // Discarding a row exposes every label of degree two in it.
+            // Score a short interval, breaking ties by earliest index.
+            while (used[first])
+                first++;
+            i = first;
+            U best = 0;
+            for (U j = first; j < std::min(first + 64, R); j++) {
+                if (used[j])
+                    continue;
+                U score = 0;
+                each(rows[j], [&](U x) {
+                    U d = deg[x] >> 24;
+                    score += 32 * (d == 2) + 4 * (d == 3) + (d == 4);
+                });
+                if (score > best) {
+                    best = score;
+                    i = j;
+                }
+            }
+            discarded++;
+        } else {
+            auto item = todo[k].front();
+            todo[k].pop_front();
+            i = item.row;
+            U key = item.key;
+            if (used[i])
+                continue;
+            check(deg[key] == (one ^ i));
+            U mask = masks[key];
+            out.write((char *)&i, 4);
+            out.write((char *)&mask, 4);
+            selected[target[key]]++;
+            pivot[i] = key;
+            order[i] = ++pivots;
+        }
         used[i] = 1;
         each(rows[i], [&](U x) {
             auto &v = deg[x];
@@ -231,7 +259,9 @@ int main(int argc, char **argv) {
                 enqueue(v ^ one, x);
         });
     }
-    check(pivots == R && out.flush());
+    check(pivots + discarded == R && out.flush());
+    if (discarded)
+        std::cout << "discarded " << discarded << std::endl;
     std::cout << "pivots " << pivots << " targets " << selected[1] + selected[3] << " "
               << selected[2] + selected[3] << " " << pivots - selected[0] << std::endl;
 
@@ -239,12 +269,16 @@ int main(int argc, char **argv) {
     // order. Every pivot occurs once in its row, and no previous pivot
     // occurs there. Use occurrence counts, even across the two sides.
     for (U i = 0; i < R; i++) {
+        if (!order[i])
+            continue;
         check(deg[pivot[i]] == 0);
         deg[pivot[i]] = order[i];
     }
     long on_source = 0;
 #pragma omp parallel for reduction(+ : on_source)
     for (U i = 0; i < R; i++) {
+        if (!order[i])
+            continue;
         U count = 0;
         each(rows[i], [&](U x) {
             check(!deg[x] || deg[x] >= order[i]);

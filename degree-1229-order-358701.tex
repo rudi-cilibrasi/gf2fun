@@ -1,0 +1,147 @@
+\clearpage
+\section{A higher order bound and partial cubing periods}
+\label{sec:1229-order-358701}
+
+\begin{theorem}
+Write \(G=2^{1229}-1=KC\) as in
+Section~\ref{sec:1229-order-clusters}. Every prime divisor
+of \(C\) exceeds \(J=5515787696901263621149\).
+All 639144 four-test survivors have root order above
+\(2^{358.701}\). If \(\Omega(C)=13\), the numbers of prime
+factors with multiplicity below \(2^{73},2^{74},2^{75},2^{76}\)
+are at least \(9,11,12,13\), respectively.
+\end{theorem}
+
+For \(L=\operatorname{lcm}(1,\ldots,3842)\) continue the
+tests of \(3^{2458L}\) in Section~\ref{sec:1229-cubing-103}.
+The two complete windows have requested endpoints
+\((4998+377i)10^{14}\), \(6\le i\le8\), and effective ranges
+\[
+\begin{array}{rr}
+725999998615002894&763714524520996266\\
+763699998460040424&801414524366033796 .
+\end{array}
+\]
+The 88 products per window include the earlier selections
+from Section~\ref{sec:1229-floor-71}. For the continuation
+of Section~\ref{sec:1229-order-358652} use the first 49
+products in each window with requested endpoints
+\((9622+377i)10^{14}\), \(32\le i\le34\). The ranges are
+\[
+\begin{array}{rr}
+2168599996991549904&2206314522897543276\\
+2206299996836587434&2244014522742580806 .
+\end{array}
+\]
+Both continuations overlap the preceding coverage.
+All 274 products are units modulo \(C\).
+
+\clearpage
+Put \(U=801414524366033796\), \(V=2244014522742580806\).
+For every prime \(p\mid C\) below \(2^{76}\),
+Section~\ref{sec:1229-shapes-76} and the argument of
+Section~\ref{sec:1229-order-clusters} give
+\[
+ p=1+2458tq,\quad q=\ord_p(3^{2458L})\text{ prime},
+ \qquad q>U.
+\]
+The prefixes give \(q\bmod15\in\{8,11,13,14\}\) if \(q\le V\).
+Now \(p\le J=1+2458V<2^{76}\) would imply \(t\le2\)
+since \(V<3U\). For \(t=1\) the displayed residues give a
+multiple of 3 or 5. For \(t=2\) we get \(p\equiv5\bmod8\),
+whereas 2 has odd order modulo \(p\). This proves the prime
+bound. As in Section~\ref{sec:1229-order-358652}, each order
+contains \(K\) and at least one prime of \(C\). Check
+\[
+ (KJ)^{1000}>2^{358701},\qquad
+ (J+1)^{k-1}2^{b(14-k)}>C
+\]
+for \((b,k)=(73,9),(74,11),(75,12),(76,13)\).
+The latter products bound \(C\) from below if fewer than
+\(k\) of thirteen factors are below \(2^b\), a contradiction.
+
+\paragraph{A conditional period bound.}
+Suppose now that \(\omega(C)=13\). Since \((J+1)^{14}>C\),
+the factors are distinct. Each satisfies
+\[
+ p\le\lfloor C/(J+1)^{12}\rfloor
+ =67327650996005797231146<2^{76},
+ \qquad t\le34 .
+\]
+Group the primes by their common \(q\). For a four-test
+survivor \(r\), mark every group meeting \(\ord(r)\).
+Write \(Q\) for the product of the distinct marked \(q\)'s.
+
+\clearpage
+Let \(T\) be the period of \(r\) under cubing up to conjugacy
+and inversion. By Sections~\ref{sec:1229-cube-period} and
+\ref{sec:1229-order-clusters}, \(2458A Q\mid T\), where
+\(A\) is the least common multiple of the four known signed
+orders. Indeed each marked prime order divides \(T\) and
+is coprime to \(2458A\).
+
+\begin{theorem}
+Under the thirteen-distinct-prime hypothesis, if at least
+\(k\) primes of \(C\) divide \(\ord(r)\), then
+\(Q>U^{h-b}V^b\) and \(T>2^e\) for each applicable row.
+\[
+\begin{array}{r|rr|r}
+ k&h&b&e\\\hline
+1&1&0&308\\
+4&2&0&368\\
+6&3&0&427\\
+7&4&0&487\\
+9&5&0&546\\
+11&6&0&605\\
+12&7&1&666\\
+13&8&2&727
+\end{array}
+\]
+In particular a primitive root has period above \(2^{727}\).
+\end{theorem}
+
+For each unit \(s\bmod60\) representing \(q\), use the lower
+bound \(W=U\) in the four permitted classes modulo 15 and
+\(W=V\) otherwise. Try each \(t=1,\ldots,34\) once, since
+equal multipliers in a group would give equal primes.
+The value \(v=1+2458ts\bmod120\) is determined. Require
+\(v\equiv\pm1\bmod8\) and \(\gcd(v,15)=1\).
+Starting with the empty subset, take or skip each eligible
+multiplier. Taking it multiplies the lower bound by
+\(1+2458tW\) and the residue by \(v\).
+
+\clearpage
+At each step keep the least lower bound per cardinality and
+product residue. For \(n\le13\) factors discard any bound
+\(z\) with \(zJ^{13-n}\ge C\), as no completion could have
+product \(C\). Ignore larger cardinalities. Pool nonempty
+subsets retaining \(W\) as a third key, giving 50 options.
+
+Starting from the empty product, use thirteen slots. In
+each slot skip or append any option, marked or unmarked.
+Allowing repetitions can only relax the constraints.
+Retain the least product bound under the same pruning rule
+with key
+\[
+ (n,\ \text{product modulo }120,\ b,\ m,\ h),
+\]
+where \(h\) counts marked groups, \(b\) counts those using
+\(V\), and \(m\) counts all primes in marked groups.
+A marked group can contain additional primes outside the root
+order, so \(m\ge k\) is necessary. Each actual configuration
+has a path with its key and no greater cost, since future
+choices depend only on the key and smaller costs always
+pass the same upper tests.
+
+There are 24131 final keys. Among those with \(n=13\),
+residue \(C\bmod120\) and \(m\ge k\), minimize
+\(U^{h-b}V^b\). The table gives the minimizing pairs and
+checks \(2458A U^{h-b}V^b>2^e\). In particular seven or
+fewer groups would give a trial bound at most
+\(V^7<U^6V^2\) when all groups are marked, so there are
+at least eight groups.
+
+\paragraph{Verification.}
+Run \texttt{scripts/check\_1229\_order\_358701.py} for the
+archived products and both enumerations. Use \texttt{--replay}
+with GMP-ECM 7.0.5 to regenerate the products.

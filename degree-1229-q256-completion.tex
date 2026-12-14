@@ -1,0 +1,154 @@
+\clearpage
+\section{Completing the smooth cubic pencils over 256 elements}
+\label{sec:1229-q256-completion}
+
+Keep \(B=\mathbb F_q\), \(q=256\), \(x=R(x^q)\) and
+\(R=h/l\) from Section~\ref{sec:1229-q256-bulk}. A label
+is a monic binary irreducible of degree 32. Its value is
+its evaluation at \(x\). Let \(A\) be the set of 6461648
+labels eliminated in Section~\ref{sec:1229-q256-block}.
+
+\begin{theorem}
+For both the product and Seroussi roots together, 99067367
+label values and the same 699252 linear norms suffice. This
+eliminates 869703 additional labels.
+\end{theorem}
+
+The proof combines three systems. First complete the cubic
+search, including repeated factors. Retain the part disjoint
+from \(A\) and solve its small connected components together
+with the earlier short equations. Next choose new pivots
+in the paired equations. Finally use the block on \(A\).
+We also give separate support minima for the numerator
+products before using the paired and block equations.
+
+\paragraph{All cubic pencils.}
+For independent \(U,V\in B[T]\) of degrees at most three let
+\[
+ \Phi(Y,Z)=\frac{U(Y)V(Z)+U(Z)V(Y)}{Y+Z},\quad
+ S(T)=\Phi(T^q,T),\quad D(T)=l^2\Phi(R(T),T).
+\]
+As in Section~\ref{sec:1229-q256-bulk}, the coefficient norm
+satisfies \(N(D)(x)^q=x^{8192}N(S)(x)\).
+All roots on the source side have degree at most three over
+\(B\). If every irreducible factor of \(D\) has degree at
+most four, only its quartics give labels. After division by
+\(q\) modulo \(G=2^{1229}-1\) their coefficients count
+multiplicities, including coincident norms.
+
+\clearpage
+In the order \(01,02,03,12,13,23\) the minors satisfy
+\(p_{01}p_{23}+p_{02}p_{13}+p_{03}p_{12}=0\).
+Normalize the last nonzero minor to one. Solving this relation
+gives the following charts, with free parameters in \(B\).
+If both final minors vanish, at least one of \(p_{03},p_{12}\)
+vanishes. The omitted singleton \(p_{01}=1\) alone gives
+\(D=T^4\).
+\[
+\begin{array}{c|c|r|r|r}
+ &\text{minors}&\deg D&\text{added}&\text{meet }A\\\hline
+0&(ad+bc,a,b,c,d,1)&14&910588&67857\\
+1&(d,bc,b,c,1,0)&13&87342&6138\\
+2&(d,c,1,0,0,0)&12&530&40\\
+3&(d,c,0,1,0,0)&9&2072&0\\
+4&(d,1,0,0,0,0)&8&10&0
+\end{array}
+\]
+Use the least parameter tuple under simultaneous squaring in
+the polynomial basis \(\mathtt{11b}\). Put \(F=T^{14-\deg D}D\)
+and \(H_i=T^{q^i}+T\). Test
+\[
+                         F\mid(H_4H_3)^{16}.
+\]
+The two factors cover exactly the desired degrees and the
+power covers all multiplicities. Padding introduces no
+quartics. In chart 0 omit the previously tested cases with
+\(a\) of binary degree eight and \(D\mid H_4H_3\).
+
+For \(g=\gcd(F,H_4)\) put \(Q=g/\gcd(g,H_2)\).
+This is the squarefree quartic product. Separate it by
+traces as in the bulk search and record each norm.
+Replace \(F\) by \(F/Q\), then \(Q\) by \(\gcd(F,Q)\),
+until \(Q=1\). Count only nonempty rows. Independent NTL
+factorization checks the 1000542 added rows.
+
+\clearpage
+\paragraph{Two reductions.}
+Append these rows to the 13550405 bulk and 106366 joint
+equations through Section~\ref{sec:1229-q256-quartic}.
+Also run a restricted version omitting the 74035 added
+rows meeting \(A\). Begin with 6318143 individually resolved
+labels. Successive passes solving rows with just one distinct
+unresolved label give the following counts before stabilization.
+\[
+\begin{array}{l|rrrrr}
+\text{all}&493460&49368&2607&90&3\\
+\text{restricted}&470483&49190&2598&88&3
+\end{array}
+\]
+The coefficient is at most three and invertible modulo \(G\).
+Projecting away all resolved labels gives
+\[
+\begin{array}{l|rrr}
+&\text{components}&\text{equations}&\text{rank}\\\hline
+\text{all}&6215029&7226670&7226535\\
+\text{restricted}&6172670&7175842&7175707
+\end{array}
+\]
+Each component has at most 16 labels. For the matrix with
+one column per equation the product of squared column norms
+is at most 5832. Thus every nonzero minor has absolute value
+at most 76 by Hadamard's inequality and is a unit modulo
+\(G\). Expansion on one input weight column bounds the
+corresponding augmented minors by \(16\cdot2^{40}\cdot77<2^{56}\).
+
+Enumerate independent label bases as in
+Section~\ref{sec:1229-q256-hermitian}. Forcing each basis
+to zero includes an optimum, since any jointly vanishing
+set has an independent subset spanning it which extends
+to a basis. The exact minimum supports for the two degree-256
+numerator products in the bulk section and their union are
+\[
+\begin{array}{l|r|rrr}
+&\text{total rank}&\text{product}&\text{Seroussi}&\text{union}\\\hline
+\text{all}&14090206&17266690&17305646&32024690\\
+\text{restricted}&14016212&17271762&17310613&32035131 .
+\end{array}
+\]
+
+\clearpage
+\paragraph{Combining the systems.}
+Exclude every label occurring in the restricted system from
+pivot eligibility in Section~\ref{sec:1229-q256-paired}.
+Use the same priority queues for labels occurring just once
+among remaining rows. The first stall occurs after 1948156
+pivots. Whenever stalled, look at the interval of 64 row
+indices starting with the first remaining row, truncated
+at the end. Discard a remaining row in this interval maximizing
+\(32n_2+4n_3+n_4\), breaking ties by earliest index. Here
+\(n_i\) counts occurrences of eligible labels of current
+degree \(i\) in the row. Update the degrees and resume.
+
+This discards 1143 equations and gives 14670453 pivots,
+11276297 on the source side and 3395299 on the compact side.
+A second traversal verifies that each pivot occurs just
+once in its row and no earlier pivot occurs there. Hence
+reverse substitution works. All paired rows already avoid
+\(A\) by its definition. Consequently one can solve first
+the restricted system, then the paired equations in reverse
+order and finally the earlier block, giving
+\[
+ 14016212+14670453+6461648=35148313
+\]
+eliminations out of 134215680 labels. The remaining values
+suffice by the earlier whole-root expansion. This does not
+determine the orders of the two roots.
+
+\paragraph{Replay.}
+Use \texttt{scripts/check\_1229\_q256\_completion.py} with
+the five executables for \texttt{completion}, \texttt{bulk\_ntl},
+\texttt{components}, \texttt{peel} and \texttt{coverage},
+then the bulk (with \texttt{--forest}), quartic, paired and
+coverage replay directories in that order. The driver
+checks the streams, including 40 field identity tests, the
+component totals and the ordered paired pivot file.
