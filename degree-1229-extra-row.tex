@@ -1,0 +1,187 @@
+\clearpage
+\section{An extra row in the grid and an additive basis of 73 powers}
+\label{sec:1229-extra-row}
+
+\begin{theorem}
+Every field element is a sum of at most 73 powers of any fixed root
+$r$ of any irreducible degree-1229 binary pentanomial. For the
+639144 pentanomials passing the four known prime tests, 67 suffice.
+For Product the bound is 60 and for Seroussi and the seventh-power
+pair it is 56. Exactly 74 powers also suffice in the general case.
+Repetitions are allowed.
+\end{theorem}
+
+We first give the growth bound behind these improvements.
+Let $H$ be a multiplicative subgroup of size $m>1$ spanning a finite
+field of characteristic two additively. Put $q$ for the field size,
+$G=q-1$, and $v_j=|jH|$, where $jH$ consists of sums of exactly
+$j$ members, with repetitions.
+
+\begin{lemma}
+If $j=1$ or $(v_2-1)v_j>G$, then
+\[
+              v_{4j}\ge\min(mv_j/3,G/2).
+\]
+In particular $v_4\ge\min(m^2/3,G/2)$.
+\end{lemma}
+
+\begin{proof}
+Set $A=jH$, $v=v_j$ and $T=mv$. Consider the linear forms
+$h+Ya$ for $h\in H,a\in A$ and add one row of constant forms
+$c\in2H$, discarding duplicates. Let
+\[
+                  D=(H+H)/(A+A)
+\]
+with zero denominators always omitted. The original forms collide
+exactly at the parameters in $D$. The new slopes come from $3H/A$.
+
+If some $y=b/a\in3H/A$ lies outside $D$, all $T$ original values
+at $y$ are distinct. Multiplication by $a$ puts them in
+$aH+bA\subseteq4jH$. Henceforth assume $3H/A\subseteq D$.
+
+\clearpage
+\paragraph{A degree test at zero.}
+Suppose $D$ is proper, so $T\le q$ by injectivity at a missing slope.
+In fact $T\le G$ since $m>1$ is odd. Divide $X^q-X$ by the product
+of $X$ minus each distinct linear form in the enlarged list.
+The remainder $R(X,Y)$ has total degree at most $q$, and vanishes
+identically in $X$ at every $y$ outside $D$. The coefficient of
+$X^i$ has degree at most $q-i$ and at least $q-|D|$ zeros if nonzero,
+so $\deg_X R\le |D|$.
+
+We claim $|D|-1\ge T/2$. Otherwise $R(X,0)$ has degree below $T$,
+and each $h\in H$ occurs at least $v$ times in the specialized list.
+Thus $R(X,0)$ is the remainder of $X^q-X$ modulo $(X^m+1)^v$.
+The extra row also gives $R(c,0)=0$ for every $c\in2H$.
+
+Write $I=G/m$, let $B$ be the least power of two at least $v$ and
+$L=I\bmod B$. Here $v\ge m$ by translation and $L$ is odd.
+Since $X^q=X(1+(X^m+1))^I$, the remainder is
+\[
+               X\sum_{1\le i<v}\binom Li (X^m+1)^i .
+\]
+Indeed the factor with exponent $I-L$ is one modulo $(X^m+1)^v$.
+If $L\ge B/2$, the term with $i=B/2<v$ occurs by binary expansion,
+forcing degree at least $1+mB/2$ by the highest surviving term.
+This contradicts $|D|<1+T/2$. Therefore $0<L<B/2<v$ and
+\[
+                 R(X,0)=X^{1+mL}+X .
+\]
+All nonzero elements of $2H$ belong to the subgroup
+$J$ of order $\gcd(G,mL)=m\gcd(I,L)$.
+
+\clearpage
+\paragraph{Ruling out the small subgroup.}
+For $j=1$, the nonzero elements of $D=2H/2H$ lie in $J$.
+Since $3H/H=3H\subseteq D$, the nonzero elements of $3H$ lie in
+$J$ as well. Put $E=H\cup(H+1)$. Then
+\[
+      (E+E)/(H+H)\subseteq J\cup\{0\}.
+\]
+The translated direction lemma of Section~\ref{sec:1229-translated-directions}
+gives at least $m^2$ elements on the left. But
+$|J|+1\le mL+1<m^2$ since $L<v=m$.
+
+In the other case $I\ge v>L$ and $B$ is coprime to $I$.
+Thus $\gcd(I,L)$ divides the positive integer $(I-L)/B$ and
+\[
+               v_2-1\le |J|\le m(I-L)/B<G/v ,
+\]
+again impossible. This proves the claim.
+
+\paragraph{Counting images.}
+For a proper $D$ we now have at least $T/2$ nonzero slopes in it.
+If $D$ is the whole field we have $G$ nonzero slopes. Over these
+$s$ slopes the average number of ordered pairs of grid points with
+the same value of $h+ya$ is at most
+$T(1+(m-1)(v-1)/s)$, since each off-diagonal pair differing in
+both coordinates collides at just one slope. Cauchy--Schwarz gives
+an image of size at least $T/(1+T/s)$ for some such $y$.
+Writing $y=b/c$ with $b\in2H$ and $c\in2A$, we have
+$cH+bA\subseteq4jH$. For proper $D$ this gives $T/3$.
+For full $D$ it gives at least $\min(T/2,G/2)$.
+\end{proof}
+
+\clearpage
+\begin{proof}[Proof of the theorem]
+Use $H=\langle r\rangle$, $q=2^{1229}$, and the same four lower
+bounds $M$ on $m$ in the same row order as in
+Section~\ref{sec:1229-translated-directions}. All estimates below
+for $V_i\le v_i$ use integer floors. The lemma and interpolation
+from $H$ give
+\[
+        V_4=\lfloor M^2/3\rfloor,\qquad
+        V_2=\lfloor(M^2V_4)^{1/3}\rfloor .
+\]
+Apply the one-step growth estimate and the factor recovery bound
+of that section at $j=4$, then interpolate from $H$ to length 17:
+\[
+ V_5=\lfloor(V_4^{13}M/2)^{1/13}\rfloor,\quad
+ V_{17}=MV_4,\quad V_{16}=\lfloor(V_{17}^{15}M)^{1/16}\rfloor .
+\]
+Here $MV_4\le G$ and the recovery margins hold. Since
+$MV_{17}\ge G$, one-step growth at 17 gives
+$V_{18}=\lfloor(V_{17}^{51}G/2)^{1/52}\rfloor$.
+In row 0 use factor recovery at five to get $V_{21}=MV_5$.
+In rows 2 and 3 we have $(V_2-1)V_5>G$ and $MV_5<G$, so the new
+lemma applies at five and gives $V_{20}=\lfloor MV_5/3\rfloor$.
+\[
+\begin{array}{c|l|r}
+ \text{row}&\text{lengths}&\text{total}\\\hline
+ 0&17,18,18,21&74\\
+ 1&16,17,17,17&67\\
+ 2&20,20,20&60\\
+ 3&18,18,20&56
+\end{array}
+\]
+For each list of $s$ lengths we check $M^{s-2}\prod_i V_i>q^s$,
+counting repetitions. For each sumset the Fourier transform at
+a nonzero frequency is bounded by $\sqrt{qv_i/m}$ by invariance
+under $H$ and Parseval. Use this for $s-2$ factors and
+Cauchy--Schwarz with Parseval for the last two, as in
+Section~\ref{sec:1229-uniform-order-348}. The displayed test gives
+strict dominance of the constant term at every target.
+
+For row 0 also take lengths $17,17,17,21$. We have
+$64 M^2 V_{17}^3 V_{21}>q^4$. In the notation of
+Section~\ref{sec:1229-fourier-cancellation}, this gives
+$P/E>1/8>24/1229$. All four sets are closed under squaring.
+Cancelling the exceptional frequency orbit therefore allows either
+zero or one extra power, giving the bound of 73.
+\end{proof}
+
+\clearpage
+\paragraph{Primitive runs in five powers.}
+For each root there are more than $2^{679}$ starting points $z$
+such that
+\[
+                     z,zr,\ldots,zr^{p-2}
+\]
+are all primitive and all sums of five powers of $r$, where $p$
+is the smallest prime divisor of $m$. This is the maximum length by
+Section~\ref{sec:1229-primitive-runs}. The count exceeds $2^{681}$
+when $p=46703$. In rows 1, 2 and 3 it exceeds $2^{694}$,
+$2^{707}$ and $2^{713}$ respectively.
+
+Indeed the estimate for primitive starts at the end of
+Section~\ref{sec:1229-translated-directions} applies with $V=V_4$
+and the same bounds on $m$. It first counts primitive members of
+$r+4H$ and then uses the fraction of good starts in each coset
+containing such a member. Each of these cosets lies inside $5H$.
+
+\paragraph{Primitive spaces from five powers.}
+For every root, more than $2^{695}$ values $z\in r+4H$ have the first
+thirteen binary conjugates linearly independent with every nonzero
+combination primitive. For four-test survivors more than $2^{705}$
+values work in dimension fifteen.
+Apply the fourth moment argument of Section~\ref{sec:1229-primitive-runs}
+with the invariant set $4H$. For dimension $d=13$ or $15$ the count
+is at least
+\[
+ V_4\left(1-\sum_{i=0}^{d-1}2^{\max(0,i-1)}D_{V_4}(2^i)\right)
+\]
+with $M$ from row 0 or 1 respectively. The same linearized tests
+apply since their splitting degrees are prime to 1229.
+
+Run \path{scripts/check_1229_extra_row.py} to check the integer
+inequalities, the start counts and small examples of both grid cases.
