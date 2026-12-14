@@ -1,0 +1,175 @@
+\clearpage
+\section{Ten terms at each end and the last small weights through degree 3,000}
+\label{sec:quadratic-end-terms}
+
+\begin{theorem}
+Let \(g\) be a binary irreducible polynomial of degree \(2\le n\le3000\)
+with exponent gcd one and root order \(R\le n^2\).
+The largest possible degree under each weight limit is given below.
+The last row gives one order attaining each maximum.
+\[
+\begin{array}{c|rrrrrrrrrr}
+\text{weight limit}&3&5&7&9&11&13&15&17&19&21\\ \hline
+\max n&9&18&24&36&36&36&60&60&60&72\\
+R&73&219&221&1095&1095&1095&533&533&2501&1241
+\end{array}
+\]
+For \(100\le n\le3000\) there are at least ten interior terms
+within distance
+\[
+              \min\{138,\lfloor(n-1)/2\rfloor\}
+\]
+of each end. Both 100 and 138 are sharp in this range of computation.
+\end{theorem}
+
+For example, an irreducible binary pentanomial of degree 19 through
+3,000 with exponent gcd one must have order greater than \(n^2\).
+The table gives the same conclusion for all weights through 21
+starting at degree 73. These finite order bounds do not imply
+primitivity.
+
+\paragraph{Recovering a quotient from trace bits.}
+Write \(g(X)=E(X^2)+XO(X^2)\) with \(E(0)=1\). For a root \(z\),
+put \(w_j=\operatorname{Tr}_{2^n/2}(z^{-j})\) and let
+\[
+ W(X)=\frac{Xg'(X)}{g(X)}=\sum_{j\ge1}w_jX^j,
+ \qquad A(Y)=\sum_{i\ge0}w_{2i+1}Y^i .
+\]
+Logarithmic differentiation gives the first identity.
+Since \(w_{2j}=w_j\), we have \(W(X)=W(X^2)+XA(X^2)\).
+Multiplying by \(g\) and taking the odd part gives
+\[
+                   O(Y)=E(Y)\frac{A(Y)}{1+W(Y)} .
+\]
+In particular the first 64 odd trace bits determine \(O/E\)
+modulo \(Y^{64}\). The denominator is a unit and its inverse
+modulo \(Y^{64}\) equals
+\(\prod_{i=0}^{5}(1+W(Y)^{2^i})\).
+
+\paragraph{Testing a small number of terms.}
+If the quotient vanishes to this precision, inspect \(g\) directly.
+Otherwise factor out \(Y^s\) from the quotient and let \(T\)
+be the remaining unit modulo \(Y^{64-s}\).
+Use \(D=E\bmod Y^{64-s}\). The number of positive exponents
+through 127 is at least
+\[
+               1+\operatorname{wt}(D-1)
+                +\operatorname{wt}((TD-1)\bmod Y^{64-s}).
+\]
+The one counts the leading odd term at \(2s+1\).
+The remaining terms count even and odd positions separately,
+allowing some high even positions to be ignored.
+
+\clearpage
+To test whether the sum of the two weights can be at most eight,
+start with \(D=1\) and insert nonconstant terms in increasing order.
+Maintain \(V=TD-1\) to the indicated precision. Inserting \(Y^i\)
+costs one unit and adds \(Y^iT\) to \(V\). If the low \(i\) bits
+of \(V\) already cost the entire remaining budget, no insertion at
+\(i\) or later is possible. Those bits can never change again.
+At every node one may finish if the entire current \(V\) fits
+the remaining budget. This exhausts all possibilities for \(D\).
+A failed search proves the ten-term assertion through 127.
+Every success goes to direct inspection, as does every factor
+of degree below 255.
+
+\paragraph{One series division per order.}
+Use the order enumeration of Section~\ref{sec:quadratic-trace-extension}.
+Of 110,640 orders in range, 94,132 remain after the dilation test.
+Discarding 165 dense prime cases leaves 93,967 orders.
+Each discarded polynomial has all terms, so under a weight limit
+\(w\) its degree is at most \(w-1\).
+For each remaining \(R\), work in a binary field of degree
+\(n=\ord_R(2)\). Raise nonzero candidates to \((2^n-1)/R\)
+until the result \(z\) has exact order \(R\), checking the power
+\(R\) and every \(R/p\) for prime \(p\mid R\).
+For the minimal polynomial of \(z\), compute \(W\) modulo \(X^R\)
+by formal division in blocks of 64 bits. The constant of the divisor
+is one, so its inverse through 64 bits determines each successive
+quotient block from the low block of the current remainder.
+
+All roots of order \(R\) occur as \(z^u\) for units \(u\bmod R\).
+Read the required bits at indices \(uj\bmod R\), using \(n\bmod2\)
+at residue zero. Take the least unit in each doubling orbit, which
+must be odd and at most \(R/2\), and check the count \(\varphi(R)/n\).
+For direct inspections compute the minimal polynomial of \(z^u\).
+The totals are
+\[
+\begin{array}{r|r|r}
+ n&\text{orders}&\text{factors}\\ \hline
+2\text{--}254&1,669&74,904\\
+255\text{--}2000&47,484&15,924,415\\
+2001\text{--}2500&21,588&12,517,647\\
+2501\text{--}3000&23,226&16,141,821
+\end{array}
+\]
+
+\clearpage
+\paragraph{Where the tenth term occurs.}
+The following are all factors of degree at least 99 with fewer
+than ten positive exponents through \(B=\min(127,\lfloor(n-1)/2\rfloor)\).
+Here \(a_{10}\) denotes the tenth positive exponent.
+\[
+\begin{array}{r|r|r|r|r|r}
+ n&R&\operatorname{wt}(g)&B&\text{terms in }[1,B]&a_{10}\\ \hline
+99&6,497&37&49&9&52\\
+2340&1,065,873&1073&127&8&138\\
+2520&4,885,817&1169&127&9&132\\
+2520&4,885,817&1205&127&9&133
+\end{array}
+\]
+At degree 2,340 the first ten exponents are
+\[
+     40,64,100,108,109,120,123,124,128,138 .
+\]
+Thus the proposed interval through 138 works starting at degree
+100 and neither cutoff can be improved separately. The reciprocal
+also occurs in the search, which gives the result at both ends.
+The two intervals are disjoint, so there are at least 22 terms
+including the endpoints. The weight must be odd since \(g(1)\ne0\).
+Direct counting below degree 100 completes the table of last degrees.
+The order exclusion in Section~\ref{sec:quadratic-trace-extension}
+extends through 3,000 as a consequence.
+
+\paragraph{Reproduction.}
+Run
+\begin{verbatim}
+python3 scripts/check_quadratic_end_terms.py
+\end{verbatim}
+The verifier requires NTL, OpenMP and an x86-64 processor with
+PCLMULQDQ and BMI2. It tests the prefix routine on 6,500 generated
+inputs of weight at most ten including the constant. The separate
+\texttt{--sample} option checks every retained order through degree
+126 and the three orders 264,089, 1,065,873 and 4,885,817. At each
+of the resulting 12,797 factors it compares the 64 odd trace bits
+with a fresh series division of the individual minimal polynomial
+and counts the terms directly.
+
+\paragraph{How often does a trace prefix look sparse?}
+For \(n\ge255\) the decision to inspect directly is equivalent
+to the 64 odd bits being produced by some polynomial of degree
+at most 127 with constant one and at most nine other terms.
+The forward construction when \(A=0\) uses the polynomial one.
+Otherwise, given a successful \(D\), take
+\[
+ H(X)=D(X^2)+X^{2s+1}U(X^2),
+ \qquad U=TD\bmod Y^{64-s}.
+\]
+Its quotient of odd and even parts agrees with \(O/E\) modulo
+\(Y^{64}\). This forces the same trace prefix, since for
+\(B=O/E\) the logarithmic derivative is
+\(XB(X^2)/(1+XB(X^2))\).
+Conversely, the even part of any such polynomial gives a successful
+choice after truncation, unless its odd part is zero, which passes
+automatically.
+
+Consequently the fraction of all 64-bit strings passing this
+test is at most
+\[
+           2^{-64}\sum_{j=0}^{9}\binom{127}{j}
+                <1.039\cdot10^{-6}.
+\]
+Among the 44,583,883 factors tested at degrees 255 through 3,000,
+370,383 passed, over 7,990 times this upper bound in relative
+frequency. This compares two finite sets with uniform counting
+on each. No independence assumption on trace bits enters the proof.
