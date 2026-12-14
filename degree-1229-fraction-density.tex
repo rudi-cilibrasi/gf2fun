@@ -1,0 +1,201 @@
+\clearpage
+\section{Primitive fractions in the calibrated degree-1229 field}
+\label{sec:1229-fraction-density}
+
+Let $g$ be the certified primitive generator of
+Section~\ref{sec:1229-q1024-primitivity}. Consider the values
+\[
+             \mathcal F_h=\{A(g)/B(g)\},
+\]
+where $A,B$ are coprime nonzero binary polynomials of degree
+at most $h$, and every irreducible factor has degree dividing 20.
+Arbitrary multiplicities are allowed. The known logarithm table
+gives the exact order of any individual member.
+
+\begin{theorem}
+For $h=600,605,614$ more than $99.99\%$ of $\mathcal F_h$ is
+primitive. Among members passing the four known prime tests,
+more than $99.995\%$ are primitive. The numbers of primitive
+elements exceed $2^{737},2^{743},2^{752}$ respectively.
+\end{theorem}
+
+The counts give each field element weight one. Indeed two
+different reduced fractions cannot agree at $g$, since cross
+multiplication would give a nonzero polynomial of degree
+at most $2h<1229$ vanishing at $g$. These bounds concern the
+field values before restricting the weight of their minimal
+polynomials.
+
+\paragraph{Counting distinct factors.}
+Let $N=52377$ be the number of binary irreducibles of degree 20.
+Classify each fraction by the number $k\le60$ of distinct such
+factors present. Put $m_1,m_2,m_4,m_5,m_{10}=2,1,3,6,99$,
+respectively. For the smaller degrees let $S_j$ be the sum
+through degree $j$ of the coefficients of
+$\prod_d(1-X^d)^{-m_d}$ and let $\mu_j$ be the coefficient of
+$X^j$ in its reciprocal. By inclusion-exclusion the number of
+coprime pairs on those degrees with bounds $u,v$ is
+\[
+          D(u,v)=\sum_{j=0}^{\min(u,v)}\mu_j S_{u-j}S_{v-j}.
+\]
+
+\clearpage
+Let $P(i,a)$ count ordered compositions of $i$ into $a$
+positive parts, including the empty composition of zero.
+The class size $W_k$ is
+\[
+ \sum_{a+b=k}\binom Na\binom{N-a}b
+       \sum_{i,j=0}^{\lfloor h/20\rfloor}
+       P(i,a)P(j,b)D(h-20i,h-20j).
+\]
+Indeed $a,b$ count distinct factors in the numerator and
+denominator, while $i,j$ count them with multiplicity.
+
+Condition on the smaller factors and the multiset of signed
+multiplicities $c_1,\ldots,c_k$ at degree 20. Assign distinct
+degree-20 labels uniformly to these slots. Equal multiplicities
+give every fraction in the class the same number of assignments.
+If $x_i$ is the logarithm of the assigned value to base $g$,
+failure at a prime $p\mid 2^{1229}-1$ requires
+\[
+                  \sum_i c_i x_i=t\bmod p
+\]
+for a fixed $t$. Every $c_i$ is a unit modulo $p$ since
+$1\le |c_i|\le30$.
+
+\paragraph{The four known primes.}
+Write $x(P)$ for the logarithm of $P(g)$.
+For uniform independent degree-20 labels, bound the number of
+ordered quadruples with
+\[
+            x(P_1)+x(P_2)=x(P_3)+x(P_4)\bmod p
+\]
+by $E_p$. This also bounds the number of solutions with any
+four nonzero coefficients and any right side. In fact the sum
+of squares of pair counts for $ax(P_1)+bx(P_2)$ counts equal
+differences scaled by $a,b$. Cauchy--Schwarz bounds it by
+$E_p$ since scaling permutes the difference counts. A second
+Cauchy--Schwarz between the two pairs proves the assertion.
+
+Freeze all except four slots for $k\ge4$. The numerator of the
+conditional probability is still at most $E_p$ on dropping the
+label exclusions. Its denominator is $(N-k+4)_4$, where
+$(a)_b=a(a-1)\cdots(a-b+1)$.
+
+\clearpage
+The four bounds $E_p$, in increasing prime order, are
+\[
+\begin{array}{r|r}
+1&204121668409183\\
+2&161150851419937\\
+3&10771449838003\\
+4&10771510575625
+\end{array}
+\]
+For $m=\min(p,2^{21})$, histogram the labels in the bins
+$\lfloor m(x(P)\bmod p)/p\rfloor$ and square by cyclic
+convolution of length $m$, obtaining pair counts $a_j$.
+The first two bounds are exact sums $\sum_j a_j^2$.
+For the other two add $2\sum_j a_ja_{j-1}$ using cyclic indices.
+Indeed if two pair sums agree modulo $p$, the corresponding
+bin sums differ by at most one modulo $m$, since each pair
+loses less than two by rounding down.
+
+\paragraph{All remaining primes.}
+For every $p\mid C$ the $N$ logarithms are distinct modulo $p$.
+To check this simultaneously, take
+$M=(2^{1229}-1)/(36871\cdot46703)$ and
+$F(X)=\prod_P(X-x(P))$ over $\mathbb Z/M\mathbb Z$ on the degree-20
+labels. Multipoint evaluation gives
+$\gcd(M,\prod_P F'(x(P)))=1$. Each difference enters twice
+up to sign, proving the claim.
+
+We use the following concentration bound. If $k$ subsets of
+$\mathbb F_p$ each have odd size $N$ and $p>2kN$, the number of
+ways to obtain any specified sum, using one member per subset,
+is at most
+\[
+     B_k=[X^{k(N-1)/2}](1+X+\cdots+X^{N-1})^k .
+\]
+Here each slot uses the set of all $c_i x(P)$ modulo $p$.
+Allowing repeated labels can only increase the numerator.
+Consequently $B_k/(N)_k$ bounds the probability of failure at
+each prime of $C$. We include the concentration argument below.
+
+\clearpage
+\paragraph{Concentration proof.}
+First consider two nonempty subsets of sizes $a\ge b$ with
+$a+b<p$ and sum counts $r(x)$. For $1\le t\le b$ we have
+the truncated sum inequality
+\[
+                   \sum_x\min(t,r(x))\ge t(a+b-t).
+\]
+For $b=1$ this is equality. Otherwise translate the second
+set to make the intersection size $i$ strictly between zero
+and $b$. Such a translate exists since otherwise two distinct
+members of the second set would give identical translates
+of the first, impossible in a prime cyclic group.
+
+Write $U,I$ for the union and intersection and $L,R$ for
+the two differences. The sum counts after translation equal
+those for $(U,I)$ plus those for $(L,R)$, by expanding the
+indicator convolutions. If $i\ge t$ apply induction to $(U,I)$.
+If $i<t$ the first counts are at most $i$, so we can keep them
+all and truncate the second counts at $t-i$. The lower bound is
+\[
+         i(a+b-i)+(t-i)(a+b-2i-(t-i))=t(a+b-t).
+\]
+Two intervals attain equality by the triangular ends of their
+convolution. Thus the decreasingly sorted counts have every
+prefix sum bounded by that of the intervals. Indeed the sum
+of the largest $l$ entries equals
+\[
+      \min_{t\ge0}\left(lt+ab-\sum_x\min(t,r(x))\right)
+\]
+over integers, and the inequality for $t\ge b$ is equality.
+
+Induct on the number of sets to obtain the same prefix comparison
+with $k$ intervals. It is immediate for one set. For the largest
+$l$ entries we may assume $l\le k(N-1)+1$, since beyond this
+the interval prefix already contains the full mass. If $D$ is
+their set of indices, the desired sum is the scalar product of
+the first $k-1$ sum counts with the two-set counts for $D$ and
+the negative of the last set.
+
+\clearpage
+Sorting both lists in the same order can only increase the
+scalar product. By summation by parts, each can then be replaced
+by its interval counterpart, using induction for the first
+and the two-set comparison for the second. The size condition
+ensures $l+N<p$. The resulting scalar product is exactly the
+largest $l$ entries summed for $k$ intervals. Indeed, take the
+$N$-term intervals centered at zero and $D$ the $l$ closest
+integers to zero, breaking a tie toward one. The two interval
+convolutions are symmetric and nonincreasing away from their
+centers, which are zero and either zero or $1/2$. This follows
+by adding a centered interval one at a time and subtracting
+adjacent window sums. Both lists are thus sorted in the order
+$0,1,-1,2,-2,\ldots$ on their supports, without wraparound.
+Taking $l=1$ proves the claimed bound.
+
+\paragraph{Combining the tests.}
+Charge every fraction with $k<4$ to the first error term.
+There are at most thirteen distinct primes in $C$. With
+$T=\sum W_k$, the bounds for failures at the known primes
+and additional failures among the survivors are
+\[
+   D_1=\sum_{k<4}W_k+
+      \sum_{k\ge4}W_k\frac{\sum_p E_p}{(N-k+4)_4},
+   \qquad
+   D_2=13\sum_{k\ge4} W_k\frac{B_k}{(N)_k}.
+\]
+Here $p$ in $D_1$ runs only over the four known primes.
+For each height exact arithmetic gives $D_1+D_2<T/10000$
+and $D_2<(T-D_1)/20000$. The lower bounds on $T-D_1-D_2$
+give the stated counts.
+
+Run \path{scripts/check_1229_fraction_density.py} for the exact
+arithmetic, with \texttt{--energy} for the cyclic convolutions
+and \texttt{--derivative} for the separation product.
+The input logarithms are verified by
+\path{scripts/check_1229_complete_factor_base_logs.py}.
