@@ -3,6 +3,10 @@
 // g++ -O3 -march=native -std=c++17 -fopenmp FILE.cpp -lntl -lgmp
 // Input: generator modulus as a decimal integer. Arguments: starting odd-index
 // offset (first exponent = 2*offset+1), number of 65536-exponent blocks.
+// Optional --through-519 appends every qualifying (weight, exponent)
+// pair to its block's output line, in increasing exponent order.
+// With --nonunits as the only argument, compute minima for odd
+// multiples of each small prime below 2^30 directly with NTL.
 #include <NTL/GF2XFactoring.h>
 #include <NTL/ZZ.h>
 #include <algorithm>
@@ -143,11 +147,9 @@ struct Plane {
 };
 int main(int argc, char **argv) {
     ZZ mask;
-    if (argc != 3 || !(std::cin >> mask) || NumBits(mask) != N + 1)
-        return 2;
-    long base = std::stol(argv[1]), count = std::stol(argv[2]);
-    if (base < 0 || count < 1 || count > 20000 || base > 2000000000L ||
-        2 * (base + count * B) > 36871L * 46703)
+    bool list = argc == 4 && !std::strcmp(argv[3], "--through-519");
+    bool nonunits = argc == 2 && !std::strcmp(argv[1], "--nonunits");
+    if ((argc != 3 && !list && !nonunits) || !(std::cin >> mask) || NumBits(mask) != N + 1)
         return 2;
     GF2X mod;
     for (int i = 0; i <= N; i++)
@@ -156,6 +158,24 @@ int main(int argc, char **argv) {
     if (!IterIrredTest(mod))
         return 2;
     GF2XModulus field(mod);
+    if (nonunits) {
+        for (long p : {36871L, 46703L}) {
+            long least = N + 1, best = 0;
+            for (long m = p; m < (1L << 30); m += 2 * p) {
+                GF2X f = IrredPolyMod(PowerXMod(m, field), field);
+                if (deg(f) != N)
+                    return 2;
+                if (weight(f) < least)
+                    least = weight(f), best = m;
+            }
+            std::cout << p << " " << least << " " << best << std::endl;
+        }
+        return 0;
+    }
+    long base = std::stol(argv[1]), count = std::stol(argv[2]);
+    if (base < 0 || count < 1 || count > 20000 || base > 2000000000L ||
+        2 * (base + count * B) > 36871L * 46703)
+        return 2;
 
     std::vector<Plane> planes(N);
 #pragma omp parallel for
@@ -163,6 +183,7 @@ int main(int argc, char **argv) {
         planes[i].init(PowerXMod(2 * i + 1, field), field, base);
     std::vector<unsigned char> raw(8 * ((N + 7) / 8) * (B / 8));
     std::vector<Row> rows(B);
+    std::vector<int> weights(list ? B : 0);
 
     for (long j = 0; j < count; j++) {
 #pragma omp parallel for
@@ -202,13 +223,21 @@ int main(int argc, char **argv) {
                         abort();
                     }
                 }
-                if ((w < low || (w == low && m < cand)) && m % 36871 && m % 46703)
+                bool unit = m % 36871 && m % 46703;
+                if (list)
+                    weights[p] = unit ? w : 2000;
+                if ((w < low || (w == low && m < cand)) && unit)
                     low = w, cand = m;
             }
 #pragma omp critical
             if (low < least || (low == least && cand < best))
                 least = low, best = cand;
         }
-        std::cout << j << " " << least << " " << best << std::endl;
+        std::cout << j << " " << least << " " << best;
+        if (list && least <= 519)
+            for (long p = 0; p < B; p++)
+                if (weights[p] <= 519)
+                    std::cout << " " << weights[p] << " " << 2 * (base + j * B + p) + 1;
+        std::cout << std::endl;
     }
 }

@@ -1,0 +1,61 @@
+\clearpage
+\section{The low weights for thirty-bit logarithms}
+\label{sec:1229-log30}
+
+Keep the certified $q=1024$ generator $g$ of
+Section~\ref{sec:1229-odd-trace-scan}. Allow either sign, any cyclic
+shift and \emph{all} nonzero thirty-bit logarithms, giving
+\[
+ \mathcal A=\{g^{\pm 2^k m}:0\le k<1229,\quad 0<m<2^{30},\quad m\text{ odd}\}.
+\]
+Even positive words reduce to these by absorbing powers of two into
+the shift. Equivalently one can allow all nonzero signed binary words
+of length thirty with digits in $\{-1,0,1\}$, since their absolute
+values are below $2^{30}$.
+
+\begin{theorem}
+Among the $1\,319\,628\,701\,696$ elements of $\mathcal A$,
+exactly $1\,319\,564\,656\,048$ are primitive.
+The complete list of minimal polynomials of weight at most $519$,
+up to reciprocation, consists of the minimal polynomials of $g^m$
+in this table. All are primitive.
+\[
+\begin{array}{c|l}
+\text{weight}&m\\ \hline
+511&134630113\\
+513&606429755\\
+515&227272485\\
+517&48409063,\ 313809017,\ 354329303,\ 540000817\\
+519&831065121
+\end{array}
+\]
+Among nonprimitive elements the minimum weight is $549$.
+\end{theorem}
+
+\begin{proof}
+The collision argument of Section~\ref{sec:1229-odd-trace-scan}
+still applies since $(2^{614}+1)2^{30}<2^{1229}-1$.
+Thus every representative contributes $2458$ elements and exactly
+two distinct polynomials. Since $1229$ is prime all elements here
+have degree $1229$. The only primes of $2^{1229}-1$ below $2^{30}$
+are $36871$ and $46703$, with product larger than $2^{30}$.
+Their respective $14561$ and $11495$ odd multiples in the range
+have minimum weights $549$ and $549$ by direct minimal polynomial
+computation, attained at $490863623$ and $911409045$ respectively.
+This proves the counts and the nonprimitive assertion.
+
+For units, continue Section~\ref{sec:1229-first-511} from odd
+index $67324736$ with $7165$ more blocks of length $65536$,
+ending just before index $536890176>2^{29}$. Exactly eight
+blocks in the combined scans have minimum at most $519$.
+Rescanning these blocks and retaining every qualifying exponent
+gives one hit per block, as displayed. All hits lie below $2^{30}$.
+\end{proof}
+
+The extension weights in block order are in
+\path{data/degree-1229-log30.txt.gz}. The checker
+\path{scripts/check_1229_log30.py} reconstructs the ten witnesses
+by linear dependence of powers. For exhaustive replay supply
+\texttt{--backend} with the compiled \path{check_1229_odd_trace_scan.cpp}.
+Adding \texttt{--hits-only} limits replay to the eight indicated
+blocks and the two nonunit scans.
