@@ -21,8 +21,7 @@ by the following 859-bit multiple of $L_{61}$:
        \frac{L_{38424}}{L_{1249}},
        \frac{L_{3842}}{L_{121}}\right).
 \]
-If $d\le2^{75}$ then $d$ is prime and
-$k=tq$ with $q>U$ prime, $t\le30$ and $t\not\equiv2\bmod4$.
+Moreover $\ord_p(3^{2458G})>U$ for every prime $p\mid C$.
 \end{theorem}
 
 For a root $r$ of any of the 639166 irreducible pentanomials
@@ -31,37 +30,34 @@ coprime to $K$. Indeed $d\mid C$ and $d>1$ by
 Section~\ref{sec:1229-uniform-order-349}. Thus if $r$ passes
 the four known prime tests its order has the form
 $K(1+2458k)$ with the displayed restrictions.
-The number of possible multipliers through $2^{75}$ drops
-from 34 to 22.
-\[
-\begin{array}{c|rrrrr}
- \text{bound on }d&2^{71}&2^{72}&2^{73}&2^{74}&2^{75}\\\hline
- \text{upper bound on }t&1&3&7&15&30\\
- \text{number after the mod-four test}&1&2&5&11&22
-\end{array}
-\]
 
-\clearpage
+The proof strengthens Section~\ref{sec:1229-power-grid} in a
+different direction. That section restricts the primes through
+$2^{75}$ to 22 possible multipliers. Here we use its complete
+windows for primes of arbitrary size.
+
 \paragraph{The completed windows.}
 First let $d=p$ be prime. The order of two gives $2458\mid p-1$.
-For any prime $q$ such that $k/q$ is an integer dividing $L_{3842}$,
-the order of $3^{2458L_{3842}}$ modulo $p$ divides $q$.
-The gcd in Section~\ref{sec:1229-small-factor-floor} excludes one.
-Suppose $q>10^{15}$. The fifteen complete windows of
-Section~\ref{sec:1229-both-sides} apply. For the next six windows
-in Section~\ref{sec:1229-floor-70} we now have all $6\cdot88=528$
-products, each coprime to $C$. The final complete window there
-therefore gives $q>U$ without any residue restriction on $k/q$.
-This proves the assertion through $2^{75}$ by
-Section~\ref{sec:1229-neighbors-75}, which already gave
-$t\le55$ and $q>10^{15}$. The table follows by division and
-the same mod-four test.
+In the prime case we prove $k>U\gcd(k,G)$ even with $k$ replaced
+by $k_0=\ord_p(3^{2458})$. This suffices because $k_0\mid k$
+and $k_0/\gcd(k_0,G)=\ord_p(3^{2458G})$ divides $k/\gcd(k,G)$.
+In the window argument below use $k$ to denote $k_0$.
 
+If a prime $q>10^{15}$ divides $k$ with $k/q\mid L_{3842}$,
+then $3^{2458L_{3842}}$ has order dividing $q$ modulo $p$.
+The unit gcd excludes one, and the complete windows through $U$
+in Section~\ref{sec:1229-power-grid} exclude $q\le U$.
+
+\clearpage
 \paragraph{An argument without an upper bound on $p$.}
 Put $g=\gcd(k,G)$ and suppose $s=k/g\le U$.
-Since $g\mid L_{3842}$, Section~\ref{sec:1229-cofactor-shapes}
-gives a product above $10^{14}$ of primes above $10^7$ in $s$,
-counted with multiplicity. At most two such primes occur.
+The universal base in Section~\ref{sec:1229-cofactor-shapes}
+raises $3^{2458}$ to an exponent containing exactly the maximal
+prime powers through $\lfloor(C-1)/2458\rfloor$ on primes
+through $10^7$. Its order modulo $p$ is precisely the product
+of the primes above $10^7$ in $k$, counted with multiplicity.
+The same product occurs in $s$ because $g\mid L_{3842}$.
+The universal test bounds it strictly above $10^{14}$. At most two such primes occur.
 
 Suppose $s=brq$ with primes $10^7<r\le q$. Then
 $b\le4998$, $r\le\sqrt U<1960215876$ and
@@ -74,7 +70,6 @@ each prime power of $gb$ is at most $3842\cdot4998$, and
 $r$ is coprime to $gb$. This gives $x^q=1\bmod p$,
 contradicting the low window and gcd. This includes $r=q$.
 
-\clearpage
 \paragraph{One large prime.}
 Now $s=bq$ with a single prime $q>10^{14}$ and $b\le4998$.
 Use the following three steps in order.
@@ -104,7 +99,9 @@ larger than the wheel primes. The last row contradicts $s\le U$.
 The verifier computes $G$ one valuation at a time, considering
 only primes through 3842 since $G\mid L_{3842}$.
 
+\clearpage
 \paragraph{Composite divisors.}
+Return to $k=(d-1)/2458$.
 For composite $d\mid C$ each prime divisor is one modulo 2458
 and exceeds $B=1+2458U$. Then $d\ge(B+1)^2>2^{75}$ and
 \[
@@ -131,12 +128,90 @@ class in Section~\ref{sec:1229-neighbor-cover} or
 Section~\ref{sec:1229-neighbors-75}, and $D_a<2^{100}$.
 
 If $\Omega(C)=13$, at least $7,9,10$ factors with multiplicity
-respectively lie
-below the three thresholds. For each cutoff $D$ and claimed
+respectively lie below the three thresholds. For each cutoff $D$ and claimed
 count $j$, the verifier checks $(B+1)^{j-1}D^{14-j}>C$.
 
 \paragraph{Verification.}
 Run \path{scripts/check_1229_stripped.py} for the arithmetic
-and product checks. The 264 additional products are in
-\path{data/degree-1229-stripped.json}. Use \texttt{--replay}
-to repeat all six large searches with GMP-ECM 7.0.5.
+and product checks. This uses the full archive of
+Section~\ref{sec:1229-power-grid}. Use \texttt{--replay}
+to repeat the six large searches with GMP-ECM 7.0.5.
+
+\clearpage
+\subsection*{One exponent for simultaneous order transfers}
+
+Let $S$ be the set of all degree-1229 pentanomial roots.
+Choose one representative of each class under inversion and
+squaring, and list these $m=319583$ elements in any order.
+For a nonnegative integer $i$ put $x=K3^i$ and write
+\[
+       W_i(a_0,\ldots,a_l)=\prod_{j=0}^l a_j^{x^j},
+       \qquad c(a)=\ord(a^K).
+\]
+\begin{theorem}
+In every $U$ consecutive nonnegative indices there are at least
+$4791713849582566$ choices of $i$ for which
+\[
+      c(W_i(a_0,\ldots,a_l))=\operatorname{lcm}_{0\le j\le l}c(a_j)
+\]
+simultaneously for all of the following lists:
+\begin{enumerate}
+\item Every ordered pair of elements of $S$, including arbitrary
+orientations and conjugates.
+\item Every three distinct representatives in increasing or decreasing
+index order.
+\item Every consecutive block of the list of representatives,
+including blocks wrapping around the end, up to length $m$.
+\end{enumerate}
+If $a_0$ passes the four known tests, the full order of the product
+is the least common multiple of all the full orders.
+\end{theorem}
+
+In particular, starting the list with any four-test survivor gives
+a single sequence of products, one per prefix, each generating the
+same subgroup as its entire prefix. This also works for every
+cyclic shift starting with a survivor. It gives no assertion that
+these products themselves have five-term minimal polynomials.
+
+\clearpage
+\begin{proof}
+For any prime $p\mid C$ the preceding theorem gives
+$\ord_p(3^{2458})>U$. Hence the $U$ values of $x$ are distinct
+even modulo the subgroup $\langle-1,2\rangle$ of order 2458 in
+$\mathbb F_p^\times$. Indeed membership of a ratio in that
+subgroup would give $3^{2458(i-i')}=1\bmod p$.
+
+Write $p^e\parallel C$ and take logarithms $b_j$ of the elements
+to any common primitive base. Put $v=\min(e,\min_j v_p(b_j))$,
+taking the valuation of zero to be infinite.
+For $v=e$ the $p$-part of the equality is automatic. Otherwise
+it holds unless
+\[
+                  \sum_{j=0}^l (b_j/p^v)x^j=0\bmod p .
+\]
+At least one coefficient is nonzero. Thus this list costs at
+most $l$ indices for the prime $p$. For pairs, changing either
+orientation or conjugate multiplies the corresponding logarithm
+by a signed power of two modulo $p^e$. The possible nonzero
+roots of the linear equations for one ordered pair of classes
+lie in a single coset of $\langle-1,2\rangle$. Together they
+therefore cost at most one index.
+
+There are at most thirteen primes dividing $C$. A union bound
+over the three families costs at most
+\[
+    13\left(m^2+4\binom m3+m\sum_{l=1}^{m-1}l\right)
+      =495038986063720956
+\]
+indices. Subtracting from $U$ proves the count. Finally $K\mid x$,
+so the components at the four known primes agree with those of
+$a_0$. This proves the full-order claim.
+\end{proof}
+
+This extends the pair construction of
+Section~\ref{sec:1229-sparse-primitive-cover}.
+
+For pairs alone
+the bound leaves $499829372180482965$ choices in every interval,
+including a run of at least $376454$ consecutive good indices by
+counting gaps.
