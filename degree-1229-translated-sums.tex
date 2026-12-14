@@ -1,0 +1,108 @@
+\clearpage
+\section{Primitive sums in every window of 31 powers}
+\label{sec:1229-translated-sums}
+
+\begin{theorem}
+Let \(x\) have degree 1229 over the binary field and let
+\(z\) be any nonzero element of the same field
+\(\mathbb F_{2^{1229}}\). The following lower bounds count
+distinct primitive elements \(zP(x)\) with \(P\) monic
+irreducible over the binary field.
+\[
+\begin{array}{c|c|r}
+\deg P\text{ at most}&\text{weight at most}&\text{count}\\\hline
+24&\text{unrestricted}&22483\\
+25&13&4628\\
+30&11&12076
+\end{array}
+\]
+The last two rows use only degrees at least two.
+\end{theorem}
+
+In particular take \(z=x^j\) for any integer \(j\). Within
+the powers from \(x^j\) through \(x^{j+30}\), at least 12076
+sums of at most eleven distinct powers are primitive.
+Furthermore every basis
+\[
+                 u,ux,\ldots,ux^{1228}\qquad(u\ne0)
+\]
+contains in its binary span at least
+\(1199\cdot12076=14479124\) distinct primitive sums of this
+form, using \(z=ux^j\) for \(0\le j<1199\).
+The first occupied position recovers \(j\), since the selected
+polynomials have constant term one. The same argument gives
+5572112 primitive sums using windows of length 26 and at most
+thirteen terms. These weights concern coordinates in a basis.
+Primitivity of a pentanomial root remains open in degree 1229.
+
+\clearpage
+\paragraph{A sieve for a specified coset.}
+Let \(H\) have prime index \(p\) in the multiplicative group.
+For integer labels \(t\) choose finitely supported nonnegative
+vectors \(y_t\) on \(0,\ldots,L\), with \(L<1229\).
+Write \(T=\sum_t y_t\), \(Z=\sum_t\|y_t\|^2\) and
+\[
+ C_k(v,w)=2^{-k/2}\sum_{i=0}^{L-k}v_iw_{i+k}.
+\]
+Use the charges and cost
+\[
+\begin{aligned}
+ A_d&=2d\sum_t C_d(y_t,y_{t+1}),\\
+ B(J)&=1227Z+2\sum_{k=1}^L\left(
+ \frac{1+2^k}{J}C_k(T,T)-\sum_t C_k(y_t,y_t)\right).
+\end{aligned}
+\]
+For any collection of distinct monic irreducibles of degrees
+at most \(L\),
+\[
+                  \sum_{zP(x)\in H} A_{\deg P}\le B(p).
+\]
+
+Indeed use the directed moment of
+Section~\ref{sec:1229-directed-moment} with label \(t\)
+placed at \(z^{-t}H\). In the term for \(P\) at displacement
+\(d=\deg P\), multiplication by \(P(x)H\) carries each
+label \(t\) to the coset of \(t+1\) whenever \(zP(x)\in H\).
+These edges form a matching between the two copies of the
+labels. The constant one in every character sum similarly
+gives all loops \(t\to t\).
+
+\clearpage
+Even if the cosets coincide, the matching bound holds.
+At each coset and position combine the label entries by
+taking the square root of the sum of their squares.
+Cauchy--Schwarz bounds the sum of matched products by the
+product of the two combined entries. The squared norm is
+still \(Z\) and the sum over cosets is at most \(T\)
+coordinatewise. Thus the trivial character costs at most
+the displayed positive correlation term in \(B(p)\).
+Keeping the loops and the indicated prime terms and dropping
+all other nonnegative averaged terms proves the inequality.
+
+\paragraph{Combining the primes.}
+By Section~\ref{sec:1229-order-358701} the two smallest primes
+are 36871 and 46703 and there are at most fifteen others,
+each exceeding \(J_1=55\cdot10^{20}\). For the two small
+primes take \(J_2=41200\), since the sum of their reciprocals
+is at most \(2/J_2\). Use separate vectors for the large and
+small classes with \(L=156,54\) respectively. Both costs
+are positive. With \(N_d\) the counts from
+Section~\ref{sec:1229-short-primitive}, take the ceiling of
+\[
+ \sum_d N_d\min(1,A_{d,1},A_{d,2})
+              -15 B_1(J_1)-2 B_2(J_2).
+\]
+Every nonprimitive value is charged by at least one subgroup,
+and each surviving weight is at most one. Evaluation is
+injective by degree, proving the table.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_translated_sums.py}.\par
+The weights are stored in
+\path{data/degree-1229-translated-sums.json}
+with two systems of vectors per row in large then small
+order. Each triple \((t,i,a)\) sets the entry at label \(t\)
+and position \(i\) to \(a/10^7\), with an extra divisor
+\(\sqrt2\) for odd \(i\). Other entries are zero.
+The verifier uses exact correlations scaled by
+\(2^{80}10^{14}\).

@@ -278,6 +278,8 @@ Updated 14 December 2026. Every positive degree through 1,228 has a verified pri
 
 **Eleven trace classes eliminate 72,786,043 degree-32 values simultaneously.** Four more classes save 11,229,573 values, leaving 61,429,637 degree-32 values and 699,252 linear norms for the two degree-1,229 roots. Their orders remain open. [Proof](results.pdf#page=1623) · [Verifier](scripts/check_1229_q256_trace.py) with `--classes 11`
 
+**Every window of 31 powers of any degree-1,229 element gives at least 12,076 primitive sums of at most eleven powers.** The bound holds even after multiplying the whole window by an arbitrary nonzero field element. Windows of 26 powers give 4,628 primitive sums of at most thirteen powers. These term counts refer to the sums in the power basis. [Proof](results.pdf#page=1626) · [Verifier](scripts/check_1229_translated_sums.py)
+
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 
 **In every sufficiently large degree $n$, at least $2^{0.54429n}$ primitive binary polynomials have at most $0.219019n$ terms.** The same count holds within that many coefficient changes of any monic constant-one template. Combining two distributions and permuting their positions allows the proof to bound both Fourier generating functions at the same angle. [Proof](results.pdf#page=1122) · [Interval bounds and exact checks](scripts/check_rotated_shells.py)
