@@ -1,0 +1,266 @@
+\clearpage
+\section{Residues of the remaining orders and 3199 generators}
+\label{sec:1229-order-358376}
+
+Write \(2^{1229}-1=KC\) as in Section~\ref{sec:1229}, and put
+\[
+ U=650614524985883676,\qquad V=1791614524602130446,
+ \qquad J=1+2458V.
+\]
+
+\begin{theorem}
+Every prime divisor of \(C\) exceeds \(4403788501472036636269=J\).
+The 639144 pentanomials passing the four known tests all have
+root order greater than \(2^{358.376}\). If \(\Omega(C)=13\),
+the counts of prime factors, with multiplicity, below
+\(2^{73},2^{74},2^{75},2^{76},2^{80}\) are at least
+\(6,10,11,12,13\) respectively.
+\end{theorem}
+
+\paragraph{Which prime orders remain?}
+Use the base \(z=3^{2458L_{3842}}\), where
+\(L_n=\operatorname{lcm}(1,\ldots,n)\).
+Suppose for some \(p\mid C\) prime, \(q=\ord_p(z)\) is prime
+and \(U<q\le V\). We first show that \(q\bmod345\) belongs
+to the following set \(R\) of 78 classes. Start with the units
+congruent to \(8,11,13,14\) modulo 15 and remove
+\[
+                 59,89,119,149,179,193,209,223,239,269.
+\]
+For this we use the first 49 products of each of 30 native
+stage-two windows, including 16 products per window beyond the
+33 needed for multiplier one. The requested endpoints are
+\[
+ (4998+377i)10^{14}\quad(4\le i\le12),\qquad
+ (9622+377i)10^{14}\quad(0\le i\le22).
+\]
+Between the two runs use the complete 96-product bridge from
+Section~\ref{sec:1229-order-358182}. The effective intervals
+overlap. The final six are
+\[
+\begin{array}{rr}
+1565399999470949424&1603114525376942796\\
+1603099999315986954&1640814525221980326\\
+1640799999161024484&1678514525067017856\\
+1678499999006062014&1716214524912055386\\
+1716199998851099544&1753914524757092916\\
+1753899998696137074&1791614524602130446
+\end{array}
+\]
+
+\clearpage
+All 1470 prefix products are units modulo \(C\). In the notation
+of Section~\ref{sec:1229-small-factor-floor}, the common wheel
+\(P=2119382265\) is divisible by 345 and
+\(q=2s+(2m+1)P-2a\). Reducing the CRT sumset for \(a\)
+modulo 345 gives just \(165,180\). With \(s\) ranging over
+the last 39 of the 88 sorted shifts, \(2(s-a)\) gives precisely
+\(R\). A shift among the first 49 would contradict the unit
+products. The bridge rules out every shift there.
+
+\begin{proof}[Proof of the theorem]
+By Section~\ref{sec:1229-order-358182}, for \(p\le2^{75}\)
+we have \(p=1+2458tq\), \(q=\ord_p(z)>U\) prime, \(t\le23\).
+Since \(p\equiv\pm1\bmod8\), \(t\not\equiv2\bmod4\).
+As \(V<3U\), a prime \(p\le J\) would require \(t=1\)
+and \(q\le V\). But each \(r\in R\) gives
+\(\gcd(1+2458r,15)>1\). This proves the prime bound.
+Each survivor order contains \(K\) and a prime of \(C\).
+Now \((KJ)^{1000}>2^{358376}\), and for each claimed count
+\(k\) at exponent \(b\), \((J+1)^{k-1}2^{b(14-k)}>C\).
+\end{proof}
+
+For \(q\le V\) here are the counts \(n\) of classes \(r\in R\)
+with \(\gcd(1+2458tr,345)=1\), and the possible residues of \(p\)
+modulo 120 after imposing the condition modulo eight.
+We omit \(t=1,16\) with zero classes. For \(t\ge9\) the
+condition \(q\le V\) is automatic through \(2^{75}\).
+\[
+\begin{array}{rrl|rrl}
+ t&n&p\bmod120&t&n&p\bmod120\\\hline
+ 3&54&7,103&12&62&49,97\\
+ 4&19&17&13&19&23\\
+ 5&56&71&15&74&31\\
+ 7&19&119&17&42&47,119\\
+ 8&34&17,113&19&19&47\\
+ 9&74&7,79,103&20&55&41\\
+ 11&34&23,119&21&34&79,103\\
+ &&&23&36&23,47
+\end{array}
+\]
+
+\clearpage
+\paragraph{Stripping small prime powers without a size limit.}
+For \(T=U,V\), define \(G_T\) by
+\[
+ G_T=\gcd\left(\frac{L_{2955727}}{L_{c_1}},
+               \frac{L_{38424}}{L_{c_2}},
+               \frac{L_{3842}}{L_{c_3}}\right),\qquad
+\begin{array}{c|rrr}
+ T&c_1&c_2&c_3\\\hline
+ U&6506&1626&157\\
+ V&17916&4479&434
+\end{array}
+\]
+Here \(G_U\) has 246 bits and contains \(L_{31}\) as a factor,
+while \(G_V=7451163720\).
+
+\begin{theorem}
+For every prime \(p\mid C\), \(\ord_p(3^{2458G_U})>U\).
+For every divisor \(d>1\) of \(C\), write \(d=1+2458k\),
+\(g=\gcd(k,G_V)\). Then \(k/g>U\). If \(k/g\le V\), then
+\(d\) is prime and \(k/g=bq\) with \(b=1,2\), \(q>U\) prime,
+\(q\bmod345\in R\). In particular \(k/g>V\) whenever
+\(g\equiv1\bmod15\) and \(8\nmid g\).
+\end{theorem}
+
+\begin{proof}
+For prime \(d=p\), take either \(h=k\) or \(h=\ord_p(3^{2458})\).
+Suppose \(s=h/\gcd(h,G_T)\le T\). As in
+Section~\ref{sec:1229-stripped}, the product of the prime factors
+above \(10^7\) in \(s\) exceeds \(10^{14}\).
+There are at most two. If \(s=brq\) with \(10^7<r\le q\)
+prime, then \(b\le17916\), \(r\le\sqrt V<1960215876\),
+\(q<1.3\cdot10^{12}\). The low exponent there contains
+\(\gcd(h,G_T)br\), since \(r\) is coprime to the other factors,
+whose product divides \(L_{3842}b\) with prime powers at most
+\(3842\cdot17916\). The low window and gcd rule this out.
+
+Thus \(s=bq\) with one large prime. Apply the three steps
+of that section with successive strict lower bounds
+\(10^{14},4\cdot10^{14},4120699807673212\) on \(q\).
+Division gives \(b\le c_i\) at step \(i\), so the relevant
+exponent contains \(b\gcd(h,G_T)\). The final complete
+windows through \(U\) give \(q=\ord_p(z)>U\).
+This precludes \(T=U\), and leaves \(b\le2\) for \(T=V\).
+
+\clearpage
+For \(h=k,T=V\) we obtain the stated residue condition.
+If \(b=2\) then \(8\mid g\), since \(8\parallel G_V\)
+and \(k/g\) is even. If \(b=1\) and \(g\equiv1\bmod15\),
+then \(p=1+2458gq\) is divisible by three or five.
+For composite \(d\), use \(d\ge(J+1)^2>1+2458VG_V\).
+\end{proof}
+
+\paragraph{An explicit smaller generating set.}
+\begin{theorem}
+From the 3200 period masks in Section~\ref{sec:1229-order-358182}
+remove any one of its 300 eligible masks, for example 8245.
+The remaining 3199 values generate \(\mathbb F_{2^{1229}}^\times\).
+\end{theorem}
+\begin{proof}
+Mask 2 remains, so the index is coprime to \(K\).
+The dependency calculation loses at most one listed value
+of degree 13, two of degree 26 and two of degree 52. Select
+10446 retained values by reducing the original counts by
+exactly these amounts. Use the directed test with the weights
+of Section~\ref{sec:1229-order-358111} and the new counts,
+including the corresponding change in the number of unlisted
+irreducibles. With \(B=4390647896705826399005\) one gets
+\[
+ Q(B)\le1227<Q(B+1),\qquad
+ 1227.00603<Q(J)<1227.00604 .
+\]
+As the score increases with the proposed index, a proper
+index is at most \(B\), yet must contain a prime exceeding
+\(J>B\).
+\end{proof}
+
+Thus for a four-test survivor \(r\) it would suffice to exhibit
+one exponent \(e_P\) for each retained mask with
+\(P(a)^K=(r^K)^{e_P}\), where \(a\) is the period in the
+same field. The left sides generate the subgroup of order \(C\).
+The proof does not supply these logarithms.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_order_358376.py}.
+Use \texttt{--export masks.txt} to write the 3199 inputs,
+\texttt{--eligible choices.txt} for all permitted deletions,
+or \texttt{--projected --logs} with log files to check a transfer.
+The \texttt{--replay} option recomputes the 30 prefixes with
+GMP-ECM 7.0.5. Earlier windows have their own replays.
+
+\clearpage
+\subsection*{Simultaneous order transfers for triples and quadruples}
+
+Fix a list of the \(m=319583\) representatives of degree-1229
+pentanomial roots modulo inversion and squaring. Write
+\(c(a)=\ord(a^K)\). For a positive integer \(i\) take \(x=Ki\)
+and form
+\[
+                 W_i(a_0,\ldots,a_l)=\prod_{j=0}^l a_j^{x^j}.
+\]
+Call a list successful if
+\(c(W_i)=\operatorname{lcm}_{0\le j\le l} c(a_j)\).
+As in Section~\ref{sec:1229-stripped}, if \(a_0\) passes the
+four known tests, success also gives the least common multiple
+of the full orders, since \(K\mid x\).
+
+\begin{theorem}
+In every interval of \(2^{80}\) consecutive positive integers
+more than one percent of the indices \(i\) work simultaneously
+for the following families.
+\begin{enumerate}
+\item Every ordered pair of pentanomial roots.
+\item Every ordered triple of representatives, allowing
+repetitions and independent inversions, with Frobenius exponents
+in arithmetic progression modulo 1229.
+\item Every consecutive block of representatives up to length
+\(m\), including wraparound, after replacing the entry at
+position \(j\) within the block by its \(u v^j\)-th power,
+where \(u,v\) are arbitrary signed powers of two.
+\end{enumerate}
+Further, for each four-element subset of representatives
+prescribe up to three ordered lists using its elements once
+each, with arbitrary individual inversions and conjugations.
+More than a \(2^{-66}\) fraction of the indices modulo \(C\)
+work simultaneously for these lists and the three families.
+\end{theorem}
+
+\begin{proof}
+Fix \(p^e\parallel C\). For a list take discrete logarithms
+in a common primitive base. Unless all logs vanish modulo \(p^e\),
+divide out their largest common power of \(p\) and reduce
+modulo \(p\). Failure at \(p\) requires that the resulting
+nonzero polynomial of degree at most \(l\) vanish at \(Ki\).
+This costs at most \(l\) classes modulo \(p\). Multiplying
+all logs by a common signed power of two leaves these classes
+unchanged.
+
+\clearpage
+The signed powers of two form a group of size 2458 modulo \(p\).
+After removing the common multiplier, pairs need at most 2458
+choices for the second entry. For triples the multipliers
+reduce to \((1,v,\pm v^2)\), giving at most \(2\cdot2458\)
+choices. For a block only \(v\) matters. The total number of
+bad classes per prime is at most
+\[
+ A=2458\left(m^2+4m^3+m\sum_{l=1}^{m-1}l\right)
+   =361031878524145972088.
+\]
+To use this count on a short interval we need more than the
+individual bound \(p>J\). We have
+\[
+                 \sum_{p\mid C}\frac1p\le\frac{12}J+\frac{J^{12}}C .
+\]
+Indeed \(J^{13}<C<J^{14}\). For at most twelve factors the
+claim follows immediately. For thirteen, count multiplicities
+and keep their product fixed. Replacing any two real factors
+\(a,b\ge J\) by \(J,ab/J\) increases the reciprocal sum by
+\((a-J)(b-J)/(Jab)\). Repeat until twelve equal \(J\).
+Thus for \(N=2^{80}\) the number of bad indices is at most
+\[
+        A\left(N\left(\frac{12}J+\frac{J^{12}}C\right)+13\right)
+                     <0.99N .
+\]
+
+For the extended family the cost per prime is at most
+\[
+               D=A+9\binom m4=4272662084031724780793<J.
+\]
+The Chinese remainder theorem gives a proportion at least
+\((1-D/J)^{13}>2^{-66}\) modulo \(C\).
+\end{proof}
+
+This conclusion concerns the orders of products. Their minimal
+polynomials need not be pentanomials.
