@@ -1,0 +1,222 @@
+\clearpage
+\section{Exact products of primitive quadratic places in degree 1229}
+\label{sec:1229-quadratic-products}
+
+Let $g$ be the primitive generator of Section~\ref{sec:1229-complete-factor-base-logs}.
+Call $P(g)$ a label when $P$ is a monic irreducible binary polynomial
+of degree 40. These polynomials split into quadratics over
+$\mathbb F_{2^{20}}$. Write $G=2^{1229}-1=KC$ with $K$ the product
+of the four known primes. A signed label is a label or its inverse.
+
+\begin{theorem}
+For every nonzero field element $x$, the following hold.
+\begin{enumerate}
+\item For any 91 prescribed signs there are more than $2^{1461}$
+sets of 91 distinct labels that can be assigned to the signs with
+signed product $x$.
+\item For any 99 prescribed signs there are more than $2^{1678}$
+sets of 99 distinct labels with signed product $x$ such that
+every label, every product of two different labels and every quotient
+of two different labels is primitive. The signed factors can be
+ordered, carrying their signs with them, so that every nonempty
+proper prefix and suffix has primitive product.
+\item There are more than $2^{1773}$ reduced formal fractions
+$A/B$ giving $x=A(g)/B(g)$ with $A,B$ square-free products of
+50 and 49 such irreducibles respectively. They have all the preceding
+primitivity properties, with the positive factors first.
+In particular $A(g)$ and $B(g)$ are both primitive.
+\end{enumerate}
+\end{theorem}
+
+Thus even for the unknown orders of the sparse roots, one can require
+a chain of primitive intermediate values right up to the last factor.
+The result counts representations. It does not locate a chain for a
+given sparse root. The full product is excluded from the primitivity
+conditions, and the individual logarithms can lie outside the solved
+catalogue of Section~\ref{sec:terminal-census}.
+
+\paragraph{One label.}
+For $d=40,60$ let $n_d$ count binary irreducibles of degree $d$ and put
+\[
+ \rho_d=\frac{1228\cdot2^{d/2}+2^d-dn_d}{dn_d}.
+\]
+Write $a=n_{40}=27487764474$, $b=n_{60}=19215358392200893$,
+$\rho=\rho_{40}<0.001173$ and $\tau=\rho_{60}<0.000001145$.
+
+\clearpage
+For uniform $P$ of degree $d$ and any nonprincipal multiplicative
+character $\chi$, one has
+$|\mathbb E\chi(P(g))|\le\rho_d$.
+Indeed $g$ has degree 1229 over $\mathbb F_{2^d}$ and the character
+lifts nontrivially by the surjective norm to the binary target field.
+Apply Katz's estimate as in Section~\ref{sec:binary-norm-cover}
+to the line $g+c$, then discard the $2^d-dn_d$ constants of smaller
+degree. The remaining norms are $P(g)$ with multiplicity $d$.
+Here the counts follow from $\sum_{e\mid d}e n_e=2^d$.
+
+By Section~\ref{sec:1229-floor-70} there are at most thirteen
+prime factors of $C$, each above $2^{70}$. Define
+\[
+ S=\sum_{p\mid K}1/p+13\cdot2^{-70},\qquad
+ \delta=S+17\rho,\qquad \beta=S+17\rho^2 .
+\]
+A random label fails primitivity with probability at most $\delta$.
+For the product or quotient of two independent labels the bound is
+$\beta$. Indeed the failure at $p$ is membership in the index-$p$
+subgroup. Its indicator is the average of the $p$ characters trivial
+on that subgroup. Independence multiplies the bounds on the
+nonprincipal terms. All draws here are with replacement.
+
+\paragraph{Mixing at a prescribed full product.}
+Write $f(\chi)=\mathbb E\chi(P(g))$ at degree 40.
+Equality between two products of 30 labels implies equality of the
+underlying monic polynomials since $1200<1229$. Unique factorization
+and character orthogonality give
+\[
+ \sum_\chi |f(\chi)|^{60}\le G\,30!/a^{30}.
+\]
+For $\ell\ge60$ put $E_\ell=G\,30!\rho^{\ell-60}/a^{30}$.
+For any $\ell$ signs the probability of a specified signed product
+differs from $1/G$ by at most $E_\ell/G$, since inversion conjugates
+the character means. We call $G$ times the probability the mass.
+For 91 terms a specified pair of underlying labels coincides with
+probability $1/a$. Freeze that pair and apply the upper estimate
+to the remaining 89 terms. The distinct mass is at least
+\[
+          1-E_{91}-\binom{91}2(1+E_{89})/a>0.975 .
+\]
+Multiplication by $a^{91}/(G\,91!)$ proves the first count.
+
+\clearpage
+\paragraph{Keeping all 99 labels and signed pairs primitive.}
+Put $L=99$ and let $u\le\delta$ be the actual probability of
+a nonprimitive label. After freezing $k$ inputs use
+\[
+ D(k,t)=\binom{L-k}{t+1}\delta^{t+1}+
+ \sum_{j=0}^{t}\binom{L-k}{j}\delta^j E_{L-k-j}.
+\]
+The mass for the prescribed product with all $L-k$ remaining labels
+primitive is at least $(1-u)^{L-k}-D(k,t)$ for odd $t$ and at most
+$(1-u)^{L-k}+D(k,t)$ for even $t$.
+Indeed truncate inclusion-exclusion on the bad single labels.
+For each specified set of $j$ failures, freeze those inputs as well.
+The resulting mass differs from $u^j$ by at most $u^j E_{L-k-j}$.
+The two consecutive Bonferroni bounds for the independent draws
+differ by the first term in $D$ with $u$ in place of $\delta$.
+
+Use the lower bound at $(0,7)$. For each pair and either its product
+or its quotient, freeze the pair on failure and apply the upper
+bound at $(2,6)$, ignoring the single tests on the frozen pair.
+With $B=L(L-1)\beta$, the surviving mass is at least
+\[
+ (1-\delta)^L\left(1-\frac{B}{(1-\delta)^2}\right)
+              -D(0,7)-B D(2,6)>0.02046 .
+\]
+Here the two main terms were combined before replacing $u$ by
+$\delta$, since the parenthesis is positive. The pair tests force
+distinct labels.
+
+\paragraph{Ordering the factors.}
+For a given subset of $j$ positions, $3\le j\le L-2$, the mass for
+the prescribed product with nonprimitive signed subproduct is at most
+\[
+                    S+17(\rho^j+\rho^{L-j}+E_L).
+\]
+Indeed at $p$ expand the product condition by all characters $\chi$
+and the subgroup condition by the $p$ characters $\psi$ of order
+dividing $p$. For fixed $\psi$ the absolute summands before averaging
+over $\psi$ are
+$|f(\chi\psi)|^j |f(\chi)|^{L-j}$.
+The two principal positions together contribute 1 if $\psi=1$ and
+at most $\rho^j+\rho^{L-j}$ otherwise. On the remaining positions
+H\"older's inequality bounds the sum by $E_L$ using the nonprincipal
+$L$th moment for each factor.
+
+\clearpage
+Summing over prefixes and suffixes of these lengths costs mass
+less than $0.00927$. Lengths one and two already pass. To handle
+length $L-1$, call a signed factor $v$ unsuitable as an endpoint
+if $x/v$ is nonprimitive. Each prime excludes at most one endpoint
+because all quotients of distinct signed factors are primitive.
+At most 17 positions are unsuitable.
+
+Randomly permute the signed factors. With probability at least
+$1-34/99$ both endpoints are suitable. For each fixed permutation
+the preceding intermediate bounds still hold with the permuted
+sign pattern. Thus the mass allowing a suitable ordering is at least
+\[
+                  (1-34/99)\cdot0.02046-0.00927>0.00416 .
+\]
+For the split into 50 positive and 49 negative positions, permute
+within each group. Each unsuitable position now costs at most $1/49$
+in endpoint probability. Using $1-17/49$ instead gives mass above
+$0.00409$ using the unrounded bounds. In either argument the average
+over permutations is a lower bound on the mass admitting some order.
+Multiply by $a^{99}/G$ and divide by $99!$ for sets or by $50!49!$
+for reduced fractions. This proves the remaining counts.
+
+\section{Matching all four known prime components at height 600}
+\label{sec:1229-four-prime-fractions}
+
+\begin{theorem}
+For every nonzero $x$ there are more than $2^{672}$ distinct values
+$y=A(g)/B(g)$ with 15 degree-40 irreducibles on each side, all 30
+different, satisfying
+\[
+       y^C=x^C,\qquad \operatorname{ord}(x/y)=C,\qquad
+       \operatorname{ord}(y)=C\operatorname{ord}(x^C).
+\]
+There are also more than $2^{684}$ such values with 15 degree-40
+factors upstairs and 12 degree-40 and two degree-60 factors downstairs.
+In this second family the two sides, each individual factor and
+every product or quotient of two distinct factors all have primitive
+evaluations.
+\end{theorem}
+
+For every root passing the four known tests, $y$ is primitive.
+The residual $x/y$ generates the entire subgroup of order $C$.
+As both factors involve this subgroup, the order of $x$ on it
+can still be deficient. The fourth prime logarithm of $x$ need
+not be available for the existence statement.
+
+\clearpage
+\paragraph{The four-prime filter.}
+Use the notation of Section~\ref{sec:1229-quadratic-products}.
+Write $e$ for $K$ times the product of the character bounds on
+the independent factors. For either family, measure mass now by
+$K$ times probability. Matching $y^C=x^C$ means matching the
+logarithm modulo $K$, so the mass is at least $1-e$.
+For each prime $p\mid C$ exclude the two possible failures
+\[
+              \log_g y\equiv 0\ \text{or}\ \log_g x\pmod p .
+\]
+Each combined class modulo $Kp$ has mass at most $1/p+e$ by
+orthogonality. Thus the three order conditions retain mass at least
+$1-e-26(2^{-70}+e)$, using $\gcd(K,C)=1$.
+For the uniform family $e=K\rho^{30}$. Repeated factors cost at most
+$\binom{30}2(1+K\rho^{28})/a$ by freezing the pair, leaving mass
+above $0.452$.
+
+\paragraph{The mixed family.}
+Here $e=K\rho^{27}\tau^2$. With the denominator inputs inverted,
+test a product with coefficients in $\{0,1,-1\}$ on the 29 signed
+logarithms. If the largest coefficient class has size $29-j$, the
+mass matching modulo $K$ but failing this primitivity test is at most
+\[
+                     F(j)=S+17(e+\rho^j+2\rho^{29-j}).
+\]
+Indeed in the two-character calculation let $\chi$ now range over
+the characters of order dividing $K$. For nontrivial $\psi$ of
+order $p$, only $\chi=\psi^{-c}$ can make a class of coefficient
+$c$ principal. The remaining positions give the indicated powers of
+$\rho$. All nonexceptional terms together cost at most $e$.
+For $\psi=1$ the principal contribution is 1 before averaging.
+Apply this with $j=1,2,14$ to the singles, signed pairs and two sides.
+The remaining mass exceeds $1/8$ after subtracting
+$29F(1)+29\cdot28F(2)+2F(14)$. The pair tests ensure distinctness.
+
+For the two counts multiply the mass by $a^{30}/(K(15!)^2)$ and
+$a^{27}b^2/(K\,15!12!2!)$ respectively. Both fractions have height
+600, so cross multiplication of degree at most 1200 proves injectivity
+on reduced fractions. All numerical inequalities in both sections are
+checked by \path{scripts/check_1229_quadratic_products.py}.
