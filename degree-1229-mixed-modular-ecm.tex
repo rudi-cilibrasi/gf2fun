@@ -1,0 +1,93 @@
+\clearpage
+\section{Two independent modular parameters for the degree-1229 cofactor}
+\label{sec:1229-mixed-modular-ecm}
+
+\begin{theorem}
+The modular curve $M=X_1(2,12):v^2=u^3-u^2+u$ has rank at least
+two over $\mathbb Q(2^{1/6},\sqrt{1229})$. Both independent
+parameters admit simultaneous reduction at every prime of the
+unresolved cofactor $C$.
+\end{theorem}
+
+\begin{proof}
+Let $d=2458$ and put
+\[
+ \begin{aligned}
+ a&=361262460921028252710099836182263805044927535,\\
+ b&=2610157803718587195192512939572654558087359538.
+ \end{aligned}
+\]
+The positive integer $c$ defined by
+$c^2=a^4-da^2b^2+d^2b^4$ exists by direct squaring of the
+integer \texttt{W} in the verifier. Thus
+\[
+ (x,y)=(a^2/b^2,ac/b^3),\qquad y^2=x^3-dx^2+d^2x.
+\]
+This point was found with PARI/GP's \texttt{ellheegner}.
+The change $X=9x-3d$, $Y=27y$ gives
+$Y^2=X^3+54d^2X+189d^3$ with nonintegral $X$.
+The Nagell--Lutz theorem proves infinite order. Transport to $M$
+gives $T=(x/d,y/(d\sqrt d))$.
+
+With $z=2^{1/6}$ and $F=\mathbb Q(z)$ take the
+\href{https://github.com/rudi-cilibrasi/gf2fun/blob/19c4640f7b3d7b4fc331015807eb59c58d3a78ec/degree-1229-sextic-modular-ecm.tex}{sextic parameter}
+$S=(1-z^4/2,z(1-z^2/2))$.
+Its good reductions at $z=13\bmod41$ and $z=16\bmod47$
+have orders eight and forty-eight. The different three-primary
+parts rule out torsion. The discriminant
+of $Z^6-2$ is supported on two and three, so $F$ is unramified
+at $1229$. In particular $\sqrt{1229}\notin F$.
+As $\sqrt2\in F$, the involution fixing $F$ and negating
+$\sqrt{1229}$ fixes $S$ and negates $T$.
+Subtracting the conjugate of any relation proves independence.
+
+Modulo $C$ use $2^{6^{-1}\bmod 1229}$ for the sixth root and
+\[
+ \sqrt d=2^{615}\sum_{j=1}^{1228}
+                   \left(\frac{j}{1229}\right)2^j .
+\]
+Direct squaring and unit checks verify these choices.
+\end{proof}
+
+\clearpage
+\subsection*{Twenty curves and sixty Montgomery probes}
+Take $iS+jT$ for $1\le i\le5$, $1\le j\le4$, in that order
+with $j$ varying fastest. Use the specialization and the three
+twist inputs of the linked sextic construction
+at each index $k=4(i-1)+j$. Over every residue field at $p\mid C$,
+the twenty curves are nonsingular, have pairwise distinct
+$j$-invariants and avoid all $1618$ earlier invariants of that
+section, including the six multiples of $S$. The verifier checks
+each difference product is a unit and verifies the subgroup
+$\mathbb Z/2\times\mathbb Z/12$ directly on each curve.
+
+For $f(X)=X^3+AX^2+BX$ let $Q$ have order twelve as before.
+Set
+\[
+ e=x(6Q),\quad \lambda=x(3Q)-e,\quad A_M=(A+3e)/\lambda .
+\]
+The checks $f(e)=0$, $\lambda^2=f'(e)$ and invertibility of
+$\lambda$ give
+\[
+             f(e+\lambda w)=\lambda^3(w^3+A_M w^2+w).
+\]
+Thus the three inputs $x_i$ give Montgomery coordinates
+$w_i=(x_i-e)/\lambda$ on the appropriate twists. The product of
+the three $f(x_i)$ is a nonzero square by the earlier twist
+identity. At least one input per triple lies on the original
+curve over each residue field.
+
+GMP-ECM 7.0.5 used $B_1=10^6$ and $B_2=1045563762$ for all
+sixty probes. No factor of $C$ was found. For a positive control
+the same conversion on $2S$ with the first twist input at $k=2$,
+$B_1=10000$, $B_2=2000000$, recovered the planted factor
+$10543179280661916121033$ of the enlarged modulus in stage two.
+These runs leave the sparse root orders unresolved.
+
+\begin{flushleft}
+\path{scripts/check_1229_mixed_modular_ecm.py} checks the
+arithmetic and the transcripts in
+\path{data/degree-1229-mixed-modular-ecm.log.gz}.
+Use \texttt{--ecm} with the GMP-ECM executable to repeat the
+searches and compare the stage-two products.
+\end{flushleft}

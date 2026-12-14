@@ -1,0 +1,185 @@
+\clearpage
+\section{A uniform order bound and growth beyond six summands}
+\label{sec:1229-uniform-order-348}
+
+\begin{theorem}
+Every root of an irreducible binary pentanomial of degree $1229$
+has order greater than $2^{348}$. Its order component coprime to
+the four known primes exceeds $2^{77}$ for each of the eleven
+reciprocal pairs missing one of those primes.
+\end{theorem}
+
+\begin{proof}
+Put $n=1229$, $G=2^n-1$ and $K$ equal to the four-prime product.
+For each exceptional pair use the notation of
+Section~\ref{sec:1229-uniform-order-extension}. Write
+$s=r^K$, $g=s^{2458}$ and $\ord(s)=1+2458u$.
+Append a fourth rectangle starting at the preceding endpoint:
+\[
+ L=16760415977723658240,\quad B=2973210240,\quad J=2^{34}.
+\]
+For $u=L+i+Bj$, $0\le i<B$, $0\le j<J$, we would have
+\[
+                 g^i=s^{-1-2458L}(g^{-B})^j.
+\]
+Both $L$ and $B$ are divisible by $1021020$, leaving $536739840$
+baby positions per pair after the same wheel restrictions.
+The eleven searches had 15340788 Bloom positives and 5 equal
+fingerprints. All full field comparisons ruled out equality.
+The endpoint controls in smaller rectangles recovered both planted
+matches in each field.
+Hence $u\ge L+BJ=67839778957452902400$, giving
+\[
+ \ord(s)\ge D:=166750176677419234099201>2^{77},\qquad
+ \ord(r)\ge M:=(K/46703)D>2^{348}.
+\]
+Section~\ref{sec:1229-floor-70} gives more than $M$ for every
+other pair.
+\end{proof}
+
+\begin{flushleft}
+\path{scripts/check_1229_uniform_order_348.py} checks the bounds
+and \path{data/degree-1229-uniform-order-348.csv}.
+Pass \texttt{--backend} with the compiled interval program for
+the eleven new searches, adding \texttt{--also-previous} to repeat
+the preceding thirty-three as well.
+\end{flushleft}
+
+\clearpage
+\subsection*{A growth estimate for sums of powers}
+Let $H$ be a multiplicative subgroup of size $m$ spanning a finite
+field of characteristic two additively. Write $G$ for the size of
+the full multiplicative group. Put $v_j=|jH|$, where repetitions are
+allowed. For every $j\ge1$,
+\[
+ v_{j+1}\ \ge\ v_j\left(\frac{mG}{G+(v_j-1)(m-1)}\right)^{1/(4j+2)}.
+\]
+
+\begin{proof}
+For $m=1$ both sides equal one. Otherwise put $A=jH$, $t=4j+2$ and $D_0=(A+A)/(H+H)$ with zero
+denominators omitted. We first show
+\[
+                 |tH|\ge\frac{v_jmG}{G+(v_j-1)(m-1)}.
+\]
+If $D_0$ is proper, it is invariant under multiplication by $H$,
+so it cannot be invariant under translation by one. Otherwise all
+translations by elements of the additive span preserve it.
+Take $a\in A+A$, $b\in H+H$ nonzero in the denominator with
+$1+a/b\notin D_0$. The map
+$(x,y)\mapsto bx+(b+a)y$ is injective on $A\times H$
+by the definition of $D_0$. Its image lies in $tH$ by distribution.
+If $D_0$ is the field, average the collision count of $x+\lambda y$
+over nonzero $\lambda$. Its mean is
+$v_jm(1+(v_j-1)(m-1)/G)$ since each pair differing in both
+entries collides at exactly one slope. Cauchy--Schwarz gives the
+required image size for some $\lambda=a/b$.
+Scaling by $b$ puts the image in $4jH\subseteq tH$.
+
+For completeness use the minimal expansion argument of
+\href{https://arxiv.org/abs/1101.3507}{Petridis}.
+Choose nonempty $X\subseteq A$ minimizing
+$\rho=|X+H|/|X|\le v_{j+1}/v_j$.
+For any finite $C$, $|X+H+C|\le\rho|X+C|$.
+Indeed add the translates indexed by $c\in C$ in order.
+If $Y\subseteq X$ is the portion already covered after translation
+by $c$, the new contribution on the left is at most
+$|X+H|-|Y+H|\le\rho(|X|-|Y|)$.
+Iteration gives $|tH|\le |X+tH|\le\rho^t v_j$ as desired.
+\end{proof}
+
+The right side is nondecreasing in $1\le m\le G$ and
+$1\le v_j\le G+1$ separately.
+Use $j=6$, $m=M$ and the lower bound $V_6$ of
+Section~\ref{sec:1229-primitive-runs}. Thus $|7H|>2^{709}$
+for $H=\langle r\rangle$ for every root above.
+
+\clearpage
+\subsection*{Optimal covers starting from every sparse root}
+For each optimal step and version of
+Section~\ref{sec:1229-conjugate-cover}, take any one successful
+small-prime coordinate pair. For every root $r$ considered here,
+more than $2^{686}$ distinct $z\in8H$ attain that optimum
+simultaneously at all $2^{40}$ primitive starts
+$zr^{Ki}$, $0\le i<2^{40}$. In particular this includes the
+twenty-two pentanomials missing a known prime.
+
+\begin{proof}
+Use $P=36871$, $Q=46703$, $D'=785535015$ and the active-prime
+convention of Section~\ref{sec:1229-conjugate-cover}. Let $B'$
+be the bound from Section~\ref{sec:1229-floor-70}. Take
+$x\in r+7H$. With the unrounded growth inequality evaluated
+at the integer lower bounds $M,V_6$ and then rounded down,
+write $V_7$ for the resulting bound. It gives
+\[
+ \left((2\cdot 2^{1229}/M^2+3\sqrt{2^{1229}})/V_7\right)^{1/4}
+ <\epsilon=92\cdot10^{-9}.
+\]
+The loss from zero and all inactive cofactor primes is at most
+$1/V_7+13(D'/B'+\sqrt{D'}\epsilon)<0.034$
+by the same Fourier argument.
+
+If one small prime is missing, first require its coordinate
+to lie in the signed doubling orbit of the desired residue.
+This orbit has $2n$ elements. Applying the Fourier estimate
+as a lower bound gives a fraction at least
+$2n/Q-\sqrt{2n}\epsilon$ before the preceding losses
+(charge the missing constant term at zero to $1/V_7$).
+More than $0.018$ remains. On multiplying by a uniform $h\in H$,
+the missing coordinate stays fixed and determines a unique
+simultaneous signed rotation. Matching the other coordinate
+has probability at least $1/Q$. With both primes active the
+joint fraction $(1-0.034)2n/(PQ)$ is even larger than $0.018/Q$.
+
+For $a$ active cofactor primes this gives at least
+\[
+ |7H|\frac{0.018}{Q}
+ (1-D'/p_3)(1-D'/p_4)(1-2^{40}D'/B')^a
+\]
+distinct outputs $z=xh$ by the same preimage bound. Use $V_7$
+for $a\le1$. Otherwise use $|7H|\ge |6H|$ with
+$m=(K/Q)(B')^2$ and take $a=13$ in the probability.
+Both estimates exceed $2^{686}$. The starts are distinct by
+the projected order bounds, and multiplication by $H$ preserves
+$8H$. The original primitivity question remains open.
+\end{proof}
+
+\clearpage
+\subsection*{Additive bases from every irreducible pentanomial}
+\begin{theorem}
+Every element of $\mathbb F_{2^{1229}}$ is a sum of $120$ powers of
+any fixed root $r$ of any irreducible degree-$1229$ binary pentanomial.
+For a four-test survivor, $100$ powers suffice. Repetitions are allowed.
+In particular this applies to each prescribed primitive element.
+\end{theorem}
+
+\begin{proof}
+Write $q=2^{1229}$. Take four $H$-invariant sets $A_i$.
+For a nonzero frequency $b$, put
+\[
+ F_i(b)=\sum_{x\in A_i}(-1)^{\operatorname{Tr}(bx)}.
+\]
+This is constant on the $m$ frequencies of $bH$.
+By Parseval its absolute value is at most
+$\sqrt{q|A_i|/m}$. Use this bound for two factors and
+Cauchy--Schwarz with Parseval for the remaining two. Thus
+\[
+ \sum_{b\ne0}\left|\prod_i F_i(b)\right|
+       \le \frac{q^2}{m}\sqrt{\prod_i|A_i|}.
+\]
+If $m^2\prod_i|A_i|>q^4$, the zero frequency strictly dominates
+in the Fourier inversion formula for the number of representations
+of any desired element as $x_1+x_2+x_3+x_4$ with $x_i\in A_i$.
+
+For $A_i=(4j_i+2)H$ the initial step of the growth proof gives
+\[
+ |A_i|\ge
+ \left\lfloor\frac{v_{j_i}mG}{G+(v_{j_i}-1)(m-1)}\right\rfloor .
+\]
+The right side is nondecreasing in both inputs.
+For all roots use $m=M$ as lower bound and $j_i=7$ throughout,
+using $V_7$ above. For survivors use $m=KB'$ as lower bound
+and $(j_i)=(5,6,6,6)$ with the bounds $V_5,V_6$ of
+Section~\ref{sec:1229-primitive-runs} evaluated at this $m$.
+The verifier checks the strict product inequalities with integers.
+The resulting totals are $4\cdot30=120$ and $22+3\cdot26=100$.
+\end{proof}

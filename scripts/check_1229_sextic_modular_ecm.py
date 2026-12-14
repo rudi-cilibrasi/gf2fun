@@ -39,24 +39,28 @@ def specializations(n, count):
     for _ in range(count):
         point = add(point, seed, division(2, 3, n), n)
         check(point is not None, "the modular parameter reached infinity")
-        u, v = (point[0]+division(1, 3, n)) % n, point[1]
-        check((v*v-u*(u*u-u+1)) % n == 0, "incorrect modular multiple")
-        t = division(4*v, u*v*v-u-3*v*v-1, n)
-        a, b = (t*t-2*v*t-2) % n, -(t*t-1)*(v*t+1)**2 % n
-        j = division(256*(a*a-3*b)**3, b*b*(a*a-4*b), n)
-        shift = division(a, 3, n)
-        short = (b-a*shift) % n
-        x = (t+1)*(v*t+1) % n
-        y = t*x % n
-        check((y*y-x*(x*x+a*x+b)) % n == 0, "incorrect order-twelve candidate")
-        q = (x+shift) % n, y
-        check(multiply(12, q, short, n) is None and multiply(4, q, short, n) is not None,
-              "incorrect order of Q")
-        six = multiply(6, q, short, n)
-        check(six is not None and six[1] == 0, "incorrect order of 6Q")
-        # (0,0) in the original coordinates is a different rational two-torsion point.
-        unit(six[0]-shift, n)
-        yield a, b, j
+        yield specialize(n, point)
+
+
+def specialize(n, point):
+    u, v = (point[0]+division(1, 3, n)) % n, point[1]
+    check((v*v-u*(u*u-u+1)) % n == 0, "incorrect modular multiple")
+    t = division(4*v, u*v*v-u-3*v*v-1, n)
+    a, b = (t*t-2*v*t-2) % n, -(t*t-1)*(v*t+1)**2 % n
+    j = division(256*(a*a-3*b)**3, b*b*(a*a-4*b), n)
+    shift = division(a, 3, n)
+    short = (b-a*shift) % n
+    x = (t+1)*(v*t+1) % n
+    y = t*x % n
+    check((y*y-x*(x*x+a*x+b)) % n == 0, "incorrect order-twelve candidate")
+    q = (x+shift) % n, y
+    check(multiply(12, q, short, n) is None and multiply(4, q, short, n) is not None,
+          "incorrect order of Q")
+    six = multiply(6, q, short, n)
+    check(six is not None and six[1] == 0, "incorrect order of 6Q")
+    # (0,0) in the original coordinates is a different rational two-torsion point.
+    unit(six[0]-shift, n)
+    return a, b, j
 
 
 def twists(n, a, b, k):
