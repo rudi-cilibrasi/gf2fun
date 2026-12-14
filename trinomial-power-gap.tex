@@ -1,0 +1,130 @@
+\clearpage
+\section{A strict gap for trinomials outside arithmetic progression}
+\label{sec:trinomial-power-gap}
+
+For $4\mid d$ consider $h=X^d+X^j+X^2$ with $2<j<d$ odd.
+For a binary outer polynomial $M$ write
+\[
+ B_h(M)=\sum_{i:\,[Y^i]M=1}\operatorname{wt}(h^i).
+\]
+This upper bound on the weight of $M(h)$ counts cancellations within
+each power and adds the resulting weights.
+
+\begin{theorem}
+If $j\ne d/2+1$, then uniformly in $d,j$, for all but $o(k)$ indices
+$0\le i\le k$,
+\[
+ \operatorname{wt}(h^i)\ge k^{\log_2(1.54)-o(1)}.
+\]
+Among monic $M$ of degree $k$, at most $2^{o(k)}$ have
+$B_h(M)<k^{1.62293}$. Thus outside arithmetic progression this
+method cannot match the bound $k^{1.620284}$ achieved for
+$2^{k-o(k)}$ primitive compositions in
+Section~\ref{sec:progression-primitive-compositions}.
+\end{theorem}
+
+For $d=k^{1+o(1)}$ this separates the exponents $0.811465$ and
+$0.810142$ in terms of $n=dk$. The result permits further cancellation
+between different powers. It does not give a lower bound for the
+minimum weight of a primitive polynomial.
+
+\paragraph{Parity sections.}
+Remove $X^2$ and write
+\[
+ D=1+X^a+X^{2b},\qquad a=j-2,\quad b=d/2-1,\qquad H=1+X^b .
+\]
+Here $a,b$ are odd, $a\ne b$, and $D=H^2+X^a$.
+For a nonzero Laurent polynomial $P$ split $PD^e$ uniquely as
+$P_0^2+XP_1^2$ for each $e=0,1$. Call its nonzero sections $P_i$
+the children for that bit. For any $m\ge0$,
+\[
+ \operatorname{wt}(PD^{2m+e})
+       =\sum_{i:P_i\ne0}\operatorname{wt}(P_iD^m).
+\]
+Multiplication of $P$ by a monomial only permutes and shifts the
+sections. We ignore such shifts below.
+
+\clearpage
+\paragraph{Three types.}
+Call $P$ type A if, up to a monomial, it is $D^\epsilon R^2$
+with $\epsilon=0$ or $1$. Call $HP$ for $P$ of type A special,
+and all remaining polynomials ordinary. The first two types
+are disjoint by the multiplicity at one since $D(1)=1$ and
+$H$ vanishes simply there. Assign values
+\[
+ c(\mathrm A)=1,\qquad c(\mathrm{ordinary})=1.28,\qquad
+ c(\mathrm{special})=1.38 .
+\]
+These are bounded above by the weight since monomials are type A.
+
+For each bit let $S_e$ be the sum of the children's values.
+In either order we have the following componentwise lower bounds:
+\[
+\begin{array}{c|cc}
+ \text{parent}&\multicolumn{2}{c}{\text{two sums}}\\\hline
+ \mathrm A&1&2.38\\
+ \mathrm{ordinary}&2&2\\
+ \mathrm{special}&2&2.28
+\end{array}
+\]
+Indeed one child alone means $PD^e$ is a square up to a monomial,
+forcing type A since $D$ is square-free. For type A the two-child
+bit gives $R,HR$. They cannot both be type A by multiplicity at one.
+If $HR$ is type A then $R$ is special, since $H$ is square-free and
+coprime to $D$. If $R$ is type A then $HR$ is special by definition.
+Otherwise two values of at least $1.28$ suffice.
+
+For a special parent choose the bit giving $HD$ times a square.
+Put $c=(a-b)/2\ne0$. Separating the terms of $HD=H^3+X^a H$
+gives, up to monomials and a common multiplier, the two sections
+\[
+            U=H+X^{c+b},\qquad V=H+X^c .
+\]
+If both resulting children were type A, either $UV$ or $UVD$
+would be a square up to a monomial, by multiplying the children.
+But $UV=D+X^c H^2$ has both parities. For even $c$ its odd
+part is $X^a$ and its even part is $(1+X^c)H^2$.
+For odd $c$ its even part is $H^2$ and the odd part is nonzero
+since it evaluates to one at one. Also
+$UVD=D^2+X^cH^2D$ has nonzero odd part since $D$ has both parities,
+and its even part evaluates to one at one. This proves the table.
+
+\clearpage
+\paragraph{Passing from the table to typical powers.}
+Set $s=1/100$ and $r=1.54$. For each row with parent value $v$
+and entries $l,u$ the numerical inequality is
+\[
+          \frac{(rv/l)^s+(rv/u)^s}{2}<1 .
+\]
+The verifier \path{scripts/check_trinomial_power_gap.py} checks all
+three by rational upper bounds on hundredth roots, and checks
+$r^{100000}>2^{62293}$.
+
+For uniform $i$ in $[0,2^L)$ we claim
+\[
+ \mathbb E\operatorname{wt}(PD^i)^{-s}
+                   \le (c(P)r^L)^{-s}.
+\]
+At $L=0$ this is the weight bound on the parent value. For the
+induction condition on the low bit $e$. Write $v_i$ for the child
+values and $W_i$ for their weights after multiplication by the
+same remaining random power of $D$. Convexity gives
+\[
+ \mathbb E\left(\frac{\sum W_i}{S_e}\right)^{-s}
+ \le\sum_i\frac{v_i}{S_e}\mathbb E(W_i/v_i)^{-s}
+ \le r^{-s(L-1)} .
+\]
+No independence between the children is needed. Averaging over the
+bit and using the table proves the claim.
+
+With $P=1$, the fraction of weights below $r^L2^{-\sqrt L}$ is
+at most $2^{-s\sqrt L}$ by Markov's inequality. Taking
+$L=\lceil\log_2(k+1)\rceil$ proves the first assertion.
+Since $\log_2 r>0.62293$, a polynomial below the stated sum
+threshold can use only $o(k)$ of the typical indices. Even including
+all exceptional indices this allows only $o(k)$ terms and hence
+$2^{o(k)}$ choices by the binomial bound.
+
+The parity hypothesis matters in the argument. For example
+$(1+X+X^4)^5$ has seven terms while $(1+X+X^2)^5$ has nine.
+The former has even $b$, outside the table's hypotheses.
