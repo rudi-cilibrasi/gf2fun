@@ -1,0 +1,82 @@
+\clearpage
+\section{Two short reductions of the Seroussi root}
+\label{sec:1229-seroussi-shorter}
+
+Let $r$ now be the root of $T^{1229}+T^{15}+T^6+T^2+1$ in the
+same generator model. Relative degrees are over $\mathbb F_{2^{20}}$. The two quotients below yield a common
+test on $82$ products. Two occurrences of relative degree two
+distinguish one reduction from the other.
+
+\begin{theorem}
+For $j=972,172$ there are signed identities
+\[
+ r^{2^{j+30}}=g^{z_j}
+ \prod_{i=0}^3\prod_{F\in\mathcal S_{j,i}} F(g)^{(-q)^i}.
+\]
+Each has the four counts of
+Section~\ref{sec:1229-product-shorter}, totalling $2180153621$
+occurrences. For $j=172$ all are relative cubics. For $j=972$
+all are relative cubics except two relative quadratics in
+$\mathcal S_{972,3}$. In particular the ratio of the two
+signed products (excluding $g^{z_j}$), raising the second to the power $2^{800}$
+before division, is primitive.
+\end{theorem}
+
+\begin{proof}
+Factor the archived quotients
+\[
+       A_1(g)A_2(g)=g^s r^{2^j} B(g)U(g)V(g)
+\]
+with the same large degrees $480,480,240$. Using hexadecimal masks
+inside brackets, the remaining factors are
+\[
+\begin{array}{c|r|l|l}
+ j&s&U&V\\\hline
+ 972&3427&[3][7]^2[\mathtt{6cd}][\mathtt{117555}]&
+  [\mathtt{165}][\mathtt{187}]\\
+ 172&3874&[2][3]^3[\mathtt{1f0cdd}]&
+  [\mathtt{1d85}][\mathtt{8c93}]
+\end{array}
+\]
+The two factors of $V$ have binary degrees $8,8$ in the first
+case and $12,15$ in the second. The logarithms of the factors of
+$U$ are in the linear base. Put $e_j=-s-\log_g U(g)$.
+The two numerators undergo three halvings and $B$ undergoes two.
+Direct expansion and the three maximal-subfield exclusions as in
+Section~\ref{sec:1229-product-shorter} certify all $4237422$ final
+lines across the two identities. Thus
+$z_j=q^3e_j+965801533440h$ and the two factors of $V$ account for
+the stated exceptions in the first identity.
+
+\clearpage
+Let $\mathcal D$ denote the $41$ coefficients $c$ of $h$ obtained
+by the two stopping rules in Section~\ref{sec:1229-product-shorter}.
+After bringing both identities to the same power of the root,
+all the corresponding products have the form
+\[
+ r^{2^{1002}}g^{-t},\qquad
+ t=2^{972-j}(q^3e_j+ch),\qquad c\in\mathcal D .
+\]
+The verifier takes these $82$ shifts and zero. All $3403$ pairwise
+differences are units modulo $G$. Dividing any two of the products
+cancels the root, leaving a primitive power of $g$. This includes
+the comparison between the fully expanded products in the theorem.
+\end{proof}
+
+\begin{corollary}
+At least $69$ of the $82$ products are primitive. Among the $36$
+ones with at most $3089$ occurrences, at least $23$ are primitive.
+If $r$ is imprimitive, these lower bounds increase to $70$ and $24$.
+\end{corollary}
+\begin{proof}
+All $83$ shifts pass the four known prime tests. Each of the at most
+thirteen remaining primes excludes at most one shift. If $r$ is
+imprimitive, one such prime excludes zero and hence none of the
+other shifts.
+\end{proof}
+
+Run \path{scripts/check_1229_seroussi_shorter.py} with the same
+executables as in Section~\ref{sec:1229-product-shorter}.
+The archive contains two blocks in table order, with the same
+sorting conventions as for the Product root. Primitivity of the
+Seroussi root itself remains open.
