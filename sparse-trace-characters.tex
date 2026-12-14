@@ -1,0 +1,220 @@
+\clearpage
+\section{Four tap distances and a quadratic order bound under GRH}
+\label{sec:sparse-trace-characters}
+
+Here normalized means exponent gcd one. Write $R$ for the order
+of a root of an irreducible binary polynomial of degree $n$.
+The hypothesis used below is GRH for primitive Dirichlet characters.
+This is among the conclusions claimed in
+\href{https://github.com/openai/math/blob/main/lean/docs/384.md}{OpenAI's
+formalization notes} for the
+\href{https://github.com/openai/math/tree/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{Dedekind
+zeta preprint}. We keep it explicit. We first give an unconditional
+improvement for the number of small orders.
+
+\begin{theorem}
+Let $A_s(n)$ count normalized irreducible pentanomials of degree $n$
+with $R\le n^s$. For fixed $2\le s\le 5/2$ put
+\[
+ d=\log_2(3/2),\qquad k=\log_2(5/2),\qquad
+ L(v)=1+2v.
+\]
+Then
+\[
+ \begin{array}{rcll}
+ A_s(n)&\le& n^{L(k(3s-5)/4)+o(1)}&\text{unconditionally},\\
+ A_s(n)&\le& n^{L(k(s-2))+o(1)}&\text{under GRH}.
+ \end{array}
+\]
+In particular $A_2(n)=O(n^{1.661})$ unconditionally and
+$n^{1+o(1)}$ under GRH. The counts are $o(n^2)$ through
+$s=2.170$ and $s=2.378$ respectively.
+\end{theorem}
+
+\begin{theorem}
+Under GRH every normalized irreducible binary pentanomial satisfies
+\[
+                          R\ge n^{2-o(1)}.
+\]
+Without normalization the corresponding bound is
+$R\ge g(n/g)^{2-o(1)}$ for exponent gcd $g$ as $n/g\to\infty$.
+Under the same hypothesis the count allowing all exponent gcds is
+at most $n^{3k(s-1)/(k+1)+o(1)}$ for $2\le s\le5/2$.
+This gives $O(n^{1.708})$ at $s=2$ and $o(n^2)$ through $s=2.17$.
+\end{theorem}
+
+For prime $n$ every pentanomial in question is normalized.
+Neither counting assertion assumes an asymptotic for the total
+number of irreducible pentanomials.
+
+\clearpage
+\paragraph{Conditional variance on composite moduli.}
+Let $H$ be any subgroup of size $n$ in the units modulo $R$.
+Use $N_X(j)=\#\{h\in H:1\le hj\bmod R\le X\}$ with representatives
+in $[1,R]$, and let $V_X$ denote its variance over all residues.
+For integral $1\le X\le R$ we claim under GRH that
+\[
+                        V_X\le R^{o(1)}nX/R .                    \tag{G}
+\]
+Take $X<R$, since $V_R=0$. We use the standard GRH consequence
+\[
+ \left|\sum_{a\le Z}\chi(a)\right|\le \sqrt Z\,R^{o(1)}
+ \quad(1\le Z\le R)
+\]
+for every nonprincipal Dirichlet character of modulus $q\mid R$.
+For clarity, the Euler factors removed in passing to an imprimitive
+character have zeros only on the imaginary axis. Thus $\log L(s,\chi)$
+has an analytic branch in $\Re s>1/2$ agreeing with the Euler series
+on the right. For fixed $0<\delta<1/4$ take disks centered at $2+it$.
+On the disk of radius $3/2-\delta/4$, partial summation with the
+trivial period bound $q$ gives $|L|\ll q(2+|t|)$.
+Borel--Carath\'eodory bounds $|\log L|$ on radius $3/2-\delta/2$
+by $O_\delta(\log(q(2+|t|)))$. On radius $1/2$ it is bounded
+absolutely. Hadamard's three-circles theorem therefore bounds it on
+radius $3/2-\delta$ by $O_\delta((\log(q(2+|t|)))^\theta)$
+for some $\theta<1$. In particular $|L|\le R^{o(1)}$ on
+$\Re s\in[1/2+\delta,2]$, $|t|\le R^4$.
+Apply truncated Perron inversion at $\lfloor Z\rfloor+1/2$ on
+the line $2$ to height $R^4$. The error is $O(1)$ by the
+half-integer spacing and absolute convergence on that line.
+Shifting to $1/2+\delta$ costs $O(R^{-2+o(1)})$ on the horizontal
+segments and $Z^{1/2+\delta}R^{o(1)}$ on the vertical one.
+Letting $\delta$ be arbitrarily small gives the estimate.
+
+For $g\mid R$ put $q=R/g$, $U=H\bmod q$, $u=|U|$,
+$h=n/u\le g$, and $Z=\lfloor X/g\rfloor$.
+In the stratum $j=gb$ with $b$ a unit modulo $q$, $N_X(j)$ is
+$h$ times the count of positive integers through $Z$ in $bU$.
+If $A$ counts those coprime to $q$, the stratum mean is
+$nA/\varphi(q)$. For $q>1$, orthogonality gives
+\[
+ \sum_{b\in(\mathbb Z/q)^\times}
+ \left(N_X(gb)-\frac{nA}{\varphi(q)}\right)^2
+ =\frac{n^2}{\varphi(q)}
+ \sum_{\substack{\chi\bmod q,\ \chi|_U=1\\\chi\ne\chi_0}}
+ \left|\sum_{a\le Z}\chi(a)\right|^2
+ \le R^{o(1)}nh Z .
+\]
+
+\clearpage
+There are $\varphi(q)/u$ characters trivial on $U$.
+Since $hZ\le X$, the within-stratum contribution is at most
+$nX R^{o(1)}$. For $g\le X$, inclusion-exclusion gives
+$A=\varphi(q)X/R+O(\tau(q))$, so replacing the stratum mean
+by $nX/R$ adds at most
+\[
+ n^2\tau(q)^2/\varphi(q)\le R^{o(1)} n^2g/R\le R^{o(1)}nX .
+\]
+For $g>X$ the count is zero and $\varphi(q)(nX/R)^2\le nX$,
+including $q=1$. Summing over divisors and dividing by $R$
+proves (G).
+
+\paragraph{A second tap under GRH.}
+Suppose a normalized irreducible of bounded weight has $R\le n^C$
+for fixed $C$. From either endpoint the distance $b$ to the second
+other term satisfies $b\le(R/n)n^{o(1)}$ under GRH.
+Indeed suppose $X=b-1\ge(R/n)n^\epsilon$ for some fixed
+$\epsilon>0$. By (G), for each $0\le Y\le X$, the fraction of
+residues with $|N_Y(j)-nY/R|\ge nX/(5R)$ is at most
+$n^{-\epsilon+o(1)}$.
+
+For a root $z$ orient the trace sequence
+$t_j=\operatorname{Tr}(z^{-j})$ so its generating series in positive
+degrees is $Xf'(X)/f(X)$, using $X$ here as an indeterminate.
+Through index $b-1$ this is zero if the first tap $a$ is even,
+and otherwise indicates the multiples of $a$. Since $t_j$ is
+invariant under $H=\langle2\rangle\bmod R$, the zero prefix forces
+all trace ones into the exceptional set. For $a=1$ the zeros are
+exceptional instead, impossible since at least a fraction
+$1/\operatorname{wt}(f)$ are zero by the odd-weight recurrence.
+For odd $a>1$ choose a prime $\ell\mid a$. If $\ell\nmid R$ then
+$t_j=1$ implies $N_X(j)=N_{\lfloor X/\ell\rfloor}(\ell^{-1}j)$,
+so again all ones lie in two exceptional sets.
+If $\ell\mid R$, all trace ones outside the multiples of $\ell$
+are exceptional. Put $c=\sum_{\ell\mid e}z^e$ over the support.
+This equals the complementary sum and is nonzero by normalization
+and irreducibility. For $\operatorname{Tr}(cz^{-j})$ use the first
+sum when $\ell\nmid j$ and the second otherwise, so all shifts
+sample outside those multiples. In each case a nonzero trace word
+is too sparse by Theorem~\ref{thm:sparse-trace-distance}.
+For pentanomials the two distances $b$ from opposite ends sum to $n$.
+This proves the quadratic bound. The assertion with gcd $g$ follows
+by passing to the base polynomial, whose root order is $R/g$.
+
+\clearpage
+\paragraph{Using every tap.}
+For the counting bounds orient the support as
+$0,a,b,c,n$ with $b\ge n/2$. First work in either orientation.
+If $R\le n^s$, set $t=(3s-5)/4$ unconditionally, or $t=s-2$
+under GRH. For small fixed $\epsilon>0$ take
+$X=\lceil n^{1+t+\epsilon}\rceil$. If $X\ge R$, use $R$ instead
+for the period average. Otherwise
+\[
+ \frac{V_X}{(nX/R)^2}\le n^{-\epsilon+o(1)}
+\]
+by (E) of Section~\ref{sec:sparse-trace-power-gaps} or (G) here.
+Indeed in (E) the three terms after division are
+$R/X^2$, $R/(nX)$ and $R^{3/4}n^{-1/4}/X$, up to subpower
+factors. Thus the prefix of length $X$ has density of trace ones
+at least $n^{-o(1)}$ by Frobenius invariance, Chebyshev and
+Theorem~\ref{thm:sparse-trace-distance}, exactly as for (F)
+of that section. When $X\ge R$ the same lower bound follows
+directly from the complete periods in the prefix.
+
+Write $e_1=a,e_2=b,e_3=c,e_4=n$.
+In the logarithmic derivative expansion each factor $f(T^{2^j})$
+has at most $1+\#\{i:2^je_i\le X\}$ usable terms.
+Put $l_i=1+\lfloor\log_2(X/e_i)\rfloor$.
+The count of ones through $X$ is therefore at most
+\[
+ 5\prod_{i=1}^4 ((i+1)/i)^{l_i}
+      \ll \frac{X^{1+k}}{a b^d c^{1-d} n^{k-1}} .
+\]
+Comparing bounds, then letting $\epsilon$ tend to zero, gives
+\[
+             a b^d c^{1-d} n^{k-1}
+                       \le n^{k+v+o(1)},\qquad v=kt .
+\]
+Since $b,c\ge n/2$, there are at most $n^{v+o(1)}$ choices for $a$.
+In our range $v<1$, so $n-a\ge n/2$ for large $n$.
+The opposite orientation now gives
+$i j^d\le n^{d+v+o(1)}$ for $i=n-c<j=n-b$.
+Since $0<d<1$, summing over the middle tap gives at most
+\[
+ n^{d+v+o(1)}\sum_{j\le n/2}j^{-d}\ll n^{1+v+o(1)}
+\]
+pairs. Multiplication by the count for $a$ and the two orientations
+gives $L(v)$ as claimed.
+
+\clearpage
+\paragraph{Allowing arbitrary exponent gcd under GRH.}
+Put $B=n^{s-1}$ and $M=B^{k/(k+1)}$.
+For each $g\mid n$ the normalized base polynomial of degree
+$m=n/g$ has order at most $mB$. For $m\le M$ count all $O(M^3)$
+possible triples. When $m>M$, both $B$ and the order are polynomially
+bounded in $m$. Repeat the prefix argument at
+$X=\lceil B n^\epsilon\rceil\ge m$ using (G).
+In either orientation it gives
+\[
+               a b^d c^{1-d}m^{k-1}\le B^k n^{o(1)}.
+\]
+Write $D=(B/m)^k$. In the orientation with $b\ge m/2$,
+we get $a\ll D n^{o(1)}$. If this upper bound reaches $m/2$,
+the trivial count $m^3$ is already $\ll mD^2 n^{o(1)}$.
+Otherwise $m-a\ge m/2$, so as above the other orientation gives
+$i j^d\ll m^d D n^{o(1)}$, for $i=m-c$ and $j=m-b$.
+Summation again gives at most $mD^2 n^{o(1)}$ triples up to
+a constant factor. Now
+\[
+             mD^2=B^{2k}m^{1-2k}\le B^{2k}M^{1-2k}=M^3 .
+\]
+Summing over the $n^{o(1)}$ divisors proves the remaining claim.
+
+\paragraph{Finite checks.}
+\path{scripts/check_sparse_trace_characters.py} compares the variance
+decomposition by coset pair counts against direct enumeration at
+all 4,095 interval lengths for odd moduli from 3 through 127 with
+$H=\langle2\rangle$. It also checks the truncated product against
+series division in both orientations for normalized irreducible
+pentanomials through degree 15, including 11,586 prefix comparisons.
+These checks use no analytic hypothesis.
