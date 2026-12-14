@@ -1,0 +1,78 @@
+\clearpage
+\section{A 396-term test in two fixed windows}
+\label{sec:1229-signed-windows}
+
+Write $r_i=r^{2^i}$ for the conjugates of any degree-$1229$
+binary element $r$. Allow a signed selection from an interval
+of indices to use each selected $r_i$ directly or inverted, with
+no two adjacent indices selected. The empty selection gives one.
+
+\begin{theorem}
+The element $r$ is nonprimitive if and only if
+\[
+                   r_{614} A B=1
+\]
+for signed selections $A,B$ from $[1,612]$ and $[616,1228]$
+respectively, with their numbers of factors satisfying
+\[
+              0\le a\le197,\qquad b\in\{a,a+1\}.
+\]
+For a nonprimitive survivor of the four known prime tests there
+are more than $31$ trillion such pairs of selections, common to
+all elements missing the same prime.
+\end{theorem}
+
+Both windows are fixed in advance. The two lists have fewer than
+$2^{610}$ and $2^{611}$ entries respectively, counting each choice
+of indices and signs separately. Indeed for length $l$ the count
+at size $k$ is $2^k\binom{l-k+1}{k}$ by removing the mandatory
+internal gaps. Even this split is too large for enumeration.
+
+\paragraph{Rotating a short relation.}
+Put $n=1229$, $m=614$, $M=2^n-1$. Suppose a nonzero cyclic
+signed word of weight $W\le396$ has no adjacent nonzero digits
+and gives product one. Write $b_i$ for the absolute digits and
+$f_i=\sum_{j=1}^m b_{i+j}$. The mean $mW/n$ lies strictly
+between $k-1$ and $k$ for $k=\lceil W/2\rceil$.
+Since increments are at most one, there is a crossing
+$f_{i-1}=k-1$, $f_i=k$. Thus $b_i=0$ and $b_{i+m}=1$.
+
+\clearpage
+Rotate $i$ to zero by squaring, and invert the entire relation
+if needed to make the digit at $m$ positive. Its two neighbors
+are zero. This leaves $k-1$ factors on the left and $W-k$ on
+the right, as claimed. Conversely the displayed equation gives a
+nonzero signed exponent modulo $M$. Its highest term exceeds the
+sum of all smaller powers, and its absolute value is below $M$
+since index zero is absent. This excludes a primitive element.
+
+\paragraph{Obtaining the short word.}
+For a missed prime $p$ use the cyclic nonadjacent digits of
+$jM/p$ from Section~\ref{sec:signed-collisions}. In the usual
+order of the four known primes the choices
+$j=1,11,1,1$ give weights $390,396,383,342$.
+
+For $p\mid C$ take $j$ uniform modulo $p$. Use $x,y$ from
+Section~\ref{sec:1229-balanced-200}, and put $Y=Y_g(j)/10$.
+We have $\mathbb E(Y-y)^2<0.00414$. Away from zero,
+$Y=(n/3-W)/10$, so $W\le396$ is exactly $Y>19/15$.
+For $t=19/15$ the certificate gives a polynomial $P(x,y)$
+and a positive constant $c$ satisfying
+\[
+ P\le1,\qquad P\le0\ (y\le t),\qquad
+ P\le c(y-t)^2\ (y\ge t).
+\]
+Hence $[Y>t]\ge P-c(Y-y)^2$. Using all moments through degree
+four together with $\mathbb E x^5$ and $\mathbb E x^6$ gives
+\[
+       \mathbb E P-0.00414c>0.00006359 .
+\]
+After removing zero and allowing at most $2n$ starting words per
+normalized selection pair from signs and rotations, this gives
+more than $(0.000063p-1)/(2n)>31\cdot10^{12}$ pairs by
+Section~\ref{sec:1229-floor-70}.
+
+The five Gram matrices in \path{data/degree-1229-signed-windows.json}
+use the bases of Section~\ref{sec:1229-balanced-200} restricted
+to $x,y$. Run \path{scripts/check_1229_signed_windows.py}
+to check the identities, positivity, moments and counts.
