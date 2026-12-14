@@ -1,0 +1,53 @@
+\clearpage
+\section{A fifth order interval and 109 powers}
+\label{sec:1229-uniform-order-349}
+
+\begin{theorem}
+Every root of an irreducible binary pentanomial of degree $1229$
+has order above $2^{349}$. Every field element is a sum of at most
+$109$ powers of any one such root. Exactly $110$ powers suffice
+if repetitions are allowed.
+\end{theorem}
+
+\begin{proof}
+Continue Section~\ref{sec:1229-uniform-order-348} for the eleven
+exceptional reciprocal pairs. With $K$ the known prime product
+and $r$ the root, write $\ord(r^K)=1+2458u$. The missing prime $p$
+is either $36871$ or $46703$. Start at the preceding lower bound
+$L=67839778957452902400$ on $u$. Use the same wheel and width
+$B=2973210240$, now with $2^j$ giant steps according to this table.
+\[
+\begin{array}{r|r|r|r}
+p&j&L+B2^j&1+2458(L+B2^j)\\\hline
+36871&34&118919141937182146560&292303250881593716244481\\
+46703&35&169998504916911390720&417856325085768198389761
+\end{array}
+\]
+The searches gave 23710470 Bloom positives and 11 equal
+fingerprints. Direct comparisons in the field ruled out all
+matches. Both control matches were recovered for each pair.
+Thus $u\ge L+B2^j$ and the last column bounds $\ord(r^K)$
+from below. Multiplying by $K/p$, the smaller lower bound comes
+from the first row. Write it as $M'$. We have $M'>2^{349}$.
+The four-test survivors already exceed $M'$ by
+Section~\ref{sec:1229-floor-70}.
+
+In Section~\ref{sec:1229-fourier-cancellation}, use three copies
+of $26H$ and one of $30H$. With $M'$ as the lower bound on $m$,
+the same integer comparisons now give
+\[
+              P/E>1/23+1/1229>24/1229.
+\]
+Hence at length $108$ fewer than $529\cdot 2^{1229}/m$ elements
+are missed. Averaging once or twice gives the two asserted lengths.
+\end{proof}
+
+\begin{flushleft}
+The table of individual searches is
+\path{data/degree-1229-uniform-order-349.csv}. Run
+\path{scripts/check_1229_uniform_order_349.py} with
+\texttt{--backend} pointing to the compiled
+\path{check_1229_order_interval_relations.cpp} to repeat the
+eleven searches, adding \texttt{--also-previous} for the first
+forty-four intervals.
+\end{flushleft}

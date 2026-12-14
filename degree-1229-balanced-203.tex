@@ -1,0 +1,175 @@
+\clearpage
+\section{Balanced collisions at rank 203}
+\label{sec:1229-balanced-203}
+
+\begin{theorem}
+For any nonprimitive degree-$1229$ pentanomial surviving the four
+known tests, more than $4.5\cdot10^{18}$ unordered pairs of disjoint
+subsets of conjugates give equal products with at most $203$ factors
+on either side. All roots missing the same cofactor prime share
+these pairs of index sets.
+\end{theorem}
+
+\begin{proof}
+Use the cyclic signed digits and exchanges of
+Section~\ref{sec:signed-collisions}. Take $p\mid C$ prime and
+$j$ uniform modulo $p$. Write $n=1229$, $x_i=\{2^ij/p\}$, and
+$Y_f=\sum_{i=0}^{n-1}f(x_i)$.
+For $j\ne0$ use the earlier notation $P,Q,W=P+Q,D=P-Q,R_+,R_-$.
+The larger count after exchanges is
+\[
+ K=\max(\lceil W/2\rceil,P-R_+,Q-R_-).
+\]
+Let $g(x)=(1-2I(x)-I(2x))/3$ where $I$ indicates the middle third
+modulo one. Let $h$ be the function from that section with $12h$
+on the first twelve cells of length $1/24$ given by
+\[
+                     1,1,7,7,9,9,9,21,-1,-1,-1,-1
+\]
+and the negatives on the other twelve. Take cells closed on the left.
+On nonzero samples,
+\[
+ Y_g=n/3-W,\quad Y_h(j)=D-2R_++n/12,\quad
+ Y_h(-j)=-D-2R_-+n/12 .
+\]
+Indeed the two nonzero digit intervals are exactly $I(2x)=1$
+away from endpoints, and doubling permutes the orbit.
+
+We will prove the following probabilities on the whole grid:
+\[
+             \Pr(Y_g>8/3)>0.0527,\qquad
+             \Pr(Y_h<104)>0.9774 .
+\]
+Requiring the second inequality at both signs leaves probability
+greater than $0.0075$ for the intersection. Except at zero this
+gives $W<407$ and $D-2R_+<104-n/12<2$, so
+$2(P-R_+)=W+D-2R_+<408$ and similarly for $Q-R_-$.
+Thus $K\le203$. Removing zero and pairing the signs gives more
+than $(0.0075p-1)/2>4.5\cdot10^{18}$ pairs by
+Section~\ref{sec:1229-floor-70}. Each determines $j$ up to sign.
+
+\clearpage
+\paragraph{Two trigonometric approximations.}
+For $f=g,h$ let $c_a$ be its Fourier coefficient at $a$ rounded
+in both coordinates to the nearest multiple of $10^{-5}$. Use
+\[
+   L_f(x)=2\Re\sum_{a=1,3,\ldots,23} c_a e^{2\pi i ax},
+   \qquad X_f=Y_{L_f}.
+\]
+With $V$ the variation of $f$, put $B=2^{20}$, $R=2^{34}$,
+$J=1228583860386900057077$. We use
+\[
+ \|Y_f-X_f\|_2
+ \le\sqrt{n\int_0^1(f-L_f)^2+10^6n/J}
+ +\frac V6\sqrt{\frac nB+\frac{4n^2}{B^2}}
+ +nV\sqrt{\frac1{36R}+\frac3J}.
+\]
+\[
+\begin{array}{c|c|c|c}
+f&V&n\int_0^1(f-L_f)^2\text{ below}&
+\mathbb E(Y_f-X_f)^2\text{ below}\\\hline
+g&4/3&1.16&1.23\\
+h&7&23.4&25
+\end{array}
+\]
+The verifier uses interval arithmetic for the cell integrals and
+exact arithmetic after rounding. For the first term the odd
+frequencies through $B$ separate under rotations by
+Section~\ref{sec:signed-collisions}. Their energy before rotation
+is at most the grid mean of $(f-L_f)^2$ by Parseval. The sampling
+error is bounded by the variation divided by $p$. Indeed $|c_a|<2$,
+so $\|f-L_f\|_\infty<50$ and the variation of $f-L_f$ is at most
+$7+8\pi\sum_{a=1,3,\ldots,23}a<4000$, giving variation below
+$10^6$ for the square.
+
+Outside these frequencies $L_f$ contributes nothing. For odd
+$B<|k|\le R$, use the coefficient bound $V/(6|k|)$ and the
+integer direction argument of Section~\ref{sec:1229-mixed-failure}
+with $T=B$. The same ray bound holds at this endpoint since the
+coordinates are odd. This gives the middle term. For the remaining
+odd frequencies and all even frequencies use the last term of
+estimate (1) in Section~\ref{sec:signed-collisions}, with cutoff
+$R$ in the single-copy tail bound. Both functions change sign
+under translation by $1/2$, as required.
+
+\clearpage
+\paragraph{First four moments.}
+For $H=\langle2\rangle\bmod p$ write
+$U_a=\sum_{s\in H}\exp(2\pi i asj/p)$. Thus $X_f$ is the sum of
+$c_a U_a$ over both signs with $c_{-a}=\overline{c_a}$. Expand
+$X_f^2$ by $U_a U_b=\sum_{s\in H}U_{a+bs}$. Key each frequency
+$x$ by $x^n\bmod C$ as in Section~\ref{sec:cubic-587}.
+The single and pair keys together, including zero, give $175501$
+distinct squares and $351001$ distinct keys. For the monic root
+polynomial on those squares the product of its derivative at them
+is a unit modulo $C$. Thus different keys stay distinct modulo
+each $p$, since equal squares arise only from opposite keys and
+the nonzero squares stay nonzero. The constant term of $X_f^2$
+gives the second moment, and the inner products of $X_f^2$ with
+$X_f$ and itself give the next two. Each nonzero orbit has size
+$n$ and $U_0=n$. The first moment is zero.
+
+\paragraph{Polynomial lower bounds.}
+For the two rows below use $x=X_f/d$, $y=Y_f/d$, and take
+$P(x)=\sum_{i=0}^4 b_i x^i$. The last six entries are scaled
+by $10^7$.
+{\small
+\[
+\begin{array}{c|r|r|rrrrrr}
+ f&d&t&10^7b_0&10^7b_1&10^7b_2&10^7b_3&10^7b_4&10^7\lambda\\\hline
+ g&10&4/15&-752587&1359421&2671808&387436&-401119&13152505\\
+ h&-25&-104/25&9973208&-53435&53265&81714&-61486&2688476
+\end{array}
+\]}
+In both cases $P\le0$ on $x\le t$ and $P\le\min(1,\lambda(x-t)^2)$
+on $x\ge t$. For each of the three inequalities substitute
+$x=t\pm u/(1-u)$ and multiply the nonnegative difference by
+$(1-u)^4$. On $[0,1]$ the degree-four Bernstein coefficients
+are nonnegative after at most eight bisections, checked over the
+rationals. Thus $\mathbf{1}_{y>t}\ge P(x)-\lambda(y-x)^2$.
+Using the moments and the two error bounds gives expectations
+on the right exceeding $0.0527$ and $0.9774$ respectively.
+This proves the required probabilities.
+\end{proof}
+
+Run \path{scripts/check_1229_balanced_203.py} with
+\texttt{--replay} to repeat the derivative product.
+
+\clearpage
+\subsection*{Two criteria for all irreducibles of degree 1229}
+
+Let $z$ be a root of any irreducible binary polynomial of degree
+$1229$. Each of the following tests is equivalent to primitivity:
+\begin{enumerate}
+\item No nonempty subset of at most $585$ conjugates has product one.
+\item No two disjoint subsets of at most $203$ conjugates each,
+not both empty, have equal products.
+\end{enumerate}
+
+\begin{proof}
+Put $M=2^{1229}-1$. For a primitive root, binary subset exponents
+between $0$ and $M-1$ give distinct powers. Conversely,
+if $z$ is nonprimitive, some prime $p\mid M$ satisfies $z^{M/p}=1$.
+When $p\mid C$, the arguments of
+Section~\ref{sec:1229-mixed-failure} and this section apply unchanged:
+they use only $z^{M/p}=1$ and $p\mid C$. For the four other
+primes the choice $j=1$ already works in both constructions.
+The following table uses the four known primes in increasing order.
+Its second column is the binary weight of the lighter of $M/p$ and
+$M-M/p$. Its last two columns give the larger and smaller sides
+after balancing the cyclic nonadjacent form of $M/p$.
+\[
+\begin{array}{c|r|rr}
+ &\text{one product}&\multicolumn{2}{c}{\text{equal products}}\\\hline
+36871&566&195&195\\
+46703&580&200&199\\
+p_3&571&192&191\\
+p_4&523&171&171
+\end{array}
+\]
+The verifier constructs the signed digits, performs the exchanges,
+and checks the resulting exponents modulo $M$.
+\end{proof}
+
+These are finite criteria. The bounds do not make exhaustive
+enumeration of the subsets practical.
