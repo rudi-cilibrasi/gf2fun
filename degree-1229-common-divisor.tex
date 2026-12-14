@@ -1,0 +1,180 @@
+\clearpage
+\section{A common divisor test for projected orders in degree 1229}
+\label{sec:1229-common-divisor}
+
+Keep \(G=2^{1229}-1=KC\) and \(b_p=\ord_p(y)\) for primes
+\(p\mid C\) as in Section~\ref{sec:1229-return-split}. Put
+\[
+ H=10^7,\quad B=2^{33},\quad L=B^3=2^{99},\quad
+ E=836000000000000 .
+\]
+\begin{theorem}
+For any nonempty set of these primes, suppose that
+\(\operatorname{lcm}(b_p,b_{p'})\le L\) for all pairs in the
+set, allowing equality of the indices. Then
+\[
+                 d=\gcd_p b_p\quad\text{satisfies}\quad d\nmid C-1 .
+\]
+In particular some two distinct primes of \(C\) have projected
+orders with lcm exceeding \(2^{99}\).
+\end{theorem}
+
+For a direct application suppose we have any integer \(s\)
+between one and \(L\) divisible by at least one \(b_p\). Set
+\[
+             g=\gcd(y^s-1,C),\qquad t=\gcd(s,g-1).
+\]
+The primes dividing \(g\) are exactly those with \(b_p\mid s\).
+Applying the theorem to them, \(d\mid t\) since every such
+prime is one modulo \(d\), even when counted repeatedly.
+Consequently
+\[
+               1<g<C,\qquad t/\gcd(t,C-1)>H ,
+\]
+since all prime factors of \(d\) exceed \(H\).
+The calculation requires no factorization of \(s\).
+Finding such an \(s\) remains open.
+
+\clearpage
+\paragraph{Two computations.}
+First extend the window of Section~\ref{sec:1229-cube-period}
+for \(y\) by four consecutive windows with requested endpoints
+\((156+170i)10^{12}\) for \(0\le i\le4\). The previous endpoint
+is \(156032892854052\). All products are units and every wheel
+prime is at most \(H\). As in that section they exclude even
+composite orders through \(E\). Hence
+\[
+            b_p>E,\qquad b_p\text{ prime or }b_p>B^2 ,
+\]
+using Section~\ref{sec:1229-return-split} for the second assertion.
+
+Next put \(w=y^{C-1}\) and use the 144 intervals partitioning
+\((H,B]\) from that section. For each interval \(I\) take the
+stored residue of \(y^{P_I}\), with \(P_I\) the product of the
+primes in \(I\), and raise it to \(C-1\) modulo \(C\).
+Each new residue minus one is coprime to \(C\). Two further
+products per interval with wheel 165165 cover
+\([9977264,11192173696]\). All 288 products are units.
+Thus at every \(p\mid C\) the order of \(w^{P_I}\) is neither
+one nor a prime in \((H,B]\).
+
+In particular \(\ord_p(w)\) cannot divide a product of at
+most two primes in \((H,B]\), since one can remove at least
+one of them with its interval. The same exclusion applies
+to a product of three distinct such primes when two are in
+the first interval \((H,70000000]\).
+
+\paragraph{Proof of the theorem.}
+If any \(b_p\) is prime, it divides all the others in the set,
+since otherwise the lcm exceeds \(E^2>L\). This prime does
+not divide \(C-1\) by the test on \(w\), giving the result.
+
+\clearpage
+Suppose all the orders are composite and \(d\mid C-1\).
+Then \(\ord_p(w)\mid b_p/d\) throughout the set.
+Write \(M=\operatorname{lcm}_p b_p\). First we show \(M\le L\).
+
+Fix an order \(b_0\) and express every order as
+\(b_i=b_0u_i/v_i\) in lowest terms. Both parts of every
+reduced ratio of two orders are at most \(L/B^2=B<H^2\)
+by the pair hypothesis. Each part is therefore one or a
+prime above \(H\). By valuations,
+\(\operatorname{lcm}_i v_i=b_0/d\), so at least three different
+nonunit denominators occur by the test on \(w\).
+For two different nonunit denominators,
+\[
+                   b_i/b_j=u_i v_j/(u_j v_i).
+\]
+If \(u_i\ne u_j\), this is reduced and at least one part exceeds
+\(H^2\), impossible. Thus all nonunit denominators have a
+common numerator \(u\). When \(v_k=1\), comparing with a
+nonunit denominator similarly forces \(u_k=1\) or \(u_k=u\).
+Hence \(M=b_0u\), attained as a pair lcm.
+
+Now each \(h_i=M/b_i\) is one or a prime in \((H,B]\), and
+\(M/d=\operatorname{lcm}_i h_i\) is squarefree with at most
+four primes since \(H^5>L\). There is at least one, since
+\(b_0/d>1\). Choose \(i\) with \(h_i\) the largest prime.
+Then \(b_i/d=(M/d)/h_i\) has at most three primes.
+If there are three, the smallest two lie in the first interval,
+since \(H\cdot70000000^3>L\). In all cases the test on \(w\)
+gives a contradiction.
+
+For the set of all primes one has \(d\mid C-1\) by multiplication,
+so some pair violates the bound. A single prime divisor of
+\(C\) would give \(b_p\mid C-1\), impossible. Thus if one order
+alone exceeds \(L\), it can be paired with another. \hfill\(\square\)
+
+\clearpage
+\paragraph{Consequences for sparse roots.}
+Use the signed orders \(A_r,A\) of Section~\ref{sec:1229-cube-period}
+and let \(T\) denote the cubing period. Every degree-1229
+irreducible binary pentanomial has a root order divisible by
+some \(p\mid C\), and then \(b_p\mid T/(2458A_r)\). Thus
+\[
+ T>2458A_r E>2^{294},\qquad
+ T>2^{298}\quad\text{for four-test survivors}.
+\]
+For survivors containing the two primes of the theorem in
+their root orders, \(T>2458AL>2^{348}\). In particular among
+any \(s\) survivor pairs with \(T\le2458AL\), one prime of
+\(C\) is absent from at least \(\lceil s/2\rceil\) root orders,
+counting once per reciprocal pair.
+
+If some \(p\mid C\) is at most \(2^{76}\), then \(b_p\) is
+prime and exceeds \(U=726014524675958736\) by
+Section~\ref{sec:1229-cubing-103}. Since \(b_p\nmid C-1\),
+some other prime divisor is not one modulo \(b_p\), giving
+a pair with coprime orders and lcm above \(UE\).
+A primitive pentanomial would then have \(T>2458AUE>2^{358}\).
+
+Finally if \(T/(2458A_r)\le U\), Section~\ref{sec:1229-cubing-103}
+gives \(p>2458\cdot36202654120499\cdot E\) for each cofactor
+prime in the root order, using the new bound on \(b_p\).
+Thus the root order exceeds \(2^{376}\), or \(2^{392}\) for
+survivors. When \(\Omega(C)=10\) at most six factors counted
+with multiplicity can occur across all these short orders,
+since \((2458\cdot36202654120499\cdot E)^7(J+1)^3>C\) with
+\(J=5145121298424854626189\).
+
+\clearpage
+\paragraph{Testing sums and differences of smooth numbers.}
+For every \(p\mid C\), all the following signed residues
+are distinct:
+\[
+        \pm2^i3^j\bmod b_p,\qquad 0\le i,j\le N=2^{17}.
+\]
+Thus no nonzero difference of two entries, even multiplied
+by an integer supported on primes through \(H\), is divisible
+by any \(b_p\). In particular this excludes such differences
+as normalized cubing returns \(T/(2458A_r)\), without a
+restriction on their size.
+
+To see this let \(x_k=y^k+y^{-k}\bmod C\). Equality of
+\(x_k,x_l\) modulo \(p\) is equivalent to \(k\equiv\pm l\bmod b_p\)
+by factoring the quadratic with roots \(y^l,y^{-l}\).
+For \(a=1,3^N\) form
+\[
+              F_a(X)=\prod_{i=1}^N(X-x_{a2^i}).
+\]
+Both products
+\[
+        \prod_{j=1}^N F_1(x_{3^j}),\qquad
+        \prod_{j=0}^{N-1} F_{3^N}(x_{3^j})
+\]
+are units modulo \(C\). Compute the nodes by
+\(x_{2k}=x_k^2-2\) and \(x_{3k}=x_k^3-3x_k\), multiply in
+balanced trees, and evaluate at all nodes simultaneously.
+
+After cancelling common powers of two and three, the first
+product excludes \(2^i\equiv\pm3^j\), and the second excludes
+\(2^i3^j\equiv\pm1\) for \(1\le i,j\le N\). If one exponent
+vanishes use the chains in Section~\ref{sec:1229-return-split}.
+Opposite signs at identical exponents are distinct since
+\(b_p\) is odd and coprime to six.
+
+Run \path{scripts/check_1229_common_divisor.py} to check the
+archive. Use \texttt{--multiple} for a proposed \(s\),
+\texttt{--mixed} to recompute these two products, or
+\texttt{--replay} for both products and all 148 new GMP-ECM
+7.0.5 windows.
