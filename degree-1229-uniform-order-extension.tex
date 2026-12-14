@@ -1,0 +1,108 @@
+\clearpage
+\section{Orders above \texorpdfstring{$2^{346}$}{2 to the power 346} and primitive quotients of conjugate sums}
+\label{sec:1229-uniform-order-extension}
+
+\begin{theorem}
+Every root $r$ of every irreducible binary pentanomial of degree
+$1229$ has order greater than $2^{346}$. In the eleven reciprocal
+pairs missing a known prime, the component coprime to the four
+known primes exceeds $2^{75}$.
+\end{theorem}
+
+\begin{proof}
+Continue Section~\ref{sec:1229-uniform-order} with $s=r^K$,
+$g=s^{2458}$ and $d=\ord(s)=1+2458u$. For each exceptional pair,
+append one rectangle to the two already checked. Its parameters are
+\[
+ L=3990575232791347200,\qquad B'=1486605120,\qquad J=2^{33}.
+\]
+For $u=L+i+B'j$, $0\le i<B'$, $0\le j<J$, the test is
+\[
+             g^i=s^{-1-2458L}(g^{-B'})^j .
+\]
+Since $L$ and $B'$ are multiples of the wheel modulus $1021020$,
+the same $268369920$ baby positions as in the initial rectangle
+suffice. The eleven new searches gave no field equality.
+For each pair the backend also recovered planted matches at the
+first and last retained positions in separate smaller searches.
+Hence $u\ge L+B'J=16760415977723658240$ and
+\[
+ d\ge D:=41197102473244751953921>2^{75},\qquad
+ \ord(r)\ge m_*:=(K/46703)D>2^{346}.
+\]
+The other $319572$ pairs already have the stronger lower bound
+$m_1=K\cdot675272797510261798345>2^{355}$ of
+Section~\ref{sec:1229-primitive-runs}.
+\end{proof}
+
+The driver \path{scripts/check_1229_uniform_order_extension.py}
+checks the previous and new interval coverage, including
+\path{data/degree-1229-uniform-order-extension.csv}.
+To recompute the new searches pass the compiled
+\path{scripts/check_1229_order_interval_relations.cpp}
+with \texttt{--backend}. Add \texttt{--also-previous} to repeat
+the first two rectangles as well.
+
+\begin{theorem}
+Write $H=\langle r\rangle$ and let $U_j(z)$ be the binary span
+of $z,z^2,\ldots,z^{2^{j-1}}$. More than $2^{687}$ distinct
+$z\in r+6H$ satisfy both conditions below.
+\begin{enumerate}
+\item $U_{10}(z)$ has dimension ten and every nonzero member is primitive.
+\item For any distinct nonzero $x,y\in U_7(z)$, $x/y$ is primitive.
+\end{enumerate}
+For the $639144$ pentanomials passing all four known tests,
+one can replace ten by fourteen in the first condition and
+$2^{687}$ by $2^{709}$ in the count.
+\end{theorem}
+
+\clearpage
+\begin{proof}
+For a nonzero binary polynomial $f=\sum f_j T^j$ put
+$L_f(X)=\sum f_j X^{2^j}$. Test the rational functions
+$L_f/L_g$ for distinct nonzero masks $f,g$ of degree below seven.
+Inversion preserves primitivity, and if both masks are divisible
+by $T$ the quotient is a square of an earlier quotient. This leaves
+$\binom{127}2-\binom{63}2=6048$ unordered tests.
+
+Write $f=T^u a$, $g=T^v b$ with $a(0)=b(0)=1$.
+The roots of $L_f$ are those of the separable $L_a$ with
+multiplicity $2^u$, and similarly for $g$. The common roots of
+$L_a,L_b$ are exactly the roots of $L_{\gcd(a,b)}$, by applying
+the B\'ezout identity to the Frobenius operator. Thus the number
+of distinct finite zeros and poles after cancellation is
+\[
+ t(f,g)=2^{\deg a}+2^{\deg b}
+       -(1+\mathbf 1_{u=v})2^{\deg\gcd(a,b)}.
+\]
+Indeed a shared root disappears exactly when $u=v$.
+
+For $k=10$ or $14$ we also require primitive values for every
+nonzero mask of degree below $k$. Those of degree below six
+already occur as $L_{Tf}/L_f=L_f$ after reduction, up to inversion.
+After removing squares the additional masks of degree $i\ge6$
+have constant term one. There are $2^{i-1}$ such masks, each
+with $2^i$ simple roots. Success therefore ensures dimension $k$,
+so even the original unreduced denominators are nonzero.
+
+All tests are nonconstant, have multiplicities below $36871$ and
+have splitting degrees prime to $1229$, since $1229$ divides none
+of $2^j-1$ for $1\le j\le13$ and Frobenius acts invertibly on
+each separable root space. Apply the fourth moment estimate
+of Section~\ref{sec:1229-primitive-runs}. With its notation the
+failure fraction is at most
+\[
+ \sum_{\{f,g\}}D_{V_6}(t(f,g))
+       +\sum_{i=6}^{k-1}2^{i-1}D_{V_6}(2^i).
+\]
+Subtracting from one and multiplying by $V_6$ gives the stated
+bounds at $(m,k)=(m_*,10),(m_1,14)$ respectively.
+The interval driver verifies these inequalities with outward rounding.
+\end{proof}
+
+Separately, applying the height and dimension test list in
+Section~\ref{sec:1229-primitive-runs} at $m_*$ gives more than
+$2^{687}$ inputs in $r+6H$ with both a primitive space of dimension
+twelve and primitive values for all nonconstant binary rational
+functions of height at most six. Neither conclusion requires $r$
+itself to be primitive.
