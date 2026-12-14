@@ -1,0 +1,57 @@
+\clearpage
+\section{Two further intervals and 3201 period inputs}
+\label{sec:1229-order-358111}
+
+\begin{theorem}
+Every prime factor of \(C=(2^{1229}-1)/K\) exceeds
+\(J=3662455704519218646349\). All \(639144\) irreducible
+pentanomials surviving the four known prime tests have root order
+greater than \(2^{358.111}\).
+If \(\Omega(C)=13\), at least nine prime factors with multiplicity
+are below \(2^{74}\) and all thirteen are below \(2^{83}\).
+\end{theorem}
+\begin{proof}
+Extend Section~\ref{sec:1229-order-358} through two more \(P-1\)
+windows. With the same base and wheel, request endpoints
+\((9622+377i)10^{14}\) for \(i=12,13,14\).
+The effective intervals are
+\[
+\begin{array}{rr}
+1414599995852034774&1452314521758028146\\
+1452299999935836834&1490014525841830206
+\end{array}
+\]
+so there is no gap after \(1414614521912990616\).
+Their final endpoint \(V\) still satisfies
+\(V<3\cdot499830699913303522\).
+Therefore a new possible prime through \(J=1+2458V\)
+requires multiplier one by Section~\ref{sec:1229-power-grid}.
+In each window the exclusions modulo three and five remove
+44 and 11 blocks respectively. All 66 remaining products are
+units modulo \(C\). This proves the bound by the same order
+test. Every survivor has order divisible by \(K\) and some
+prime of \(C\). Now use the integer comparisons
+\[
+ (KJ)^{1000}>2^{358111},\quad
+ (J+1)^8 2^{370}>C,\quad (J+1)^{12}2^{83}>C .
+\]
+\end{proof}
+
+\begin{corollary}
+For any one survivor, 3201 projected period logarithms suffice
+to certify primitivity.
+\end{corollary}
+\begin{proof}
+Delete mask 9917 from the inputs of Section~\ref{sec:1229-order-358}.
+There are 6490 masks after the initial closure, 6932 after the
+Dickson compositions and 6944 after the twelve scaled sums.
+The new weights give \(1227.1016<Q<1227.1017\) in the directed
+inequality of Section~\ref{sec:1229-directed-moment}, contradicting
+any proper index. At the previous prime bound the same weights
+give \(Q<1227\).
+\end{proof}
+
+Run \path{scripts/check_1229_order_358111.py} to audit the
+products and exact rational scores. The \texttt{--replay} option
+regenerates the two new windows with GMP-ECM. The required
+logarithms remain unknown.
