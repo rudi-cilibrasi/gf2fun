@@ -1,0 +1,61 @@
+\clearpage
+\section{A 3,264-input period criterion and an integral flow bound}
+\label{sec:1229-period-flow}
+
+\begin{theorem}
+For any of the $639,144$ survivors of the four known prime tests,
+the same $3264$ projected period logarithms suffice for primitivity.
+For the triangular substitution rules and fixed moment below, no
+choice of $3263$ inputs among all $22970$ masks suffices to cross
+the moment threshold.
+\end{theorem}
+
+\begin{proof}
+Use the Gauss-period coordinate $a$ and sparse root $r$ of
+Section~\ref{sec:1229-period-local-floor}. A supplied exponent for
+mask $p$ certifies $B_p(a)^K=(r^K)^e$ by direct exponentiation.
+As before the kernel of the power map lies in $\langle r\rangle$,
+so this proves membership. We use the weaker inclusive index bound
+$J=1228583860386900057077$ from Section~\ref{sec:1229-floor-70}.
+
+Rebuild the $11029$ unit pivots from the period and Dickson identities.
+The certificate specifies a block of $1097$ degree-15 masks and a
+subset of $419$ of these to eliminate first. In the $436$ rows
+pivoted in this block, temporarily add $2^{33}$ to the subset's
+column labels. Reinsert those rows in increasing order of their old
+pivots into an empty system, taking the greatest remaining label
+and normalizing by a unit modulo $2^{1229}-1$. Discard the $168$
+rows pivoted on temporary labels. The other $268$ rows together
+with the unchanged rows outside the block give $10861$ rules.
+Each derives its pivot when all its other masks are available.
+
+Starting with the listed inputs, one increasing pass gives $6602$
+masks. In Theorem~\ref{thm:factor-moments} take $L=157$ and the
+recorded weights, dividing odd entries by $\sqrt2$. The exact
+rational score satisfies $Q>1227.0415$, excluding every proper index.
+
+For minimality, write $Q(R)=Q(\varnothing)+\sum_{x\in R}g_x$
+by affinity in the counts. Use two vertices $x^-,x^+$ per mask.
+From the source to $x^-$ assign capacity $c_x=\lceil10^6g_x\rceil$,
+and from $x^-$ to $x^+$ assign $241690$. Connect $x^+$ to $y^-$
+for each prerequisite $y$, or to the sink if $x$ has no rule,
+with capacity $10^8$. The certificate gives an integral flow of
+value $1309326354$, checked by conservation and capacities.
+
+For supplied set $F$ and closure $R$, take the source side to contain
+the source, $x^-$ for $x\in R$, and $x^+$ for $x\in R\setminus F$.
+No prerequisite or sink arc leaves this side. Thus
+$\sum_{x\notin R}c_x+241690|F|\ge1309326354$.
+Since $\sum_x c_x=1744207045$, for $|F|\le3263$ we obtain
+\[
+ Q(R)\le Q(\varnothing)+
+ \frac{1744207045-1309326354+3263\cdot241690}{10^6}
+ <1226.8992.
+\]
+This bound concerns only these rules, weights and $J$.
+\end{proof}
+
+Run \path{scripts/check_1229_period_flow.py} to verify both certificates.
+For numerical submissions use \texttt{--taps A B C --projected --logs FILE}
+with CSV columns \texttt{mask,exponent}. The target list supplies
+masks only. The corresponding logarithms remain to be found.
