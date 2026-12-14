@@ -40,7 +40,8 @@ LIMIT = 4390647896705826399005
 
 
 def requested(i):
-    return STARTS[i]*10**14, (STARTS[i]+377)*10**14
+    left = STARTS[i] if i < len(STARTS) else 9622+377*(i-8)
+    return left*10**14, (left+377)*10**14
 
 
 def parse(output, base, i):
