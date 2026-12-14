@@ -13,8 +13,8 @@ DATA = Path(__file__).resolve().parents[1]/"data"
 L = 384
 
 
-def envelope():
-    scale, x, u, v = json.loads((DATA/"exterior-imbalance.json").read_text())
+def envelope(filename="exterior-imbalance.json"):
+    scale, x, u, v = json.loads((DATA/filename).read_text())
     assert scale > 0 and all(len(row) == L for row in [x, u, v])
     assert sum(x)*100000 < -5499*L*scale
     for i in range(L):
@@ -52,9 +52,8 @@ def max_partition(points):
     return best
 
 
-def fourier():
+def folded(x, scale):
     ctx.prec = 128
-    x, scale = envelope()
     roots = [acb(0, -2*arb.pi()*k/L).exp() for k in range(L)]
     h = [(arb.pi()*k/L).sin()**2 for k in range(L)]
     b = [h[k]*sum(x[j]*roots[j*k % L] for j in range(L))/(scale*L) for k in range(L)]
@@ -62,12 +61,16 @@ def fourier():
         if gcd(t, L) == 1:
             assert abs(sum(b[t*k % L].real/h[k] for k in range(1, L))) < 200
     # After seven doublings the index is periodic with period two.
-    rounded = []
-    den = 10**8
     for k in range(1, L//2, 2):
         part = sum(b[(k << j) % L]/4**j for j in range(7))
         tail = (b[(k << 7) % L]+b[(k << 8) % L]/4)*16/(15*4**7)
-        z = 2*(part+tail)/h[k]
+        yield 2*(part+tail)/h[k]
+
+
+def fourier():
+    rounded = []
+    den = 10**8
+    for z in folded(*envelope()):
         row = []
         for t in (z.real, abs(z.imag)):
             r = round(float(t*den))
@@ -114,7 +117,7 @@ def signed(d, p, j):
     return True
 
 
-def finite(workers):
+def verified_orders(workers):
     table = {int(line.split()[0]): list(map(int, line.split()[1:]))
              for line in (DATA/"cunningham-components.txt").read_text().splitlines()}
     orders = {}
@@ -125,6 +128,11 @@ def finite(workers):
             orders.setdefault(p, d)
     with ProcessPoolExecutor(workers) as pool:
         assert all(pool.map(prime, sorted(orders, reverse=True)))
+    return orders
+
+
+def finite(workers):
+    orders = verified_orders(workers)
     special = {(37, 223): (637552641, 21234464),
                (73, 439): (78403739033330013185, 56889540933696094216)}
     used = set()

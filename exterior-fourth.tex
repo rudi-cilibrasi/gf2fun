@@ -1,0 +1,298 @@
+\clearpage
+\section{The one-sixth test from degree \texorpdfstring{\(2^{31}\)}{2147483648}}
+\label{sec:exterior-fourth}
+
+\begin{theorem}
+For every prime degree \(n\ge2^{31}\) the conclusions of the
+first theorem of Section~\ref{sec:prime-sixth-exterior} hold
+at rank \(\lfloor(n+1)/6\rfloor\), including the deletions.
+For every degree \(n\ge2^{31}\), rank
+\(k_0=\lfloor(n+3)/6\rfloor\) suffices together with
+primitivity of the norms to maximal proper subfields.
+\end{theorem}
+
+Here a sufficient rank means that for an irreducible binary
+polynomial passing the indicated preliminary tests, primitivity
+is equivalent to distinct products on disjoint subsets of that
+size among its conjugates. Equivalently one can check squarefreeness
+of the characteristic polynomial on any single exterior power
+from that rank through its complement.
+
+\begin{theorem}
+Let \(n\ge2^{33}\), \(M=2^n-1\). For a root \(z\), first
+check \(z^{M/p}\ne1\) for primes \(p\mid M\) with
+\(d=\ord_p(2)\) odd and either \(d=3\) or \(1229\le d<2^{33}\).
+For the remaining primes take the maximum of \(k_0\) and
+the following entries whenever applicable:
+\[
+\begin{array}{c|c|c}
+d\bmod6 & p & \text{rank}\\ \hline
+4 & d+1 & (n/d)(d+2)/6\\
+5 & 2d+1 & (n/d)(d+1)/6\\
+3\ (d=39) &79 & \lceil46n/(7d)\rceil\\
+3\ (d=51) &103 & \lceil43n/(5d)\rceil
+\end{array}
+\]
+This rank suffices. Each listed entry is a necessary lower
+bound even after the preliminary checks.
+\end{theorem}
+
+In particular, when all prime factors of \(n\) are at least
+\(2^{33}\), no preliminary checks are needed. Only the second
+row can apply, and its largest value comes from the smallest
+qualifying divisor \(d\). The results concern testing candidates,
+leaving existence of primitive pentanomials open.
+
+\clearpage
+\paragraph{A weighted subgroup estimate.}
+Let \(G\subset\mathbb F_p^\times\) be a subgroup of size
+\(s\ge2^{32}\), with \(p\ge2s^{3/2}\). For each coset
+\(w_i G\) write \(r_i\) for the number of representations
+\(w_i=x-y\) with \(x,y\in G\). These counts are constant
+within cosets and \(\sum r_i=s-1\). Put \(R=\sum r_i^2\).
+We claim that the number of equal differences satisfies
+\[
+                   s^2+sR < 2.60 s^{5/2}.                 \tag{1}
+\]
+We change the polynomial argument in
+Section~\ref{sec:prime-sixth-exterior} in two ways, varying
+the multiplicity with the count and filling each block up
+to the independence limit.
+
+Set \(A=\lfloor0.866\sqrt s\rfloor\),
+\(B=\lfloor1.732\sqrt s\rfloor\). Use
+\[
+ X^{a+bs}(X-1)^{cs},\qquad 0\le b<B,\quad
+ 0\le c<B-b,\quad 0\le a<A,\quad Ac+a<s .
+\]
+All degrees are below \(sB<p\). In a relation divide out
+\(X^{bs}\) for the least active \(b\). Its block must vanish
+to order at least \(s\) at zero. Expanding in \(X-1\) gives
+distinct available exponents \(cs+i\) for \(0\le i<A\),
+\(Ac+i<s\) in that block, by a triangular change of basis.
+There are at most \(s\) of them, all below \(p\), so the
+falling factorial Vandermonde at zero forces all coefficients
+to vanish. Hence the dimension is
+\[
+ N=\sum_{t=1}^B\min(s,At)\ge Bs-\frac{s^2}{2A},
+\]
+by integrating the decreasing deficit \((s-At)_+\) from zero
+to infinity.
+
+\clearpage
+Suppose \(R\ge2.599s^{3/2}\). Put
+\(\lambda=s(B+1)/R<1\) and \(D_i=\lfloor\lambda r_i\rfloor\).
+Impose multiplicity \(D_i<p\) at all solutions of
+\[
+                   X^s=(X-1)^s=w_i^{-s}.
+\]
+There are \(r_i\) solutions, by scaling the differences by
+\(1/w_i\), and solution sets for distinct cosets are disjoint.
+For each derivative order \(l<D_i\) multiply by
+\((X(X-1))^l\). By the product rule each monomial then has
+a polynomial multiplier of degree at most \(l\).
+Replacing both powers by their prescribed values leaves a
+polynomial of degree below \(A+l\). Making it identically zero
+costs at most \(A+l\) homogeneous linear conditions.
+Their total number is at most
+\[
+ A\lambda s+\lambda^2 R/2
+ =\frac{s^2}{R}\left(A(B+1)+(B+1)^2/2\right)<N .
+\]
+Indeed with \(e=1/65536\ge1/\sqrt s\) we have
+\[
+ \frac{0.866(1.732+e)+(1.732+e)^2/2}
+      {1.732-e-1/(2(0.866-e))}<2.599 .
+\]
+A nonzero polynomial thus has at least
+\(\sum r_iD_i\ge\lambda R-(s-1)>sB\) zeros counted with
+multiplicity, impossible. This proves (1).
+
+\paragraph{Real projections.}
+Let \(d=\ord_p(2)\ge2^{31}\) be odd,
+\(H=\langle2\rangle\), \(G=H\cup(-H)\), \(s=2d\).
+For \(p\nmid m\) let \(S_m(j)=\sum_{h\in H}\exp(2\pi i mjh/p)\)
+and take \(j\) uniform nonzero modulo \(p\).
+For every real \(\theta\), when \(p\ge2s^{3/2}\),
+\[
+ \mathbb E |\Re(e^{i\theta}S_m)|^4
+ \le\frac p{p-1}\frac{2.60 s^{5/2}}{16}<0.920d^{5/2}.
+\]
+Indeed the real part is a sum on \(G\) with coefficients of
+modulus \(1/2\) since the halves are disjoint. On the full grid,
+expanding two copies and two conjugates retains only equal
+differences. Dropping zero costs at most the displayed factor.
+
+\clearpage
+\paragraph{The exchange cost.}
+Use \(W,P,Q,T_+,T_-\) and the score
+\[
+ C=W+(P-Q-2T_+)_++(Q-P-2T_-)_+
+\]
+from Section~\ref{sec:exterior-imbalance}. Use its same
+half-cell inequalities and Fourier notation with the new
+arrays in \path{data/exterior-fourth.json}.
+The orbit sum bounding \(P-Q-2T_+\) from above is at most
+\[
+ -\delta d+V(j),\qquad \delta=0.06298,\qquad
+ V(j)=\sum_{m>0\ {\rm odd},\ p\nmid m}\Re(z_m S_m(j)).
+\]
+Here \(c_0+200/p^2<-\delta\), using \(p>s\) and the
+same bound of 200 on the finite sum for the constant term.
+By the squared cosecant identity, pairing opposite residues
+modulo \(L=384\),
+\[
+ \sum_{m>0\ {\rm odd}}|z_m|
+   =\sum_{1\le a<L/2,\ a\ {\rm odd}}2|B_a|/h_a < 2.498 .
+\]
+The verifier checks the inequalities on each half cell with
+integers and the Fourier sums with ball arithmetic.
+
+If \(p<2s^{3/2}\), Parseval on the full grid and constancy
+on \(H\)-cosets give \(|S_m(j)|\le\sqrt p\) for the terms
+of \(V\). Hence \(|V|\le2.498\sqrt p<\delta d\) and
+\(C=W\) everywhere. Otherwise the triangle inequality in
+\(L^4\) gives
+\(\mathbb E V^4\le2.498^4\cdot0.920 d^{5/2}\).
+For \(a>0\) we have \((x-a)_+\le27x^4/(256a^3)\)
+by maximizing the ratio at \(4a/3\).
+Negating \(j\) handles the other sign, so
+\[
+       \mathbb E(C-W)\le
+       \frac{27\cdot2.498^4\cdot0.920}{128\delta^3\sqrt d}
+                   <\frac{30250}{\sqrt d}.
+\]
+
+\clearpage
+\paragraph{Rounding and repetition.}
+Counting the grid in the two sign intervals gives
+\(\mathbb E W=d/3\) for \(p\equiv1\pmod6\) and
+\(d/3+2d/(3(p-1))\) for \(p\equiv5\pmod6\).
+For odd \(d\) in the large \(p\) case the correction is at
+most \(e/3\). Consequently
+\[
+ \mathbb E C < d/3+2/3\quad(d\ge2^{31}),\qquad
+ \mathbb E C < d/3+1/3\quad(d\ge2^{33})
+\]
+in that case. For smaller \(p\) the correction is at most
+\(1/3\), with equality only for the second row of the table,
+since \(2d\mid p-1\).
+Thus some score is at most \(2\lfloor(d+3)/6\rfloor\)
+in the first range. In the second range some score is at
+most \(\lfloor d/3\rfloor\), except that the second row
+allows \((d+1)/3\).
+
+For even \(d\), opposite signs occur equally often, so take
+\(C=W\), always even. The correction is at most \(2/3\)
+since \(d\mid p-1\). Rounding down to an even integer
+gives some score at most \(2\lfloor(d+3)/6\rfloor\).
+It also gives at most \(\lfloor d/3\rfloor\) unless
+\(d\equiv4\pmod6\) and the correction is exactly \(2/3\),
+the first row of the table.
+
+Postpone odd orders below 1229 to the finite check below. For a missed prime \(p\), repeat the signed word \(n/d\)
+times. Its score scales by that factor, since the permitted
+exchange blocks repeat cyclically. In the second theorem the
+result is at most twice the stated rank, using
+\(\lfloor n/3\rfloor\le2k_0\). In the first theorem only
+\(d=n\) is needed since any smaller order fails a maximal
+norm test. The score bound gives both sign counts at most
+the rank by the exchange argument. All ranks so obtained
+are at most \(\lceil n/3\rceil\), so the exact-size and
+exterior conclusions follow as in
+Section~\ref{sec:exterior-imbalance}. In prime degree rotate
+away from the prescribed positions as in
+Section~\ref{sec:prime-sixth-exterior}.
+
+\clearpage
+\paragraph{Why both exceptions matter.}
+For any row take a root of order \(M/p\). Since
+\(p\le2n+1\), this exceeds \(2^{n/2}-1\), so the root
+has full degree. It passes every preliminary check because
+the only missed prime is \(p\).
+For the first two rows the following argument applies.
+In the first row \(H\) is the whole multiplicative group,
+and in the second row it contains one element of each
+opposite pair. The union of the two sign intervals is
+invariant under negation. Thus the cyclic nonadjacent weight
+of \(jM/p\) for every nonzero residue \(j\bmod p\) equals
+its mean, namely
+\[
+               \frac nd\frac{d+2}{3}
+             \quad\text{or}\quad
+               \frac nd\frac{d+1}{3},
+\]
+respectively. Any collision at rank \(r\) gives such a
+nonzero multiple modulo \(M\) with signed weight at most
+\(2r\). Minimality of the cyclic nonadjacent weight from
+Section~\ref{sec:prime-sixth-exterior} proves both lower bounds.
+
+\paragraph{Odd orders below 1229.}
+Use the verified factorizations of Section~\ref{sec:exterior-imbalance}.
+Among the 2208 primes, omit 7 by the preliminary check.
+For each remaining prime except the six treated below, the
+verifier finds a nonzero \(j\) giving \(C\le\lfloor d/3\rfloor\)
+or, in the second row, \(C\le(d+1)/3\). It counts the same
+three transfer lengths on the cyclic digit string.
+The score then repeats as above.
+
+For \(d=5,p=31\), writing \(q=n/d\), the isolated ones
+construction of Section~\ref{sec:exterior-imbalance} gives
+both counts at most \(4q/5+1\le n/6\).
+For the next three exceptions the following table gives a
+block length \(l\) in periods and a bound \(b\) on each count:
+\[
+\begin{array}{rrrrr}
+ d&p&j&l&b\\ \hline
+ 29&233&7&3&13\\
+ 37&223&1&3&17\\
+ 73&439&1&1&12
+\end{array}
+\]
+Each period represents \(j(2^d-1)/p\) exactly, using zero
+borrow at both ends. Concatenate blocks and use ordinary
+binary for fewer than \(l\) remaining periods. Since
+\((dl-6b)\lfloor 2^{33}/(dl)\rfloor>6dl\), both counts
+are below \(n/6\).
+
+\clearpage
+\paragraph{Two exceptional borrow costs.}
+For \(d=39,51\) respectively, take
+\[
+ (p,u,v,w)=(79,4,3,46),\quad(103,3,2,43).
+\]
+Here \(p=2d+1\), so up to rotation and negation it suffices
+to study \(M/p\). This consists of \(q=n/d\) copies of the
+binary expansion of \((2^d-1)/p\). Charge \(u\) per positive
+digit and \(v\) per negative digit. For each pair of starting
+and ending borrows \(a,c\) write \(m_{ac}\) for the minimum
+charge on one period. The verifier finds
+\[
+ m_{00},m_{11}\ge w,\qquad m_{01}+m_{10}\ge2w .
+\]
+In a cyclic path the two kinds of change occur equally often.
+Thus total charge is at least \(qw\), forcing the larger
+count to be at least \(\lceil qw/(u+v)\rceil\).
+This proves necessity for the last two rows by the same
+order-\(M/p\) example.
+
+For sufficiency require borrow zero at every period boundary.
+For \(i=1,\ldots,u+v\) periods the smallest achievable maximum
+of the two counts is respectively
+\[
+ (7,14,20,27,33,40,46),\qquad (9,18,26,35,43).
+\]
+These equal \(\lceil iw/(u+v)\rceil\), so concatenating full
+blocks of \(u+v\) periods and one remainder proves sufficiency
+for arbitrary \(q\).
+
+For all these computations follow the cyclic borrow rule of
+Section~\ref{sec:exterior-imbalance}. At bit \(b\) with borrows
+\(a,c\) the digit is \(b+a-2c\), retained only in
+\(\{-1,0,1\}\). Track both counts and the endpoint borrows.
+For zero-boundary concatenations add the sets of count pairs,
+dropping pairs dominated in both coordinates. This preserves
+every needed minimum since subsequent counts add independently.
+
+Run \path{scripts/check_exterior_fourth.py} for the certificate
+and the numerical inequalities, including the two cutoffs.
