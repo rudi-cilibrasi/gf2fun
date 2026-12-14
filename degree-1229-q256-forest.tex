@@ -1,0 +1,196 @@
+\clearpage
+\section{Exact support minima and an obstruction for all cubic pencils}
+\label{sec:1229-q256-forest}
+
+Use \(q=256\), \(B=\mathbb F_q\), \(G=2^{1229}-1\), the
+coordinate \(x\), and the two fixed degree-256 numerator
+products of Section~\ref{sec:1229-q256-bulk}. Treat each
+binary degree-32 factor as a formal label with exponent in
+\(\mathbb Z/G\mathbb Z\). Count only nonzero labels, ignoring
+all terms reduced to the cubic linear base. For two products
+we can also minimize the size of the union of their supports,
+allowing different substitutions in the two products.
+
+\begin{theorem}
+Using arbitrary combinations of the 13550405 retained pencil
+equations, the exact minima are as follows. The last row
+allows \emph{all} rational cubic pencils over \(B\), including
+rows with unsupported factors of higher degree, and gives
+lower bounds only.
+\[
+\begin{array}{l|r|r|r}
+ & (27,50,77)&(2,6,15)&\text{union}\\\hline
+ \text{original}&18458527&18496062&34408207\\
+ \text{after individual reductions}&17588159&17627276&32788987\\
+ \text{minimum, retained rows}&17360241&17398830&32210521\\
+ \text{lower bound, all pencils}&9189464&9212757&17134415
+\end{array}
+\]
+The retained matrix on degree-32 labels has 13042040 unit
+pivots and reduces to zero off those pivots.
+\end{theorem}
+
+In particular, enlarging just this family of cubic pencils
+cannot complete either fixed numerator descent. The obstruction
+concerns formal manipulation by the specified relations.
+It does not apply to different initial products, additional
+field identities, or the orders of the sparse roots themselves.
+
+\clearpage
+\paragraph{A forest on the remaining equations.}
+The first 6318143 pivots are those of
+Section~\ref{sec:1229-q256-bulk}. Since the corresponding
+labels can be removed individually, project them away.
+Of the retained rows, 6826508 project to zero. Divide all
+remaining rows by the unit \(q\). There are 5596869 rows with
+two labels and 1127028 with three. Each label in a row has
+coefficient one. There are 12835794 labels belonging to only
+one remaining row and 869514 belonging to two. No label has
+higher incidence.
+
+Make a vertex for each nonzero row. Each shared label joins
+its two rows by an edge. Attach the labels occurring only
+once to their respective vertices. Traversing each component
+checks there are no cycles, including parallel edges. The
+table counts components by their number of labels, counting a
+shared label once.
+\[
+\begin{array}{r|r@{\qquad}r|r}
+ \text{size}&\text{count}&\text{size}&\text{count}\\\hline
+ 2&4341403&9&540\\
+ 3&1167011&10&175\\
+ 4&248144&11&51\\
+ 5&70335&12&26\\
+ 6&19018&13&1\\
+ 7&5836&14&3\\
+ 8&1840&&
+\end{array}
+\]
+
+Root each tree at a vertex with an attached label. Such a
+vertex exists since a leaf row has at least two labels.
+Pivot there on one attached label and at every other vertex
+on the edge to its parent. Ordered from root to leaves,
+these columns give a triangular minor with ones on the
+diagonal. This adds all 6723897 remaining rows as unit pivots.
+Together the pivots leave
+\[
+       (2^{32}-2^{16})/32-13042040=121173640
+\]
+free degree-32 labels across the entire field model.
+
+\clearpage
+\paragraph{Optimizing a prescribed product.}
+Write \(e_h\) for the original exponent of a remaining
+label \(h\), using a pair of exponents for the union problem.
+A row shift \(z_i\) adds that same scalar or vector to all
+labels of vertex \(i\). Thus an attached label has final
+exponent \(e_h+z_i\) and a shared one \(e_h+z_i+z_j\).
+All such shifts are allowed. The individually solved labels
+can be removed again after these operations.
+
+At the root set \(b_i=0\), \(s_i=1\). Going down an edge
+\(h\) from \(i\) to \(j\), put
+\[
+ b_j=-e_h-b_i,\qquad s_j=-s_i,\qquad z_i=b_i+s_i t_i
+\]
+where the last substitution applies to every vertex.
+A shared label vanishes exactly when its endpoints have
+the same \(t\). An attached label at \(i\) vanishes exactly
+when \(t_i=-s_i(e_h+b_i)\).
+
+Enumerate all subsets of edges to cut. Charge one per cut
+and use a constant \(t\) on each resulting block. Within a
+block, charge the number of attached labels minus the largest
+frequency of any requested \(t\), taking zero cost for an
+empty list. This is attained locally by a most frequent
+choice. The minimum total charge is exact. Any assignment
+gives its own cut by deleting precisely the unequal edges.
+Conversely, the block choices for any cut cost at most its
+charge, since a cut edge could also vanish.
+
+The computation checks the chosen shifts against the original
+exponent sums. Input absolute exponents are below \(2^{40}\).
+There are at most 14 labels per tree, so the computed demands
+and their differences have magnitudes below \(2^{46}\) per
+coordinate. Their integer equalities therefore give exactly
+the modular comparisons. The resulting savings are 227918,
+228446 and 578466 respectively. The three optimizations are
+separate.
+
+\clearpage
+\paragraph{Which labels can any cubic pencil change?}
+For each binary irreducible \(P\) in the original union,
+take \(z=T\bmod P\). For arbitrary independent cubics
+of degree at most three over \(B\), let \(p\) be the six
+minors in the order of Section~\ref{sec:1229-q256-bulk}.
+They are precisely the nonzero vectors satisfying
+\[
+ Q(p)=p_{01}p_{23}+p_{02}p_{13}+p_{03}p_{12}=0
+\]
+by Section~\ref{sec:q256-cubic-cover}. The compact polynomial
+\(D\) is linear in these minors, with the following binary
+coefficient polynomials given by hexadecimal masks:
+\[
+  (\mathtt{10},\mathtt{1bc},\mathtt{176d},\mathtt{338},
+     \mathtt{2e5a},\mathtt{5054}).
+\]
+These follow by dividing each alternating monomial by
+\(Y+Z\), substituting \((R(T),T)\) and clearing \(l^2\).
+Their degrees are distinct, so \(D\ne0\) for every pencil.
+The source has no degree-32 label by the same fibre argument
+as before. A label occurs on the compact side of some pencil
+exactly when \(D(z)=0\) is possible. Indeed coefficient
+conjugation permutes the pencils, so taking the binary
+coefficient norm adds no further possibilities.
+
+Evaluate the six polynomials at \(z\) to form a row and
+append its \(q,q^2,q^3\) powers. Its kernel over
+\(\mathbb F_{2^{32}}\) is stable under the \(q\)-power map.
+The unique reduced row echelon form is therefore defined
+over \(B\). If the kernel dimension exceeds two, the
+quadratic has a nonzero zero there. For instance, summing
+\(1-Q^{q-1}\) over the kernel gives zero in \(B\), since
+each monomial has some variable of degree below \(q-1\).
+The number of zeros is even and includes the origin.
+
+\clearpage
+For dimension two write the restricted quadratic as
+\(A u^2+B_1uv+C v^2\) using a basis over the constant field.
+If \(B_1=0\) there is one projective solution unless the
+restriction vanishes identically. If \(B_1\ne0\) there are
+two or zero according as
+\[
+           \operatorname{Tr}_{\mathbb F_{256}/\mathbb F_2}
+                              (AC/B_1^2)
+\]
+is zero or one, by the quadratic formula in characteristic
+two. This includes \(AC=0\). The computation keeps a common
+nonzero scale on both basis vectors, which cancels in this
+ratio.
+
+The complete incidence counts follow. The last column groups
+kernels of dimension above two and identically zero restrictions.
+\[
+\begin{array}{l|r|r|r|r}
+ &\text{none}&\text{one}&\text{two}&\text{other}\\\hline
+ (27,50,77)&9189464&72573&9196206&284\\
+ (2,6,15)&9212757&72545&9210478&282\\
+ \text{union}&17134415&135042&17138220&530
+\end{array}
+\]
+No linear combination of the full family changes a coordinate
+in the first column. This proves the lower bounds.
+
+\paragraph{Verification.}
+Use the replay from Section~\ref{sec:1229-q256-bulk} with
+two more executables. Pass the compiled
+\path{scripts/check_1229_q256_forest.cpp} after
+\texttt{--forest} and \path{scripts/check_1229_q256_incidence.cpp}
+after \texttt{--incidence}. The NTL backend checks all
+13550405 binary compact factorizations. The optional output
+directory includes the row adjustments in the file
+\path{changes}. Its columns give the optimization number
+(0, 1 or 2 in table order), the pencil code and both
+additive shifts after division of the row by \(q\).
+Unlisted shifts are zero.

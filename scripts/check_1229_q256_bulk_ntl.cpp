@@ -8,6 +8,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <vector>
+#include "q256_bulk_rows.hpp"
 using namespace NTL;
 using B = unsigned char;
 using P = std::array<B,113>;
@@ -55,13 +56,8 @@ Mask bits(const GF2X& p) {
     for(int i=32;i>=0;i--) v=2*v+IsOne(coeff(p,i));
     return v;
 }
-struct Row {Mask mask; uint32_t code; int level;};
-void check(const std::vector<Row>& rows, const Row& row) {
-    GF2X f=compact(row.code), x(1,1), v=x, t;
-    if(deg(f)!=112) throw std::runtime_error("compact degree");
-    for(int i=0;i<=32;i++) if((row.mask>>i)&1) SetCoeff(t,i);
-    if(!IterIrredTest(t) || !divide(f,f,t)) throw std::runtime_error("target mismatch");
-    while(divide(f,t)) f/=t;
+void strip_small(GF2X& f) {
+    GF2X x(1,1), v=x;
     GF2XModulus mod(f);
     for(int i=1;i<=24;i++) {
         SqrMod(v,v,mod);
@@ -72,6 +68,28 @@ void check(const std::vector<Row>& rows, const Row& row) {
             }
         }
     }
+}
+
+void check_equation(const Equation& row) {
+    GF2X f=compact(row.id);
+    if(deg(f)!=112 || !row.labels[0]) throw std::runtime_error("invalid compact polynomial");
+    for(uint32_t h:row.labels) if(h) {
+        GF2X t(32,1);
+        for(int i=0;i<32;i++) if((h>>i)&1) SetCoeff(t,i);
+        if(!IterIrredTest(t) || !divide(f,f,t)) throw std::runtime_error("invalid quartic");
+    }
+    strip_small(f);
+    if(!IsOne(f)) throw std::runtime_error("unsupported compact residual");
+}
+
+struct Row {Mask mask; uint32_t code; int level;};
+void check(const std::vector<Row>& rows, const Row& row) {
+    GF2X f=compact(row.code), t;
+    if(deg(f)!=112) throw std::runtime_error("compact degree");
+    for(int i=0;i<=32;i++) if((row.mask>>i)&1) SetCoeff(t,i);
+    if(!IterIrredTest(t) || !divide(f,f,t)) throw std::runtime_error("target mismatch");
+    while(divide(f,t)) f/=t;
+    strip_small(f);
     if(IsOne(f)) return;
     if(row.level==1) throw std::runtime_error("unexpected extra factor");
     vec_pair_GF2X_long factors;
@@ -85,7 +103,7 @@ void check(const std::vector<Row>& rows, const Row& row) {
     }
 }
 int main(int argc,char** argv) {
-    if(argc!=4) return 2;
+    if(argc!=4 && argc!=5) return 2;
     for(int i=0;i<256;i++) for(int j=0;j<256;j++) {
         unsigned p=0;
         for(int k=0;k<8;k++) if(i>>k&1) p^=j<<k;
@@ -112,6 +130,16 @@ int main(int argc,char** argv) {
     }
     if(failed) {std::cerr<<failed<<" rejected\n";return 5;}
     std::cout<<"Verified "<<rows.size()<<" reductions\n";
+    if(argc==5) {
+        auto equations=read_equations(argv[4]);
+        #pragma omp parallel for schedule(dynamic,128) reduction(+:failed)
+        for(size_t i=0;i<equations.size();i++) {
+            try {check_equation(equations[i]);}
+            catch(const std::exception&) {++failed;}
+        }
+        if(failed) {std::cerr<<failed<<" invalid equations\n";return 8;}
+        std::cout<<"Verified "<<equations.size()<<" equations\n";
+    }
     for(int i=2;i<=3;i++) {
         std::ifstream labels(argv[i]);
         Mask mask,last=0;

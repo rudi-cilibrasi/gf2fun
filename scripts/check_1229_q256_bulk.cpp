@@ -8,6 +8,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <vector>
+#include "q256_bulk_rows.hpp"
 using V = __m256i;
 using Byte = unsigned char;
 using Poly = std::array<Byte,15>;
@@ -59,10 +60,6 @@ Poly quotient(Poly a,const Poly& b) {
     if(degree(a)!=-1) throw std::runtime_error("division failed");
     return q;
 }
-struct Equation {
-    uint32_t id;
-    uint32_t labels[3];
-};
 void separate(Poly f, uint32_t* labels) {
     int n=degree(f);
     if(n==4) {
@@ -143,7 +140,7 @@ inline void batch(int a,int b,int c,int d,std::vector<Equation>& hits) {
     }
 }
 int main(int argc,char** argv) {
-    if(argc!=2) return 2;
+    if(argc!=2 && argc!=3) return 2;
     for(int a=0;a<256;a++) for(int b=0;b<256;b++) {
         int x=a,y=b,z=0;
         while(y) {
@@ -173,6 +170,11 @@ int main(int argc,char** argv) {
     }
     std::vector<Equation> eqs;
     for(auto& part:partial) eqs.insert(eqs.end(),part.begin(),part.end());
+    if(argc==3) {
+        std::ofstream stream(argv[2],std::ios::binary);
+        stream.write(reinterpret_cast<const char*>(eqs.data()),eqs.size()*sizeof(Equation));
+        if(!stream.flush()) return 5;
+    }
     std::vector<uint32_t> ids;
     for(const auto& e:eqs) for(auto h:e.labels) if(h) ids.push_back(h);
     std::sort(ids.begin(),ids.end());

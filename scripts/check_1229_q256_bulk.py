@@ -3,6 +3,9 @@
 Compile check_1229_q256_bulk.cpp (AVX2 and GFNI), check_1229_q256_bulk_ntl.cpp
 and check_1229_q256_numerator.cpp. Pass their executables in that order.
 The three large text streams are regenerated locally, about 630 MiB total.
+Pass --forest with the fourth executable to optimize both products, using
+about 220 MiB more for equations and row adjustments. Pass --incidence with
+check_1229_q256_incidence.cpp to test the entire cubic family.
 """
 import argparse
 import hashlib
@@ -62,9 +65,19 @@ def sample(path):
         raise ArithmeticError('missing sample')
 
 
+def check_digest(path, expected):
+    digest = hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1024*1024), b''):
+            digest.update(chunk)
+    if digest.hexdigest() != expected:
+        raise ArithmeticError(f'unexpected stream {path}')
+
+
 def run(args, directory):
     solutions, product, seroussi = (directory/name for name in DIGESTS)
-    report = subprocess.check_output([args.search.resolve(), solutions], text=True)
+    extra = [directory/'equations'] if args.forest else []
+    report = subprocess.check_output([args.search.resolve(), solutions, *extra], text=True)
     print(report, end='', flush=True)
     expected = ['13550405 equations on 20023451 labels']
     expected += [f'round {i} new {count}' for i, count in enumerate(ROUNDS, 1)]
@@ -74,14 +87,14 @@ def run(args, directory):
     subprocess.run([sys.executable, Path(__file__).with_name('check_1229_q256_numerator.py'),
                     args.numerator.resolve(), '--labels', directory], check=True)
     for name, expected in DIGESTS.items():
-        digest = hashlib.sha256()
-        with (directory/name).open('rb') as stream:
-            for chunk in iter(lambda: stream.read(1024*1024), b''):
-                digest.update(chunk)
-        if digest.hexdigest() != expected:
-            raise ArithmeticError(f'unexpected stream {name}')
-    report = subprocess.check_output([args.audit.resolve(), solutions, product, seroussi], text=True)
+        check_digest(directory/name, expected)
+    report = subprocess.check_output([args.audit.resolve(), solutions, product, seroussi, *extra],
+                                     text=True)
     first, *rest = report.splitlines()
+    if args.forest:
+        check_digest(extra[0], '59178cf65359ee28615553ad60681aade640355878ba1078202b3a78338757c2')
+        if rest.pop(0) != 'Verified 13550405 equations':
+            raise ArithmeticError('missing equation verification')
     if (first != 'Verified 6318143 reductions' or
             [list(map(int, row.split())) for row in rest] != COUNTS):
         raise ArithmeticError('unexpected overlap')
@@ -89,12 +102,38 @@ def run(args, directory):
     for path, row in zip((product, seroussi), COUNTS, strict=True):
         print(path.stem, 'reduced', sum(row[1:]), 'remaining', row[0])
 
+    if args.forest:
+        changes = directory/'changes'
+        report = subprocess.check_output([args.forest.resolve(), *extra, solutions,
+                                          product, seroussi, changes], text=True)
+        sizes = [4341403, 1167011, 248144, 70335, 19018, 5836, 1840, 540, 175, 51, 26, 1, 3]
+        expected = ['original 18458527 18496062 34408207',
+                    'after-singletons 17588159 17627276 32788987',
+                    'rows 5596869 1127028 labels 12835794 869514']
+        expected += [f'size {i} {n}' for i, n in enumerate(sizes, 2)]
+        expected += ['saved 227918 228446 578466', 'minimum 17360241 17398830 32210521']
+        if report.splitlines() != expected:
+            raise ArithmeticError('forest counts')
+        check_digest(changes, '500d433dc9e05c6e792924a582d181fb7e71f607833743a6b32cf9098d81abe3')
+        print(report, end='')
+
+    if args.incidence:
+        report = subprocess.check_output([args.incidence.resolve(), product, seroussi], text=True)
+        if [list(map(int, row.split())) for row in report.splitlines()] != [
+                [9189464, 72573, 9196206, 284], [9212757, 72545, 9210478, 282],
+                [17134415, 135042, 17138220, 530]]:
+            raise ArithmeticError('cubic incidence counts')
+        print('Cubic pencil incidence (none, one, two, degenerate):')
+        print(report, end='')
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('search', 'audit', 'numerator'):
         parser.add_argument(name, type=Path)
-    parser.add_argument('--output', type=Path, help='keep all three streams in a new directory')
+    parser.add_argument('--incidence', type=Path, help='compiled check_1229_q256_incidence.cpp')
+    parser.add_argument('--forest', type=Path, help='compiled check_1229_q256_forest.cpp')
+    parser.add_argument('--output', type=Path, help='keep all streams in a new directory')
     args = parser.parse_args()
     if args.output:
         args.output.mkdir()
