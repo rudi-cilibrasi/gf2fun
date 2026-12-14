@@ -33,7 +33,7 @@ def interval(q):
     return arb(q.numerator)/q.denominator
 
 
-def error(direction, v):
+def error(direction, v, frequencies=FREQ):
     g,h = cells()
     assert h[0] == h[-1]  # Reflection agrees at the only grid point on a cell boundary.
     a,b,c = direction
@@ -43,7 +43,7 @@ def error(direction, v):
     residual = interval(sum(x*x for x in row)/96)
     height = max(map(abs,row))
     variation = interval(V)
-    for k in FREQ:
+    for k in frequencies:
         w = 2*k*arb.pi()
         re = im = arb(0)
         for i, x in enumerate(row):

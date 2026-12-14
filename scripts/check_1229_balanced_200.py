@@ -86,14 +86,14 @@ def vector(frequencies=A):
     return values
 
 
-def joint(v=None, labels=2189221):
+def joint(v=None, labels=2189221, split=14):
     if v is None:
         v = vector()
     pairs = list(combinations_with_replacement(range(5), 2))
     # A slot holds the coefficients of all 15 quadratic monomials.
     slots = {a: [0]*30 for a in v}
-    for i, a, b in product(range(15), v, v):
-        if i == 14:
+    for i, a, b in product(range(split+1), v, v):
+        if i == split:
             key = (a,b)
         else:
             t = a + (b << i)
@@ -105,7 +105,7 @@ def joint(v=None, labels=2189221):
                 x, y = v[b][l]
                 row[2*j] += r*x-s*y
                 row[2*j+1] += r*y+s*x
-    wide = N//2-13
+    wide = N//2-split+1
     assert len(slots) + (wide-1)*len(v)**2 == labels
     moments = {ZERO: F(1), **{unit(i): F(0) for i in range(5)}}
 

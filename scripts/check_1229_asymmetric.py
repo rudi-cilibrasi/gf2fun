@@ -19,9 +19,9 @@ MON = [a for a in base.MON if sum(a) <= 4] + [
     a for a in base.powers(5) if a[0]+a[4] >= 3] + base.harmonic(6)
 
 
-def triples():
-    # Coefficients at 4r for three signed powers with exponents in [0,25].
-    terms = [(s << j, s) for j in range(26) for s in (1, -1)]
+def triples(width=26):
+    # Coefficients at 4r for three signed powers with exponents in [0,width-1].
+    terms = [(s << j, s) for j in range(width) for s in (1, -1)]
     table = {}
     for t in product(terms, repeat=3):
         r = sum(x for x, s in t)
@@ -37,27 +37,27 @@ def triples():
                 t = [s, -s]
                 t.insert(q, sign)
                 for k in range(4):
-                    table[sign][k] += (N-26)*prod(t[:k])
+                    table[sign][k] += (N-width)*prod(t[:k])
     # At frequency zero use one copy per rotation.
-    assert all(x % 25 == 0 for x in table[0])
-    table[0] = [x//25 for x in table[0]]
+    assert all(x % (width-1) == 0 for x in table[0])
+    table[0] = [x//(width-1) for x in table[0]]
     return table
 
 
-def moments(frequencies=A, labels=2189221, shared=23148):
+def moments(frequencies=A, labels=2189221, shared=23148, split=14, width=26):
     v = base.vector(frequencies)
-    values = base.joint(v, labels)
-    table = triples()
+    values = base.joint(v, labels, split)
+    table = triples(width)
     pairs = list(combinations_with_replacement(range(5), 2))
     acc = Counter()
     seen = set()
-    for i, a, b in product(range(15), v, v):
+    for i, a, b in product(range(split+1), v, v):
         r = a + (b << i)
         r = r//(r & -r) if r else 0
         if r not in table:
             continue
-        seen.add((a,b) if i == 14 else r)
-        factor = N*(N//2-13 if i == 14 else (1 if r else N))
+        seen.add((a,b) if i == split else r)
+        factor = N*(N//2-split+1 if i == split else (1 if r else N))
         for u, w in pairs:
             for l, m in ([(u,w), (w,u)] if i else [(u,w)]):
                 x, y = v[a][l]
@@ -65,7 +65,7 @@ def moments(frequencies=A, labels=2189221, shared=23148):
                 real, imag = x*z-y*t, x*t+y*z
                 for k, c in enumerate((real, -imag, -real, imag)):
                     acc[u,w,k] += factor*c*table[r][k]
-    matches = sum(N//2-13 if isinstance(r, tuple) else 1 for r in seen)
+    matches = sum(N//2-split+1 if isinstance(r, tuple) else 1 for r in seen)
     assert matches == 2*shared+1, matches
     for (u,w,k), val in acc.items():
         indices = (u,w)+(0,)*(3-k)+(4,)*k

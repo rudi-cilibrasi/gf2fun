@@ -1,0 +1,164 @@
+\clearpage
+\section{Reducing the 198 versus 199 test to 69 modular products}
+\label{sec:1229-asymmetric-198}
+
+Put \(n=1229\) and \(G=2^n-1=KC\). Call \(p\mid G\) missed
+by \(r\) if \(r^{G/p}=1\). Here \(p\) always denotes a prime.
+We give a test with an explicit arithmetic hypothesis on a
+missed prime. The hypothesis concerns \(C\) alone and can be
+checked once for all field elements.
+
+\paragraph{The keys.}
+Use the set \(D\) of Section~\ref{sec:1229-asymmetric}, with
+\(1000827\) keys from nonzero signed words of weight at most
+three in nonadjacent form. Put
+\[
+ E_b=\{(a2^i\pm c)^{2n}\bmod C:
+       1\le a,c\le b\text{ odd},\quad 0\le i\le614\}.
+\]
+For \(p\mid C\) require that distinct members of
+\(D\cup E_{159}\) stay distinct modulo \(p\).
+For the four known primes impose no condition.
+
+\begin{theorem}
+If a degree-\(1229\) element misses a prime meeting the condition,
+two disjoint selections of \(198\) and \(199\) conjugates have
+equal products. This holds even after deleting any three positions.
+For a missed \(p\mid C\) meeting the condition there are more than
+\(1.54\cdot10^{17}\) such pairs before deletions and more than
+\(4.7\cdot10^{15}\) afterwards, common to all elements missing
+\(p\). A primitive element has no such pair.
+\end{theorem}
+
+Thus if a nonprimitive element escapes detection, some two
+distinct keys have a difference whose gcd with \(C\) is a
+proper nontrivial factor. In particular this reduction does not
+assume that any pentanomial is primitive.
+
+\clearpage
+\paragraph{Reduction to digit counts.}
+For a missed \(p\mid C\) use the cyclic nonadjacent digits of
+\(jG/p\), for uniform \(j\bmod p\), with the notation
+\(W,P,Q,T_+,T_-\) of Section~\ref{sec:1229-balanced-202}.
+We show that a fraction exceeding \(0.00007\), allowing for
+removal of zero, has
+\[
+             299\le W\le397,\qquad
+             P-T_+\le199,\qquad Q-T_-\le199 .
+\]
+Use the disjoint exchanges there to reduce a side above 199
+to 199. The other side then has size at most 198. Interchange
+the signs if necessary. Since the original nonadjacent form
+ensures both available maxima are at least 299, increase the
+sizes to exactly \(198,199\). The two binary masks differ
+modulo \(G\) by \(\pm jG/p\), giving the equality and recovering
+\(j\) up to sign. By Section~\ref{sec:1229-order-358376} this
+gives more than
+\[
+             (0.00007\cdot4403788501472036636269-1)/2
+\]
+pairs. Each pair has at least \(1229-3\cdot397=38\) rotations
+avoiding the prescribed positions. Averaging proves the counts.
+
+For the second known prime use \(j=11\), giving 198 digits
+of each sign and ordinary weight 609. At the other three primes
+the \(j=1\) constructions of Section~\ref{sec:1229-balanced-203}
+already have both sides at most 195 and allow growth to 199.
+The converse follows from uniqueness of binary expansion.
+
+\paragraph{Checking the enlarged moment list.}
+Use the five variables and 178 moments of
+Section~\ref{sec:1229-asymmetric}, now with all 80 positive
+odd frequencies through 159 and their negatives. The scaling
+and rounding are unchanged. Direct enumeration gives
+\[
+ |E_{159}|=7764561,\quad |D\cap E_{159}|=30399,\quad
+ |D\cup E_{159}|=8734989.
+\]
+
+\clearpage
+In the quadratic expansion, keep the odd part of each nonzero
+signed frequency for shifts \(0\) through \(15\).
+From shift 16 through 614 use a separate label for each ordered
+pair of signed frequencies at each shift. Including the singles
+and zero gives \(15529121=2|E_{159}|-1\) labels.
+Reduction up to sign and rotation maps these labels onto the keys.
+The count and the separation hypothesis exclude unintended
+coincidences since the \(2n\)-th roots of unity modulo \(p\)
+are precisely the signed powers of two.
+
+For the fifth moments use the two-block carry argument of
+Section~\ref{sec:1229-asymmetric}. Each block has at most eight
+bits, leaving gaps of at least eight for shifts from 16 to 614.
+The carry must vanish somewhere in each gap. Thus shift 16
+represents all 599 such shifts for the triple matches.
+For the remaining integer calculation the absolute odd targets
+are below \(2^{24}\), including shift 16. After multiplying
+by four, exponents zero through 28 suffice by the same largest
+and smallest term estimates. Restore the cancelling pairs
+outside this window at targets \(1,-1\), and divide the zero
+count by 28. There are \(60798=2|D\cap E_{159}|\) nonzero
+signed matches. This proves completeness under the hypothesis.
+
+\paragraph{The integer certificate.}
+Apply the polynomial argument of Section~\ref{sec:1229-balanced-199}
+with the slacks
+\[
+ y-7/6,\quad 67/6-y,\quad 5681/1200-z,\quad 5681/1200-w .
+\]
+At the true coordinates these give the desired integer bounds.
+For the column \(e\) of the three approximation errors use
+\[
+ B=10^{-5}\begin{pmatrix}
+ 54402&-7165&-7165\\
+ -7165&6671&988\\
+ -7165&988&6671
+ \end{pmatrix}.
+\]
+The archived polynomial \(L\) is at most one globally.
+On failure of any slack it is at most \(e^\intercal B e\),
+by the Gram identities and the three separate diagonal
+subtractions of that section.
+
+\clearpage
+The mean square bounds for the three directions in the
+decomposition of \(B\) are \(0.00083645\), \(0.02105947\) and \(0.01566685\).
+The verifier uses the unrounded bounds, giving
+\[
+       \mathbb E L>0.00158056,\qquad
+       \mathbb E(e^\intercal B e)<0.00150797.
+\]
+Subtracting proves the probability claim.
+
+\paragraph{A shorter translate interval.}
+If \(r\) misses a prime meeting the condition, some odd
+\(i\) with \(1\le i\le3\cdot2^{197}-3\) has
+\(1+r^i\notin\langle r\rangle\cup\{0\}\).
+Indeed, for order above \(\sqrt{2^n}\) use the two masks in
+the translate argument of Section~\ref{sec:1229-asymmetric}.
+There are at most \(2^{198}+2^{199}-4\) surviving bases, and
+success on the odd indices forces \(3\cdot2^{198}-3\)
+consecutive zeros. The smaller-order case follows from
+Section~\ref{sec:short-additive-closure-criterion}.
+This costs \(3\cdot2^{196}-1\) odd indices in place of
+\(2^{198}-1\), still too many for enumeration.
+
+\paragraph{Checking the hypothesis.}
+Sort \(D\cup E_{67}\) and split by zero-based rank modulo 26.
+Split the sorted \(6354270\) new keys by rank modulo 69.
+For each block \(i\) form the monic polynomial \(F_i\) with
+those roots. For every new block compute modulo \(C\)
+\[
+ R_i=\prod_{x\text{ in }i}\left(
+        F_i'(x)\prod_{j\text{ old}}F_j(x)
+        \prod_{k=1}^{34}F_{i+k}(x)\right),
+\]
+with cyclic indexing among the new blocks. Every pair of new
+blocks occurs once. The old keys already separate by
+Section~\ref{sec:1229-balanced-199}, so the required condition
+is exactly \(p\nmid\prod_i R_i\).
+
+Run \path{scripts/check_1229_asymmetric_198.py} for the
+conditional moment proof. The separate computation
+\path{scripts/check_1229_frequency_blocks.py} with
+\texttt{--output products.json} evaluates the 69 residues.
