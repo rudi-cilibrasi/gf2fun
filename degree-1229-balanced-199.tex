@@ -1,0 +1,150 @@
+\clearpage
+\section{A 199th exterior power and a joint error bound}
+\label{sec:1229-balanced-199}
+
+\begin{theorem}
+For any irreducible binary polynomial of degree $1229$, primitivity
+is equivalent to squarefreeness of the characteristic polynomial
+of the $199$th exterior power of the companion matrix. One may
+use any single rank from $199$ through $1030$.
+
+Equivalently, no two disjoint sets of $199$ conjugates have equal
+products. This test still works after deleting any three conjugates
+or any of the four-position patterns and their affine images from
+Section~\ref{sec:1229-four-deletions}. A nonprimitive survivor of
+the four known prime tests gives more than $1.66\cdot10^{17}$
+unordered disjoint collisions before deletions, more than
+$4.7\cdot10^{15}$ after three deletions and more than
+$2.4\cdot10^{15}$ after the indicated four deletions.
+\end{theorem}
+
+There is also a translate test. For $r$ of degree $1229$ it
+suffices to check
+\[
+          1+r^i\in\langle r\rangle\cup\{0\}
+             \quad(i\text{ odd},\ 1\le i\le2^{199}-3).
+\]
+This uses $2^{198}-1$ indices. Indeed the proof in
+Section~\ref{sec:1229-asymmetric} now has at most $2^{200}-4$
+bases after cancellation, while these indices give $2^{200}-3$
+consecutive successes by squaring and inversion. The small-order
+case is unchanged. Neither test is yet practical for direct
+enumeration.
+
+\clearpage
+\paragraph{Reduction.}
+Use the notation of Section~\ref{sec:1229-asymmetric}.
+For a missed $p\mid C$ we show that a fraction exceeding
+$0.0002718$ of the grid, allowing removal of zero, satisfies
+\[
+    349\le W\le398,\qquad P-T_+\le199,\qquad Q-T_-\le199.
+\]
+Exchange enough digits to reduce the larger count to $199$ if
+necessary. Both counts are then at most $199$. Grow each to any
+prescribed size from $199$ through $349$. This gives more than
+$(0.0002718p-1)/2>1.66\cdot10^{17}$ unordered disjoint
+collisions for each pair of sizes, simultaneously for all roots
+missing $p$. For the second known prime use $j=11$, giving
+$198$ digits of each sign and ordinary weight $609$. For the
+other three use Section~\ref{sec:1229-balanced-203} at $j=1$.
+
+At equal sizes $199$, appending the same unused indices works
+through rank $1229-199=1030$. Thus two equal products give a
+repeated eigenvalue at each of those ranks. The converse for
+primitive roots follows by binary expansion. Each pair admits
+at least $1229-3\cdot398=35$ rotations avoiding three prescribed
+indices and at least $\lceil35/2\rceil=18$ avoiding the four
+indices in the stated patterns by the rotation inequality of
+Section~\ref{sec:1229-four-deletions}. Averaging gives the counts.
+
+\paragraph{Four more frequencies.}
+Adjoin $21,27,51,63$ to the positive labels of
+Section~\ref{sec:1229-asymmetric}, now using every positive odd
+frequency through $67$ and its negative. Keep exactly the same
+scaling and rounding. Both the moment calculation and the
+approximation cost must use this enlarged list.
+
+\clearpage
+\paragraph{Additional separation checks.}
+Write $E'$ for the enlarged set of signed quadratic orbit keys.
+In the previous notation
+\[
+ |E'|=1405459,\quad |D\cap E'|=25567,\quad
+ |D\cup E|=2072290,\quad |E'\setminus(D\cup E)|=308429.
+\]
+Let $F$ be the monic root polynomial of the last set, modulo $C$.
+Sort its roots and split into five blocks by zero-based rank
+modulo five. Use the five within-block derivative products and
+the ten between-block products as in
+Section~\ref{sec:1229-balanced-202}. Also sort $D\cup E$,
+split by rank modulo $36$, and multiply the values of $F$ on
+each block. All $51$ products are units modulo $C$.
+
+The quadratic expansions give $31893$ labels from single terms
+and shifts below $14$, plus $68^2$ labels per shift for each of
+the $601$ larger shifts. This gives $2810917=2|E'|-1$ labels.
+The cubic calculation finds $51134=2|D\cap E'|$ nonzero signed
+matches. Thus the previous proof of all $178$ moments applies,
+since individual frequencies still fit into seven bits.
+
+\paragraph{The joint penalty.}
+Use the same polynomial certificate format with the four slacks
+\[
+     y-16/15,\quad 37/6-y,\quad
+     5681/1200-z,\quad 5681/1200-w .
+\]
+At the true coordinates these express exactly the required integer
+conditions. Let $e$ denote the column of true coordinates minus
+their approximations $(y,z,w)$. On failure, the polynomial $P$
+is bounded above by one of $ce_1^2,de_2^2,de_3^2$ as before.
+Instead of adding those three costs, use a single quadratic form
+majorizing each separately.
+
+\clearpage
+Specifically put
+\[
+ K=10^{-5}
+ \begin{pmatrix}
+ 57650&-7449&-7449\\
+ -7449&6713&1160\\
+ -7449&1160&6713
+ \end{pmatrix}.
+\]
+Subtracting $c,d,d$ separately from the respective diagonal
+positions leaves three positive definite matrices. Since $P\le1$
+globally, the success indicator is at least $P-e^\intercal K e$.
+With $u=57650$, $t=-7449$, $v=6713$, $s=1160$ we have
+\[
+ 10^5e^\intercal K e=
+ u(e_1+(t/u)(e_2+e_3))^2+
+ ((v+s)/2-t^2/u)(e_2+e_3)^2+
+ ((v-s)/2)(e_2-e_3)^2 .
+\]
+The negative cross terms allow a smaller mean cost.
+
+Apply the approximation argument of
+Section~\ref{sec:1229-balanced-203} to the three linear
+combinations in that order, including the coordinate divisors
+$10,25,25$. Combine the already rounded coefficients linearly.
+For each resulting function $f$ and trigonometric polynomial $L$
+the verifier bounds the variation of $(f-L)^2$ by $10^7$
+using twice the supremum bound times the variation bound.
+Here are the variation of $f$, an upper bound for
+$n\int(f-L)^2$, and an upper bound for the corresponding
+mean squared error on the grid.
+\[
+\begin{array}{c|c|c}
+ 1234939/8647500&0.001923088&0.002015512\\
+ 127/150&0.040082192&0.042592541\\
+ 39/50&0.031217223&0.033259559
+\end{array}
+\]
+Substitution gives $\mathbb E P>0.00362393$ and
+$\mathbb E(e^\intercal K e)<0.00335211$, as required.
+
+{\raggedright
+The checker \path{scripts/check_1229_balanced_199.py} uses the certificate in
+\path{data/degree-1229-balanced-199.json}. Add \texttt{--replay}
+for the additional products in
+\path{data/degree-1229-extra-frequencies.json}.
+\par}

@@ -124,11 +124,11 @@ def small_cycles():
                 assert 0 not in digits
 
 
-def coefficients(row, variation, energy, limit):
+def coefficients(row, variation, energy, limit, frequencies=A):
     assert sum(abs(v-row[i-1]) for i, v in enumerate(row)) == 48*variation
     residual = sum(arb(v)**2 for v in row)/(96*48**2)
     terms = {}
-    for k in A:
+    for k in frequencies:
         w = 2*k*arb.pi()
         re = im = arb(0)
         for i, v in enumerate(row):

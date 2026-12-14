@@ -44,9 +44,9 @@ def triples():
     return table
 
 
-def moments():
-    values = base.joint()
-    v = base.vector()
+def moments(frequencies=A, labels=2189221, shared=23148):
+    v = base.vector(frequencies)
+    values = base.joint(v, labels)
     table = triples()
     pairs = list(combinations_with_replacement(range(5), 2))
     acc = Counter()
@@ -66,7 +66,7 @@ def moments():
                 for k, c in enumerate((real, -imag, -real, imag)):
                     acc[u,w,k] += factor*c*table[r][k]
     matches = sum(N//2-13 if isinstance(r, tuple) else 1 for r in seen)
-    assert matches == 2*23148+1, matches
+    assert matches == 2*shared+1, matches
     for (u,w,k), val in acc.items():
         indices = (u,w)+(0,)*(3-k)+(4,)*k
         p = tuple(indices.count(i) for i in range(5))

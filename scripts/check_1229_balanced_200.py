@@ -70,14 +70,14 @@ def carry_moments():
     return ans
 
 
-def vector():
+def vector(frequencies=A):
     ctx.prec = 128
     g, h = cells()
-    c = coefficients(g, F(4,3), F(401,1000), F(414,1000))
-    d = coefficients(h, F(127,12), F(14583,1000), F(1518,100))
+    c = coefficients(g, F(4,3), F(401,1000), F(414,1000), frequencies)
+    d = coefficients(h, F(127,12), F(14583,1000), F(1518,100), frequencies)
     assert SCALE == 50*100000
     values = {}
-    for a in A:
+    for a in frequencies:
         assert c[a][1] == 0
         for s in (1, -1):
             values[s*a] = [(100000*int(a == 1), 0), (c[a][0]*5, 0),
@@ -86,8 +86,9 @@ def vector():
     return values
 
 
-def joint():
-    v = vector()
+def joint(v=None, labels=2189221):
+    if v is None:
+        v = vector()
     pairs = list(combinations_with_replacement(range(5), 2))
     # A slot holds the coefficients of all 15 quadratic monomials.
     slots = {a: [0]*30 for a in v}
@@ -105,7 +106,7 @@ def joint():
                 row[2*j] += r*x-s*y
                 row[2*j+1] += r*y+s*x
     wide = N//2-13
-    assert len(slots) == 25621 + 3600 and 25621 + wide*3600 == 2189221
+    assert len(slots) + (wide-1)*len(v)**2 == labels
     moments = {ZERO: F(1), **{unit(i): F(0) for i in range(5)}}
 
     def set_value(indices, x):
