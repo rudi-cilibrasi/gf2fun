@@ -1,0 +1,226 @@
+\clearpage
+\section{A common multiplier from four powers}
+\label{sec:1229-four-powers}
+
+Let \(S\) be the set of all \(785535014\) roots of irreducible
+binary pentanomials in degree 1229. Write \(S_0\) for the roots
+passing all four known prime tests. As usual \(q=2^{1229}\),
+\(G=q-1=KC\). For a fixed \(r\in S\), set \(H=\langle r\rangle\)
+and let \(4H\) consist of sums of four powers of \(r\), allowing
+repetitions.
+
+\begin{theorem}
+For every \(r\in S_0\) there are more than \(2^{426}\) distinct
+\(z\in4H\) such that for every \(0\le t<2^{38}\),
+\[
+ w=zr^{Kt}\ \text{has order }C,\qquad
+ sw\ \text{is primitive for every }s\in S_0.
+\]
+The same \(w\) preserves the four known prime projections of
+every \(s\in S\). For each exceptional root, \(sw\) has index
+exactly the one known prime missing from that root.
+\end{theorem}
+
+In particular, the multiplier itself has trivial projections
+at the two small primes. The minimum losses for a \emph{primitive}
+multiplier in Section~\ref{sec:1229-optimal-multipliers} therefore
+do not apply.
+
+\begin{theorem}
+In each row below there are more than \(2^b\) distinct \(z\in4H\)
+such that for all \(0\le t<L\), the element \(w=zr^{Kt}\)
+has order \(C\) and
+\[
+ s^a w^d\ \text{is primitive for every }s\in S_0,\qquad
+                  1\le |a|,|d|\le D .
+\]
+\[
+\begin{array}{l|r|r|r}
+r&D&L&b\\\hline
+\text{any survivor}&128&2^{26}&423\\
+\text{Product}&512&2^{22}&435\\
+\text{Seroussi or seventh-power pair}&2048&2^{18}&440
+\end{array}
+\]
+The named cases include reciprocals and conjugates. In each
+theorem all the counted starts can even be taken in one set
+\(cH+bH\subseteq4H\), with \(c,b\) fixed sums of two powers
+each or of one and three powers respectively.
+\end{theorem}
+
+\clearpage
+\paragraph{A sieve on slopes.}
+The following argument also applies to the exceptional roots.
+Put \(m=|H|\), take a lower bound \(M\le m\) and set
+\(V=\lfloor M^2/2\rfloor\le G\). Use the nonzero slopes
+\[
+ \mathcal D=\left(\frac{2H}{2H}\cup\frac{3H}{H}\right)
+                    \setminus\{0\}
+\]
+with zero denominators omitted. By the grid lemma of
+Section~\ref{sec:1229-frobenius-grid} applied with both axes and
+the spanning set equal to \(H\), we have \(|\mathcal D|\ge V\).
+Indeed, if the full set including zero is proper, it has at least
+\(m^2/2\) elements, and \(m\) is odd. The powers of \(r\)
+span the field since its degree is 1229.
+
+For each \(\lambda\in\mathcal D\) fix one representation
+\(\lambda=b_\lambda/c_\lambda\) from the union. Draw \(\lambda\)
+uniformly, and \(x,y\) independently and uniformly from \(H\).
+The output
+\[
+        u=c_\lambda x+b_\lambda y
+          =c_\lambda y(\lambda+h),\qquad h=x/y,
+\]
+belongs to \(4H\). The key is that \(h\) is uniform on \(H\)
+independently of \(y\), even after choosing the denominator.
+
+Call a prime \(p\mid G\) inactive when \(H\) is contained in
+the subgroup of index \(p\). Use discrete logarithms in a fixed
+generator. For a nontrivial character \(\chi\) of order \(p\)
+at an inactive prime, extended by zero, we have
+\[
+ \left|\mathbb E\chi(u)\right|
+ \le \frac{1}{|\mathcal D|m}\sum_{\lambda\in\mathcal D}
+                    \left|\sum_{h\in H}\chi(\lambda+h)\right|
+ \le \epsilon,\qquad
+ \epsilon^4=\frac{2q/M^2+3\sqrt q}{V}.
+\]
+The denominator contributes only a phase, and \(\chi(y)=1\).
+For the last inequality use H\"older and extend the fourth
+moment over slopes to the entire field. As in
+Section~\ref{sec:1229-primitive-additive-translates}, the complete
+moment is at most \(2m^2 q+3m^4\sqrt q\).
+
+\clearpage
+At each inactive prime forbid at most \(A_p\) logarithm residues.
+The fraction of outputs that are nonzero and meet every restriction
+is at least
+\[
+ \alpha=1-\frac1M-\sum_{p\ \mathrm{inactive}}
+             \left(\frac{A_p}{p}+\sqrt{A_p}\,\epsilon\right).
+\]
+Indeed zero costs at most \(1/m\). Expand each forbidden-set
+indicator on \(\mathbb Z/p\) in characters, extending all terms
+by zero at zero in the field. The constant coefficient costs
+at most \(A_p/p\), and the sum of absolute coefficients is at
+most \(\sqrt{A_p}\) by Parseval and Cauchy--Schwarz.
+
+\paragraph{Counting distinct outputs.}
+For fixed slope let \(f_\lambda\) be the successful fraction of
+pairs and let \(B_\lambda\) be the collision probability of two
+independent pairs, including all failures. For two different pairs,
+equality of \(x+\lambda y\) occurs for at most one slope, so
+\[
+             \mathbb E B_\lambda\le m^{-2}+|\mathcal D|^{-1}.
+\]
+Choose a slope maximizing the number of distinct successful
+outputs and call its set of successful values \(U\). Then
+\(f_\lambda\le\sqrt{|U| B_\lambda}\) by Cauchy--Schwarz on the
+output probabilities, since each slope gives at most \(|U|\)
+distinct successes. Average and apply Cauchy--Schwarz again.
+Provided \(\alpha>0\) this proves
+\[
+                    |U|\ge \frac{\alpha^2}{M^{-2}+V^{-1}}.
+\]
+The set \(U\) consists of whole \(H\)-cosets. Within each coset the logarithms at all active
+primes are jointly uniform, by varying the exponent of \(r\)
+and using the Chinese remainder theorem.
+
+\paragraph{Order information.}
+Use \(J=3847788903757423143829\) from
+Section~\ref{sec:1229-order-358182}. Every prime divisor of \(C\)
+exceeds \(J\), and \(C<J^{14}\). Every inactive prime
+of \(C\) divides the index \(G/m\), since the root order lacks
+the full prime power. Every root has order above \(K\), so at
+least one prime factor of \(C\) occurs in \(m\). Thus at most
+twelve distinct primes of \(C\) are inactive, even if the factor
+occurring in \(m\) is itself inactive.
+
+\clearpage
+\begin{proof}[Proof of both theorems]
+For the first theorem set \(D=1,L=2^{38}\). For a prime
+\(p\mid C\), to ensure full order at \(p\) for \(w\) and all
+the products, forbid in \(\log w\bmod p\) zero and the residues
+\[
+            -(a/d)\log s,\qquad s\in S,\quad 1\le |a|,|d|\le D .
+\]
+Inversion and squaring permute \(S\), so after cancelling common
+factors we may remove signs and powers of two. Let \(R_D\) count
+coprime positive odd ordered pairs up to \(D\) in each coordinate.
+For \(D=1,128,512,2048\) these counts are respectively
+\(1,3327,53187,850105\). Thus at most \(A=1+785535014 R_D\)
+residues are forbidden.
+
+At each inactive prime of \(C\) the shift has no effect.
+Use the slope sieve with
+\[
+             \alpha=1-1/M-12(A/J+\sqrt A\,\epsilon).
+\]
+All four known primes are active. Require \(\log z=0\bmod K\),
+which costs a factor \(1/K\) since \(K\) is squarefree. This
+holds for \(w\) too. Each active prime of \(C\) has at most
+\(LA\) excluded residues for \(\log z\), taking the union over
+all shifts. A lower bound for the number of valid \(z\) is
+\[
+              \frac{\alpha^2(1-13LA/J)}
+                   {K(M^{-2}+V^{-1})}.
+\]
+The factors are positive. For general survivors use \(M=KJ\).
+For Product and the last row use
+\(M=K(1+2458\cdot5947441500\cdot2^i)\) with \(i=33,36\)
+respectively by Sections~\ref{sec:1229-direct-order-interval}
+and~\ref{sec:1229-seventh-interval}. The bounds exceed the stated
+counts. As \(D<36871\), the exponent \(a\) preserves all four
+known tests of \(s\). The restrictions ensure every component
+from \(C\) has full order, proving both claims.
+\end{proof}
+
+The proof gives existence. Finding such a sum, or establishing
+primitivity of an unmodified sparse root, remains open here.
+
+\clearpage
+\begin{theorem}
+For every \(r\in S\) the longest run of consecutive primitive
+elements of ratio \(r\) is attained in \(4H\). The table gives
+strict lower bounds \(2^b\) on the number of primitive elements
+in \(4H\) and \(2^e\) on starts there of maximum length.
+\[
+\begin{array}{l|r|r|r}
+r&\text{length}&b&e\\\hline
+\text{missing }36871&46702&696&681\\
+\text{missing }46703&36870&697&682\\
+\text{any survivor}&36870&714&697\\
+\text{Product}&36870&724&707\\
+\text{Seroussi or seventh-power pair}&36870&730&713
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Use the same bounds \(M\) as above, with the two exceptional
+bounds from Section~\ref{sec:1229-uniform-order-349} in the
+first two rows. Forbid zero as a logarithm residue at every
+inactive prime. Take
+\[
+ \alpha=1-1/M-12(1/J+\epsilon)-\delta,\qquad
+ \delta=\begin{cases}
+  1/u+\epsilon & \text{if the known prime }u\text{ is missing},\\
+  0&\text{otherwise}.
+ \end{cases}
+\]
+Let \(T\) be the active known primes and \(p=\min T\).
+For \(k=1,p-1\) respectively the lower bounds used are
+\[
+ \frac{\alpha^2}{M^{-2}+V^{-1}}
+       (1-13k/J)\prod_{v\in T}(1-k/v).
+\]
+Indeed each active prime excludes at most \(k\) residues in
+a run of length \(k\). Every term remains in \(4H\) by scaling.
+At length \(p\) the logarithms cover every residue modulo \(p\),
+preventing a longer run.
+\end{proof}
+
+Run \path{scripts/check_1229_four_powers.py} for all numerical
+inequalities. It rounds the square and fourth roots in the loss
+terms upwards and otherwise uses exact rational arithmetic.
+Use \texttt{--audit-floor} to check the archived prime bounds.
