@@ -1,0 +1,178 @@
+\clearpage
+\section{Separating cyclotomic factors in the twisted order bound}
+\label{sec:twisted-cyclotomic-order}
+
+\begin{theorem}
+Let $p\ge5$ be prime with $\ord_p(-2)=p-1=n$.
+If $n\ge2^{141}+2$, every root $x$ of the irreducible
+$D_p=(X+\omega)^p+(X+\omega^2)^p$ satisfies
+\[
+                 \log\ord(x)>2.910\sqrt n .
+\]
+Here $\omega^2+\omega+1=0$ and the logarithm is natural.
+For the pentanomials
+$C_k=X^{2^k+4}+X^{2^k+1}+X^{2^k}+X^5+1$ the following lower
+bounds on $\log_2\ord(x)$ are unconditional and strict.
+\[
+\begin{array}{r|r}
+ k & \text{lower bound}\\\hline
+ 141 &7011533635440705731035\\
+ 191 &235268028586107950484028760522
+\end{array}
+\]
+\end{theorem}
+
+The previous asymptotic coefficient of $\sqrt n$ was
+$\pi/\sqrt2$ in Section~\ref{sec:twisted-partition-order}.
+We remove repeated divisors before counting products. In the norm
+projection we can also cancel poles between different powers of three.
+
+\begin{proof}
+Use $m=n/2$, $q=2^m$ and a primitive $p$-th root $z$ with
+$x=(\omega+\omega^2z)/(1+z)$. The coprime orders of
+$x^{q-1}=u(z)$ and $x^{q+1}=b(z)$ multiply to $\ord(x)$, where
+\[
+ u(Z)=\frac{\omega^2+\omega Z}{\omega+\omega^2 Z},
+ \qquad b(Z)=\frac{1+Z+Z^2}{(1+Z)^2}.
+\]
+For $p\nmid i$, evaluating either function at $z^i$ gives a
+conjugate of its value at $z$. Moreover $z$ over $\mathbb F_4$
+and $z+z^{-1}$ over $\mathbb F_2$ both have degree $m$, since
+$4=(-2)^2$ and $-2$ generates the group modulo $p$.
+
+Write $i=3^a j$ for $a\ge0$, $(j,6)=1$, and write $\Phi_l$ for
+the reduction of the cyclotomic polynomial at an odd index $l$.
+Each is squarefree with precisely the primitive $l$-th roots as
+zeros. We will only need $j$ prime to $p$.
+
+\clearpage
+\paragraph{The projection of order dividing $q+1$.}
+The zeros and poles of $u(Z^{3^a j})$ are simple. Together they
+are the roots of $\Phi_{3^{a+1}d}$ for $d\mid j$.
+At such a root $w$, raising $w^{3^a d}$ to $j/d$ preserves the
+two cube roots $\omega,\omega^2$ separately if $j/d\equiv1\pmod3$
+and interchanges them otherwise. Thus, recursively in $j$, divide
+out each already isolated proper divisor factor, inverting that
+factor first when $j/d\equiv2\pmod3$. This leaves a rational
+function $U_{a,j}$ with just the zeros and poles at primitive
+$3^{a+1}j$-th roots, and $U_{a,j}(z)\in\langle u(z)\rangle$.
+There is no divisor at zero or infinity. Inversion of the argument
+pairs the zeros with the poles, so the numerator and denominator
+both have degree $3^a\varphi(j)$. All operations are over
+$\mathbb F_4$ and the recursion keeps the scalar factors.
+
+\paragraph{The projection of order dividing $q-1$.}
+The corresponding proper-divisor removal in $b(Z^{3^a j})$ gives
+\[
+ \frac{\Phi_{3^{a+1}j}}{\prod_{e=0}^a\Phi_{3^e j}^2}.
+\]
+Indeed the numerator before removal is
+$(1+Z^{3^{a+1}j})/(1+Z^{3^a j})$ and the denominator is
+$(1+Z^{3^a j})^2$. Multiplying the displayed fraction by
+$\prod_{r<a} B_{r,j}^2$ recursively gives
+\[
+ B_{a,j}=\Phi_{3^{a+1}j}/\Phi_j^{2\cdot3^a},
+ \qquad B_{a,j}(z)\in\langle b(z)\rangle .
+\]
+For a fixed $j$ and integer coefficients $v_a$ of finite support put
+\[
+ P=\sum_a 3^a\max(v_a,0),\qquad N=\sum_a 3^a\max(-v_a,0).
+\]
+After cancellation the numerator and denominator of
+$\prod_a B_{a,j}^{v_a}$ each have degree
+$2\varphi(j)\max(P,N)$ in $Z$. Both are reciprocal. Dividing both
+by $Z^{\varphi(j)\max(P,N)}$ expresses their ratio in $T=Z+Z^{-1}$
+with degrees at most $\varphi(j)\max(P,N)$, by the recurrence for
+$Z^l+Z^{-l}$. This includes $j=1$.
+
+\clearpage
+\paragraph{Counting products.}
+Use an independent vector $v$ at each $j$ and give it cost
+$c(v)=P+N$ for $U$, or $c(v)=\max(P,N)$ for $B$. For either
+projection retain the arrays satisfying
+\[
+ \sum_j\varphi(j)c(v_j)\le R^2/2,\qquad
+ R=\begin{cases}\sqrt{2(m-1)}&U,\\ \sqrt{m-1}&B.\end{cases}
+\]
+A nonzero vector cannot occur at a multiple of $p$ since then
+$\varphi(j)\ge p-1$. Different arrays define distinct rational
+functions by the valuation at a primitive $3^{a+1}j$-th root for
+any differing coordinate. For $B$, cross multiplication in $T$ gives degree at most $m-1$,
+so they remain distinct at $z+z^{-1}$.
+
+For $U$ we can double the budget. Each function $f$ built from
+the $u(Z^i)$ by multiplication and division satisfies
+$f(z^{-2})=f(z)^2$, by the twisted parametrization. Thus equality
+at $z$ would propagate to all $2m$ primitive $p$-th roots, since
+$-2$ generates the residue group. All the denominators are nonzero
+there. But cross multiplication in $Z$ gives a nonzero polynomial
+of degree at most $2m-2$. Hence the number of arrays bounds the
+projection order from below in both cases.
+
+Now $R\ge2^{70}$. For a finite count replace $\varphi(j)$
+by the upper bound
+\[
+ w(j)=j\prod_{\substack{5\le l\le67\\l\mid j}}(1-1/l),
+ \qquad D=\frac13\prod_{5\le l\le67}\left(1+\frac1{l(l-1)}\right),
+\]
+where $l$ runs over primes. For any interval of length $y$ in
+the positive reals the number of $j$ coprime to six with $w(j)$
+in it is $Dy$ with error at most $8\cdot3^{17}$. To see this,
+fix the subset $S$ of the seventeen primes dividing $j$.
+Rescale the interval by $\prod_{l\in S}l/(l-1)$ and count
+multiples of $\prod_{l\in S}l$ by inclusion-exclusion at the
+remaining primes and at two and three. The error is at most
+$8\cdot2^{17-|S|}$. The two local density contributions are
+$1/(l-1)$ and $1-1/l$, giving the stated product after summation.
+
+For each cost use the alphabet of vectors with $c(v)\le16384$.
+Let $F(Y)=\sum_v Y^{c(v)}$. To compute $F$ in the first case
+truncate $\prod_{a\ge0}(1+Y^{3^a})/(1-Y^{3^a})$.
+In the second case prescribe exactly the positive coordinates.
+For each cutoff $s$, count the positive choices with $P\le s$
+and the nonpositive choices on the complement with $N\le s$.
+Multiply, sum over subsets and take successive differences.
+Both alphabets have size below $2^{160}$.
+
+\clearpage
+\paragraph{An explicit entropy estimate.}
+Put $t_i=(i/2000)^2$ for $0\le i\le8000$. In bin
+$t_{i-1}<\tau w(j)/R\le t_i$ choose a vector independently
+with probability $\exp(-t_i c(v))/F(\exp(-t_i))$.
+Use zero outside the bins. With $y_i=\exp(-t_i)$ set
+\[
+ E_i=t_i y_iF'(y_i)/F(y_i),\qquad H_i=E_i+\log F(y_i).
+\]
+These are the mean of $t_i c(v)$ and the entropy. Both lie
+between zero and $160$. Define
+\[
+ (E,H)=\frac D\tau\sum_{i=1}^{8000}(t_i-t_{i-1})(E_i,H_i).
+\]
+The following bounds use interval arithmetic.
+\[
+\begin{array}{c|c|c|c}
+ &\tau&\text{upper bound on }E&\text{lower bound on }H\\\hline
+ U&1.6521&0.82598&1.65156\\
+ B&1.7819&0.89085&1.78128
+\end{array}
+\]
+Let $W$ be the sum of the sampled $t_i c(v)$, and $H_*$ the
+total entropy. The errors in replacing $\mathbb EW/R,H_*/R$
+by $E,H$ are at most $8\cdot3^{17}\cdot8000\cdot160/R<2\cdot10^{-6}$.
+Since $\mathbb EW<R$, independence and the bound on each summand
+give $\operatorname{Var}(W)\le16\cdot16384 R$.
+Thus with probability above $1/2$ we have
+$|W-\mathbb EW|\le10^{-5}R$ by Chebyshev's inequality.
+Then $W<\tau R/2$, so $\sum_j w(j)c(v_j)\le RW/\tau<R^2/2$.
+The negative log probability of any such array equals
+$H_*+W-\mathbb EW$. Consequently the two log orders together exceed
+\[
+ (1.65149\sqrt2+1.78119)\sqrt{m-1}-2\log 2
+ > \max\{2.910\sqrt n,\ 5.939 \sqrt{m-1}\log 2\}.
+\]
+For $C_k$ use $\sqrt{m-1}>2^{(k-1)/2}$ and the modular order certificates
+of Section~\ref{sec:twisted-torus}.
+\end{proof}
+
+Run \path{scripts/check_twisted_cyclotomic_order.py} for the
+bounds and the small-conductor check of $43690$ products.
