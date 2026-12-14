@@ -1,0 +1,50 @@
+\clearpage
+\section{Four triples and a 3201-input period test}
+\label{sec:1229-dickson-triples}
+
+\begin{theorem}
+For each degree-$1229$ survivor of the four known prime tests, it
+suffices to supply the $3202$ projected logarithms of
+Section~\ref{sec:1229-order-358} with mask $9917$ omitted.
+\end{theorem}
+\begin{proof}
+Omitting this input loses exactly two masks from the previous
+closure, $9917$ of degree $13$ and $91046861$ of degree $26$.
+Retain all $6944$ other masks, including the twelve from
+Section~\ref{sec:1229-period-images}.
+
+Now use $G_S=\sum_{i\in S}D_i$ for triples $S$, with no added
+constant. Again $G_S(a)^{2^k}=G_{qS}(a)$ when
+$2^k\equiv\pm q\pmod{2459}$. Factoring both sides gives
+the following four additional masks.
+\[
+\begin{array}{r|l|l|r|r}
+ q&S&qS&\text{mask}&\text{degree}\\\hline
+ 281&35,44,61&1,69,72&22124483&24\\
+ 645&23,38,42&41,80,81&42243345&25\\
+ 695&7,32,46&3,53,109&121045047&26\\
+ 518&71,81,109&95,107,155&115448245&26
+\end{array}
+\]
+For each row the indicated mask is the largest, its coefficient
+is a unit modulo $2^{1229}-1$, and all other factors already
+belong to the $6944$ masks. In particular the four substitutions
+do not depend on one another.
+
+Keep the prime bound and all integer weights of
+Section~\ref{sec:1229-order-358}. The directed moment scores
+satisfy
+\[
+ \begin{aligned}
+ 1226.9992&<Q_{6947}<1226.9993,\\
+ 1227.0047&<Q_{6948}<1227.0048 .
+ \end{aligned}
+\]
+Here the first line uses the first three triples, and the second
+line includes the fourth. Thus the final score excludes a proper
+subgroup by Section~\ref{sec:1229-directed-moment}.
+\end{proof}
+
+Run \path{scripts/check_1229_dickson_triples.py} for the exact
+comparisons. It accepts the same optional logarithm submissions
+as the preceding test. The input logarithms remain unknown.

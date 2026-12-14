@@ -18,25 +18,26 @@ from period_coordinate import CANDIDATES, DEGREE, PRIME, coordinate, frobenius_i
 CERT = DATA / "degree-1229-period-images.json.gz"
 
 
-def images(pairs, masks, rows, covered):
+def scaled_sums(pairs, masks, rows, covered, *, constant, limit):
     """Reduce both supports modulo sign and check the two factorizations."""
     indices = frobenius_indices(DEGREE)
     x = polynomial(2)
     dickson = [x*0, x]
-    for _ in range(2, 130):
+    for _ in range(2, limit+1):
         dickson.append(x*dickson[-1]+dickson[-2])
     added = set()
     for q, support in pairs:
-        require(q in indices and len(set(support)) == len(support) in (3, 4)
-                and support[0] == 0 and all(0 < j <= 129 for j in support[1:]),
+        terms = support[1:] if constant else support
+        require(q in indices and len(set(terms)) == len(terms) in (2, 3)
+                and (not constant or support[0] == 0) and all(0 < j <= limit for j in terms),
                 "invalid support")
         row = Counter()
         for scale, exponent in ((1, -(1 << indices[q])), (q, 1)):
-            value = x**0
-            for j in support[1:]:
+            value = x**0 if constant else x*0
+            for j in terms:
                 residue = scale*j % PRIME
                 k = min(residue, PRIME-residue)
-                require(1 <= k <= 129, "invalid image")
+                require(1 <= k <= limit, "invalid image")
                 value += dickson[k]
             product = x**0
             for f, e in value.factor()[1]:
@@ -49,6 +50,11 @@ def images(pairs, masks, rows, covered):
         require(insert(row, rows, ORDER, fixed_x=False) and pivot in rows, "nonunit pivot")
         masks.add(pivot)
         added.add(pivot)
+    return added
+
+
+def images(pairs, masks, rows, covered):
+    added = scaled_sums(pairs, masks, rows, covered, constant=True, limit=129)
     require(Counter(p.bit_length()-1 for p in added) ==
             {16: 1, 19: 2, 21: 2, 22: 2, 23: 2, 24: 1, 26: 1, 28: 1}, "wrong extensions")
     return added
