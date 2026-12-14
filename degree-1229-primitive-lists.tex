@@ -1,0 +1,250 @@
+\clearpage
+\section{Maximum sets with primitive quotients from four powers}
+\label{sec:1229-primitive-lists}
+
+Let \(r\) be a root of any irreducible binary pentanomial of
+degree 1229, \(H=\langle r\rangle\), \(m=|H|\), \(q=2^{1229}\)
+and \(G=q-1=KC\). Use \(jH\) for sums of \(j\) powers with
+repetitions allowed. Put \(P=36871\), \(Q=46703\), the two
+smallest prime factors of \(G\).
+
+\begin{theorem}
+There are nonzero \(b,c\) with
+\((b,c)\in (2H\times 2H)\cup(3H\times H)\)
+such that for every nonzero \(z\), the set
+\[
+                   z(b+cH)
+\]
+contains a set of \(36870\) primitive elements with every
+quotient of distinct members primitive. The chosen set may
+depend on \(z\). This size is optimal even in the whole field.
+
+More precisely, there are more than \(2^s\) distinct ratios
+\(b/c\) with this property. For each such ratio and each \(z\)
+there are more than \(2^n\) choices of the set, and more than
+\(2^u\) choices can be taken pairwise disjoint.
+\[
+\begin{array}{l|r|r|r}
+ &s&n&u\\\hline
+ \text{all roots}&694&12\,216\,000&312\\
+ \text{four-test survivors}&715&12\,556\,000&322\\
+ \text{six marked tap sets and reciprocals}&729&12\,804\,000&328
+\end{array}
+\]
+The marked taps are those of
+Section~\ref{sec:1229-seven-integer-relations}.
+\end{theorem}
+
+Take \(z=1\). All members and all their pairwise differences
+belong to \(4H\), since the common summand cancels and two
+equal terms can be added if necessary. Moreover every nonzero
+\(x\in b+cH\) lies in a set of \(P\) members of this same
+translate with primitive pairwise quotients. Indeed apply the
+theorem with \(z=x^{-1}\), adjoin 1, and multiply back by \(x\).
+For optimality, logarithms in a fixed generator must be distinct
+modulo \(P\), and must also avoid zero if all members are primitive.
+
+\clearpage
+\paragraph{An optimal test set for multiplication.}
+Fix a list of \(P-1\) members from the theorem with \(z=1\).
+For every nonzero \(t\), at most \(\omega(G)\le17\) members
+\(x\) have \(tx\) nonprimitive. Indeed each prime divisor of
+\(G\) forbids just one logarithm residue, and each such residue
+occurs at most once. Thus any 2168 prescribed nonzero multipliers
+have a common \(x\) on the list making all products primitive,
+since \(2168\cdot17<36870\).
+
+More generally, for any positive integer \(k\) with
+\(k\omega(G)<P-1\), any \(k\omega(G)+1\) entries suffice
+for all choices of \(k\) multipliers. This size is exact.
+Partition any smaller collection of nonzero field elements
+into \(k\) groups of size at most \(\omega(G)\). Within each
+group assign distinct primes dividing \(G\) to the elements.
+By the Chinese remainder theorem we can choose one multiplier
+per group whose logarithm cancels each assigned logarithm
+modulo its assigned prime. This defeats every member of the
+collection.
+
+\paragraph{Choosing the slope before the multiplier.}
+Use the slopes of Section~\ref{sec:1229-four-powers},
+\[
+ \mathcal D=\left(\frac{2H}{2H}\cup\frac{3H}{H}\right)
+                 \setminus\{0\},\qquad
+ |\mathcal D|\ge V=\lfloor M^2/2\rfloor ,
+\]
+omitting zero denominators, with \(M\le m\) as specified below.
+For a slope \(\lambda\) and uniform \(h\in H\), write
+\(\eta=\Pr(\lambda+h=0)\le 1/m\). For \(d\mid G\), let
+\(w_a^{(d)}\) be the probability that \(\lambda+h\) is nonzero
+with logarithm \(a\bmod d\). Define
+\[
+ \Delta_d=\sum_{a\bmod d}
+    \left(w_a^{(d)}-\frac{1-\eta}{d}\right)^2
+ =\frac1d\sum_{\substack{\chi^d=1\\\chi\ne1}}
+     |\mathbb E_h\chi(\lambda+h)|^2 .
+\]
+The identity is Parseval with characters extended by zero.
+Multiplying the output by any nonzero scalar permutes the
+residue classes and preserves this variance.
+
+\clearpage
+For uniform \(\lambda\in\mathcal D\) we have
+\[
+ \mathbb E_\lambda\Delta_d\le E
+ =\sqrt{(2q/M^2+3\sqrt q)/V}.
+\]
+Indeed apply Cauchy--Schwarz to each character's second
+moment and complete the fourth moment to the entire field.
+The bound \(2m^2q+3m^4\sqrt q\) for the unnormalized sum
+in Section~\ref{sec:1229-four-powers} holds also for composite
+character orders \(e>1\). In the expansion the two numerator
+labels and two denominator labels match as multisets in at
+most \(2m^2\) cases. Otherwise some multiplicity difference
+is \(\pm1\) or \(\pm2\), nonzero modulo the odd \(e\).
+Represent conjugate factors by exponent \(e-1\), keeping
+even the cancelled labels as roots. The polynomial has at
+most four distinct roots and is not an \(e\)-th power up to
+a scalar, so the multiplicative Weil bound gives \(3\sqrt q\).
+
+Let \(\mathcal R\) consist of the primes dividing \(G\) other
+than \(P,Q\). There are at most 15, each exceeding
+\(J=4774454899948445631229\) by
+Section~\ref{sec:1229-order-358493} and \((J+1)^{14}>C\).
+Set
+\[
+ L=\eta+\sqrt{\Delta_P}+
+    \sum_{p\in\mathcal R}(1/p+\sqrt{\Delta_p}),\qquad
+ B=\sum_{p\in\mathcal R}\sum_{a\bmod p}(w_a^{(p)})^2 .
+\]
+The triangle inequality in mean square and the variance
+identity give
+\[
+ \|L\|_2\le 1/M+15/J+16\sqrt E,\qquad
+ \mathbb E B\le 15(E+1/J).
+\]
+Both quantities \(L,B\) are unchanged by scaling the output.
+Call the slope good when
+\[
+ P^2\left(\frac{L^2}{0.79^2}+
+          \frac{\Delta_{PQ}}{0.055^2}+\frac B{0.04}\right)<1 .
+\]
+
+\clearpage
+The proportion of bad slopes is at most
+\[
+ F=P^2\left(\frac{(1/M+15/J+16\sqrt E)^2}{0.79^2}
+       +\frac{E}{0.055^2}+\frac{15(E+1/J)}{0.04}\right).
+\]
+For the first row take the smaller exceptional bound of
+Section~\ref{sec:1229-uniform-order-349}. For the other two use \(KJ\) and
+\(K\cdot502212296816697928581121\) (justified below).
+These give \(F<0.840,0.0014,0.000014\), respectively,
+and \((1-F)V>2^s\) in each row.
+
+\paragraph{Choosing distinct small residues.}
+Fix a good \(\lambda=b/c\) and any nonzero \(z\). Arrange the
+nonzero outputs \(zc(\lambda+h)\) by logarithm modulo \(P\)
+in rows and modulo \(Q\) in columns. Each point has mass
+\(1/m\). Delete points with zero logarithm residue at any
+\(p\in\mathcal R\). For each nonzero row \(a\), let
+\(l_a\) be the positive part of \(1/P\) minus the remaining
+row mass, still including column zero. Then
+\[
+                    \sum_a l_a^2\le L^2 .
+\]
+Indeed the original row masses differ from \((1-\eta)/P\)
+by a vector of norm \(\sqrt{\Delta_P}\). The missing zero
+costs at most \(\eta\) in norm and deletions cost at most
+their total mass, bounded by the sum in \(L\).
+
+Let \(v_a\) be the sum across row \(a\) of squared deviations
+of the \emph{original} cell masses from \((1-\eta)/(PQ)\).
+By the Chinese remainder theorem \(\sum_a v_a\le\Delta_{PQ}\).
+Process the nonzero rows in decreasing order of
+\[
+              l_a^2/0.79^2+v_a/0.055^2 .
+\]
+At position \(i=1,\ldots,P-1\) this score is less than
+\(1/(iP^2)\) by goodness. Forbid column zero and the
+\(i-1\) previously chosen columns. By Cauchy--Schwarz these
+columns cost at most \(i/(PQ)+\sqrt{i v_a}\) in this row.
+
+\clearpage
+The mass still available in the row therefore exceeds
+\[
+ \frac1P\left(1-\frac{0.79}{\sqrt i}-\frac iQ-0.055\right)
+ >\frac{0.15}{P}.
+\]
+For the second inequality check the two endpoints by concavity.
+Choose uniformly from the available points. At this stage
+we allow repeated nonzero residues at large primes.
+
+\paragraph{Avoiding the remaining collisions.}
+Conditionally on any history, a prescribed point in the current
+row is chosen with probability at most \(P/(0.15m)\). Thus two
+specified points in different rows are both chosen with
+probability at most the square of that bound. There are at most
+\(m^2 B/2\) unordered pairs of distinct points sharing any
+large residue, by counting ordered pairs before deletion.
+The probability of even one collision is less than
+\[
+                \frac{0.04}{2\cdot0.15^2}=\frac89 .
+\]
+When none occurs, the logarithms are distinct and nonzero
+modulo every prime divisor of \(G\), as required.
+
+Each possible set determines its row choices uniquely. Its
+probability is at most \((P/(0.15m))^{P-1}\), so the number
+of successful sets exceeds
+\[
+                \frac19(0.15M/P)^{P-1}>2^n .
+\]
+Moreover the probability of hitting any prescribed collection
+of at most \(m/(61P)\) points is at most
+\(1/(61\cdot0.15)<1/9\). A successful set can thus avoid
+that collection. Repeatedly forbid all previously used points.
+Since \(2^u(P-1)<M/(61P)\), this constructs more than
+\(2^u\) disjoint sets, completing the counting argument.
+
+\clearpage
+\paragraph{Completing the six marked cases.}
+For the four tap sets of Section~\ref{sec:1229-order-clusters}
+the stated lower bound for \(M\) was proved there. Here we
+extend it to the two remaining tap sets of
+Section~\ref{sec:1229-seven-integer-relations}. Run the wheel
+of Section~\ref{sec:1229-direct-order-interval} with baby
+interval \(5947441500\), retaining \(1073664000\) positions,
+and \(2^{35}\) giant steps per tap set. Both planted controls
+succeed for each polynomial. The main search counts are
+\[
+\begin{array}{l|r|r|r}
+ \text{taps}&\text{filter hits}&\text{equal fingerprints}
+   &\text{field matches}\\\hline
+ (77,646,861)&2789064&1&0\\
+ (136,683,819)&2791238&2&0
+\end{array}
+\]
+The endpoint \(1+2458\cdot5947441500\cdot2^{35}\)
+is coprime to \(C\). This gives
+\[
+ \ord(r^K)>502298528323706290176001
+       >502212296816697928581121.
+\]
+Since the four known tests pass, \(m=K\ord(r^K)\).
+The conclusion is invariant under inversion and conjugacy.
+
+Consequently all twelve polynomials have root order above
+\(2^{365}\), index with at most eleven prime factors counted
+with multiplicity, and every field element is a sum of 52
+powers of any one root. If \(\Omega(C)=13\), the orders
+exceed \(2^{430}\) and 28 powers suffice. These are direct
+applications of the inequalities in
+Section~\ref{sec:1229-order-clusters} with the same lower
+bounds. They leave open whether any of the twelve polynomials
+is primitive.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_primitive_lists.py} for the
+rational bounds, tap checks and interval arithmetic. Add
+\texttt{--interval} with the compiled interval backend to
+repeat the two searches.
