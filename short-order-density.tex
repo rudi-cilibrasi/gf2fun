@@ -1,0 +1,151 @@
+\clearpage
+\section{Counting near-maximal factor orders in almost every degree}
+\label{sec:short-order-density}
+
+Keep the normalization, squarefreeness and order restriction of
+Section~\ref{sec:short-order-extremum}. Count distinct orders, so
+several pentanomials or factors giving the same order count once.
+Write $D_7(n)$ for the largest attainable factor degree with root
+order $m\le n$ divisible by seven, or zero for an empty set, and put
+\[
+ A=\prod_{q\ \mathrm{prime}}\left(1-\frac1{q(q-1)}\right).
+\]
+\begin{theorem}
+Assume ERH as in Section~\ref{sec:short-interval-artin}.
+Let $(\log X)^2=o(h)$ and $h=o(\sqrt X)$.
+For all but $o(X)$ integers $X\le n<2X$, the number of attainable
+orders divisible by seven with factor degree $d>3(n/7-h)$ is
+\[
+ \left(c(n)A+o(1)\right)\frac{h}{\log X},\qquad
+ c(n)=\begin{cases}
+ 3/5 & 7\mid n,\\
+ 281/410 & 7\nmid n.
+ \end{cases}
+\]
+Consequently, for any $w=w(X)\to\infty$, for almost all such $n$
+\[
+ \frac{\log X}{w}<3n/7-D_7(n)<w(\log X)^2,
+ \qquad D(n)=\max\{D_7(n),B(n)\}.
+\]
+The lower bound on the gap is unconditional.
+\end{theorem}
+
+\paragraph{An elementary reduction.}
+For the indicated band $d>n/3$ for large $X$. By
+Theorem~\ref{thm:large-factor-small-order-barrier} write
+$m=7k$ where $k=s$ or $s p^b$, $s=7^a$ with $a\ge0$ and $p\ne7$
+prime. The first case has $d=3s$ by lifting. In the second,
+$d\le3k(1-1/p)$, so $k/p<h$. Since $k>n/7-h$, this excludes
+$b\ge2$, which would give $k/p\ge\sqrt k$.
+Thus $k=sp$, $s<h$, and
+$d=\operatorname{lcm}(3s,\ord_p(2))$ divides $3s(p-1)$.
+A proper divisor is too small. The exact tests are therefore
+\[
+ \ord_p(2)=p-1,\quad (p-1,3s)=1,\qquad
+ \frac{n}{7s}+1-\frac hs<p\le\frac{n}{7s}.
+\]
+For either type of $k$ retain precisely $(k,n)=1$ or $k\mid n$,
+by Section~\ref{sec:short-order-extremum}. This proves sufficiency
+as well as necessity.
+
+For the lower gap bound take bandwidth $1+(\log X)/w$.
+There are $O(X/\log X)$ possible $k$ by summing the prime count
+$O(X/(s\log X))$ over $s<h$ with this new bandwidth in place of $h$,
+and adding the powers of seven. Each covers at most $O(1+(\log X)/w)$
+degrees, since $7k\le n<7k+7h$ with the new bandwidth.
+Their union has size $o(X)$.
+
+\clearpage
+\paragraph{A prime count on a fixed scale.}
+Fix $s$ and let $R=3$ for $s=1$, $R=21$ otherwise.
+For almost all $n$ in the dyadic interval, the prime tests just
+displayed give
+\[
+ (C_R+o(1))\frac{h}{s\log X},\qquad
+ C_R=\prod_{q\mid R}\left(1-\frac1{q-1}\right)
+       \prod_{q\nmid R}\left(1-\frac1{q(q-1)}\right),
+\]
+with products over primes. To see this, first restrict the index
+$(p-1)/\ord_p(2)$ to have no prime factor $q\le Y$ for fixed $Y>7$.
+Primes dividing $R$ already cannot divide $p-1$.
+Inclusion-exclusion uses squarefree $j$ supported on the remaining
+primes up to $Y$, and $e\mid R$. The conditions $e\mid p-1$ and
+$j$ dividing the index are simultaneous complete splitting in
+\[
+ K=\mathbb Q(\zeta_{ej},2^{1/j}),\qquad
+ [K:\mathbb Q]=\varphi(e)\varphi(j)j.
+\]
+Indeed the cyclotomic condition makes the $j$th roots of unity
+available, and $T^j-2$ is Eisenstein at a prime over two since
+$ej$ is squarefree and the cyclotomic field is unramified there.
+
+For each fixed such Galois field, put $u=h/s-1$ and $Z\asymp_s X$.
+By \href{https://arxiv.org/abs/1602.02906}{Greni\'e, Molteni and
+Perelli, Proposition~1}, under ERH
+\[
+ \int_Z^{2Z}|\psi_K(x+u)-\psi_K(x)-u|^2\,dx
+       \ll_K Z(u+\log^2 Z)\log^2 Z=o(Zu^2).
+\]
+For the endpoints $x=n/(7s)-u$ one may use an integral length
+$\lfloor u\rfloor$ and integer left endpoints at a cost
+$O_K(\log X)$ per interval. The integrand for integral length
+is constant on unit intervals and each integer left endpoint occurs
+at most $7s$ times. Hence the error is $o(u)$ for almost all $n$.
+Higher rational prime powers cost $O_K(\sqrt X\log^2 X)$ in total
+weight before counting intervals, each power occurring $O_s(u)$
+times. Their mean contribution is $o(u)$. Away from ramification
+a degree-one prime ideal occurs precisely at complete splitting,
+with $[K:\mathbb Q]$ ideals there. Dividing by the degree and
+$\log X$ now gives the desired finite product.
+
+\paragraph{Removing the truncation.}
+In the whole dyadic range for $p$, the primes with an index factor
+$q>Y$ number $\ll_s X/(Y\log X)+o_s(X/\log X)$.
+Indeed use the splitting estimate of
+Section~\ref{sec:short-interval-artin} through
+$\sqrt X/(\log X)^4$, Brun--Titchmarsh through
+$\sqrt X(\log X)^2$, then the Mersenne product bound. The middle
+reciprocal prime sum is $o(1)$ by Mertens' theorem.
+Each discarded prime occurs for $O(h)$ values of $n$.
+Markov's inequality followed by $Y\to\infty$ proves the fixed-scale
+formula in density, with $C_3=3A/5$ and $C_{21}=35C_3/41$.
+
+\clearpage
+\paragraph{Summing the scales.}
+For fixed $s$ the interval $7sp\le n<7sp+7h$ has length $o(p)$.
+Thus $p\mid n$ only at its first point. Such endpoints are negligible
+in density. For $s>1$ and $7\mid n$, the only eligible case is
+$k\mid n$, again an endpoint. Hence for fixed scales we keep
+$s=1$ always and $s>1$ only for $7\nmid n$, apart from $o(X)$ degrees.
+
+For $S<s<h$ each scale has $O(X/(s\log X))$ possible primes,
+each contributing at most $7h+1$ times. The resulting mean is
+$O(h/(S\log X))$ by geometric summation. The pure powers of seven
+supply $O(1)$ orders per degree. Letting $S\to\infty$ proves the
+claim by Markov's inequality since
+\[
+ C_3+C_{21}\sum_{a\ge1}7^{-a}
+    =C_3+C_{21}/6=281A/410 .
+\]
+In particular take $h=\min(w,\log X)(\log X)^2/3$ for the upper
+gap bound. The resulting degree exceeds $n/3$, so the only possible
+competitors outside the seven-divisible orders are powers of three.
+The largest eligible contribution above $n/3$ is accounted for by
+$B(n)$, giving the asserted maximum. These factors still have
+order at most $n$, so they do not settle primitivity.
+
+\paragraph{Finite checks independent of ERH.}
+The script \path{scripts/check_short_order_density.py} computes
+$\ord_{7k}(2)$ directly for every odd $7k<2X$ and compares the
+orders meeting the band somewhere in $[X,2X)$ before the normalization
+test with the elementary reduction. The next two counts are incidences
+$(n,m)$ after normalization, grouped by divisibility of $n$ by seven.
+The last column counts degrees with no eligible order in the band.
+\[
+\begin{array}{r|r|r|r|r|r}
+ X&h&\text{orders}&7\mid n&7\nmid n&\text{empty}\\\hline
+ 10000&16&51&665&4365&5521\\
+ 100000&64&383&20226&138772&14146\\
+ 1000000&256&3040&659802&4611283&1272
+\end{array}
+\]
