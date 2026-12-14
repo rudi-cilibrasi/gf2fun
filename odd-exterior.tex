@@ -1,0 +1,157 @@
+\clearpage
+\section{A sharp two-ninths test in odd degree}
+\label{sec:odd-exterior}
+
+\begin{theorem}
+Let $f$ be irreducible of odd degree $n\ge3$ over $\mathbb F_2$.
+Set
+\[
+        k=\lfloor 2n/9\rfloor+1,\qquad u=\lceil n/3\rceil .
+\]
+Each of the following conditions is equivalent to primitivity.
+\begin{enumerate}
+\item For a fixed $r$ in $[k,u]$, no two disjoint sets of $r$
+conjugates have the same product.
+\item For a fixed $r$ in $[k,n-k]$, the characteristic polynomial
+of the $r$th exterior power of the companion matrix is squarefree.
+\end{enumerate}
+Both lower endpoints are optimal for every odd multiple of three
+starting at nine. In even degree $n\ge4$ the equivalences hold
+when restricted to roots $z$ passing $z^{M/p}\ne1$ for
+$p\in\{3,5\}$ dividing $M=2^n-1$.
+\end{theorem}
+
+\paragraph{From small collisions to disjoint sets of exact size.}
+In any degree suppose $z^v=1$ for $0<v<M$ and $v$ has a signed
+representation with both counts at most $r\le u$. If the binary
+weight $B$ of $v$ lies in $[r,n-r]$, increase both counts to $r$
+by Section~\ref{sec:1229-balanced-202}. Otherwise negate if
+necessary so $B<r$. Consider the residues
+\[
+                 v_i=(2^i-1)v\bmod M.
+\]
+Stop at the first weight at least $r$. This happens by $i=n-1$
+since $v_{n-1}$ is the negative of a rotation of $v$. Each step
+adds a rotation of $v$, so by subadditivity the stopping weight
+is at most $2r-2\le n-r$. Yet $v_i$ is also the difference of
+two rotations of weight $B$. Cancel the common bits and increase
+both counts to $r$. As $z^{v_i}=1$, this gives the desired pair.
+
+\clearpage
+\paragraph{Balancing a cyclic nonadjacent form.}
+Let its sign counts be $P\ge Q$ after possibly negating, and
+$W=P+Q$. We claim that both counts can be made at most
+\[
+                         1+W(n-W)/n.                         \tag{1}
+\]
+If $P=Q$, use $W\le n/2$. Otherwise read from low to high and
+retain just the positive digits and zeros whose preceding nonzero
+digit is positive. In the borrow notation of
+Section~\ref{sec:1229-balanced-202} the reduced circle has length
+$L=P+Z_0=P+n-B-Q$, with $Z_0\ge P$.
+
+Take an interval of length $\ell=P-Q$ in this circle maximizing
+the number $t$ of positives, so $t\ge\ell P/L$. Choose it just
+before a decrease in the sliding count, so it starts with a
+positive and is immediately followed by a retained zero.
+If the count is constant the circle is periodic under shift
+by $\ell$. Start at a positive just after a retained zero
+and drop the last position, necessarily zero. Thus the actual
+length $h$ is $\ell$ or $\ell-1$, with the same $t$ and both
+endpoint conditions.
+
+Split the selected positions into runs consecutive in the original
+circle. Each starts with a positive, since a deleted gap ends
+just before a positive. Replace that first positive by a negative
+and carry one upward. With this carry, a selected positive becomes
+zero and a selected zero becomes negative, in both cases passing
+on the carry. Between runs the first deleted digit is negative
+and absorbs the carry, becoming zero. At the very end the next
+retained zero is consecutive in the original circle and becomes
+positive. These rules preserve the residue even across the wrap.
+
+For $s$ runs we add $s$ initial negatives and cancel $s-1$ old
+negatives, giving counts
+\[
+                P'=P-t+1,\qquad Q'=Q+h-t+1\le P'.
+\]
+
+\clearpage
+Since $B\ge W$, we obtain
+\[
+ P'-1\le\frac{P(n-B)}{P+n-B-Q}
+ \le\frac{P(n-W)}{P+n-W-Q}
+ \le\frac{W(n-W)}{n}.
+\]
+The middle bound uses $P>Q$, and the last reduces to
+$Q(n-2W)\ge0$. This proves (1).
+
+\paragraph{Choosing a multiple.}
+For a nonprimitive root let $p$ be a prime dividing its index.
+Then $p>5$ by the hypotheses. Put $d=\ord_p(2)$, a divisor of $n$.
+The binary digits of $jM/p$ for $1\le j<p$ repeat the $d$-bit
+block for $j(2^d-1)/p$. Use the cyclic nonadjacent form from
+Section~\ref{sec:prime-sixth-exterior}. Its weight per block $w$
+counts residues of $j\langle2\rangle$ strictly between $p/3$
+and $2p/3$. Thus
+\[
+ \mathbb E_j w=\begin{cases}
+ d/3 & p\equiv1\pmod3,\\
+ d/3+2d/(3(p-1)) & p\equiv2\pmod3.
+ \end{cases}
+\]
+If any $w\le d/3$, (1) applied to the repeated word gives
+both counts at most $k$, as $W(n-W)$ increases up to $n/2$.
+
+For even $d$ the orbit is closed under negation, so the two
+counts are equal. Here $d\ge6$ since $p>5$. Choose $w$ at most
+the mean. Then $w/2\le d/6+1/3\le 2d/9$.
+
+For odd $d$ write $p-1=2ad$. The excess in the mean is at most
+$1/(3a)$. By integrality the only case still needed is
+$d\equiv5\pmod6$, $a=1$. Here $\langle2\rangle$ consists of
+the squares and contains one member of each opposite pair.
+Consequently $w=(d+1)/3$.
+
+\clearpage
+\paragraph{The exceptional orbit.}
+Take $j=1$. The difference of the sign counts per block is
+the sum of the quadratic character on $(p/6,p/3)$, as in
+Section~\ref{sec:prime-sixth-exterior}. For $p\ge20000$ the
+bound proved there gives
+\[
+ D_p=\sqrt p\left(\frac2\pi(1+\log(p/2))+1\right)
+ \le (p-7)/18=d/9-1/3 .
+\]
+Indeed use $\pi>3.14$ and $\log(10000)<9.22$ at the endpoint,
+then $D_p/p$ decreases. The larger count is therefore at most
+$(w+D_p)/2\le2d/9$. Below this cutoff the same count bound
+holds by direct enumeration. The verifier tests primality of
+$2d+1$ by trial division and checks the order by excluding all
+proper divisors of $d$. For all 246 qualifying orders it counts
+the squares of $1,\ldots,d$ in the two sign intervals.
+
+Repeating the block now suffices. The first paragraph produces
+exact disjoint pairs for every required $r$. Pad a pair of size
+$k$ with the same unused indices on both sides through rank
+$n-k$. The converse follows from distinct binary subset exponents
+for a primitive root.
+
+\paragraph{Sharpness.}
+Take $n=3m\ge6$ and $z$ of order $M/7$, of full degree by
+Section~\ref{sec:quarter-exterior}. Any collision at equal ranks
+gives, after cancellation, rotation and possibly negation, a
+signed representation of $M/7$. Its ordinary bits repeat
+$1,0,0$ from low to high. Let $b$ triples end with borrow one
+and $c$ change the borrow from zero to one. Each triple ending
+with zero needs a positive digit. Each ending with one needs
+negatives at both zeros and, if starting with zero borrow, also
+at the one. Hence $P\ge m-b$ and $Q\ge2b+c$.
+For $0<b<m$, cyclicity gives $c\ge1$, so
+$3\max(P,Q)\ge2P+Q\ge2m+1$. For $b=0,m$ the conclusion
+$\max(P,Q)\ge k$ follows directly.
+
+\paragraph{Checks.}
+\path{scripts/check_odd_exterior.py} also checks (1) on 131,022
+words through degree 16 and enumerates disjoint pairs for all
+66 order cases in degrees 3 through 13.
