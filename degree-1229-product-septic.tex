@@ -1,0 +1,155 @@
+\clearpage
+\section{A Product septic reduced to cubics by a Krylov calculation}
+\label{sec:1229-product-septic}
+
+Follow the degree-$56$ Product norm of Section~\ref{sec:1229-degree56}
+through three halvings, always choosing the smallest child mask.
+The line indices are $24,69,18$ in turn. Each selected child occurs
+once on the source side and never on the residual side. The last
+one is the binary irreducible of degree $140$ with mask
+\[
+             P=\mathtt{10008cc5c6be26dabc6fe48657bf9aba7cf1}.
+\]
+We reduce this branch to a primitive multiplier and a signed product
+of relative quadratics and cubics. Other branches remain unresolved.
+
+Write $q=1024$, $k=\mathbb F_{q^2}$, $H_0=T^5+T^2+1$,
+$H_1=T^3+T$ and $R=H_0/H_1$, so $g=R(g^q)$. Use the basis
+of $k$ with modulus $Z^{20}+Z^3+1$. For a polynomial $A$ of degree
+at most $m$ let $A^*=H_1^m A(R)$ and let $\bar A$ denote coefficient
+conjugation over $\mathbb F_q$. Write $N$ for the product of all
+twenty binary coefficient conjugates.
+
+\begin{lemma}
+Let $p$ be an irreducible of degree $m+1$ over $k$.
+For $B=D+s$, with $D=T+tT^2+bT^3$ of degree at most $m$ and
+$s,t,b\in\mathbb F_q$, one can test all $s\ne0$ at once for
+the condition
+\[
+      p\mid A^*\bar B+B^*\bar A,\qquad A\notin\mathbb F_q B.
+\]
+In the rank case below there is at most one such $s$, obtained by
+a two-dimensional trace.
+\end{lemma}
+
+\begin{proof}
+Restrict the constant term of $A$ to $Z\mathbb F_q$. For $s\ne0$
+this selects a complement to $\mathbb F_q B$ since $Z\notin\mathbb F_q$.
+The map $M_B$ taking $A$ to the displayed residue now has $n=2m+1$
+columns and $n+1$ rows over $\mathbb F_q$. Assume $M_1$ has full
+column rank. Apply the same row operations to both matrices to get
+\[
+       M_1\longmapsto\binom{I_n}{0},\qquad
+       M_D\longmapsto\binom{C}{\ell}.
+\]
+A solution is an eigenvector of $C$ of eigenvalue $s$ killed by
+$\ell$. All such eigenvectors lie in
+$V=\bigcap_{j=0}^{n-1}\ker(\ell C^j)$, which is invariant by
+Cayley--Hamilton. Conversely every such eigenvector on $V$ works.
+Also $D\in V$ and $CD=0$ since $M_D D=0$. If $\dim V=2$ the
+other eigenvalue is $\operatorname{tr}(C|_V)$.
+The verifier checks these ranks and recovers $s$ in all $201$ cases.
+\end{proof}
+
+\clearpage
+\begin{theorem}
+Put $G=2^{1229}-1$. There is an equation
+\[
+ P(g)^{q^2}=g^e\prod_F F(g)^{a_F},\qquad \gcd(e,G)=1,
+\]
+with $224277$ distinct binary irreducibles on the right apart from
+the multiplier. Their relative degrees over $k$ and counts are
+\[
+\begin{array}{c|rrrr}
+d&2&3&4&6\\\hline
+\#&103714&68877&51265&421 .
+\end{array}
+\]
+All $51686$ factors in the last two columns admit a further halving.
+\end{theorem}
+
+\begin{proof}
+Take $m=6$ and the following increasing coefficient lists:
+\[
+\begin{aligned}
+ p&=(72367,225994,105303,208140,498909,433814,806284,1),\\
+ A&=(16702,999294,720048,111327,699111,478323,813019),\\
+ B&=(6828,1,46362,77992).
+\end{aligned}
+\]
+Then $N(p)=P$, and $E=(A^*\bar B+B^*\bar A)/p$ has factor
+degrees $1,1,1,5,6,6,6$. For this and each subsequent pencil,
+substitute $g^q$ and take norms to obtain
+\[
+ N(p)(g)^q=H_1(g)^{20mq}\,
+ \frac{N(B)(g)\prod_{s\in\mathbb F_q}N(A+sB)(g)}{N(E)(g)^q}.
+\]
+Indeed the source polynomial is $A^qB+AB^q$.
+After collecting equal masks we get $1032$, $532$, $342$, $266$, $200$, $164$
+nonzero terms in relative degrees one through six respectively.
+For each of the $200$ quintics the archive supplies a pencil with
+$m=4$. Across these pencils the residuals have $280,187,190,207,257$
+factors of degrees $1,2,3,4,6$, counted with multiplicity.
+Raising the first equation to power $q$ and substituting removes
+all quintics. The $51434$ distinct relative linears give the exponent
+$e$ by Section~\ref{sec:1229-complete-factor-base-logs}. The checker
+multiplies out each equation and the combined product, checks the
+power $g^e$ independently and computes its exponent gcd.
+
+The recorded split lines on the binary degree-$80$ and degree-$120$
+factors give children of degrees dividing $40$ and $60$ respectively.
+In the equation for $P(g)^{q^3}$ the new denominator multiplier is
+$H_1(g)^{-95114600q}$, since $\sum_F a_F\deg(F)/2=-95114600$
+over the two columns being halved.
+\end{proof}
+
+\clearpage
+\subsection*{Collecting the remaining terms}
+
+Write $\mathcal A$ for the last two columns and $\mathcal B$ for
+the first two. For each $F\in\mathcal A$ the halving identity gives
+\[
+ F(g)^q=H_1(g)^{q\deg(F)/2}\prod_L L(g)^{u_{F,L}-qv_{F,L}},
+\]
+where $u,v$ are the source and residual multiplicities.
+Define
+\[
+ b_L=q\sum_{F\in\mathcal B,\ F=L} a_F
+          +\sum_{F\in\mathcal A}a_F(u_{F,L}-qv_{F,L}).
+\]
+Before collecting across lines, the final pencils have $53184894$
+nonzero child records. After including the carried terms and
+collecting signed coefficients the counts are
+\[
+\begin{array}{c|rrrr}
+ \deg L&20&30&40&60\\\hline
+ \#&50&62&52804298&502024
+\end{array}
+\]
+Here we count only masks with $b_L\ne0$. A binary irreducible
+of degree $j$ has relative degree $j/\gcd(j,20)$ over $k$.
+Put $\lambda(L)=\log_g L(g)$ for $j\mid20$ and write
+\[
+ e'=q e-95114600q\big(1+2\lambda(T+1)\big)
+           +\sum_{\deg L\mid20}b_L\lambda(L)\pmod G .
+\]
+The complete linear table gives $\gcd(e',G)=1$. Thus
+\[
+ P(g)^{q^3}=g^{e'}\prod_{\deg L\nmid20}L(g)^{b_L}
+\]
+expresses this septic using a primitive multiplier and only
+relative quadratics and cubics. In particular $P(g)$ and the
+remaining product generate the full field group together.
+This does not determine the order of either one separately.
+
+\paragraph{Reproduction.}
+Run \path{scripts/check_1229_product_septic.py} with
+\texttt{--backend} pointing to the executable built from its
+matching C++ file, and \texttt{--dyadic} pointing to the build of
+\path{scripts/degree_1229_dyadic.cpp}. The default checks the
+full path, the $201$ signed identities and splitting of the final
+lines. To multiply out the last level and reproduce the counts
+and final gcd, pass \texttt{--halves} with the executable built
+from \path{scripts/check_1229_product_septic_halves.cpp}.
+Use \texttt{--jobs} to choose parallelism. The line indices are
+little-endian unsigned 16-bit values in increasing parent mask order.
