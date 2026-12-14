@@ -212,6 +212,10 @@ int main(int argc, char **argv) {
     std::vector<U> order(R), pivot(R);
     U pivots = 0, discarded = 0, first = 0;
     long selected[4] = {};
+    // Only the eligible labels affect stall scores. The interval moves
+    // forward, so cache each row's filtered list for at most 64 slots.
+    std::array<std::vector<U>, 64> window;
+    U next = 0;
     for (;;) {
         int k = 2;
         while (k >= 0 && todo[k].empty())
@@ -227,16 +231,25 @@ int main(int argc, char **argv) {
             // Score a short interval, breaking ties by earliest index.
             while (used[first])
                 first++;
+            for (next = std::max(first, next); next < std::min(first + 64, R); ++next) {
+                auto &cached = window[next % 64];
+                cached.clear();
+                if (!used[next])
+                    each(rows[next], [&](U x) {
+                        if (deg[x] != OLD)
+                            cached.push_back(x);
+                    });
+            }
             i = first;
             U best = 0;
             for (U j = first; j < std::min(first + 64, R); j++) {
                 if (used[j])
                     continue;
                 U score = 0;
-                each(rows[j], [&](U x) {
+                for (U x : window[j % 64]) {
                     U d = deg[x] >> 24;
                     score += 32 * (d == 2) + 4 * (d == 3) + (d == 4);
-                });
+                }
                 if (score > best) {
                     best = score;
                     i = j;

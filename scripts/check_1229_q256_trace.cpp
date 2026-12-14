@@ -330,7 +330,7 @@ int main(int argc, char **argv) {
         argc--;
         argv++;
     }
-    check(argc >= 7 && argc <= 22);
+    check(argc >= 7 && argc <= 26);
     std::vector<Row> base;
     for (auto &e : read_equations(argv[1]))
         base.push_back({e.labels[0], e.labels[1], e.labels[2]});
@@ -355,7 +355,7 @@ int main(int argc, char **argv) {
     std::ifstream table(argv[3], std::ios::binary);
     check(bool(table.read((char *)tags.data(), tags.size())));
     Forest g(tags);
-    int cores[] = {32, 33, 34, 35, 36, 37, 38, 39, 46, 47, 48, 49, 50, 51, 110, 111};
+    int cores[] = {32, 33, 34, 35, 36, 37, 38, 39, 46, 47, 48, 49, 50, 51, 110, 111, 3, 6, 7, 8};
     bool used[256] = {};
     for (int i = 6; i < argc; i++)
         used[cores[i - 6] + 1] = true;

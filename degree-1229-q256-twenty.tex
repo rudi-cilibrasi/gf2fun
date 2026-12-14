@@ -1,0 +1,78 @@
+\clearpage
+\section{Four classes of absolute trace zero}
+\label{sec:1229-q256-twenty}
+
+\begin{theorem}
+For the product and Seroussi roots it suffices to supply
+45306303 binary degree-32 labels and 699252 linear norms.
+\end{theorem}
+
+\paragraph{Adding the classes.}
+Resume Section~\ref{sec:1229-q256-recover} after stabilizing
+the short equations of class 111, with 69688854 pivots
+and 226888 pending rows. Defer the removal of degree-one
+representatives. Retain all 6002178 source pivots.
+
+Take the next four cubic coefficients \(a=3,6,7,8\)
+in that order. Squaring in the same byte representation
+shows that each is the minimum of eight distinct conjugates
+whose sum is zero. Thus the same normalization works.
+In particular, the trace of a quartic root down to the
+byte field has degree eight over the binary field even
+though its absolute trace is zero. Each class contains
+4194304 labels as before.
+
+For each \(a\), scan all \(2^{32}\) pencils as in
+Section~\ref{sec:1229-q256-sixteen}. The following counts
+give the retained rows, those marked before supplying
+the new parameters, and the number of parameters recovered
+by the 16-index rule of Section~\ref{sec:1229-q256-recover}.
+\[
+\begin{array}{r|r|r|r}
+ a&\text{retained}&\text{marked}&\text{recovered}\\\hline
+3&5264266&3721834&372960\\
+6&5262456&3955340&362522\\
+7&5261570&4162818&352498\\
+8&5258243&4341389&341886
+\end{array}
+\]
+These add 1429866 source pivots, bringing the source
+total to 7432044.
+
+\clearpage
+\paragraph{Accounting for overlaps.}
+For each class the table gives the parameter count
+before recovery and the cumulative short system after
+stabilization.
+\[
+\begin{array}{r|r|r|r}
+ a&\text{parameters}&\text{short pivots}&\text{pending}\\\hline
+3&1275342&71135245&138024\\
+6&1125388&72336820&82528\\
+7&994839&73329056&48726\\
+8&883229&74145120&28605
+\end{array}
+\]
+Removing degree-one representatives adds 28510 pivots.
+The 64-index discard rule recovers one more and drops
+94 rows. After excluding all twenty classes and the
+short supports, the paired equations have 7196645
+remaining labels. The first stall occurs at 98894 pivots.
+In all, discard 7842889 rows and keep 6828707 pivots,
+6211589 on the source side and 617118 on the compact side.
+The disjoint block contributes 474995 further labels.
+
+Use the solution order of Section~\ref{sec:1229-q256-recover}
+with the new paired and block lists. The combined count is
+\[
+ 74145120+28510+1+7432044+6828707+474995=88909377.
+\]
+Subtract from 134215680. The net saving is 2801812 inputs,
+including the effect of losing some earlier paired and
+block pivots. Both exact root orders remain open.
+
+\paragraph{Verification.}
+Recompile the target and trace programs and run
+\path{scripts/check_1229_q256_trace.py} as above with
+\texttt{--classes 20 --recover}. This checks all twenty
+streams and samples 10240 quartics.

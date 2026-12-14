@@ -2,8 +2,8 @@
 
 Pass target, block, coverage, trace and peel executables, then replay
 directories from bulk (--forest), quartic, paired, coverage and completion.
-Use --classes 7, 11 or 16 for the ordered reduction, or 3 for the earlier proof.
-Add --recover to --classes 16 to solve for source parameters.
+Use --classes 7, 11, 16 or 20 for the ordered reduction, or 3 for the earlier proof.
+Add --recover to --classes 16 or 20 to solve for source parameters.
 Use --hits to reuse the target scanner's hit0, hit1, ... streams.
 --output keeps all regenerated streams. Requires a little-endian host.
 """
@@ -49,6 +49,14 @@ CLASSES = (
      '42386b3e2c50a8ef38f55886afeaf7e362ef9d2657d7cbe5133ffea50fbb20af'),
     (111, 'a72e332069a38f840169f140258b5bb523f668426e519ff17ba0759e7da25a1b',
      '7abdf6dc8ca62fa5fba294b827ca3dce5bcd03d4665457d94bc7f5804a33b0ff'),
+    (3, 'f39f6cd239a520bb2b18aa3f148d5478219e9a102389bc4858887d7acc642ada',
+     '4fd0563d53680a432f1e7466b1470aede41b12415d7eac2b01b8dc62bc86e269'),
+    (6, '0a39d13e68ec53dd261c50423ae8ba0e5550dbd3100d4f419e0660c3f8da0ce0',
+     '9028c7e2786af0b10132a7707fdfe25ac2a171d9f480916cd5c5b799aa62d970'),
+    (7, '1b633ebfe967d58cb12001a4d44e6201627e3a0ed632176b1feb234e67f5cc58',
+     '6db7359f7f739bb5a2319f6836e2183d655fea7d6f3402d157e5379b6761823c'),
+    (8, '80a1862598f2a84f97dfa4879a3cbfa8d0ea2d9ff442f93e25b851a1ba27796c',
+     '56fb792c1959c3fb97ce2cd30efe23f60771e1da97fdcb772c8d76e8795d173d'),
 )
 
 EXPECTED = {
@@ -72,6 +80,11 @@ EXPECTED = {
         '2486f340c2b2eb35f09fa99a304b1f3aa568e64e4048aecb1b229a007f46df38',
         '05ca63c912ee14e93a6c3a1a6dccf1533233ddc4736c638507a2dd6ea053498d',
     ),
+    20: (
+        81477333,
+        '958df78449c97850bcdb5b1eef22858a43e77f74c9aa5a7b795a00111970cc7c',
+        '10baa5e0719e0ba3a9d5c54c2b1d5ecb6fdd0d90ead5753e70a0a3d41ba22054',
+    ),
 }
 
 
@@ -92,6 +105,10 @@ RECOVERY = {
     51: (2837035, 403581),
     110: (3154415, 393546),
     111: (3451452, 383368),
+    3: (3721834, 372960),
+    6: (3955340, 362522),
+    7: (4162818, 352498),
+    8: (4341389, 341886),
 }
 
 
@@ -191,7 +208,7 @@ def run(args, path):
     if args.recover:
         rows = [line.split() for line in result.splitlines() if line.startswith('source class ')]
         counts = [(int(z[2]), int(z[4]), int(z[6])) for z in rows]
-        if counts != [(a, m, r) for a, (m, r) in RECOVERY.items()]:
+        if counts != [(a, m, r) for a, (m, r) in list(RECOVERY.items())[:args.classes]]:
             raise ArithmeticError('source pivots')
         expected += sum(r for a, m, r in counts)
     check_digest(tags, tags_digest)
@@ -212,8 +229,8 @@ if __name__ == '__main__':
     parser.add_argument('--classes', type=int, choices=sorted(EXPECTED), default=3)
     parser.add_argument('--recover', action='store_true')
     args = parser.parse_args()
-    if args.recover and args.classes != 16:
-        parser.error('--recover requires --classes 16')
+    if args.recover and args.classes not in (16, 20):
+        parser.error('--recover requires --classes 16 or 20')
     if args.output:
         args.output.mkdir()
         run(args, args.output)

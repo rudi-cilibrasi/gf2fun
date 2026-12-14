@@ -75,7 +75,7 @@ struct Hit {
     U p, v;
 };
 int scan_traces(int first, int last, const char *prefix) {
-    if (first < 0 || last > 16 || first >= last)
+    if (first < 0 || last > 20 || first >= last)
         return 2;
     std::vector<U> traces;
     for (U a = 0; a < 256; a++) {
@@ -88,6 +88,7 @@ int scan_traces(int first, int last, const char *prefix) {
         if (a == low && t == 1)
             traces.push_back(a);
     }
+    traces.insert(traces.end(), {3, 6, 7, 8});
     for (auto a : traces)
         std::cout << a << " ";
     std::cout << std::endl;
