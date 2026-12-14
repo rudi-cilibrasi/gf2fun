@@ -1,0 +1,142 @@
+\clearpage
+\section{Removing small prime powers from degree-1229 root orders}
+\label{sec:1229-stripped}
+
+Write $2^{1229}-1=KC$ with $K$ the product of the four known
+primes, and put
+\[
+ L_b=\operatorname{lcm}(1,\ldots,b),\qquad
+ U=499830699913303522.
+\]
+\begin{theorem}
+For every divisor $d>1$ of $C$ write $d=1+2458k$. Then
+\[
+                  k>U\gcd(k,L_{48}).
+\]
+If $d$ is prime one may replace $L_{48}$ by $L_{61}$ or even
+by the following 859-bit multiple of $L_{61}$:
+\[
+ G=\gcd\left(
+       \frac{L_{2955727}}{L_{4998}},
+       \frac{L_{38424}}{L_{1249}},
+       \frac{L_{3842}}{L_{121}}\right).
+\]
+If $d\le2^{75}$ then $d$ is prime and
+$k=tq$ with $q>U$ prime, $t\le30$ and $t\not\equiv2\bmod4$.
+\end{theorem}
+
+For a root $r$ of any of the 639166 irreducible pentanomials
+of degree 1229 take $d=\ord(r^K)$, the part of its order
+coprime to $K$. Indeed $d\mid C$ and $d>1$ by
+Section~\ref{sec:1229-uniform-order-349}. Thus if $r$ passes
+the four known prime tests its order has the form
+$K(1+2458k)$ with the displayed restrictions.
+The number of possible multipliers through $2^{75}$ drops
+from 34 to 22.
+\[
+\begin{array}{c|rrrrr}
+ \text{bound on }d&2^{71}&2^{72}&2^{73}&2^{74}&2^{75}\\\hline
+ \text{upper bound on }t&1&3&7&15&30\\
+ \text{number after the mod-four test}&1&2&5&11&22
+\end{array}
+\]
+
+\clearpage
+\paragraph{The completed windows.}
+First let $d=p$ be prime. The order of two gives $2458\mid p-1$.
+For any prime $q$ such that $k/q$ is an integer dividing $L_{3842}$,
+the order of $3^{2458L_{3842}}$ modulo $p$ divides $q$.
+The gcd in Section~\ref{sec:1229-small-factor-floor} excludes one.
+Suppose $q>10^{15}$. The fifteen complete windows of
+Section~\ref{sec:1229-both-sides} apply. For the next six windows
+in Section~\ref{sec:1229-floor-70} we now have all $6\cdot88=528$
+products, each coprime to $C$. The final complete window there
+therefore gives $q>U$ without any residue restriction on $k/q$.
+This proves the assertion through $2^{75}$ by
+Section~\ref{sec:1229-neighbors-75}, which already gave
+$t\le55$ and $q>10^{15}$. The table follows by division and
+the same mod-four test.
+
+\paragraph{An argument without an upper bound on $p$.}
+Put $g=\gcd(k,G)$ and suppose $s=k/g\le U$.
+Since $g\mid L_{3842}$, Section~\ref{sec:1229-cofactor-shapes}
+gives a product above $10^{14}$ of primes above $10^7$ in $s$,
+counted with multiplicity. At most two such primes occur.
+
+Suppose $s=brq$ with primes $10^7<r\le q$. Then
+$b\le4998$, $r\le\sqrt U<1960215876$ and
+$q<1.3\cdot10^{12}$. Take the initial low base
+$x=3^{2458e}\bmod C$ of Section~\ref{sec:1229-cofactor-shapes}.
+Its exponent $e$ contains all prime powers through
+$3842446283864642159$ on primes through $1566279$, and all
+primes through $1960215876$. Thus $gbr\mid e$:
+each prime power of $gb$ is at most $3842\cdot4998$, and
+$r$ is coprime to $gb$. This gives $x^q=1\bmod p$,
+contradicting the low window and gcd. This includes $r=q$.
+
+\clearpage
+\paragraph{One large prime.}
+Now $s=bq$ with a single prime $q>10^{14}$ and $b\le4998$.
+Use the following three steps in order.
+\[
+\begin{array}{r|r|r|r}
+ \text{lower bound on }q & b\text{ at most}&a&
+                 \text{new lower bound on }q\\\hline
+ 10^{14}&4998&2955727&4\cdot10^{14}\\
+ 4\cdot10^{14}&1249&38424&4120699807673212\\
+ 4120699807673212&121&3842&U
+\end{array}
+\]
+Every lower bound is strict. In a row with second entry $c$,
+division gives $b\le c$ and the definition of $G$ gives
+$gL_c\mid L_a$. Thus $gb\mid L_a$, even when $g,b$ share
+primes. The order of $3^{2458L_a}$ modulo $p$ divides $q$.
+In each case a unit gcd excludes one.
+
+For the first row use the middle windows of
+Sections~\ref{sec:1229-cofactor-shapes} and
+\ref{sec:1229-shapes-75}. For the second use the high window
+of Section~\ref{sec:1229-cofactor-shapes} and its continuation
+in Section~\ref{sec:1229-neighbors-75}. For the third use the
+completed windows above. These windows exclude every possible
+prime order through the stated endpoint since the orders are
+larger than the wheel primes. The last row contradicts $s\le U$.
+The verifier computes $G$ one valuation at a time, considering
+only primes through 3842 since $G\mid L_{3842}$.
+
+\paragraph{Composite divisors.}
+For composite $d\mid C$ each prime divisor is one modulo 2458
+and exceeds $B=1+2458U$. Then $d\ge(B+1)^2>2^{75}$ and
+\[
+          (B+1)^2>1+2458U L_{48},\qquad
+          L_{48}=442720643463713815200 .
+\]
+This proves the assertion for every divisor.
+
+\paragraph{Consequences on the plus side.}
+Use the notation $R_b$ from Section~\ref{sec:1229-neighbors-75}.
+For $a=24,120,480$ put $D_a=1+2458a(U+1)$. We get the
+following bounds for every prime $p\mid C$:
+\[
+\begin{array}{r|r|l}
+ a&D_a & \text{conclusion for }p<D_a\\\hline
+24&29486012649285601428817&R_{10^8}(p+1)>1267672796495470\\
+120&147430063246428007144081&R_{2^{22}}(p+1)>1102703131530\\
+480&589720252985712028576321&R_{10^6}(p+1)>1102703131530
+\end{array}
+\]
+Indeed if $p\equiv1\bmod 2a$ then $a\mid k$ and $a\mid L_{61}$,
+so $k\ge a(U+1)$. Hence below $D_a$ we avoid the exceptional
+class in Section~\ref{sec:1229-neighbor-cover} or
+Section~\ref{sec:1229-neighbors-75}, and $D_a<2^{100}$.
+
+If $\Omega(C)=13$, at least $7,9,10$ factors with multiplicity
+respectively lie
+below the three thresholds. For each cutoff $D$ and claimed
+count $j$, the verifier checks $(B+1)^{j-1}D^{14-j}>C$.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_stripped.py} for the arithmetic
+and product checks. The 264 additional products are in
+\path{data/degree-1229-stripped.json}. Use \texttt{--replay}
+to repeat all six large searches with GMP-ECM 7.0.5.
