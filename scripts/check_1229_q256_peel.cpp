@@ -1,0 +1,258 @@
+// g++ -O3 -march=native -std=c++17 -fopenmp scripts/check_1229_q256_peel.cpp -o peel
+// Arguments: paired-equations cubic-equations joint product.txt seroussi.txt pivots
+#include <algorithm>
+#include <array>
+#include <deque>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <vector>
+#include "q256_bulk_rows.hpp"
+using U = uint32_t;
+using L = uint64_t;
+using B = unsigned char;
+void check(bool x) {
+    if (!x)
+        throw std::runtime_error("check failed");
+}
+B m[256][256], inv[256], tr[256], s[256], ts[256][128], wi[256], ws[128];
+int block[256];
+// Normalize the quartic in Y=W+a by n=t^2*w, translate and take
+// the product of its eight binary conjugates. Return the low 32 bits.
+U norm(B a, B b, B t, B w) {
+    B n = inv[m[s[t]][w]], j = m[t][n], k = m[1 ^ m[b][t]][n];
+    B f[5] = {B(s[s[a]] ^ m[j][m[a][s[a]]] ^ m[k][s[a]] ^ m[s[b]][n]), m[j][s[a]], B(k ^ m[j][a]),
+              j, 1};
+    B r[33] = {1};
+    for (int i = 0; i < 8; i++) {
+        for (int u = 4 * i; u >= 0; u--) {
+            auto y = m[r[u]];
+            r[u] = y[f[0]];
+            for (int v = 1; v <= 4; v++)
+                r[u + v] ^= y[f[v]];
+        }
+        for (int v = 0; v < 4; v++)
+            f[v] = s[f[v]];
+    }
+    U h = 0;
+    for (int k = 31; k >= 0; k--) {
+        check(r[k] < 2);
+        h = 2 * h + r[k];
+    }
+    return h;
+}
+constexpr U R = 14671596, N = 30 * 255 * 16384, OLD = 0xffffffff;
+std::vector<Equation> rows(R);
+std::vector<U> masks(N + 1), deg;
+std::vector<B> used(R), target;
+struct Item {
+    U row, key;
+};
+std::deque<Item> todo[3];
+void enqueue(U i, U x) { todo[__builtin_popcount(target[x])].push_back({i, x}); }
+// At fixed (a,b), index the 128 choices of t and the 128 choices
+// of w having absolute trace one after the indicated scalings.
+template <class Fn> void each(const Equation &e, Fn fn) {
+    B a = e.id >> 24, b = e.id >> 16, c = e.id >> 8, d = e.id;
+    U base = 1 + (block[a] * 255 + b - 1) * 16384;
+    for (int j = 0; j < 128; j++) {
+        B t = ts[b][j], w = m[1 ^ m[c][t]][inv[m[d][s[t]]]];
+        if (tr[w])
+            fn(base + 128 * j + wi[w]);
+    }
+    for (U u : e.labels)
+        if (u)
+            fn(u);
+}
+int main(int argc, char **argv) {
+    if (argc != 7)
+        return 2;
+    for (int i = 0; i < 256; i++)
+        for (int j = 0; j < 256; j++) {
+            int v = 0;
+            for (int k = 7; k >= 0; k--)
+                v = (v << 1) ^ (v & 128 ? 0x11b : 0) ^ ((j >> k & 1) ? i : 0);
+            m[i][j] = v;
+            if (v == 1)
+                inv[i] = j;
+            if (i == j)
+                s[i] = v;
+        }
+    std::vector<int> reps;
+    int count = 0;
+    for (int i = 0; i < 256; i++) {
+        int v = i, low = i;
+        for (int k = 0; k < 8; k++) {
+            tr[i] ^= v;
+            low = std::min(v, low);
+            v = s[v];
+        }
+        if (tr[i]) {
+            wi[i] = count;
+            ws[count++] = i;
+        }
+        if (low == i && s[s[s[s[i]]]] != i) {
+            block[i] = reps.size();
+            reps.push_back(i);
+        }
+    }
+    check(count == 128 && reps.size() == 30);
+    for (int b = 1; b < 256; b++) {
+        int j = 0;
+        for (int t = 1; t < 256; t++)
+            if (tr[m[b][t]])
+                ts[b][j++] = t;
+        check(j == 128);
+    }
+    std::ifstream in(argv[1], std::ios::binary);
+    check(in.read((char *)rows.data(), R * sizeof(Equation)) && in.peek() == EOF);
+#pragma omp parallel for schedule(static)
+    for (int g = 0; g < 30 * 255; g++) {
+        B a = reps[g / 255], b = g % 255 + 1;
+        for (int j = 0; j < 128; j++)
+            for (int k = 0; k < 128; k++)
+                masks[1 + g * 16384 + j * 128 + k] = norm(a, b, ts[b][j], ws[k]);
+    }
+    // The missing two low bits are determined by irreducibility:
+    // constant term one, and odd population including the leading bit.
+    masks.reserve(135000000);
+    std::vector<U> idx(1U << 30);
+    for (U i = 1; i < masks.size(); i++) {
+        auto &v = idx[masks[i] >> 2];
+        check(!v);
+        v = i;
+    }
+    U last = 0;
+    for (auto &e : rows) {
+        B a = e.id >> 24, b = e.id >> 16, c = e.id >> 8, d = e.id;
+        check(e.id > last && reps[block[a]] == a && b && d && d != s[c]);
+        last = e.id;
+    }
+    for (auto &e : rows)
+        for (U &h : e.labels)
+            if (h) {
+                U &v = idx[h >> 2];
+                if (!v) {
+                    v = masks.size();
+                    masks.push_back(h);
+                }
+                check(masks[v] == h);
+                h = v;
+            }
+    std::cout << "available " << masks.size() - 1 << std::endl;
+    deg.resize(masks.size());
+    target.resize(masks.size());
+    for (const auto &e : read_equations(argv[2]))
+        for (U h : e.labels)
+            if (h)
+                deg[idx[h >> 2]] = OLD;
+    std::ifstream more(argv[3]);
+    std::string line;
+    int old_count = 0;
+    while (std::getline(more, line)) {
+        std::istringstream is(line);
+        L h;
+        check(bool(is >> h >> h >> h));
+        int n = 0;
+        while (is >> h) {
+            check(h >> 32 == 1);
+            deg[idx[U(h) >> 2]] = OLD;
+            n++;
+        }
+        check(is.eof() && n >= 1 && n <= 5);
+        old_count++;
+    }
+    check(more.eof() && old_count == 106366);
+    for (int i = 4; i <= 5; i++) {
+        std::ifstream input(argv[i]);
+        L h;
+        long w;
+        while (input >> h >> w)
+            target[idx[U(h) >> 2]] |= i - 3;
+        check(input.eof());
+    }
+    std::vector<U>().swap(idx);
+    // In deg, the high byte counts occurrences and the low 24 bits
+    // hold the XOR of their row indices. OLD disables a coordinate.
+    const U one = 1 << 24;
+    L edges = 0;
+    for (U i = 0; i < R; i++)
+        each(rows[i], [&](U x) {
+            edges++;
+            U &d = deg[x];
+            if (d != OLD) {
+                check(d >> 24 < 254);
+                d = (d ^ i) + one;
+            }
+        });
+    long seen[4] = {}, all = 0;
+    for (U x = 1; x < deg.size(); x++) {
+        U v = deg[x];
+        if (!v || v == OLD)
+            continue;
+        all++;
+        seen[target[x]]++;
+        if (v >> 24 == 1)
+            enqueue(v ^ one, x);
+    }
+    std::cout << "edges " << edges << " new " << all << " targets " << seen[1] + seen[3] << " "
+              << seen[2] + seen[3] << " " << all - seen[0] << " queue "
+              << (todo[0].size() + todo[1].size() + todo[2].size()) << std::endl;
+    std::ofstream out(argv[6], std::ios::binary);
+    std::vector<U> order(R), pivot(R);
+    U pivots = 0;
+    long selected[4] = {};
+    for (;;) {
+        int k = 2;
+        while (k >= 0 && todo[k].empty())
+            k--;
+        if (k < 0)
+            break;
+        auto item = todo[k].front();
+        todo[k].pop_front();
+        U i = item.row, key = item.key;
+        if (used[i])
+            continue;
+        check(deg[key] == (one ^ i));
+        U mask = masks[key];
+        out.write((char *)&i, 4);
+        out.write((char *)&mask, 4);
+        selected[target[key]]++;
+        pivot[i] = key;
+        order[i] = ++pivots;
+        used[i] = 1;
+        each(rows[i], [&](U x) {
+            auto &v = deg[x];
+            if (v == OLD)
+                return;
+            check(v >= one);
+            v = (v ^ i) - one;
+            if (v >> 24 == 1)
+                enqueue(v ^ one, x);
+        });
+    }
+    check(pivots == R && out.flush());
+    std::cout << "pivots " << pivots << " targets " << selected[1] + selected[3] << " "
+              << selected[2] + selected[3] << " " << pivots - selected[0] << std::endl;
+
+    // Verify the triangular submatrix from scratch in original row
+    // order. Every pivot occurs once in its row, and no previous pivot
+    // occurs there. Use occurrence counts, even across the two sides.
+    for (U i = 0; i < R; i++) {
+        check(deg[pivot[i]] == 0);
+        deg[pivot[i]] = order[i];
+    }
+    long on_source = 0;
+#pragma omp parallel for reduction(+ : on_source)
+    for (U i = 0; i < R; i++) {
+        U count = 0;
+        each(rows[i], [&](U x) {
+            check(!deg[x] || deg[x] >= order[i]);
+            if (x == pivot[i])
+                count++;
+        });
+        check(count == 1);
+        on_source += std::find(rows[i].labels, rows[i].labels + 3, pivot[i]) == rows[i].labels + 3;
+    }
+    std::cout << "source " << on_source << " compact " << R - on_source << "\n";
+}

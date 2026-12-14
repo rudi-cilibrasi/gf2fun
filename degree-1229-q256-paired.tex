@@ -1,0 +1,194 @@
+\clearpage
+\section{Allowing degree-32 labels on both sides}
+\label{sec:1229-q256-paired}
+
+Keep \(q=256\), \(B=\mathbb F_q\), \(K_i=\mathbb F_{q^i}\),
+\(G=2^{1229}-1\) and the binary coordinate
+\(x=R(x^q)\), \(R=h/l\) of Section~\ref{sec:1229-q256-bulk}.
+Work with formal exponent vectors modulo \(G\).
+Unlike the previous incidence tests, we allow degree-32
+labels among the source factors as well as on the compact
+side. This lets us solve for many of them together.
+
+\begin{theorem}
+For all binary irreducibles \(P\) of degree 32, the values
+\(P(x)\) have simultaneous multiplicative expressions in
+a fixed set of 106398718 such values and the 699252 linear
+norms of Section~\ref{sec:1229-cubic-constant-descent}.
+In particular this applies to the degree-32 factors in
+both complete root expansions of
+Section~\ref{sec:1229-q256-complete-frontier}.
+\end{theorem}
+
+There are \((2^{32}-2^{16})/32=134215680\) labels.
+We add 14671596 unit pivots to the 13145366 from
+Section~\ref{sec:1229-q256-quartic}. The new pivots avoid
+every column used by the earlier retained equations.
+The table intersects the new computation with the original
+two degree-256 numerator products.
+\[
+\begin{array}{l|r|r|r}
+ & (27,50,77)&(2,6,15)&\text{union}\\\hline
+ \text{new labels appearing}&14789378&14823523&27572282\\
+ \text{chosen as new pivots}&6751939&6764342&11476107
+\end{array}
+\]
+Substitution can introduce many factors outside the input
+supports. The table counts pivot coordinates, without
+claiming a corresponding decrease in support. No numerical
+logarithms or sparse root orders follow yet.
+
+\clearpage
+\paragraph{Paired quadratic fibres.}
+Take \(a,b,c,d\in B\), \(b,d\ne0\), \(d\ne c^2\), and put
+\[
+ A(W)=W+a+b,\quad E(W)=(W+a)^2,\quad u=A/E .
+\]
+In the coordinate \(v=1/(W+a)\), \(u=bv^2+v\).
+Use the form
+\[
+ F(Y,Z)=d A(Y)A(Z)+c\big(A(Y)E(Z)+E(Y)A(Z)\big)+E(Y)E(Z)
+\]
+and set \(S(W)=F(W^q,W)\), \(D(T)=l^2 F(T,R(T))\).
+For \(N\) the product of eight binary coefficient conjugates,
+\[
+                  N(D)(x)^q=x^{8192}N(S)(x).
+\]
+Indeed \(D(x^q)=l(x^q)^2S(x)\) and \(l=T^2\).
+Thus each compact occurrence has weight \(q\) and each
+source occurrence has weight \(-1\) on moving both to
+the left.
+
+The source first selects the values \(s=u(W)\) with
+\[
+                   d s^{q+1}+c(s^q+s)+1=0.
+\]
+Equivalently \((ds+c)^{q+1}=d+c^2\).
+There are \(q+1\) distinct solutions in \(K_2\), none
+zero or infinite. The pole \(a\) of \(u\) cannot solve
+\(S=0\) since \(db^2\ne0\). Each \(s\) has two distinct
+finite preimages, so the source has 514 simple roots in
+\(K_4\). The rational \(s\) give only points in \(K_2\).
+
+For a nonrational conjugate pair put
+\(t=s+s^q\ne0,\ n=ss^q\). Then
+\[
+                  n=(1+ct)/d.
+\]
+Write \(\operatorname{Tr}\) for the absolute trace on \(B\).
+A pair with these invariants exists precisely when
+\(\operatorname{Tr}(n/t^2)=1\), by the equation
+\(s^2+ts+n=0\).
+
+\clearpage
+The second quadratic splits in \(K_2\) precisely when
+\(\operatorname{Tr}(bt)=0\): multiply \(bv^2+v=s\)
+by \(b\) and take the absolute trace of \(bs\) on \(K_2\).
+Otherwise the two fibres together form a single irreducible
+quartic over \(B\). In \(Y=W+a\) it is
+\[
+ (sY^2+Y+b)(s^qY^2+Y+b)
+       = nY^4+tY^3+(1+bt)Y^2+b^2.
+\]
+Its monic associate has a binary irreducible norm of
+degree 32 since \(e/\gcd(e,8)=4\) forces \(e=32\).
+This gives all source labels with their multiplicities,
+using just two trace tests per \(t\).
+
+\paragraph{Indexing the labels.}
+Use the basis modulo \(\mathtt{11b}\) and take \(a\)
+from the 30 least representatives of the length-eight
+binary orbits in \(B\). For each \((a,b)\) tabulate the
+128 choices of \(t\) with \(\operatorname{Tr}(bt)=1\)
+and 128 choices of \(w=n/t^2\) with
+\(\operatorname{Tr}(w)=1\). The resulting
+\(30\cdot255\cdot128^2=125337600\) binary labels are
+all distinct.
+
+Indeed on the four roots of the quartic the involution
+\(v\mapsto v+1/b\) acts as \(q^2\)-power Frobenius.
+Its projectivity in \(W\) is uniquely determined by
+three of the roots. Its unique fixed point recovers
+\(a\), after which its translation recovers \(b\).
+Then \(t,n\) follow from the pair of \(u\)-values.
+Passing to the binary norm allows simultaneous coefficient
+conjugation, but the choice of \(a\) fixes even this
+ambiguity. The replay also checks distinctness directly.
+
+\clearpage
+\paragraph{Compact side.}
+For each \((a,b)\) take every \(c,d\) satisfying the
+conditions above. This gives \(30\cdot255^3=497441250\)
+admissible parameter tuples. Retain exactly those for which
+the monic degree-14 polynomial \(D\) divides
+\[
+                 (T^{2^{32}}+T)(T^{2^{24}}+T).
+\]
+Thus irreducible degrees one through four are allowed,
+with repetition only in degree one. The counts by number
+of quartics over \(B\) are
+\[
+\begin{array}{c|rrrr}
+ \text{quartics}&0&1&2&3\\\hline
+ \text{equations}&1594523&5843054&5937355&1296664.
+\end{array}
+\]
+All other compact and source factors reduce to the cubic
+linear base by Section~\ref{sec:1229-all-degree-sixteen}.
+
+The scanner evaluates 32 parameter choices at a time.
+It extracts the compact quartics by removing the linear
+and quadratic factors from the gcd with \(T^{2^{32}}+T\).
+An independent computation constructs \(N(D)\) for every
+retained tuple, tests irreducibility and exact division
+for each reported binary label, and checks the residual
+by stripping all factors of degrees dividing 16 or 24.
+
+The two sides together have 966519589 occurrences of
+degree-32 labels, counted before combining like terms.
+Of these 21607756 are compact. Exclude from pivot selection
+all masks appearing in the previously retained equations.
+There remain 107553783 distinct masks occurring in the new
+equations, of which 1365747 occur just once. The single
+occurrences start the following elimination.
+
+\clearpage
+\paragraph{A triangular minor with unit diagonal.}
+Repeatedly select an eligible mask with exactly one
+occurrence in the remaining equations. Record that equation
+and the mask as its pivot, then remove the equation and
+update the occurrence counts. For each mask keep the
+exclusive or of the incident row indices with multiplicity.
+At count one this gives the unique remaining row index.
+The calculation uses three first-in first-out queues,
+giving priority to masks in both numerator supports, then
+in one, then in neither. Skip entries whose rows have
+already been removed.
+
+This processes all 14671596 equations. There are 11279513
+source pivots and 3392083 compact pivots. A second pass
+over the original rows checks that each has exactly one
+occurrence of its assigned pivot and none of any earlier
+pivot. Thus with rows and pivot columns in removal order
+the square submatrix is upper triangular with diagonal
+entries \(-1\) and \(q\), both units modulo \(G\).
+This remains true even if other labels occur on both
+sides of a row. The previous equations have zero entries
+in every new pivot column. Together with their previous
+unit minor we therefore have 27816962 unit pivots.
+Solving the previous system and then substituting in
+reverse removal order proves the theorem.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_q256_paired.py} with the
+three executables and two earlier output directories
+listed in its help. Besides the complete compact checks
+and triangularity test it checks 32 sample identities
+and both quartic lists directly in the original model.
+Use \texttt{--output} to retain the two binary streams.
+The file \path{equations} stores four little-endian
+32-bit words per row: the code with bytes \(a,b,c,d\)
+from most to least significant, followed by three low
+degree-32 masks padded with zeros. The file \path{pivots}
+stores pairs of words giving the zero-based row index
+and the pivot mask without its leading bit.
