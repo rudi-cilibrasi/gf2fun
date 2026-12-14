@@ -3,6 +3,7 @@
 Pass target, block, coverage, trace and peel executables, then replay
 directories from bulk (--forest), quartic, paired, coverage and completion.
 Use --classes 7, 11 or 16 for the ordered reduction, or 3 for the earlier proof.
+Add --recover to --classes 16 to solve for source parameters.
 Use --hits to reuse the target scanner's hit0, hit1, ... streams.
 --output keeps all regenerated streams. Requires a little-endian host.
 """
@@ -74,6 +75,26 @@ EXPECTED = {
 }
 
 
+RECOVERY = {
+    32: (431302, 157061),
+    33: (485574, 199242),
+    34: (551420, 252635),
+    35: (630312, 318104),
+    36: (726039, 400479),
+    37: (839127, 448673),
+    38: (980291, 449696),
+    39: (1149081, 446859),
+    46: (1354444, 442930),
+    47: (1598488, 437434),
+    48: (1869919, 431342),
+    49: (2181052, 423107),
+    50: (2506193, 414121),
+    51: (2837035, 403581),
+    110: (3154415, 393546),
+    111: (3451452, 383368),
+}
+
+
 def samples(hit, rows):
     def substitute(f):
         return sum((f[i]*H**i*L**(4-i) for i in range(f.degree()+1)), RING.zero())
@@ -106,6 +127,30 @@ def samples(hit, rows):
                 raise ArithmeticError('compact multiplicity')
 
 
+def source_samples(hit, table, coefficient):
+    # Check all finite fibres of two pencils with independent arithmetic.
+    elements = {tuple(x.to_list()): i for i, x in enumerate(B)}
+    with hit.open('rb') as stream, table.open('rb') as maps:
+        for j in (1, 2):
+            stream.seek(8*(j*(hit.stat().st_size//8)//3))
+            p, c = struct.unpack('<2I', stream.read(8))
+            u = RING([B[x] for x in p.to_bytes(4, 'little')]+[B[1]])
+            v = RING([B[c & 255], B[c >> 8], B[1]])
+            for k in B:
+                f = u+v*k
+                if f[3] != B[coefficient]:
+                    raise ArithmeticError('source class mismatch')
+                code = sum(elements[tuple(f[i].to_list())] << (8*i) for i in range(3))
+                maps.seek(4*code)
+                actual, = struct.unpack('<I', maps.read(4))
+                expected = 0
+                if f.is_irreducible():
+                    norm = binary_norm(f, RING)
+                    expected = sum(int(norm[i]) << i for i in range(32))
+                if actual != expected:
+                    raise ArithmeticError('quartic lookup mismatch')
+
+
 def run(args, path):
     paired, extra = args.paired/'equations', args.coverage/'extra'
     cubic, joint, full = args.bulk/'equations', args.quartic/'joint', args.completion/'full'
@@ -117,8 +162,9 @@ def run(args, path):
     check_digest(joint, 'b201bece2822db3c16651da1e56258b77cc947549de80ea0caecaeb429555c35')
     check_digest(full, '5fffbd9d1be134deb10305104ef6c86d1306b51ba08bde8bf9a0af9e5dc2f671')
     block, table, tags, pivots = (path/s for s in ('block', 'table', 'tags', 'pivots'))
+    maps = [path/'map'] if args.recover else []
     subprocess.run([args.cover.resolve(), paired, extra, cubic, joint, path/'missing',
-                    path/'projected', path/'previous', block, table], check=True)
+                    path/'projected', path/'previous', block, table, *maps], check=True)
     check_digest(block, 'd82671b8991ebfd78609efc8f272b745872b38592f7a56c564f6dd4dbc03ca89')
     check_digest(table, '954894015da1e5d9abe1e1e53172ebf7c7d77d5f08691730f5f1e82460ef7178')
     if not args.hits:
@@ -131,13 +177,23 @@ def run(args, path):
         subprocess.run([args.block.resolve(), '--trace', hit, row, str(coefficient)], check=True)
         check_digest(row, compact)
         samples(hit, row)
+        if args.recover:
+            source_samples(hit, path/f'map{coefficient}', coefficient)
         streams.append(row)
     mode = ['--ordered'] if args.classes >= 7 else []
+    if args.recover:
+        mode = ['--recover', *maps, (args.hits or path)/'hit', *mode]
     result = subprocess.check_output([args.trace.resolve(), *mode, cubic, full, table, block, tags,
                                       *streams], text=True)
     print(result, end='', flush=True)
     other = int(result.split()[-1])
     expected, pivots_digest, tags_digest = EXPECTED[args.classes]
+    if args.recover:
+        rows = [line.split() for line in result.splitlines() if line.startswith('source class ')]
+        counts = [(int(z[2]), int(z[4]), int(z[6])) for z in rows]
+        if counts != [(a, m, r) for a, (m, r) in RECOVERY.items()]:
+            raise ArithmeticError('source pivots')
+        expected += sum(r for a, m, r in counts)
     check_digest(tags, tags_digest)
     subprocess.run([args.peel.resolve(), paired, cubic, full, args.bulk/'product.txt',
                     args.bulk/'seroussi.txt', pivots, tags], check=True)
@@ -154,7 +210,10 @@ if __name__ == '__main__':
                  'coverage', 'completion', '--hits', '--output'):
         parser.add_argument(name, type=Path)
     parser.add_argument('--classes', type=int, choices=sorted(EXPECTED), default=3)
+    parser.add_argument('--recover', action='store_true')
     args = parser.parse_args()
+    if args.recover and args.classes != 16:
+        parser.error('--recover requires --classes 16')
     if args.output:
         args.output.mkdir()
         run(args, args.output)

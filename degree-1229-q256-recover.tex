@@ -1,0 +1,132 @@
+\clearpage
+\section{Recovering source parameters from the same trace equations}
+\label{sec:1229-q256-recover}
+
+\begin{theorem}
+For the two roots of Section~\ref{sec:1229-q256-complete-frontier}
+it suffices to supply 48108115 degree-32 label values and the
+same 699252 linear norms. This removes 6002178 further inputs
+using the sixteen scans of Section~\ref{sec:1229-q256-sixteen}.
+\end{theorem}
+
+\paragraph{Equations with an available compact side.}
+At each of the sixteen stages take a snapshot just before
+introducing its source class. Mark the equations of this new
+class in which \emph{every} compact label already has an
+expression in the linear norms and earlier parameters.
+This includes equations with no compact labels.
+The earlier algorithm added no pivot for any such equation,
+since it first supplied the new parameters and then found
+no unresolved compact label.
+
+Write \(a\) for the cubic coefficient at this stage. Keep
+the original choice of one parameter per free signed
+component meeting the class. Each source label is either
+already expressed or has the form
+\[
+                 \epsilon u+c_0,\qquad \epsilon\in\{1,-1\},
+\]
+in additive notation, where \(u\) is that component's new
+parameter. The constant \(c_0\) involves only earlier parameters
+and the linear norms. Indeed the parameter itself has
+coefficient \(1\) or \(-1\) on the same free representative,
+so the representative can be replaced in every expression
+in the component.
+
+\clearpage
+\paragraph{Projecting the source.}
+For each marked equation the identity of
+Section~\ref{sec:1229-q256-trace} gives the source value
+from the compact value and a known monomial. To find all
+occurrences of the new parameters, inspect the 256 quartics
+\[
+ T^4+aT^3+kT^2+(b+ke)T+(c+kf),\qquad k\in B.
+\]
+These are precisely \(U+kV\). The extra factor \(V\)
+and the divisor \(T^{256}+T\) in the source identity
+split into factors of degree at most two over \(B\).
+Every reducible quartic has factors of degree at most three. These reduce to the linear base. For each
+irreducible quartic take its binary norm and record the
+free component of that label if it has one.
+
+Use the exhaustive table of Section~\ref{sec:1229-q256-coverage}.
+For every quartic whose cubic coefficient has orbit length
+eight, square its coefficients until the cubic coefficient
+is least in its orbit. This produces a unique conjugate,
+leaving the binary norm unchanged. Index by the three lower
+coefficients and verify consistency on duplicate entries
+and 4194304 occupied slots per class.
+
+Each recorded occurrence in an equation has coefficient
+\(1\) or \(-1\), since the source product counts each factor
+with multiplicity. We use the list of occurrences without
+collecting signs. An occurrence isolated in the entire
+remaining list is therefore sufficient for a unit pivot.
+In particular no assumption on cancellation of repeated
+parameters is needed.
+
+\clearpage
+\paragraph{Resolving the parameters.}
+Order components by the unsigned representative index
+in the snapshot, using the same union and sign conventions
+as in Section~\ref{sec:1229-q256-ordered}. Queue components
+of degree one in that order. Use the removal and discard
+rule from that section with interval length 16 instead of
+64, counting occurrences throughout. Marked rows retain
+their scan order, including empty rows. Within a row visit
+occurrences by increasing byte \(k\). Check that each pivot
+appears once in its row and in no later retained row.
+The columns below give the original parameter count, the
+number of marked rows and the number of pivots.
+\[
+\begin{array}{r|r|r|r}
+ a & \text{parameters} & \text{marked} & \text{pivots}\\\hline
+32&3973080&431302&157061\\
+33&3920353&485574&199242\\
+34&3856198&551420&252635\\
+35&3775603&630312&318104\\
+36&3676921&726039&400479\\
+37&3557697&839127&448673\\
+38&3414381&980291&449696\\
+39&3245068&1149081&446859\\
+46&3047860&1354444&442930\\
+47&2827929&1598488&437434\\
+48&2587731&1869919&431342\\
+49&2338080&2181052&423107\\
+50&2092921&2506193&414121\\
+51&1855240&2837035&403581\\
+110&1639456&3154415&393546\\
+111&1444289&3451452&383368
+\end{array}
+\]
+
+\clearpage
+\paragraph{Why the gains add.}
+Proceed in the original order of classes. At a stage, supply
+only the parameters omitted by its new pivot list. Solve
+for the other parameters by reverse removal. All earlier
+parameters are available by induction. The snapshot now
+has exactly the inputs required by the old calculation at
+this stage. Its compact substitutions are unchanged. This
+also proves that a recovered parameter cannot depend on
+a parameter of a later class.
+
+At the end all sixteen classes and all short equations
+therefore give their original expressions. Neither the
+exclusion table nor the paired or block systems change.
+The new pivot count is
+\[
+             80105387+6002178=86107565 .
+\]
+Subtracting this from 134215680 proves the theorem. The
+procedure still requires actual values or logarithms for
+the remaining inputs to compute the two orders this way.
+
+\paragraph{Verification.}
+Use the command of Section~\ref{sec:1229-q256-sixteen} with
+\texttt{--classes 16 --recover}, recompiling the coverage
+and trace executables. In addition to the earlier checks,
+\path{scripts/check_1229_q256_trace.py} tests all finite
+fibres on two pencils per class with independent field
+arithmetic, a total of 8192 quartics. It also checks the
+marked and recovered counts separately at every stage.

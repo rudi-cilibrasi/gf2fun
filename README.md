@@ -286,6 +286,8 @@ Does every positive degree $n$ have a primitive polynomial over $\mathbb F_2$ wi
 
 **All sixteen classes of absolute trace one eliminate 80,105,387 degree-32 values simultaneously.** Five more classes save 7,319,344 values, leaving 54,110,293 degree-32 values and 699,252 linear norms for the two degree-1,229 roots. Their orders remain open. [Proof](results.pdf#page=1632) · [Verifier](scripts/check_1229_q256_trace.py) with `--classes 16`
 
+**The same sixteen trace classes now recover 6,002,178 more degree-32 inputs.** Before supplying each class, use the equations whose compact sides are already determined to solve for some of its parameters. This leaves 48,108,115 degree-32 values and 699,252 linear norms for both sparse roots. Their orders remain open. [Proof](results.pdf#page=1635) · [Verifier](scripts/check_1229_q256_trace.py) with `--classes 16 --recover`
+
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 
 **In every sufficiently large degree $n$, at least $2^{0.54429n}$ primitive binary polynomials have at most $0.219019n$ terms.** The same count holds within that many coefficient changes of any monic constant-one template. Combining two distributions and permuting their positions allows the proof to bound both Fourier generating functions at the same angle. [Proof](results.pdf#page=1122) · [Interval bounds and exact checks](scripts/check_rotated_shells.py)

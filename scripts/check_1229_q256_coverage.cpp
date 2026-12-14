@@ -1,5 +1,5 @@
 // g++ -std=c++17 -O3 -march=native -fopenmp scripts/check_1229_q256_coverage.cpp -o coverage
-// Arguments: paired extra cubic joint missing projected pivots [block [trace-table]]
+// Arguments: paired extra cubic joint missing projected pivots [block [trace-table [map-prefix]]]
 #include <algorithm>
 #include <array>
 #include <fstream>
@@ -83,7 +83,7 @@ template <class F> void each(U id, F fn) {
 }
 void peel(const char *path, const char *output);
 int main(int argc, char **argv) {
-    if (argc != 8 && argc != 9 && argc != 10)
+    if (argc != 8 && argc != 9 && argc != 10 && argc != 11)
         return 2;
     for (int i = 0; i < 256; i++)
         for (int j = 0; j < 256; j++) {
@@ -168,7 +168,37 @@ int main(int argc, char **argv) {
         for (U k = starts[g]; k < (g == M - 1 ? old.size() : starts[g + 1]); k++)
             each(rows[k].id, [&](U j) { occur[g * T + j] = 1; });
     }
-    if (argc == 10) {
+    if (argc == 11) {
+        // A quartic with full-orbit cubic coefficient has a unique
+        // conjugate in the class of the least coefficient in that orbit.
+        std::array<std::vector<U>, 256> maps;
+        for (U i = 0; i < masks.size(); i++) {
+            U p = polys[i], a = p >> 24;
+            if (s[s[s[s[a]]]] == a)
+                continue;
+            U t = a;
+            for (int j = 1; j < 8; j++) {
+                a = s[a];
+                t = std::min(t, a);
+            }
+            while (p >> 24 != t)
+                p = U(s[p & 255]) | U(s[(p >> 8) & 255]) << 8 | U(s[(p >> 16) & 255]) << 16 |
+                    U(s[p >> 24]) << 24;
+            if (maps[t].empty())
+                maps[t].resize(1 << 24);
+            U &v = maps[t][p & 0xffffff];
+            check(!v || v == masks[i]);
+            v = masks[i];
+        }
+        for (U t = 0; t < 256; t++)
+            if (!maps[t].empty()) {
+                const auto &v = maps[t];
+                check(std::count(v.begin(), v.end(), 0) == (1 << 24) - (1 << 22));
+                std::ofstream file(std::string(argv[10]) + std::to_string(t), std::ios::binary);
+                check(bool(file.write((const char *)v.data(), v.size() * 4).flush()));
+            }
+    }
+    if (argc >= 10) {
         // Code each orbit of the cubic coefficient by one plus its minimum.
         std::vector<B> trace(1 << 30);
         U countDistinct = 0;

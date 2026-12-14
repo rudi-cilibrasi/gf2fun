@@ -203,7 +203,128 @@ struct Forest {
         }
     }
 };
+// Before fixing the new class, project equations with a known compact
+// side onto the still free source components. Count occurrences, even
+// if signs differ. A pivot with just one occurrence has coefficient +/-1.
+U recover(Forest &g, U a, const std::string &prefix, const std::string &hits, const char *compact) {
+    using namespace std;
+    vector<U> map(1 << 24), keys;
+    ifstream file(prefix + to_string(a), ios::binary);
+    check(file.read((char *)map.data(), 4 * map.size()) && file.peek() == EOF);
+    for (U &h : map)
+        if (h) {
+            h = g.find(g.index(h)) >> 1;
+            if (h)
+                keys.push_back(h);
+        }
+    sort(keys.begin(), keys.end());
+    keys.erase(unique(keys.begin(), keys.end()), keys.end());
+    for (U &h : map)
+        if (h)
+            h = 1 + (lower_bound(keys.begin(), keys.end(), h) - keys.begin());
+    U n = keys.size();
+    unsigned char M[256][256];
+    for (int i = 0; i < 256; i++)
+        for (int j = 0; j < 256; j++) {
+            int v = 0;
+            for (int k = 7; k >= 0; k--)
+                v = (v << 1) ^ (v & 128 ? 283 : 0) ^ ((j >> k & 1) ? i : 0);
+            M[i][j] = v;
+        }
+    vector<U> deg(n + 1), ids(n + 1), rows, offset{0};
+    ifstream hit(hits, ios::binary), in(compact, ios::binary);
+    Row r;
+    while (in.read((char *)&r, sizeof r)) {
+        U p, b;
+        check(bool(hit.read((char *)&p, 4).read((char *)&b, 4)));
+        check((p >> 16) == (a << 8) && b < 65536);
+        bool known = true;
+        for (U h : r)
+            if (h && g.find(g.index(h))) {
+                known = false;
+                break;
+            }
+        if (!known)
+            continue;
+        // In U+kV the top byte stays a. The quadratic coefficient
+        // is k, the two low bytes are translated by k times V's.
+        for (U k = 0; k < 256; k++) {
+            U x = map[(p & 65535) ^ (k << 16) ^ (U(M[b >> 8][k]) << 8) ^ M[b & 255][k]];
+            if (x) {
+                deg[x]++;
+                ids[x] ^= offset.size() - 1;
+                rows.push_back(x);
+            }
+        }
+        check(rows.size() < UINT32_MAX);
+        offset.push_back(rows.size());
+    }
+    check(in.eof() && !in.gcount() && hit.peek() == EOF);
+    U count = offset.size() - 1;
+    vector<U> queue, order(count), pivot(n + 1);
+    for (U v = 1; v <= n; v++)
+        if (deg[v] == 1)
+            queue.push_back(v);
+    U head = 0, rank = 0, first = 0;
+    for (U left = count; left; left--) {
+        while (head < queue.size() && !deg[queue[head]])
+            head++;
+        U i;
+        if (head < queue.size()) {
+            U v = queue[head++];
+            i = ids[v];
+            check(deg[v] == 1 && !order[i]);
+            pivot[v] = order[i] = ++rank;
+        } else {
+            while (order[first])
+                first++;
+            i = first;
+            U best = 0;
+            for (U j = i; j < min<U>(first + 16, count); j++)
+                if (!order[j]) {
+                    U s = 0;
+                    for (U r = offset[j]; r < offset[j + 1]; r++) {
+                        U d = deg[rows[r]];
+                        s += 32 * (d == 2) + 4 * (d == 3) + (d == 4);
+                    }
+                    if (s > best) {
+                        best = s;
+                        i = j;
+                    }
+                }
+            order[i] = ~0u;
+        }
+        for (U r = offset[i]; r < offset[i + 1]; r++) {
+            U v = rows[r];
+            ids[v] ^= i;
+            if (--deg[v] == 1)
+                queue.push_back(v);
+        }
+    }
+    for (U i = 0; i < count; i++)
+        if (order[i] != ~0u) {
+            U occ = 0;
+            for (U r = offset[i]; r < offset[i + 1]; r++) {
+                U x = pivot[rows[r]];
+                check(!x || x >= order[i]);
+                occ += x == order[i];
+            }
+            check(occ == 1);
+        }
+
+    cout << "source class " << a << " usable " << count << " recovered " << rank << endl;
+    return rank;
+}
 int main(int argc, char **argv) {
+    std::string maps, hits;
+    U recovered = 0;
+    if (argc > 3 && std::string(argv[1]) == "--recover") {
+        maps = argv[2];
+        hits = argv[3];
+        argc -= 3;
+        argv += 3;
+        check(argc > 1 && std::string(argv[1]) == "--ordered");
+    }
     bool ordered = argc > 1 && std::string(argv[1]) == "--ordered";
     if (ordered) {
         argc--;
@@ -264,6 +385,8 @@ int main(int argc, char **argv) {
             // Fix one arbitrary parameter for each free component meeting
             // the new source class. All other labels in it are now known.
             unsigned code = cores[i - 6] + 1;
+            if (!maps.empty())
+                recovered += recover(g, code - 1, maps, hits + std::to_string(i - 6), argv[i]);
             U parameters = 0, saved = 0;
             for (U j = 0; j < tags.size(); ++j) {
                 if (tags[j] != code)
@@ -313,8 +436,10 @@ int main(int argc, char **argv) {
         keep += !tags[h >> 2];
     }
     check(n == 6461648 && block.eof());
+    if (!maps.empty())
+        std::cout << "recovered total " << recovered << std::endl;
     std::cout << "remaining block " << keep << " other total "
-              << keep + (ordered ? 0 : 14090206) + g.rank << std::endl;
+              << keep + (ordered ? 0 : 14090206) + g.rank + recovered << std::endl;
     std::ofstream out(argv[5], std::ios::binary);
     check(bool(out.write((char *)tags.data(), tags.size()).flush()));
 }
