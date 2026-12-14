@@ -1,0 +1,73 @@
+\clearpage
+\section{A uniform root order bound in degree 1229}
+\label{sec:1229-uniform-order}
+
+\begin{theorem}
+Every root of every irreducible binary pentanomial of degree 1229
+has multiplicative order exceeding \(2^{344}\).
+For the eleven reciprocal pairs missing a known order prime,
+the part of the order coprime to the four known primes exceeds
+\(2^{73}\).
+\end{theorem}
+
+\begin{proof}
+Use \(2^{1229}-1=KC\) as in Section~\ref{sec:1229-exception-order-relations}.
+The 319572 reciprocal pairs passing all four known prime tests
+already have orders above \(2^{354}\). For each remaining pair let
+\(r\) be one root, \(s=r^K\) and \(d=\ord(s)\mid C\). Then
+\(\ord(r)=(K/p)d\), with \(p=36871\) for five pairs and \(p=46703\)
+for six. Reciprocation preserves the order.
+
+We test \(d=1+2458u\) directly. Every prime dividing \(C\) is
+one modulo 2458 and is \(1\) or \(7\) modulo eight since 2 has
+odd order. Products preserve these conditions. As in
+Section~\ref{sec:1229-direct-order-interval}, use the wheel
+\(W=4\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17=1021020\).
+There are 184320 residues of \(u\) modulo \(W\) giving
+\(1+2458u\equiv\pm1\bmod8\) and coprimality with \(W\).
+
+Two contiguous intervals, each starting at a multiple \(L\) of
+\(W\), cover \(0\le u<U\). Each row tests \(L\le u<L+BJ\).
+\[
+\begin{array}{r|r|r|r}
+L&B&\text{retained baby positions}&J\\\hline
+0&1486605120&268369920&2^{31}\\
+3192460186233077760&743302560&134184960&2^{30}
+\end{array}
+\]
+Put \(g=s^{2458}\). Writing \(u=L+i+Bj\) with \(0\le i<B\)
+and \(0\le j<J\), the necessary field equality is
+\[
+         g^i=s^{-1-2458L}(g^{-B})^j .
+\]
+Both widths are multiples of \(W\), so the wheel test depends
+only on \(i\), including in the shifted row. The trace fingerprints
+and Bloom filter of Section~\ref{sec:1229-direct-order-interval}
+retain all equalities. Each equal fingerprint undergoes the full
+field comparison. The 22 scans give 2875689 Bloom positives and
+one matching fingerprint. For taps \((339,481,560)\), the first row
+at \(i=1411441080,\ j=849153306\) gives fingerprint
+\(8964474337668637657\) on both sides, but the field elements differ.
+The driver verifies this independently. Indeed, on the polynomial
+basis the trace reads the sum of bits 0 and 669. By Newton's identities
+the only possible positive indices below 1229 are the gaps 669, 748
+and 890, since even twice the smallest gap exceeds 1229. Only 669
+is odd. Thus none of the tested positions gives a field equality.
+
+Consequently \(U=3990575232791347200\) gives
+\[
+ d\ge 1+2458U=9808833922201131417601>2^{73},
+ \qquad (K/46703)(1+2458U)>2^{344}.
+\]
+In particular if \(d\) has no prime divisor above \(2^{73}\),
+it has at least two prime factors with multiplicity, so the floor
+from Section~\ref{sec:1229-small-factor-floor} gives \(d>2^{136}\).
+\end{proof}
+
+The driver \path{scripts/check_1229_uniform_order.py} audits the
+census, known components and interval coverage in
+\path{data/degree-1229-uniform-order.csv}. To recompute the searches,
+compile \path{scripts/check_1229_order_interval_relations.cpp}
+with NTL and OpenMP and pass the executable with \texttt{--backend}.
+The shifted mode is tested with planted matches at the first and
+last retained points of a smaller rectangle.

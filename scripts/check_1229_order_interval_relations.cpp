@@ -410,18 +410,21 @@ int main(int argc, char** argv) {
     int b = std::stoi(argv[1]), j = std::stoi(argv[2]);
     if (b < 10 || b > 31 || j < 10 || j > 44) return 2;
     const std::string mode = argv[3];
-    if (mode == "log" || mode == "rectangle") {
+    // In wheel-rectangle the caller supplies the shifted target and stride.
+    // Only use it when the allowed baby residues are valid for every row.
+    const bool rectangle = mode == "rectangle" || mode == "wheel-rectangle";
+    if (mode == "log" || rectangle) {
         ZZ modulus_mask, base_mask, target_mask;
         if (!(std::cin >> modulus_mask >> base_mask >> target_mask)) return 2;
         GF2X modulus = decode(modulus_mask), base = decode(base_mask), target = decode(target_mask);
         if (deg(modulus) != degree || !IterIrredTest(modulus) || deg(base) < 1 || deg(base) >= degree
-                || deg(target) < (mode == "rectangle" ? 0 : 1) || deg(target) >= degree) return 2;
-        if (mode == "rectangle") {
+                || deg(target) < (rectangle ? 0 : 1) || deg(target) >= degree) return 2;
+        if (rectangle) {
             ZZ stride_mask;
             if (!(std::cin >> stride_mask)) return 2;
             auto stride = decode(stride_mask);
             if (deg(stride) < 1 || deg(stride) >= degree) return 2;
-            return run(Word(1)<<b,Word(1)<<j,false,false,GF2XModulus(modulus),
+            return run(Word(1)<<b,Word(1)<<j,false,mode == "wheel-rectangle",GF2XModulus(modulus),
                        ZZ(1),&base,&target,&stride);
         }
         return run(Word(1)<<b,Word(1)<<j,false,false,GF2XModulus(modulus),
