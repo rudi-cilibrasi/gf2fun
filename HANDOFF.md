@@ -1,6 +1,6 @@
 # gf2fun research handoff
 
-Updated 30 November 2026. Every positive degree through 1,228 has a verified primitive binary polynomial with at most five terms. Degree 1,229 and the all-degree conjecture remain open. [Research overview](README.md) · [Proofs](results.pdf)
+Updated 14 December 2026. Every positive degree through 1,228 has a verified primitive binary polynomial with at most five terms. Degree 1,229 and the all-degree conjecture remain open. [Research overview](README.md) · [Proofs](results.pdf)
 
 **In degrees $n=2^{141}+4$ and $2^{191}+4$, more than $2^{68}$ and $2^{93}$ distinct irreducible polynomials, respectively, have fewer than $4\sqrt n$ terms and the exact root order of the corresponding five-term polynomial.** Whether that order is maximal remains open. Assuming ERH, primes just above powers of two yield infinitely many degrees with a polynomial number of distinct sublinear-weight polynomials sharing a large root order. [Proof](results.pdf#page=1126) · [Unconditional count checks](scripts/check_dyadic_twisted_powers.py)
 
@@ -179,6 +179,8 @@ Updated 30 November 2026. Every positive degree through 1,228 has a verified pri
 **The order threshold for almost all roots of almost all squarefree binary pentanomials increases from $n^{62/61-\epsilon}$ to $n^{36/35-\epsilon}$.** This holds in every sufficiently large degree for fixed small $\epsilon>0$ and constant term one. It also applies to the family with all factor degrees above a fixed cutoff and an odd number of factors. The proof uses two counts of shared neighbors to bound additive energy. [Proof](results.pdf#page=1388)
 
 **Twelve Dickson sums lower the degree-1229 primitivity test to 3,203 projected logarithms.** The same inputs would suffice for any of the 639,144 survivors. The identities extend the list of covered factors from 6,936 to 6,948 and give an exact score above 1,227.1246. The logarithms remain unknown. [Proof](results.pdf#page=1395) · [Verifier](scripts/check_1229_period_images.py) · [Certificate](data/degree-1229-period-images.json.gz)
+
+**All 639,144 four-test survivors in degree 1229 have root order above $2^{358}$.** Six more intervals raise the lower bound on every unknown prime factor to 3,477,122,494,862,130,934,129. If there are thirteen factors with multiplicity, all are below $2^{84}$. For each survivor, 3,202 projected period logarithms would suffice to prove primitivity. The logarithms remain unknown. [Proof](results.pdf#page=1397) · [Verifier](scripts/check_1229_order_358.py) · [Certificate](data/degree-1229-order-358.json.gz)
 
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 

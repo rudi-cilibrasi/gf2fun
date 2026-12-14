@@ -48,7 +48,7 @@ def audit(rows):
     print("Verified 198 additional products. Prime floor", FLOOR)
 
 
-def quotient(counts, weights):
+def quotient(counts, weights, *, floors=(OLD, FLOOR)):
     total_counts = irreducible_counts(70)
     m = {d: total_counts[d]-counts[d] for d in DEGREES}
     require(min(m.values()) >= 0, "negative missing count")
@@ -82,7 +82,7 @@ def quotient(counts, weights):
                 link((1, e), (2, j))+link((-2, j), (-1, e))+
                 link((-1, e), (0, j))+link((0, j), (1, e)))
     penalty = sum(2*(1+(1 << k))*cross(total, total, k) for k in range(1, L+1))
-    return tuple(Fraction(J*(loops+edges)-penalty, J*norm) for J in (OLD, FLOOR))
+    return tuple(Fraction(J*(loops+edges)-penalty, J*norm) for J in floors)
 
 
 def verify(record, masks, pivots):
