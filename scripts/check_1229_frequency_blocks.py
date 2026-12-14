@@ -1,7 +1,7 @@
-"""Compute the 69 modular products needed for the 198 vs 199 test.
+"""Check the 69 modular products needed for the 198 vs 199 test.
 
-Use --output products.json for a fresh computation. About 2.1 GB of
-temporary files are used. The old-old pairs have separate certificates
+Use --replay to recompute or --output products.json to save a fresh run.
+About 2.1 GB of temporary files are used. The old-old pairs have separate certificates
 in check_1229_balanced_199 and its predecessors.
 """
 import argparse
@@ -19,6 +19,9 @@ from check_1229_collision_ranks import root_product_polynomial
 from check_1229_cubic_failure import modular_product
 from check_1229_sparse_exponents import representatives
 from check_degree_1229 import COFACTOR, N
+from check_factor_base import DATA
+
+FILE = DATA / "degree-1229-frequency-blocks.json"
 
 C = fmpz(COFACTOR)
 MOD = gmpy2.mpz(COFACTOR)
@@ -122,14 +125,32 @@ def compute(workers):
             return list(pool.map(partial(evaluate, directory=directory), range(OLD, OLD+NEW)))
 
 
+def check_products():
+    small()
+    values = json.loads(FILE.read_text())
+    assert len(values) == NEW
+    assert all(type(v) is int and 0 < v < COFACTOR and gcd(v, COFACTOR) == 1
+               for v in values)
+    print("All 69 frequency products are units")
+    return values
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("verification requires Python assertions")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--replay", action="store_true")
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
-    small()
-    results = compute(args.workers)
-    args.output.write_text(json.dumps(results, indent=2)+"\n")
-    assert len(results) == NEW and all(gcd(x, COFACTOR) == 1 for x in results)
+    if args.replay or not args.output:
+        archive = check_products()
+    if args.replay or args.output:
+        small()
+        results = compute(args.workers)
+        assert len(results) == NEW and all(gcd(x, COFACTOR) == 1 for x in results)
+        if args.replay:
+            assert results == archive
+            print("All 69 recomputed products match")
+        if args.output:
+            args.output.write_text(json.dumps(results, indent=2)+"\n")

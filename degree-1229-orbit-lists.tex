@@ -1,0 +1,208 @@
+\clearpage
+\section{Separating the 198 versus 199 test and reducing both lists}
+\label{sec:1229-orbit-lists}
+
+Put \(n=1229\), \(G=2^n-1=KC\). A degree-\(n\) element
+\(r\) misses a prime \(p\mid G\) if \(r^{G/p}=1\).
+
+\begin{theorem}
+For every degree-1229 element, nonprimitivity is equivalent
+to the existence of two disjoint sets of 198 and 199 conjugates
+with equal products, even after any three prescribed deletions.
+Primitivity is also equivalent to
+\[
+   1+r^i\in\langle r\rangle\cup\{0\}
+   \qquad(1\le i\le 3\cdot2^{197}-3,\ i\text{ odd}).
+\]
+This requires \(3\cdot2^{196}-1\) odd indices.
+\end{theorem}
+
+\begin{proof}
+We discharge the arithmetic hypothesis of
+Section~\ref{sec:1229-asymmetric-198}. All 69 products there
+have gcd one with \(C\). To reproduce them use
+\path{scripts/check_1229_frequency_blocks.py} with
+\texttt{--replay}. The default check reads the 69 residues
+from \path{data/degree-1229-frequency-blocks.json} and checks
+their ranges, gcds and the block pairing rule.
+
+In detail, the 6354270 new keys split into 69 blocks by sorted
+rank starting at zero, with sizes 92090 or 92091. For each
+block start with the derivative of its monic root polynomial
+and multiply by the 26 old block polynomials and the next 34
+new ones cyclically. Reduce after each multiplication modulo
+the current monic polynomial over \(\mathbb Z/C\). Evaluate the
+result at the current roots and multiply. The derivative tests
+every internal pair in both orders. The other factors test
+every pair between new blocks once, and every old--new pair
+once. Together with the earlier old--old separation, this
+proves separation modulo every prime of \(C\). The two tests
+now follow from that section.
+\end{proof}
+
+\clearpage
+\paragraph{A shorter signed relation.}
+If \(r\) does not miss 46703, then \(r\) is nonprimitive if
+and only if some nonzero signed word on the cycle, with
+nonadjacent support of size at most 395, gives product one.
+For a missed \(p\mid C\) there are more than 55 trillion such
+words even up to rotation and simultaneous sign reversal.
+In particular the two fixed windows in
+Section~\ref{sec:1229-signed-windows} now require at most
+197 factors on \emph{each} side. The prime qualification is
+necessary by the order-\(G/46703\) example of
+Section~\ref{sec:1229-balanced-198}.
+
+For the three other known primes the words at multiplier one
+have weights 390, 383 and 342. For \(p\mid C\) use uniform
+\(j\bmod p\), with \(W\) the signed nonadjacent weight of
+\(jG/p\). Use the approximations \(x,y\) through frequency 159
+of Section~\ref{sec:1229-asymmetric-198}. Off zero the true
+coordinate \(Y=(n/3-W)/10\) exceeds \(41/30\) exactly for
+\(W\le395\). The verifier checks
+\(\mathbb E(Y-y)^2<0.001822317\), with the same observable
+at zero as in the earlier argument.
+
+The new certificate gives a polynomial \(P\le1\) everywhere,
+with \(P\le0\) on \(s=y-41/30\le0\) and \(P\le c s^2\)
+on \(s\ge0\). Each bound minus \(P\) is a positive definite
+Gram form on \(1,y,y^2,x,xy,x^2,x^3\), plus for a half space
+its defining nonnegative linear form times a positive definite
+Gram form on \(1,y,x,x^2\). Check the 19 means by the carry
+method of Section~\ref{sec:1229-balanced-198}, using only
+frequencies from the separated keys above. This gives
+\[
+ \Pr(Y>41/30)\ge \mathbb E P-c\mathbb E(Y-y)^2>0.0000286 .
+\]
+Removing zero and dividing by \(2n\) proves the count using
+Section~\ref{sec:1229-order-358493}. Conversely a nonzero
+such word has absolute binary value strictly between zero
+and \(G\), so cannot give product one at a primitive root.
+
+\clearpage
+\paragraph{Comparing orbits instead of individual products.}
+The larger of the two lists in
+Section~\ref{sec:1229-shifted-products} dominates their total
+size. We allow different sizes of masks in the two lists and
+take rotations out of both.
+
+\begin{theorem}
+For \(S\subset\mathbb Z/n\mathbb Z\), let
+\(r_S=\prod_{i\in S}r^{2^i}\).
+Use one representative per rotation orbit in each list below.
+\begin{itemize}
+\item List A consists of nonadjacent masks of weight 209.
+\item List B includes every nonadjacent mask of weight 1
+through 198. Also include weight-188 masks made cyclically
+from \(10,1100,110100\) with arbitrary extra zeros between
+blocks. If \(x,y\) count the second and third block types,
+require \(x+y>0\) and
+\[
+                    y=0\quad\text{or}\quad y\ge11
+                    \quad\text{or}\quad x\le1 .
+\]
+\end{itemize}
+Then \(r\) is nonprimitive exactly when the two lists of
+minimal polynomials of \(r_S\) over \(\mathbb F_2\) intersect.
+The combined number of entries is below \(2^{733}\).
+\end{theorem}
+
+Equality of minimal polynomials means equality of products
+after some rotation. This also applies to products in the
+prime field. Since rotation preserves weight, the two masks
+must be distinct. Such an equality is impossible for a
+primitive root. For the converse we construct disjoint
+witnesses before normalizing. Rotating the two masks
+independently preserves their respective minimal polynomials.
+
+Use Section~\ref{sec:1229-asymmetric-198} with the separation
+just proved. For a missed prime of \(C\) choose a signed
+nonadjacent word giving product one with
+\[
+   299\le W\le397,\qquad P-T_+\le199,\quad Q-T_-\le199.
+\]
+The verifier also checks the four known primes directly at
+multipliers \(1,11,1,1\). Negate the word as necessary so
+that the positive and negative counts satisfy \(P\ge Q\).
+
+\clearpage
+\paragraph{Construction when \(P\le209\).}
+Split \(209-P\) negatives by
+\((-,0)\mapsto(+,-)\), reading from lower to higher places.
+This many exist since \(W\ge299\). Select terminal points
+first along the chains of negatives with step two, so any
+selected negative followed two places later by a negative
+has that successor selected too. There is no cycle since
+two generates the index group and some positions are empty.
+The moved negatives stay nonadjacent and the positive mask
+is a subset of the old support. The weights are now 209
+and \(Q\le198\).
+
+\paragraph{Construction when \(P>209\).}
+Write \(d=P-209\). Let \(s\) count occurrences of
+\((+,0,-)\), and \(l\) those extending downwards to
+\((+,0,+,0,-)\). Thus \(s+l=T_+\ge d+10\).
+Use \(y\) long exchanges and \(x=d-2y\) short ones, where
+\[
+ y=\begin{cases}
+ 0&s\ge d,\\
+ \min(l,\lfloor d/2\rfloor)&s<d.
+ \end{cases}
+\]
+In the second case \(l\ge11\), so either \(y\ge11\) or
+\(x\le1\). We have \(x+y\le s\) since
+\(d-s\le l\) and \(d\le2s\). Choose the long exchanges
+first. The selected patterns have distinct terminal negatives
+and hence are disjoint. As in
+Section~\ref{sec:1229-shifted-products} the replacements are
+\[
+ (+,0,-)\mapsto(-,-,0),\qquad
+ (+,0,+,0,-)\mapsto(-,-,0,-,0).
+\]
+This leaves 209 positives and \(W-209\le188\) negatives.
+Split \(397-W\) remaining positives by
+\((+,0)\mapsto(-,+)\), taking terminal points first as above.
+The positive mask stays nonadjacent. Each exchange gives
+exactly its indicated block including the vacant position
+above its terminal negative. Every split adds a singleton
+block and every untouched negative is also a singleton.
+Thus the second mask is in list B. All moves preserve the
+signed exponent modulo \(G\), proving the criterion.
+
+\clearpage
+\paragraph{Exact list sizes.}
+For total weight \(k\), let \(b=k-x-2y\). The number of
+rotation orbits with these block counts is
+\[
+ L(k,x,y)=\frac1b\binom bx\binom{b-x}y
+                  \binom{n-2k+b-1}{b-1}.
+\]
+Indeed the parsing is unique as in
+Section~\ref{sec:1229-shifted-products}. Every orbit has
+size \(n\) since \(n\) is prime and the masks are nonconstant.
+The count of entries, including repetitions of the same
+minimal polynomial, is
+\[
+ L(209,0,0)+\sum_{k=1}^{198} L(k,0,0)
+ +\sum_{x,y}L(188,x,y)
+\]
+with the last sum over the stated restrictions and
+\(2x+3y\le188\). This lies strictly between \(2^{732}\)
+and \(2^{733}\). The two earlier lists combined have over
+397799649 times as many entries. This is a comparison of
+list lengths only. Computing minimal polynomials adds work
+per entry, and even the shorter lists are still impractical.
+
+\paragraph{Reproduction.}
+The moment and separation checks use
+\path{scripts/check_1229_asymmetric_198.py} and
+\path{scripts/check_1229_frequency_blocks.py}.
+Run \path{scripts/check_1229_signed_395.py} for the signed
+certificate. Its polynomial coefficients follow the
+lexicographic order of exponent vectors of products of
+basis terms. The archive records a common scale, the
+polynomial, the penalty coefficient and the Gram matrices
+for the global, negative and positive regions in that order.
+Run \path{scripts/check_1229_orbit_lists.py} for the
+construction on known primes, exchange counts and exact
+list comparison.
