@@ -1,0 +1,112 @@
+\clearpage
+\section{One degree-57 norm for each sparse root}
+\label{sec:1229-degree57}
+
+Let $g$ be the primitive generator of Section~\ref{sec:1229-complete-factor-base-logs}
+and put $G=2^{1229}-1=KC$, where $K$ is the product of the four known primes.
+We take the Product and Seroussi roots $r$ in that generator field.
+For each root the order question reduces to one relative-degree-57
+logarithm over $\mathbb F_{2^{20}}$. This lowers the earlier single
+unknown for Product from 58 to 57. The new equations for both roots
+use exactly five distinct irreducibles of binary degree 20 and a
+power of $g$ for the known part.
+
+\begin{theorem}
+For each row below there is a binary irreducible $P$ of degree 1140
+such that
+\[
+ r^{2^j}g^s V(g)=P(g)U(g).
+\]
+The masks for $U,V$ are hexadecimal, with the constant coefficient
+in the low bit.
+\[
+\begin{array}{l|rr|ll}
+ &j&s&U&V\\\hline
+ \mathrm{Product}&719&588401&\mathtt{1dc3e04d1ad}&\mathtt{18ae1cf177530dbf}\\
+ \mathrm{Seroussi}&630&668116&\mathtt{138029abbdb}&\mathtt{1a986ca146452cab}
+\end{array}
+\]
+Write $U=F_1F_2$, $V=F_3F_4F_5$ and
+$(b_1,\ldots,b_6)=(F_1(g),\ldots,F_5(g),g^s)$.
+The following set contains both $r^{2^j}$ and $P(g)$,
+has size 729 and has at least 716 primitive elements:
+\[
+ \mathcal T=\left\{r^{2^j}\prod_{i=1}^6 b_i^{a_i}:
+                  a_i\in\{-1,0,1\}\right\}.
+\]
+Every quotient of different members is primitive. In particular
+the indices $G/\operatorname{ord}(z)$ for $z\in\mathcal T$ are
+pairwise coprime divisors of $C$.
+\end{theorem}
+
+\begin{proof}
+In each row the certificate gives a monic irreducible of degree 57
+over $\mathbb F_{2^{20}}$, in the basis defined by $Z^{20}+Z^3+1$.
+Multiplication of all twenty coefficient conjugates yields $P$.
+The checker tests binary irreducibility, verifies the root in the
+generator model and checks the displayed identity by multiplication.
+It factors $UV$ and verifies $g^{e_i}=b_i$ for the five retrieved
+complete logarithms and $e_6=s$. For every nonzero vector
+$c\in\{-2,-1,0,1,2\}^6$ it checks
+\[
+             \gcd\left(G,\sum_i c_i e_i\right)=1 .
+\]
+These 15624 tests include every difference of distinct exponent
+vectors. They prove distinctness and the quotient assertion.
+The choice $a=(-1,-1,1,1,1,1)$ gives $P(g)$.
+
+For each prime $p\mid K$ set $h=g^{G/p}$ and $w=(r^{2^j})^{G/p}$.
+The two lists
+\[
+ \left\{w h^{\sum_{i=1}^3 a_i e_i}\right\},\qquad
+ \left\{h^{\sum_{i=4}^6 a_i e_i}\right\}
+\]
+are disjoint, by direct comparison of 27 field elements on each side.
+Negating the last three signs preserves their range, so no member of
+$\mathcal T$ is a $p$th power. For any prime dividing $C$, two
+$p$th powers would have a $p$th power quotient. Hence each such
+prime divides at most one index. Section~\ref{sec:1229-floor-70}
+bounds the number of these primes by thirteen.
+\end{proof}
+
+Put $E=e_1+e_2-e_3-e_4-e_5-e_6$ and define $L$ modulo $C$ by
+$z^K=(g^K)^{L(z)}$. The exact outstanding test is
+\[
+             \gcd\bigl(C,L(P(g))+E\bigr)=1 .
+\]
+Indeed $L(P(g))+E=2^j L(r)$ and $C$ is odd. The count does not
+decide whether the conjugate of $r$ is one of the possible exceptions.
+
+\paragraph{Finding the equations.}
+Let $M$ denote the minimal polynomial of $g$. For search index $i$
+use $j=i\bmod 1229$ and $s=149\lfloor i/1229\rfloor$.
+With $w=r^{2^j}g^s$, seek $V$ of degree 60 for which
+$A=wV\bmod M$ has degree 1180 and $A,V$ take the value one at
+zero and one. These are 54 affine binary equations on 61 coefficients.
+In fact, if $t_i$ denotes the coefficient of $T^{1228}$ in
+$T^iw\bmod M$, sliding windows $(t_i,\ldots,t_{i+60})$ for
+$0\le i\le48$ give the first 49 equations with desired bits
+$0,\ldots,0,1$. Until that first one, multiplication of $A$ by
+$T$ needs no reduction. The remaining five conditions fix the
+leading coefficient of $V$ and the four evaluations.
+
+For a quick test of $V$, start with $a=1$ and repeat
+$a\gets a^2/T^{64}\bmod V$ nineteen times. The resulting exponent
+of $T$ is $64-32\cdot 2^{20}$. Thus $a=T^{32}\bmod V$ exactly
+when $V$ divides $(T^{2^{20}}+T)^{32}$.
+The allowed irreducibles have degrees dividing 20. As $V$ has no
+linear factor, their multiplicities cannot exceed 30. To implement
+one step with carryless multiplication, set $q=a^2$ and
+$b=q V^{-1}\bmod T^{64}$. The low word of $q+bV$ vanishes and
+its high word gives the new $a$. For each passing denominator
+we remove all factors of $A$ whose degrees divide 20 and test
+the residual for irreducibility at degrees 1120 and 1140.
+This is a witness search and skips spaces of dimension above twelve.
+
+The program \path{scripts/find_1229_degree57.cpp} takes the hexadecimal
+model modulus and root on standard input. Arguments
+\texttt{4854040 1 --check} and \texttt{5511466 1 --check}
+replay the respective rows, comparing every denominator test there
+with polynomial gcds. The independent verifier
+\path{scripts/check_1229_degree57.py} uses the two witnesses in
+\path{data/degree-1229-degree57.json}.
