@@ -1,7 +1,8 @@
 // g++ -O3 -std=c++17 -mavx2 -mgfni -fopenmp scripts/check_1229_q256_paired.cpp -o paired
 // Each vector lane is one quadratic pullback over GF(256) with modulus 0x11b.
 #include "q256_quartic_arithmetic.hpp"
-inline void batch(int a, int b, int c, int d, std::vector<Equation> &hits) {
+#include <string>
+inline void batch(bool extra, int a, int b, int c, int d, std::vector<Equation> &hits) {
     const V step = _mm256_setr_epi8(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
                                     18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31);
     V v = step ^ rep(d);
@@ -15,6 +16,15 @@ inline void batch(int a, int b, int c, int d, std::vector<Equation> &hits) {
                  v,
                  k,
                  rep(1)};
+    // On the supplementary chart at infinity use A=1 and B=T^2+T/b.
+    if (a == 255) {
+        V r = rep(inv[b]);
+        coord[0] = v;
+        coord[1] = times(k, r);
+        coord[2] = k;
+        coord[3] = times(r, r);
+        coord[4] = r;
+    }
     constexpr int masks[] = {0x10, 0x1bc, 0x1455, 0x338, 0x2e5a, 0x5054};
     V m[15] = {}, r[14] = {}, u[14], w[14];
     for (int j = 0; j < 6; j++)
@@ -56,7 +66,7 @@ inline void batch(int a, int b, int c, int d, std::vector<Equation> &hits) {
             h[i] = reinterpret_cast<const Byte *>(u + i)[lane];
         }
         Poly full = gcd(f, g), small = gcd(full, h);
-        if (d + lane == 0 || d + lane == mul[c][c])
+        if ((!extra && d + lane == 0) || d + lane == mul[c][c])
             continue;
         Equation eq{(unsigned(a) << 24) | (b << 16) | (c << 8) | (d + lane), {}};
         if (degree(full) != degree(small))
@@ -65,7 +75,8 @@ inline void batch(int a, int b, int c, int d, std::vector<Equation> &hits) {
     }
 }
 int main(int argc, char **argv) {
-    if (argc != 2)
+    bool extra = argc == 3 && std::string(argv[2]) == "--extra";
+    if (argc != 2 && !extra)
         return 2;
     for (int a = 0; a < 256; a++)
         for (int b = 0; b < 256; b++) {
@@ -80,31 +91,33 @@ int main(int argc, char **argv) {
             if (z == 1)
                 inv[a] = b;
         }
-    std::vector<int> reps;
-    for (int a = 0; a < 256; a++) {
-        int x = a, low = a;
-        for (int i = 1; i <= 7; i++) {
-            x = mul[x][x];
-            low = std::min(low, x);
-        }
-        if (low == a) {
-            int y = a;
-            for (int i = 0; i < 4; i++)
+    std::vector<int> pairs;
+    for (int a = 0; a <= 255; a++) {
+        int v = a;
+        for (int i = 0; i < 4; i++)
+            v = mul[v][v];
+        if (extra != (a == 255 || v == a))
+            continue;
+        for (int b = 1; b < 256; b++) {
+            int x = a, y = b, z = 256 * a + b;
+            for (int i = 0; i < 7; i++) {
+                if (a != 255)
+                    x = mul[x][x];
                 y = mul[y][y];
-            if (y != a)
-                reps.push_back(a);
+                z = std::min(z, 256 * x + y);
+            }
+            if (z == 256 * a + b)
+                pairs.push_back(z);
         }
     }
-    if (reps.size() != 30)
+    if (pairs.size() != (extra ? 579 : 7650))
         return 3;
-    std::vector<std::vector<Equation>> partial(reps.size() * 256);
-#pragma omp parallel for schedule(dynamic, 4)
-    for (int j = 0; j < int(partial.size()); j++) {
-        if (j % 256 == 0)
-            continue;
+    std::vector<std::vector<Equation>> partial(pairs.size());
+#pragma omp parallel for schedule(dynamic)
+    for (int j = 0; j < int(pairs.size()); j++) {
         for (int c = 0; c < 256; c++)
             for (int d = 0; d < 256; d += 32)
-                batch(reps[j / 256], j % 256, c, d, partial[j]);
+                batch(extra, pairs[j] / 256, pairs[j] % 256, c, d, partial[j]);
     }
     std::ofstream out(argv[1], std::ios::binary);
     long hist[4] = {};

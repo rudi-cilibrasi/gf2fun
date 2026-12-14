@@ -25,10 +25,15 @@ def sample(row):
     """Check an original-field identity and reconstruct both quartic lists."""
     code, *compact = row
     a, b, c, d = (B[j] for j in code.to_bytes(4, 'big'))
-    if not b or not d or d == c*c:
+    infinity = code >> 24 == 255
+    if b == B[0] or d == c*c:
         raise ArithmeticError('degenerate parameter')
 
     def form(y, z, denominator):
+        if infinity:
+            u = y**2+y*(B[1]/b)
+            v = z**2+z*denominator*(B[1]/b)
+            return denominator**2*d+(v+denominator**2*u)*c+u*v
         u, v = y+a, z+denominator*a
         r, s = u+b, (v+denominator*b)*denominator
         return r*s*d+(r*v**2+s*u**2)*c+(u*v)**2
@@ -51,9 +56,19 @@ def sample(row):
     for t in B:
         if not int((b*t).trace()):
             continue
-        n = (1+c*t)/d
-        if int((n/t**2).trace()):
-            f = y**4*n+y**3*t+y**2*(1+b*t)+b**2
+        if infinity:
+            norms = [b*c*t+b**2*d]
+        elif d != B[0]:
+            norms = [(1+c*t)/d]
+        else:
+            norms = B if c*t == B[1] else ()
+        for n in norms:
+            if not int((n/t**2).trace()):
+                continue
+            if infinity:
+                f = T**4*b**2+T**2*(1+b*t)+T*t+n
+            else:
+                f = y**4*n+y**3*t+y**2*(1+b*t)+b**2
             source, rem = divmod(source, binary_norm(f, RING))
             if rem:
                 raise ArithmeticError('source mask')

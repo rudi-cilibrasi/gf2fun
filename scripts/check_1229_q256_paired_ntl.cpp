@@ -7,6 +7,7 @@
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <vector>
 #include "q256_bulk_rows.hpp"
 using namespace NTL;
@@ -27,6 +28,16 @@ P multiply(const P &a, const P &b, int m, int n) {
 GF2X compact(uint32_t code) {
     B a = code >> 24, b = code >> 16, c = code >> 8, d = code;
     P u{B(a ^ b), 1, 0}, v{table[a][a], 0, 1};
+    // The supplementary chart uses 255 for infinity.
+    if (a == 255) {
+        B r = 0;
+        while (r < 255 && table[b][r] != 1)
+            ++r;
+        if (table[b][r] != 1)
+            throw std::runtime_error("zero scale");
+        u = {1, 0, 0};
+        v = {0, r, 1};
+    }
     P h{1, 1, 1, 0, 0, 1, 1}, l{0, 0, 1};
     P h2 = multiply(h, h, 6, 6), l2 = multiply(l, l, 2, 2), hl = multiply(h, l, 6, 2);
     P f{};
@@ -99,7 +110,8 @@ void check_equation(const Equation &row) {
 }
 
 int main(int argc, char **argv) {
-    if (argc != 2)
+    bool extra = argc == 3 && std::string(argv[2]) == "--extra";
+    if (argc != 2 && !extra)
         return 2;
     for (int i = 0; i < 256; i++)
         for (int j = 0; j < 256; j++) {
@@ -112,7 +124,7 @@ int main(int argc, char **argv) {
                     p ^= 0x11b << (k - 8);
             table[i][j] = p;
         }
-    std::vector<Equation> equations(14671596);
+    std::vector<Equation> equations(extra ? 1135615 : 14671596);
     std::ifstream input(argv[1], std::ios::binary);
     if (!input.read((char *)equations.data(), equations.size() * sizeof(Equation)) ||
         input.peek() != EOF)

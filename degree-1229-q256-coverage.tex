@@ -1,0 +1,171 @@
+\clearpage
+\section{Every degree-32 factor has a replacement}
+\label{sec:1229-q256-coverage}
+
+Keep \(q=256,\ B=\mathbb F_q,\ K_i=\mathbb F_{q^i}\),
+\(G=2^{1229}-1\), \(x=R(x^q)\), \(R=h/l\) and the binary
+coefficient norm \(N\) of Section~\ref{sec:1229-q256-paired}.
+
+\begin{theorem}
+For every binary irreducible \(P\) of degree 32, there is
+a multiplicative expression for \(P(x)\) in the linear
+base of Section~\ref{sec:1229-cubic-constant-descent} and
+other degree-32 values. These replacements are individual.
+A simultaneous elimination is certified for 28797529
+labels, leaving a fixed set of 105418151 degree-32
+values plus the 699252 linear norms sufficient for both
+sparse roots.
+\end{theorem}
+
+The distinction matters because two individual replacements
+can depend on each other. We track coverage and unit pivots
+separately. The counts are cumulative.
+\[
+\begin{array}{l|r|r}
+ &\text{labels occurring}&\text{certified pivots}\\\hline
+ \text{previous equations}&127754032&27816962\\
+ \text{additional poles}&134172542&28754391\\
+ \text{targeted quartics}&134215680&28797529
+\end{array}
+\]
+In the last step each of the 43138 previously absent
+labels is eliminated without using any other label from
+that set. The root orders are still open.
+
+\clearpage
+\paragraph{Completing the table of quadratic fibres.}
+Previously the pole \(a\) had binary degree eight. Add
+\(a\in\mathbb F_{16}\cup\{\infty\}\) with \(b\in B^\times\).
+Take the lexicographically least pair in each simultaneous
+squaring orbit. Use the basis modulo \(\mathtt{11b}\)
+and code infinity by 255, which cannot be a least finite
+representative. This gives 579 additional pairs.
+
+At a finite pole use \(A(W)=W+a+b\), \(E(W)=(W+a)^2\) and
+\[
+ F(Y,Z)=dA(Y)A(Z)+c(A(Y)E(Z)+E(Y)A(Z))+E(Y)E(Z).
+\]
+Use all \(c,d\in B\) with \(d\ne c^2\), now including
+\(d=0\). For \(s=A(W)/E(W)\) let \(t=s+s^q\) and
+\(n=ss^q\). As before, a source quartic requires
+\[
+       \operatorname{Tr}(bt)=\operatorname{Tr}(n/t^2)=1,
+       \qquad dn+ct+1=0,
+\]
+where \(\operatorname{Tr}\) is absolute trace on \(B\).
+When \(d=0\) the trace \(t=1/c\) is fixed and every
+\(n\) passing the tests is included. The extra fibre at
+\(s=\infty\) contributes only the pole. The finite values
+satisfying \(s^q+s=1/c\) all lie in \(K_2\).
+
+At infinity take the same form with \(A=1\) and
+\(E(W)=W^2+W/b\). Put \(s=bW^2+W\), so that
+\(E(W)=s/b\). The first equation on \(s\) now gives
+\(n=bct+b^2d\), and again its solutions lie in \(K_2\)
+by completing the norm. The two trace tests are unchanged.
+Multiplying the two conjugate quadratics gives
+\[
+                 b^2 W^4+(1+bt)W^2+tW+n .
+\]
+The point at infinity in either coordinate has no effect
+on the degree-32 list.
+
+\clearpage
+\paragraph{Coverage and elimination at the additional poles.}
+For each pole and scale tabulate all 16384 admissible
+\((t,n/t^2)\) before imposing an equation on \(n\).
+Different entries may now have the same binary norm
+because the pair \((a,b)\) can have a nontrivial stabilizer.
+Including the previous table, direct enumeration gives
+134215680 distinct binary degree-32 norms of quartics over \(B\).
+Each is irreducible by the two trace tests and the degree
+calculation of Section~\ref{sec:1229-q256-paired}.
+The count equals \((2^{32}-2^{16})/32\), certifying
+exhaustion. For the bitmap index omit the leading bit
+and the lowest two bits of each mask. The constant term
+is one and the linear coefficient is determined by the
+nonvanishing at one.
+
+As before use \(S=F(W^q,W)\), \(D=l^2F(T,R(T))\) and
+retain exactly the compact polynomials dividing
+\((T^{2^{32}}+T)(T^{2^{24}}+T)\).
+The numbers with zero through three quartic factors are
+127380, 451973, 456931 and 99331. Each degree-32 label
+occurring in a row has coefficient \(256j-k\), where
+\(0\le j\le3\) and \(0\le k\le128\) count compact and
+source occurrences. This is a nonzero unit modulo \(G\)
+since the smallest prime divisor of \(G\) is 36871.
+The old rows have the same unit property by the earlier
+multiplicity bounds. Thus every occurrence gives an
+individual replacement.
+
+Project the 1135615 new rows onto the 6418510 newly
+occurring labels and count a repeated label just once
+per row. There are 19405 empty rows and 21517 labels
+initially confined to one row. Choosing such labels and
+removing their rows gives 25881 pivots before the first
+stall.
+
+\clearpage
+When stalled, examine up to 32 successive row indices
+starting at the first remaining row. Among those still
+present discard the row maximizing \(32n_2+4n_3+n_4\),
+where \(n_i\) counts its labels currently in exactly
+\(i\) rows. Break ties by earliest index. Resume selecting
+labels confined to one row. The resulting 937429 pivot
+rows pass a separate triangularity check. None of their
+pivot labels occurs in a previous equation.
+
+\paragraph{Isolating the final 43138 labels.}
+For each remaining mask choose its first monic quartic
+representative \(U\) in the table over \(B\). Seek a monic
+quadratic \(V=T^2+eT+f\) and use the divided pencil
+\[
+ F(Y,Z)=\frac{U(Y)V(Z)+U(Z)V(Y)}{Y+Z},\quad
+ D=l^3F(T,R(T)),\quad S=F(W^q,W).
+\]
+Here \(\deg D=20\), and the original-field identity is
+\(N(D)(x)^q=x^{12288}N(S)(x)\).
+
+Every source point maps under \(U/V\) to a rational
+value. Hence all finite roots come from \(V\) or the
+quartics \(U+kV\), \(k\in B\). Each root of \(U\) occurs
+once in \(S\), since \(U\) is separable, \(V\) is nonzero
+there, and \(W^q+W\) does not vanish there. In particular
+the target label occurs once in \(N(S)\) from this fibre.
+All 345104 binary coefficient conjugates of the missing
+quartics are tabulated. For \(k\ne0\), reject a candidate
+if \(U+kV\) is any entry of that table. This excludes
+every further source occurrence from the missing set.
+Factors of relative degree less than four reduce to the
+earlier linear base.
+
+\clearpage
+Search the codes \(256e+f\) in increasing order, requiring
+\(D\) to divide \((T^{2^{32}}+T)(T^{2^{24}}+T)\).
+Reject any compact norm containing a missing label.
+The first compact candidates give 954 collisions on the
+two sides combined. Replacing these gives 25 more
+collisions. The third pass succeeds for all remaining
+targets. The largest selected code is 12804.
+
+On the 43138 missing columns the selected equations
+therefore restrict to minus the identity. They extend
+the unit minor by their full number. This proves both
+claims of the theorem.
+
+\paragraph{Verification.}
+Use \path{scripts/check_1229_q256_coverage.py} with
+the paired scanner, its NTL verifier and the compiled
+coverage checker. Pass the output directories of the
+bulk, quartic and paired replays in that order.
+The checker regenerates the supplementary equations,
+the exhaustive table, the set of absent labels and the
+triangular selection. The short certificate
+\path{data/degree-1229-q256-cover.bin} stores one
+little-endian 16-bit code per absent mask in table
+order. The verifier checks each original-field equality,
+factors the compact norm and tests the other 255 finite
+fibres against the conjugate table. The optional
+\texttt{--search} executable regenerates the codes from
+scratch.
