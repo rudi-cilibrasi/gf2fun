@@ -1,0 +1,93 @@
+\clearpage
+\section{Simultaneous separation of iterated powers}
+\label{sec:1229-power-grid}
+
+Put $U=499830699913303522$ and $L=\operatorname{lcm}(1,\ldots,30)
+=2329089562800$. For $r\in\mathbb F_{2^{1229}}^\times$ form an
+array with $524288$ columns
+\[
+               r^{a^i},\qquad 1\le a<2^{20}\text{ odd},
+               \qquad i=1,2,\ldots .
+\]
+We identify an irreducible polynomial with its reciprocal throughout
+this section.
+
+\begin{theorem}
+If $\ord(r)$ shares a prime with $C$, the minimal polynomials within
+each row $i\mid L$ are all distinct and have degree $1229$. In
+particular this holds in every one of the first thirty rows, for
+\emph{every} degree-$1229$ irreducible binary pentanomial root $r$.
+At least $204705$ entries per such row have weight at least seven.
+\end{theorem}
+
+\begin{proof}
+For each column put $y_a=a^{2458L}\bmod C$. In the polynomial
+ring over $\mathbb Z/C\mathbb Z$ form
+\[
+     F(X)=\prod_a(X-y_a),\qquad D=\prod_a F'(y_a).
+\]
+Multiplying the linear factors in a balanced tree and evaluating
+the derivative at all nodes gives $\gcd(D,C)=1$. This one gcd
+checks all $\binom{524288}{2}$ comparisons, since up to sign
+$D=\prod_{a<b}(y_a-y_b)^2$.
+
+Take a prime $p$ common to $C$ and $\ord(r)$. Since $p>2^{70}$,
+all powers in the array retain this order factor, hence have degree
+$1229$. A collision in row $i$ would give
+$(a/b)^i=\pm2^k\bmod p$. Raising to $2458L/i$ contradicts
+$y_a\ne y_b\bmod p$. By Section~\ref{sec:1229-uniform-order-348}
+the order of every pentanomial root exceeds $2^{348}>K$, so
+such a $p$ exists. There are no irreducible trinomials and only
+$319583$ irreducible pentanomial pairs in this degree. Subtraction
+gives the claim.
+\end{proof}
+
+\clearpage
+\begin{theorem}
+For every $p\mid C$ through $2^{75}$ we have
+\[
+ p-1=2458tq,\qquad q>U\text{ prime},\qquad
+ \ord_q(2)>1229,\qquad 1\le t\le29,\quad t\not\equiv2\pmod4.
+\]
+The numbers of candidate multipliers through $2^{71},2^{72},
+2^{73},2^{74},2^{75}$ are respectively $1,2,5,11,22$.
+\end{theorem}
+\begin{proof}
+Section~\ref{sec:1229-neighbors-75} gives $q>274724490443556468$
+and $t\le55$. Thus $t$ divides $\operatorname{lcm}(1,\ldots,3842)$
+and the base used in Section~\ref{sec:1229-floor-70} has order
+$q$ modulo $p$. Complete all six partial windows of that section
+with the same endpoints. All $6\cdot88=528$ evaluation products
+are units modulo $C$. Together with the thirty products in the
+last window this proves $q>U$ for every $t$. At cutoff $2^b$
+we have $t\le\lfloor(2^b-1)/(2458(U+1))\rfloor$. The bounds
+are $1,3,7,15,30$ before removing $t\equiv2\pmod4$.
+\end{proof}
+
+\begin{corollary}
+If such a $p$ divides $\ord(r)$, the first $U$ rows each
+have distinct entries up to conjugacy and inversion. In every
+column except $a=1$ these rows also have distinct entries down
+the column. There are $2983116$ consecutive rows on which every
+column except $a=1$ has weight at least seven.
+\end{corollary}
+\begin{proof}
+For $a\ne b$, the order of $a/b$ modulo $p$ must be divisible
+by $q$, since otherwise it divides $2458t\mid2458L$.
+Consequently $(a/b)^i=\pm2^k\bmod p$ requires $q\mid i$.
+Likewise $a^i/a^j=\pm2^k\bmod p$ for $a\ne1$ requires
+$q\mid i-j$, by comparison with $b=1$.
+Each nonconstant column therefore spoils at most $319583$ rows.
+Putting $B=524287\cdot319583$, a gap of at least
+$\lfloor U/(B+1)\rfloor$ good rows follows, including the end gaps.
+\end{proof}
+
+For primitive $r$, omitting the $14+11$ columns with $36871\mid a$
+or $46703\mid a$ keeps only primitive entries. Only $319572$ pairs
+can then spoil each of $524262$ nonconstant columns, giving
+$2983361$ rows under the same small prime hypothesis.
+
+The full products are in \path{degree-1229-full-windows.json.gz}.
+Run \path{scripts/check_1229_power_grid.py} with \texttt{--derivative}
+for the polynomial calculation and \texttt{--replay} for the six
+GMP-ECM 7.0.5 windows.
