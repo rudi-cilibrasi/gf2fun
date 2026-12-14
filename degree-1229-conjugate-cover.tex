@@ -1,0 +1,151 @@
+\clearpage
+\section{Sharp lengths for covering sparse roots by pairs of conjugates}
+\label{sec:1229-conjugate-cover}
+
+Let $S$ be all $785535014$ roots of the irreducible binary
+pentanomials of degree $n=1229$. A pair $u,v$ covers $S$ if for
+every $s\in S$ at least one of $su,sv$ is primitive. For a primitive
+$z\in\mathbb F_{2^n}$ and $1\le d<n$ consider
+\[
+ T_k(z,d)=\{z^{2^{jd}}:0\le j<k\},\qquad
+ T_k^\pm(z,d)=T_k(z,d)\cup T_k(z,d)^{-1}.
+\]
+The signed version includes all inverses. Take $k\le n$, so the
+sizes are $k$ and $2k$, respectively.
+
+\begin{theorem}
+Require \emph{every} two distinct members to cover $S$.
+For step $d=1$ the maximum $k$ is $18$ in the ordinary version
+and $8$ in the signed version. Over all steps the maxima are
+$20$ and $11$. The complete lists of maximizing steps up to sign
+modulo $1229$ are
+\[
+ \begin{array}{c|l}
+ T_k&100,137,215,472,484\\
+ T_k^\pm&231,277,544 .
+ \end{array}
+\]
+In particular there are $22$ primitive multipliers such that for
+each sparse root at least $21$ products are primitive.
+
+Fix any root $r$ of any of the $639144$ pentanomials passing the
+four known prime tests. Write $H=\langle r\rangle$ and $K$ for
+the product of the four primes. For each stated maximum and step,
+more than $2^{690}$ distinct $z\in7H$ attain it simultaneously at
+all the primitive starting elements
+\[
+                       z r^{Kj},\qquad 0\le j<2^{39}.
+\]
+Here $7H$ denotes sums of seven powers of $r$, allowing repetitions.
+All these starts and their conjugates stay in $7H$.
+\end{theorem}
+
+\paragraph{The two smallest primes.}
+Let $P=36871$, $Q=46703$ and $G=2^n-1$. In the coordinates of
+Section~\ref{sec:1229-height-two-complete-cofactor}, express
+$z^{G/(PQ)}$ as $(g^{G/P})^a(g^{G/Q})^b$ for the certified generator
+$g$. Primitivity requires $a,b$ nonzero. Record the pairs of
+nonzero coordinates arising from $S$ in a set $A$.
+Multiplication by any common signed power of two preserves $A$
+since $S$ is closed under squaring and inversion.
+
+\clearpage
+Two multipliers with exponents $e,f$ on $z$ cannot both fail at
+the same small prime. Indeed $\pm2^i$, $0\le i<n$, are distinct
+modulo each prime. For one to fail at $P$ and the other at $Q$
+requires $(-ea,-fb)\in A$, equivalently $(a,bf/e)\in A$.
+Thus the exact small-prime test is
+\[
+ (a,b2^{hd})\notin A\quad(0<|h|<k),
+ \qquad
+ (a,-b2^{hd})\notin A\quad(|h|<k)\ \text{in the signed case also}.
+\]
+If any test fails, an actual sparse root spoils that pair
+regardless of the other primes.
+
+Normalize $a$ to the least element of its signed doubling orbit.
+There are $15$ possibilities, with $46702$ possible $b$ for each.
+Exactly $256511$ of these pairs occur in $A$.
+Within each row group the second coordinates into $38$ doubling
+orbits of length $1229$. The verifier uses one bit per position.
+For each step from $1$ to $614$, start with every position allowed,
+removing the hits at $-b$ in the signed case. At distance $h$ remove
+both cyclic rotations by $hd$ and $-hd$ of the occupied positions,
+also using the negated row in the signed case. The first distance
+leaving no positions gives the largest possible $k$. The opposite
+step exchanges the rotations. This gives the maxima and step lists
+above. Some successful normalized coordinates are
+\[
+\begin{array}{c|r|r|rr}
+ &d&k&a&b\\\hline
+ T_k&1&18&93&35374\\
+ T_k&100&20&21&8337\\
+ T_k^\pm&1&8&67&20237\\
+ T_k^\pm&231&11&67&8356
+\end{array}
+\]
+
+\paragraph{Lifting a successful coordinate pair.}
+Write $B=675272797510261798345$, $C=G/K$, $M=KB$ and
+$F=2^n$. Then $|H|>M$ and $C$ has at most thirteen prime factors
+with multiplicity. Use $V(m)=\lfloor m^2G/(G+(m-1)^2)\rfloor$
+from Section~\ref{sec:1229-primitive-additive-translates}.
+For $m\le |H|$ it bounds $|6H|$ from below.
+Call a prime $p\mid G$ active if $\log_g r$ is nonzero modulo $p$.
+All primes dividing $K$ are active.
+
+\clearpage
+Put $S'=S\cup\{1\}$, $D=|S'|=785535015$.
+For each prime other than $P,Q$ forbid the log residues
+$-\log_g s\bmod p$ for $s\in S'$. Avoiding them ensures that the
+multiplier and all its products with $S$ pass that prime.
+The forbidden set is stable under signed doubling, so the same
+holds for the entire signed family.
+
+First choose $x\in r+6H$. For any inactive prime $p$ the fourth
+moment bound of Section~\ref{sec:1229-primitive-additive-translates}
+gives an absolute mean at most
+\[
+ \eta=\left(\frac{2F/M^2+3\sqrt F}{V(M)}\right)^{1/4}
+       <68\cdot10^{-9}
+\]
+for each character of order $p$, extended by zero at zero.
+Expand the indicator of the forbidden subset of $\mathbb Z/p$
+in characters with normalized Fourier coefficients. Its constant
+coefficient is at most $D/p$, and the sum of the absolute values of
+the other coefficients is at most $\sqrt D$ by Cauchy--Schwarz
+and Parseval. Thus the fraction lost to zero and all inactive
+primes combined is at most
+\[
+                  1/V(M)+13(D/B+\eta\sqrt D)<1/40.
+\]
+The square root here allows us to treat all the sparse roots at once.
+
+Multiply each remaining $x$ by a uniform $h\in H$ and put $z=xh$.
+At active primes the log residues of $z$ are independent and uniform
+by the Chinese remainder theorem. At $P,Q$ retain the $2n$ simultaneous
+signed rotations of the chosen successful pair. At the other two
+known primes $p_3,p_4$ forbid at most $D$ classes each. All four
+residues stay unchanged under multiplication by $r^{Kj}$.
+At each active prime of $C$ forbid at most $2^{39}D$ classes to
+take care of every $j$. Inactive residues do not change.
+If there are $a$ active primes of $C$, the number of distinct
+successful $z$ is therefore at least
+\[
+ V(m)\frac{39}{40}\frac{2n}{PQ}
+ (1-D/p_3)(1-D/p_4)(1-2^{39}D/B)^a.
+\]
+Indeed each output has at most $|H|$ preimages $(x,h)$.
+Use $m=M$ for $a\le1$ and $m=MB$ otherwise, since the active
+primes divide $|H|$. Both bounds exceed $2^{690}$ even using
+$a=13$ in the second case. The starts are distinct since
+$\ord(r^K)>B$. This proves the theorem and leaves the original
+orders of the binary roots open.
+
+\begin{flushleft}
+\path{scripts/check_1229_conjugate_cover.py} checks the
+bounds. The table is in
+\path{data/degree-1229-conjugate-cover.bin.gz}.
+Pass \texttt{--generate} with the compiled
+\path{scripts/check_1229_projection_classes.cpp} to rebuild the table.
+\end{flushleft}
