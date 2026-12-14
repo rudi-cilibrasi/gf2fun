@@ -1,0 +1,305 @@
+\clearpage
+\section{Two common-neighbor thresholds for sparse root orders}
+\label{sec:sparse-two-thresholds}
+
+\begin{theorem}
+The conclusions of Theorem~\ref{thm:sparse-individual-root-orders}
+hold in the following enlarged ranges for polynomials with $r+1$ terms:
+\[
+\begin{array}{c|ccc}
+ r &2&3&\ge4\\\hline
+ 1<s< &70/69&71/70&36/35
+\end{array}
+\]
+In particular, in every sufficiently large degree $n$, for fixed
+$1<s<36/35$, all but $O_s(n^{3-\kappa})$ squarefree binary
+pentanomials with constant term one have at least
+$n-O_s(n^{1-\kappa})$ distinct roots of order greater than $n^s$,
+for some $\kappa=\kappa(s)>0$.
+The same enlarged range applies to
+Corollary~\ref{cor:sparse-individual-sieved-orders}, including
+its restrictions on the factor degrees and the parity of the
+factor count.
+\end{theorem}
+
+We use the ratio argument of
+\href{https://math.colgate.edu/~integers/u7/u7.pdf}{Mohammadi,
+Lemma 1 and its appendix}, together with the common-neighbor idea of
+\href{https://arxiv.org/pdf/2308.10245}{Reiher and Schoen, Lemma 2.1}.
+We keep two sets of popular sums. One controls the entire sumset
+of a large subset. The other lets us cover dilates using only the
+sums actually needed at a popular multiplicative ratio.
+
+\subsection*{A graph bound}
+
+In characteristic two let $A\subset\mathbb F_q^\times$ have size $L\le\sqrt q$,
+$|A/A|\ll L$, and at most $O(L^{9/10})$ elements on each
+multiplicative translate of each proper subfield.
+Let $P$ be a set of size $uL$ containing the sums on a bipartite
+graph of density $\rho>0$ between two copies of $A$. Put
+\[
+ K=u^4/\rho^6,\qquad M=u^2/\rho^5 .
+\]
+Write $\lambda=L^3/\mathcal E(A)$, where $\mathcal E$ counts
+ordered additive quadruples with equal pair sums.
+Put $W=K^{5/2}\min(1,1/(\lambda\rho^2))$.
+Since $u\ge\rho$, both $K,M$ are at least one.
+We will prove
+\[
+ L\ll\max\{\rho^{-10}, W M^4\rho^3,
+                 WK M^2/\rho^4,W M^3/\rho^3\}.             \tag{*}
+\]
+
+\clearpage
+\paragraph{Extracting the subset.}
+First remove the edges at left vertices of degree below $\rho L/2$.
+The remaining density is at least $\rho/2$.
+For $i=0,1$ call a pair of left vertices bad at level $i$ if it
+has fewer than $\epsilon\rho^{2+i}L$ common neighbors, with a
+sufficiently small constant $\epsilon>0$.
+In a uniformly random right neighborhood $N$, the expected
+number $b_i$ of ordered bad pairs in $N$ is at most
+$\epsilon\rho^{2+i}L^2$.
+Since $\mathbb E|N|^2\ge\rho^2 L^2/4$, some $N$ satisfies
+\[
+ |N|^2-\epsilon^{-1/2}(b_0+b_1/\rho)\ge\rho^2 L^2/8 .
+\]
+Delete vertices with more than $\epsilon^{1/4}\rho^i |N|$
+bad partners at either level. This deletes at most
+$2\epsilon^{1/4}|N|$ vertices, leaving a set $B$ of size
+$h\gg\rho L$.
+
+Let $D_i$ consist of sums of pairs good at level $i$. Each such
+sum has at least $\epsilon\rho^{2+i}L$ representations in $P+P$,
+since for fixed endpoints $x,y$ each common neighbor $z$ gives
+$(x+z,y+z)$ in characteristic two. Hence
+\[
+ |D_i|\ll u^2 L/\rho^{2+i}.
+\]
+For any $x,y\in B$ at least $h/2$ elements $b\in B$ give
+$x+b,y+b\in D_0$. Consequently
+$|B+B|\le2|D_0|^2/h\ll Kh$.
+Also, for any $x\in B$ at most $2\epsilon^{1/4}\rho h$
+elements $b\in B$ have $x+b\notin D_1$.
+
+There is a saving for the fourfold sumset. Fix $x_1,\ldots,x_4$
+in $B$. There is a common set $Z\subset B$ of size at least
+$h/2$ with $x_i+Z\subset D_0$ for all four indices. Also
+$\gg h^2$ pairs from $Z^2$ sum into $D_0$ by the same
+bad-partner bound. Cauchy--Schwarz gives $\gg h^4/|D_0|$
+quadruples in $Z^4$ with $z_1+z_2+z_3+z_4=0$.
+Each gives a different representation of $\sum_i x_i$ as
+$\sum_i(x_i+z_i)$ in the fourfold sumset of $D_0$.
+As $|D_0|\ll K^{1/2}h$, this proves
+\[
+                 |4B|\ll |D_0|^5/h^4\ll K^{5/2}h.
+\]
+
+\clearpage
+\paragraph{Using the energy of the original set.}
+The same $Z$ sends $\gg h\rho L$ edges into the right copy
+of $A$, all with sums in $P$. The number of solutions
+$z+a=z'+a'$ in $Z\times A\times Z\times A$ is therefore
+at least a constant times $h^2\rho^2 L/u$. By grouping as
+$z+z'=a+a'$ it is at most
+$\sqrt{\mathcal E(Z)\mathcal E(A)}$. Hence
+\[
+ \mathcal E(Z)\gg h^4\rho^4\lambda/(u^2L).
+\]
+Each of these quadruples again supplies a representation in
+$4D_0$. We deduce
+\[
+ |4B|\ll |D_0|^4 u^2 L/(h^4\rho^4\lambda)
+     \ll K^{5/2} h/(\lambda\rho^2).
+\]
+Combining gives $|4B|\ll Wh$.
+
+\paragraph{Covering dilates.}
+For $E\subset B$ of size $\gg h$, discard pairs of $E^2$
+whose ratio occurs fewer than $|E|^2/(2|A/A|)$ times.
+At least half remain. Fix a denominator with at least $|E|/2$
+surviving numerators. Apply this first to $B$, giving a set
+$B_1$ of numerators, then to $B_1$, giving a set $C$ of
+numerators. Scale all sets and sum labels by the inverse of the
+second denominator. Now $|C|\ge h/8$, and for some $v\ne0$
+(the scaled first denominator) we have
+\[
+ |B\cap (v/a)B|\ge c\rho h\quad(a\in B_1),\qquad
+ |S_a|\ge c\rho h\quad(a\in C),\quad
+ S_a=\{x\in B_1:ax\in B_1\}.
+\]
+Here $c>0$ depends only on the ratio bound, independently
+of $\epsilon$.
+
+For any nonempty $X\subset B$ and $a\in C$, all but a fixed
+small fraction, say $1/100$, of $aX$ can be covered by $O(M)$
+translates of $B$. Indeed each $x\in X$ gives at least
+$|S_a|/2$ sums $x+s\in D_1$ with $s\in S_a$, by the choice of
+$\epsilon$. Thus $ax$ lies in at least $|S_a|/2$ translates
+$ad+B$ indexed by $d\in D_1$, counting indices.
+Sampling $O(|D_1|/|S_a|)=O(M)$ indices independently leaves
+at most the stated fraction uncovered in expectation.
+This works simultaneously for up to four dilates by intersecting
+the retained subsets. For $a\in B_1$ the same proof with
+$B\cap(v/a)B$ gives a cover by translates of $vB$.
+
+When $X=C$, we can use $O(\rho M)$ translates in both
+arguments. For each fixed partner $s$ in the relevant intersection,
+at most $2\epsilon^{1/4}h$ elements $x\in C$ fail to have
+$x+s\in D_0$. By averaging, all but at most $|C|/200$ elements
+have at least half of the partners available for small enough
+$\epsilon$. Sample using $D_0$ instead, leaving at most another
+$|C|/200$ uncovered.
+
+\clearpage
+\paragraph{The ratio set.}
+We can assume $L$ sufficiently large and $\rho L$ sufficiently
+large compared with $L^{9/10}$, since otherwise the first term
+in (*) suffices. Then $C$ generates the field. Put
+\[
+ R(E)=\{(a+b)/(c+d):a,b,c,d\in E,\ c\ne d\}.
+\]
+Put $R=R(C)$. If $1+R\subset R$ and $aR\subset R$ for all $a\in C$, then
+$R=\mathbb F_q$. Indeed these inclusions are equalities by
+finiteness, so translation by every product of elements of $C$
+preserves $R$, by conjugating translation by one. Their additive
+span is the entire field. In the other cases use that
+$(x,y)\mapsto x+ry$ is injective on $C^2$ when $r\notin R$.
+
+\paragraph{Four cases.}
+Suppose first that $r=(a+b)/(c+d)\in R(B_1)\setminus R$,
+with the displayed coefficients in $B_1$.
+Take $X\subset C$ retaining at least $9/10$ of $C$ for the
+four covers by translates of $vB$. Then
+\[
+ h^2\ll |X+rX|\le |aX+bX+cX+dX|\ll (\rho M)^4 W h .
+\]
+This gives the second term of (*). We may now suppose
+$R=R(B_1)$, so that injection for ratios outside $R$ holds on
+$B_1^2$.
+
+If $R=\mathbb F_q$, some $r\in R$ gives at most $2|C|^2$
+collisions $x+ry=x'+ry'$ on $C^2$, including the diagonal.
+Indeed the average is at most $|C|^2+|C|^4/q$.
+Represent $r$ as above using coefficients in $C$ and retain
+$X$ as above. Cauchy--Schwarz gives $|X+rX|\gg h^2$, yielding
+the same bound.
+
+\clearpage
+If $1+R\not\subset R$, write $r=(a+b)/(c+d)$ with coefficients
+in $C$ and $1+r\notin R$. Take $X\subset S_c$ and $Y\subset S_a$
+of sizes $\gg\rho h$ so that $dX,bY$ have covers by $O(M)$
+translates of $B$. Since $cX,aY\subset B$,
+\[
+ |X+rY|\le |cX+dX+aY+bY|\ll M^2 W h.
+\]
+The large-subset Pl\"unnecke inequality (Lemma 9 of Mohammadi) applied to $X,Y,rY$ gives a subset
+$X'\subset X$ of at least half the size with
+\[
+ \rho^2h^2\ll |X'+(1+r)Y|\le |X'+Y+rY|
+ \ll \frac{|X+Y|\,|X+rY|}{|X|}
+ \ll WK M^2 h/\rho .
+\]
+This gives the third term of (*).
+
+Finally suppose $er\notin R$ for $e\in C$ and $r=(a+b)/(c+d)$
+as before. Take $X\subset S_c$, $Y\subset S_e$ retaining at
+least half of each so that $dX,a(eY),b(eY)$ have covers.
+Here $eY\subset B_1$. Injection gives
+\[
+ \rho^2h^2\ll |X+erY|\le |cX+dX+a(eY)+b(eY)|\ll M^3 W h .
+\]
+Since $h\gg\rho L$, this proves (*).
+
+\clearpage
+\subsection*{Short lists of powers}
+
+In the graph bound take $P$ of size at most $L$.
+Then $K\le\rho^{-6}$ and $M\le\rho^{-5}$, so the four
+terms have upper bounds $\rho^{-10},\rho^{-32},\rho^{-35}$
+and $\rho^{-33}$. In particular $\rho\ll L^{-1/35}$.
+
+For the energy, partition the nonzero representation counts
+of sums from $A^2$ into levels $(tL/2,tL]$ for $t=1,1/2,1/4,\ldots$.
+Take $P$ to be a nonempty level and the graph to consist of
+all pairs summing into it. Then $u\le2\rho/t$.
+Put $J=1/(\rho t)$. We have $K\ll J^4\rho^2$ and
+$M\ll J^2/\rho$. Substitution gives
+\[
+ L\ll\max\{\rho^{-10},J^{18}\rho^4 V,J^{18}\rho V,J^{16}V/\rho\},
+ \qquad V=\min(1,1/(\lambda\rho^2)).
+\]
+Since $1/\rho\le J$, either $L\ll J^{17}$ or
+$L\ll J^{18}\min(\rho,1/(\lambda\rho))$.
+The contribution of a level divided by $L^3$ is at most
+$1/J=\rho t$. Summing the first case gives
+$O(L^{-1/17}\log(2L))$. In the second case, inserting
+$\rho=1/(Jt)$ gives
+\[
+ 1/J\ll\min\{(Lt)^{-1/17},(t/(L\lambda))^{1/19}\}.
+\]
+The two expressions agree at $t=\lambda^{17/36}L^{-1/18}$.
+Summing geometrically on each side gives
+\[
+ 1/\lambda\ll L^{-1/17}\log(2L)+(L\sqrt\lambda)^{-1/18}.
+\]
+Thus $\lambda\gg L^{2/35}$, or $\mathcal E(A)\ll L^{3-2/35}$.
+
+Now let $x$ have order $m$ and generate $\mathbb F_q$ with
+$q\ge m^2$. Let $A=\{x^j:0\le j<L\}$ for $L\le m$,
+assuming each proper subfield meets $\langle x\rangle$ in at
+most $L^{9/10}$ elements. Apply the bounds to $AA$, of size
+between $L$ and $2L$ and with ratio set of size at most $4L$.
+For $s\ne0$, each solution $a+b=s$ on $A^2$ gives $L$ distinct
+edges $(ua,ub)$ on $AA$ for $u\in A$, with sums in $sA$.
+These edges recover $u$ and then the solution. Thus there are
+$O(L^{1-1/35})$ solutions. Likewise $a+b+c=s$ gives
+$ua+ub=uc+us$ with at most $\mathcal E(AA)$ possibilities
+by the mixed energy inequality of
+Section~\ref{sec:sparse-individual-root-orders}. Hence there are
+$O(L^{2-2/35})$ triples.
+
+\clearpage
+\subsection*{Transfer to individual orders}
+
+\begin{proof}[Proof of the theorem]
+Repeat the support--root incidence count of
+Section~\ref{sec:sparse-individual-root-orders} with
+$M_0=3n^s$. For clarity, the exponent changes are as follows.
+In Lemma~\ref{lem:generating-subgroup-sums} replace $1/47$ by
+$\delta=1/35$ using the new pair bound with $L=m$.
+The alternative count for large subfield intersections,
+$O_r(m^{r-2+1/5})$, still suffices.
+
+For normalized supports the exceptional orders with $q<m^2$,
+including order one separately, cost
+$n^{r-2}M_0^{1+o(1)}$ incidences. For trinomials the remaining
+orders cost $M_0^{2-\delta+o(1)}$ by summing the generating
+tuple bound with the factor $\gcd(n,m)(1+n/m)$.
+The inequality $s(2-\delta)<2$ is exactly $s<70/69$.
+
+For $r\ge3$ the orders up to $n$ outside the exceptional set
+cost $n^{r-\delta+o(1)}$. For $n<m\le M_0$ the new short-list
+bounds with $L=n$ give
+\[
+ O_r(M_0^2 n^{r-2-\gamma}),\qquad
+ \gamma=\begin{cases}1/35&r=3,\\2/35&r\ge4,\end{cases}
+\]
+when the subfield intersections are small. Here the triple sum
+is nonzero for $r=4$ since $x^n\ne1$. For $r>4$ a zero triple
+sum fixes a previous tap and gives only $O_r(n^{r-3})$ choices
+per root. The inequality $2s<2+\gamma$ gives the other two
+ranges. The large-intersection bound remains
+\[
+ O_r\left((M_0 n^{-9/10})^2
+     (M_0^2 n^{r-3}+M_0\tau(n)n^{r-2})\right).
+\]
+Its exponents are $r+4s-4.8$ and $r+3s-3.8+o(1)$, both below
+$r$ throughout.
+
+Thus the total saves a power of $n$ in each range. The exceptional
+support count, removal of the exponent gcd, cubing of trinomial
+roots and the fixed-degree sieve now follow unchanged from
+Theorem~\ref{thm:sparse-individual-root-orders} and
+Corollary~\ref{cor:sparse-individual-sieved-orders}.
+\end{proof}
