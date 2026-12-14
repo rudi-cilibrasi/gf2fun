@@ -1,0 +1,103 @@
+\clearpage
+\section{Recovering parameters that occur on both sides}
+\label{sec:1229-q256-mixed}
+
+\begin{theorem}
+The two roots of Section~\ref{sec:1229-q256-components}
+require at most 41455852 degree-32 source parameters
+and the same 699252 linear norms.
+\end{theorem}
+
+\paragraph{A larger set of equations.}
+At each stage of Section~\ref{sec:1229-q256-recover}
+take the same snapshot and choose the same parameters.
+Previously a marked equation had to have its entire
+compact side determined by the earlier stages. Now
+also admit equations where each undetermined compact
+label belongs to a free component meeting the new
+source class. This test is made before supplying
+any parameters of the class.
+
+In such an equation both sides can be expressed
+in terms of the current parameters and known values.
+Each free component has one parameter with coefficient
+\(\pm1\) on its representative. Replacing the
+representative by this parameter up to sign and
+an earlier term gives the following coefficients
+for individual occurrences, by the identity of
+Section~\ref{sec:1229-q256-trace}.
+\[
+\begin{array}{c|c}
+ \text{side}&\text{coefficient}\\\hline
+ \text{compact}&\pm256\\
+ \text{source}&\pm1
+\end{array}
+\]
+In particular an isolated occurrence gives a unit
+pivot on either side. Count all occurrences before
+combining signs. If a parameter appears on both sides of a row,
+that row cannot pivot on it by this rule.
+
+\clearpage
+\paragraph{Calculation.}
+Within each row visit the unresolved compact occurrences
+in reverse storage order, then visit the source occurrences
+in the previous order. Each row has at most \(5+256=261\)
+entries. Use both orders of Section~\ref{sec:1229-q256-forward}
+and keep the larger count for each class.
+\[
+\begin{array}{r|r|r|r}
+ a&\text{extra rows}&\text{reverse}&\text{forward}\\\hline
+32&43085&190367&190367\\
+33&50192&239722&239722\\
+34&57868&300871&300871\\
+35&66754&375327&375327\\
+36&77811&448269&441878\\
+37&91090&450747&479247\\
+38&105744&449849&508919\\
+39&121268&447046&533513\\
+46&137980&442756&554706\\
+47&153609&437142&571892\\
+48&164865&430627&584223\\
+49&169984&422192&593828\\
+50&168758&413289&599232\\
+51&161452&402784&601051\\
+110&149339&393143&599665\\
+111&135723&382673&595581\\
+3&122000&372420&589155\\
+6&107478&361871&580531\\
+7&95253&351518&570644\\
+8&83681&341698&559010
+\end{array}
+\]
+The enlarged systems contain 43191459 marked rows,
+including 2263934 new ones. The sum of the maxima is
+10075753, an increase of 356341.
+
+\clearpage
+\paragraph{Compatibility with the paired calculation.}
+After supplying the parameters left free and recovering
+the chosen pivots, every newly admitted equation has
+all its compact labels determined. It therefore adds
+no short pivot in the old calculation either. The same
+class is known in full at the same point as before.
+Induction gives identical snapshots at all twenty stages.
+
+In particular the signed component table at the end
+is unchanged. The paired substitutions, the 7387
+supplementary pencils and the reserved block of
+Section~\ref{sec:1229-q256-components} all apply without
+any change of order. The remaining source parameter
+count is
+\[
+                  51531605-10075753=41455852 .
+\]
+The calculation does not establish the order of
+either sparse root.
+
+\paragraph{Verification.}
+Rebuild the trace executable and use the preceding
+command with \texttt{--mixed}. The verifier checks the
+number of extra rows, total occurrence count and both
+pivot counts for each class. It also checks the original
+digests of the signed component and exclusion tables.

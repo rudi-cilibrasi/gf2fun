@@ -28,8 +28,8 @@ uint32_t minimum_rows(const std::vector<uint32_t> &offset, const std::vector<uin
         freq[j] = freq[j - 1] + deg[j];
     vector<U> left(count), next(count), prev(count);
     const U none = ~0u;
-    U first = 257, head[257];
-    fill(head, head + 257, none);
+    U first = 262, head[262];
+    fill(head, head + 262, none);
     auto erase = [&](U i) {
         if (prev[i] != none)
             next[prev[i]] = next[i];
@@ -53,14 +53,14 @@ uint32_t minimum_rows(const std::vector<uint32_t> &offset, const std::vector<uin
         for (U j = offset[i]; j < offset[i + 1]; j++)
             idx[--freq[rows[j]]] = i;
         left[i] = offset[i + 1] - offset[i];
-        check(left[i] <= 256);
+        check(left[i] <= 261);
         add(i);
     }
     freq[n + 1] = rows.size();
     vector<U> solved(n + 1), pivot(n + 1), order(count);
     U rank = 0;
     for (;;) {
-        while (first < 257 && head[first] == none)
+        while (first < 262 && head[first] == none)
             first++;
         if (stall && first > 1) {
             stall->pivots = rank;
@@ -72,7 +72,7 @@ uint32_t minimum_rows(const std::vector<uint32_t> &offset, const std::vector<uin
             }
             stall = nullptr;
         }
-        if (first == 257)
+        if (first == 262)
             break;
         U i = head[first], x = 0;
         for (U j = offset[i]; j < offset[i + 1]; j++) {

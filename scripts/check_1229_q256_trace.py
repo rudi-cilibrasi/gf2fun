@@ -6,7 +6,8 @@ Use --classes 7, 11, 16 or 20 for the ordered reduction, or 3 for the earlier pr
 Add --recover to --classes 16 or 20 to solve for source parameters.
 Add --forward with --classes 20 --recover for the forward substitution and
 the supplementary pencils. Add --components to retain the signed components
-for the paired calculation. Use --workers to check its pencils in parallel.
+for the paired calculation. Add --mixed to admit compact occurrences of new
+source parameters. Use --workers to check its pencils in parallel.
 Use --hits to reuse the target scanner's hit0, hit1, ... streams.
 --output keeps all regenerated streams. Requires a little-endian host.
 """
@@ -136,6 +137,30 @@ FORWARD = {
     6: 579083,
     7: 569269,
     8: 558231,
+}
+
+# Extra rows, total occurrences, forward and reverse pivot counts.
+MIXED = {
+    32: (43085, 11715434, 190367, 190367),
+    33: (50192, 14556771, 239722, 239722),
+    34: (57868, 17980363, 300871, 300871),
+    35: (66754, 21971614, 375327, 375327),
+    36: (77811, 26773943, 441878, 448269),
+    37: (91090, 32226982, 479247, 450747),
+    38: (105744, 38570658, 508919, 449849),
+    39: (121268, 45374543, 533513, 447046),
+    46: (137980, 52758910, 554706, 442756),
+    47: (153609, 59989152, 571892, 437142),
+    48: (164865, 66037626, 584223, 430627),
+    49: (169984, 71020001, 593828, 422192),
+    50: (168758, 73992301, 599232, 413289),
+    51: (161452, 74847306, 601051, 402784),
+    110: (149339, 73830994, 599665, 393143),
+    111: (135723, 71316942, 595581, 382673),
+    3: (122000, 67948858, 589155, 372420),
+    6: (107478, 63714697, 580531, 361871),
+    7: (95253, 59280166, 570644, 351518),
+    8: (83681, 54841116, 559010, 341698),
 }
 
 FORWARD_DIGEST = 'fc9b41be3c60181204d06f9042d9e1a45e7ab7fcb85ac4ed961b82d8f86b20fc'
@@ -279,7 +304,7 @@ def grouped(args, path, paired, table, tags, block, roots, other):
     check_components(targets, blocked, cert, args.workers)
     # The trace program already included the 474995 retained block labels.
     total = other+8056573+7387
-    if total != 92403487:
+    if total != (92759828 if args.mixed else 92403487):
         raise ArithmeticError('component total')
     print('Combined pivots', total, 'remaining', 134215680-total)
 
@@ -319,6 +344,8 @@ def run(args, path):
     if args.forward:
         mode.insert(0, '--minimum')
     if args.components:
+        if args.mixed:
+            mode.insert(0, '--mixed')
         roots = path/'roots'
         mode = ['--components', roots, *mode]
     result = subprocess.check_output([args.trace.resolve(), *mode, cubic, full, table, block, tags,
@@ -330,12 +357,19 @@ def run(args, path):
         rows = [line.split() for line in result.splitlines() if line.startswith('source class ')]
         counts = [(int(z[2]), int(z[4]), int(z[6])) for z in rows]
         expected_rows = [(a, m, r) for a, (m, r) in list(RECOVERY.items())[:args.classes]]
+        if args.mixed:
+            added = [z.split() for z in result.splitlines() if z.startswith('added ')]
+            if [(int(z[1]), int(z[3]), int(z[5])) for z in added] != [
+                    (a, c, n) for a, (c, n, f, r) in MIXED.items()]:
+                raise ArithmeticError('mixed projection')
+            expected_rows = [(a, m+MIXED[a][0], MIXED[a][3]) for a, m, r in expected_rows]
         if args.forward:
+            forward = {k: v[2] for k, v in MIXED.items()} if args.mixed else FORWARD
             stats = [line.split() for line in result.splitlines() if line.startswith('forward ')]
             if [(int(z[1]), int(z[3]), int(z[5])) for z in stats] != [
-                    (a, FORWARD[a], r) for a, m, r in expected_rows]:
+                    (a, forward[a], r) for a, m, r in expected_rows]:
                 raise ArithmeticError('forward and reverse counts')
-            expected_rows = [(a, m, max(r, FORWARD[a])) for a, m, r in expected_rows]
+            expected_rows = [(a, m, max(r, forward[a])) for a, m, r in expected_rows]
         if counts != expected_rows:
             raise ArithmeticError('source pivots')
         expected += sum(r for a, m, r in counts)
@@ -380,8 +414,11 @@ if __name__ == '__main__':
     parser.add_argument('--recover', action='store_true')
     parser.add_argument('--forward', action='store_true')
     parser.add_argument('--components', action='store_true')
+    parser.add_argument('--mixed', action='store_true')
     parser.add_argument('--workers', type=int, default=1)
     args = parser.parse_args()
+    if args.mixed and not args.components:
+        parser.error('--mixed requires --components')
     if args.components and not args.forward:
         parser.error('--components requires --forward')
     if args.workers < 1:

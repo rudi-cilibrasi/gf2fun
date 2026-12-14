@@ -204,11 +204,11 @@ struct Forest {
         }
     }
 };
-// Before fixing the new class, project equations with a known compact
-// side onto the still free source components. Count occurrences, even
-// if signs differ. A pivot with just one occurrence has coefficient +/-1.
-U recover(bool minimum, Forest &g, U a, const std::string &prefix, const std::string &hits,
-          const char *compact) {
+// Before fixing the new class, project onto its free source components.
+// In mixed mode the compact side can involve these parameters too.
+// A single occurrence gives a unit even when it carries weight 256.
+U recover(bool minimum, bool mixed, Forest &g, U a, const std::string &prefix,
+          const std::string &hits, const char *compact) {
     using namespace std;
     vector<U> map(1 << 24), keys;
     ifstream file(prefix + to_string(a), ios::binary);
@@ -236,18 +236,41 @@ U recover(bool minimum, Forest &g, U a, const std::string &prefix, const std::st
     vector<U> deg(n + 1), ids(n + 1), rows, offset{0};
     ifstream hit(hits, ios::binary), in(compact, ios::binary);
     Row r;
+    U extra = 0;
     while (in.read((char *)&r, sizeof r)) {
         U p, b;
         check(bool(hit.read((char *)&p, 4).read((char *)&b, 4)));
         check((p >> 16) == (a << 8) && b < 65536);
         bool known = true;
+        Row labels{};
+        U size = 0;
         for (U h : r)
-            if (h && g.find(g.index(h))) {
-                known = false;
-                break;
+            if (h) {
+                U v = g.find(g.index(h)) >> 1;
+                if (!v)
+                    continue;
+                if (!mixed) {
+                    known = false;
+                    break;
+                }
+                auto it = lower_bound(keys.begin(), keys.end(), v);
+                if (it == keys.end() || *it != v) {
+                    known = false;
+                    break;
+                }
+                labels[size++] = 1 + (it - keys.begin());
             }
         if (!known)
             continue;
+        if (size)
+            extra++;
+        // Compact occurrences in reverse order, followed by the source.
+        while (size) {
+            U x = labels[--size];
+            deg[x]++;
+            ids[x] ^= offset.size() - 1;
+            rows.push_back(x);
+        }
         // In U+kV the top byte stays a. The quadratic coefficient
         // is k, the two low bytes are translated by k times V's.
         for (U k = 0; k < 256; k++) {
@@ -262,6 +285,8 @@ U recover(bool minimum, Forest &g, U a, const std::string &prefix, const std::st
         offset.push_back(rows.size());
     }
     check(in.eof() && !in.gcount() && hit.peek() == EOF);
+    if (mixed)
+        cout << "added " << a << " rows " << extra << " occurrences " << rows.size() << endl;
     U count = offset.size() - 1;
     U forward = minimum ? minimum_rows(offset, rows, deg, [](U, U) {}) : 0;
     vector<U> queue, order(count), pivot(n + 1);
@@ -329,13 +354,18 @@ int main(int argc, char **argv) {
         argv += 2;
         argc -= 2;
     }
+    bool mixed = argc > 1 && std::string(argv[1]) == "--mixed";
+    if (mixed) {
+        argv++;
+        argc--;
+    }
     bool minimum = argc > 1 && std::string(argv[1]) == "--minimum";
     if (minimum) {
         argc--;
         argv++;
         check(argc > 3 && std::string(argv[1]) == "--recover");
     }
-    check(roots.empty() || minimum);
+    check((!mixed && roots.empty()) || minimum);
     U recovered = 0;
     if (argc > 3 && std::string(argv[1]) == "--recover") {
         maps = argv[2];
@@ -405,8 +435,8 @@ int main(int argc, char **argv) {
             // the new source class. All other labels in it are now known.
             unsigned code = cores[i - 6] + 1;
             if (!maps.empty())
-                recovered +=
-                    recover(minimum, g, code - 1, maps, hits + std::to_string(i - 6), argv[i]);
+                recovered += recover(minimum, mixed, g, code - 1, maps,
+                                     hits + std::to_string(i - 6), argv[i]);
             U parameters = 0, saved = 0;
             for (U j = 0; j < tags.size(); ++j) {
                 if (tags[j] != code)
