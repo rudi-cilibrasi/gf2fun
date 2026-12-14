@@ -1,0 +1,225 @@
+\clearpage
+\section{Two trinomial factors and a square bound in both parities}
+\label{sec:scalar-triangles}
+
+\begin{theorem}\label{thm:scalar-triangles}
+Let a binary irreducible polynomial of weight at most five,
+degree \(st\) and exponent gcd one have a split root
+\(\alpha\beta\), with coprime binary degrees \(1<s<t\).
+There are two possibilities, which need not be disjoint:
+\[
+                        st\le (s+1)^3
+\]
+or the polynomial is a dyadic lift of
+Section~\ref{sec:dyadic-trinomial-lifts} with \(s=2\) or \(4\).
+In particular the inequality always holds for odd \(s\), even
+when \(s\) shares prime factors with the order of \(\alpha\).
+\end{theorem}
+
+\begin{proof}
+By Sections~\ref{sec:semiprime-parity} and
+\ref{sec:scalar-all-parities}, the powers of \(\alpha\) on the
+support occupy three nonzero plane points with multiplicities
+\(2,2,1\). Write \(A=\ord(\alpha)\).
+Divide by the singleton point. The other points are \(x,1+x\).
+These ratios generate \(\langle\alpha\rangle\) since the
+differences from the singleton have gcd one. Consequently each
+ratio between distinct points has degree \(s\), being an invertible
+fractional linear function of \(x\) over the binary field.
+
+\paragraph{A common factor of two translates.}
+Use the construction of Section~\ref{sec:subfield-square} through
+the proof that every absolute factor of the lifted product has even
+multiplicity. This part uses only coprimality of \(s,t\).
+Explicitly, in the free label lattice \(\Gamma\) obtained by killing
+the saturated equal-value differences in the product, the exponent
+map \(E\) specializes the lift \(F\) to the original polynomial.
+With \(\tau_u X^v=u^{E(v)}X^v\), the product
+\[
+                 F\prod_{k=0}^{s-1}\tau_{\alpha^{-2^k}} F
+\]
+specializes to a square by pairing the conjugate factors.
+Its remaining labels specialize injectively, so the derivation
+\(X^v\mapsto E(v)X^v\) kills the product. It does not kill any
+individual irreducible factor modulo that factor, since each
+specializes up to a monomial to a nonconstant squarefree factor
+of the corresponding translate. Thus every factor occurs evenly.
+As \(F\) itself is squarefree, some nonunit irreducible Laurent
+polynomial \(P\) divides both \(F\) and \(\tau_{\lambda}F\)
+with \(\lambda=\alpha^{-2^k}\) for some \(k\).
+
+\clearpage
+Shift the singleton exponent to zero and write
+\[
+ F=1+U+V,\qquad U=X^a+X^b,\qquad V=X^c+X^d .
+\]
+Here \(a,b,c,d\in\Gamma\) generate the lattice.
+The other translate becomes \(1+uU+vV\), up to a unit, where
+\(1,u,v\) are distinct since the three scalar points stay distinct
+under inversion and Frobenius. Solving the two linear equations
+modulo \(P\) shows that
+\[
+                    P\mid U+C,\qquad P\mid V+D
+\]
+for nonzero constants \(C,D\) over the algebraic closure.
+
+\paragraph{The shapes of the two trinomials.}
+If \(\Gamma\) has rank one, the maximal-minor argument of
+Section~\ref{sec:subfield-square} gives \(st\le(s+1)^3\).
+Suppose its rank is at least two. The Newton polytope of \(P\)
+is a nonpoint Minkowski summand of both
+\(\operatorname{conv}(0,a,b)\) and \(\operatorname{conv}(0,c,d)\).
+A segment summand forces a segment in the same direction in any
+segment sum, and two opposite parallel edges in a two-dimensional
+sum. It cannot occur in a triangle. Thus if either hull were a
+segment both would be parallel segments, contradicting the rank.
+
+Every nonpoint summand of a triangle is a positively scaled translate
+of it. Indeed each outward edge normal of the summand is an outward
+edge normal of the sum by addition of exposed faces. A polygon needs
+at least three such normals, and their three directions fix its shape.
+Thus the two triangles span the same plane and are translates of
+positive dilates of one another. The lattice has rank two.
+
+Match vertices in this homothety. With coprime positive integers
+\(m,l\), the matched differences from one vertex are \(m e,m f\)
+in the first triangle and \(l e,l f\) in the second. Indeed the
+scale is rational by any nonzero coordinate and coprimality gives
+integral \(e,f\). These vectors generate \(\Gamma\) since all
+support differences within the two triangles generate it.
+In coordinates \(Y=X^e,Z=X^f\), after monomial shifts and rescaling
+coefficients, the two trinomials have the forms
+\[
+          1+B Y^m+C' Z^m,\qquad 1+B'Y^l+D'Z^l ,
+\]
+with every coefficient nonzero.
+
+\clearpage
+Taking Frobenius roots replaces each exponent by its odd part
+without losing the common factor. Each resulting trinomial with
+odd exponent \(h\) is absolutely irreducible. Apply Eisenstein in
+\(Z\) at a simple root of its constant coefficient \(1+bY^h\).
+Neither variable divides it, so irreducibility persists in the
+Laurent ring. The two reduced trinomials must be associates, hence
+their odd exponents agree. Coprimality forces both odd parts to
+be one.
+
+\paragraph{Matching the origins.}
+After possibly interchanging the triangles, the scale is now
+\(K=2^k\) with \(k\ge0\). The only edge in either triangle whose
+endpoints have equal scalar powers is the one opposite zero.
+Multiplication of a difference by \(K\) preserves this property
+since \(A\) is odd. Thus zero matches zero and
+\(\{c,d\}=\{Ka,Kb\}\). Distinctness excludes \(K=1\).
+
+On specialization the shifted polynomial is \(1+W+W^K\), where
+\(W=T^{E(a)}+T^{E(b)}\). As in
+Section~\ref{sec:scalar-all-parities}, irreducibility forces
+\(K=2\) or \(4\), since \(Z^{2^k}+Z+1\) splits over the field
+of degree \(2k\) and a nonconstant factor with constant one remains
+a nonunit on substitution. Also \(x=\alpha^{E(a)}\) satisfies
+\(1+x+x^K=0\) and generates the scalar group together with
+\(x^K\), hence by itself. The two outer polynomials have primitive
+roots of degrees two and four respectively. Thus \(s=K\),
+\(A=2^K-1\) and the two exponents of \(W\) are congruent units
+modulo \(A\), exactly the dyadic lift conditions.
+\end{proof}
+
+\paragraph{Consequence for a fixed smaller degree.}
+For normalized support and any fixed \(s>4\), a split is possible
+only for \(s<t\le s^2+3s+3\), including even \(s\).
+Only the coprimality of the two component degrees is needed.
+
+\clearpage
+\section{Classifying splits in degree twice any odd prime}
+\label{sec:twice-prime-splits}
+
+\begin{theorem}
+Let \(q\) be any odd prime. Every binary irreducible trinomial or
+pentanomial of degree \(2q\) has a prime-power divisor of its root
+order with binary multiplicative degree \(2q\), except precisely:
+\begin{itemize}
+\item the degree-two scalar lifts of
+Section~\ref{sec:dyadic-trinomial-lifts} from irreducible trinomials
+of degree \(q\), of order three times the trinomial root order,
+\item \(1+X+X^3+X^8+X^{10}\) and its reciprocal, of order 93.
+\end{itemize}
+For \(q>3\) the full-degree divisor outside these families may be
+taken prime.
+\end{theorem}
+
+More generally the only splits for normalized binary irreducibles
+of weight at most five across coprime degrees \(1<s<t\) with
+\(s\le10,000\) are the two dyadic families and the exceptional
+degree-ten pair. Here the dyadic families include the degree-four
+scalar lift. This classification also applies after normalization
+to any split with arbitrary exponent gcd and smaller degree at most
+10,000, by Section~\ref{sec:odd-scalar-descent}.
+
+\begin{proof}
+Section~\ref{sec:scalar-diamond-census} excludes \(13\le s\le10,000\).
+For smaller \(s\), Section~\ref{sec:scalar-composite-census}
+leaves just eight scalar degrees. The three odd possibilities
+\(3,5,9\) were excluded for normalized supports with either
+partner parity in Section~\ref{sec:subfield-square-census}.
+For even \(s\) outside the dyadic families,
+Theorem~\ref{thm:scalar-triangles} bounds \(st\) by \((s+1)^3\).
+Use all coprime partners \(t>s\) up to this bound with
+\(st\ge3A\), also allowing \((s,t)=(2,3)\) as required by
+Section~\ref{sec:scalar-all-parities}. The results count
+both orientations.
+\[
+\begin{array}{r|r|r|r|r|r}
+ s&A&\text{partners}&\text{supports}&\text{lifts}&\text{other splits}\\ \hline
+ 2&3&6&2178&14&2\\
+ 4&15&10&8232&6&0\\
+ 6&63&8&5389&0&0\\
+ 8&85&30&67254&0&0\\
+ 12&273&38&9608&0&0
+\end{array}
+\]
+
+\clearpage
+For clarity, enumerate the three distinct scalar residue classes
+of the five exponents modulo \(A\), requiring the two endpoints
+and multiplicities \(2,2,1\). Retain classes \(0,u,v\) only
+when \(1+X^u+X^v\) has a common root with \(\Phi_A\).
+For singleton \(c\) and pairs \((a,b),(d,e)\) test for a common
+degree-\(t\) factor of the trinomials
+\[
+                  X^c+X^a+X^b,\qquad X^c+X^d+X^e.
+\]
+These are exactly the two partner equations. The product test of
+Section~\ref{sec:scalar-product-test} groups trinomials before
+taking gcds and recovers the individual supports by division.
+For each returned support check irreducibility, exponent gcd and
+whether the support is a translate of
+\(\{0,e,f,se,sf\}\) with \(e,f\) congruent units modulo \(A\)
+and the shifted trinomial irreducible of degree \(t\).
+For the two remaining polynomials, \(X^{93}=1\) in the quotient
+while neither \(X^3\) nor \(X^{31}\) equals one.
+Conversely the lifts split by the explicit factorization of
+Section~\ref{sec:dyadic-trinomial-lifts}, and
+\(93=3\cdot31\) gives the split of the exceptional pair.
+
+In degree \(2q\), a split automatically has exponent gcd one.
+Indeed the two degrees after descent still exceed one and divide
+the original primes, so neither drops. Without a full-degree
+prime-power divisor, each prime power in the root order divides
+\(3\) or \(2^q-1\), giving exactly such a split. Conversely the
+two subfield orders are coprime, so a split lacks that divisor.
+If an odd prime power \(p^a\) has binary degree \(2q\) but
+\(p\) does not, lifting forces \(p=q\) and \(\ord_q(2)=2\).
+This implies \(q=3\).
+\end{proof}
+
+Run \path{scripts/check_scalar_triangles.py} with python-flint,
+NTL and OpenMP for the even rows. The program uses the existing
+scalar-pair product search and checks every returned polynomial
+individually.
+For an independent check, in all degrees \(2q\le62\) with \(q\)
+an odd prime it tests 96,982 trinomials and pentanomials directly.
+Of 6,836 irreducibles, exactly 32 satisfy
+\(X^{3(2^q-1)}=1\) modulo the polynomial. This is the subgroup
+product test since \(3\) and \(2^q-1\) are coprime. Its result
+agrees with the classification for each irreducible.

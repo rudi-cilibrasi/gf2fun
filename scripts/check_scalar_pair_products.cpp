@@ -6,6 +6,7 @@
 #include <NTL/ZZ.h>
 #include <algorithm>
 #include <array>
+#include <cstdlib>
 #include <iostream>
 #include <limits>
 #include <numeric>
@@ -238,6 +239,10 @@ int run(int argc, char** argv) {
         }
         #pragma omp critical
         total.add(local,n,false);
+    }
+    if (std::getenv("GF2_SHOW_SPLITS")) {
+        for (const auto& e : total.splits)
+            std::cerr << e[0] << " " << e[1] << " " << e[2] << " " << e[3] << " " << e[4] << "\n";
     }
     std::cout << planes << ' ' << total.supports << ' ' << total.max_interior_gcd << ' '
               << total.interior_degree_q << ' ' << total.endpoint_degree_q << ' '
