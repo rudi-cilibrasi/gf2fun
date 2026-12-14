@@ -1,3 +1,4 @@
+#include "q256_minimum_rows.hpp"
 // g++ -O3 -march=native -std=c++17 -fopenmp scripts/check_1229_q256_peel.cpp -o peel
 // Arguments: paired-equations cubic-equations joint product.txt seroussi.txt pivots [excluded]
 #include <algorithm>
@@ -65,6 +66,12 @@ template <class Fn> void each(const Equation &e, Fn fn) {
             fn(u);
 }
 int main(int argc, char **argv) {
+    bool minimum = argc > 1 && std::string(argv[1]) == "--minimum";
+    if (minimum) {
+        argc--;
+        argv++;
+        check(argc == 8);
+    }
     if (argc != 7 && argc != 8)
         return 2;
     for (int i = 0; i < 256; i++)
@@ -181,6 +188,40 @@ int main(int argc, char **argv) {
         for (U i = 1; i < masks.size(); i++)
             if (tags[masks[i] >> 2])
                 deg[i] = OLD;
+    }
+    if (minimum) {
+        // Renumber only columns present after excluding earlier systems.
+        std::vector<U> labels(1), degrees(1), offset{0}, data;
+        for (const auto &e : rows) {
+            each(e, [&](U x) {
+                U &v = deg[x];
+                if (v == OLD)
+                    return;
+                if (!v) {
+                    v = labels.size();
+                    labels.push_back(masks[x]);
+                    degrees.push_back(0);
+                }
+                degrees[v]++;
+                data.push_back(v);
+            });
+            offset.push_back(data.size());
+        }
+        std::cout << "labels " << labels.size() - 1 << " occurrences " << data.size() << std::endl;
+        std::vector<U>().swap(deg);
+        std::vector<U>().swap(masks);
+        std::vector<Equation>().swap(rows);
+        std::ofstream out(argv[6], std::ios::binary);
+        FirstStall stall;
+        U rank = minimum_rows(
+            offset, data, degrees,
+            [&](U i, U v) { out.write((char *)&i, 4).write((char *)&labels[v], 4); }, &stall);
+        std::cout << "first stall " << stall.pivots << " columns " << stall.columns << " rows "
+                  << stall.rows << " occurrences " << stall.occurrences << std::endl;
+        out.close();
+        check(bool(out));
+        std::cout << "pivots " << rank << std::endl;
+        return 0;
     }
     // In deg, the high byte counts occurrences and the low 24 bits
     // hold the XOR of their row indices. OLD disables a coordinate.

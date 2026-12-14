@@ -4,6 +4,8 @@ Pass target, block, coverage, trace and peel executables, then replay
 directories from bulk (--forest), quartic, paired, coverage and completion.
 Use --classes 7, 11, 16 or 20 for the ordered reduction, or 3 for the earlier proof.
 Add --recover to --classes 16 or 20 to solve for source parameters.
+Add --forward with --classes 20 --recover for the forward substitution and
+the supplementary pencils.
 Use --hits to reuse the target scanner's hit0, hit1, ... streams.
 --output keeps all regenerated streams. Requires a little-endian host.
 """
@@ -112,6 +114,69 @@ RECOVERY = {
 }
 
 
+FORWARD = {
+    32: 157061,
+    33: 199242,
+    34: 252635,
+    35: 318104,
+    36: 400394,
+    37: 453784,
+    38: 489170,
+    39: 516883,
+    46: 540792,
+    47: 560060,
+    48: 574558,
+    49: 585653,
+    50: 593059,
+    51: 596052,
+    110: 595975,
+    111: 592273,
+    3: 587049,
+    6: 579083,
+    7: 569269,
+    8: 558231,
+}
+
+FORWARD_DIGEST = 'fc9b41be3c60181204d06f9042d9e1a45e7ab7fcb85ac4ed961b82d8f86b20fc'
+
+
+def supplementary(pivots, tags, block):
+    """Use only pivots before the first stall, then one pencil per residual label."""
+    from check_1229_q256_block import DATA, polynomial, support
+
+    known = bytearray(1 << 30)
+    with tags.open('rb') as stream:
+        if stream.readinto(known) != len(known):
+            raise ArithmeticError('exclusion table')
+    if 134215680 - (len(known)-known.count(0)) != 7671640:
+        raise ArithmeticError('complement count')
+    prefix = 7196168
+    with pivots.open('rb') as stream:
+        for _, h in struct.iter_unpack('<2I', stream.read(8*prefix)):
+            if known[h >> 2]:
+                raise ArithmeticError('repeated or excluded pivot')
+            known[h >> 2] = 1
+    cert = DATA/'degree-1229-q256-residual.txt'
+    targets = set()
+    for line in cert.read_text().splitlines():
+        h, a, n = map(int, line.split())
+        if not 0 <= n < 65536 or not 0 <= h < 2**32:
+            raise ArithmeticError('pencil parameters')
+        target = polynomial(2**32+h)
+        if h in targets or target.factor()[1] != [(target, 1)]:
+            raise ArithmeticError('target label')
+        labels = support(h, a, n, True)
+        if {v for v in labels if not known[v >> 2]} != {h}:
+            raise ArithmeticError('unresolved support')
+        targets.add(h)
+    if len(targets) != 477:
+        raise ArithmeticError('target count')
+    with block.open() as stream:
+        if any(int(line.split()[0]) in targets for line in stream):
+            raise ArithmeticError('block overlap')
+    return prefix+len(targets)
+
+
 def samples(hit, rows):
     def substitute(f):
         return sum((f[i]*H**i*L**(4-i) for i in range(f.degree()+1)), RING.zero())
@@ -200,6 +265,8 @@ def run(args, path):
     mode = ['--ordered'] if args.classes >= 7 else []
     if args.recover:
         mode = ['--recover', *maps, (args.hits or path)/'hit', *mode]
+    if args.forward:
+        mode.insert(0, '--minimum')
     result = subprocess.check_output([args.trace.resolve(), *mode, cubic, full, table, block, tags,
                                       *streams], text=True)
     print(result, end='', flush=True)
@@ -208,12 +275,37 @@ def run(args, path):
     if args.recover:
         rows = [line.split() for line in result.splitlines() if line.startswith('source class ')]
         counts = [(int(z[2]), int(z[4]), int(z[6])) for z in rows]
-        if counts != [(a, m, r) for a, (m, r) in list(RECOVERY.items())[:args.classes]]:
+        expected_rows = [(a, m, r) for a, (m, r) in list(RECOVERY.items())[:args.classes]]
+        if args.forward:
+            stats = [line.split() for line in result.splitlines() if line.startswith('forward ')]
+            if [(int(z[1]), int(z[3]), int(z[5])) for z in stats] != [
+                    (a, FORWARD[a], r) for a, m, r in expected_rows]:
+                raise ArithmeticError('forward and reverse counts')
+            expected_rows = [(a, m, max(r, FORWARD[a])) for a, m, r in expected_rows]
+        if counts != expected_rows:
             raise ArithmeticError('source pivots')
         expected += sum(r for a, m, r in counts)
     check_digest(tags, tags_digest)
-    subprocess.run([args.peel.resolve(), paired, cubic, full, args.bulk/'product.txt',
-                    args.bulk/'seroussi.txt', pivots, tags], check=True)
+    cmd = [args.peel.resolve(), paired, cubic, full, args.bulk/'product.txt',
+           args.bulk/'seroussi.txt', pivots, tags]
+    if args.forward:
+        cmd.insert(1, '--minimum')
+        paired_log = subprocess.check_output(cmd, text=True)
+        print(paired_log, end='', flush=True)
+        for line in ('labels 7196645 occurrences 54892355',
+                     'first stall 7196168 columns 477 rows 240 occurrences 480',
+                     'pivots 7196408'):
+            if line not in paired_log.splitlines():
+                raise ArithmeticError('paired counts')
+        check_digest(pivots, FORWARD_DIGEST)
+        if other+pivots.stat().st_size//8 != 91564446:
+            raise ArithmeticError('forward total')
+        total = other+supplementary(pivots, tags, block)
+        if total != 91564683:
+            raise ArithmeticError('supplementary total')
+        print('Combined pivots', total, 'remaining', 134215680-total)
+        return
+    subprocess.run(cmd, check=True)
     check_digest(pivots, pivots_digest)
     total = other+pivots.stat().st_size//8
     if total != expected:
@@ -228,7 +320,10 @@ if __name__ == '__main__':
         parser.add_argument(name, type=Path)
     parser.add_argument('--classes', type=int, choices=sorted(EXPECTED), default=3)
     parser.add_argument('--recover', action='store_true')
+    parser.add_argument('--forward', action='store_true')
     args = parser.parse_args()
+    if args.forward and not (args.recover and args.classes == 20):
+        parser.error('--forward requires --classes 20 --recover')
     if args.recover and args.classes not in (16, 20):
         parser.error('--recover requires --classes 16 or 20')
     if args.output:

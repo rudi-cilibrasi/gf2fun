@@ -1,0 +1,139 @@
+\clearpage
+\section{Solving the paired equations in forward order}
+\label{sec:1229-q256-forward}
+
+\begin{theorem}
+Using the twenty classes of Section~\ref{sec:1229-q256-twenty},
+42650997 degree-32 values and the same 699252 linear norms
+suffice for the product and Seroussi roots.
+\end{theorem}
+
+\paragraph{Forward substitution.}
+Use the same lists of occurrences. For the source systems
+these are the free component indices in the marked equations
+of Section~\ref{sec:1229-q256-recover}. For the paired system
+these are the labels outside the exclusion table. An isolated
+occurrence has a unit coefficient modulo \(G\) in either case.
+
+Initially every column in the list is unavailable. Choose a
+row minimizing the positive number of unavailable occurrences,
+counting repetitions. Take the first unavailable column occurring
+exactly once in that row as pivot, if one exists. Supply the
+other unavailable columns in the row as inputs, then solve
+for the pivot. If there is no pivot, supply all its unavailable
+columns. All these columns become available. Continue until
+no row has any unavailable occurrence. Supply any columns
+absent from the lists separately.
+
+Each pivot occurs once in its own row, and no pivot can occur
+in an earlier selected row since that would have made its
+column available. Check both conditions again against the
+original lists. Thus all omitted inputs can be recovered in
+selection order. This argument does not require a rank
+estimate for a random matrix or a field structure on the
+exponents.
+
+\clearpage
+\paragraph{Tie rules.}
+Keep a list for each positive count. Insert at the front,
+initially visiting rows in scan order. Select the front of
+the list with smallest positive count. For each newly
+available column, in order of first occurrence in the
+selected row, visit all its occurrences in decreasing row
+index. For each occurrence remove the row from its current
+list, decrement its count and reinsert at the front if
+the count is still positive. This includes updates to the
+selected row itself.
+
+For each source class choose the better of this method
+and the previous reverse removal on the same marked rows.
+Within a row retain increasing byte order as before.
+The entries count pivots in each direction.
+\[
+\begin{array}{r|r|r@{\qquad}r|r|r}
+a&\text{reverse}&\text{forward}&a&\text{reverse}&\text{forward}\\\hline
+32&157061&157061&48&431342&574558\\
+33&199242&199242&49&423107&585653\\
+34&252635&252635&50&414121&593059\\
+35&318104&318104&51&403581&596052\\
+36&400479&400394&110&393546&595975\\
+37&448673&453784&111&383368&592273\\
+38&449696&489170&3&372960&587049\\
+39&446859&516883&6&362522&579083\\
+46&442930&540792&7&352498&569269\\
+47&437434&560060&8&341886&558231
+\end{array}
+\]
+Only class 36 strictly prefers reverse removal. The sum
+of the twenty maxima is 9719412. Each stage supplies
+exactly the same full class to the short calculation after
+recovery, so its effect on all later stages is unchanged.
+
+\clearpage
+\paragraph{Paired equations.}
+In each row visit the source labels first in increasing
+byte order of \(t\), then the compact labels in their
+stored order. The 14671596 rows contain 54892355
+occurrences after exclusion, on 7196645 distinct labels.
+Forward substitution gives 7196408 pivots, including
+6831987 on the source side and 364421 on the compact side.
+This leaves only 237 of the occurring labels as inputs.
+
+This count is optimal for the paired system with the given
+exclusion. Just before first selecting a row with more than
+one unavailable occurrence, 7196168 pivots have been taken.
+The 477 remaining columns have 480 occurrences in just 240
+rows. Over any field of prime order dividing \(G\), the
+rank on those columns is at most 240. The full rank is
+therefore at most \(7196168+240=7196408\), attained by the
+triangular calculation. In particular the gap of 237 cannot
+be removed by reordering these equations.
+
+\paragraph{Adding pencils.}
+Stop at the first stall and replace the last 240 paired
+pivots. For each of the 477 columns take the archived monic
+quartic \(U\) and \(V=T^3+eT+f\). Use the identity of
+Section~\ref{sec:1229-q256-block}. Factor the compact norm
+and inspect all 256 quartics \(U+kV\). Check that the target
+is the only label outside the exclusion and the initial
+7196168 pivots. The coefficient \(256j-k'\), counting
+compact and source occurrences, is a unit by the same
+section. Each such equation therefore resolves its target
+separately. All 477 targets avoid the original block.
+
+\clearpage
+\paragraph{Combined count.}
+Every degree-32 label outside the exclusion table can now
+be recovered. Indeed this complement contains
+\[
+               7196645+474995=7671640
+\]
+labels by direct count. The initial paired pivots, the
+supplementary targets and the remaining block pivots are
+disjoint and give precisely this many labels. Solve the
+block last, retaining the original order as before.
+
+The short and source systems together give
+\[
+          74145120+28510+1+9719412=83893043
+\]
+pivots. The final count is
+\[
+             83893043+7671640=91564683.
+\]
+Thus 42650997 inputs out of the original 134215680 labels
+remain. These all lie inside the exclusion table.
+Computing the orders of the two sparse roots remains open.
+
+\paragraph{Verification.}
+Use the command of Section~\ref{sec:1229-q256-twenty}
+with \texttt{--classes 20 --recover --forward}, rebuilding
+the trace and paired executables. Both use
+\path{scripts/q256_minimum_rows.hpp}. The verifier checks
+the forward and reverse counts separately and the full
+paired pivot stream before replacing its suffix.
+Each row of \path{data/degree-1229-q256-residual.txt}
+gives the low binary mask, the four lower coefficients
+of \(U\) in increasing degree starting at the low byte,
+and \(256e+f\). The verifier checks all 477 field identities
+and their supports with independent polynomial arithmetic.

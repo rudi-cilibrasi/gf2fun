@@ -1,3 +1,4 @@
+#include "q256_minimum_rows.hpp"
 // g++ -O3 -std=c++17 -march=native check_1229_q256_trace.cpp -o trace
 #include "q256_bulk_rows.hpp"
 #include <array>
@@ -206,7 +207,8 @@ struct Forest {
 // Before fixing the new class, project equations with a known compact
 // side onto the still free source components. Count occurrences, even
 // if signs differ. A pivot with just one occurrence has coefficient +/-1.
-U recover(Forest &g, U a, const std::string &prefix, const std::string &hits, const char *compact) {
+U recover(bool minimum, Forest &g, U a, const std::string &prefix, const std::string &hits,
+          const char *compact) {
     using namespace std;
     vector<U> map(1 << 24), keys;
     ifstream file(prefix + to_string(a), ios::binary);
@@ -261,6 +263,7 @@ U recover(Forest &g, U a, const std::string &prefix, const std::string &hits, co
     }
     check(in.eof() && !in.gcount() && hit.peek() == EOF);
     U count = offset.size() - 1;
+    U forward = minimum ? minimum_rows(offset, rows, deg, [](U, U) {}) : 0;
     vector<U> queue, order(count), pivot(n + 1);
     for (U v = 1; v <= n; v++)
         if (deg[v] == 1)
@@ -312,11 +315,20 @@ U recover(Forest &g, U a, const std::string &prefix, const std::string &hits, co
             check(occ == 1);
         }
 
+    if (minimum)
+        cout << "forward " << a << " rank " << forward << " reverse " << rank << endl;
+    rank = max(rank, forward);
     cout << "source class " << a << " usable " << count << " recovered " << rank << endl;
     return rank;
 }
 int main(int argc, char **argv) {
     std::string maps, hits;
+    bool minimum = argc > 1 && std::string(argv[1]) == "--minimum";
+    if (minimum) {
+        argc--;
+        argv++;
+        check(argc > 3 && std::string(argv[1]) == "--recover");
+    }
     U recovered = 0;
     if (argc > 3 && std::string(argv[1]) == "--recover") {
         maps = argv[2];
@@ -386,7 +398,8 @@ int main(int argc, char **argv) {
             // the new source class. All other labels in it are now known.
             unsigned code = cores[i - 6] + 1;
             if (!maps.empty())
-                recovered += recover(g, code - 1, maps, hits + std::to_string(i - 6), argv[i]);
+                recovered +=
+                    recover(minimum, g, code - 1, maps, hits + std::to_string(i - 6), argv[i]);
             U parameters = 0, saved = 0;
             for (U j = 0; j < tags.size(); ++j) {
                 if (tags[j] != code)
