@@ -1,0 +1,91 @@
+\clearpage
+\section{Sampling generators around a fixed core in degree 1229}
+\label{sec:1229-core-sampling}
+
+For a list of 1600 masks the uniform lower bound in
+Section~\ref{sec:1229-pair-omissions} was \(1/64\). We can
+guarantee more than one chance in four by fixing 823 of the
+masks before drawing the other 777.
+
+Use the 3200 inputs \(F\) and the first signed triple weights
+of that section. Sort \(F\setminus\{2\}\) by decreasing
+\(w(S_i)\), breaking ties by increasing mask. The core consists
+of mask 2 and the first \(k\) positions in this order.
+
+\begin{theorem}
+Fix the core and draw \(s-k-1\) further masks uniformly without
+replacement from the remaining \(3199-k\). The probability that
+the \(s\) period values generate the full multiplicative group
+exceeds the indicated bound. Furthermore, deleting any fewer
+than \(r\) noncore masks from the original 3200 leaves index
+one or prime.
+\[
+\begin{array}{r|r|r|r|r}
+s & k & r & \text{draws} & \text{lower bound}\\\hline
+ 800&284&5&515&0.000016\\
+1000&284&5&715&0.000486\\
+1200&684&9&515&0.005842\\
+1400&822&11&577&0.060271\\
+1600&822&11&777&0.259540\\
+2000&684&9&1315&0.506396\\
+2350&593&7&1756&0.664247\\
+2600&284&5&2315&0.777336\\
+2880&284&5&2595&0.888696\\
+3000&134&4&2865&0.931675
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Write \(c_j\) for the weight in position \(j\), starting at 1.
+For every row, integer arithmetic verifies
+\[
+ \left(A-1227Z-\sum_{j=k+1}^{k+r-1}c_j\right)J^2>P(T),
+ \qquad J=3847788903757423143829.
+\]
+The sum bounds the union loss of any \(r-1\) or fewer
+noncore omissions. The index divides \(C\) because mask 2
+remains. The directed inequality therefore gives index below
+\(J^2\), proving the deletion claim.
+
+\clearpage
+For each prime divisor of \(C\), mark all masks outside its
+index-prime subgroup. Ignore primes already hit by the core.
+Each remaining marked set is nonempty, and the union of any
+two has size at least \(r\). Indeed, deleting that union leaves
+index divisible by both primes. There are at most thirteen
+sets since \(J^{14}>C\).
+
+Let \(a\) be the smallest size capped at \(\lceil r/2\rceil\),
+using the cap if there are no sets. Keep just \(a\) marks in
+a smallest set. In every other set we may keep just
+\(b=\max(a,r-a)\) marks. When the cap is active this follows
+from minimality, and otherwise it follows from the union bound
+on sizes. Add missing constraints to obtain one set of size
+\(a\) and twelve of size \(b\). These changes can only decrease
+the probability of hitting every set.
+
+Put \(n=3199-k\), \(h=s-k-1\). We have \(a+12b\le n\), so
+the fresh-position exchange of
+Section~\ref{sec:1229-pair-omissions} applies to the complements
+of the draws. It shows that making all thirteen sets disjoint
+can only decrease the count further. Excluding misses of the
+twelve \(b\)-sets while requiring a hit on the \(a\)-set gives
+the lower bound
+\[
+ \frac{1}{\binom nh}
+ \min_{1\le a\le\lceil r/2\rceil}
+ \sum_{j=0}^{12}(-1)^j\binom{12}j
+ \left(\binom{n-jb}h-\binom{n-jb-a}h\right).
+\]
+Exact evaluation gives the table. For \(s=1400\) the minimum
+occurs at \(a=5\), whereas for \(s=1600\) the same core gives
+a minimum at \(a=1\).
+\end{proof}
+
+Run \path{scripts/check_1229_core_sampling.py} with
+\texttt{--size 1600 --core fixed.txt --pool pool.txt} to export
+the two parts. The count concerns generation in the period
+field. It neither identifies successful draws nor supplies
+the projected logarithms needed to transfer generation to
+a particular sparse root.
