@@ -1,0 +1,199 @@
+\clearpage
+\section{Translated directions and an additive basis of 89 powers}
+\label{sec:1229-translated-directions}
+\begin{theorem}
+Fix any root $r$ of any irreducible binary pentanomial of degree
+1229. Every element of $\mathbb F_{2^{1229}}$ is a sum of at most
+89 powers of $r$. Exactly 90 powers also suffice with repetitions.
+If $r$ passes all four known prime tests, exactly 82 suffice.
+For taps $(27,50,77)$ the bound is 78, and for
+$(2,6,15)$, $(166,249,332)$ and $(332,726,1089)$ it is 76.
+The same holds for the reciprocal polynomials.
+\end{theorem}
+
+We give the general direction estimate first. The idea is to
+put two translates on one axis of a Cartesian product. This forces
+a lower bound even when ordinary direction estimates encounter
+vanishing coefficients in small characteristic. For background
+on the R\'edei polynomial method for grids see
+\href{https://math.colgate.edu/~integers/v51/v51.pdf}{Yip, Integers
+21 (2021), A51}.
+
+\paragraph{Translated direction lemma.}
+Let $H$ be a multiplicative subgroup of size $m>1$ spanning a
+finite field $\mathbb F_q$ additively. Let $A$ be a nonempty
+subset satisfying $HA=A$, and $B=A\cup(A+1)$. Omitting zero
+denominators, put
+\[
+                 D=(B-B)/(H-H).
+\]
+Then $|D|\ge\min(q,m|A|)$.
+
+\begin{proof}
+Suppose $|D|<q$. Divide $X^q-X$ by
+\[
+       \prod_{b\in B,\ h\in H}(X-b-Yh)
+\]
+in $\mathbb F_q[Y][X]$ and write $R(X,Y)$ for the remainder.
+Its total degree is at most $q$ by monic division. For $y\notin D$
+all the roots $b+yh$ are distinct and belong to the field, so
+$R(X,y)=0$. The coefficient of $X^i$ has degree at most $q-i$
+in $Y$ and vanishes at $q-|D|$ points. Thus $\deg_X R\le|D|$.
+
+\clearpage
+Suppose also $|D|<m|A|$. Set $U(X)=R(X,0)$.
+For every $b\in B$ we have
+\[
+             U(X)\equiv X^q-X\pmod{(X-b)^m}.
+\]
+On $A$ alone these conditions specify at most one polynomial
+of degree less than $m|A|$. Both $U(X+1)$ and $h^{-1}U(hX)$
+for every $h\in H$ satisfy them on $A$. Here we use
+$A+1\subseteq B$ and $hA=A$, respectively.
+Consequently $U$ is invariant under translation by one and hence
+by every $h\in H$, by scaling. It is constant on the field, so
+constant as a polynomial since its degree is below $q$.
+This contradicts the nonzero linear coefficient of $X^q-X$
+at each $b$ since $m>1$.
+\end{proof}
+
+\paragraph{From directions to growth.}
+Now assume characteristic two. Put $G=q-1$, $A=jH$ for $j\ge1$,
+$v_j=|A|$, $L=\min(G,mv_j)$.
+The following alternative holds, with the same choice working
+for every nonempty $X\subseteq A$.
+\begin{enumerate}
+\item $|X+(3j+1)H|\ge m|X|$, or
+\item $|X+3jH|\ge |X|L/(2v_j)$.
+\end{enumerate}
+
+Indeed, if some $\lambda\in D$ lies outside $(A+A)/(H+H)$,
+we must have $\lambda=(a+1)/b$ with $a\in2jH$ and
+$b=h+h'\ne0$ for $h,h'\in H$. Then $x+\lambda y$ is injective
+on $X\times H$. Multiplying by $b/h$ places its image in
+$X+jH+(2j+1)H$, as required.
+
+Otherwise there are at least $L$ nonzero slopes in $(A+A)/(H+H)$.
+To see the count when $|D|<q$, note that this latter ratio set
+is invariant under $H$, so its nonzero size is divisible by $m$.
+The lemma gives at least $mv_j-1$ nonzero elements, which rounds
+up to $mv_j$. When $D$ is the field all $G$ slopes are available.
+
+\clearpage
+Write $u=|X|$. Averaging the number of collisions of $x+\lambda y$
+over these slopes gives at most
+\[
+              um\left(1+\frac{(u-1)(m-1)}{L}\right).
+\]
+Each ordered pair differing in both entries contributes at most
+once. By Cauchy--Schwarz some image therefore has size at least
+$um/(1+um/L)\ge uL/(2v_j)$, using $u\le v_j$ and $L\le mv_j$.
+Now $\lambda=a/b$, so the same scaling puts the image in $X+3jH$.
+
+Choose $X$ minimizing $|X+H|/|X|$ as in
+Section~\ref{sec:1229-long-covers}. The upper bound for
+$|X+tH|/|X|$ is $(v_{j+1}/v_j)^t$. Since the sizes are
+nondecreasing by translation we obtain
+\[
+ v_{j+1}\ge v_j
+       \left(\frac{\min(m,G/v_j)}{2}\right)^{1/(3j+1)} .
+\]
+The right side increases with both $v_j$ and $m$.
+
+\paragraph{Recovering the factor of two.}
+For lower bounds $M\le m$ and $V\le v_j$, set $T=MV$.
+If $M\ge2^{12j+2}$ and $G\ge T2^{12j+1}$, then
+\[
+                         v_{4j+1}\ge T .
+\]
+In the first alternative take $X=A$. In the second take $X=A$
+to get $v_{4j}\ge T/2$. Applying the last growth bound at $4j$
+with inputs $T/2,M$ gives a factor of at least two.
+
+We also use the Pl\"unnecke interpolation from
+Section~\ref{sec:1229-primitive-additive-translates}. For
+$1<k<l$,
+\[
+              v_k^{l-1}\ge m^{l-k}v_l^{k-1}.
+\]
+The starting set $H$ is transitive under multiplication by $H$,
+which gives the required magnification ratios.
+
+\clearpage
+\begin{proof}[Proof of the theorem]
+Take $q=2^{1229}$ and $H=\langle r\rangle$, which contains a
+binary basis. Use the following lower bounds $M$ for $m$.
+Here $K$ is the known four-prime product and $B'$ the bound of
+Section~\ref{sec:1229-floor-70}.
+\[
+\begin{array}{c|l|l}
+ &M&\text{summand lengths}\\\hline
+ 0&(K/36871)\,292303250881593716244481&21,21,21,25\\
+ 1&KB'&20,20,21,21\\
+ 2&K\,125574632080926572544001&17,19,21,21\\
+ 3&K\,1004597056647412580352001&17,17,21,21
+\end{array}
+\]
+In order these apply to all roots, four-test survivors, the product
+candidate, and the Seroussi and seventh-power candidates. See
+Sections~\ref{sec:1229-uniform-order-349},
+\ref{sec:1229-direct-order-interval} and
+\ref{sec:1229-seventh-interval}.
+
+In each row use the following lower bounds with integer floors.
+\[
+ V_1=M,\quad V_5=M^2,\quad V_4=M^{7/4},\quad
+ V_6=V_5(M/2)^{1/16},\quad V_{4j+1}=MV_j\ (j=4,5,6).
+\]
+The factor recovery conditions hold for $j=1,4,5,6$.
+Use interpolation from 21 for lengths 19 and 20.
+Write $P$ for the product of the four listed size bounds.
+In rows 1 through 3 we have $M^2P>q^4$. The invariant-set
+Fourier estimate of Section~\ref{sec:1229-uniform-order-348}
+gives the stated exact lengths. In row 0 we have
+$1229^2 M^2P>24^2q^4$. The sets are also invariant under squaring,
+so Section~\ref{sec:1229-fourier-cancellation} gives length 88
+with either zero or one extra power, and separately with either
+zero or two extra powers. In the latter case pad by two equal
+powers when needed.
+\end{proof}
+
+\clearpage
+\paragraph{Primitive runs with fewer summands.}
+The same bounds shorten the expressions needed to attain the optimal
+primitive runs of Section~\ref{sec:1229-primitive-runs}. For each
+fixed root in the indicated row, more than $2^b$ distinct starts
+$z$ give a run $z,zr,\ldots,zr^{p-2}$ of primitive elements, with
+\emph{every} term a sum of exactly $k$ powers of $r$. Here $p$
+is the smallest prime dividing $|H|$.
+\[
+\begin{array}{c|r|r|r}
+\text{row}&p&k&b\\\hline
+0&36871&6&681\\
+0&46703&6&683\\
+1&36871&6&695\\
+2&36871&5&616\\
+3&36871&5&623\\
+3&36871&6&715
+\end{array}
+\]
+Indeed set $V=V_{k-1}$. Applying the fourth moment bound to
+$r+(k-1)H$ gives a primitive fraction of at least
+\[
+ 1-\frac1V-\sum_{\ell\mid K\ \mathrm{prime}}\frac1\ell
+ -\frac{13}{B}
+ -17\left(\frac{2q/M^2+3\sqrt q}{V}\right)^{1/4},
+\]
+where $B$ is the earlier floor of Section~\ref{sec:1229-floor-69}.
+Multiply this by $V$ and by the lower bound
+\[
+ \frac1p\left(1-\frac{13(p-1)}{B'}\right)
+ \prod_{\substack{\ell\mid K\ \mathrm{prime}\\\ell>p}}
+ \left(1-\frac{p-1}{\ell}\right)
+\]
+for the fraction of optimal starts in any $H$-coset containing a
+primitive element. Each such coset meeting $kH$ lies wholly in
+$kH$. This proves the counts without assuming $r$ itself primitive.
+
+Run \path{scripts/check_1229_translated_directions.py} for the
+integer comparisons and 171 small-field checks of the direction lemma.
