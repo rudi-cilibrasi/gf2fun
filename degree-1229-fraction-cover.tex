@@ -1,0 +1,122 @@
+\clearpage
+\section{A universal height bound using 210 logged factors}
+\label{sec:1229-fraction-cover}
+
+In the generator field of Section~\ref{sec:1229-complete-factor-base-logs},
+order the 52488 binary irreducibles of degrees dividing 20 by increasing
+integer mask. Take only the first $m=210$, denoted by $P_i$ with
+$d_i=\deg P_i$. Thus $P_1=T$ and the counts in degrees $1,2,4,5,10,20$
+are $2,1,3,6,99,99$, respectively.
+Every $P_i(g)$ is primitive. Use only products of these polynomials
+with arbitrary multiplicity on each side of a fraction.
+Let $H_{\rm all}$ and $H_{\rm prim}$ be the minimum heights needed
+to represent all nonzero field elements and all primitive elements,
+respectively, by evaluating such fractions at $g$.
+
+\begin{theorem}
+With height measured by the larger of the two degrees,
+\[
+           15001\le H_{\rm prim}\le H_{\rm all}\le 196731 .
+\]
+Every nonzero element can also be written as a quotient of two
+primitive evaluations at height at most 196765 if common factors
+are permitted.
+\end{theorem}
+
+In particular the 210 factors suffice for every degree-1229
+pentanomial root. A signed exponent vector $a$ representing such a
+root gives its exact order as
+\[
+           G/\gcd\left(G,\sum_i a_i e_i\right),\qquad
+           G=2^{1229}-1,\quad e_i=\log_g P_i(g).
+\]
+One can verify a proposed representation without knowing the root
+logarithm. The construction below takes the logarithm as input, so
+the existence bound does not compute one for a sparse root.
+
+\paragraph{Lower bound.}
+Set $F(Z)=\prod_i(1-Z^{d_i})$, $\mu_j=[Z^j]F$ and
+$S_j=[Z^j]((1-Z)F)^{-1}$ with $S_j=0$ for $j<0$.
+Unique factorization and removal of common factors give exactly
+\[
+                R(h)=\sum_{j=0}^{3016}\mu_j S_{h-j}^2
+\]
+different reduced formal fractions. In fact $\sum_i d_i=3016$.
+The count satisfies
+\[
+            R(15000)<0.9984G<\varphi(G)\le G<R(15001).
+\]
+For the totient bound use the union bound over the four known primes
+and at most thirteen others exceeding $2^{70}$ by
+Section~\ref{sec:1229-floor-70}. Collisions after evaluation can
+only decrease the number of represented values.
+
+\clearpage
+\paragraph{A lattice in degree coordinates.}
+Use rows $w=(d_i a_i)_i$ and put
+\[
+  \widehat w=(w,-\textstyle\sum_i w_i),\qquad
+  L=\{w:a\in\mathbb Z^m,\ \textstyle\sum_i a_i e_i=0\bmod G\}.
+\]
+The kernel in exponent coordinates has index $G$ because $e_1=1$.
+The archived matrix $B$ has every row in $L$ and absolute determinant
+$G\prod_i d_i$, so its rows form a basis. To find such a matrix one
+can start with the row $(G,0,\ldots,0)$ and the rows having $e_i$
+in column 1 and $-d_i$ in column $i$ for $i>1$. We used lattice
+reduction, including block reduction on the extended rows
+$\widehat w$. Only the final integer matrix enters the proof.
+
+Let $\Delta_i$ be the leading Gram determinants of the extended
+rows, with $\Delta_0=1$. The orthogonalized rows $b_i^*$ have squared
+lengths $\Delta_i/\Delta_{i-1}$. For a target $g^k$ start with
+$w=(k,0,\ldots,0)$ and subtract basis rows with integer multipliers
+in descending order. At step $i$ round
+$\langle\widehat w,b_i^*\rangle/\|b_i^*\|^2$ to the nearest integer.
+The earlier rows are orthogonal to $b_i^*$, so the resulting vector
+has
+\[
+      \|\widehat w\|^2\le\frac14\sum_{i=1}^m
+                        \frac{\Delta_i}{\Delta_{i-1}} .
+\]
+The appended coordinate balances the two degrees exactly. When
+positive exponents are placed upstairs and negative ones downstairs,
+the height is $\|\widehat w\|_1/2$. Cauchy--Schwarz and exact
+fraction-free elimination now give
+\[
+ h\le\left\lfloor
+ \sqrt{\frac{211}{16}\sum_{i=1}^{210}\frac{\Delta_i}{\Delta_{i-1}}}
+ \right\rfloor=196731 .
+\]
+
+Finally multiply both sides by $T^s$ for $0\le s\le34$.
+Each prime divisor of $G$ excludes at most one shift for each side,
+since all these primes exceed 34. At most 34 shifts are excluded,
+which proves the simultaneous assertion.
+
+\clearpage
+\paragraph{Replaying the reduction.}
+The certificate \path{data/degree-1229-fraction-cover.json.gz}
+contains the $210$ rows before appending the balancing coordinate.
+Run \path{scripts/check_1229_fraction_cover.py} with the same logarithm
+tables as Section~\ref{sec:1229-complete-factor-base-logs}.
+The script checks all 210 congruences, the index and the leading
+minors, including the final check
+\[
+       \Delta_m=(m+1)\left(G\prod_i d_i\right)^2
+\]
+from the determinant of the metric $I+\mathbf1\mathbf1^{\mathsf T}$.
+It also computes both formal counts by multiplying the factors of
+$F$ and the geometric series for $1/F$ through the needed degrees.
+
+For a numerical example take the root $r$ with taps $(27,50,77)$
+in Section~\ref{sec:1229-three-prime-logarithms}. For
+$M=18155210416805005140772877421329$, the verified partial logarithm
+gives
+\[
+    r^{G/M}=g^{13465081249102419634202423233850\,G/M}.
+\]
+The default replay writes this projection as a reduced fraction
+with numerator degree 83745 and denominator degree 84109.
+Both evaluations are primitive before applying any common shift.
+For another exponent use \verb|--log| followed by its decimal value
+to emit the signed powers keyed by hexadecimal polynomial mask.
