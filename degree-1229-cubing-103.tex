@@ -1,0 +1,186 @@
+\clearpage
+\section{An order or period bound for every sparse root}
+\label{sec:1229-cubing-103}
+
+Keep \(G=2^{1229}-1=KC\). For a root \(r\) of any irreducible
+binary pentanomial of degree 1229 let \(m=\ord(r)\) and let
+\(T\) be its period under cubing, even up to conjugacy and
+inversion.
+\begin{theorem}
+At least one inequality in the applicable row holds.
+\[
+\begin{array}{l|cc}
+ &\text{order}&\text{cubing period}\\\hline
+ \text{any root}&m>2^{374}&T>2^{304}\\
+ \text{four-test survivor}&m>2^{389}&T>2^{308}
+\end{array}
+\]
+If \(m\) contains a prime divisor of \(C\) through \(2^{103}\)
+then the period inequality holds. If \(\omega(C)=13\) and
+\(r\) is primitive then \(T>2^{664}\), improving to \(2^{783}\)
+if one prime factor of \(C\) exceeds \(2^{76}\).
+\end{theorem}
+
+\paragraph{Removing the known periods.}
+Let \(L_a=\operatorname{lcm}(1,\ldots,a)\). Write \(A\) for
+the least common multiple of the four known signed orders
+of Section~\ref{sec:1229-cube-period}. Thus
+\[
+ A=16\cdot3\cdot5\cdot7\cdot19\cdot227\cdot1987\cdot R_1R_2R_3,
+\]
+where the last three primes in increasing order are
+\[
+ 36202654120499,\quad357444374852926367,\quad
+ 2121364923632841668784432462661.
+\]
+Put \(D=\operatorname{lcm}(L_{61},227,1987)\) and
+\(U=726014524675958736\). We first prove, for every \(p\mid C\)
+prime, that
+\[
+                 \ord_p(3^{2458D})>U .
+\]
+
+\clearpage
+For the base \(3^{2458L_{3842}}\) we complete two more
+windows following Section~\ref{sec:1229-order-358182}.
+The requested endpoints are \((4998+377i)10^{14}\) for
+\(i=4,5,6\). The effective ranges are
+\[
+\begin{array}{rr}
+650599998924927834&688314524830921206\\
+688299998769965364&726014524675958736 .
+\end{array}
+\]
+All 176 products are units modulo \(C\). This extends the
+exclusion of prime orders in the tested range to \(U\).
+
+Set \(d=\ord_p(3^{2458})\), \(g=\gcd(d,D)\) and suppose that
+\(s=d/g\le U\). The order of the base \(y\) of
+Section~\ref{sec:1229-common-period} divides \(s\), since
+its exponent includes every required small prime power of
+\(D\). It exceeds \(E=156032892854052\) and is prime or
+greater than \(2^{65}\). Thus \(s=bq\) for a prime \(q>E\).
+The following table records three successive window tests.
+\[
+\begin{array}{r|r|r|r}
+ q\text{ above}&b\text{ at most}&a&q\text{ now above}\\\hline
+ E&4652&2955727&405344966936976\\
+ 405344966936976&1791&307395&8100000000000000\\
+ 8100000000000000&89&3842&U
+\end{array}
+\]
+In a row with cap \(c\) on \(b\), test whether
+\(DL_c\mid L_a\) by comparing prime powers. The only
+failure is \(1987^2\) in the first row. Unless \(1987\mid b\)
+in that row, \(gb\mid L_a\). Therefore \(3^{2458L_a}\)
+has order \(q\), since \(d=gbq\) and \(q>a\).
+Use the effective endpoints of Sections~\ref{sec:1229-shapes-75}
+and \ref{sec:1229-shapes-76} and the new continuation above.
+All wheels are coprime to \(q\).
+
+\clearpage
+In the exceptional case \(b\) is 1987 or \(2\cdot1987\).
+Here \(gb\mid1987L_{3842}\), so the base
+\(3^{2458\cdot1987L_{3842}}\) has order \(q\).
+A further GMP-ECM window for this base covers
+\[
+            [156000000000000,366000000000000] .
+\]
+All 35 products are units. Since \(E<q\le U/1987\)
+this is impossible. The other cases led to \(q>U\),
+proving the assertion for \(D\).
+
+\paragraph{Passing to the full known period.}
+Suppose \(\ord_p(3^{2458A})\le U\). If none of the three
+\(R_i\) divides \(d\), then \(\gcd(d,A)\mid D\), contradicting
+the preceding bound. Thus some \(R_i\mid d\), and
+\[
+ p-1\ge2458d=2458\gcd(d,A)\ord_p(3^{2458A})
+               >2458R_1 E>2^{103}.
+\]
+The strict inequality uses the order of \(y\) again.
+
+Choose any prime \(p\mid\gcd(m,C)\), possible by the
+uniform order bound. If the displayed large prime bound holds
+then \(m\ge Kp/46703\), or \(m\ge Kp\) for a survivor,
+giving the order column. Otherwise the period of \(3^{2458A}\)
+modulo \(p\) exceeds \(U\). By Section~\ref{sec:1229-cube-period},
+\(T\) is an actual return time and \(2458A_r\mid T\), with
+\(A_r\mid A\) and \(A/A_r\in\{1,5,19\}\).
+Hence \(T/(2458A_r)\) is divisible by that period. This proves
+the second column, using \(A_r=A\) for survivors.
+
+\clearpage
+\paragraph{How many primes can occur across all short periods?}
+Call a root short here if \(s=T/(2458A_r)\le U\). Form the
+least common multiple \(W\) of \(\ord(r^K)\) over \emph{all}
+short roots, including those missing one known prime.
+Then \(W\mid C\) and
+\[
+\begin{array}{c|ccccc}
+ \Omega(C)&\le9&10&11&12&13\\\hline
+ \text{upper bound on }\Omega(W)&8&7&4&2&0 .
+\end{array}
+\]
+Indeed for every prime \(p\mid W\) we have
+\(\ord_p(3^{2458A})\mid s\) for some short root. By the proof
+above \(p>F=2458R_1 E\) and \(p\equiv1\bmod R_i\) for some
+\(i\). For \(n=\Omega(C)\ge10\) and \(h=\Omega(W)\) use
+\(F^h(J+1)^{n-h}\le C\) with
+\(J=4774454899948445631229\).
+If \(n=h=9\), at least one prime must use \(R_2\) or \(R_3\),
+since \(C\bmod R_1=18706451992720\). But then
+\[
+                   C>F^8\cdot2458R_2 E>C ,
+\]
+which proves the remaining entry.
+
+Moreover the short roots partition into at most eight groups
+with coprime cofactor orders between groups. The group label
+can be read off from the return time. For every prime
+\(p\mid\ord(r^K)\), the order of \(y\) modulo \(p\) divides
+\(s\le U\), so is a prime \(q>E\). Since \(E^2>U\) there is
+only one such prime dividing \(s\). Thus two short roots with
+different labels cannot share a cofactor prime. Each group
+uses at least one such prime, proving the count. In fact two
+labels agree exactly when \(\gcd(s_1,s_2)>4652\), because
+\(s_i/q_i\le4652\) and \(q_i>E\). No short period or group
+membership is assumed to have been observed.
+
+\clearpage
+\paragraph{If there are thirteen distinct primes.}
+Use the notation of Section~\ref{sec:1229-order-clusters}.
+At least twelve primes are below \(2^{76}\). Each such prime
+has form \(1+2458tq\) with \(q>U\) by the two completed
+windows, so \(t\le42\). For \(q\le V=1942414523982280566\)
+we still have \(q\bmod15\in\{8,11,13,14\}\).
+
+Here is the finite product calculation strengthening the group
+count of that section. For each unit \(a\bmod60\), lower bound
+\(q\equiv a\bmod60\) by \(u=U\) in the four allowed classes
+modulo 15 and by \(u=V\) otherwise. Collect all \(1\le t\le42\)
+with \(x_t=1+2458ta\) congruent to \(\pm1\bmod8\) and
+coprime to 15. For each nonempty subset of at most thirteen
+of these multipliers record
+\[
+  \left(\#\{t\},\quad\prod_t x_t\bmod120,\quad
+                         \prod_t(1+2458tu)\right).
+\]
+Distinct primes sharing one \(q\) have distinct multipliers,
+so every group occurs. Keep the minimum last entry at each
+pair of keys. This can be done after each multiplier by taking
+it or skipping it, retaining the empty subset until the end.
+
+Combine \(h\) independent groups by adding counts and multiplying
+residues and lower bounds, again retaining minima. For total
+count 13, residue \(C\bmod120\) and \(h\le6\), every retained
+bound exceeds \(5C/3\). For total count 12, any residue and
+\(h\le8\), each bound times \(2^{76}\) exceeds \(3C/2\).
+Thus at least seven distinct \(q\)'s occur, or nine when one
+prime exceeds the cutoff. For a primitive root their product
+times \(2458A\) divides \(T\) as in that section, proving
+the remaining bounds.
+
+Run \path{scripts/check_1229_cubing_103.py} to check the
+archive and arithmetic. Use \texttt{--replay} to regenerate
+the three new windows with GMP-ECM 7.0.5.
