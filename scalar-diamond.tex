@@ -1,0 +1,221 @@
+\clearpage
+\section{A two-dimensional bound for sparse roots in products of subfields}
+\label{sec:scalar-diamond}
+
+Let \(n=ij\) with \(i,j>1\) coprime. A split means that a root is
+\(\alpha\beta\) with the two factors of binary degrees \(i,j\),
+respectively. For an irreducible binary polynomial of weight at most
+five and exponent gcd one, use the notation of
+Section~\ref{sec:scalar-all-parities}. The plane side has the smaller
+degree \(i\), scalar order \(A=\ord(\alpha)\), two repeated pairs
+of exponents and one singleton.
+
+\begin{theorem}\label{thm:scalar-diamond}
+In every such split,
+\[
+                 3i^2/4\le A<2i^2.
+\]
+Away from the dyadic Laurent compositions of
+Section~\ref{sec:scalar-all-parities}, the gcd \(G\) of the two
+positive pair gaps is either \(A\) or \(2A\).
+For the normalized odd-degree three-position problem of
+Section~\ref{sec:three-position-bound}, the bounds improve to
+\[
+               i\le W,\qquad j<2iW,\qquad n<2i^2W\le2W^3 .
+\]
+\end{theorem}
+
+\paragraph{Relations with zero exponent.}
+Let \(y=\beta^d\) have degree \(j\), and suppose
+\[
+            1+y^u=\beta^P,\qquad 1+y^v=\beta^Q ,
+\]
+where \(d,u,v>0\) and \(u,v\) have different odd parts.
+Let \(D\) be the diameter of \(\{0,d,P/u,Q/v\}\).
+We claim
+\[
+           j^2\le 2uvD/\gcd(d,P,Q).                         \tag{1}
+\]
+Consider the lattice of four coordinates
+\[
+              (x,us,vt,-x-us-vt),\qquad x,s,t\in\mathbb Z .
+\]
+Pair these with the slopes \((d,P/u,Q/v,0)\).
+On the kernel of this pairing,
+\(y^x(1+y^u)^s(1+y^v)^t=1\).
+For any nonzero kernel vector the sum of its positive coordinates
+is at least \(j\). In fact, if the sum were smaller, clearing
+denominators would give two polynomials of degrees below \(j\)
+agreeing at \(y\), hence identical. Valuation at zero forces
+\(x=0\). The two binomials have distinct root sets since their odd
+parts differ, forcing \(s=t=0\).
+
+\clearpage
+\paragraph{Projecting the kernel.}
+Drop a coordinate of minimum slope, then subtract that slope from
+all slopes. The remaining three coordinates have lattice covolume
+\(uv\), since omitting any one coordinate instead of the last is
+a unimodular change. Project the kernel to the two coordinates left
+after also dropping one with maximum slope. Denote these two by
+\(a,b\), with shifted slopes \(D\lambda,D\mu\), where
+\(0\le\lambda,\mu\le1\). The omitted coordinates, in order of
+increasing slope, are
+\[
+          -(1-\lambda)a-(1-\mu)b,\qquad -\lambda a-\mu b .
+\]
+Thus the projection is injective on the kernel. The sum of the
+positive coordinates is half the sum of absolute values and is at
+most \(|a|+|b|\).
+
+Write \(h=\gcd(d,P,Q)\). The projected lattice has covolume
+\(uvD/h\). Indeed extend a basis of the kernel by any vector pairing
+to \(h\), giving a basis of the three-dimensional lattice.
+Replace the maximum-slope coordinate by the pairing. This multiplies
+the determinant by \(D\), and expansion along the new row gives
+\(h\) times the projected determinant.
+The open diamond \(|a|+|b|<j/2\) therefore has no two distinct
+points differing by a projected lattice vector. Its area \(j^2/2\)
+cannot exceed the area of a fundamental parallelogram, proving (1).
+
+\paragraph{The two gaps.}
+Write the pairs as \((a,a+uG),(b,b+vG)\) and the singleton as \(c\).
+Take \(d=G,P=c-a,Q=c-b\). As in
+Section~\ref{sec:seven-position-scalar}, the four ratios to the
+singleton show that \(y\) has degree \(j\). We have
+\(uvD\le n\max(u,v)\). Comparisons to slopes zero and \(G\)
+use the endpoints of the two pairs. For \(v\ge u\),
+\[
+           P-(u/v)Q=(1-u/v)c+(u/v)b-a\in[-n,n],
+\]
+and the other ordering interchanges the pairs.
+Thus for different odd parts,
+\(j^2\le2n\max(u,v)\le2n^2/G\), giving \(G\le2i^2\).
+Since \(A\mid G\) is odd and \(A\ge3i^2/4\), we obtain
+\(A<2i^2\) and \(G/A\le2\).
+Equal gaps are excluded. For a dyadic ratio the argument of
+Section~\ref{sec:seven-position-scalar} gives \(3G<4i^2\)
+unless the Laurent composition occurs. In those compositions the
+scalar parameters \((i,A)=(2,3),(4,15)\) satisfy the asserted
+bound directly. In particular, for an odd-degree normalized split
+one recovers \(A\) by removing at most one factor of two from \(G\).
+
+\paragraph{Three positions.}
+Use \(d,u_1,u_2,L_1,L_2\) of Section~\ref{sec:three-position-bound}
+in (1). There \(u_1u_2D\le nW\), so \(j^2\le2nW\), strictly
+by oddness. For a dyadic ratio the same section gives
+\(3j^2/4\le Wn\) or excludes the split. This proves the theorem.
+
+\clearpage
+\section{Coprime subfield exclusions through 100 million odd degrees}
+\label{sec:scalar-diamond-census}
+\begin{theorem}
+For a binary irreducible trinomial or pentanomial the following hold.
+\begin{enumerate}
+\item With exponent gcd one, no root splits across coprime degrees
+\(13\le i<j\) with \(i\le10,000\), or with \(i\) prime and
+\(7\le i\le1,000,000\).
+\item In odd degree and with arbitrary exponent gcd, there is no
+split across coprime degrees \(1<i<j\) with \(i\le10,000\).
+This covers every odd degree up to \(10^8\).
+\item In degree \(pq\) for odd primes \(p<q\), if \(p\le10^6\)
+then the root order has a prime-power divisor \(M\) with
+\(\ord_M(2)=pq\). This covers every odd semiprime of this form
+through \(10^{12}\), with no cutoff on \(q\) for the stated range
+of \(p\).
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Six fractional linear transformations.}
+By Sections~\ref{sec:scalar-composite-census} and
+\ref{sec:scalar-diamond}, a normalized split requires a pair
+\(x,1+x\) generating the cyclic group of order \(A\), with
+\[
+      \ord_A(2)=i,\qquad 3i^2/4\le A<2i^2.
+\]
+In particular \(x\) has degree \(i\).
+For \(i>2\) the six transformations permuting \(0,1,\infty\)
+act freely on \(x\), since a nonidentity fixed point satisfies
+a polynomial of degree at most two. Each transformation preserves
+the generated group, as is immediate for generators \(x\mapsto1+x\)
+and \(x\mapsto1/x\). They commute with Frobenius.
+The subgroup preserving the Frobenius orbit of \(x\) embeds in the
+cyclic group of shifts of that orbit by freeness. Its order thus
+divides \(i\) and is at most three, since the permutation group
+on three symbols has no element of order six. Hence one such
+pair forces at least
+\[
+ L(i)=
+ \begin{cases}
+ 2i&3\mid i,\\
+ 3i&3\nmid i,\ 2\mid i,\\
+ 6i&\gcd(i,6)=1
+ \end{cases}
+\]
+distinct first coordinates.
+
+\paragraph{Short equations.}
+For each \(2^k\bmod A\), \(0\le k<i\), take the odd representative
+\(-A<t<A\) and omit \(t=1\). Since \((1+x)^t=1+x^t\), the
+first coordinates are zeros of
+\[
+ F_t(X)=
+ \begin{cases}
+ (1+X)^t+1+X^t & t>0,\\
+ (1+X)^h(1+X^h)+X^h,\quad h=-t & t<0 .
+ \end{cases}
+\]
+The positive case has a nonzero linear term and the negative
+case has degree \(2h\). Use costs \(t,2h\) respectively.
+Discard the order if any cost is below \(L(i)\), then compute
+the gcd for the two least costs, breaking ties by signed value.
+Discard also if the gcd degree is below \(L(i)\).
+
+\clearpage
+\paragraph{General degrees.}
+Enumerate odd orders below \(2\cdot10^8\) by the prime, lift and
+coprime recurrences in Section~\ref{sec:quadratic-trace-extension}.
+For \(13\le i\le10,000\) there are 482,327 orders in the required
+intervals. Of these, 162,475 reach the gcd calculation.
+For each of the 1,233 remaining gcds, intersect its roots with
+\[
+                     X^A=1,\qquad (1+X)^A=1
+\]
+using modular powers and polynomial gcds. The result is squarefree
+since \(A\) is odd. For each prime \(q\mid A\), divide out
+the common factor satisfying both equations at exponent \(A/q\).
+This deletes exactly the pairs generating a proper subgroup.
+In all cases the final polynomial is one.
+
+\paragraph{Prime degrees.}
+For \(i=p\) an odd prime, every prime divisor of \(A\) has
+order \(p\) for the base two and is \(1\bmod 2p\). Thus \(A\)
+itself is prime because \((2p+1)^2>2p^2\). Enumerate
+\(A=2pk+1\) in the interval, sieving out multiples of odd primes
+below \(p\) up to 1,024. Keep only residues \(1,7\bmod 8\)
+since two has odd order and hence is a quadratic residue.
+Test \(2^p\equiv1\pmod A\) directly. This leaves 3,014 orders
+for odd primes \(p\le10^6\), including \((3,7),(5,31)\).
+For \(p\ge7\) just 114 reach the polynomial gcd. All have
+degree below \(6p\) for that gcd. This proves the normalized
+exclusions.
+
+\paragraph{Removing the exponent gcd.}
+For odd degrees the descent in Section~\ref{sec:odd-scalar-descent}
+would produce a normalized split with both new degrees greater
+than one and dividing the original degrees respectively.
+The smaller new degree is at most the original smaller degree.
+When that is at most 10,000, use the general exclusion above or,
+for degrees below 13, Section~\ref{sec:subfield-square-census}.
+For two distinct odd primes the two degrees must remain unchanged,
+so the prime exclusion also applies. If every prime power in the
+root order had binary degree properly dividing \(pq\), then each
+would divide \(2^p-1\) or \(2^q-1\). This would put the root in
+the product of the two subfields, a contradiction.
+
+\paragraph{Reproduction.}
+Run \path{scripts/check_scalar_diamond.py} with NTL and OpenMP.
+The general order tables use about 1.6 GB. The \texttt{--sample}
+option uses general degrees through 1,000 and primes through 10,000.
+The verifier compares the small prime list with the earlier unsieved
+enumeration, checks small cases by inclusion-exclusion and recovers
+6 and 30 generating points at orders 7 and 31.
