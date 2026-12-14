@@ -1,0 +1,102 @@
+\clearpage
+\section{Extending the ordered calculation to eleven trace classes}
+\label{sec:1229-q256-eleven}
+
+\begin{theorem}
+For the product and Seroussi roots together, 61429637 binary
+degree-32 values and the same 699252 linear norms suffice.
+This saves 11229573 further degree-32 values.
+\end{theorem}
+
+\paragraph{Continuing the substitutions.}
+Return to the end of class 38 in
+Section~\ref{sec:1229-q256-ordered}, before removing any
+degree-one representatives. At this point there are
+39982256 pivots and 4939852 pending equations. Keep the
+signed components and all parameter choices. The subsequent
+removals and the paired and block calculations in that
+section will be replaced in full.
+
+In the same byte representation use the next four least
+orbit representatives of absolute trace one,
+\(39,46,47,48\). Each class again has 4194304 labels.
+For each representative \(a\) use
+\[
+ U=T^4+aT^3+bT+c,\qquad V=T^2+eT+f
+\]
+over all \(2^{32}\) tuples \((b,c,e,f)\). Take one parameter
+for each free component meeting the class as before.
+All quartics \(U+kV\) have the same cubic coefficient, so
+the source values are then determined. Apply the compact
+divisibility test of Section~\ref{sec:1229-q256-trace}.
+The four scans retain 21055717 equations.
+
+\clearpage
+\paragraph{Counts at each stage.}
+The middle two columns count labels in the new class,
+according as they supplied a parameter or were already
+determined when visited.
+\[
+\begin{array}{r|r|r|r}
+a&\text{parameters}&\text{determined}&\text{rows added}\\\hline
+39&3245068&949236&5262403\\
+46&3047860&1146444&5266029\\
+47&2827929&1366375&5266035\\
+48&2587731&1606573&5261250
+\end{array}
+\]
+After each insertion rescan all pending equations to
+stabilization, keeping the order of the previous section.
+This gives the following cumulative counts.
+\[
+\begin{array}{r|r|r}
+a&\text{pivots}&\text{pending}\\\hline
+39&44524569&4279217\\
+46&48963406&3502821\\
+47&53166951&2702569\\
+48&57014408&1971088
+\end{array}
+\]
+Now freeze the signed substitutions. Removing representatives
+occurring in a single row gives 1958253 pivots and leaves
+12835 rows. Applying the same 64-index discard rule and
+resuming removal gives 265 further pivots and discards
+12570 rows. The short equations therefore give
+\[
+ 57014408+1958253+265=58972926
+\]
+pivots including those from the initial system.
+
+\clearpage
+\paragraph{Combining the systems.}
+Exclude the supports of the original short equations,
+the eleven source classes and every compact label in the
+eleven scans. Repeat the paired calculation of
+Section~\ref{sec:1229-q256-completion} with this exclusion.
+It first stalls after 369253 pivots. In all, 2545050
+rows are discarded and 12126546 retained. A second pass
+checks that every retained pivot occurs exactly once in
+its own row and in no later row. This gives a triangular
+system with unit diagonal coefficients up to sign and
+powers of two.
+
+Of the 6461648 labels of Section~\ref{sec:1229-q256-block},
+1686571 lie outside the exclusion. All avoid the paired
+rows by construction. Retain their original substitution
+order, treating the other block labels as available.
+Thus we may solve the short equations first, the paired
+ones in reverse removal order next and the retained block
+last. The total is
+\[
+ 58972926+12126546+1686571=72786043.
+\]
+Subtracting from 134215680 gives the stated count by
+Section~\ref{sec:1229-q256-complete-frontier}. The two root
+orders remain unknown.
+
+\paragraph{Verification.}
+Use \path{scripts/check_1229_q256_trace.py} as in
+Section~\ref{sec:1229-q256-trace} with \texttt{--classes 11}.
+This checks the input and projected streams, samples 176
+field identities and compact factorizations, and checks
+the exclusion table, paired choices and combined total.

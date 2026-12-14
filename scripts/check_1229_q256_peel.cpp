@@ -298,5 +298,5 @@ int main(int argc, char **argv) {
         check(count == 1);
         on_source += std::find(rows[i].labels, rows[i].labels + 3, pivot[i]) == rows[i].labels + 3;
     }
-    std::cout << "source " << on_source << " compact " << R - on_source << "\n";
+    std::cout << "source " << on_source << " compact " << pivots - on_source << "\n";
 }

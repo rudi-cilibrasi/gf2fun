@@ -276,6 +276,8 @@ Updated 14 December 2026. Every positive degree through 1,228 has a verified pri
 
 **Introducing seven quartic trace classes in order saves 15,314,226 additional degree-32 values.** The joint calculation uses each earlier equation as soon as its source is available. It eliminates 61,556,470 values simultaneously, leaving 72,659,210 degree-32 values and 699,252 linear norms for the two degree-1,229 roots. Their orders remain open. [Proof](results.pdf#page=1618) · [Verifier](scripts/check_1229_q256_trace.py) with `--classes 7`
 
+**Eleven trace classes eliminate 72,786,043 degree-32 values simultaneously.** Four more classes save 11,229,573 values, leaving 61,429,637 degree-32 values and 699,252 linear norms for the two degree-1,229 roots. Their orders remain open. [Proof](results.pdf#page=1623) · [Verifier](scripts/check_1229_q256_trace.py) with `--classes 11`
+
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 
 **In every sufficiently large degree $n$, at least $2^{0.54429n}$ primitive binary polynomials have at most $0.219019n$ terms.** The same count holds within that many coefficient changes of any monic constant-one template. Combining two distributions and permuting their positions allows the proof to bound both Fourier generating functions at the same angle. [Proof](results.pdf#page=1122) · [Interval bounds and exact checks](scripts/check_rotated_shells.py)

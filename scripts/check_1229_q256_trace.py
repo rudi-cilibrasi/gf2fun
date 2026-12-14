@@ -2,7 +2,7 @@
 
 Pass target, block, coverage, trace and peel executables, then replay
 directories from bulk (--forest), quartic, paired, coverage and completion.
-Use --classes 7 for the ordered reduction, or 3 for the earlier proof.
+Use --classes 7 or 11 for the ordered reduction, or 3 for the earlier proof.
 Use --hits to reuse the target scanner's hit0, hit1, ... streams.
 --output keeps all regenerated streams. Requires a little-endian host.
 """
@@ -30,7 +30,33 @@ CLASSES = (
      'fa3be80cddcf85ad9b78cb86a3be6080451e019d831a5790dbc8e27baa2579d2'),
     (38, '9430811155c28037ca4d56bd7f67cad6bbdaa4fe6a53abe5a7c261928f14cd41',
      '70240ff38042fc92a628478dfc73a97a819293a73005e40865355bc08ddeea3d'),
+    (39, '25739193353cdf98b8c57c4bfd1bc3b0733d713c1bad0722a640a8d58fac8f63',
+     'bc594a54522e871f8f2f2ae7c471b2b88bfcf7e08a5bd8d186eb49cf2e0f1809'),
+    (46, 'e51cefaf685043724feeef928490938fc7cd4f8734e4701c2acb10c8f1dba3c5',
+     'd1246200911879296a5a569cfaf19035e75e4472eb4b4b378c81f8ad6360f6d3'),
+    (47, '7cbbc9c05ca95db7a5e687f42cf18daac4082777e34601a2c74873149e248302',
+     '241619fd3daa304ae832aded2345b7f2e3d4c2c4d007c289b0c4117e63213539'),
+    (48, '73c2b91fb4c4652038fbccb69178b8d9a8b1cb8c5d6bdcc8231f63a850d6c94a',
+     '30ed1014131cdf085c49aa05c9b2e9564d121ed4f9161bc909c591b6bae42c55'),
 )
+
+EXPECTED = {
+    3: (
+        46242244,
+        '3204d51ed2fb96f3e7d81d646c8ba52c4c4cdb72cc944c6c8a2e79b4cecbe0d7',
+        '03e7fee9f9b66eb47ec2b9055a7c0775acb310e98ab6e4e6f43f12ed35eab884',
+    ),
+    7: (
+        61556470,
+        'a428b962364645ad62fb7e5624a5d1976cc27d5bec87e26362a8a0da0b901754',
+        '132d33909d9f76f0b165224694fc9c68ed9a7ccb3ef0f49534a15e065f0e79e6',
+    ),
+    11: (
+        72786043,
+        'c455bc501b25b3289ccd02201f9cb5c85760ad964c76a6a30d7c30d1f969d166',
+        '65491ad1e5d52c3c8f8edd0e193b0cf016f4f5cd6b04cfa10ee4c39576d67dbe',
+    ),
+}
 
 
 def samples(hit, rows):
@@ -91,19 +117,12 @@ def run(args, path):
         check_digest(row, compact)
         samples(hit, row)
         streams.append(row)
-    mode = ['--ordered'] if args.classes == 7 else []
+    mode = ['--ordered'] if args.classes >= 7 else []
     result = subprocess.check_output([args.trace.resolve(), *mode, cubic, full, table, block, tags,
                                       *streams], text=True)
     print(result, end='', flush=True)
     other = int(result.split()[-1])
-    if args.classes == 7:
-        expected = 61556470
-        pivots_digest = 'a428b962364645ad62fb7e5624a5d1976cc27d5bec87e26362a8a0da0b901754'
-        tags_digest = '132d33909d9f76f0b165224694fc9c68ed9a7ccb3ef0f49534a15e065f0e79e6'
-    else:
-        expected = 46242244
-        pivots_digest = '3204d51ed2fb96f3e7d81d646c8ba52c4c4cdb72cc944c6c8a2e79b4cecbe0d7'
-        tags_digest = '03e7fee9f9b66eb47ec2b9055a7c0775acb310e98ab6e4e6f43f12ed35eab884'
+    expected, pivots_digest, tags_digest = EXPECTED[args.classes]
     check_digest(tags, tags_digest)
     subprocess.run([args.peel.resolve(), paired, cubic, full, args.bulk/'product.txt',
                     args.bulk/'seroussi.txt', pivots, tags], check=True)
@@ -119,7 +138,7 @@ if __name__ == '__main__':
     for name in ('target', 'block', 'cover', 'trace', 'peel', 'bulk', 'quartic', 'paired',
                  'coverage', 'completion', '--hits', '--output'):
         parser.add_argument(name, type=Path)
-    parser.add_argument('--classes', type=int, choices=(3, 7), default=3)
+    parser.add_argument('--classes', type=int, choices=(3, 7, 11), default=3)
     args = parser.parse_args()
     if args.output:
         args.output.mkdir()
