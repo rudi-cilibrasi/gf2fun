@@ -1,0 +1,168 @@
+\clearpage
+\section{Seven primitive conjugate directions at weight 295}
+\label{sec:1229-seven-conjugates}
+
+Let $U_j(z)$ be the binary span of $z,z^2,\ldots,z^{2^{j-1}}$.
+For the degree-$1229$ elements used below these spaces have dimension
+$j$ for $1\le j\le7$, by the root bound for a polynomial of degree $64$.
+
+\begin{theorem}
+Each of the following conditions holds for more than the indicated
+number of primitive binary polynomials of degree $1229$ and weight
+at most $295$, with $z$ a root.
+\begin{center}
+\begin{tabular}{rl}
+$2^{658}$ & All six binary fractional linear images of $z$ are primitive.\\
+$2^{656}$ & Every nonzero member of $U_7(z)$ is primitive.\\
+$2^{654}$ & Every quotient of distinct nonzero members of $U_4(z)$ is primitive.\\
+$2^{650}$ & All six images of every nonzero member of $U_6(z)$ are primitive.\\
+$2^{649}$ & All nonzero members of $U_7(z)$ and all six images of each\\
+          & nonzero member of $U_5(z)$ are primitive.
+\end{tabular}
+\end{center}
+The counts are separate. More than half of each stated lower bound
+holds with the first $516$ interior coefficients zero at a specified end.
+\end{theorem}
+
+\paragraph{Lists of tests.}
+For each row of the table below, prescribe $m$ nonconstant binary
+rational functions of individual height below $1229$ and average height
+at most $B$. Height is the larger of the two reduced degrees.
+We prove that more than $2^a$ irreducibles at each specified end meet
+the weight bound and make all these values primitive at a root.
+The number $j$ will specify a score cutoff.
+\[
+\begin{array}{r|r|r|r}
+ m&B&j&a\\\hline
+3&1&2&657\\
+64&43&6&655\\
+84&8&10&653\\
+90&90&27&649\\
+96&24&37&649\\
+96&33&51&648
+\end{array}
+\]
+For the six images of $w$ it suffices to test $w,1+w,w/(1+w)$
+since the others are their inverses. For $U_k$ retain only combinations
+with coefficient of $z$ equal to one, as the others are repeated
+squares. The $2^{k-1}$ retained polynomials have degree sum
+$1+\sum_{i=1}^{k-1}2^{2i-1}$, giving $171,683,2731$ at $k=5,6,7$.
+Thus the last two lists can use total heights $3\cdot683$ and
+$2731+2\cdot171$. For the quotient assertion omit pairs in which
+both entries are squares of elements in $U_3$, leaving
+$\binom{15}2-\binom72=84$ unordered pairs. These include $z^2/z$.
+Every ratio is nonconstant by distinctness. In every application
+primitivity of $z$ follows, and inversion of the input preserves heights.
+
+\clearpage
+\paragraph{Restricting the number of sieve factors.}
+Continue with the notation and normalized field score $F(i)$ of
+Section~\ref{sec:weight-295}. The middle and remaining blocks have
+lengths $d=516,u=196$, with weights $i,y$. In the heavy-region
+comparison allow Walsh bidegrees through $(46,24)$, set $Z=344$, and use
+\[
+ z_{pq}=Z-\left\lceil\tfrac12\log_2
+     \left(\binom dp\binom uq\right)\right\rceil .
+\]
+In both the sieve $L_z$ and its normalizer $G_z$ restrict the
+squarefree divisors to $\omega(D)\le9$ as well as
+$\deg D+\omega(D)\le z$, still excluding both linear primes.
+The sieve equals one on irreducibles as before. The new restriction
+costs little normalizing mass but bounds the total number of prime
+occurrences across two divisors by $18$.
+
+Use the amplitude matrix $b$ in
+\path{data/degree-1229-seven-conjugates.json}, with denominator $2^{220}$.
+Write $M_{pq}=\binom dp\binom uq$ and $H_{pq}=K_p(i;d)K_q(y;u)$.
+The pointwise defect on the odd heavy region $i+y\ge295$ is bounded
+as before using the positive part of $F-(\sum b_{pq}H_{pq})^2$.
+In the square with the sieves inserted, the constant contribution is
+$(P/2)\sum b_{pq}^2 M_{pq}/G_{z_{pq}}$ for
+$P=1229\cdot2^{1228}/(2^{1229}-1)$.
+
+For a nonconstant character let $e$ be the nonlinear modulus degree,
+$r$ its number of prime factors and $l$ the full recurrence degree
+after including the possible parity factor. Thus $l=e$ or $e+1$.
+The parity character alone cannot occur in the amplitude square
+since $92<516$. There are two bounds for the absolute contribution
+at middle and remaining Walsh weights $(w,v)$, before multiplication
+by $P/2$. Put
+\[
+ A_s=\sum_{p,q}\frac{|b_{pq}|}{G_{z_{pq}}}
+                2^{s(z_{pq}-Z)}H_{pq}.
+\]
+First, for the six positive slopes $s$ of Section~\ref{sec:weight-295}
+use the same estimate
+\[
+  4O_s 2^{-e}2^{s(2Z-e-r)}(2+2^{-3s})^r
+                  \widehat{A_s^2}(w,v).
+\]
+This remains valid by dropping the new restriction in the
+absolute convolution. It increases with $r$ since $s\le1$.
+Hence use $e=l-1$ and $r=\min(18,2Z-l+1)$ as upper-bound
+substitutions, skipping impossible degrees.
+
+Second, at slope zero weight the pair by
+$t^{18-\omega(D)-\omega(D')}$ with $t=5/2$.
+At a required prime of norm $Q$ the two one-sided and one two-sided
+terms together cost at most
+$(2/t+1/t^2)/(Q-1)\le1/(Q-1)$. The product of $Q/(Q-1)$
+over required primes is below four by filling degree budget $688$
+in increasing degree order. Optional primes contribute a product
+with logarithm at most
+$\frac{16}{75}\sum_{k=2}^{344}1/k$, so the product is below four.
+Since $16t^{18}<2^{28}$, this gives
+$2^{28-(l-1)}\widehat{A_0^2}(w,v)$.
+
+\clearpage
+\paragraph{Counting the frequencies only once.}
+At a fixed $l$ the full character determines both its minimal modulus
+and whether parity was included. Its first $2l$ consecutive bits
+distinguish it from every other such character by the least common
+multiple argument. We can thus take the minimum of the preceding
+bounds before multiplying by a single word count, without summing
+over $r$ or the parity choices.
+In addition to the global determining-word bounds from
+Section~\ref{sec:weight-295}, take $b=2,3,4,5$ disjoint windows in
+the concatenated word, each of length
+$h=\min(2l,\lfloor(d+u)/b\rfloor)$. One window has at most
+$\lfloor(w+v)/b\rfloor$ ones. Describing its position among those
+$b$ windows and extending to $2l$ consecutive bits gives the bound
+\[
+                 b\,2^{2l-h}\sum_{i=0}^{\lfloor(w+v)/b\rfloor}
+                    \binom hi .
+\]
+This uses windows crossing the boundary between the two blocks.
+
+The field error, pointwise defect, constant charge and nonconstant
+charge together leave a normalized score greater than
+\[
+ 1-0.150469-10^{-9}-0.663057-0.003073>0.1834 .
+\]
+The comparison uses the same integer overlap calculation and upward
+log grid as in Section~\ref{sec:weight-295}. The Euler product for
+$G_z$ keeps a second index for the number of factors, rounding each
+positive update down in units of $2^{-100}$.
+
+\paragraph{Removing failures and counting.}
+Use the subgroup deduction of
+Section~\ref{sec:1229-weight-295-primitive-space} with the new
+majorant $V$ from the same file as the amplitude, $H=2^{47}$, and
+the prime floor from Section~\ref{sec:1229-floor-69}.
+For each function of height $h$ the conductor allowance is
+$2d+2h+1$. All heights are smaller than every order prime and below
+the field degree, so the same nontriviality and nonvanishing arguments
+apply. The estimates are affine in $h$, so summing uses $2d+2B+1$.
+Let $R$ be $0.1834$ less the resulting deduction.
+
+For $J=j2^{40}$ apply the short level-98 sieve of that section once
+more, now to the excess $(F-J)_+$. Its bound holds for every fixed
+middle word. Thus at a specified end the ordinary count is at least
+\[
+ \frac{2^{1229}-1}{1229\cdot2^d J}
+ \left(R-\frac P{50}\mathbb E_i (F(i)-J)_+\right).
+\]
+The expectation uses the binomial law on $d$ bits. The two ends
+overlap in at most $2^{196}$ polynomials, and the exact slack in
+each row covers this subtraction. Run
+\path{scripts/check_1229_seven_conjugates.py} for all comparisons.

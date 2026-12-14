@@ -109,7 +109,7 @@ def product_overlap(d, degree, w):
     return mat
 
 
-def fourier_spectra(A, scale, costs):
+def fourier_spectra(A, scale, costs, *, Z=Z, slopes=SLOPES):
     km, kc = (v-1 for v in A.shape)
     levels = [[Z-(ceil_log2(comb(D,i)*comb(U,j))+1)//2
                for j in range(kc+1)] for i in range(km+1)]
@@ -120,7 +120,7 @@ def fourier_spectra(A, scale, costs):
     end = [product_overlap(U, kc, v) for v in range(2*kc+1)]
     spectra = []
     bounds = []
-    for slope in SLOPES:
+    for slope in slopes:
         M = np.array([[ceilrat(Fraction((1 << BITS)*abs(A[i,j])*MASS_DEN,
                                          scale*costs[levels[i][j]])
                                *grid_power(slope*(levels[i][j]-Z)))
@@ -130,6 +130,10 @@ def fourier_spectra(A, scale, costs):
             prod = M.T @ matrix @ M
             vals.append([log_upper(sum((prod*e).flat))-2*BITS*GRID for e in end])
         spectra.append(np.array(vals, dtype=np.int32))
+        if slope == 0:
+            # Return the unweighted spectrum. The caller supplies the factor bound.
+            bounds.append(None)
+            continue
         # Bound the optional Euler product by exp(x) <= (1-x/64)^(-64).
         eta = grid_power(-2*slope)
         series = sum(eta**k/k for k in range(2, 101)) + eta**101/(101*(1-eta))
