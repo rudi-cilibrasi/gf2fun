@@ -1,0 +1,108 @@
+\clearpage
+\section{Balanced fractions over three intermediate fields}
+\label{sec:1229-balanced-norms}
+
+Keep $m=1229$, $q=2^m$, $H=\mathbb F_q$, $K=\mathbb F_{2^d}$,
+$E=HK$ and $y=r+t$ from Section~\ref{sec:1229-affine-norm-companions}.
+The following improvements use the conjugates over $H$ and several
+intermediate norms. The last two columns give exponents $L$ for
+$\operatorname{ord}(y)>2^L$. They apply also to the adjusted lift
+of norm $r$ in that section.
+\[
+\begin{array}{c|r|r|r|r|r}
+(a,b,c)&d&e&\lfloor\log_2 C\rfloor&\text{previous}&\text{new}\\\hline
+(14,24,275)&275&55&976&1883&2078\\
+(2,43,279)&285&15&1202&1925&2537\\
+(27,32,302)&302&2&1330&2696&3214
+\end{array}
+\]
+
+\paragraph{Separating cosets.}
+Let $B=\mathbb F_{q^e}$ and $s=d/e$. Write $t_i=t^{2^i}$ for
+$0\le i<d$. As $\gcd(m,d)=1$, every $r+t_i$ is a conjugate of $y$
+over $H$. For an integer vector $v$ with $d$ entries impose
+\[
+ \sum_{i\equiv j\bmod e}v_i=0\quad(0\le j<e),\qquad
+ \sum_i\max(v_i,0)\le614.
+\]
+Then $F_v(r)=\prod_i(r+t_i)^{v_i}$ belongs to $\langle y\rangle$
+and has norm one to $B$, since the norm of each factor depends only
+on $i\bmod e$. Suppose $F_v(r)/F_w(r)=ab$ with $a\in B^\times$
+and $b\in K^\times$. Taking norms gives $a^s\in K^\times$.
+In all three rows $\gcd(s,q^e-1)=1$, so $a\in K^\times$.
+After clearing denominators, this equality up to a scalar over $K$
+has degree at most $1228$ in $r$. Its minimal polynomial over $K$
+has degree $1229$, so the equality holds identically. The valuations
+at the distinct linear factors give $v=w$.
+
+For one class of $s$ coordinates let $a_s(h)$ count vectors with
+positive and negative masses both $h$. The two-variable series is
+$((1-XY)/((1-X)(1-Y)))^s$, since each coordinate has one sign or
+is zero. Taking its diagonal and combining all classes gives exactly
+\[
+ A_s(Z)=(1-Z)^s\sum_{h\ge0}\binom{s+h-1}h^2 Z^h,\qquad
+ C=\sum_{h=0}^{614}[Z^h]A_s(Z)^e ,
+\]
+where $A_s(Z)=\sum_h a_s(h)Z^h$. Thus $C$ counts distinct cosets
+modulo $B^\times K^\times$.
+
+\paragraph{Orders inside the subfields.}
+The two original norms give $K^\times$ and $r$ in the subgroup. Set
+$D=306915609028624514345\,K_0$ with $K_0$ the four-prime product,
+so $\operatorname{ord}(r)>D$ by Section~\ref{sec:1229-prime-pair-front}
+and the base tests. For $e=2$ use the earlier quadratic projection,
+giving a lower bound $CD(2^d-1)(q+1)/3$.
+
+For odd $e$ take each divisor $j>1$ of $e$.
+Put $M_j=q^j-1$ and $U_j=N_{E/\mathbb F_{q^j}}y$.
+From $M_j$ remove, successively, the gcd of the running remainder
+with $2^{mj/\ell}-1$ for each prime $\ell\mid mj$.
+Write the result as $L_jR_j$, where $L_j$ is the product of the
+listed primes in the verifier. We check $\gcd(R_j,M_j/R_j)=1$.
+Every prime left in $L_jR_j$ has order of $2$ exactly $mj$.
+Indeed a prime of smaller order occurs in one of the removed groups,
+and any surviving copy would violate the gcd check or the direct
+order check for the listed primes. The tests are
+\[
+ U_j^{M_j/p}\ne1\quad(p\mid L_j),\qquad
+ U_j^{M_j/R_j}\ne1 .
+\]
+A prime of $R_j$ thus contributes to the order. Such primes exceed
+$T_j=1+2mj\,2^{26}$ by checking candidates $1+2mj k$ through
+$k=2^{26}$. Only residues $1,7\bmod8$ are possible since $mj$ is
+odd. For $j=3$ use $T_3=1+6m\,2^{36}$ from
+Section~\ref{sec:1229-weighted-cubic-fibres}. The distinct orders
+$mj$ ensure that these contributions are pairwise coprime and
+disjoint from $H^\times$ and $K^\times$. Hence
+\[
+             \operatorname{ord}(y)> CD(2^d-1)
+                 \prod_{\substack{j\mid e\\j>1}}L_jT_j .
+\]
+
+The table records the size of each contribution. The same $j=5$
+prime list passes for both $d=275$ and $d=285$.
+\[
+\begin{array}{r|r|r|r}
+ j & \#\{p:p\mid L_j,\ p\text{ prime}\}&
+ \lfloor\log_2 L_j\rfloor&T_j\\ \hline
+ 3&6&337&506737421451265\\
+ 5&3&135&824767938561\\
+ 11&1&81&1814489464833\\
+ 15&2&92&2474303815681\\
+ 55&4&131&9072447324161
+\end{array}
+\]
+
+\paragraph{Field replay.}
+Factor $P$ over $\mathbb F_{2^j}$ and evaluate one monic factor at
+$r$ to obtain $U_j$ up to conjugacy. For the binary arithmetic
+choose a generator $u$ of this coefficient field with trace zero.
+The product of $f(Z+u^{2^i})$ for $0\le i<j$ gives a binary
+modulus for $z=r+u$. Indeed the trace of $z$ to $H$ is $r$ since
+$j$ is odd, and then $u=z+r$, proving that $z$ has full degree $mj$.
+The backend checks both defining polynomials after recovering $r,u$.
+Candidate factors came from FactorDB entries for $2^{mj}-1$ and
+are checked locally. Compile \path{scripts/check_1229_balanced_norms.cpp}
+with NTL and GMP and pass the executable to
+\path{scripts/check_1229_balanced_norms.py}.
+The extra factors concern the lifts. Primitivity of $r$ remains open.
