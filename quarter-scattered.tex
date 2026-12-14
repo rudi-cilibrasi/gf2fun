@@ -1,0 +1,196 @@
+\clearpage
+\section{Prescribing nearly a quarter of the coefficients with six primitive images}
+\label{sec:quarter-scattered}
+
+\begin{theorem}
+For every sufficiently large $k$, prescribe arbitrary values at any
+$r\le k/4-25\log_2 k$ positions among the nonleading coefficients
+of a monic binary polynomial of degree $k$. If the constant is prescribed
+it must be one. There are
+\[
+                \gg\frac{2^{k-r}}{k(1+\log k)^3}
+\]
+irreducibles in the pattern such that for a root $t$, all six
+$\mathrm{PGL}_2(\mathbb F_2)$ images of $t$ are primitive.
+In particular the polynomial and its translate by one are primitive.
+\end{theorem}
+
+The proof is unconditional. Two changes to
+Section~\ref{sec:scattered-coefficient-primitive-compositions}
+are needed. A nonzero rational phase must have support in
+\emph{both} halves of a separating block. Also, different ranges of
+prime divisors can use different inclusion-exclusion depths.
+
+\paragraph{Counting irreducibles.}
+Fix the constant one, increasing $r$ by at most one and denoting the
+new count by $r_0$. Write $N_I$ for the number of irreducibles and
+$\pi_2(k)$ for their unrestricted count. We use the rational phases of
+\href{https://arxiv.org/abs/1601.06867}{Ha, \emph{Irreducible
+polynomials with several prescribed coefficients}, Section~3}.
+In units of $\pi_2(k)2^{-r_0}$ the main terms at $0$ and $1/Y$
+contribute two. Each other reduced proper fraction $a/g$ with
+$\deg g\le k/2$ contributes in absolute value at most
+$\mu(g)^2/\varphi(g)$ to the main terms, and contributes zero there
+unless its first $k$ Laurent coefficients at infinity are supported
+on the prescribed positions. The total approximation error in the
+original count is $O(k2^{3k/4})$.
+
+For completeness this follows directly from the ray characters in
+Section~\ref{sec:scattered-coefficient-primitive-compositions}.
+Each of the $2^{r_0}$ additive phases $\alpha$ has coefficient of
+modulus $2^{-r_0}$. Approximate it by $a/g$ in lowest terms with
+$j=\deg g\le l=\lfloor k/2\rfloor$ and
+$\deg(\alpha-a/g)\le-l-1-j$ as there. On monic polynomials of degree
+$k$ the two factors of the phase depend on the residue modulo $g$
+and on the first $k-l-j$ leading bits. The average of the latter
+factor is zero unless the first $k$ Laurent digits agree, by binary
+orthogonality. When they agree its modulus is one. The unit average
+of the former is $\mu(g)/\varphi(g)$ by inclusion-exclusion.
+The remaining character coefficients have absolute sum at most
+$2^{(k-l)/2}$, each nonprincipal prime sum being
+$O(k2^{k/2})$ by the ray character bound there (smaller degrees cost
+$O(k2^{k/2})$ as well). No prime of degree $k$ divides $g$.
+A fraction matching all $k$ digits is unique by separation, and
+the phases $0,1/Y$ are constant on primes after including the sign
+from the fixed constant coefficient. This gives the asserted estimate.
+
+Squarefree denominators containing $Y$ pair by adding $1/Y$ with
+denominators prime to $Y$, without changing the support condition
+or $\varphi$. Thus it suffices to bound by less than one the sum
+for $g\ne1$ prime to $Y$, allowing an unpaired last degree.
+Let $A_j$ count the supported reduced fractions of this kind of degree
+$j$. Any $2j$ consecutive digits distinguish them, since shifting
+corresponds to multiplying the numerator by a power of $Y$ modulo $g$,
+and distinct fractions differ in some digit through $2j$.
+No run of $j$ consecutive digits can vanish, since a nonzero shifted
+fraction has degree at least $-j$.
+
+Among $\lfloor k/(2j)\rfloor$ disjoint blocks of length $2j$ one has
+at most $r_0/\lfloor k/(2j)\rfloor$ prescribed positions. For fixed
+$j$ this is strictly less than $j/2$ for large $k$, because of the
+logarithmic slack. Put $u=\lfloor(j-1)/2\rfloor$. If the two halves
+contain $a,b$ prescribed positions, the number of possible digit
+strings is at most $(2^a-1)(2^b-1)$. Balancing the halves gives
+\[
+ \limsup_{k\to\infty} A_j\le
+ B_j=(2^{\lfloor u/2\rfloor}-1)(2^{\lceil u/2\rceil}-1).
+\]
+In the binary ring apart from $Y$ there is one linear prime and one
+quadratic prime. Hence $2^j/\varphi(g)\le(8/3)(8/7)^{j/3}$
+and $1/\varphi(g)\le(8/3)z^j$ with $z=21/40$.
+For $j\le k/4$ the same disjoint blocks give $A_j\le2^{3j/4}$
+since $\lfloor x\rfloor\ge2x/3$ for $x\ge2$.
+As $2^3 z^4<1$, dominated convergence for upper bounds gives
+a limiting upper bound on this part of
+\[
+ \frac83\sum_{j\ge1}B_jz^j
+ =\frac{4356374400}{7404325099}<0.59 .
+\]
+Indeed at $j=4h+1,4h+2$ use $(2^h-1)^2$, and at $4h+3,4h+4$
+use $(2^h-1)(2^{h+1}-1)$.
+For $j>k/4$ we have $A_j\le2^{r_0}$ by separation, so Ha's
+Lemma~2.3 bounds the rest by $O((1+\log k)2^{r_0-k/4})=o(1)$.
+This proves $N_I\gg 2^{k-r}/k$.
+
+\paragraph{A sieve with polynomial error cost.}
+Count degree-$k$ elements with the pattern, of which there are
+$M=kN_I$. For each prime $p\mid 2^k-1$ let $E_p$ denote failure
+of at least one of the three tests for $t,t+1,t/(t+1)$ modulo $p$
+in discrete logarithms. In the model of independent uniform pairs of
+logs at each prime the failure probability is
+$b_p=1-(1-1/p)(1-2/p)\le3/p$.
+For any set $S$ of primes, the actual intersection count is
+\[
+ M\prod_{p\in S} b_p+O(8^{|S|} k2^{3k/4}).
+\]
+Indeed each failure indicator is the union of three subgroup
+indicators (zero in either coordinate or equality), with Fourier
+coefficient sum at most seven by inclusion-exclusion.
+The nonconstant terms have the mixed character bound of
+Section~\ref{sec:scattered-coefficient-primitive-compositions}:
+the odd character ramifies at zero or one where the binary ray
+character has trivial tame part. The coefficient pattern costs no
+additional factor by its normalized additive expansion.
+
+Put $Z=k(\log k)^5$ and $y_i=Z^{2^{-i}}$.
+Use blocks $\sqrt{y_i}<p\le y_i$ until $y_i$ falls below a sufficiently
+large absolute constant, handling all remaining smaller primes exactly.
+By Mertens' theorem each block has $\sum b_p\le 2.1$ and
+$\prod(1-b_p)\ge e^{-2.2}$, since $3\log 2<2.1$ and
+$\sum b_p^2=o(1)$ as $y_i\to\infty$.
+Write $U_i,L_i$ for the upper and lower Bonferroni sums for avoiding
+all events in the block, through orders $8+2i$ and $9+2i$ respectively.
+A pointwise lower bound for success in all blocks is
+\[
+ \prod_i U_i-\sum_i (U_i-L_i)\prod_{j\ne i}U_j .
+\]
+This follows by telescoping against the true block indicators, each
+between zero and $U_i$ and at least $L_i$. Multiply also by the
+exact small-prime success indicator.
+In the independent model the relative loss from the subtractions,
+compared to the product of the upper means, is at most
+\[
+  e^{2.2}\sum_{i\ge0}\frac{2.1^{9+2i}}{(9+2i)!}<1/40 .
+\]
+Consequently the model lower bound is $\gg(1+\log k)^{-3}$ by
+Mertens' theorem applied to the full product over odd primes up to $Z$.
+
+For each product of sums the total absolute cost with the factors
+$8^{|S|}$ is at most a constant times
+$\prod_i(1+8y_i)^{9+2i}=k^{22+o(1)}$, using
+$\sum_{i\ge0}(9+2i)2^{-i}=22$ and $O(\log\log k)$ blocks.
+The number of subtractions is absorbed in the $o(1)$.
+The total counting error is therefore at most
+$k^{23+o(1)}2^{3k/4}=o(M/(1+\log k)^3)$.
+Finally at most $k$ primes exceed $Z$ among the divisors, so by
+the single-event estimate they cost at most
+$3kM/Z+O(k^2 2^{3k/4})$, also negligible.
+Division by $k$ proves the theorem.
+
+\paragraph{Sparse polynomials with all six images primitive.}
+For every sufficiently large $n$, every monic binary template of
+degree $n$ with constant one lies within $0.2192n$ coefficient
+changes of at least $2^{0.5437n}$ irreducibles with all six images
+primitive. Taking the template $X^n+1$ gives the same count with
+weight at most $0.2192n$, by the strict margin in
+Section~\ref{sec:tilted-shell}. This weight assertion concerns the
+chosen polynomial and its reciprocal.
+
+To see this, retain $d,W$ and the prescribed low bits of that section.
+On the units modulo $Y^{2d+1}$, the allowed residues form a coset
+of $1+Y^{d+1}\mathbb F_2[Y]/(Y^{2d+1})$. The next $d$ bits are
+invertible affine coordinates on this coset. Thus the extended
+weight (zero off the coset) has mean $2^{-d}\mathbb E W$ and
+absolute character sum $\sum_S|\widehat W(S)|$ by
+Theorem~\ref{thm:weight-entropy-rate}. Use the full six-image
+indicator here, of absolute Fourier mass at most $8^{\omega(N)}$
+for $N=2^n-1$. At each prime its three avoidance factors each have
+mass at most two. The ray characters are of 2-power order and can
+never cancel nontrivial odd ramification at zero or one.
+Thus the sum over $t\ne0,1$ of the weight of $M_t$ times this
+indicator equals
+\[
+ (2^n-2)\prod_{p\mid N}(1-1/p)(1-2/p)\,2^{-d}\mathbb E W
+ +O\left(n2^{n/2}8^{\omega(N)}\sum_S|\widehat W(S)|\right).
+\]
+The same conductor estimate applies with modulus degree $2d+1$.
+The error is exponentially smaller by $(1+0.182533)0.422821<1/2$
+and $\omega(N)=o(n)$. Every retained root has degree $n$ by primitivity.
+The layer and free-block tail bounds and division by the maximum
+retained weight and by $n$ in Section~\ref{sec:tilted-shell}
+therefore apply with unchanged exponents.
+
+\paragraph{Finite checks.}
+\path{scripts/check_quarter_scattered.py} checks the numerical bounds
+and exhausts the $\lfloor k/4\rfloor$-position patterns on the $k-1$
+interior bits for the degrees below. The minimum row gives the least
+number of qualifying polynomials per pattern. Some three-bit assignments in degree twelve fail.
+\[
+\begin{array}{c|rrrrrr}
+ k&12&13&14&15&16&17\\ \hline
+ \text{six-image polynomials}&12&630&228&1200&324&7710\\
+ \text{patterns}&1320&1760&2288&2912&21840&29120\\
+ \text{minimum}&0&64&15&123&2&416\\
+ \text{minimum weight overall}&5&5&5&3&5&3
+\end{array}
+\]

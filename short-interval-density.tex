@@ -1,0 +1,160 @@
+\clearpage
+\section{Positive density in shorter intervals under ERH}
+\label{sec:short-interval-density}
+
+Assume the ERH hypothesis of Section~\ref{sec:short-interval-artin}.
+Put $\theta=0.929$. For each fixed $\epsilon>0$ and
+$X^\theta\le H\le X/2$, there are $\gg_\epsilon H/\log X$ primes
+$X-H<p<X$ satisfying, with $n=p-1$,
+\[
+ p\equiv5\pmod8,\quad (n,15)=1,\quad \ord_p(2)=n,\quad
+ (n,2^n-1)=1,\qquad
+ \sum_{\substack{r\mid 2^n-1\\r>5}}\frac1r\le\epsilon ,
+\]
+where $r$ ranges over distinct primes. The last sum has no upper cutoff
+on $r$. In particular for \emph{every} $A\ge1$ at most $\epsilon A$
+integers $1\le a\le A$ coprime to 30 fail to be coprime to $2^n-1$.
+
+Also, since $4\mid n$, the fraction of primitive elements of
+$\mathbb F_{2^n}^{\times}$ satisfies
+\[
+ \frac8{15}(1-\epsilon)\le
+ \frac{\varphi(2^n-1)}{2^n-1}\le\frac8{15}.
+\]
+Indeed 3 and 5 contribute the factor $8/15$ and the other Euler
+factors have product at least one minus the stated sum.
+
+\begin{proof}
+Keep the residue classes modulo $M$ of Section~\ref{sec:short-interval-artin},
+now with a large \emph{fixed} $Y\ge5$, to be chosen in terms of $\epsilon$.
+Write $L=\log X$. The starting count is $(\rho+o(1))H/L$, where
+$\rho\asymp1/\log Y$. Put
+\[
+ \alpha=\theta-\tfrac12,\qquad \beta=1-\theta/2,\qquad
+ U=X^\alpha/L^4,\qquad V=X^\beta L^2 .
+\]
+A prime $q$ dividing the index of 2 modulo $p$ is odd and exceeds $Y$.
+As in that section, the ERH splitting estimate for $q\le U$
+costs $O(H/(YL)+U\sqrt X L)$ and the product of Mersenne numbers
+through index $X/V$ costs $O((X/V)^2)$ for $q>V$.
+
+For the intervening primes use Brun--Titchmarsh modulo $Mq$,
+keeping the dependence on $q$ in its denominator. The loss is at most
+\[
+ \sum_{U<q\le V}\frac{2\rho H}{(q-1)\log(H/(Mq))}
+ \ \le\ (\kappa+o(1))\frac{\rho H}{L},\qquad
+ \kappa=2\int_\alpha^\beta\frac{dt}{t(\theta-t)}
+ =\frac2\theta\log\frac{\beta(\theta-\alpha)}{\alpha(\theta-\beta)}
+ <0.994 .
+\]
+Indeed for $t=\log q/L$ the denominator logarithm is at least
+$L(\theta-t-o(1))$ uniformly, and the reciprocal prime sum converges
+on each fixed subinterval $[a,b]$ in this scale to $\log(b/a)$ by
+Mertens' theorem. The integrand has no endpoint singularity.
+
+For each $d$ let $R_d$ consist of the primes $r$ with $\ord_r(2)=d$.
+There are at most $d$ of them since they divide $2^d-1$. Since
+$r=1+kd$ for distinct positive $k$, we get the elementary bounds
+\[
+ \sum_{r\in R_d}\frac1{r-1}\le\frac{1+\log d}{d},\qquad
+ \sum_{d>Y}\frac{1+\log d}{d\varphi(d)}
+       \ll\frac{\log Y}{\sqrt Y},
+\]
+using $\varphi(d)\ge\sqrt{d/2}$. Every $r>5$ dividing $2^n-1$
+has $d\mid n$ and $d>Y$, since otherwise $d\mid4$.
+
+Set $Z=X^{0.24}$. The contribution from $d>Z$ to the reciprocal
+sum for any one $n$ is at most $\tau(n)(1+L)/Z=o(1)$ by the divisor
+bound. For $Y<d\le Z$ count $p\equiv1\bmod d$ by Brun--Titchmarsh.
+Summing the reciprocal weights over all these primes $p$ therefore
+costs $O((H/L)(\log Y)/\sqrt Y)$. Discarding primes with total
+weight above $\epsilon$ costs at most
+$O(\epsilon^{-1}(H/L)(\log Y)/\sqrt Y)$ for large $X$.
+
+If $r$ also divides $n$, then $rd\mid n$ since $d\mid r-1$.
+For $d>Z$ counting multiples costs at most
+$(X/Z)\sum_{r\le X}1/r=o(H/L)$. For $d\le Z$ and $r>X^{0.6}$
+there are $O(Z^2)$ possible $r$, each with at most $X^{0.4}$
+multiples, giving $O(X^{0.88})$. For the remaining cases apply
+Brun--Titchmarsh modulo $rd\le X^{0.84}$, with
+$\varphi(rd)=(r-1)\varphi(d)$. The same convergent sum bounds this
+loss by $O((H/L)(\log Y)/\sqrt Y)$. The primes 3 and 5 cannot divide $n$.
+Choosing $Y$ sufficiently large makes the combined fixed losses
+smaller than $(1-\kappa)\rho H/(2L)$. This proves the count.
+The assertion on powers follows by counting multiples of each $r$.
+\end{proof}
+
+\paragraph{Consequences for five terms.}
+Apply the order-seven construction of Section~\ref{sec:short-interval-artin}
+with $X=N/7$ and $H=X^\theta$. For every sufficiently large $N$
+there are $\gg N^\theta/\log N$ distinct squarefree binary
+pentanomials of degree $N$, constant term one and exponent gcd one,
+having an irreducible factor of degree $3N/7-O(N^\theta)$.
+In the notation of Section~\ref{sec:short-order-extremum},
+\[
+                    D(N)=\max\{3N/7,B(N)\}+O(N^\theta).
+\]
+These factors have order $7p<N$, so this does not give primitivity.
+
+\paragraph{Consequences for whole irreducibles.}
+For fixed $B>0$ and $0<\epsilon<4/15$, in each interval above
+$\gg_{B,\epsilon} H/L$ primes give the following family from
+Section~\ref{sec:artin-twisted-powers}. Put $A=c_B\log n/\log\log n$
+for sufficiently small $c_B>0$. At least
+$(4/15-\epsilon)A-O(1)$ exponents $a\le A$ coprime to 30 give
+pairwise distinct $F_a$ and reciprocals, all irreducible of degree
+$n$ with at most $n/(\log n)^B$ terms. All have the order of a root
+of $D_p$, at least $\exp((\pi/\sqrt2-o(1))\sqrt n)$.
+In dyadic intervals one also has $\mathrm{wt}(D_p)=n^{1/2+o(1)}$.
+
+Indeed restrict to $a$ coprime to $2^n-1$, using the reciprocal sum
+and $\varphi(30)/30=4/15$. The distinctness and order arguments there
+apply unchanged. For the weight argument take $l=\lceil\log_2 X\rceil$
+and use just the lowest $h=\lfloor\log_2 H\rfloor$ bits for the good
+blocks. Each low word occurs at most twice in the interval.
+For each dyadic $J\le h/(C_B\log h)$ the proportion of words with
+fewer than $\lfloor h/(8J)\rfloor/6$ good blocks is at most
+$\exp(-\lfloor h/(8J)\rfloor/24)$ by the same block argument.
+Taking $C_B$ large loses $o(H/L)$ integers in total. For the least
+dyadic $J\ge a$, the forced zeros bound the weight by
+$a2^l2^{-\lfloor h/(8J)\rfloor/6}$, giving the assertion since
+$h\ge\theta l-O(1)$. For $H=X/2$ the original digit count applies too.
+
+\paragraph{A power-sized family near powers of two.}
+Let $R=2^k$, $H=2R^\theta$ and $X=R+H$. For fixed $0<\eta<0.071$
+and $0<\epsilon<4/15$, there are $\gg_\epsilon R^\theta/\log R$
+primes $R<p<X$ as above with
+\[
+ \mathrm{wt}(D_p)=n^{0.4645+o(1)} .
+\]
+In each such degree there are at least
+$(8/15-2\epsilon)n^\eta-O(1)$ distinct irreducibles of that same
+root order and weight $O(n^{0.929+\eta})$.
+Indeed $H\ge X^\theta$ for large $k$. Apart from $o(H/L)$ choices,
+$m=p-R$ has $\theta k/2+O(\sqrt{k\log k})$ ones by the binomial
+tail bound on $\lceil\log_2 H\rceil$ bits. This gives the weight of
+$D_p$ by the submask count. Apply the power count with $A=n^\eta$
+and use the bound $(a+1)(m+1/2)$ of
+Section~\ref{sec:dyadic-twisted-powers}, including reciprocals.
+No claim that the common order is $2^n-1$ is needed.
+
+\paragraph{Finite checks.}
+\path{scripts/check_short_interval_density.py} bounds $\kappa$ by
+rational arithmetic and counts primes for $H=X^\theta$ with
+$Y=5$ for illustration. Columns impose successively the starting
+classes, full order, the gcd condition and a certified upper bound
+of $1/20$ on the full reciprocal sum. The last column is a lower
+bound. Count primes through $2^{16}$ by exact orders. For each $d\mid n$
+at most $b=\lfloor(d-1)/16\rfloor$ larger primes divide $2^d-1$.
+Their contribution for order $d$ is at most
+$\min(b/2^{16},\operatorname{bitlength}(b)/d)$ by grouping harmonic
+terms in dyadic blocks. All fractions are rounded up to multiples
+of $10^{-12}$. These tests do not use ERH.
+\[
+\begin{array}{r|rrrr}
+X&\text{classes}&\text{full order}&\text{gcd}&\text{weight}\\ \hline
+10^6&2550&2418&2364&1850\\
+10^7&18689&17616&17215&13358\\
+10^8&138541&130829&127892&98670
+\end{array}
+\]
