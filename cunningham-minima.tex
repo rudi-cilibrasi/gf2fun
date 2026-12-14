@@ -1,0 +1,112 @@
+\clearpage
+\section{Shortest taps and blocks that exclude them}
+\label{sec:cunningham-minima}
+
+Call the largest interior exponent of a polynomial its last tap. For
+instance the last tap of $X^{1800}+X^{50}+X^{49}+X^{35}+1$ is 50.
+We first give a quantitative limitation on searching from the low end.
+
+\begin{theorem}
+For $m\ge2$, set $L=\mathop{\rm lcm}_{1\le d\le m}(2^d-1)$.
+Let $T$ be any odd multiple of $4L$. In \emph{every} degree
+$T+1,\ldots,T+m$, each irreducible binary polynomial has a last tap
+strictly greater than $m$. Its first interior exponent is strictly
+less than its degree minus $m$.
+\end{theorem}
+\begin{proof}
+Write $n=T+r$ with $1\le r\le m$. If all interior taps are at most
+$m$, replace $X^n$ by $X^r$. The result has constant term one. If
+nonconstant, any irreducible divisor gives a factor of the original
+by Lemma~\ref{lem:compression}, since its roots have order dividing
+$L$. The only remaining possibility is
+\[
+                     X^{T+r}+X^r+1.
+\]
+Even $r$ gives a square. For $r=1$ we have $n\equiv5\pmod8$.
+The integer lift of $X^n+X+1$ has discriminant
+$(-1)^{n(n-1)/2}(n^n+(n-1)^{n-1})\equiv5\pmod8$.
+By Stickelberger--Swan the number of irreducible factors is even.
+
+For odd $r>1$, let $p$ be its least prime divisor and
+$e=\ord_p(2)>1$. Since $e\mid p-1\le m$, we have $p\mid L$.
+Set $s=n/p$. If the trinomial were irreducible, a root $z$ of
+degree $ps$ would have $z^p\in\mathbb F_{2^s}$, by irreducibility
+of the degree-$s$ polynomial obtained by dividing the exponents by
+$p$. Thus $p\mid 2^s-1$, for otherwise $z^p$ would have a $p$-th
+root in that field and the original trinomial would have a root there.
+Hence $e\mid s$. As $s$ is odd, so is $e$. Euler's theorem gives
+$e\mid 2^{\varphi(e)}-1$, whence $e\mid L$. Since $(p,e)=1$,
+we obtain $e\mid T/p$, so $e\mid r/p$. This contradicts the
+minimality of $p$ since $1<e<p$. Reciprocation proves the other end.
+\end{proof}
+
+For $T=4L$ the block length and excluded tap range are both
+$(\pi/\sqrt{3}+o(1))\sqrt{\log_2 T}$. Indeed
+$L=\prod_{d\le m}\Phi_d(2)$, where $\Phi_d$ is cyclotomic.
+For an odd prime $p$ of order $e$ for the base two, lifting the
+exponent gives the valuation $v_p(2^e-1)+v_p(j)$ at $2^{ej}-1$.
+Thus the cyclotomic contributions occur at $e$ and at $ep^i$ for
+$i\ge1$, with valuation one at the latter, giving precisely the
+maximum valuation in the lcm. M\"obius inversion gives
+$\log_2\Phi_d(2)=\varphi(d)+O(1)$ uniformly by absolute summability
+of $\log_2(1-2^{-j})$. Summing and using
+$\sum_{d\le m}\varphi(d)=3m^2/\pi^2+O(m\log m)$ gives the claim.
+
+\clearpage
+\subsection*{The complete base-two rows}
+
+Consider the \href{https://homes.cerias.purdue.edu/~ssw/cun/pmain1126a.txt}
+{Cunningham main tables of November 29, 2026}. Use index $d$ for
+row $d$ of the odd minus table, and $2d$ for row $d$ of each plus
+table, combining both halves of an Aurifeuillean split. Take $n>1$
+when every divisor of $n$ above one is indexed and no such component
+has a composite residual marked C. This selects 2,379 degrees from
+2 through 5,988, with gaps starting at 1,229. Degree one separately
+has minimum weight two.
+
+\begin{theorem}
+Of these degrees, 944 have minimum primitive weight three and 1,435
+have minimum primitive weight five. In every selected degree at least
+five there is a primitive pentanomial with last tap at most 50.
+This bound is sharp only in degrees 1800 and 2520.
+\end{theorem}
+\begin{proof}
+The table selects the sample. For the order proofs,
+\nolinkurl{data/cunningham-components.txt} lists factors with
+multiplicities of each $\Phi_d(2)$, indexed by $d$.
+\nolinkurl{scripts/check_cunningham_minima.py} proves primality of
+all 11,026 distinct factors with FLINT and checks that multiplying
+over $d\mid n$, $d>1$, gives $2^n-1$ in each degree.
+
+\nolinkurl{scripts/cunningham_minima.cpp} uses NTL's deterministic
+irreducibility test on $X^n+X^a+1$ for $1\le a\le n/2$.
+Inversion preserves order, so these 1,806,780 tests suffice.
+For each irreducible start with $D=2^n-1$. For every occurrence of
+a prime $p$, replace $D$ by $D/p$ exactly when $X^{D/p}=1$ modulo
+the polynomial. The true order always divides $D$, and a failed
+division remains impossible after other divisions. Hence the final
+$D$ is the order. The file \nolinkurl{data/cunningham-minima.csv}
+records $(n,a,b,c,(2^n-1)/D)$ for each irreducible tested, with
+$b=c=0$ for a trinomial.
+
+Among 4,004 irreducible trinomial classes, 1,860 are primitive.
+Of the 1,435 degrees without a primitive trinomial, 988 have no
+irreducible trinomial, 142 have only ones with $\gcd(a,n)>1$,
+and 305 have an irreducible example with $\gcd(a,n)=1$.
+For example at $n=3276$ the coprime taps 1175 and 1471 give
+indices $18{,}094{,}041$ and one respectively.
+
+For each selected $n\ge5$, test every $0<a<b<c<n$ in increasing
+$c$ until a primitive $X^n+X^c+X^b+X^a+1$ occurs, finishing that
+layer to count ties. The 2,030,638 tests give 4,624 irreducibles
+and 2,638 primitive minimizers, with a unique minimum triple in
+2,147 of the 2,376 degrees.
+In degrees 1800 and 2520 the unique minimizing triples are
+$(35,49,50)$ and $(29,47,50)$. In degree 2520 the six earlier
+irreducibles in search order have indices
+\[
+ 5,\quad\frac{2^{2520}-1}{3(2^{840}-1)},\quad5,\quad61,\quad3,\quad39.
+\]
+This completes the minimum tests since irreducibles above degree
+one have odd weight and nonzero endpoints.
+\end{proof}
