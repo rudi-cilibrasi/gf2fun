@@ -1,0 +1,286 @@
+\clearpage
+\section{Below one sixth in the five other open degrees}
+\label{sec:open-sixth}
+
+\begin{theorem}
+Let \(r\) be a binary element of degree \(n\) in the following
+table. For \(n=1243\) first require \(r^{(2^n-1)/23}\ne1\).
+No preliminary check is needed in the other four degrees.
+\[
+\begin{array}{c|rrrrr}
+ n&1231&1237&1243&1249&1259\\ \hline
+ k&203&204&205&206&208
+\end{array}
+\]
+Then \(r\) is primitive if and only if no two disjoint sets of
+\(k\) conjugates have equal products. One may delete any three
+conjugates first. Alternatively, for the companion matrix of
+the minimal polynomial, squarefreeness of the characteristic
+polynomial on any single exterior power from \(k\) through
+\(n-k\) tests primitivity.
+\end{theorem}
+
+The ranks equal \(\lfloor(n+1)/6\rfloor-2\).
+Without the preliminary check in degree 1243 the sharp rank
+is 226 by Section~\ref{sec:exterior-imbalance}, since
+\(1243=11\cdot113\).
+These tests apply in particular to the five irreducible
+pentanomials with taps
+\[
+ (4,11,15),\ (14,67,81),\ (22,27,49),\ (3,44,47),\ (6,41,47)
+\]
+in degree order. The verifier checks irreducibility and the
+known prime tests. It does not enumerate the subset products,
+so the orders of the five candidates remain open.
+
+For a prime \(p\mid M=2^n-1\) call \(p\) missed if
+\(r^{M/p}=1\). For each listed known prime other than 23
+the verifier constructs a nonzero multiple of \(M/p\)
+modulo \(M\) with both signed counts at most \(k\).
+It tries multipliers through 80, using the single exchange
+of Section~\ref{sec:1229-balanced-202} and checking the
+resulting residue. A missed prime then gives a disjoint pair
+of exact size by Section~\ref{sec:odd-exterior}.
+
+\clearpage
+\paragraph{Ten separation products.}
+Let \(C\) be the cofactor in
+\path{data/open-degrees-1231-1259.json}. Every prime
+\(p\mid C\) satisfies
+\[
+             \ord_p(2)=n,\qquad p>J=1+2n\cdot2^{32}
+\]
+by the progression checks in \path{scripts/check_open_degrees.py}.
+Put \(B=2^{17}\), \(R=2^{21}\). In each degree use two lists
+of residues modulo \(C\):
+\begin{enumerate}
+\item \(a^{2n}\) for odd \(1\le a<B\), retaining repetitions,
+\item the distinct \((2^i a\pm b)^{2n}\) for
+\(0\le i\le(n-1)/2\) and positive odd \(a,b\le15\).
+\end{enumerate}
+The second list includes zero and the single frequencies
+by taking \(a=b,i=0\).
+For each list form the monic polynomial with those roots.
+The product of its derivative at the roots is a unit modulo
+\(C\), so the entries remain distinct modulo every \(p\).
+The second list has sizes
+\[
+                 78217,\ 78601,\ 78985,\ 79369,\ 80009
+\]
+in the table order. For repeated keys before deduplication,
+the verifier checks equality up to sign and cyclic binary
+rotation modulo \(M\) by string matching.
+
+Take \(j\) uniform modulo \(p\). Use the three coordinates
+\(y,z,w\) of Section~\ref{sec:1229-balanced-198} with
+only the first eight positive odd frequencies through 15
+and their negatives, retaining the rounding and the divisors
+\(10,25,25\). All products of two coordinates have frequencies
+covered by the second list, since interchanging terms reverses
+the shift difference. By the signed rotation argument in that
+section the 35 moments through degree four are the same as
+on the grid modulo \(M\). Compute them with the carry
+matrix there, now with absolute carries at most 60.
+
+\clearpage
+\paragraph{One certificate for all five degrees.}
+For \(j\ne0\) the true coordinates are
+\[
+ \frac{n/3-W}{10},\quad
+ \frac{2(P-T_+)-11n/48}{25},\quad
+ \frac{2(Q-T_-)-11n/48}{25},
+\]
+using the two exchange lengths in
+Section~\ref{sec:1229-balanced-202}. Apply the Gram argument
+of Section~\ref{sec:1229-balanced-198} with slacks
+\[
+         y-1/3,\qquad 6043/1200-z,\qquad 6043/1200-w .
+\]
+Indeed \(n/3-2k-1\le10/3\) and
+\(2k+2-11n/48\ge6043/48\). Thus strict positivity at the
+true coordinates gives \(W\le2k\) and both reduced counts
+at most \(k\).
+
+Use all monomials through degrees two and one respectively
+for the two Gram bases, and the joint error matrix
+\[
+ A=10^{-5}\begin{pmatrix}
+ 88672&-10856&-10856\\
+ -10856&6596&1498\\
+ -10856&1498&6596
+ \end{pmatrix}.
+\]
+Write \(e\) for the three errors and \(P_*\) for the
+quartic in \path{data/open-sixth.json}.
+The exact identities and positive definite matrices certify
+\(P_*\le1\) globally and \(P_*\le e^\intercal A e\)
+on failure of any true slack. Decompose the matrix as in
+Section~\ref{sec:1229-balanced-199}. For each resulting
+direction the first frequency list permits the squared
+error estimate of Section~\ref{sec:1229-balanced-203} with
+the present \(B,R,J\), since \(2R^2<J\) and \(8R<J\).
+For the sampling term replace \(10^6\) there by 1000,
+checking that twice the supremum bound times the variation
+for the residual is below 1000.
+
+\clearpage
+The resulting bounds, with the expectation rounded down
+and penalty rounded up, are
+\[
+\begin{array}{c|cc}
+ n&\mathbb E P_*&\mathbb E(e^\intercal A e)\\ \hline
+1231&0.036413&0.026735\\
+1237&0.036575&0.026892\\
+1243&0.036734&0.027048\\
+1249&0.036889&0.027205\\
+1259&0.037142&0.027467
+\end{array}
+\]
+Thus the difference exceeds \(0.00967\) throughout.
+Exclude \(W<260\) away from zero. This would require the
+first true coordinate to exceed 15, costing at most
+\(\mathbb E y^4/10^4+\mathbb E e_1^2/25<0.00126\).
+After removing zero we have more than \(0.0084p-1\)
+multipliers. Apply the exchanges and pad to size \(k\).
+Each unordered pair recovers the multiplier up to sign,
+giving more than 44 billion disjoint equal-product pairs
+common to all elements missing \(p\).
+
+A pair has at least \(n-6k\) rotations avoiding any three
+prescribed positions. This works for known primes as well.
+For \(p\mid C\) averaging leaves more than 380 million pairs
+after deletion. The three four-position patterns of
+Section~\ref{sec:1229-four-deletions} also allow the test,
+including any affine image with invertible slope, by
+\(3(2k)+2z\ge n\) for the count \(z\) of avoiding rotations.
+Appending common unused indices gives the exterior assertions.
+The converse follows by binary expansion.
+
+Run \path{scripts/check_open_sixth.py} for the five certificates,
+including the original divisor progressions. Add
+\texttt{--replay} to recompute the ten derivative products.
+
+\clearpage
+\subsection*{Which prime tests can force a rank above one sixth?}
+
+\begin{theorem}
+Let \(n\ge6\), \(M=2^n-1\), \(k_0=\lfloor(n+3)/6\rfloor\).
+Choose any preliminary tests \(r^{M/p}\ne1\) for primes
+\(p\mid M\), including every such \(p\) with
+\(d=\ord_p(2)\) odd and \(1280<d<2^{33}\).
+In particular no preliminary tests are required through
+degree 1280.
+
+For primes left untested put \(q=n/d\). Use the maximum of
+\(k_0\) and the applicable entries below as the exterior rank.
+\[
+\begin{array}{c|c|c}
+ d &p &\text{entry}\\ \hline
+ 2&3&\lfloor n/4\rfloor+1\\
+ 3&7&\lfloor 2n/9\rfloor+1\\
+ 5&31&\lfloor4q/5\rfloor+1\\
+ 4\bmod6 & d+1 & q(d+2)/6\\
+ 5\bmod6 & 2d+1 & q(d+1)/6\\
+ 39&79&\lceil46q/7\rceil\\
+ 51&103&\lceil43q/5\rceil
+\end{array}
+\]
+For binary irreducibles passing the preliminary tests, this
+rank suffices for primitivity, including by disjoint products.
+Each table entry is a necessary lower bound. Thus the table
+characterizes precisely when the least sufficient rank exceeds \(k_0\),
+and gives the optimum in every such case.
+\end{theorem}
+
+Here the claim concerns the first sufficient rank. As usual,
+one may use any single exterior rank through its complement
+or any disjoint rank through \(\lceil n/3\rceil\).
+For example, in degree 1243 removing the row for 23 by a
+preliminary test allows the preceding theorem to go two
+ranks below the baseline.
+
+\clearpage
+\paragraph{Proof.}
+For a missed prime of order \(d\), it suffices to represent
+a nonzero multiple of \(M/p\) modulo \(M\) with both signs
+used at most the proposed rank, by
+Section~\ref{sec:odd-exterior}. Every entry is at most
+\(\lceil n/3\rceil\). The first two rows follow from
+Sections~\ref{sec:quarter-exterior} and \ref{sec:odd-exterior}
+by using a root of order \(M/p\). A collision for this root
+gives the required multiple, and those sections prove the
+lower bounds.
+
+For \(p=31\), the binary expansion of \(M/31\) consists of
+\(q\) isolated ones, so the balancing estimate in
+Section~\ref{sec:odd-exterior} gives the third entry.
+For necessity take a root of order \(M/31\).
+Up to rotation and negation the multipliers are \(1,3,5\),
+since their three signed doubling orbits partition the
+30 nonzero residues. For 3 and 5 the period has cyclic
+nonadjacent weight two (use \(3=4-1\) and \(5=4+1\)).
+Thus the larger count is at least \(q\) by minimality.
+For multiplier one use the cyclic borrow argument for
+\(M/7\) in blocks of five bits, low to high \(1,0,0,0,0\).
+If \(b\) blocks end with borrow one and \(c\) go from zero
+to one, then \(P\ge q-b\) and \(Q\ge4b+c\).
+Indeed a block ending with zero must reset the borrow at
+some nonzero digit, whereas ending with one forces negatives
+at all four zeros. For \(0<b<q\), cyclicity gives \(c\ge1\),
+so \(5\max(P,Q)\ge4P+Q\ge4q+1\). The endpoints
+\(b=0,q\) also give the claimed bound.
+
+For the remaining rows the lower bounds in
+Section~\ref{sec:exterior-fourth} apply without its size
+cutoff. In all cases \(M/p>2^{n/2}-1\) since
+\(p<2^{n/2}+1\) for the indicated cases
+(check \(6\le n\le10\) directly, then use \(p\le2n+1\)).
+The order-\(M/p\) example therefore has degree \(n\)
+and passes all tests at other primes.
+
+\clearpage
+\paragraph{Completing the upper bound.}
+For every even \(d>2\) and every odd \(d\ge2^{33}\)
+the rounding argument of Section~\ref{sec:exterior-fourth}
+gives score at most \(\lfloor d/3\rfloor\) or the stated
+exceptional cost per period. Repeat \(q\) times, using
+\(q\lfloor d/3\rfloor\le2k_0\).
+
+For odd \(7\le d<1229\), the small-order calculation of
+that section and its blocks for 39 and 51 apply for all
+repetition counts, except that the estimates for 29, 37
+and 73 used large \(n\). Here are the exact zero-boundary
+block costs for those three cases. The list gives the
+smallest maximum sign count for successive lengths starting
+at one period.
+\[
+\begin{array}{r|r|r|l}
+d&p&j&\text{costs}\\ \hline
+29&233&7&5,9,13\\
+37&223&1&6,12,17\\
+73&439&1&12
+\end{array}
+\]
+The last cost in each row is at most one sixth of the full
+block length in bits. Every shorter cost is at most
+\(\lfloor(id+3)/6\rfloor\) for \(i\) periods, so full blocks
+and a remainder suffice for every \(q\).
+
+At \(d=1229\) use the unconditional rank 199 result of
+Section~\ref{sec:1229-balanced-199}. For the five degrees
+above, use the new theorem at the start of this section.
+In each case apply the test to a root of order
+\((2^d-1)/p\), which has degree \(d\) by the following argument.
+For the prime degrees the known factorizations and nontrivial
+cofactors give another prime of order \(d\). At 1243 every full-order prime is
+in the cofactor, and the remaining factors include
+\(2^{11}-1\) and \(2^{113}-1\), together forcing degree 1243.
+The collision gives a signed word that can be repeated
+unchanged, since each of these ranks is below \(d/6\).
+
+For the other twenty odd orders through 1280, the verifier
+checks the factorizations and finds signed scores for all
+82 full-order primes, using multipliers below 50. They obey
+the same limits as in the first paragraph of this page.
+This exhausts the orders left untested and proves the theorem.
+\hfill\(\square\)

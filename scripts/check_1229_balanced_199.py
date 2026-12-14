@@ -33,7 +33,7 @@ def interval(q):
     return arb(q.numerator)/q.denominator
 
 
-def error(direction, v, frequencies=FREQ):
+def error(direction, v, frequencies=FREQ, *, n=N, cutoffs=(2**20, 2**34, base.FLOOR), variation_bound=10**7):
     g,h = cells()
     assert h[0] == h[-1]  # Reflection agrees at the only grid point on a cell boundary.
     a,b,c = direction
@@ -55,14 +55,14 @@ def error(direction, v, frequencies=FREQ):
         height += 2*(abs(r)+abs(s))
         variation += 2*w*interval(abs(r)+abs(s))
         residual += 2*(interval(r*r+s*s)-2*(interval(r)*re+interval(s)*im))
-    assert 2*interval(height)*variation < 10**7
-    e = F(int(float(N*residual)*10**9)+1,10**9)
-    assert 0 < N*residual < interval(e)
-    B,R,J = 2**20,2**34,base.FLOOR
-    assert 2*R*R < J
-    limit = (sqrt_upper(e+F(10**7*N,J))
-             + V/6*sqrt_upper(F(N,B)+F(4*N*N,B*B))
-             + N*V*sqrt_upper(F(1,36*R)+F(3,J)))**2
+    assert 2*interval(height)*variation < variation_bound
+    e = F(int(float(n*residual)*10**9)+1,10**9)
+    assert 0 < n*residual < interval(e)
+    B,R,J = cutoffs
+    assert max(frequencies) < B < R and 2*R*R < J and 8*R < J
+    limit = (sqrt_upper(e+F(variation_bound*n,J))
+             + V/6*sqrt_upper(F(n,B)+F(4*n*n,B*B))
+             + n*V*sqrt_upper(F(1,36*R)+F(3,J)))**2
     print("Energy, variation and bound", float(e), V, float(limit))
     return limit
 

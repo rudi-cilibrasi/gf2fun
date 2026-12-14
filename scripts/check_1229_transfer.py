@@ -38,18 +38,24 @@ def inputs(v):
 
 
 def moments(v):
-    rows = inputs(v)
-    width = max(t for t, _ in rows)*max(map(sum, MON))
-    assert N > 7*width.bit_length()
+    return carry_moments(inputs(v), MON, N)
+
+
+def carry_moments(rows, indices, degree):
+    """Normalized moments for a downward-closed list of derivative indices."""
+    zero = (0,)*len(rows)
+    order = max(map(sum, indices))
+    width = max(t for t, _ in rows)*order
+    assert degree > (order+1)*width.bit_length()
     unit = (Poly([1]), Poly())
     # Values are derivatives at zero, not Taylor coefficients.
-    powers = {ZERO: (0, unit)}
-    vectors = {ZERO: (0, unit)}
-    eigen = {ZERO: 1}
-    answer = {ZERO: 1}
-    for r in sorted(MON, key=sum)[1:]:
+    powers = {zero: (0, unit)}
+    vectors = {zero: (0, unit)}
+    eigen = {zero: 1}
+    answer = {zero: 1}
+    for r in sorted(indices, key=sum)[1:]:
         i = next(j for j, k in enumerate(r) if k)
-        q = tuple(x-y for x, y in zip(r, UNIT[i]))
+        q = tuple(x-int(j == i) for j, x in enumerate(r))
         a, f = powers[q]
         b, g = rows[i]
         size = a+b
@@ -57,7 +63,7 @@ def moments(v):
         rhs = [Poly(), Poly()]
         total = 0
         for u in product(*(range(k+1) for k in r)):
-            if u == ZERO:
+            if u == zero:
                 continue
             t = tuple(x-y for x, y in zip(r, u))
             ways = prod(map(comb, r, u))
@@ -65,17 +71,17 @@ def moments(v):
             b, g = vectors[t]
             for j, h in enumerate(multiply(f, g)):
                 rhs[j] += (h*ways).left_shift(size-a-b)
-                if t != ZERO:
+                if t != zero:
                     rhs[j] -= (g[j].inflate(2)*(ways*eigen[u])).left_shift(size-2*b)
-            if t != ZERO:
-                total += ways*((N+1)*sum(u)-sum(r))*eigen[u]*answer[t]
+            if t != zero:
+                total += ways*((degree+1)*sum(u)-sum(r))*eigen[u]*answer[t]
         # Downsample the exponential product before subtracting the
         # lower-order eigenvalue terms (which already use output carries).
         assert rhs[1][size] == 0
         eigen[r] = int(rhs[0][size])
         total, rem = divmod(total, sum(r))
         assert rem == 0
-        answer[r] = N*eigen[r]+total
+        answer[r] = degree*eigen[r]+total
         out = []
         for j in range(2):
             z = [rhs[j][size+2*k] for k in range(size//2+1)]
