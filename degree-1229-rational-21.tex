@@ -1,0 +1,164 @@
+\clearpage
+\section{The first rational Frobenius model for a degree-1229 pentanomial}
+\label{sec:1229-rational-21}
+
+\begin{theorem}
+Take $q\in\{256,512,1024,2048\}$ and let $r$ run through the
+roots of all irreducible degree-1229 binary pentanomials. The minimum
+possible maximum degree of rational functions $X,Y$ with
+\[
+                         X(t)=r,\qquad Y(t)=r^q
+\]
+is 21. The only case attaining it up to reciprocity is
+\[
+         q=2048,\qquad f(R)=R^{1229}+R^{878}+R^{644}+R^{234}+1.
+\]
+These conclusions hold over every finite constant field of degree
+coprime to 1229. For this orientation the parametrization is unique
+up to fractional linear change of parameter.
+\end{theorem}
+
+\paragraph{Construction.}
+Use the quintic pair of Section~\ref{sec:1229-elliptic-monomial-graphs}.
+Put $t=r^{117}$ and $z=r^{644}$. Define
+\[
+ P=1+T^2,\qquad H=1+T^2+T^5,\qquad Z=P/H.
+\]
+The five terms of $f(r)$ group into $P(t)+zH(t)$, so $Z(t)=z$.
+The two short integer identities
+\[
+ 2\cdot644-11\cdot117=1,\qquad 644+12\cdot117=2048
+\]
+give the desired functions
+\[
+                  X=Z^2/T^{11},\qquad Y=T^{12}Z .
+\]
+Their reduced degrees are 21 and 14. The parameter has the order
+of $r$ since $\gcd(117,2^{1229}-1)=1$. Its minimal polynomial is
+\[
+                 M(T)=P^{117}+T^{644}H^{117}.
+\]
+Indeed it vanishes at $t$, has degree 1229, and $r=X(t)$.
+It has 221 terms. For the reciprocal orientation invert both
+functions.
+
+\clearpage
+\paragraph{Completeness.}
+Repeat the square test of Section~\ref{sec:1229-frobenius-curves}
+on the $22^2$ monomials $r^{i+qj}$ with $0\le i,j\le21$.
+Over the 319583 reciprocal representatives the numbers of
+nontrivial kernels for the four $q$ in increasing order are
+$1,61,16,3$. For every hit the checker verifies a relation $F$
+of bidegree $(u,v)$ and nullity $(22-u)(22-v)$.
+Thus its monomial multiples fill the kernel. As in the earlier
+square test, this proves absolute irreducibility and the same
+kernel description after extending the constants by any degree
+coprime to 1229. In particular a parametrization in this square
+must have $F$ as its implicit equation up to scaling.
+
+The previous 75 relations retain their positive genus certificates.
+The six new ones are as follows. The last two columns give a
+constant field degree and the number of smooth torus points there.
+\[
+\begin{array}{r|c|c|r|r}
+ q&\text{taps}&(u,v)&h&\#\\\hline
+512&(3,516,819)&(21,12)&7&161\\
+512&(4,512,819)&(21,12)&7&154\\
+512&(101,820,1123)&(21,12)&5&40\\
+512&(410,509,713)&(21,12)&5&40\\
+1024&(205,411,956)&(21,18)&5&40\\
+2048&(234,644,878)&(14,21)&-&-
+\end{array}
+\]
+All five counts exceed $2^h+1$. Each smooth point lifts to the
+normalization, excluding genus zero and hence any rational
+parametrization in these cases.
+
+For the last row the degree of projection to $X$ is $v=21$.
+Our function $X(T)$ already has degree 21, so the map from the
+parameter line to the curve is birational by multiplicativity
+of function field degrees. Any other parametrization in the
+square has degree one onto the curve for the same reason.
+The two parameter lines are therefore related by a fractional
+linear change. This proves the theorem.
+
+\clearpage
+\paragraph{A power of the sparse root using five factors.}
+Use $B_i$ for the binary irreducibles of degrees $i$ with
+coefficient masks in hexadecimal
+\[
+\begin{array}{c|rrrr}
+ i&2&8&11&14\\\hline
+ B_i&\mathtt{7}&\mathtt{1f3}&\mathtt{b09}&\mathtt{5025}
+\end{array}
+\]
+Here bit $j$ is the coefficient of $T^j$. Factoring the two
+numerators above the value one gives
+\[
+ P^2+T^{11}H^2=B_2B_8B_{11},\qquad H+T^{12}P=B_{14}.
+\]
+Use $(1+X(t))^{2048}=1+Y(t)$ to eliminate the two denominators.
+Then
+\[
+ \frac{(1+t)^{8190}B_{14}(t)}
+      {(B_2(t)B_8(t)B_{11}(t))^{2048}}
+ =\frac{z^{4095}}{t^{11\cdot2048}}
+ =t^{12}=r^{1404}.
+\]
+Since $1404$ is coprime to $2^{1229}-1$, this quotient has
+exactly the sparse order. For logs $l_i$ of $B_i(t)$ to a common
+primitive base, with $B_1=1+T$, the sparse root is primitive
+if and only if
+\[
+    \gcd\big(8190l_1+l_{14}-2048(l_2+l_8+l_{11}),C\big)=1 .
+\]
+Here $C$ is the unresolved cofactor, and direct powering verifies
+the four known prime tests. The five inputs are evaluations at
+$t$, so the logarithm table for the different generator of
+Section~\ref{sec:1229-q1024-primitivity} does not directly give
+these numbers. The order remains open.
+
+\clearpage
+\paragraph{A family with the same two rational functions.}
+For $k\ge1$ put
+\[
+ q=2^{12k-1},\qquad a=(2q-1)/35,\quad b=(11a+1)/2,\quad
+ n=b+5a=(3q+1)/5 .
+\]
+These are integers since $35\mid2^{12}-1$ and $a$ is odd.
+The two degree-$n$ polynomials
+\[
+ R^n+R^{b+2a}+R^b+R^{2a}+1,\qquad
+ P(T)^a+T^bH(T)^a
+\]
+have roots in bijection over the algebraic closure, preserving
+the degrees of individual roots. At a root $r$ of the first,
+$t=r^a$ gives $Z(t)=r^b$ and $X(t)=r$, $Y(t)=r^q$ since
+$2b-11a=1$ and $b+12a=q$. Conversely at a root $t$ of the second,
+$Z(t)^a=t^b$, so $r=X(t)$ has $r^a=t$ and $r^b=Z(t)$.
+No denominator vanishes because $P,H$ are coprime and both
+polynomials have constant one. These inverse maps are binary,
+so they preserve the Frobenius orbit lengths. In particular
+irreducibility is equivalent for the two polynomials.
+
+When $k$ is a power of two, $n$ is odd and prime to three.
+Thus $\gcd(12k,n)=1$ and
+\[
+             \gcd(a,2^n-1)\mid 2^{\gcd(12k,n)}-1=1 .
+\]
+In this infinite sequence the two polynomials are primitive
+simultaneously. This does not establish irreducibility or
+primitivity throughout the sequence.
+
+The second polynomial has exactly $32^k+189^k$ terms. Indeed
+$a=117\sum_{i=0}^{k-1}4096^i$. The weights of $P^{117},H^{117}$
+are 32 and 189, and both degrees are below 4096. In each product
+of shifted copies the exponents have unique base-4096 expansions.
+The two ranges are disjoint since $2a<b$.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_rational_21.py}.
+It checks all kernels and point counts from the two archives and
+verifies the rational identities. For the exhaustive search pass
+\verb|--census| with the executable built from
+\path{scripts/census_1229_frobenius_curves.cpp}.

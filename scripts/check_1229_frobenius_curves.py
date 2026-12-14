@@ -26,19 +26,19 @@ def remainder(bits, modulus):
     return bits
 
 
-def check_kernel(q, taps, rows):
+def check_kernel(q, taps, rows, side=SIDE):
     """Evaluate the relation and prove that its multiples fill the square kernel."""
     f = (1 << 1229) | 1 | sum(1 << t for t in taps)
     u = max(c.bit_length() for c in rows) - 1
     v = len(rows) - 1
-    if not (1 <= u <= SIDE and 1 <= v <= SIDE and rows[-1] > 0 and min(rows) >= 0):
+    if not (1 <= u <= side and 1 <= v <= side and rows[-1] > 0 and min(rows) >= 0):
         raise ValueError("invalid bivariate coefficients")
     pivots = {}
     value = 0
     y = 1
-    for j in range(SIDE+1):
+    for j in range(side+1):
         x = y
-        for i in range(SIDE+1):
+        for i in range(side+1):
             if j <= v and (rows[j] >> i) & 1:
                 value ^= x
             column = x
@@ -51,8 +51,8 @@ def check_kernel(q, taps, rows):
                 column ^= pivots[bit]
             x = remainder(x << 1, f)
         y = remainder(y << q, f)
-    nullity = (SIDE+1)**2 - len(pivots)
-    if value or nullity != (SIDE+1-u)*(SIDE+1-v):
+    nullity = (side+1)**2 - len(pivots)
+    if value or nullity != (side+1-u)*(side+1-v):
         raise ArithmeticError(f"incorrect relation or kernel dimension for {q}, {taps}")
     return max(u, v)
 
