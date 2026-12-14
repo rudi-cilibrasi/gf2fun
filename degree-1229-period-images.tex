@@ -1,0 +1,90 @@
+\clearpage
+\section{Twelve short Dickson sums for the degree-1229 test}
+\label{sec:1229-period-images}
+
+\begin{theorem}
+The same $3203$ projected Gauss-period logarithms suffice to certify
+primitivity for any of the $639144$ survivors in degree $1229$.
+\end{theorem}
+
+\begin{proof}
+Use the coordinate $a=z+z^{-1}$ with $z$ of order $2459$.
+For a finite set $S$ of positive integers write
+\[
+ F_S(T)=1+\sum_{i\in S}D_i(T),\qquad
+ D_i(a)=z^i+z^{-i}.
+\]
+Let $qS$ denote the residues $qi$ reduced modulo $2459$ up to
+sign to the range $1,\ldots,1229$. We use only $q$ and $i$
+prime to $2459$. For $2^k\equiv\pm q\pmod{2459}$ we have
+\[
+                F_S(a)^{2^k}=F_{qS}(a).
+\]
+The constant term in this notation is encoded by an initial zero
+in the archive. It contributes one, even though $D_0=0$.
+
+Use the block of Section~\ref{sec:1229-period-flow}, with $513$
+tagged columns and $204$ discarded pivots. The listed $3203$
+inputs recover $6494$ masks, increasing to $6936$ with the
+$442$ extensions of Section~\ref{sec:1229-period-3260}.
+Each row below adds one factor, given by its decimal coefficient mask.
+\[
+\begin{array}{r|l|l|r}
+ q&S&qS&\text{new mask}\\\hline
+ 906&19,27&1,128&23667049\\
+ 1168&19,21&61,62&2203193\\
+ 278&18,44,71&63,66,86&10988221\\
+ 858&20,43&9,53&623929\\
+ 906&19,27,46&1,127,128&133244833\\
+ 647&4,23&127,129&105495\\
+ 241&10,41,51&4,45,49&8090205\\
+ 505&34,39&23,43&719835\\
+ 912&27,35&34,47&2880393\\
+ 393&25,44&11,79&6886671\\
+ 68&35,36,73&11,46,79&392952611\\
+ 958&18,36,41&31,62,66&11871391
+\end{array}
+\]
+
+\clearpage
+For example, the two sides of the row with $q=647$ have sets
+of irreducible factors
+\[
+ \begin{aligned}
+ \{&7,47,105495\},\\
+ \{&3,7,17057,17873,20473,21477,21653,26067,26763,29671,32447\}.
+ \end{aligned}
+\]
+The first side has degree $23$, and the other has degree $129$.
+This gives a new degree-$16$ factor even though the second
+polynomial has much higher degree. The verifier uses the full
+multiplicities on both sides. For each row it checks the two
+factorizations by multiplication, the membership of all other
+factors in the $6936$ masks, and invertibility of the new
+coefficient modulo $2^{1229}-1$. Each new pivot exceeds all other
+masks in its equation. Therefore the same increasing substitution
+order works for the enlarged list.
+
+The $6948$ masks, with the archived integer weights and the same
+odd-coordinate normalization as in
+Section~\ref{sec:1229-directed-moment}, give a directed quotient
+between $1227.1246$ and $1227.1247$. We still use only degrees
+$15$ through $70$ for singleton labels. Unlisted factors of smaller
+degree can be ignored since their averaged correlations are
+nonnegative. The quotient contradicts the bound $1227$ for a
+proper subgroup, proving the theorem.
+\end{proof}
+
+\paragraph{Finding the pairs.}
+For each scale $q$ one can tabulate $i$ such that both $i$ and
+its scaled residue up to sign are short. Take subsets of these
+indices and factor the corresponding two Dickson sums.
+Another search groups sums by their supports up to scaling.
+For each $i\in S$ multiply $S$ by $i^{-1}$ modulo $2459$, reduce
+up to sign, and sort. The lexicographically first such tuple is
+a common key for all scales. This allows different degree cutoffs
+on the two sides.
+
+Run \path{scripts/check_1229_period_images.py} to check the
+criterion. For submissions use\\ \texttt{--projected --taps A B C --logs FILE}.
+The $3203$ logarithms remain unknown.
