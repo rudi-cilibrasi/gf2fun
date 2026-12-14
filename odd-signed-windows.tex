@@ -1,0 +1,110 @@
+\clearpage
+\section{Two signed windows in every odd degree}
+\label{sec:odd-signed-windows}
+
+Let $n=2m+1\ge5$, $M=2^n-1$, and let $r$ have degree $n$
+over $\mathbb F_2$. A signed relation is a nonempty selection of
+distinct conjugates $r_i=r^{2^i}$, each used directly or inverted,
+whose product is one. Its weight is the number selected.
+
+\begin{theorem}
+Every nonprimitive $r$ has a signed relation of weight at most
+$\lfloor4n/11\rfloor$, with no adjacent positions on the circle.
+The bound is sharp in every odd multiple of eleven.
+
+More precisely let $D$ contain all divisors $d$ of $n$ for which
+$p=2d+1$ is prime and $\ord_p(2)=d$. One can use the bound
+\[
+ L=\max\left(\left\{\left\lfloor\frac{n-1}{3}\right\rfloor\right\}
+ \cup\left\{\frac nd\left\lfloor\frac{d+1}{3}\right\rfloor:
+ d\in D\right\}\right).
+\]
+Whenever $D$ is nonempty, this is the exact worst minimum
+weight, even allowing adjacent positions in a competing relation.
+\end{theorem}
+
+In particular primitivity is equivalent to the absence of
+\[
+                 r_m A B=1,\qquad b\in\{a,a+1\},\qquad
+                 1+a+b\le L ,
+\]
+where $A,B$ are signed selections of sizes $a,b$ from
+$[1,m-2]$ and $[m+2,2m]$, each without adjacent indices.
+The crossing proof in Section~\ref{sec:1229-signed-windows}
+applies unchanged since $L\le m$. Conversely such an exponent is
+nonzero modulo $M$. In every prime degree $n\ge5$, each of
+$r_m A$ and $B$ uses at most $\lfloor(n+1)/6\rfloor$ terms.
+This version permits inverses on both sides.
+
+\clearpage
+\paragraph{The weight distribution on cosets.}
+For any prime $p\mid M$, put $d=\ord_p(2)$, $H=\langle2\rangle$
+in $\mathbb F_p^\times$, and $G=\mathbb F_p^\times/(\pm H)$,
+of order $a=(p-1)/(2d)$. On $G$ set
+\[
+ w(j)=\#\{x\in jH:p/3<x<2p/3\}
+\]
+using least positive residues. The matrix
+$(w(uv^{-1}))_{u,v\in G}$ is nonsingular.
+
+Indeed the eigenvalues, up to ordering, are
+$\sum_{j\in G}\chi(j)w(j)$ for the characters of $G$.
+The trivial one is positive. Each other $\chi$ lifts to a
+nonprincipal even character modulo $p$. With
+$\tau(\chi)=\sum_{x=1}^{p-1}\chi(x)e^{2\pi i x/p}$ and $\chi_3$
+the nonprincipal character modulo three, we have
+\[
+ 2\sum_{j\in G}\chi(j)w(j)
+ =\sum_{p/3<x<2p/3}\chi(x)
+ =-\frac{\sqrt3}{\pi}\tau(\chi)
+           L(1,\overline\chi\chi_3).
+\]
+For the first equality use symmetry under negation. For the second,
+the middle-third indicator has Fourier coefficient
+$-\sin(2\pi k/3)/(\pi k)$ at each nonzero integer $k$.
+Use symmetric partial sums at $x/p$, all continuity points.
+The constant drops out, the two frequency signs agree, and
+$\sin(2\pi k/3)=\sqrt3\,\chi_3(k)/2$. The Gauss sum has magnitude
+$\sqrt p$ and the character modulo $3p$ is nonprincipal, so
+\href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes19.pdf}
+{Dirichlet nonvanishing at one} finishes the proof.
+
+\clearpage
+\paragraph{A strict threshold and its exceptions.}
+As in Section~\ref{sec:odd-exterior}, the minimum number of
+signed positions representing $jM/p$ modulo $M$ equals
+$(n/d)w(j)$. This uses repetition of the period-$d$ nonadjacent
+form and its minimality from Section~\ref{sec:prime-sixth-exterior}.
+Counting residues gives
+\[
+ \frac1a\sum_{j\in G}w(j)=
+ \begin{cases} d/3 & p\equiv1\pmod3,\\
+               d/3+1/(3a)& p\equiv2\pmod3 .
+ \end{cases}
+\]
+For $a>1$ nonsingularity precludes a constant row. Thus the
+minimum is strictly below $d/3$ in the first case. In the second,
+$3\nmid d$ and $1/(3a)<1/3$, so integrality gives the same
+strict conclusion. For $a=1$ there is just one value, equal to
+$\lfloor(d+1)/3\rfloor$. Indeed $d=3$ or $d\equiv5\pmod6$,
+since $d\equiv1\pmod3$ would force $p=3$.
+
+Now choose any missed prime $p$. The resulting nonzero multiple
+of $M/p$ gives the required relation. Only the orders in $D$
+can reach or exceed $n/3$. Beyond $d=3$ the smallest possibility
+is $11$, since $2$ has order ten modulo eleven and order eleven
+modulo twenty-three. Hence the greatest possible ratio is
+$(11+1)/(3\cdot11)=4/11$. For prime $n$ use $D\subseteq\{n\}$
+to obtain the stated bound per side.
+
+For sharpness choose a maximizing $d\in D$ and an element of
+order $M/(2d+1)$. It has degree $n$, since
+$M/(2n+1)>2^{n/3}-1$ for $n\ge5$ and every proper divisor of
+$n$ is at most $n/3$. Any nonempty signed selection of weight
+less than $L$ gives a nonzero residue modulo $M$. For product
+one it would represent some $jM/(2d+1)$, each requiring $L$
+terms. This proves sharpness.
+
+\path{scripts/check_odd_signed_windows.py} checks all signed
+weights in odd degrees five through twenty-three and verifies the
+matrix ranks for all 350 odd-order primes through $10000$.
