@@ -1,0 +1,194 @@
+\clearpage
+\section{The shortest rational expressions for pentanomial roots}
+\label{sec:1229-fraction-height}
+
+Use the generator $g$ of Section~\ref{sec:1229-fraction-density}.
+For a reduced fraction $A/B$ put $h=\max(\deg A,\deg B)$.
+Among all $785\,535\,014$ roots of irreducible binary pentanomials
+of degree $n=1229$, the minimum height of an expression $A(g)/B(g)$
+over $\mathbb F_2$ is exactly 600. Only two roots attain it.
+They are reciprocal, with one having taps $(140,233,1014)$.
+For this orientation the irreducible factor degrees are
+\[
+ \begin{array}{c|l}
+ A&2,10,29,271,288\\
+ B&5,53,88,114,340
+ \end{array}
+\]
+Each listed factor occurs once.
+
+Here are the exact counts by minimum height, taking one root per
+reciprocal pair of field elements.
+\[
+\begin{array}{r|r@{\qquad}r|r@{\qquad}r|r}
+h&\#&h&\#&h&\#\\\hline
+600&1&605&1156&610&1151273\\
+601&4&606&4524&611&4601657\\
+602&17&607&17952&612&18415755\\
+603&73&608&71709&613&73630674\\
+604&284&609&287959&614&294584469
+\end{array}
+\]
+
+\paragraph{Why it suffices to find one fraction.}
+For any field element $x$ the equation $A(g)=xB(g)$ imposes $n$
+binary linear constraints on $1230$ coefficients at height 614.
+In a nonzero solution $B$ cannot vanish, since $g$ has degree $n$.
+After reduction the fraction is unique by cross multiplication.
+Even over $\mathbb F_{2^d}$ for any $d$ coprime to $n$, the same
+cross multiplication works because the degree of $g$ remains $n$.
+Thus extending the constants cannot improve the minimum.
+The height is unchanged by binary fractional linear changes of either
+$x$ or $g$. Each such substitution preserves the degree bound after
+clearing denominators, and the inverse gives the opposite inequality.
+
+\clearpage
+\paragraph{How far the short fractions are from the logarithm table.}
+Through height 605 there are $1535$ reciprocal pairs. Write $x=A(g)/B(g)$
+in the chosen orientation and put $D=A+B$. The six binary fractional
+linear images of $x$ are obtained by taking ratios of two different
+members of $(A,B,D)$. These polynomials are pairwise coprime.
+
+For a ratio remove all irreducibles of degrees dividing 20 on each
+side and call the two remaining degrees $a\le b$. Over the original
+numerator and denominator together, let $L$ be the largest binary
+factor degree, $E$ the largest factor degree after extending scalars
+to $\mathbb F_{2^{20}}$, and $s$ the number of distinct binary
+irreducibles outside the table. The column minima are independent.
+\[
+\begin{array}{l|rrrrr}
+ &a&b&L&E&s\\\hline
+ A/B &559&580&158&51&3\\
+ A/B,\ A/D,\ B/D &559&579&158&46&2
+\end{array}
+\]
+The value $158$ is attained for taps $(54,589,691)$ at shift 896
+of the stored normal coordinates. A binary factor of degree $m$
+contributes degree $m/\gcd(m,20)$ to the calculation of $E$, by
+the length of the orbit under the $2^{20}$-power map.
+
+Consequently none of the more than $2^{743}$ primitive values
+in $\mathcal F_{605}$ has a pentanomial minimal polynomial.
+Even adjoining the logs of \emph{every} irreducible of degree
+through 157 would leave no such expression of height at most 605.
+These exclusions concern reduced fractions in this coordinate.
+Multiplying additional factors until the height exceeds the bound
+may give a different expression for the same value.
+
+\clearpage
+\paragraph{Exactly two quadratic norm cases.}
+Let $d>1$ and consider a rational function $R$ over $\mathbb F_{2^d}$
+of positive height $H$, with $dH\le605$. Ask whether the field norm of $R(g)$
+to $\mathbb F_{2^n}$ can equal a pentanomial root. Here the source
+field is $\mathbb F_{2^{dn}}$. The answer is yes only for $d=2$,
+with minimum $H=302$. Allowing the six images as targets gives the
+following complete list up to inversion. The taps and shift specify
+$x=A(g)/B(g)$ before applying the indicated map.
+\[
+\begin{array}{c|r|c|r}
+\text{taps}&\text{shift}&\text{target}&H_{\min}\\\hline
+(9,438,470)&757&A/B&302\\
+(357,444,794)&1113&B/D&301
+\end{array}
+\]
+
+Indeed the norm is evaluation of the product of the coefficient
+conjugates of $R$, since $\gcd(n,d)=1$. Its reduced height is at
+most $dH$. For each irreducible of degree $m$ with multiplicity $e$
+in the reduced numerator or denominator one must have
+\[
+                            d\mid me .
+\]
+The factor splits into $\gcd(m,d)$ conjugates over the larger constants.
+In the norm of one such conjugate the binary irreducible has
+multiplicity $d/\gcd(m,d)$. This also proves sufficiency by selecting
+one conjugate with the required power for each factor. The resulting
+height is exactly the reduced binary height divided by $d$.
+Taking the gcd of all the $me$ gives 2 in the two rows and 1
+everywhere else. In particular no norm from degree 20 with $H\le30$
+works, regardless of how the two sides factor.
+
+For both rows the checker also constructs the lifts using
+$\omega^2+\omega=1$. For each side $T$ it finds binary $P,Q$ and
+checks $T=P^2+PQ+Q^2$, the norm of $P+\omega Q$. To split an
+even-degree prime $f$, take the relative trace to $\mathbb F_4$
+of a power of $X$ with absolute trace one modulo $f$. The result
+$w$ satisfies $w^2+w=1$. Euclidean reduction gives $P\equiv wQ$
+modulo $f$ with degrees at most $\deg(f)/2$. The nonzero norm is
+then divisible by $f$ and has degree at most $\deg f$.
+
+\clearpage
+\paragraph{Computing the heights.}
+Use the coordinate archive of Section~\ref{sec:1229-common-roots}
+and all $1229$ shifts of each of the $319\,583$ first orientations.
+Let $M$ be the minimal polynomial of $g$ and $X_0$ the polynomial
+representing the target. Start with $F=M$, $U=X_0$ and bounds
+$i=n$, $j=n-1$. The first polynomial has exact degree $i$.
+Write $f,u$ for the multipliers of $X_0$ in the two rows, initially
+$0,1$. Maintain
+\[
+ \deg F=i,\quad \deg U\le j,\quad
+ \deg f\le n-j-1,\quad \deg u=n-i .
+\]
+If the degree-$j$ bit of $U$ is set, interchange the rows and
+bounds when $i>j$, then add $T^{j-i}$ times the first row to the
+second, where $T$ is the polynomial variable. In every case
+decrease $j$ by one. Without interchange the correction to $u$
+has degree at most $n-i-1$. With interchange it has degree
+exactly $n-i$ in the new indices and dominates the old multiplier.
+These facts give the invariants by induction.
+
+After $n-1$ steps $i+j=n$. If $i<j$ take $F/f$, otherwise take
+$U/u$. Its height is $\min(i,j)$ by the invariants. The row operations
+are unimodular, so any common divisor of the selected pair divides
+$M$. The selected numerator is nonzero since $M,X_0$ are coprime
+and the other row has positive degree, and the denominator cannot
+vanish by the congruence modulo $M$. Thus the fraction is reduced.
+
+With leading bits aligned at the bounds, the second row update is
+an optional XOR followed by a one-bit shift. The backend combines
+63 updates into a two-by-two polynomial matrix using only the top
+word for the decisions. It compares ordinary Euclidean division
+at shift zero, throughout the first eight orbits and at every hit
+through height 605.
+
+\clearpage
+\paragraph{Replay.}
+The file \path{data/degree-1229-fraction-height.json} gives the
+height histogram, SHA-256 of the little-endian 16-bit height array
+and the short list with zero-based archive row, shift, height and
+unshifted normal coordinates. Run
+\path{scripts/check_1229_fraction_height.py} to reconstruct each
+short fraction by ordinary division, verify the pentanomial equation,
+and check all degree profiles and norm lifts. Within each square-free
+part the gcd with $T^{2^k}+T$ extracts exactly the factors of degree
+$k$ once smaller degrees have been removed.
+
+For completeness of the search supply \verb|--coordinates| with the
+archive generated by \path{scripts/check_1229_common_roots.py}
+and \verb|--backend| with the executable compiled from
+\path{scripts/check_1229_fraction_height.cpp}. This also checks the
+input digest and recomputes every entry of the height array.
+
+\section{A larger order interval for four linked pentanomials}
+\label{sec:1229-seventh-interval}
+For the roots $u,v$ with taps $(166,249,332)$ and $(332,726,1089)$
+from Section~\ref{sec:1229-linked-sparse-generation}, the orders of
+both roots, their reciprocals and all $6\,029\,474$ elements of
+$[u][v]$ exceed $2^{366}$. Indeed all have the same order. For any
+such element $z$ we obtain
+\[
+ \operatorname{ord}(z^K)>1\,004\,597\,056\,647\,412\,580\,352\,001.
+\]
+This last bound holds also for every quotient of distinct elements
+of $[u][v]$, since the possible index loss divides $36871\cdot46703$
+and is absorbed by $K$.
+
+Apply the wheel of Section~\ref{sec:1229-direct-order-interval} to $u$
+with $B=5\,947\,441\,500$ and $J=2^{36}$. There were $1\,073\,664\,000$
+retained babies, $5\,580\,586$ Bloom positives and four matching
+signatures. Exact field comparison rejected all four. The displayed
+bound is $1+2458BJ$, coprime to $C$. To reproduce it, run
+\path{scripts/check_1229_order_interval_relations.py} with its
+compiled backend and
+\verb|--taps 166 249 332 --baby-bits 30 --giant-bits 36|.
