@@ -1,0 +1,147 @@
+\clearpage
+\section{Removing the 210994 quintics from a Product branch}
+\label{sec:1229-product-quintics}
+
+Keep $D_0$, $Y_j$ and $z_j$ from
+Section~\ref{sec:1229-product-fourteen}, with $0\le j\le1029$.
+The same list of quartic pencils works for all $1030$ products.
+For $Y_0$ the quintic weights are
+\[
+\begin{array}{c|rrr}
+\text{exponent}&1&-q&q^2\\\hline
+\text{count}&209802&1190&2 .
+\end{array}
+\]
+These quintics are disjoint across the individual septic reductions.
+Indeed the sum of the numbers of distinct quintics within the rows
+equals the size of their union, which equals the support size in $Y_0$.
+To get the list for $Y_j$ with $j>0$, delete the quintics in row $j$.
+
+\begin{lemma}
+Every one of these $210994$ binary masks $P$ of degree $100$ admits
+an identity
+\[
+ P(g)^q=H_1(g)^{80q}V_P
+\]
+in which $V_P$ is a signed product of binary irreducibles of
+relative degrees $1,2,3,4,6$ only.
+\end{lemma}
+
+\begin{proof}
+For each target use the archived $A,B$ of degrees four and at most
+three respectively. Compute $J=A^*\bar B+B^*\bar A$ with $m=4$
+and remove all factors over $k=\mathbb F_{2^{20}}$ whose degrees
+divide four or six. Concretely take gcds with $T^{2^{80}}+T$
+and $T^{2^{120}}+T$, removing repeated factors as well.
+The remaining monic polynomial $p$ has degree five and coefficient
+norm $P$. It is irreducible since $P$ is irreducible.
+For $E=J/p$ use the identity of Section~\ref{sec:1229-product-septic}
+with
+\[
+ V_P=\frac{N(B)(g)\prod_{s\in\mathbb F_q} N(A+sB)(g)}{N(E)(g)^q}.
+\]
+The source members are nonzero of degree at most four and taking
+coefficient conjugates preserves factor degrees over $k$.
+This verifies the bound without expanding the entire source list.
+\end{proof}
+
+For any subset of quintic masks in $Y_j$, raise the product to
+power $q$ and replace each selected $P(g)^q$ by $V_P$, keeping
+the power of $H_1$ separate. Call the resulting product $W$.
+If $t$ is the sum of selected weights and
+$h=80\log_g H_1(g)$, then
+\[
+            W=D_0(g)^{q^3}g^{-q(z_j+ht)} .
+\]
+For $j=0$ and all quintics selected, $t=1088394$ and
+$\gcd(q(z_0+ht),G)=1$. Here $W$ uses relative degrees
+$1,2,3,4,6$ only. The explicit powers of $H_1$ contribute to the multiplier.
+Any linears inside the $V_P$ remain in $W$.
+
+\clearpage
+\subsection*{Primitive products near the end of the reduction}
+
+\begin{theorem}
+For each $j$ some primitive $W$ leaves at most three quintics
+unreplaced. Among the $2060$ products obtained by selecting
+either none or all for each $j$, at least $2047$ are primitive.
+Allowing arbitrary subsets gives $3627754936$ distinct products,
+of which at least $3627562467$ are primitive.
+\end{theorem}
+
+\begin{proof}
+Write $a,b,c$ for the three counts after the deletion for $j$.
+The values of $t$ are precisely the integers in
+\[
+                 [-qb,\ a+q^2c].
+\]
+Indeed $a\ge q-1$ lets the intervals overlap or abut when we add
+successive copies of $-q$. Then $a+qb\ge q^2-1$ does the same
+for steps of $q^2$. The checker verifies these inequalities,
+$b\ge3$, $c\ge1$ and $\gcd(h,G)=1$. Since $qh$ is a unit, we
+may compare the products by comparing $h^{-1}z_j+t$ modulo $G$.
+The $1030$ translated intervals are disjoint after reduction.
+
+Write $n_j=1+a+qb+q^2c$. Each unknown prime exceeds $2^{71}>n_j$,
+so it excludes at most one value per interval. Each known prime
+$p$ excludes at most $\lceil n_j/p\rceil$ by the same congruence
+test. For the four known primes $\mathcal P$ the totals are
+\[
+ \sum_j n_j=3627754936,\qquad
+ \sum_j\left(13+\sum_{p\in\mathcal P}\lceil n_j/p\rceil\right)=192469.
+\]
+For just the empty and full choices, apply the pairwise difference
+test of Section~\ref{sec:1229-product-fourteen} to the $2060$ values
+$z_j+ht$. The gcd with $C$ is one and every known prime test
+passes. Raising to power $q$ preserves order. Hence at most
+thirteen of these products fail.
+
+Finally consider omissions of $i,l,k$ quintics of the three
+respective weights, with $i+l+k\le3$. The omitted sums
+$i-ql+q^2k$ are all distinct by reduction modulo $q$ twice.
+When $c\ge2$ there are at least $19$ choices, of which at most
+$13+4=17$ can fail if the four known primes each exclude at most
+one. For those primes, two omitted sums could coincide modulo $p$
+only if $p$ divided a nonzero difference of these small sums.
+We check directly that they are pairwise distinct modulo all four.
+When $c=1$ there are $16$ choices. The checker verifies that
+none fail for $36871$ or $46703$ in those rows. This leaves at
+most $13+2=15$ failures.
+\end{proof}
+
+\clearpage
+\subsection*{Encoding and verification}
+
+In increasing binary target order, each record contains fifteen
+bytes. Read it as one big-endian integer, with the following
+fields from most to least significant:
+\[
+\begin{array}{c|c|c}
+\text{field}&\text{width in bits}&\text{meaning}\\\hline
+u&10&A_0=Zr_u\\
+A_1,A_2,A_3,A_4&20\text{ each}&\text{polynomial basis masks}\\
+s,t,b&10\text{ each}&B=r_s+T+r_tT^2+r_bT^3
+\end{array}
+\]
+Here $r_0,\ldots,r_{1023}$ enumerate the elements of $\mathbb F_q$
+in increasing polynomial basis mask order in $k$.
+The search used the Krylov determinant to screen the denominator
+directions. Verification starts directly from the two polynomials.
+In particular, the conclusion does not rely on the search order
+or the correctness of the interpolation implementation.
+
+Build \path{scripts/check_1229_product_quintics.cpp} with NTL and GMP.
+
+Run \path{scripts/check_1229_product_fourteen.py} with its two
+previous backends and add \texttt{--quintics} followed by this
+executable. The checker reconstructs the degree-fourteen branch,
+checks the signed counts, the disjoint intervals and the two
+prime tests on the exceptional rows. It also verifies the known
+prime tests on all $2060$ choices and the gcd of the product of
+their pairwise exponent differences with the remaining cofactor.
+Finally it decodes \path{data/degree-1229-product-quintics.bin.gz}
+and checks every compact and its surviving norm.
+
+These are counts of field elements written as signed products.
+They do not give a weight bound for their minimal polynomials
+or decide the order of the Product pentanomial root.

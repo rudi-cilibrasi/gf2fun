@@ -115,9 +115,7 @@ def check_batch(task):
     return results
 
 
-def variations(parent, offset, weights, field):
-    # Leave at most one septic in the signed product.
-    shifts = [offset]+[(offset-z) % GROUP for z in weights]
+def variations(parent, shifts, field):
     d = 1
     for i, x in enumerate(shifts):
         for j in range(i):
@@ -129,12 +127,47 @@ def variations(parent, offset, weights, field):
         base = polynomial(parent).pow_mod(Q**2*(GROUP//p), field)
         bad.update(i for i, z in enumerate(shifts) if g.pow_mod(z % p, field) == base)
     require(not bad, "known prime failure")
-    print("All 1030 products pass known tests and are separated modulo every unknown prime")
+    print(f"All {len(shifts)} products pass known tests and are separated modulo every unknown prime")
 
 
-def combine(parent, edges, batches, field, logs):
+def intervals(parent, shifts, counts, h, field):
+    """Collect the exponents reached by all partial quintic substitutions."""
+    omitted = [i-Q*j+Q**2*k for k in range(4) for j in range(4-k) for i in range(4-k-j)]
+    require(len(omitted) == 20 and all(len({r % p for r in omitted}) == 20 for p in PRIMES),
+            "coincident small omissions")
+    inv = pow(h, -1, GROUP)
+    ranges = []
+    excluded = 0
+    for z, (a, b, c) in zip(shifts, counts, strict=True):
+        require(a >= Q-1 and a+b*Q >= Q**2-1 and b >= 3 and c >= 1, "short range")
+        lo = (z*inv-b*Q) % GROUP
+        size = 1+a+b*Q+c*Q**2
+        require(lo+size <= GROUP and size < 2**71, "bad endpoints")
+        ranges.append((lo, lo+size))
+        excluded += 13+sum((size+p-1)//p for p in PRIMES)
+        if c == 1:
+            # Only 16 choices leave at most three quintics in this case.
+            full = z+h*(a-b*Q+c*Q**2)
+            for p in PRIMES[:2]:
+                base = polynomial(parent).pow_mod(Q**2*(GROUP//p), field)
+                g = polynomial(2).pow_mod(GROUP//p, field)
+                for k in (0, 1):
+                    for j in range(4-k):
+                        for i in range(4-k-j):
+                            s = full-h*(i-j*Q+k*Q**2)
+                            require(g.pow_mod(s % p, field) != base, "small prime exception")
+    ranges.sort()
+    require(all(x[1] <= y[0] for x, y in zip(ranges, ranges[1:])), "overlap")
+    require(sum(b-a for a, b in ranges) == 3627754936 and excluded == 192469,
+            "incorrect interval count")
+    print("At least 3627562467 distinct primitive partial substitutions")
+
+
+def combine(parent, edges, batches, field, logs, *, extend=False):
     result = Counter({2: 140*Q**2, 3: 280*Q**2})
     weights = []
+    seen_quintics = set()
+    local_counts = [Counter()]
     stream = (pair for batch in batches for pair in batch)
     for (x, l, r), (p, terms) in zip(edges, stream, strict=True):
         require(p == x, "wrong septic order")
@@ -142,6 +175,10 @@ def combine(parent, edges, batches, field, logs):
         local = sum(logs[y]*e for y, e in terms.items() if degree(y) == 1) % GROUP
         require(gcd(local, GROUP) == 1, "nonunit septic offset")
         weights.append(w*local)
+        if extend:
+            five = {y: e for y, e in terms.items() if e and degree(y) == 5}
+            seen_quintics.update(five)
+            local_counts.append(Counter(w*e for e in five.values()))
         result.update({y: w*e for y, e in terms.items()})
     for p in [x for x, e in result.items() if not e]:
         del result[p]
@@ -157,7 +194,23 @@ def combine(parent, edges, batches, field, logs):
     print("relative degrees", Counter(degree(p) for p in result))
     require(gcd(exponent, GROUP) == 1, "nonunit total offset")
     require((sum(weights)+140*Q**2*(logs[2]+2*logs[3])) % GROUP == exponent, "wrong weights")
-    variations(parent, exponent, weights, field)
+    shifts = [exponent]+[(exponent-z) % GROUP for z in weights]
+    if extend:
+        require(seen_quintics == {p for p in result if degree(p) == 5},
+                "a cancelled quintic needs an additional pencil")
+        require(Counter(result[p] for p in seen_quintics) ==
+                {1: 209802, -Q: 1190, Q**2: 2}, "wrong quintic weights")
+        combined = Counter()
+        for row in local_counts:
+            combined.update(row)
+        require(combined == Counter(result[p] for p in seen_quintics), "quintic collision")
+        counts = [tuple(combined[w]-row[w] for w in (1, -Q, Q**2)) for row in local_counts]
+        h = 80*(logs[2]+2*logs[3])
+        intervals(parent, shifts, counts, h, field)
+        # Cancel the common Frobenius on the second set before testing.
+        shifts += [(z+h*(a-Q*b+Q**2*c)) % GROUP
+                   for z, (a, b, c) in zip(shifts, counts, strict=True)]
+    variations(parent, shifts, field)
     return result, exponent
 
 
@@ -165,6 +218,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dyadic", required=True, type=Path)
     parser.add_argument("--backend", required=True, type=Path)
+    parser.add_argument("--quintics", type=Path, help="also verify the 210994 quartic pencils")
     parser.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
     model = json.loads((DATA / "degree-1229-q1024-certificate.json").read_text())
@@ -182,7 +236,11 @@ def main():
     logs = full_logarithms()
     tasks = [(args.backend, args.dyadic, modulus, rows[i:i+5]) for i in range(0, len(rows), 5)]
     with ProcessPoolExecutor(args.jobs) as pool:
-        combine(parent, edges, pool.map(check_batch, tasks), field, logs)
+        result, exponent = combine(parent, edges, pool.map(check_batch, tasks), field, logs,
+                                   extend=args.quintics is not None)
+    if args.quintics:
+        from check_1229_product_quintics import verify_quintics
+        verify_quintics(result, exponent, logs, args.quintics, args.jobs)
 
 
 if __name__ == "__main__":
