@@ -1,0 +1,158 @@
+\clearpage
+\section{Eliminating 6,318,143 degree-32 factors by cubic pencils}
+\label{sec:1229-q256-bulk}
+
+Let \(q=256\), \(B=\mathbb F_q\), \(H=\mathbb F_{2^{1229}}\)
+and use the binary coordinate \(x\) of
+Section~\ref{sec:1229-q256-numerator-descent}. Write
+\[
+  x=R(x^q),\qquad R=h/l,\quad
+  h=T^6+T^5+T^2+T+1,\qquad l=T^2 .
+\]
+The two sparse roots there have the form
+\(r=A_{256}(x)A_{512}(x)/D_{512}(x)\), with subscripts giving
+the binary degrees. We reduce part of each \(A_{256}\) expression
+to the 699252 linear norms of
+Section~\ref{sec:1229-cubic-constant-descent}.
+
+\begin{theorem}
+For 6318143 distinct monic binary irreducibles \(P\) of degree
+32, the element \(P(x)\) has an explicit multiplicative
+expression in those linear norms. The following counts are
+for distinct factors with nonzero signed exponent in the original
+expanded degree-256 numerator products.
+\[
+\begin{array}{r|r|r|r}
+ \text{taps}&\text{degree 32}&\text{reduced}&\text{remaining}\\\hline
+ (27,50,77)&18458527&870368&17588159\\
+ (2,6,15)&18496062&868786&17627276
+\end{array}
+\]
+\end{theorem}
+
+The same substitutions can be used wherever these masks occur
+in the whole-root expansions of
+Section~\ref{sec:1229-q256-complete-frontier}. The counts here
+concern the indicated numerator factors only. Computing the
+remaining logarithms, including those of the linear norms, is
+still required for this approach to give an order certificate.
+
+\clearpage
+\paragraph{The source and compact polynomials.}
+For \(a,b,c,d\in B\), take
+\[
+ U=b+dT+T^2,\qquad V=a+cT+T^3,
+ \qquad
+ \Phi(Y,Z)=\frac{U(Y)V(Z)+U(Z)V(Y)}{Y+Z}.
+\]
+The minors in the order \(01,02,03,12,13,23\) are
+\((ad+bc,a,b,c,d,1)\). The polynomial \(\Phi\) has degree
+at most two in each argument. Set
+\[
+ S(T)=\Phi(T^q,T),\qquad D(T)=l(T)^2\Phi(R(T),T).
+\]
+Here \(D\) is monic of degree 14 by the last minor.
+For a polynomial over \(B\) write \(N\) for the product of
+its eight binary coefficient conjugates. Substitution at \(x\)
+gives
+\[
+                    N(D)(x)^q=x^{8192}N(S)(x).
+\]
+Indeed \(D(x^q)=l(x^q)^2 S(x)\) by symmetry, and the
+same holds for each coefficient conjugate since \(R\) is binary.
+
+All roots of \(S\) have degree at most three over \(B\).
+At a common zero of \(U,V\) the degree is at most two.
+Otherwise \([U:V]\) takes the same value there and at the
+\(q\)-th power, so this value lies in \(\mathbb P^1(B)\).
+The corresponding nonzero polynomial in the pencil has degree
+at most three. This also covers the point over infinity.
+The nonzero source has degree at most \(2q+2\).
+
+It follows that the binary factors of \(N(S)\) have degrees
+dividing 16 or 24. Degrees dividing 24 give linear norms up
+to powers dividing 24, invertible modulo \(2^{1229}-1\).
+Degree 16 is covered by Section~\ref{sec:1229-all-degree-sixteen}.
+The same argument applies to all factors of \(D\) of degrees
+one, two or three over \(B\).
+
+\clearpage
+\paragraph{Screening the compact side.}
+Use the polynomial basis with modulus \(\mathtt{11b}\).
+For \(a\) take the least integer mask in each of the 30
+binary orbits of length eight. Vary \(b,c,d\) independently
+over \(B\). For each of the \(503316480\) inputs require
+\[
+              D\mid (T^{q^3}+T)(T^{q^4}+T).
+\]
+This permits repeated linear factors up to multiplicity two.
+All other factors are simple and have degree at most four
+over \(B\). The quartic product is
+\[
+      \frac{\gcd(D,T^{q^4}+T)}{\gcd(D,T^{q^2}+T)} .
+\]
+Separate its factors using binary traces. In the product of
+the quartic residue fields, the absolute traces distinguish
+two components on at least one element of any binary basis,
+by surjectivity on each component. Constants have trace zero.
+Thus one can try the eight basis multiples of successive
+positive powers of \(T\) and take gcds with the traces.
+
+A quartic over \(B\) has roots of binary degree 32 since
+\(e/\gcd(e,8)=4\) forces \(e=32\). Its coefficient norm is
+one irreducible binary polynomial. Discard rows without
+quartics, and keep the multiset of at most three binary masks
+from each other row. This gives 13550405 equations involving
+20023451 distinct degree-32 masks.
+
+\paragraph{Substitution.}
+In each round use every row with exactly one distinct
+unresolved mask. If this mask occurs \(m\) times its
+coefficient is \(qm\), where \(1\le m\le3\). This is a
+unit modulo \(2^{1229}-1\). All other terms in the equation
+have expressions from the linear base or earlier rounds,
+so powering by the inverse recovers the target.
+
+\clearpage
+The counts of newly recovered masks by round are
+\[
+\begin{array}{r|r|r|r}
+ &\text{all}&(27,50,77)&(2,6,15)\\\hline
+ 1&5760688&793011&792200\\
+ 2&506429&70286&69515\\
+ 3&46284&6404&6421\\
+ 4&4281&604&586\\
+ 5&421&58&56\\
+ 6&37&3&7\\
+ 7&2&2&1\\
+ 8&1&0&0
+\end{array}
+\]
+The next round adds nothing within this search.
+
+\paragraph{Independent verification.}
+The search writes a sorted list of target masks, pencil
+codes \(a,b,c,d\) packed most significant byte first, and
+rounds. For each row an independent NTL checker constructs
+the binary polynomial \(N(D)\) of degree 112, verifies target
+irreducibility and divisibility, and divides out all copies
+of the target. It removes factors of degrees dividing 16 or
+24 by repeated gcds with the corresponding field polynomials.
+Every irreducible still present must be a degree-32 target
+from a strictly earlier round. This verifies the reductions
+without depending on the search's trace splitting or
+its vectorized divisibility test.
+
+The numerator replay multiplies both original products in
+\(H\) and exports the masks after cancellation. Merging the
+sorted lists gives the last two columns. The driver also
+checks one original-field pencil identity per round using
+FLINT and records the expected SHA-256 digests of the three
+regenerated files.
+
+Compile \path{scripts/check_1229_q256_bulk.cpp} with AVX2 and
+GFNI, \path{scripts/check_1229_q256_bulk_ntl.cpp} and
+\path{scripts/check_1229_q256_numerator.cpp} with NTL, all
+with OpenMP. Pass the executables in that order to
+\path{scripts/check_1229_q256_bulk.py}. Its optional
+\texttt{--output} argument retains the three files.

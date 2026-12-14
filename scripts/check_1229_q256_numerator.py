@@ -108,11 +108,12 @@ def check_expansion(name, report, occurrences, requirements):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("backend", type=Path)
+    parser.add_argument("--labels", type=Path, help="also save degree-32 masks and exponents in this directory")
     parser.add_argument("--expand", action="store_true", help="multiply both full degree-32 products and check the trapped exponents")
     parser.add_argument("--avoid-half-field", action="store_true",
                         help="apply the replacement rows and verify zero raw half-field occurrences in both full products")
     args = parser.parse_args()
-    expand = args.expand or args.avoid_half_field
+    expand = args.expand or args.avoid_half_field or args.labels is not None
     if expand:
         from check_1229_q256_cubic_cover import half_field_inputs
         trapped = sorted(mask_of(h) for h, _, _, _ in half_field_inputs())
@@ -175,6 +176,8 @@ def main():
             command = [args.backend.resolve()]
             if expand:
                 command.extend(["--expand", report])
+                if args.labels is not None:
+                    command.append(args.labels / f"{name}.txt")
                 lines.extend(map(str,trapped))
             result = subprocess.run(command, input="\n".join(lines)+"\n", text=True,
                                     stdout=subprocess.PIPE, check=True)

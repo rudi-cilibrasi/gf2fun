@@ -43,7 +43,13 @@ struct NumeratorBucket {
 
 void check_numerator_product(std::vector<NumeratorTerm>& terms, long offset,
                              const GF2XModulus& field, const GF2X& numerator,
-                             const std::set<uint64_t>& trapped, std::ostream& report) {
+                             const std::set<uint64_t>& trapped, std::ostream& report,
+                             const char* labels=nullptr) {
+    std::ofstream output;
+    if (labels) {
+        output.exceptions(std::ios::failbit | std::ios::badbit);
+        output.open(labels);
+    }
     std::sort(terms.begin(),terms.end(),[](const auto& a,const auto& b){return a.mask<b.mask;});
     std::map<long,NumeratorBucket> buckets;
     std::map<int,long> degrees;
@@ -61,6 +67,7 @@ void check_numerator_product(std::vector<NumeratorTerm>& terms, long offset,
         for (long j=0; (mask>>j)!=0; ++j)
             if ((mask>>j)&1) SetCoeff(h,j);
         ++degrees[deg(h)];
+        if (labels && deg(h)==32) output<<mask<<" "<<exponent<<"\n";
         auto& bucket=buckets[exponent];
         mul(bucket.buffer,bucket.buffer,h);
         if (deg(bucket.buffer)>=1152) {
@@ -76,6 +83,7 @@ void check_numerator_product(std::vector<NumeratorTerm>& terms, long offset,
         if (e>0) MulMod(rhs,rhs,PowerMod(bucket.product,e,field),field);
         else MulMod(lhs,lhs,PowerMod(bucket.product,-e,field),field);
     }
+    if (labels) output.close();
     if (lhs!=rhs) throw std::invalid_argument("degree-32 numerator product fails in the degree-1229 field");
     for (auto [degree,n]:degrees) report<<"degree "<<degree<<" "<<n<<"\n";
     report<<"summary "<<terms.size()<<" "<<distinct<<" "<<cancellations<<" "<<offset<<"\n";

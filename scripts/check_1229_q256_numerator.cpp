@@ -111,7 +111,7 @@ struct Row {
 };
 
 int main(int argc,char** argv) {
-    const bool expand=argc==3 && std::string(argv[1])=="--expand";
+    const bool expand=(argc==3 || argc==4) && std::string(argv[1])=="--expand";
     if (argc!=1 && !expand) return 2;
     std::ofstream report;
     if (expand) {
@@ -202,7 +202,7 @@ int main(int argc,char** argv) {
             terms.insert(terms.end(),part.begin(),part.end());
             std::vector<NumeratorTerm>().swap(part);
         }
-        check_numerator_product(terms,coordinate,field,numerator,trapped,report);
+        check_numerator_product(terms,coordinate,field,numerator,trapped,report,argc==4 ? argv[3] : nullptr);
     }
     std::cout << count-repairs << " " << repairs << "\n";
     for (const auto& child : children) std::cout << child << '\n';
