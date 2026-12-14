@@ -1,0 +1,57 @@
+\clearpage
+\section{Minimum primitive weight five in degrees 4832 and 7370}
+\label{sec:even-mers-project-orders}
+
+\begin{theorem}
+In each of degrees $4832$ and $7370$, the minimum weight of a
+primitive binary polynomial is five. Among primitive pentanomials
+the smallest possible largest interior exponent is respectively
+$33$ and $29$, each attained uniquely:
+\[
+ X^{4832}+X^{33}+X^{30}+X^5+1,\qquad
+ X^{7370}+X^{29}+X^{21}+X^{20}+1 .
+\]
+\end{theorem}
+
+\begin{proof}
+Write $G_n=2^n-1$. The following table lists every irreducible
+$X^n+X^c+X^b+X^a+1$ with $0<a<b<c\le47$ in the two degrees.
+The index is $G_n$ divided by the order of a root.
+\[
+\begin{array}{r|c|r@{\qquad}r|c|r}
+n&(a,b,c)&\text{index}&n&(a,b,c)&\text{index}\\\hline
+4832&(5,30,33)&1 &7370&(20,21,29)&1\\
+4832&(7,33,37)&5 &7370&(15,27,30)&1\\
+4832&(6,34,47)&1 &7370&(9,16,31)&1\\
+7370&(24,27,32)&69&7370&(22,34,35)&1\\
+7370&(3,35,37)&1&7370&(22,32,39)&3\\
+7370&(6,17,41)&1&7370&(25,30,47)&1
+\end{array}
+\]
+The search considers all $\binom{47}{3}=16215$ supports per degree,
+first discarding multiples of irreducibles of degree at most 16,
+then testing irreducibility with NTL. For each listed index $i$
+FLINT verifies $X^{G_n/i}=1$ modulo the polynomial and
+$X^{G_n/(ip)}\ne1$ for every prime $p\mid G_n/i$.
+
+Even weights give a root at one. Swan's theorem excludes trinomials
+in degree $4832$. In degree $7370$ a census up to reciprocation using
+Swan's parity test and NTL gives precisely two irreducible trinomials,
+with taps $1683$ and $3003$. They are $f(X^{11})$ for the two
+degree-$670$ primitive trinomials $f$ with taps $153$ and $273$.
+The smaller orders are verified using $G_{670}\mid G_{7370}$.
+Hence if $x$ is a root upstairs, $x^{11}$ has order $G_{670}$.
+Since $11\mid G_{670}$, the order of $x$ must be $11G_{670}$,
+strictly less than $G_{7370}$.
+
+The complete factorizations from the
+\href{https://mers.sourceforge.io/factoredM.txt}{Mers Project}
+have respectively 28 and 35 distinct primes. The
+\href{https://factordb.com/cert/1100000000956073311}{674-digit},
+\href{https://factordb.com/cert/1100000002586751121}{736-digit} and
+\href{https://factordb.com/cert/1100000000293168659}{769-digit}
+prime certificates are included for offline PRIMO replay with PARI/GP.
+FLINT proves primality of the remaining factors. The table and verifier
+are \path{data/even-mers-project-orders.json} and
+\path{scripts/check_even_mers_project_orders.py}.
+\end{proof}
