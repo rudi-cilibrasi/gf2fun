@@ -1,0 +1,248 @@
+\clearpage
+\section{A single exterior power tests primitivity in degree 1229}
+\label{sec:1229-balanced-202}
+
+\begin{theorem}
+Let $f$ be any irreducible binary polynomial of degree $n=1229$,
+with companion matrix $A$. Fix any one $202\le k\le1027$.
+Then $f$ is primitive if and only if the characteristic polynomial
+of $\bigwedge^k A$ is squarefree.
+
+For any two integers $202\le a,b\le368$ there is also a test using
+only disjoint sets. The polynomial is primitive if and only if no
+disjoint sets of $a$ and $b$ conjugates have equal products.
+For each such choice of sizes, any nonprimitive root passing the
+four known prime tests gives more than $2\cdot10^{18}$ unordered
+pairs of this kind, common to all roots missing the same prime.
+\end{theorem}
+
+\paragraph{Increasing either side of a signed representation.}
+Here we allow any length $n$ and put $M=2^n-1$.
+Represent $0<v<M$ modulo $M$ as $A_+-A_-$, using disjoint binary
+masks of weights $P,Q$. Let $B$ be the ordinary binary weight of $v$.
+Read from low bits to high, with cyclic borrows. A negative digit sets
+the outgoing borrow to one, a positive digit resets it to zero, and a
+zero copies the incoming borrow. A nonzero digit exists, so this
+gives a unique cyclic assignment. Binary subtraction gives the bits
+of $v$ since the final borrow wraps modulo $M$.
+
+Let $Z_1,Z_0$ count zero digits with incoming borrow one and zero
+respectively. The signed nonzero positions output exactly $P$ ones:
+each positive digit that receives a borrow outputs zero, and each
+negative digit that starts a borrow outputs one. These transitions
+are equinumerous. Hence
+\[
+                     B=P+Z_1,\qquad n-B=Q+Z_0.
+\]
+If $Z_1>0$, some zero run starts just above a negative digit.
+Replace $-2^i$ there by $2^i-2^{i+1}$, increasing only $P$ by one.
+The opposite move increases only $Q$ if $Z_0>0$. Iterating reaches
+\emph{every} pair of sizes in $[P,B]\times[Q,n-B]$.
+Also if the original signed word has no adjacent nonzero digits,
+then $Z_1\ge Q$ and $Z_0\ge P$, by reading just above each sign.
+Consequently $\min(B,n-B)\ge P+Q$ for that word.
+
+\clearpage
+\paragraph{Exchanging two positions at once.}
+Return to $n=1229$. For a prime $p\mid C$ take $0<j<p$ and
+$v=jM/p$. Use the cyclic nonadjacent digits of
+Section~\ref{sec:signed-collisions}, with counts $P,Q,W=P+Q$.
+For reducing the positive side we have the exchanges, in descending
+order,
+\[
+ (-,0,+)\longmapsto(0,-,-),\qquad
+ (-,0,+,0,+)\longmapsto(0,-,0,-,-).
+\]
+Indeed $-16+4+1=-8-2-1$. Count one unit of capacity for each
+short pattern and one extra unit if it extends to the long one.
+Call the total $T_+$, and define $T_-$ by reversing signs.
+For a fixed orientation distinct starting positions give disjoint
+blocks, since there is no other starting sign in a block.
+The longer block permits either exchange, so every integral transfer
+up to the capacity is possible.
+
+We will prove that a fraction greater than $0.003269$ of the
+whole grid $j\bmod p$, allowing removal of $j=0$, satisfies
+\[
+          368\le W\le404,\quad P-T_+\le202,\quad Q-T_-\le202.   \tag{1}
+\]
+Only the larger side need be reduced, and the sum stays at most
+404. Both sides can therefore be brought to at most 202.
+By the preceding argument $\min(B,n-B)\ge368$, so we can then
+increase to any specified sizes $a,b$ in the theorem.
+
+If $z^{M/p}=1$, the signed masks give equal products of conjugates
+of $z$. Each unordered pair recovers $v$ up to sign modulo $M$ and
+therefore $j$ up to sign. Even subtracting one for zero leaves
+more than $(0.003269p-1)/2>2\cdot10^{18}$ pairs by
+Section~\ref{sec:1229-floor-70}.
+For a missed known prime use $j=1$ and the table of
+Section~\ref{sec:1229-balanced-203}. Both sizes there are at most
+200 and $\min(B,n-B)\ge523$.
+
+Any nonprimitive $z$ misses some prime. For the exterior power test
+take two disjoint sets of size 202 as above. Adjoin the same $k-202$
+indices to both from the 825 unused positions. This gives two
+different $k$-sets with equal product, hence a repeated eigenvalue
+since the eigenvalues of the exterior power are indexed by these
+sets. Conversely, for a primitive root all products on distinct
+nonempty proper subsets are different, by binary expansion.
+This proves both criteria subject to (1). The size of the exterior
+power still precludes a direct matrix computation.
+
+\clearpage
+\paragraph{Two observables on 96 cells.}
+Write $Y_f(j)=\sum_{i=0}^{n-1} f(2^ij/p)$ for a periodic function.
+Index the half-open cells of length $1/96$ by $0\le l<96$.
+Let $d_l$ equal $1$ for $16\le l<32$, $-1$ for $64\le l<80$,
+and zero otherwise. These are the signed digits up to cyclic
+indexing. Short starts occupy cells 76 through 79 and long starts
+cell 79, by testing $d_l,d_{4l},d_{16l}$ with indices modulo 96.
+Use the following raw rows:
+\[
+ r_l=16-48|d_l|,\qquad
+ s_l=96([d_l=1]-[76\le l<80]-[l=79])-11 .
+\]
+To each add $u_{\lfloor l/2\rfloor}-u_{l\bmod48}$, which
+telescopes along a doubling orbit. With superscripts in parentheses
+denoting run lengths, the respective 48-entry vectors $u$ are
+\[
+\begin{split}
+ &(0^{(16)},(-32)^{(16)},0^{(16)}),\\
+ &(0^{(8)},(-30)^{(6)},(-54)^{(2)},22^{(12)},
+                 (-38)^{(3)},-86,0^{(16)}).
+\end{split}
+\]
+Divide the corrected rows by 48 to obtain $g,h$. Both change sign
+under translation by $1/2$. For $j\ne0$ we have
+\[
+ Y_g=n/3-W,\qquad Y_h=2(P-T_+)-11n/48.
+\]
+Negation of $j$ gives the other orientation. Thus (1) follows from
+the following whole-grid estimates by a union bound and removal of
+zero:
+\[
+ \Pr(14/3<Y_g<128/3)>0.024353,\qquad
+ \Pr(Y_h<5969/48)>0.989458 .
+\]
+Here $5969/48=406-11n/48$.
+
+\paragraph{Approximation.}
+Use the rounded Fourier polynomials $L_f$ and sums $X_f$ of
+Section~\ref{sec:1229-balanced-203}, now retaining the odd positive
+frequencies through 67 except $21,27,51,63$, and their negatives.
+The bounds in that section apply with the sampling constant raised
+from $10^6$ to $10^7$. In fact $|c_a|<1$, $|f|<3$, so
+$|f-L_f|<63$ and the variation is at most
+$11+4\pi\cdot30\cdot67<26000$, sufficient for the square.
+
+\clearpage
+The resulting bounds are
+\[
+\begin{array}{c|c|c|c}
+ f& V& n\int_0^1(f-L_f)^2\text{ below}
+    &\mathbb E(Y_f-X_f)^2\text{ below}\\\hline
+ g&4/3&0.401&0.414\\
+ h&127/12&14.583&15.18
+\end{array}
+\]
+As before, form the keys modulo $C$ by raising the single and
+pair frequencies to power $n$, including both signs and zero.
+There are 2189221 keys with 1094611 distinct squares. Sort the
+squares and split them by zero-based index modulo eight. Let $F_i$
+be the monic root polynomial of block $i$. The products
+\[
+ \prod_{x\text{ in }i}F_i'(x),\qquad
+ \prod_{x\text{ in }j}F_i(x)\quad(i<j)
+\]
+are all units modulo $C$. This separates all keys modulo every
+$p\mid C$ and justifies the same exact moment computation.
+For orientation, the second through fourth moments are approximately
+$(90.640,31.602,24642.268)$ and $(538.923,739.643,870777.687)$.
+
+\paragraph{An interval minorant.}
+Use $x=X_f/d$, $y=Y_f/d$, $P(x)=\sum_{i=0}^4 b_i x^i$.
+The last six columns are scaled by $10^7$.
+{\small
+\[
+\begin{array}{c|r|r|rrrrrr}
+ f&d&t&10^7b_0&10^7b_1&10^7b_2&10^7b_3&10^7b_4&10^7\lambda\\\hline
+ g&10&7/15&-709942&435547&1742468&460993&-232759&16158843\\
+ h&-25&-5969/1200&9982973&-22944&38999&31485&-32062&2019476
+\end{array}
+\]}
+In both rows $P\le1$, $P\le0$ on $x\le t$, and
+$P\le\lambda(x-t)^2$ on $x\ge t$. For $g$ we also have
+$P\le0$ on $x\ge u=64/15$ and $P\le\lambda(x-u)^2$ on
+$x\le u$. These follow by the rational Bernstein checks of
+Section~\ref{sec:1229-balanced-203}, with at most twelve bisections.
+Thus $P(x)-\lambda(x-y)^2$ minorizes the desired indicator in
+each case. Substitution of the exact moments and error bounds gives
+the two stated probabilities, completing the proof.
+
+Run \path{scripts/check_1229_balanced_202.py} with
+\texttt{--replay --workers 12} to repeat the 36 products in
+\path{data/degree-1229-balanced-202.json}. The script also checks
+the exchanges and the two orders of increasing the sides on
+binary cycles of lengths 5 through 13 off the third boundaries.
+
+\clearpage
+\subsection*{Three prescribed positions and a collision count}
+
+\begin{corollary}
+Fix disjoint sets $I,J$ of Frobenius indices with $|I|+|J|\le3$.
+Use only $k$-sets that contain $I$ and avoid $J$.
+For each single $k$ in the interval
+\[
+                   202+|I|\le k\le1027-|J|,
+\]
+the products of conjugates on this restricted family are distinct
+if and only if the root is primitive. Thus even after deleting
+any three conjugates one can use just products of size 202.
+\end{corollary}
+
+\begin{proof}
+For a nonprimitive root take any disjoint collision with both
+sides of size 202. Rotating both sides by one index squares both
+products, so preserves equality. Each prescribed index excludes
+exactly 404 of the 1229 rotations if we require both sides to
+avoid that index. This leaves at least $1229-3\cdot404=17$
+rotations avoiding all prescribed indices. Choose one, adjoin
+$I$ to both sides, and then adjoin a common further set of
+$k-202-|I|$ indices from the $825-|I|-|J|$ free positions.
+The products agree. Primitivity implies distinctness as before.
+\end{proof}
+
+More quantitatively, suppose $z$ is a nonprimitive survivor of
+the four known tests. The full family of unordered disjoint
+202-element pairs giving equal products has more than
+$2\cdot10^{18}$ members. It is closed under rotation.
+Averaging the preceding argument over this family shows that
+the restricted test has more than
+\[
+  2\cdot10^{18}\,
+  \frac{1229-404(|I|+|J|)}{1229}
+  \binom{825-|I|-|J|}{k-202-|I|}
+\]
+unordered collisions. Indeed the two disjoint sets and the
+common padding can be recovered by taking differences and
+intersection of the final sets. The same argument works
+simultaneously for every root missing a given prime by using
+the rotation-invariant family whose two binary exponents agree
+modulo $M/p$.
+
+With no prescribed positions and $k=614$ this exceeds $2^{880}$
+pairs. At $k=202$ with three deletions it exceeds
+$2.76\cdot10^{16}$ pairs. These are counts of pairs of index
+sets, which can share product values.
+
+For each known prime the verifier constructs a particular disjoint
+pair at $j=1$ with both sizes 202. It uses short exchanges in
+index order until neither side exceeds 202 and then increases
+the negative side first. For these pairs the minimum numbers of
+allowed rotations over all three deletions are respectively
+$234,226,253,291$ in increasing prime order. To check the minima
+translate one forbidden position to zero and take unions of three
+shifts of the support. Allowing repeated forbidden positions in
+this maximum cannot increase it since they can be made distinct
+without shrinking the union.
