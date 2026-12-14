@@ -1,0 +1,137 @@
+\clearpage
+\section{A shorter reduction of the Product root to cubics}
+\label{sec:1229-product-shorter}
+
+Use the same $r,g,G,H_1,h,q$ as in Section~\ref{sec:1229-product-lines}.
+In the following statement, cubic means relative degree three
+over $\mathbb F_{2^{20}}$. We count occurrences before combining
+identical binary factors.
+
+\begin{theorem}
+There is an explicit equation
+\[
+ r^{2^{190}} = g^z \prod_{j=0}^3\prod_{F\in\mathcal T_j}F(g)^{(-q)^j},
+ \qquad \gcd(z,G)=1,
+\]
+in which all $2180153621$ occurrences are cubic. The multiplicities are
+\[
+\begin{array}{c|rrrr}
+ j&0&1&2&3\\\hline
+ |\mathcal T_j|&2153781250&26265625&106600&146 .
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Write $[u]$ for the polynomial with hexadecimal coefficient mask $u$,
+with the constant coefficient in the low bit. The archived pair $A,D$
+satisfies
+\[
+ A(g)=g^{298}r^{2^{160}}D(g),\qquad
+ A=A_1A_2,\qquad D=B U V,
+\]
+where $A_1,A_2,B$ are binary irreducibles of degrees $480,480,240$
+respectively, and
+\[
+ U=T^3[\mathtt b][\mathtt{6c1}][\mathtt{15529b}],\qquad
+ V=[\mathtt d][\mathtt{1aeb}].
+\]
+The two factors of $V$ have binary degrees $3,12$ and hence
+are cubic. The factors of $U$ have known logarithms. For $[\mathtt b]$
+use the sextic pair of Section~\ref{sec:1229-product-endpoint-equations},
+solving for its logarithm and checking the resulting power directly.
+Put
+$e=-298-\log_g U(g)$.
+
+To find the pair, vary the conjugate and the power of $g$ in the
+field equation. At degrees $960,291$ the binary homogeneous system
+has $1253$ variables and $1229$ equations. In the successful trial,
+fixing the two leading coefficients and $A(0)=A(1)=1$ leaves
+$20$ free bits. For each small irreducible, divisibility on either
+side gives an affine linear system in those bits. We screened out
+small divisors of $A$ and selected $D$ with many small factors of
+degrees dividing $40$ or $60$. The final check uses direct binary
+factorization and field evaluation.
+\clearpage
+
+Apply three rounds of halving to $A_1,A_2$ but only two to $B$.
+For the latter, the extra $q$-th power and the negative sign give
+an additional weight $-q$. Thus the first round on the numerator
+leaves $2058$ parents of binary degree $240$. Including $B$ gives
+$2059$ such parents, which yield $2118711$ parents of degree $120$.
+Direct expansion checks these two levels.
+
+For the last lines, repeat the test of
+Section~\ref{sec:1229-product-lines} in $\mathbb F_{2^{60}}$.
+We exclude all three maximal proper subfields, of binary degrees
+$12,20,30$. For each of these $k$, the source eliminant excludes
+roots in $\mathbb F_{2^k}$ and the residual quartic has gcd one
+with $T^{2^k}+T$. The quartic divides $T^{2^{60}}+T$. Thus each
+of the $1029$ roots per line contributes one binary irreducible
+of degree exactly $60$, hence one cubic.
+
+Put $w=1025-4q$. The correction for the three rounds is
+\[
+ z=q^3e+h\big((480-120)q^3+(240-60)q^2w+120qw^2\big)
+   =q^3e+965801533440h .
+\]
+The multiplicities in order of increasing $j$ are the coefficients of
+\[
+ 2(1025+4X)^3+X(1025+4X)^2+2X^3.
+\]
+The last term is the contribution of $V$ in the denominator.
+The known logarithms verify $\gcd(z,G)=1$.
+\end{proof}
+
+\clearpage
+\subsection*{Primitive products with early stopping}
+
+Start with the five occurrences $A_1,A_2,B$ and the two factors of
+$V$, using the denominator signs. Raise their product to $q^3$.
+Apply any allowed substitutions, removing the resulting powers of
+$H_1(g)$. Each product obtained is
+\[
+                  r^{2^{190}}g^{-q^3 e-ch}
+\]
+for a calculable $c$.
+
+\begin{corollary}
+At least $17$ of the following $30$ products with uniform depths
+are primitive. At least five of the $18$ distinct products obtained
+using at most three individual substitutions are primitive.
+The union contains $41$ distinct products, at least $28$ primitive.
+\end{corollary}
+\begin{proof}
+Choose depths $0\le i\le j\le3$ for the two numerators and
+$0\le k\le2$ for $B$, using the same depth on all paths below
+each initial factor. Put
+\[
+ a=(0,240q^3,240q^3+120q^2w,240q^3+120q^2w+60qw^2),
+ \qquad b=(0,120q^3,120q^3+60q^2w).
+\]
+With indices starting at zero these give $c=a_i+a_j-b_k$.
+
+Alternatively, replace one occurrence at a time. At binary
+degree $2m$ with signed exponent $v$, add $mv$ to $c$ and
+replace that occurrence by $1025$ of exponent $v/q$ and four
+of exponent $-v$, all of degree $m$. Only $m=240,120,60$ are
+used. Three substitutions leave $5+3\cdot1028=3089$ occurrences.
+The checker enumerates these transitions by degree and exponent,
+including paths of lengths zero through three.
+
+The two lists give $30$ and $18$ distinct shifts $q^3e+ch$,
+with seven shared. All pairwise differences, including those
+with the extra shift zero for the original root, are units modulo
+$G$. All products pass the four known prime tests. Each remaining
+prime can exclude at most one shift, and there are at most thirteen
+by Section~\ref{sec:1229-floor-71}. This gives the three claims.
+It leaves primitivity of $r$ undecided.
+\end{proof}
+
+Run \path{scripts/check_1229_product_shorter.py} with the same two
+executables as in Section~\ref{sec:1229-product-lines}, rebuilding
+the second with support for \texttt{--cubics}. The two numerator
+factors are sorted by mask. Their combined children are sorted
+together before appending $B$. The binary archive contains one
+block per resulting parent, each holding $1029$ little-endian
+16-bit indices in increasing degree-$120$ mask order.

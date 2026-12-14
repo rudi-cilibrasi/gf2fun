@@ -1,4 +1,5 @@
 // Certify that all finite roots in a third-level pencil have binary degree 140.
+// With --cubics, certify binary degree 60 for a binary degree-120 parent.
 // Build with g++ -O3 -std=c++17 check_1229_product_lines.cpp -lntl -lgmp
 #define DEGREE_1229_DYADIC_LIBRARY
 #include "degree_1229_dyadic.cpp"
@@ -9,13 +10,13 @@ static GF2EX twist(const GF2EX& f, long k) {
     return t;
 }
 
-static void check_source(const Matrix& matrix) {
+static void check_source(const Matrix& matrix, bool cubics) {
     const auto& [a,b,c,d] = matrix;
     const GF2EX left = linear(a,b), right = linear(c,d);
     const GF2EX u = frobenius(a,10)*right + frobenius(c,10)*left;
     const GF2EX v = frobenius(b,10)*right + frobenius(d,10)*left;
     if (deg(u) != 1) throw std::logic_error("source contains infinity");
-    for (long k : {20,28,70}) {
+    for (long k : cubics ? std::array<long,3>{12,20,30} : std::array<long,3>{20,28,70}) {
         GF2EX h = u*twist(v,k) + v*twist(u,k);
         if (IsZero(h)) throw std::logic_error("zero eliminant");
         if (deg(h) == 0) continue;
@@ -29,15 +30,16 @@ static void check_source(const Matrix& matrix) {
     }
 }
 
-static void check_line(const ZZ& mask, long j) {
+static void check_line(const ZZ& mask, long j, bool cubics) {
+    const long degree = cubics ? 120 : 280;
     GF2X parent = from_integer(mask);
-    if (deg(parent) != 280 || !IterIrredTest(parent) || j < 1 || j > 65535)
-        throw std::invalid_argument("invalid degree-fourteen input");
+    if (deg(parent) != degree || !IterIrredTest(parent) || j < 1 || j > 65535)
+        throw std::invalid_argument("invalid binary input");
     GF2E::init(parent);
-    QuadraticTarget target(280);
+    QuadraticTarget target(degree);
     Matrix matrix;
     if (find_pencil(target,j-1,1,true,matrix) != j) throw std::logic_error("bad line");
-    check_source(matrix);
+    check_source(matrix, cubics);
     GF2EX f;
     if (!target.split_residual(matrix,f) || deg(f) != 4)
         throw std::logic_error("expected four residual roots");
@@ -45,19 +47,22 @@ static void check_line(const ZZ& mask, long j) {
     GF2EX x,y;
     SetX(x);
     y = x;
-    for (int i = 1; i <= 70; ++i) {
+    for (int i = 1; i <= (cubics ? 30 : 70); ++i) {
         SqrMod(y,y,mod);
-        if ((i == 20 || i == 28 || i == 70) && !IsOne(GCD(y+x,f)))
+        const bool test = cubics ? (i == 12 || i == 20 || i == 30) : (i == 20 || i == 28 || i == 70);
+        if (test && !IsOne(GCD(y+x,f)))
             throw std::logic_error("short residual");
     }
 }
 
-int main() try {
+int main(int argc, char** argv) try {
+    const bool cubics = argc == 2 && std::string(argv[1]) == "--cubics";
+    if (argc != 1 && !cubics) throw std::invalid_argument("expected no arguments or --cubics");
     ZZ mask;
     long count = 0, j;
     while (std::cin >> mask) {
         if (!(std::cin >> j)) throw std::invalid_argument("missing index");
-        check_line(mask,j);
+        check_line(mask,j,cubics);
         ++count;
     }
     std::cout << count << "\n";
