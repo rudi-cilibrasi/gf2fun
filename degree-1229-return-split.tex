@@ -1,0 +1,256 @@
+\clearpage
+\section{Recovering cofactor primes without factoring a cubing time}
+\label{sec:1229-return-split}
+
+Put \(n=1229\), \(G=2^n-1=KC\) and
+\[
+              P_*=2458\cdot2^{66}+1=181368387732712311488513 .
+\]
+Let \(r\) be a root of any of the 639144 irreducible degree-1229
+pentanomials passing the four known tests. A cubing return is a
+positive integer \(T\) such that \(r^{3^T}=r\). We require
+neither minimality nor a factorization of \(T\).
+
+\begin{theorem}
+Given a cubing return, one can either certify nonprimitivity
+immediately or isolate all prime divisors of \(C\) through
+\(P_*\) with failure probability below \(2^{-128}\), using
+twelve random residues modulo \(C\). When at most one distinct
+prime divisor exceeds the cutoff, this suffices to decide
+primitivity with the same guarantee. In particular this holds
+if \(\Omega(C)=13\).
+
+All reported decisions are exact. Randomness affects only the
+possibility of an inconclusive outcome.
+\end{theorem}
+
+This removes the need in Section~\ref{sec:1229-order-clusters}
+to supply or find large prime divisors of the return time.
+It leaves the problem of finding a return for a sparse root.
+
+\paragraph{First test.}
+Compute \(e=3^T\bmod G\) and check \(r^e=r\). Since
+\(1<\ord(r^K)\mid\gcd(C,e-1)\), a gcd below \(C\) both
+splits \(C\) and proves nonprimitivity. Otherwise
+\(3^T=1\bmod p\) at every prime \(p\mid C\). We will use
+this simultaneous congruence for the rest of the algorithm.
+
+\clearpage
+\paragraph{Two new prefixes.}
+Every prime divisor of \(C\) now satisfies
+\[
+                  p>J=5145121298424854626189 .
+\]
+Extend Section~\ref{sec:1229-order-358548} with requested
+endpoints \((9622+377i)10^{14}\), \(28\le i\le30\).
+The effective intervals are
+\[
+\begin{array}{rr}
+2017799997611399784&2055514523517393156\\
+2055499997456437314&2093214523362430686 .
+\end{array}
+\]
+All 98 prefix products are units. The same wheel, shifts
+and residue exclusions apply. Write \(V=2093214523362430686\)
+and \(U=726014524675958736\). A prime through
+\(J=1+2458V\) would have form \(1+2458tq\) with \(q>U\)
+prime. Since \(V<3U\) and two is impossible modulo eight,
+\(t=1\), excluded by the prefix checks modulo three and five.
+
+Consequently every survivor has order exceeding
+\(2^{358.601}\) by \((KJ)^{1000}>2^{358601}\).
+If \(\Omega(C)=13\), at least eight factors counted with
+multiplicity are below \(2^{73}\), at least eleven below
+\(2^{74}\), and at least twelve below \(2^{75}\). Use
+\((J+1)^{k-1}2^{b(14-k)}>C\) for these three pairs \((b,k)\).
+Moreover every factor in this case is at most
+\[
+       \left\lfloor C/(J+1)^{12}\right\rfloor
+                    =155144559043716726903555<P_* .
+\]
+
+\paragraph{Extending the prime-order test.}
+Use \(y\) of Section~\ref{sec:1229-common-period}, a power
+of \(3^{2458}\) modulo \(C\). At every prime \(p\mid C\),
+\(b_p=\ord_p(y)\) exceeds \(E=156032892854052\) and all
+prime divisors of \(b_p\) exceed \(H=10^7\). We extend the
+dichotomy there to
+\[
+               b_p\text{ prime}\qquad\text{or}\qquad b_p>2^{66}.
+\]
+
+\clearpage
+Set \(B=2^{66}\). A composite order through \(B\) must be
+a product \(uv\) of two primes \(H<u\le v\), allowing
+equality, since \(H^3>B\). Cover \(H<u\le\lfloor\sqrt B\rfloor\)
+by the 102 previous intervals through
+\(\lfloor\sqrt{2^{65}}\rfloor\) and 42 further intervals
+of length 60000000, truncating the last at the new endpoint.
+For an interval with left endpoint \(l\) use
+\[
+          y^{\prod_{s\text{ prime in the interval}}s}\bmod C .
+\]
+Taking the interval containing \(u\) leaves order one or
+\(v\le\lfloor B/l\rfloor\). The gcd and a GMP-ECM window
+from \(H\) through at least that bound exclude both. Of the
+old windows, 75 already cover the required range by their
+effective endpoints. The first 27 receive new windows with
+88 products in total. The 42 new intervals use 84 products.
+All 172 products are units.
+
+\paragraph{What the return time contains.}
+For \(p\le P_*\), write \(k=(p-1)/2458\). As \(b_p\mid k\le B\)
+we have \(b_p=q\) prime. Thus \(p=1+2458tq\) and \(q\mid T\).
+In fact
+\[
+                      q>8100000000000000,\qquad t\le9109 .
+\]
+Indeed \(t\le\lfloor B/(E+1)\rfloor=472893\). With
+\(L_a=\operatorname{lcm}(1,\ldots,a)\), the base
+\(3^{2458L_{2955727}}\) therefore has order \(q\), since
+\(q\mid\ord_p(3^{2458})\), that order divides \(tq\),
+and \(q>2955727\). Section~\ref{sec:1229-shapes-75}
+gives \(q>405344966936976\), so \(t\le182035\).
+The same argument with \(L_{307395}\) and
+Section~\ref{sec:1229-shapes-76} gives the asserted bounds.
+
+\clearpage
+\paragraph{A partition by modular powers.}
+Remove all factors 2 and \(n\) from \(T L_{9109}\) to
+obtain \(D\). At each prime \(p\mid C\) through \(P_*\)
+write
+\[
+                p-1=2^u n^v m,\qquad \gcd(m,2n)=1 .
+\]
+Since \(t\le9109\) and \(q\mid T\), we have \(m\mid D\),
+\(1\le u\le14\) and \(1\le v\le2\).
+
+Draw \(a\) uniformly modulo \(C\), and set \(z=a^D\bmod C\).
+For every prime divisor of \(C\) consider the vector of
+truth values of the following congruences modulo that prime:
+\[
+\begin{array}{ll}
+ z^{n^2 2^i}=1&0\le i<14,\\
+ z^{2^{14} n^j}=2^s&0\le j<2,\quad 0\le s<n .
+\end{array}
+\]
+This vector is accessible without the prime. For each comparison
+take the gcd of its difference with \(C\). Replace the divisor
+\(d\) repeatedly by \(\gcd(d^2,C)\) until stable, collecting
+the whole prime powers on the true side. Split each current
+block by its gcd with the resulting divisor. Thus primes in
+the same final block agree in every comparison.
+
+Conditionally on \(a\ne0\bmod p\) at a prime through \(P_*\),
+the components of \(z\) of orders dividing \(2^u\) and \(n^v\)
+are independent and uniform, and the remaining component
+is trivial. In the first line \(i=u-1\) yields a fair bit.
+In the second line \(j=v-1\) gives a uniform \(n\)-th root
+of unity, and the powers of two enumerate them exactly once.
+The fair bit and this index are independent. Consequently
+each complete vector has probability at most \(1/(2n)\).
+The zero input gives a separate vector since all comparisons
+on the second line fail. Its probability \(1/p\) is smaller.
+
+\clearpage
+For any pair of distinct primes of which at least one is
+through \(P_*\), the two vectors are independent by the
+Chinese remainder theorem. The probability they agree is
+therefore at most \(1/2458\), with no restriction on the
+other prime. Use twelve independent draws. Since
+\((J+1)^{14}>C\), the probability of any such pair remaining
+together is at most
+\[
+                      \binom{13}{2}2458^{-12}<2^{-128}.
+\]
+Prove primality of the bases of all prime-power blocks and
+check the product, retaining multiplicities. For each verified
+prime \(p\) test \(r^{G/p}\ne1\). A failed test proves
+nonprimitivity. With a complete split the four earlier tests
+and these tests decide primitivity. Otherwise report an
+inconclusive result if no test failed.
+
+\paragraph{A short variant.}
+Under \(\Omega(C)=13\), at most one prime factor exceeds
+\(1+2458\cdot16U\), since
+\[
+             (J+1)^{11}(1+2458\cdot16U)^2>C .
+\]
+This smaller cutoff is below \(2^{76}\). For each prime
+through it we know \(q>U\) from
+Section~\ref{sec:1229-cubing-103}, so \(t\le15\).
+Use \(T L_{15}\) in place of \(T L_{9109}\). This amounts
+to multiplying the part of \(T\) coprime to \(2n\) by only
+45045. The same probability estimate suffices since the
+single possible larger prime has no other large prime to
+collide with. This version can also be tried unconditionally
+with the same exact checks on any factors recovered.
+
+\clearpage
+\paragraph{Four direct searches for structured multiples.}
+For each \(a\in\{2,3,5,7\}\), start at \(x_0=y\bmod C\),
+iterate \(x_i=x_{i-1}^a\bmod C\), and compute
+\[
+ Z_a=\prod_{i=1}^{2^{25}}(x_i-y)(x_i-y^{-1})\bmod C .
+\]
+All four products are units. Thus for \emph{every} prime
+\(p\mid C\), we have
+\[
+               a^i\not\equiv\pm1\bmod b_p,
+                    \qquad 1\le i\le33554432 .
+\]
+In particular at each \(p\le P_*\) this holds modulo the
+individual prime \(q\) above. Here even a return on just one
+cofactor component is excluded. Indeed if \(p\mid\ord(r)\)
+then \(b_p\mid T\). All prime factors of \(b_p\) exceed
+\(10^7\), so \(T\) cannot divide any \(s(a^i\pm1)\) in the
+tested range with \(s\) supported on primes through \(10^7\).
+
+\paragraph{An independent consequence for period logarithms.}
+For the eleven omissions of Section~\ref{sec:1229-order-358548},
+the condition on internal arrows can now be dropped. After
+\emph{any} eleven omissions one arbitrary mask from either
+the degree-15 pool or the degree-16 pool suffices. Thus
+there are \(1595+2046=3641\) single-mask completions
+from these two pools alone. More generally one may use any
+\(s\) distinct masks from the indicated pool in a row below:
+\[
+\begin{array}{r|r|r}
+ d&s&\text{index cap}\\\hline
+ 15&1&5019392950610969952086\\
+ 16&1&5108048434680141915849\\
+ 17&2&4979203230961557289917\\
+ 18&2&5079098396668848304956\\
+ 19&3&5046641743532032587079\\
+ 20&3&5132644165853326726587
+\end{array}
+\]
+Indeed add 294, 293 and 293 masks of degrees 13, 26 and
+52 to the 9555 counts, and \(s\) of degree \(d\). The same
+signed triple inequality yields the tabulated caps below \(J\).
+
+\clearpage
+\paragraph{Verification.}
+Run \path{scripts/check_1229_return_split.py} for the bounds,
+archived gcd checks and controls. Use \texttt{--chains} to
+recompute the four products, \texttt{--bases} to reconstruct
+the 42 new starting residues, and \texttt{--period} for the
+six index caps. With \texttt{--replay} the verifier also
+regenerates the two new prefixes and all 69 new windows with
+GMP-ECM 7.0.5. The older starting residues have their own
+replay options in Section~\ref{sec:1229-common-period}.
+
+For a positive control take the lcm of \(p-1\) for the four
+known primes of \(K\) as a trial time, and the bases \(3,5,7\).
+On \(G\) the partition isolates each of the four known primes
+and leaves \(C\) together. On \(K\cdot36871^2\) it keeps all
+three copies of 36871 together and recovers the other three
+primes separately. The control with base 1 makes no split.
+These examples use known multiples to exercise the partition.
+
+Use \texttt{--return-time} to check an actual proposed cubing
+return for the selected \texttt{--taps}. The default taps are
+\((27,50,77)\). The option \texttt{--short} selects the
+smaller multiplier. The checker first tests irreducibility and
+the four known prime indices. A failed return test rejects
+the proposed time and gives no conclusion about primitivity.
