@@ -1,0 +1,97 @@
+\clearpage
+\section{A two-sided Lucas test for degree-1229 cofactor primes}
+\label{sec:1229-neighbor-cover}
+
+For $p\mid C$ prime, let $R_b(N)$ denote the product with multiplicity
+of primes $r\mid N$ with $r>b$ and $\ord_r(2)>1229$.
+Put $W=1267672796495470$.
+
+\begin{theorem}
+The following implications hold for the unresolved cofactor $C$
+of $2^{1229}-1$.
+\[
+\begin{array}{rll}
+ p\not\equiv1\pmod{48}&\Longrightarrow R_{10^6}(p+1)>W,
+    &R_{10^8}(p+1)>W\quad\text{if }p\le2^{100},\\
+ p\not\equiv23\pmod{48}&\Longrightarrow R_{10^6}(p-1)>W,
+    &R_{10^8}(p-1)>W\quad\text{if }p\le2^{110}.
+\end{array}
+\]
+At least one prime of odd multiplicity in $C$ avoids both exceptional
+classes. If $C$ has thirteen prime factors with multiplicity, such a
+prime can be chosen with $R_{10^8}(p-1)>W$.
+\end{theorem}
+
+\begin{proof}
+Use the three discriminants $-4,-12,2+2^{615}$ from
+Section~\ref{sec:1229-plus-cover}. The signs below are their quadratic
+characters at $p$.
+\[
+\begin{array}{c|rrrrrrrr}
+ p\bmod48&1&7&17&23&25&31&41&47\\\hline
+ -4       &+&-&+&-&+&-&+&-\\
+ -12      &+&+&-&-&+&+&-&-\\
+ 2+2^{615}&+&-&+&-&-&+&-&+
+\end{array}
+\]
+For the third row take a primitive sixteenth root $z$ in the
+algebraic closure of $\mathbb F_p$. We may arrange that
+$z^2+z^{-2}=2^{615}$, since the square of the left side is two
+and replacing $z$ by $z^3$ negates it. Thus $z+z^{-1}$ is a square
+root of the third discriminant. It lies in the ground field exactly
+when $z^p=z^{\pm1}$, giving the row. The first two rows follow
+from quadratic reciprocity.
+
+For any available sign $\delta$ put $N=p-\delta$. Frobenius fixes
+the two roots of the Lucas polynomial separately for sign $+1$
+and interchanges them for sign $-1$. Thus either root $u$ satisfies
+$u^N=1$. With the exponent $m=EG^{47}$ of
+Section~\ref{sec:1229-plus-cover}, let $L=\ord(u^m)$.
+The same 144 products of Section~\ref{sec:1229-both-sides} exclude
+$L\le W$ for either sign. Indeed the Lucas trace differs from two
+modulo $p$, and every prime of $L$ exceeds $10^6$, so all possible
+orders through $W$ are covered by the windows. Also $L\mid R_{10^6}(N)$
+by the removal of primes of binary order at most $1229$.
+
+\clearpage
+\paragraph{How far the larger cutoff works.}
+Set $Z=2^{73}+1$, $S=10^8$, and take any $g\mid\gcd(N,m)$ supported
+on primes through $10^6$. We claim
+\[
+                     N\le gZS\quad\Longrightarrow\quad L\mid R_S(N).
+\]
+Suppose $r\mid L$ with $10^6<r\le S$. Write $r^b$ for the
+largest power through $Z$. Then $b\ge2$, $r^b\mid m$ and
+$r^{b+1}\mid N$. Since $L\mid N/\gcd(N,m)$, we have
+$N\ge g r^b L$. If $L/r\ge S$, this already gives $N>gZS$.
+
+Otherwise every prime of $L/r$ is at most $S$. A second distinct
+prime of $L$ would force a second coprime prime power exceeding
+$Z$ in $N/g$, impossible since $Z>S$. Thus $L$ is a power of $r$.
+It exceeds $W>S$ but $L/r<S<(10^6)^2$, so it equals $r^2$.
+Now $N\ge g r^4>gW^2>gZS$, also impossible. This proves the claim.
+Take $g=2$ for $p+1$ and $g=2458$ for $p-1$, using the order of
+two modulo $p$. This gives the two stated ranges.
+
+\paragraph{An unavoidable pair of signs.}
+Every allowed class squares to one modulo 48. The two exceptional
+classes form a subgroup, whereas $C\equiv31\pmod{48}$.
+Some prime of odd multiplicity must therefore give both signs.
+Suppose $\Omega(C)=13$. With $B=675272797510261798345$
+from Section~\ref{sec:1229-floor-69}, we have
+\[
+       (B+1)^{11}2^{200}>C,\qquad
+       (B+1)^{12}\cdot 6\cdot1229\cdot ZS>C .
+\]
+At most one factor exceeds $2^{100}$. If no smaller factor of odd
+multiplicity gives both signs, the large factor must give both.
+Its class is $31$ or $31\cdot23\equiv41\pmod{48}$ since all other
+odd-multiplicity factors are exceptional. Hence
+$g=1229\gcd(p-1,48)\ge6\cdot1229$ works for $N=p-1$,
+and the second inequality puts $N$ within the claimed range.
+\end{proof}
+
+The verifier \path{scripts/check_1229_neighbor_cover.py}
+checks the archived products, both cutoffs and the class arithmetic.
+It independently tests the three signs with both square roots of two
+at every eligible prime between seven and $20000$.
