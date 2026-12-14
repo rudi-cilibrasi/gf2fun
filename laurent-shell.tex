@@ -1,0 +1,147 @@
+\clearpage
+\section{A Laurent multiplier for primitive binary polynomials}
+\label{sec:laurent-shell}
+
+\begin{theorem}
+For every sufficiently large $n$, at least $2^{0.544329n}$ monic
+irreducible binary polynomials of degree $n$ have at most
+$0.219009n$ terms and all six binary fractional linear images of a
+root primitive. The same count holds within $0.219009n$ coefficient
+changes of any monic degree-$n$ template with constant one.
+\end{theorem}
+
+\begin{proof}
+We construct a symmetric nonnegative weight on $d$ bits.
+In the usual generating function for Krawtchouk polynomials we
+multiply by an exponential with both positive and negative powers.
+On one circle the extra terms change the phase without changing the
+modulus. On a smaller contour they reduce the maximum controlling
+the absolute Walsh sum.
+
+\paragraph{The weight.}
+Set $r=0.02894$, $R=\sqrt{r/(1-r)}$, $\epsilon=10^{-9}$ and
+\[
+\begin{split}
+ (\lambda_1,\lambda_2,\lambda_3,\lambda_4)
+ &= (1.428854\cdot10^{-5},-2.927688\cdot10^{-8},
+       1.092265\cdot10^{-10},-4.518881\cdot10^{-13}),\\
+ D(u)&=\epsilon(u/R-1)+
+       \sum_{j=1}^4\lambda_j\big((u/R)^{2j}-(R/u)^{2j}\big),\\
+ \kappa&=r+\epsilon+\sum_{j=1}^4 4j\lambda_j,\qquad k=\lfloor\kappa d\rfloor .
+\end{split}
+\]
+For $x\in\mathbb F_2^d$ let
+\[
+ F(x)=[u^k]\exp(dD(u))\prod_{i=1}^d(1+(-1)^{x_i}u),
+ \qquad W(x)=F(x)^2 .
+\]
+Laurent coefficients are real and may be taken on any simple
+positively oriented contour around zero in the punctured plane.
+Use uniform expectation and the corresponding $L^2$ norm on words.
+Put $B=R^{-k}(1+R^2)^{d/2}$ and $g=1/2+\sqrt{r(1-r)}$.
+We claim
+\[
+ B^2/d\ll\mathbb E W\le B^2,\qquad
+ \mathbb E[W\,{\bf1}_{\{||x|/d-(1-g)|>\eta\}}]
+ \le B^2 e^{-\Omega_\eta(d)}
+\]
+for every fixed $\eta>0$.
+
+On $u=Re^{i\theta}$ the integrand for $F$ with measure
+$d\theta/(2\pi)$ has norm $B\exp(d\epsilon(\cos\theta-1))$.
+This proves the upper bound. The normalized squared modulus on
+words is a product measure with one-bit probability
+$1/2-R\cos\theta/(1+R^2)$ of a one. In a sufficiently small fixed
+neighborhood of zero this is within $\eta/2$ of $1-g$.
+The binomial tail bound there, and exponential decay of the norm on
+the rest of $[-\pi,\pi]$, prove concentration by the triangle inequality
+on the restricted set of words.
+
+For the lower bound take the inner product of $F/B$ with the unit
+vector $\prod_i(1+(-1)^{x_i}R)/(1+R^2)^{d/2}$. It equals
+\[
+ \int_{-\pi}^{\pi}
+ e^{dD(Re^{i\theta})-ik\theta}
+ (1-r+re^{i\theta})^d\,\frac{d\theta}{2\pi}
+ \sim\frac1{\sqrt{2\pi d(\epsilon+r(1-r))}} .
+\]
+Indeed near zero the logarithm is
+$i(d\kappa-k)\theta-d(\epsilon+r(1-r))\theta^2/2+O(d|\theta|^3)$.
+After scaling $\theta$ by $1/\sqrt d$ the modulus is bounded by an
+integrable Gaussian from $1-\cos\theta\ge2\theta^2/\pi^2$.
+Dominated convergence and Cauchy--Schwarz prove the claim.
+
+\paragraph{Bounding the Walsh sum.}
+Write $\widehat W(S)=\mathbb E W(x)(-1)^{\sum_{i\in S}x_i}$.
+By symmetry the absolute sum is at most $d+1$ times the maximum
+on $|z|=1$ of the modulus of
+\[
+ \sum_S\widehat W(S)z^{|S|}
+ =[u^kv^k]e^{d(D(u)+D(v))}(1+uv+z(u+v))^d.
+\]
+For both variables use the same contour $u=\rho(\theta)e^{i\theta}$,
+\[
+ \rho(\theta)=0.030782(1-0.06452\cos(2\theta)
+             +0.00417\cos(4\theta)-0.000296\cos(6\theta)).
+\]
+Put $A(u)=|1+u^2|+2|u|$. On this contour
+\[
+             |1+uv|+|u+v|\le\sqrt{A(u)A(v)} .
+\]
+To verify it, write $\rho=|u|$, $\sigma=|v|$, and let $\psi\in[0,\pi]$
+be the angular separation. We have $0.028<\rho,\sigma<0.034$
+and $|\rho'|<0.005$, whence
+\[
+ |u-v|^2\le(0.005^2\pi^2/2+2(0.034)^2)(1-\cos\psi)
+            <0.0025(1-\cos\psi)
+\]
+for $\psi>0$. By $2uv=u^2+v^2-(u-v)^2$ and the square-root tangent
+bound on $|u+v|$, the left side of the proposed inequality is at most
+\[
+ \frac{A(u)+A(v)}2+\frac{|u-v|^2}2-
+ \frac{\rho\sigma}{\rho+\sigma}(1-\cos\psi).
+\]
+Since $A\ge1$ and $|A(u)-A(v)|\le2.068|u-v|$, the arithmetic mean
+exceeds the geometric mean by at most $(2.068)^2|u-v|^2/8$.
+The negative term pays for both errors. Equality holds for $u=v$.
+
+The remaining one-variable estimate on this contour is
+\[
+ \log A(u)-\log(1+R^2)+2\kappa\log(R/|u|)+2\Re D(u)
+                  < b\log 2,\qquad b=0.1880054.
+\]
+\path{scripts/check_laurent_shell.py} verifies it with 96-bit ball
+arithmetic on 100,000 closed intervals partitioning $[-1,1]$ for
+$\cos(2\theta)$. It drops the negative real part of
+$\epsilon(u/R-1)$ and uses the double-angle identities for the
+remaining terms. The contour has fixed finite length and stays
+away from zero, so rounding $k$ costs only a bounded factor.
+The two contour integrals now give
+\[
+            \sum_S|\widehat W(S)|\ll (d+1) B^2 2^{bd}.
+\]
+
+\paragraph{Transfer to polynomials.}
+Use $d=\lfloor\delta n\rfloor$ with $\delta=0.42087345$.
+Fix the lowest $d$ interior bits of the template and use $x$ for the
+differences on the next $d$. The six-image character estimate of
+Section~\ref{sec:quarter-scattered} applies with the present $W$.
+The main term is at least $2^{n-d-o(n)}B^2$, and the error at most
+$2^{n/2+bd+o(n)}B^2$, exponentially smaller since
+$(1+b)\delta<1/2$. Restrict to $||x|/d-(1-g)|\le\eta$ and a difference
+fraction within $\eta$ of one half on the free bits. The discarded
+mass is exponentially smaller even allowing all monic words of
+constant one, with multiplicity $n$, by the concentration estimate
+and a binomial tail on the free bits.
+
+On the retained layers $W(x)\le2^d B^2/\binom d{|x|}$ by symmetry.
+Dividing by $n$ times this bound and writing $h$ for binary entropy
+gives log count to base two at least
+$(1-(2-h(g))\delta-O(\eta)-o(1))n$. The distance is at most
+$(1/2-g\delta+O(\eta)+o(1))n$. The checker verifies
+\[
+ 1-(2-h(g))\delta>0.544329,\qquad 1/2-g\delta<0.219009 .
+\]
+Choose $\eta$ sufficiently small. For the template $X^n+1$ the
+strict slack also absorbs the two endpoints.
+\end{proof}

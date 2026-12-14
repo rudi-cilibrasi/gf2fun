@@ -21,9 +21,9 @@ from check_1229_semismooth import (
 from check_1229_small_factor_floor import verify_archive
 
 DATA = Path(__file__).resolve().parents[1]/'data'/'degree-1229-plus-cover.json'
-WINDOWS = [(SMALL, 400*10**12)]
-BOUND = 637_672_906_556_050
-COUNT = 24
+WINDOWS = [(SMALL, 400*10**12), (630*10**12, 1200*10**12)]
+BOUND = 1_267_672_796_495_470
+COUNT = 48
 ROOT = 1 << 615
 CLASSES = (-4, -12, 2+ROOT)
 
@@ -109,16 +109,21 @@ def check_cover():
     return limit
 
 
+def verify_plus(args):
+    limit = check_cover()
+    rows = json.loads(DATA.read_text())
+    bound = min(check_row(row, d, args) for row, d in zip(rows, CLASSES, strict=True))
+    require(len({pair[0]['trace'] for pair in rows}) == 3, "duplicate traces")
+    return limit, bound
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ecm', default='ecm')
     parser.add_argument('--replay', action='store_true')
     parser.add_argument('--controls', action='store_true')
     args = parser.parse_args()
-    limit = check_cover()
-    rows = json.loads(DATA.read_text())
-    bound = min(check_row(row, d, args) for row, d in zip(rows, CLASSES, strict=True))
-    require(len({pair[0]['trace'] for pair in rows}) == 3, "duplicate traces")
+    limit, bound = verify_plus(args)
     if args.controls or args.replay:
         positive_controls(args.ecm)
         recover_known(args.ecm)

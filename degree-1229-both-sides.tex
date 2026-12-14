@@ -1,0 +1,62 @@
+\clearpage
+\section{Simultaneous restrictions on both neighbors of a degree-1229 cofactor prime}
+\label{sec:1229-both-sides}
+
+For \emph{every} prime $p\mid C$ with $p\le2^{73}$, where $C$
+is the remaining cofactor of $2^{1229}-1$, we have
+\[
+ \begin{split}
+ p-1&=2458tq,\qquad t\in\{1,3,4,5,7,8,9,11,12,13\},\\
+ q&>274\,724\,490\,443\,556\,468\quad\text{prime},\\
+ p+1&=vR,\qquad v\le7\,450\,450,\qquad
+ R>1\,267\,672\,796\,495\,470 .
+ \end{split}
+\]
+Here $R$ is a prime or the product of two primes with multiplicity,
+each above $10^8$ and of binary order greater than $1229$. In the
+two-prime case $v\le944\,472$. In particular \emph{every} prime
+divisor of $p+1$ above $10^8$ has binary order greater than $1229$.
+
+\paragraph{Removing the exception.}
+For the six $P-1$ windows of Section~\ref{sec:1229-floor-69} we
+now have all sixty evaluation products per window, with gcd one
+against $C$. The earlier 180 selected values agree entry by entry.
+Thus the extension of the nine windows in
+Section~\ref{sec:1229-small-factor-floor} holds for all $t$:
+the residue of order $q$ would force a vanishing product anywhere
+through the stated endpoint $U=274724490443556468$.
+The bound $t\le13$ follows by division. Since $p\equiv\pm1\bmod8$
+and $q$ is odd, this excludes $t\equiv2\bmod4$. Now $p\equiv1\bmod48$
+would imply $24\mid t$, which is impossible.
+
+For each of the three traces of Section~\ref{sec:1229-plus-cover},
+a second $P+1$ window from $630\cdot10^{12}$ to $1200\cdot10^{12}$
+has effective interval
+\[
+ [629\,999\,890\,694\,810,\ 1\,267\,672\,796\,495\,470].
+\]
+It overlaps the first window. All $144$ products across both
+windows and all traces are units. The proof there now gives the
+new lower bound for $R=R_{10^8}(p+1)$ with no exception through $2^{73}$.
+For arbitrary $p\mid C$ outside $1\bmod48$ it gives the same
+lower bound for $R_{10^6}(p+1)$.
+Since $(10^8+1)^3>2^{73}+1$, at most two primes occur in $R$.
+Dividing $2^{73}+1$ by the lower limits on $R$ gives the stated
+bounds on $v$, which is even. Since $v<10^8$, no further large prime
+is omitted. For odd $t$ we have $8\mid v$, and for even $t$ we have
+$2\Vert v$. Also $3\mid v$ exactly when $3\nmid t$.
+
+\paragraph{If there are thirteen prime factors.}
+Write the factors in increasing order with repetitions. Put
+$S=2458(U+1)$. Since $(1+S)(2^{73}+1)^{12}>C$, the first two factors
+are both covered above. Their coefficients $t,u$ must satisfy
+\[
+        (1+St)(1+S\max(t,u))^{12}\le C .
+\]
+Of the hundred ordered pairs, exactly fifty pass this inequality:
+both coefficients in $\{1,3,4,5,7,8,9\}$, or $(t,u)=(1,11)$.
+
+\path{scripts/check_1229_both_sides.py} checks both sets of residues
+and the integer bounds. Use \texttt{--replay} for the six new complete
+$P-1$ intervals. The separate $P+1$ checker in
+Section~\ref{sec:1229-plus-cover} now replays both windows per trace.
