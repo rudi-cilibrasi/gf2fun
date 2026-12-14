@@ -1,0 +1,233 @@
+\clearpage
+\section{A large factor of the predecessor in shorter intervals under ERH}
+\label{sec:short-interval-large-factor}
+
+Assume the ERH hypothesis of Section~\ref{sec:short-interval-artin}.
+We improve the exponent in Section~\ref{sec:short-interval-density}
+from $0.929$ to $0.9207$. We also prescribe a large prime divisor
+of $p-1$. A prime $p$ with this divisor can have an intermediate
+prime divisor of the index of $2$ only if its predecessor has a
+small remaining cofactor. We bound this overlap with a sieve
+for two linear polynomials.
+
+\begin{theorem}
+Put $\theta=0.9207$ and $L=\log X$. For fixed $\epsilon>0$,
+uniformly in $X^\theta\le H\le X/2$ for sufficiently large $X$,
+there are $\gg_\epsilon H/L$ primes $X-H<p<X$ with
+\[
+ p\equiv5\bmod8,\qquad \ord_p(2)=p-1,\qquad
+ P^+(p-1)>X^{0.53965}L^2 ,
+\]
+where $P^+$ denotes the greatest prime factor. Writing $n=p-1$,
+these primes also satisfy
+\[
+ \gcd(n,15)=\gcd(n,2^n-1)=1,\qquad
+ \sum_{\substack{r\mid 2^n-1\\ r>5\ \mathrm{prime}}}\frac1r\le\epsilon .
+\]
+\end{theorem}
+
+Set
+\[
+ \alpha=\theta-\tfrac12,\quad \beta=1-\theta/2,\quad
+ U=X^\alpha/L^4,\qquad V=X^\beta L^2.
+\]
+Fix a large constant $Y\ge5$. Start with the primes in the interval
+that are $5\bmod8$ and avoid $1\bmod\ell$ for every odd prime
+$\ell\le Y$. Write $M=8\prod_{3\le\ell\le Y}\ell$, with $\ell$ prime,
+and $\rho=\tfrac14\prod_{3\le\ell\le Y}(1-1/(\ell-1))$.
+The ERH progression estimate in Section~\ref{sec:short-interval-artin}
+gives $(\rho+o(1))H/L$ starting primes.
+
+\subsection*{Locating a large factor by logarithmic weight}
+Sum $\log(p-1)$ over the starting primes. The total is
+$(\rho+o(1))H$. Repeated prime factors beyond their first occurrence
+contribute $o(H)$. Indeed, for prime powers $d=\ell^a\le X^{1/3}$
+with $a\ge2$ use Brun--Titchmarsh and
+$\sum_{\ell,a\ge2}\log\ell/\varphi(\ell^a)<\infty$,
+where the sum includes all primes $\ell$.
+For larger powers use the bound $H/d+1$, convergence of the
+corresponding sum with denominator $d$ and the
+$O(\sqrt X L)$ count of powers through $X$.
+
+\clearpage
+For primes $\ell\le U$ the first occurrences contribute at most
+$(\alpha+o(1))\rho H$. Indeed, apart from the fixed primes through
+$Y$, apply the ERH progression estimate modulo $M\ell$ with
+$p\equiv1\bmod\ell$. The main term uses
+$\sum_{\ell\le U}\log\ell/(\ell-1)=\log U+O(1)$.
+The weighted total error is $O_Y(U\sqrt X L^2)=o(H)$.
+For $U<\ell\le V$ use Brun--Titchmarsh as in
+Section~\ref{sec:short-interval-density}, now weighting by $\log\ell$.
+After division by $\rho H$ the upper bound is
+\[
+ 2\int_\alpha^\beta\frac{ds}{\theta-s}+o(1)
+ =2\log\frac{\theta-\alpha}{\theta-\beta}+o(1).
+\]
+Thus factors $r>V$ carry at least $(A-o(1))\rho H$ weight, with
+\[
+ A=1-\alpha-2\log\frac{\theta-\alpha}{\theta-\beta}>0.035945 .
+\]
+There is at most one such $r$ per prime $p$ since $V^2>X$.
+
+\subsection*{A uniform two-polynomial bound}
+
+Let $m$ be even, $2\le m\le X$, and $X^{0.4}\le N\le X$.
+In an interval of length $N$ the number of integers $u$ for which
+$u,1+mu$ are both primes larger than $z=\sqrt N/L^6$ is at most
+\[
+ (8+o(1))\,\mathfrak S(m)\frac{N}{(\log N)^2},\qquad
+ \mathfrak S(m)=2C_2\prod_{\substack{\ell\mid m\\\ell>2}}
+       \frac{\ell-1}{\ell-2},\qquad
+ C_2=\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right).
+\]
+Here the error is uniform in $m,N$ and the interval.
+
+\begin{proof}
+We give the Selberg sieve calculation to keep track of the constant.
+The number $\nu(\ell)$ of forbidden residues is one for $\ell\mid m$
+and two otherwise. On squarefree integers extend $\nu$,
+$f(\ell)=\nu(\ell)/\ell$ and $g(\ell)=f(\ell)/(1-f(\ell))$
+multiplicatively. Write $D(z)=\sum_{d\le z}g(d)$, with divisor
+sums in this calculation restricted to squarefree indices.
+Majorize the indicator by
+$(\sum_{d\mid u(1+mu),\ d\le z}\lambda_d)^2$ with $\lambda_1=1$.
+
+\clearpage
+Writing $y_j=\sum_{j\mid d,\ d\le z}\lambda_d f(d)$, the main
+quadratic form is
+\[
+ \sum_{d,e\le z}\lambda_d\lambda_e f([d,e])
+ =\sum_{j\le z}\frac{y_j^2}{g(j)}
+\]
+by $1/f((d,e))=\sum_{j\mid(d,e)}1/g(j)$.
+Choose $y_j=\mu(j)g(j)/D(z)$. Inversion gives $\lambda_1=1$,
+the form equals $1/D(z)$ and
+$|\lambda_d|\le g(d)/f(d)\ll(\log z)^2$ by Mertens' theorem.
+The counting error for $[d,e]$ is $O(\nu([d,e]))$ by the Chinese
+remainder theorem. Its total is $O(z^2(\log z)^6)$ since
+$\nu([d,e])\le\tau(d)\tau(e)$. This is $o(N/(\log N)^2)$.
+
+To evaluate $D(z)$ let $w$ be multiplicative with local series
+\[
+ \sum_{j\ge0}w(\ell^j)t^j
+       =(1+g(\ell)t)(1-t/\ell)^2 .
+\]
+The sum of absolute nonconstant coefficients is $O(1/\ell^2)$
+away from $m$ and $O(1/\ell)$ at primes dividing $m$. Hence
+\[
+ \sum_d |w(d)|(1+\log d)\ll (1+\log L)^{O(1)},\qquad
+ \sum_d w(d)=1/\mathfrak S(m),
+\]
+now over all positive integers. For the first estimate use the
+absolute Euler product, and for its log moment sum the corresponding
+local log moments times that product. In particular
+$\sum_{\ell\mid m}1/\ell\le\log\log L+O(1)$ and
+$\sum_{\ell\mid m}(\log\ell)/\ell=O(\log L)$ by splitting at $L$
+and using $\log m\le L$ for the tail.
+Also $\mathfrak S(m)\ll1+\log L$.
+Convolution with $\tau(d)/d$, whose partial sum through $x\ge1$
+is $\tfrac12\log^2 x+O(1+\log x)$, gives
+\[
+ D(z)=\frac{\log^2 z}{2\mathfrak S(m)}
+       +O\big(L(1+\log L)^{O(1)}\big).
+\]
+Indeed replacing $\log^2(z/d)$ by $\log^2 z$ for $d\le z$
+and extending the leading sum beyond $z$ both cost at most
+$O(\log z\sum_d |w(d)|\log d)$. The bound follows from
+$N/D(z)$ and $\log z\sim\tfrac12\log N$.
+\end{proof}
+
+\clearpage
+\subsection*{The overlap calculation}
+
+Suppose a starting prime has both $r>V$ and $U<q\le V$
+as prime divisors of $p-1$. Then
+\[
+              p=1+cqr,\qquad cq<X/V,\qquad
+              v_2(c)=2,\qquad (c,M/8)=1 .
+\]
+For fixed $c,q$ the possible $r$ lie in an interval of length
+$N=H/(cq)\ge X^{\theta+\beta-1}$. Both $r,p$ exceed
+$\sqrt N$, so the bound just proved applies. Write
+$s=\log q/L$, $u=\log c/L$. The logarithmic weight per hit is
+at most $(1-s-u)L$ and $\log N\ge(\theta-s-u)L$.
+Since $\mathfrak S(cq)=(1+o(1))\mathfrak S(c)$ uniformly,
+the weight of the overlap divided by $\rho H$ is at most
+\[
+ \frac{8+o(1)}{\rho L}
+ \sum_{\substack{U<q\le V,\ cq<X/V\\v_2(c)=2,\ (c,M/8)=1}}
+   \frac{\mathfrak S(c)}{cq}\,
+   \frac{1-s-u}{(\theta-s-u)^2}.
+\]
+Counting a prime more than once only raises this bound.
+
+The mean of $\mathfrak S(c)$ including the restrictions on $c$
+is exactly $\rho$ in the limit. Indeed, among all integers $c$
+the density factor for $v_2(c)=2$ is $1/8$. Expand the product
+in $\mathfrak S(c)$ over squarefree divisors with primes above $Y$.
+For each such divisor $d$ the additional density is $1/d$,
+independently of the fixed conditions. The density series converges
+absolutely since $\sum_{\ell>Y}1/(\ell(\ell-2))<\infty$.
+The unrestricted multiple count is bounded by $x/d$ through $x$,
+justifying the limit. The resulting mean is
+\[
+ \frac{2C_2}{8}
+ \prod_{3\le\ell\le Y}(1-1/\ell)
+ \prod_{\ell>Y}\left(1+\frac1{\ell(\ell-2)}\right)
+ =\rho .
+\]
+Thus the restricted sum of $\mathfrak S(c)/c$ through $X^u$
+is $\rho u L+o(L)$ for fixed $u\ge0$ by partial summation.
+By Mertens' theorem the reciprocal prime sum for $q$ has limiting
+measure $ds/s$. On this scale the limiting region is
+$s\ge\alpha$, $u\ge0$, $s+u\le1-\beta$, since $1-\beta<\beta$.
+Rectangle approximation applies since the boundary has zero measure
+and the integrand is bounded and continuous in a neighborhood.
+
+\clearpage
+Putting $v=s+u$ and integrating first over $\alpha\le s\le v$,
+the upper bound becomes $B+o(1)$ with
+\[
+ B=8\int_\alpha^{1-\beta}\log(v/\alpha)
+                     \frac{1-v}{(\theta-v)^2}\,dv < 0.035808 .
+\]
+For the exact inequalities on $A,B$ run
+\path{scripts/check_short_interval_large_factor.py}.
+For $A$ use the first six terms of the series for
+$\operatorname{arctanh}((\beta-\alpha)/(2\theta-\alpha-\beta))$
+and a geometric upper bound for its tail. For $B$ the rational
+factor is convex since it equals
+$(\theta-v)^{-1}+(1-\theta)(\theta-v)^{-2}$.
+Use its chord and the upper bound $x-x^2/2+x^3/3$ for
+$\log(1+x)$ with $x=(v-\alpha)/\alpha$.
+
+\subsection*{Completing the prime count}
+
+There remain at least $(A-B-o(1))\rho H/L$ starting primes
+with a factor above $V$ and no prime factor in $(U,V]$ in their
+predecessors, since the weight per prime is at most $L$.
+Now $A-B>0.000137$. As in Section~\ref{sec:short-interval-artin},
+the index of $2$ modulo $p$ is odd. Under ERH the splitting
+estimate for prime divisors of the index in $(Y,U]$ costs
+$O(H/(YL)+U\sqrt X L)$. An index prime above $V$ costs
+$O((X/V)^2)=O(X^\theta/L^4)$ primes by the Mersenne product bound.
+The remaining reciprocal sum and gcd restrictions cost
+$O_\epsilon((H/L)(\log Y)/\sqrt Y)+o(H/L)$ by the proof in
+Section~\ref{sec:short-interval-density}. Its cutoffs still work
+since $\theta>0.88$. Choose $Y$ large enough in terms of $\epsilon$
+before taking $X$ large, using $\rho\asymp1/\log Y$.
+This proves the theorem.
+
+\paragraph{Sparse consequences.}
+The five-term construction in Section~\ref{sec:short-interval-density}
+now gives $\gg N^\theta/\log N$ squarefree binary pentanomials
+of degree $N$ with an irreducible factor of degree
+$3N/7-O(N^\theta)$ for every sufficiently large $N$.
+The twisted-power construction there applies with the same new
+$\theta$ since its digit argument uses $h\ge\theta l-O(1)$.
+In particular near powers of two the weight of $D_p$ becomes
+$n^{0.46035+o(1)}$, and the family of size
+$(8/15-2\epsilon)n^\eta-O(1)$ is available for fixed
+$0<\eta<0.0793$, $0<\epsilon<4/15$, with weight
+$O(n^{0.9207+\eta})$. These statements remain conditional on ERH
+and leave the primitive pentanomial question open.
