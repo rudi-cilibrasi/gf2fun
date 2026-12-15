@@ -1,0 +1,153 @@
+\clearpage
+\section{Shared factors of a return time and the predecessor of the cofactor}
+\label{sec:1229-return-overlap}
+
+For primes \(p\mid C\) use the notation of
+Section~\ref{sec:1229-excess}. Put
+\[
+ b_p=\ord_p(y),\quad c_p=\ord_p(y^{C-1}),\quad
+ H=10^7,\quad B=19300000000,\quad W=22375826176,
+\]
+\[
+ T=HW^2,\qquad Z=2H^2+1,\qquad ZT>10^{42}.
+\]
+\begin{theorem}
+For every prime \(p\mid C\) there is another prime \(q\mid C\)
+with \(\operatorname{lcm}(c_p,c_q)>T\).
+If \(\gcd(b_p,C-1)>1\), the same pair satisfies
+\[
+                    \operatorname{lcm}(b_p,b_q)>ZT .
+\]
+Thus in this second case every four-test survivor whose
+order contains both primes has cubing period above
+\(SZT>2^{388}\), even up to conjugacy and inversion.
+\end{theorem}
+
+In particular, if \(1\le s\le ZT\) and \(3^{Ss}=1\bmod C\),
+then
+\[
+             \gcd(s,N)=1,\qquad
+             N=\frac{C-1}{2458\cdot955587}.
+\]
+Indeed every \(b_p\mid s\), so every \(c_p\) divides
+\(h=s/\gcd(s,C-1)\) by valuations. Hence \(h>T\).
+As shown below every prime of \(N\) exceeds \(Z\), so a
+common prime would force \(s>ZT\). This applies throughout
+the eleven-factor test of Section~\ref{sec:1229-eleven-return}
+since \(U^2<ZT\). Also \(b_p=c_p\) for all \(p\) in this
+case, because \(b_p\) has no prime factor through \(H\).
+The coprimality test alone does not establish a return.
+
+\clearpage
+\paragraph{A common divisor with one fixed index.}
+Consider a nonempty set of primes of \(C\) with a designated
+member of order \(c_0\), using the orders \(c_p\) throughout.
+Assume just that \(\operatorname{lcm}(c_0,c_i)\le T\)
+for each member, including the designated one. We claim
+\(\gcd_i c_i>W\).
+
+Recall that every \(c_i>H^2\), its prime divisors exceed
+\(H\), and a product of two primes through \(W\) can occur
+only if both exceed \(B\). Thus every composite \(c_i>HW\).
+If some \(c_i\) is prime it divides \(c_0\), since otherwise
+their lcm exceeds \(H^4>T\). It then divides every order by
+the same inequality. Assume all orders are composite.
+
+If \(c_0\) has a prime factor above \(W\), that prime
+divides all orders, since omitting it would give an lcm
+above \(W(HW)\). Otherwise \(c_0\) has two or three
+prime factors counting multiplicities, since \(T<H^4\).
+\begin{itemize}
+\item For two factors both exceed \(B\). Each pair lcm
+is \(c_0\) times an integer below \(T/B^2<B\).
+It has at most three prime factors. Thus a composite
+divisor of this lcm allowed as \(c_i\) must contain
+\(c_0\), since a two-factor alternative using the extra
+prime is excluded.
+\item For three factors every \(c_i\) divides \(c_0\).
+Any proper divisor occurring must be a product of two
+primes above \(B\). There is at most one such product
+because \(c_0\le T<B^3\). Thus either all orders equal
+\(c_0\) or the common divisor exceeds \(B^2\).
+\end{itemize}
+This proves the claim. For the full set of primes of \(C\),
+\(d=\gcd_p b_p\) divides every \(p-1\), hence divides \(C-1\)
+even with repeated factors in \(C\). Thus
+\(\gcd_p c_p=d/\gcd(d,C-1)=1\). Applying the claim with
+each possible designated member gives the first assertion.
+
+\clearpage
+\paragraph{A calculation modulo \(N\).}
+Check \(C-1=2458\cdot3\cdot17\cdot41\cdot457\cdot N\)
+with \(N\) odd. Form
+\[
+ P=\prod_{\substack{\ell\le H\\\ell\ {\rm prime}}}
+ \ell^{\lfloor\log_\ell(H^2)\rfloor},\qquad z=4^P\bmod N .
+\]
+The gcd of \(z-1\) with \(N\) is one. A window on \(z\)
+modulo \(N\) from \(H\) to \(H^2\) gives 18 unit products
+with effective interval \([3856824,113336111755896]\).
+For any prime \(r\mid N\) through \(Z\), the order of 4
+divides \((r-1)/2\le H^2\). Powering by \(P\) leaves
+order one or a single prime above \(H\), both excluded.
+
+Consequently if \(b_p\) shares a prime with \(C-1\), that
+prime exceeds \(Z\). Taking \(m=\operatorname{lcm}(b_p,b_q)\)
+in the first assertion, we have
+\[
+ m/\gcd(m,C-1)=\operatorname{lcm}(c_p,c_q)>T .
+\]
+This proves the second assertion. The period statement
+follows from Section~\ref{sec:1229-cube-period}.
+
+\paragraph{A factor test without a size limit on \(s\).}
+Take any positive \(s\) with \(h=s/\gcd(s,C-1)\le T\).
+Then
+\[
+ \gcd(y^s-1,C)\mid g=\gcd(y^{(C-1)h}-1,C)<C.
+\]
+If \(g>1\), then \(\gcd(h,g-1)>W\).
+Indeed all \(c_p\) for \(p\mid g\) divide \(h\), so their
+common divisor exceeds \(W\) and divides \(g-1\). This
+also rules out \(g=C\). The displayed divisibility uses
+\(s\mid(C-1)h\) and so holds for prime powers as well.
+
+\clearpage
+\paragraph{Extended local bound and checks.}
+Continue the direct windows of Section~\ref{sec:1229-eleven-return}
+on \(y\) with requested endpoints \((6690+500i)10^{12}\),
+\(6\le i\le9\). The effective intervals are
+\[
+\begin{array}{rr}
+9689999869684970&10204252494301030\\
+10189999974789470&10704252599405530\\
+10689999837401720&11204252462017780 .
+\end{array}
+\]
+The 60 products are units. All wheel primes here and in
+the calculation modulo \(N\) are below \(H\). Hence
+\[
+ b_p>E=11204252462017780,\qquad
+ SE>2^{302.417},\qquad SUE>2^{362}.
+\]
+The first period bound applies to all 639144 four-test
+survivors. The second requires the hypotheses of the
+two-prime test in Section~\ref{sec:1229-order-358966}.
+
+The size of a prime contributing to the overlap also
+limits how often it occurs. Write \(J=6627786902749373820769\)
+for the earlier strict lower bound on primes of \(C\).
+If \(\gcd(b_p,C-1)>1\), then
+\[
+                     p>2458 Z H^2=D,
+\]
+since \(2458 b_p\mid p-1\) and \(c_p>H^2\).
+As \(D^3J^9>C\), at most two such primes counting
+multiplicities occur if \(C\) has at least twelve prime
+factors counting multiplicities.
+
+The script \texttt{scripts/check\_1229\_return\_overlap.py}
+recomputes \(z\), checks the archived products, interval
+coverage and inequalities, and accepts \texttt{--multiple}
+for the factor test. Use \texttt{--replay} to recompute
+all four new windows with GMP-ECM 7.0.5.
