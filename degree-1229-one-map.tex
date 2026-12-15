@@ -1,0 +1,212 @@
+\clearpage
+\section{One power map per trial with verifiable order recovery}
+\label{sec:1229-one-map}
+
+Write \(G=2^{1229}-1=KC\), with \(K\) the product of the
+four known primes. Use the prime bound
+\[
+             J=7369119699702191810689
+\]
+from
+Section~\ref{sec:1229-ranked}. For a root \(r\) of any
+irreducible binary pentanomial of degree 1229 put
+\(w=r^K\), \(d=\ord(w)>1\). Take independent uniform units
+\(a_i\) modulo \(C\). A signed return for map \(i\) is
+any positive integer \(m_i\) such that
+\[
+                  w^{a_i^{m_i}}=w^{\pm2^j}
+\]
+for some \(j\). The time need not be minimal.
+
+\begin{theorem}
+Given one signed return for each of twelve maps, the
+following algorithm recovers the exact order of the root
+or reports an unresolved block. The probability of any
+unresolved block across the whole census is less than
+\(2^{-128}\). For a single map with one return it is
+less than \(0.027\). Every order output is verified.
+
+Alternatively, search separately for each return through
+\[
+                   L=\lfloor C/(2458J)\rfloor .
+\]
+Absence in any one completed search proves \(d=C\).
+Each search takes fewer than \(2^{431}\) signed class
+evaluations. The same probability bounds apply.
+\end{theorem}
+
+The probability is over the initial choice of maps.
+On the good event the guarantee holds for every choice
+of valid returns, including different times for different
+roots. It requires no prime lists for the times. These
+searches remain too large to perform here.
+
+\clearpage
+\paragraph{Why absence suffices.}
+The powers of \(w\) indexed by units modulo \(d\) form
+\(\varphi(d)/2458\) signed classes. Indeed two has order
+1229 modulo every nontrivial divisor of \(C\), and inversion
+doubles the size of its orbit. The action of a unit is
+a permutation on classes. For \(d<C\) the first positive
+return is therefore at most
+\[
+          \varphi(d)/2458<d/2458<C/(2458J).
+\]
+This proves the absence test, which requires an exhaustive
+search or an equivalent proof.
+
+Put \(b=\lceil\sqrt L\rceil\). Store the classes of
+\(w^{a^i}\) for \(0\le i<b\), keeping the largest index
+for each class. Compare with the classes of \(w^{a^{bj}}\)
+for \(1\le j\le b\). A match gives the positive time
+\(bj-i\) by invertibility. Every time through \(L\)
+is represented, and the largest stored index minimizes
+the time for each \(j\). Ignore times above \(L\).
+Here \(2b<2^{431}\).
+
+\paragraph{A common multiple from returns.}
+In the other case set
+\[
+         M_i=2458m_i,\qquad
+         g=\gcd(C,a_1^{M_1}-1,\ldots,a_s^{M_s}-1).
+\]
+A signed return gives \(a_i^{m_i}\equiv\pm 2^j\pmod d\),
+so \(d\mid g\). It suffices to verify \(w^g=1\).
+In fact the procedure also accepts arbitrary positive
+\(M_i\) for which this last check passes. This permits
+ordinary multiples of orders modulo \(C\) itself.
+
+\clearpage
+\paragraph{Splitting the multiple.}
+Start with the single block \(g\). For each map and
+\(\ell=2,1229\), form
+\[
+         z_h=a_i^{M_i/\ell^h}\bmod g,
+           \qquad 1\le h\le v_\ell(M_i).
+\]
+At each step split every block \(B\) by gcds with
+\(z_h-\xi\) for the following values of \(\xi\):
+\[
+    \{1,-1\}\quad(\ell=2),\qquad
+    \{2^j:0\le j<1229\}\quad(\ell=1229).
+\]
+For a gcd \(c\), iterate \(c\gets\gcd(B,c^2)\) until
+\(c\) and \(B/c\) are coprime, then retain their nonunit
+parts. Thus no prime power is broken up. The lists
+give all \(\ell\)-th roots of unity modulo each prime
+of \(g\). Comparisons only need to hold modulo the prime,
+even for a repeated factor.
+
+At the end check each block for being a prime power
+using integer roots through exponent twelve and primality
+proofs. Any failure leaves an unresolved block.
+Otherwise start at \(g\) and divide by prime factors
+as long as the resulting exponent still gives one on
+\(w\). Verify the final power and all single prime deletions.
+This gives \(d\). Since \(K\) is squarefree and coprime
+to \(C\), multiply by precisely those primes of \(K\)
+for which \(r^{G/p}\ne1\) to get \(\ord(r)\).
+
+\clearpage
+\paragraph{A bound independent of the times.}
+Fix two distinct primes \(p,q\mid C\), one map \(a\),
+and one \(\ell\). Let \(e_p=v_\ell(\ord_p(a))\), and
+define \(e_q\) similarly. Suppose both primes occur in
+\(g\), so the two local orders divide the supplied \(M\).
+
+If \(e_p\ne e_q\), the first step at which either residue
+leaves one separates the pair. If \(e_p=e_q=e>0\), put
+\(D=\operatorname{lcm}(\ord_p(a),\ord_q(a))\).
+At the first departure from one, the two residues are
+the reductions of \(a^{D/\ell}\) raised to the same
+power coprime to \(\ell\). Indeed the exponent used is
+\(M/\ell^{v_\ell(M)-e+1}\), and its ratio to \(D/\ell\)
+is the prime-to-\(\ell\) part of \(M/D\).
+Thus whether the two labels agree is independent of the
+multiple used. For \(e_p=e_q=0\) assign both label one.
+
+Write \(u=v_\ell(p-1)\), \(v=v_\ell(q-1)\). Both are
+at least one. Condition on the components of the random
+unit outside the two local \(\ell\)-primary groups.
+In each cyclic primary group of size \(\ell^u\) the
+number of elements of order \(\ell^e\) is
+\(\varphi(\ell^e)\). Given equal positive valuations,
+the first nonidentity labels are independent uniform
+nonidentity roots. This follows by powering the elements
+of order \(\ell^e\) by \(\ell^{e-1}\) and then by the
+same unit exponent. The latter permutation does not
+affect equality.
+
+\clearpage
+Consequently the probability of equal valuations and
+matching labels, including the identity case, is
+\[
+ \frac{1+\sum_{e=1}^{\min(u,v)}
+             \varphi(\ell^e)^2/(\ell-1)}{\ell^{u+v}}
+ \le \ell^{-1}.
+\]
+Indeed for \(k=\min(u,v)\) the numerator is
+\((\ell^{2k}+\ell)/(\ell+1)\le\ell^{2k-1}\).
+Matching depends only on the two primary components,
+so the conditions for 2 and 1229 are independent.
+A pair can survive all comparisons only on an event
+of probability at most \(2458^{-s}\) for \(s\) maps.
+
+There are at most twelve primes with multiplicity by
+Section~\ref{sec:1229-twelve}. The same bad pair events
+cover every divisor of \(C\), hence every possible
+intersection \(g\) for every root. The union bound is
+\[
+      66/2458<0.027,\qquad 66/2458^{12}<2^{-128}.
+\]
+No assumption on the probability of obtaining the supplied
+times is involved. In particular, selecting maps by first
+requiring a short return would change the sampling law.
+
+\paragraph{When one integer search per map suffices.}
+If \(C\) has at least nine distinct primes, the lcm of the
+orders of its prime-power unit groups is at most
+\(\varphi(C)/2458^8\), since each order is divisible by
+2458. This is below \(C/(2458J)\). Thus a search for
+\(a^m=1\bmod C\) through \(L\) must succeed for each map.
+These times work for all roots at once. In this case the
+same splitting procedure with \(g=C\) works before any
+field computations. Without the hypothesis, failure to
+find an integer return does not certify a root.
+
+\clearpage
+\paragraph{Small field and integer controls.}
+Use the root with taps \((27,50,77)\) and the known primes
+\(p=36871\), \(q=46703\). Project to \(w=r^{G/p}\)
+and \(v=r^{G/(pq)}\), using the common multiple \(pq\)
+in place of \(C\). Their orders are \(p\) and \(pq\)
+by the known tests. The signed search for map 15 gives
+no return through 14 for \(w\) and finds time 15 at
+the next endpoint. For \(v\) there is no return through
+19, sufficient here since the larger proper prime has
+\((q-1)/2458=19\) classes.
+
+For a deliberately nonminimal time take
+\(m=\operatorname{lcm}(p-1,q-1)\). Then \(g=pq\)
+for map 15 on either input. The comparisons split this
+block and prime deletion recovers both expected orders.
+With map 2 the block stays unresolved, as the labels
+agree at every step. The integer test also splits
+\(p^2q\) into \(p^2\) and \(q\) at time \(pm\) for map 15.
+
+For these two primes the probability bound for a pair is
+sharp. Both primary valuations at 2 and 1229 are one
+in both group orders. Count each label by evaluating
+\(a^{m/2458}\) on all nonzero residues modulo each prime
+and expressing the result as a signed power of two.
+Equality of these labels is equivalent to agreement in
+both comparisons, since \(m/2458\) removes the other
+components. Taking the inner product of the two frequency
+tables gives \(700530\) matches out of \(1721902740\)
+pairs, exactly one in 2458.
+
+Run \path{scripts/check_1229_one_map.py} to verify the
+bounds and controls. Its bounded search stops with an
+error if the budget is insufficient. The tests use only
+the known projections. They do not determine the order
+of \(r^K\) in the unresolved component.
