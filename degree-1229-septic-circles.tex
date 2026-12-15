@@ -1,0 +1,191 @@
+\clearpage
+\section{Two reductions of the Product cubic using constants of degree 22}
+\label{sec:1229-septic-circles}
+
+Use the primitive generator \(g\) and the unresolved cubic
+\(D=X^3+X^2+1\) in Section~\ref{sec:1229-product-shorter}.
+Let \(G=2^{1229}-1\) and \(L(P)=\log_g P(g)\bmod G\).
+Put
+\[
+ q=1024,\quad Q=2048,\quad H_0=X^5+X^2+1,\quad
+ H_1=X^3+X,\quad R=H_0/H_1,\quad h=L(H_1).
+\]
+The relation \(R(g^q)=g\) has two useful consequences:
+\[
+       D(g)^q=H_1(g)^q(g^Q+g),\qquad R(g^Q)=g^2.
+\]
+Indeed \(D=H_0+X^2H_1\). The first equation uses a
+product of degree-eleven factors and the second gives
+degree-seven polynomials over \(\mathbb F_{Q^2}\).
+
+\begin{theorem}
+There is an explicit list of 104 binary irreducibles \(P\)
+of degree eleven with
+\[
+          D(g)^{q^2}=g^e\prod_P P(g)^{w_P},\qquad
+          \gcd(e,G)=1.
+\]
+There are eight weights \(1\), eighty-six weights \(q\)
+and ten weights \(q+1\). No smaller list of individual
+degree-eleven logarithms determines \(L(D)\) by the
+first equation above, all quintic pullback equations
+and the fixed table of 1377516 masks in
+Section~\ref{sec:1229-product-endpoint-equations}.
+\end{theorem}
+
+Using the second equation, a separate list of 174359
+degree-22 inputs suffices without any degree-eleven inputs.
+Both statements give reductions. The required numerical
+inputs and the cubic logarithm are still unknown.
+
+\clearpage
+\paragraph{The short list.}
+The factors of \(X^Q+X\) are \(X,X+1\) and a set
+\(\mathcal A\) of 186 degree-eleven polynomials.
+For \(P\in\mathcal A\) factor \(H_1^{11}P(R)\).
+The degree patterns and counts are
+\[
+      (11,11,11,11,11):18,\quad(11,22,22):96,\quad (55):72 .
+\]
+Let \(\mathcal B\) be the first 18 parents and
+\(\mathcal E\) their 90 children. The child sets are
+disjoint and \(|\mathcal B\cap\mathcal E|=8\).
+For each \(P\in\mathcal B\),
+\[
+         \prod_{T\text{ child of }P} T(g)^q
+                    =H_1(g)^{11q}P(g).
+\]
+Apply this substitution in the first equation raised to \(q\).
+The promised weights and exponent are
+\[
+ w_P=q\,{\bf1}_{P\notin\mathcal E}+{\bf1}_{P\in\mathcal B},
+ \qquad e=q(q+198)h+q(1+L(X+1)).
+\]
+Here \(P\) ranges over \(\mathcal A\) and zero weights
+are discarded. Use \(h=1+2L(X+1)\) and
+Section~\ref{sec:1229-complete-factor-base-logs}
+to verify the unit gcd and check the product by direct powering.
+
+\paragraph{Necessity in the stated linear system.}
+Construct 104 changes \(\delta\) of the formal logarithms,
+with disjoint supports on \(\mathcal A\). Each changes
+\(L(D)\) by a unit. First take each of the 86 places
+outside \(\mathcal B\cup\mathcal E\) separately and give
+it change \(q\). Then for each parent \(P\in\mathcal B\)
+give it change \(q\) and one of its children outside
+\(\mathcal B\) change one. If \(P\) is itself a child,
+give one of its siblings outside \(\mathcal B\) change
+\(-q\). Use fresh children throughout, possible since at
+most two of any five children are parents.
+
+\clearpage
+In each change the sum over \(\mathcal A\) is \(q,q+1\)
+or one, all units modulo \(G\). The 18 homogeneous equations
+\(\delta(P)=q\sum_T\delta(T)\) hold by construction.
+Thus we can set \(q\delta(D)=\sum_{P\in\mathcal A}\delta(P)\).
+The cubic change extends along the branch through
+\(\mathtt{43}\) of Section~\ref{sec:1229-product-endpoint-equations},
+which uses only degrees divisible by three.
+
+For each remaining degree-eleven parent the equation can
+be balanced by a change at a single child of degree 22 or 55.
+Continue this change downwards, multiplying by \(q^{-1}\)
+at each step and selecting a child of relative degree
+one, two, four or five. Such a child exists since the
+relative degrees sum to five. The quintic has simple fibres
+over these places since \(R'=1/X^2\) and the poles and
+branch values have degree one. Each child has just one
+parent orbit. Each degree-eleven place has parent of degree
+eleven since a fibre above a rational value has degree only
+five. Thus the continuations cannot meet, loop or require
+any additional change at degree eleven.
+
+The only fixed degrees divisible by eleven are
+\(638,748,1276,1496\). Each has prime factor 17 or 29,
+so none occurs on these paths of degrees \(11\cdot2^i5^j\).
+They also avoid the cubic branch. Any list of fewer than
+104 degree-eleven inputs misses one entire change, proving
+the claim. The additional equations below lie outside
+this optimality statement.
+
+\clearpage
+\paragraph{The degree-22 alternative.}
+Put \(k=\mathbb F_{Q^2}\), \(\bar b=b^Q\), and
+\(l_c=L(N(X+c))\) for the binary coefficient norm \(N\)
+from \(k\). This is constant on binary Frobenius orbits.
+For \(b\in k,\ \rho\in\mathbb F_Q^\times\), set
+\[
+ S(X)=(X+b)(X^Q+\bar b)+\rho,\qquad
+ J(X)=(H_0+bH_1)(X^2+\bar b)+\rho H_1.
+\]
+The \(Q+1\) roots of \(S\) are the points of norm \(\rho\)
+after translation by \(b\). By \(J(g^Q)=H_1(g^Q)S(g^2)\),
+when \(J\) splits over \(k\) we have
+\[
+       \sum_{S(c)=0} l_c-q\sum_{J(a)=0}l_a=-22q h .
+\]
+Include multiplicities. Indeed \(g^2+c=(g+\sqrt c)^2\),
+and taking square roots permutes elements within each orbit.
+Take coefficient norms and divide the exponents by two.
+
+The numbers of parameter orbits by distinct roots of \(J\)
+in \(k\) are
+\[
+\begin{array}{r|rrrr}
+\text{roots}&0&1&2&3\\\hline
+ &143570545&143668784&71579023&24436370\\
+\text{roots}&4&5&6&7\\\hline
+ &5476329&1625954&50&94427
+\end{array}
+\]
+In the 50 six-root cases \(b=1,\rho\ne1\), giving a
+double root at one. We use only the 94427 seven-root rows.
+
+To reproduce the count, for \(a\notin\{0,1\}\) put \(u=R(a)\).
+The radius \((u+b)(a^2+\bar b)\) is real precisely when
+\[
+ \operatorname{Tr}_{k/\mathbb F_Q}(b(a^2+\bar u))
+       =\operatorname{Tr}_{k/\mathbb F_Q}(ua^2).
+\]
+Visit the affine line of solutions, or all centers for
+zero direction, and discard zero radius.
+For \(a=0,1\) the required center is \(a\) at every radius.
+
+\clearpage
+\paragraph{A unit minor.}
+Use polynomial-basis labels with modulus \(X^{22}+X+1\).
+Choose the least center in each binary Frobenius orbit,
+then the smallest radius exponent under the stabilizer
+using generator \(X^{Q+1}\). Sort by center then exponent.
+Among the seven-root rows remove those with \(b=\bar b\).
+With \(m\) rows left, take zero-based indices
+\(65537i\bmod m\) for \(0\le i<16384\).
+
+Choose the 186 degree-eleven orbits, then the first
+16198 degree-22 orbits with \(\bar c\ne c+1\), each list
+in increasing order of least field label. The corresponding
+square minor of the displayed equations has determinant
+coprime to \(G\). The calculation uses 32768 scalar moments
+of a diagonally scaled matrix as in
+Section~\ref{sec:1229-quintic-subline-rank}. The full-degree
+recurrences have unit constants in the four known prime
+components and modulo \(C\). Dividing out the diagonal
+and recombining gives the recorded determinant.
+
+The 190746 columns consist of three orbits of degree one
+or two, 186 of degree eleven and 190557 of degree 22.
+The first three are known from the generator table.
+Thus the other \(190557-16198=174359\) degree-22
+logarithms suffice to determine the selected columns.
+The degree-eleven columns give twice the corresponding
+individual logarithms, so the first reduction applies.
+
+Run \path{scripts/check_1229_septic_circles.py} to verify
+the short list and all seven-root rows. Use \texttt{--rank}
+for the CUDA minor calculation or \texttt{--cpu} for the
+longer integer replay. Pass the real secant export directory
+with \texttt{--secants} to check the fixed degrees.
+Compile \path{scripts/enumerate_1229_septic_circles.cpp}
+with C++17 and run with \texttt{--csv} to regenerate the
+table. Pass the resulting file to the verifier with
+\texttt{--csv} to compare it byte for byte.
