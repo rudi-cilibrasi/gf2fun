@@ -1,0 +1,154 @@
+\clearpage
+\section{Eliminating the twelve-distinct-prime return exception}
+\label{sec:1229-distinct}
+
+Keep \(2^{1229}-1=KC\), \(S=2458A\) and
+\(U=914514523901146386\).
+Write \(\omega\) for the number of distinct prime factors.
+
+\begin{theorem}
+If \(3^{Ss}=1\bmod C\) for some \(1\le s\le U^2\),
+then \(\omega(C)\le11\).
+Equivalently, if \(\omega(C)=12\), every primitive element
+has cubing period above \(SU^2>2^{368.434}\), even up to
+conjugacy and inversion.
+\end{theorem}
+
+Indeed Section~\ref{sec:1229-twelve} gives
+\(\omega(C)\le\Omega(C)\le12\). The known primes force
+the period to be a multiple of \(S\) and any return of
+the class to be a return of the element, by
+Section~\ref{sec:1229-cube-period}. Also \(3^S=1\bmod K\).
+The theorem does not assume that a short return has been found.
+
+In particular, a simultaneous return in this range would
+improve the counting test of Section~\ref{sec:1229-twelve}.
+If none of the \(319572\) surviving reciprocal pairs is
+primitive, some prime would exclude at least
+\(319572/11=29052\) pairs.
+
+\paragraph{The exceptional configuration.}
+Suppose \(\omega(C)=12\) and the indicated return exists.
+Then \(C\) is squarefree. By
+Section~\ref{sec:1229-one-prime}, for primes \(q,r\)
+and positive integers \(t_1<\dots<t_{11}\) and \(u\),
+\[
+  C=(1+2458Pru)\prod_{i=1}^{11}(1+2458qt_i),
+  \qquad P=36202654120499.
+\]
+All twelve factors are primes, and \(U<q<2U\).
+Also \(r\) is the projected order \(b_p\) at the first
+factor. Thus \(r>E=11204252462017780\) by
+Section~\ref{sec:1229-return-overlap}.
+
+\clearpage
+\paragraph{Enumerating multiplier lists.}
+Put \(D=\prod_i t_i\). Then
+\[
+ uD(q/U)^{11}<\frac{C}{2458PE(2458U)^{11}}<L+1,
+ \qquad L=7232383486409925.
+\]
+In particular \(uD\le L\). The residue restrictions of
+Section~\ref{sec:1229-one-prime} give
+\[
+ a=q\bmod60\in\{11,13,23,29,41,43,53,59\},\qquad
+ \prod_{i=1}^{10}t_i\ge203283924480 .
+\]
+Hence \(t_{11}\le35577\). For fixed \(a\), keep the positive
+\(t\) through this bound with \(1+2458at\) coprime to 15
+and congruent to \(\pm1\bmod8\).
+Enumerate increasing lists of length eleven, pruning a prefix
+only if appending the smallest available entries already
+makes the product exceed \(L\).
+
+For each list compute \(d=\prod_i(1+2458at_i)\bmod120\).
+Let \(v\) be the smallest positive integer such that
+\[
+               d(1+2458zv)\equiv7\pmod{120}
+\]
+for some unit \(z\bmod60\). Search through 120, since
+the condition is periodic. This is necessary with
+\(z=Pr\bmod60\) and \(v\) replaced by \(u\), since
+\(C\equiv7\bmod120\). Hence \(v\le u\).
+Discard lists with \(vD>L\). For those left, Bernoulli's
+inequality gives the additional upper bound
+\[
+            q\le U+\left\lfloor
+                  \frac{U(L+1-vD)}{11vD}\right\rfloor .
+\]
+The search also uses \(q\le2U\).
+
+\clearpage
+\paragraph{A polynomial congruence for the shared prime.}
+The exceptional factor is one modulo \(P\), so
+\[
+ F(X)=\prod_{i=1}^{11}(1+2458t_iX)-18706451992720
+       \quad\text{satisfies}\quad F(q)=0\pmod P ,
+\]
+where the subtracted number is \(C\bmod P\).
+Compute \(\gcd(F,X^P-X)\) over \(\mathbb F_P\).
+This has one linear factor for each distinct root.
+To split a product of at least two such factors, take gcds
+with \((X+j)^{(P-1)/2}-1\) for successive \(j\)
+starting at zero until the split is proper. This must
+succeed since the nonzero squares form a nonempty proper
+subset of the prime field and cannot be invariant under a
+nonzero translation. Recursively split both parts.
+
+Each root and \(a\) give one residue class modulo \(60P\).
+Enumerate its representatives in the indicated interval.
+Discard a representative if it or any \(1+2458qt_i\)
+has a factor in \(\{7,11,13,17,19\}\). For each remaining
+one test
+\[
+               2^{1229}=1\pmod{1+2458qt_1}.
+\]
+No representative passes. This last test is necessary since
+the smallest of the eleven factors divides \(C\).
+Thus the configuration is impossible, proving the theorem.
+
+\paragraph{Counts.}
+The columns give the starting lists, lists left after the
+modulo 120 test, roots counted separately per list, lifts
+of those roots and final modular tests.
+\[
+\begin{array}{r|rrrrr}
+a &\text{lists}&\text{left}&\text{roots}&\text{lifts}&\text{tests}\\\hline
+11&912919&190871&190716&4941345&4960\\
+13&128373249&29685454&29688306&1135216679&2132172\\
+23&5646385&1229539&1228483&37879834&34263\\
+29&2575731&545330&544486&15026202&28393\\
+41&1416&275&252&2940&2\\
+43&636395&130608&130116&3095982&4048\\
+53&4786148&1029646&1029275&30198734&22399\\
+59&547922&112102&112301&2638764&3447\\
+\hline\Sigma&143480165&32923825&32923935&1229000480&2229684
+\end{array}
+\]
+
+\clearpage
+\paragraph{Verification.}
+Run \path{scripts/check_1229_distinct.py} with Python,
+python-flint and a C++17 compiler with OpenMP.
+It derives the search bounds, compiles
+\path{scripts/check_1229_distinct.cpp}, runs the controls
+and repeats the full enumeration. The option
+\texttt{--controls} omits the full enumeration.
+The controls compare 1024 root sets with FLINT, including
+polynomials with a planted root and one with a repeated
+root. A separate Python enumeration reproduces all counts
+at \(a=41\), testing divisibility into \(C\) directly.
+
+The C++ calculation uses Montgomery residues modulo \(P\)
+with radix \(2^{64}\). In a polynomial square the largest
+coefficient sum has at most eleven products from the square
+and at most ten from reduction by the monic polynomial.
+Even \(32P^2<P2^{64}\), so one Montgomery reduction
+suffices for each accumulated coefficient. For the final
+divisibility test the modulus is below \(2^{96}\).
+Starting at \(2^{13}\), shift by 32 bits and reduce 38 times
+using unsigned 128-bit arithmetic.
+
+This argument uses distinctness to bound the multiplier
+list and to force the particular prime \(P\) in the first
+factor. It does not exclude a repeated prime in \(C\).
