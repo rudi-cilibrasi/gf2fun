@@ -1,0 +1,169 @@
+\clearpage
+\section{Order bounds and short sums for fourteen projected logarithms}
+\label{sec:1229-fourteen-orders}
+
+Let \(q=2^{1229}\), \(G=q-1=KC\) and use the fourteen
+tap sets of Section~\ref{sec:1229-projected-cover}.
+
+\begin{theorem}
+For a root \(r\) of any of these fourteen pentanomials or
+their reciprocals, put \(m=\ord(r)\). Then
+\[
+ m>2^{361.210},\qquad \Omega(G/m)\le11 .
+\]
+Every field element is a sum of exactly 56 powers of \(r\),
+allowing repetitions. If \(\Omega(C)=13\), then
+\(m>2^{431.113}\) and 27 powers suffice.
+\end{theorem}
+
+\paragraph{Five more order intervals.}
+For each row use the wheel of
+Section~\ref{sec:1229-direct-order-interval} on \(r^K\),
+with baby interval 1486605120, retaining 268369920 positions,
+and \(2^{33}\) giant steps. Both planted controls recover their
+matches for each row. The main searches give
+\[
+\begin{array}{l|r|r|r}
+ \text{taps}&\text{filter hits}&\text{equal fingerprints}
+ &\text{field matches}\\\hline
+ (613,622,1190)&697106&0&0\\
+ (625,958,1104)&697205&0&0\\
+ (310,620,919)&697914&0&0\\
+ (26,51,615)&696940&0&0\\
+ (221,442,504)&697138&0&0
+\end{array}
+\]
+The first remaining endpoint \(E=1+2458\cdot1486605120\cdot2^{33}\)
+is coprime to \(C\). Thus \(d=\ord(r^K)>E\).
+The six marked tap sets of Section~\ref{sec:1229-primitive-lists}
+and the three other cases of Section~\ref{sec:1229-cubic-indices}
+already satisfy this inequality.
+
+\clearpage
+All fourteen pass the four known tests, so \(m=Kd>KE\).
+With \(J=5886454095377672616109\) from
+Section~\ref{sec:1229-order-358795},
+\[
+ \lfloor C/(J+1)^{12}\rfloor=30848839080348602408671
+ <31388268551043620536321=E .
+\]
+Thus \(\Omega(C/d)\le11\), giving \(m\ge K(J+1)^2\)
+when \(\Omega(C)=13\). This proves both order bounds.
+They apply also to the generator abscissa \(x(R)=r^{221}\)
+of Section~\ref{sec:1229-elliptic-generator-logarithms}
+since \(221\) is coprime to \(G\).
+Inversion and conjugacy preserve the subgroup.
+The 28 distinct supports together with the 22 exceptions of
+Section~\ref{sec:1229-order-358749} give 50 supports with
+\(\Omega(C/d)\le11\). For the exceptions this counts only
+the cofactor part of the index.
+
+\paragraph{Two ways of bounding the sixteen-term sumset.}
+Put \(H=\langle r\rangle\), \(v_j=|jH|\), \(w=v_2\)
+and \(M=KE\). The grid bound
+\(v_{4ij}\ge\min(v_i v_j/3,G/2)\) of
+Section~\ref{sec:1229-frobenius-grid} gives
+\[
+ v_4\ge M^2/3,\qquad
+ v_{16}\ge\min\{G/2,\max(M^3/9,w^2/3)\}.
+\]
+Using both choices of axes lets us take different bounds
+for \(v_{20}\) in the first two rows below. Entries are lower
+bounds on the base-two logarithms.
+\[
+\begin{array}{l|rr|c}
+ &v_{16}&v_{20}&\text{lengths}\\\hline
+ w\le2^{546}&1080&1124&16,20,20\\
+ 2^{546}<w\le2^{556}&1090&1121&16,20,20\\
+ w>2^{556}&1110&-&16,16,16
+\end{array}
+\]
+
+\clearpage
+Indeed, for \(w\le 2^t\) the growth estimate at \(j=4\)
+in Section~\ref{sec:1229-orbit-growth} gives
+\[
+ v_5\ge\frac{M^2}{3}\min\left\{
+  (M^2/2^{t+2})^{1/4}, (M/4)^{1/5}\right\},
+\]
+using \(M^3<q\). Apply the grid bound to \(H,5H\).
+For \((t,b)=(546,1124),(556,1121)\) one has
+\[
+ M^{14}\ge2^{t+2}(9\cdot2^b)^4,\qquad
+ M^{16}\ge4(9\cdot2^b)^5,
+\]
+so \(v_{20}\ge2^b\). In each row the three lengths \(i,j,k\)
+satisfy \(m v_i v_j v_k>q^3\). Hence the invariant Fourier
+estimate of Section~\ref{sec:1229-extra-row} gives every target.
+In the last row add four equal pairs.
+
+\paragraph{Interpolation in the thirteen-factor case.}
+Now \(m\ge U=2^{431}\). By
+Section~\ref{sec:1229-orbit-growth},
+\(w^2\ge\min(m^3/4,mq/2)\), so \(w\ge W=2^{645}\).
+For \(R=v_3/w\) the same section gives
+\[
+ \min(q/w,m/2)\le(w/m)R^2+R^3 .
+\]
+At least one term accounts for half the left side. Therefore
+\[
+ v_3\ge\min\left\{
+ \sqrt{wm\min(q/(2w),m/4)},
+ w\min(q/(2w),m/4)^{1/3}\right\}.
+\]
+Both expressions are nondecreasing in \(w,m\). Substituting
+\(W,U\) gives \(v_3\ge2^{752}\).
+The grid bound now yields \(v_8\ge2^{1074}\) and
+\(v_{12}\ge2^{1181}\).
+
+\clearpage
+For the addition graph starting at \(H\) and adding \(H\)
+at each step, the magnification ratio at step \(i\) is
+\(v_{i+1}/m\), by the covering argument of
+Section~\ref{sec:1229-primitive-additive-translates}.
+Applying \href{https://arxiv.org/abs/1101.2532}{Plünnecke's inequality}
+at steps ten and eleven gives
+\[
+ (v_{11}/m)^{1/10}\ge(v_{12}/m)^{1/11},
+ \qquad v_{11}^{11}\ge m v_{12}^{10}.
+\]
+Hence \(v_{11}\ge2^{1112}\), and
+\[
+ m v_8^2 v_{11}\ge 2^{431+2\cdot1074+1112}>q^3 .
+\]
+The same Fourier estimate with lengths \(8,8,11\)
+proves the assertion with exactly 27 terms.
+
+\paragraph{A criterion across the full census.}
+For any of the 639144 four-test survivors, if some element
+cannot be written as a sum of exactly 27 powers, then
+\[
+             d=\ord(r^K)\text{ is a prime in }(J,2^{431}/K).
+\]
+Indeed the interpolation proof used only \(m\ge2^{431}\).
+Here \(m=Kd\) and \(d>1\) by
+Section~\ref{sec:1229-order-358795}. Composite \(d\) would
+give \(m\ge K(J+1)^2\), a contradiction.
+
+If even 40 powers fail for a survivor, the same prime \(d\)
+is below \(2^{103}\). Indeed for \(m\ge K2^{103}\) the two-term
+bound gives \(w\ge2^{583}\). Applying the grid bound yields
+\(v_8\ge2^{970}\) and \(v_{16}\ge2^{1165}\), whence
+\(m v_8 v_{16}^2>q^3\). Failure at length 40 implies failure
+at length 27 since a full sumset stays full on adding \(H\).
+Thus Section~\ref{sec:1229-cubing-103} gives a cubing period
+above \(2^{308}\) whenever 40 powers fail.
+
+For each of the 22 exceptions, composite \(d\) still gives
+\(m\ge K(J+1)^2/46703>2^{415}\).
+Consequently \(w\ge2^{621}\) and \(v_8\ge2^{1034}\)
+by the same two-term and grid bounds. Since
+\(m^2v_8^4>q^4\), exactly 32 powers suffice by the four-set
+Fourier estimate. This applies to all 22 when \(\Omega(C)=13\),
+by the index bound above. The exact root orders remain open.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_fourteen_orders.py} for the support,
+order and sumset checks. To repeat the five new intervals add
+\texttt{--backend} with the executable of
+Section~\ref{sec:1229-direct-order-interval}.
