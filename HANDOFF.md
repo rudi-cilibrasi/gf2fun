@@ -304,6 +304,8 @@ Updated 14 December 2026. Every positive degree through 1,228 has a verified pri
 
 **Six cubic families reduce the product and Seroussi roots to 40,263,844 degree-32 inputs and 699,252 linear norms.** Stopping after seventeen classes saves 336,231 inputs overall. [Proof](results.pdf#page=1660) · [Input list](data/degree-1229-q256-seventeen.bin.gz) · [Verifier](scripts/check_1229_q256_cubic.py) with `--classes 17`
 
+**Every degree-1,229 candidate root admits a signed product of 132 distinct nonexceptional degree-32 labels.** Counting reduced fractions also gives 96 degree-40 factors with primitive individual values, pair products and quotients, and proper prefix and suffix products in a suitable order. The full product's order remains open. [Proof](results.pdf#page=1662) · [Exact checks](scripts/check_1229_large_character_moments.py)
+
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 
 **In every sufficiently large degree $n$, at least $2^{0.54429n}$ primitive binary polynomials have at most $0.219019n$ terms.** The same count holds within that many coefficient changes of any monic constant-one template. Combining two distributions and permuting their positions allows the proof to bound both Fourier generating functions at the same angle. [Proof](results.pdf#page=1122) · [Interval bounds and exact checks](scripts/check_rotated_shells.py)

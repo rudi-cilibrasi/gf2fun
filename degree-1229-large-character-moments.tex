@@ -1,0 +1,169 @@
+\clearpage
+\section{Shorter signed products by counting reduced fractions}
+\label{sec:1229-large-character-moments}
+
+Let $g$ have degree 1229 over $\mathbb F_2$, let $H=\mathbb F_{2^{1229}}$
+and put $G=|H^\times|$. Use as labels the values $P(g)$ for monic
+binary irreducibles of exact degree $d$, omitting any $e$ of them.
+
+\begin{theorem}
+For any $x\in H^\times$ and any prescribed $L$ signs, more than $2^b$
+sets of $L$ distinct labels admit an assignment to those signs with
+signed product $x$, for the following choices. The last two columns
+give a cutoff ratio and a strict lower bound for the mass in the proof.
+\[
+\begin{array}{rrrr|cc}
+ d&e&L&b&t/\rho&\text{mass}\\ \hline
+ 24&0&340&2996&3/4&0.503\\
+ 32&2080&132&1590&1/2&0.947\\
+ 40&0&88&1376&1/2&0.816\\
+ 60&0&50&1261&3/10&0.970
+\end{array}
+\]
+\end{theorem}
+
+In particular the 2080 exceptional labels of
+Section~\ref{sec:1229-q256-complete-frontier} can all be omitted.
+These bounds apply to every root of all 639166 irreducible
+pentanomials. They prove existence without finding the factors.
+
+\paragraph{Two counts by unique factorization.}
+Write $y_1,\ldots,y_n$ for the retained labels. For a multiplicative
+character $\chi$ put $W=\sum_i\chi(y_i)$ and $f=W/n$. As in
+Section~\ref{sec:1229-quadratic-products}, Katz's line bound gives
+\[
+ |f(\chi)|\le\rho=\frac{1228\cdot2^{d/2}+2^d-dn}{dn}
+ \qquad(\chi\ne1),
+\]
+since deleting one label removes $d$ conjugates from the line.
+Put $m=\lfloor1228/d\rfloor$, $h=\lfloor m/2\rfloor$, $a=m-h$.
+Products of $m$ labels agree only up to permutation, as their
+polynomial degree is below 1229. Orthogonality gives
+$\sum_\chi |W|^{2m}\le G n^m m!$.
+
+\clearpage
+Now sum over ordered tuples of $m$ pairwise distinct indices, writing
+\[
+ T(\chi)=\sum_{i_1,\ldots,i_m}^{*}
+ \chi\left(\frac{y_{i_1}\cdots y_{i_h}}
+ {y_{i_{h+1}}\cdots y_{i_m}}\right).
+\]
+Cross multiplication still uses degree $md<1229$. The fractions
+are reduced, so equality forces the same numerator and denominator
+sets separately. Thus
+\[
+ \sum_\chi |T(\chi)|^2=G n(n-1)\cdots(n-m+1)h!a!.
+\]
+This saves a factor of at least $\binom mh$ over the first count.
+We transfer the saving to $W$ only where $|W|$ is large.
+
+\paragraph{Comparison above the cutoff.}
+Suppose $|W|\ge nt$ and $z=\binom m2/(nt^2)<1/2$.
+Expand $T$ as a sum over permutations of the $m$ positions, each
+weighted by its sign, allowing indices constant on each cycle.
+Indeed for any tuple the signed sum over permutations preserving
+it vanishes if an index repeats, by pairing with a transposition.
+The identity gives $W^h\overline W^a$. Each singleton contributes
+absolute value $|W|$, and each cycle of length $j\ge2$ contributes
+at most $n$. Since $|W|\le n$,
+\[
+ \frac{n}{|W|^j}\le\left(\frac{n}{|W|^2}\right)^{j-1}
+ \le (nt^2)^{1-j}.
+\]
+Inserting a new position into a permutation on $i$ letters starts
+a singleton or extends a cycle in $i$ ways. Hence
+\[
+ \frac{|T-W^h\overline W^a|}{|W|^m}
+ \le\prod_{i=0}^{m-1}(1+i/(nt^2))-1\le \frac{z}{1-z},
+\]
+where terms of order $r$ in the expansion sum to at most $z^r$.
+It follows that $|T|\ge c|W|^m$ with $c=(1-2z)/(1-z)>0$.
+
+\clearpage
+\paragraph{Combining the counts.}
+For $\ell\ge 2m$, use the first count below $nt$ and the second
+above or at $nt$. Bounding the extra $\ell-2m$ powers separately
+on the two ranges gives
+\[
+ \sum_{\chi\ne1}|f(\chi)|^\ell\le E_\ell
+ =\frac{G}{n^m}\left(m!t^{\ell-2m}
+             +c^{-2}h!a!\rho^{\ell-2m}\right).
+\]
+For independent uniform draws define mass as $G$ times probability.
+By Fourier inversion the mass at any prescribed signed product
+differs from one by at most $E_\ell$, as inversion conjugates $f$.
+Freeze each possible equal pair and bound the remaining mass from
+above. The distinct mass is at least
+\[
+ 1-E_L-\binom L2(1+E_{L-2})/n .
+\]
+Multiplying by $n^L/(G L!)$ gives the asserted set counts.
+
+\paragraph{Primitive intermediate products in degree 40.}
+For any 96 signs there are more than $2^{1595}$ sets as above with
+each label and every product and quotient of two distinct labels
+primitive. The signed factors admit an ordering with every nonempty
+proper prefix and suffix product primitive. For 48 positive signs
+followed by 48 negative signs the order can respect the two blocks,
+giving more than $2^{1687}$ reduced formal fractions.
+
+Indeed use $L=96$ in Section~\ref{sec:1229-quadratic-products}
+with its $S,\delta,\beta,D$ and $B=L(L-1)\beta$, replacing the
+moment bound throughout by the present $E_\ell$ at $t=\rho/2$.
+This also bounds the shifted sums by H\"older as required there.
+The mass after the single and pair tests is at least
+\[
+ (1-\delta)^L(1-B/(1-\delta)^2)-D(0,7)-BD(2,6)
+ >0.0287 .
+\]
+The prefix and suffix tests at lengths $3$ through $L-2$ cost at
+most $2\sum_{j=3}^{L-2}(S+17(\rho^j+\rho^{L-j}+E_L))<0.00898$.
+At most 17 factors are unsuitable endpoints. Random permutation,
+either unrestricted or within the two blocks, therefore leaves
+mass at least $(1-34/96)0.0287-0.00898>0.0095$ after both tests.
+Divide the ordered count by $96!$ or $(48!)^2$ respectively.
+The full product $x$ can still have any order.
+The exact checks are in
+\path{scripts/check_1229_large_character_moments.py}.
+
+\clearpage
+\paragraph{Seven simultaneous cyclic orders in degree 60.}
+Fix any 51 signs and any seven cyclic orders of the positions.
+For every $x\in H^\times$ more than $2^{1303}$ sets of 51 distinct
+degree-60 labels can be assigned to these positions with signed
+product $x$ so that
+\begin{itemize}
+\item every pair of different labels has primitive product and
+primitive quotient,
+\item in each of the seven orders, every nonempty proper cyclic
+interval of signed factors has primitive product.
+\end{itemize}
+For instance, taking the natural cyclic order alone gives the
+prefix and suffix conditions without reordering any signs.
+
+Write $v_i$ for the signed factors. In addition to testing $v_i$
+and $x/v_i$ for every $i$, we can impose up to 20000 tests
+of primitivity of $\prod_i v_i^{b_i}$, with $b_i\in\{0,1,-1\}$
+and no one coefficient appearing more than 49 times.
+Include the pair tests to force distinctness. Pairs and intervals
+of lengths 3 through 49 use at most
+$51\cdot50+7\cdot51\cdot47=19329$ such tests.
+
+To see this, take $t=3\rho/10$ and retain $S$ from the degree-40
+argument. At a prime $p\mid G$ expand the full product condition
+by $\chi$ and the index-$p$ subgroup test by $\psi^p=1$.
+The absolute summands before averaging over $\psi$ are
+$\prod_i |f(\chi\psi^{b_i})|$ since signs only conjugate.
+For $\psi=1$ the principal term costs $1/p$ after averaging.
+For $\psi\ne1$ there are at most three $\chi$ making any argument
+principal. Each leaves at least two nonprincipal factors since
+$p$ is odd. For fixed $\psi$ the other terms cost at most $E_{51}$
+in sum by H\"older with 51 equal exponents. Thus failure costs
+at most $S+17(3\rho^2+E_{51})$ per test.
+For a singleton or its complement the two exceptional terms instead
+cost at most $\rho+\rho^{50}$ together. The surviving mass is at least
+\[
+ 1-E_{51}-102(S+17(\rho+\rho^{50}+E_{51}))
+ -20000(S+17(3\rho^2+E_{51}))>0.016 .
+\]
+Multiplication by $n^{51}/(G\,51!)$ gives the set count.
