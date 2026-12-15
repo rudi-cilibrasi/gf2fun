@@ -1,5 +1,6 @@
 // Certify that all finite roots in a third-level pencil have binary degree 140.
 // With --cubics, certify binary degree 60 for a binary degree-120 parent.
+// With --fourteen, certify binary degree 280 for a binary degree-560 parent.
 // With --nineteen, certify binary degree 380 for a binary degree-760 parent.
 // Build with g++ -O3 -std=c++17 check_1229_product_lines.cpp -lntl -lgmp
 #define DEGREE_1229_DYADIC_LIBRARY
@@ -60,7 +61,8 @@ int main(int argc, char** argv) try {
     std::array<long,3> tests{20,28,70};
     if (argc == 2 && std::string(argv[1]) == "--cubics") tests = {12,20,30};
     else if (argc == 2 && std::string(argv[1]) == "--nineteen") tests = {20,76,190};
-    else if (argc != 1) throw std::invalid_argument("expected no arguments, --cubics or --nineteen");
+    else if (argc == 2 && std::string(argv[1]) == "--fourteen") tests = {40,56,140};
+    else if (argc != 1) throw std::invalid_argument("expected no arguments, --cubics, --fourteen or --nineteen");
     ZZ mask;
     long count = 0, j;
     while (std::cin >> mask) {

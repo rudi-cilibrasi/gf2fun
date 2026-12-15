@@ -1,0 +1,138 @@
+\clearpage
+\section{Two descents for each of the three quartic roots}
+\label{sec:1229-paired-descents}
+
+Keep \(r_i,g,G,C,L,q,h\) from
+Section~\ref{sec:1229-additive-quartics}. For each of the
+three sparse roots there is a second route to smaller relative
+degrees. We compare the products in the two routes by undoing
+their different Frobenius powers.
+
+\begin{theorem}
+Each \(L(r_i)\) reduces to a known offset and one logarithm of
+relative degree 56 over \(\mathbb F_{2^{20}}\). This logarithm
+admits a signed expansion with \(1029^2=1058841\) occurrences
+of relative degree 14 and a known term. The indices of the
+sparse root and the final products from the degree-14 and
+degree-19 expansions are pairwise coprime divisors of \(C\).
+\end{theorem}
+
+\paragraph{The other initial relation.}
+Use the search of Section~\ref{sec:1229-degree57} with the
+following parameters. The last column gives the first pencil.
+\[
+\begin{array}{c|r|r|r|r}
+ i&\text{index}& j &s &\text{pencil}\\\hline
+1&493894778&235&59878183&13\\
+2&597471798&822&72435456&53\\
+3&72028994&991&8732443&116
+\end{array}
+\]
+The archived binary masks satisfy
+\[
+ r_i^{2^j}g^sV(g)=P(g)U(g),\qquad
+ (\deg V,\deg P,\deg U)=(60,1120,60).
+\]
+Here \(P\) is irreducible. Each degree-60 cofactor splits into
+factors of known logarithm. The verifier checks every such
+logarithm by exponentiation and verifies that \(a=L(U(g))\),
+\(b'=L(V(g))\), \(a-b'\), \(s\) and \(e=a-b'-s\) are units
+modulo \(G\). Hence
+\[
+  2^j L(r_i)=e+L(P(g))\pmod G.
+\]
+Apply Section~\ref{sec:1229-degree56} twice. The first
+pencil has 1029 distinct binary degree-560 children. Each of
+their pencils gives 1029 occurrences of binary degree 280.
+The maximal proper subfield degrees for the latter check
+are \(40,56,140\). Dividing the binary degrees by 20 gives
+the asserted relative degrees.
+
+\clearpage
+\paragraph{Stopping some of the lines.}
+Represent a product by its scalar \(z\), so its value after
+undoing the Frobenius power is \(r_i g^{-z}\).
+All operations on exponents are modulo \(G\).
+Write \(j_d,e_d\) for the initial conjugate and offset of
+the route starting at relative degree \(d\).
+The first pencil for degree 56 contributes \(560h\). Splitting
+any selection of its 1025 source and four residual children gives
+\[
+ z_{56}(t)=2^{-j_{56}}\bigl(e_{56}+560h+280q^{-1}th\bigr),
+ \qquad -4q\le t\le1025.
+\]
+Indeed \(t=u-qv\) for \(0\le u\le1025,\ 0\le v\le4\).
+The intervals for successive \(v\) overlap. The final product
+has \(t=1025-4q\).
+
+For the degree-57 route take \(b,c\) from
+Section~\ref{sec:1229-additive-quartics}. Complete all first
+halvings and choose any subset of the last lines. This gives
+\[
+ z_{57}(t)=2^{-j_{57}}\bigl(e_{57}+(1520-760c)h+380q^{-1}th\bigr).
+\]
+The available increments in \(t\) are \(1536\) copies of \(1\),
+\(1025c\) of \(-1\), \(b\) of \(-q\) and \(4c\) of \(q\).
+The unit increments already span more than \(q\) consecutive
+integers, so all integers in the following interval occur:
+\[
+  \ell=-1025c-qb\le t\le 1536+4qc=u.
+\]
+The final product has \(t=\ell+u\).
+
+\paragraph{Known prime tests.}
+For each prime \(p\mid K\), solve
+\(r_i^{G/p}=(g^{G/p})^{z_d(t)}\) on the indicated interval by
+baby steps and giant steps. Remove the union of the solutions.
+The table counts the retained products together with \(r_i\).
+\[
+\begin{array}{c|r|r|c|c|r}
+ i&\ell&u&\text{remove for }56&\text{remove for }57&\text{count}\\\hline
+ 1&-5122&9728&830&\varnothing&19973\\
+ 2&-5123&13824&\varnothing&7095&24070\\
+ 3&-4099&13824&\varnothing&2268&23046
+\end{array}
+\]
+Both final products survive in every row.
+
+\clearpage
+\paragraph{Comparing the two routes.}
+In each row all the retained products and the sparse root have
+pairwise coprime indices. To see this, a common prime divisor
+of two indices must divide \(C\) and the difference of the
+two scalars. Within one interval the stride is a unit and the
+length is below the least prime divisor of \(G\). To include
+the sparse root, check that the product of all retained scalars
+is coprime to \(C\).
+
+It remains to compare across intervals. Write \(X,Y\) for
+the retained scalars from degrees 56 and 57, respectively.
+Over \((\mathbb Z/C\mathbb Z)[T]\) form the monic polynomial
+\[
+ F(T)=\prod_{x\in X}(T-x).
+\]
+The verifier uses a product tree and multipoint evaluation to
+check
+\[
+ \gcd\left(C,\prod_{y\in Y}F(y)\right)=1
+\]
+in each row. This checks every cross difference without
+factoring \(C\), completing the proof.
+
+By Section~\ref{sec:1229-twelve}, at most twelve of the
+indices in a row can exceed one. Thus the three rows contain
+at least \(19961,24058,23034\) primitive elements respectively.
+In particular a prime missing from the order of a sparse root
+must occur to its full multiplicity in the order of every other
+retained product in that row. These conclusions leave open
+whether any of the three sparse roots itself is primitive.
+
+\paragraph{Reproduction.}
+After checking Section~\ref{sec:1229-additive-quartics}, run
+\path{scripts/check_1229_paired_descents.py} with the same
+\texttt{--lines} and \texttt{--dyadic} executables rebuilt
+from the current sources. Use \texttt{--jobs} for parallel
+verification. The archive
+\path{data/degree-1229-paired-descents.json} gives the
+degree-56 search rows, first pencil indices and second
+indices in increasing order of the binary parent masks.

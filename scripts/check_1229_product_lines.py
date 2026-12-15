@@ -42,9 +42,8 @@ def third(backend, parents, data):
     require(int(proc.stdout) == SIZE, "missing third-level checks")
 
 
-def excluded(r, field, offset, step):
+def excluded(r, field, offset, step, lo=-8200*Q, hi=1025**2+16*Q**2):
     """Find all t for which r*g^(-offset+step*t) fails a known prime test."""
-    lo, hi = -8200*Q, 1025**2+16*Q**2
     bad = set()
     for p in PRIMES:
         g = polynomial(2).pow_mod(GROUP//p, field)
