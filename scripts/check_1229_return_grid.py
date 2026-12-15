@@ -145,6 +145,21 @@ def split_test(pieces, value):
     return result
 
 
+def signatures(v, h, m):
+    y = pow(v, h, m)
+    pieces = [m]
+    x = pow(y, N**ODD, m)
+    for _ in range(BINARY):
+        pieces = split_test(pieces, x-1)
+        x = x*x % m
+    x = pow(y, 1 << BINARY, m)
+    for _ in range(ODD):
+        for i in range(N):
+            pieces = split_test(pieces, x-(1 << i))
+        x = pow(x, N, m)
+    return pieces
+
+
 def one_round(n, a, exponent, width):
     v = pow(a, exponent, n)
     z = pow(v, (1 << BINARY)*N**ODD, n)
@@ -152,18 +167,7 @@ def one_round(n, a, exponent, width):
         if h <= 0 or gcd(h, STEP) != 1:
             yield m
             continue
-        y = pow(v, h, m)
-        pieces = [m]
-        x = pow(y, N**ODD, m)
-        for _ in range(BINARY):
-            pieces = split_test(pieces, x-1)
-            x = x*x % m
-        x = pow(y, 1 << BINARY, m)
-        for _ in range(ODD):
-            for i in range(N):
-                pieces = split_test(pieces, x-(1 << i))
-            x = pow(x, N, m)
-        yield from pieces
+        yield from signatures(v, h, m)
 
 
 def partition(n, time, samples, width):
@@ -224,7 +228,7 @@ def controls():
     print('Arithmetic, 70 direct grids and planted return controls passed.')
 
 
-def recover(time, taps, short):
+def recover(time, taps, short, partitioner=partition, width=WIDTH):
     require(time > 0 and len(taps) == 3 and 0 < taps[0] < taps[1] < taps[2] < N,
             'invalid time or support')
     f = modulus(N, taps)
@@ -240,7 +244,7 @@ def recover(time, taps, short):
         return
     samples = [secrets.randbelow(C) for _ in range(ROUNDS)]
     print('Residues', samples, flush=True)
-    blocks = partition(C, time, samples, 1 if short else WIDTH)
+    blocks = partitioner(C, time, samples, 1 if short else width)
     primes, rest = classify(blocks)
     print('Proved primes', primes, 'remaining composite blocks', rest)
     for p in sorted(set(primes)):

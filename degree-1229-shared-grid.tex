@@ -1,0 +1,118 @@
+\clearpage
+\section{One order grid for all twelve return samples}
+\label{sec:1229-shared-grid}
+
+\begin{theorem}
+Given a verified positive cubing return for a four-test survivor,
+the test of Section~\ref{sec:1229-return-grid} can decide
+primitivity when \(\Omega(C)\ge12\) using a single grid of
+width 640966 for all twelve independent samples. The probability
+of an inconclusive result under this hypothesis is below
+\(2^{-128}\). Every reported decision is exact.
+\end{theorem}
+
+The aim is to find one exponent per prime that works for
+every sample. The prime factors are unknown, so even choosing
+which sample to use at each prime needs a construction.
+
+\paragraph{Parameters.}
+Take \(J,U\) of Section~\ref{sec:1229-order-358840} and put
+\[
+ P=\left\lfloor\sqrt{C/(J+1)^{10}}\right\rfloor
+ =885440202520585183112508449995201>2^{109}.
+\]
+At most one prime factor with multiplicity exceeds \(P\)
+under the hypothesis. As before, a proper gcd from the
+return proves nonprimitivity. Otherwise \(3^T=1\bmod C\).
+
+For \(p\mid C\) write \(p-1=2458dt\), where
+\(d=\ord_p(3^{2458})\). The proof of
+Section~\ref{sec:1229-return-grid} gives \(d>U\) with the
+new endpoint. Indeed \(d\le U\) would force \(b_p\) prime
+and \(d/b_p\le745\) since
+\(U<10830000000^2\) and \(U<746E\), where
+\(E=1176\cdot10^{12}\). This contradicts the extended
+complete windows. Thus for \(p\le P\),
+\[
+ t\le\left\lfloor\frac{P-1}{2458(U+1)}\right\rfloor
+ =410837069883<B^2,\qquad B=640966 .
+\]
+The earlier bounds on the valuations of 2 and \(n=1229\)
+still apply since the cutoff has decreased.
+
+\clearpage
+\paragraph{Reducing to one local prime order.}
+Let \(D\) be \(T\) with the factors 2 and \(n\) removed. Set
+\[
+ S=\prod_{\substack{\ell\le B\ \mathrm{prime}\\\ell\nmid 2n}}
+ \ell^{\lfloor\log_\ell(B^2)\rfloor}.
+\]
+Compute this by multiplying the primes through
+\(\min(B,\lfloor(B^2)^{1/k}\rfloor)\) for each
+\(1\le k\le\lfloor\log_2(B^2)\rfloor\), then removing 2 and \(n\).
+For each of the twelve independent uniform residues \(a_i\bmod C\)
+form
+\[
+ x_i=a_i^{DS},\qquad z_i=x_i^{2^{49}n^5}\pmod C .
+\]
+At a prime \(p\le P\) dividing \(C\), ignore zero samples.
+Before powering by \(S\), the corresponding orders of the
+\(z_i\) divide \(t\) and are coprime to \(2n\), by
+Section~\ref{sec:1229-return-grid}. After powering, each order
+is one or a prime greater than \(B\). Two such prime factors,
+even equal ones, would exceed the budget \(t<B^2\).
+Hence every nontrivial order at this prime is the same.
+
+\paragraph{Making the choice without the factors.}
+Start with the whole modulus unassigned. At sample \(i\)
+take the gcd of \(z_i(z_i-1)\) with the unassigned part and
+saturate it by repeated squaring and gcd as before. Keep
+this divisor unassigned and assign \(z_i\) to the complementary
+part. After all samples assign one to any remainder. Combine
+these residues by the Chinese remainder theorem to obtain \(z\).
+Each prime power takes the first sample distinct from zero
+and one modulo its prime, or the default one.
+
+Run the single grid of Section~\ref{sec:1229-return-grid}
+on \(z\). At each \(p\le P\) the returned order \(h\)
+is coprime to \(2n\) and kills every nonzero \(z_i\) modulo
+\(p\). Use the same \(h\) for all twelve tests on this block.
+
+\clearpage
+\paragraph{Independence after the choice.}
+Split the block by the signatures of
+Section~\ref{sec:1229-return-grid} applied to \(x_i^h\).
+At a prime through \(P\), condition on which samples vanish
+and on the components of all nonzero samples away from 2
+and \(n\). This determines the local choice and \(h\).
+Since \(DSh\) is coprime to \(2n\), each nonzero sample
+still has independent uniform components at 2 and \(n\),
+independently across samples. Its signature gives a fair
+bit and a uniform index modulo \(n\). A zero has all tests
+false, whereas a nonzero sample has a successful index test
+at the appropriate valuation.
+
+Consequently any fixed signature sequence with \(s\) zero
+samples has probability at most
+\[
+ p^{-s}\left(\frac{1-1/p}{2458}\right)^{12-s}
+ \le 2458^{-12}.
+\]
+Local choices use only residues at their own prime. Thus
+even for a second prime above \(P\), agreement requires
+the same order block and matching tests, with independent
+local inputs. The union bound is again \(78/2458^{12}<2^{-128}\).
+The same primality, product and root checks complete the test.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_shared_grid.py}. A control
+modulo \(46703^2\cdot90947\cdot149939\) selects a different
+sample at each prime and recovers orders 19, 37 and 61.
+With \texttt{--large} the last giant step recovers the
+square of \(8216735444741\) at order \(410836772237\)
+after adjoining it to \(C\). The first sample is 3 modulo
+\(C\) and one modulo the planted prime. The second supplies
+the planted order.
+
+Use \texttt{--return-time} for a proposed cubing return.
+The construction does not provide such a time.
