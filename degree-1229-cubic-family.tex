@@ -1,0 +1,113 @@
+\clearpage
+\section{268 individual inputs for the Product cubic}
+\label{sec:1229-cubic-family}
+
+Keep \(G=2^{1229}-1=KC\), the certified generator \(g\),
+\(D=T^3+T^2+1\), \(H=T^5+T^2+1\), \(U=T^3+T\)
+and \(L(P)=\log_g P(g)\) of
+Section~\ref{sec:1229-cubic-partners}.
+
+\begin{theorem}
+There are 268 explicit binary irreducibles \(P_i\) of degrees
+six through 2561, each satisfying
+\[
+                 P_i(g)D(g)^{c_i}=g^{e_i}
+\]
+with both \(c_i,e_i\) units modulo \(G\). Among the 269
+elements \(D(g),P_1(g),\ldots,P_{268}(g)\), the multiplicative
+indices are pairwise coprime. At least 257 elements are
+primitive.
+\end{theorem}
+
+Any one of the 268 logarithms gives
+\(L(D)=c_i^{-1}(e_i-L(P_i))\bmod G\), and conversely.
+The identities include the earlier 23 inputs and the
+degree-502 input. They do not determine which of these
+elements are primitive individually.
+
+\paragraph{All pairwise quotients after normalization.}
+Set \(a_0=0\), \(a_i=e_i/c_i\bmod G\) for \(i>0\), and
+\[
+        Y_0=D(g)^{-1},\qquad Y_i=P_i(g)^{1/c_i}.
+\]
+Then \(Y_j/Y_i=g^{a_j-a_i}\). Of the 36046 quotients
+with \(0\le i<j\le268\), exactly 36044 are primitive.
+All 36046 have distinct minimal polynomials even after
+identifying reciprocals.
+
+\clearpage
+\paragraph{Two exceptions.}
+Index the partners in increasing order of their binary
+coefficient masks, starting at one. The only nonunit
+differences are
+\[
+\begin{array}{cc|r}
+i&j&\gcd(G,a_j-a_i)\\\hline
+112&218&36871\\
+210&254&46703
+\end{array}
+\]
+Thus each exceptional quotient has order \(G\) divided
+by the indicated gcd. Multiplication of the exponent by
+two modulo \(G\) rotates its 1229 bits and negation
+complements them. Taking the least rotation of either
+word gives 36046 different representatives, proving
+the assertion about minimal polynomials.
+
+For each of the 269 original elements \(x\), direct powering
+gives \(x^{G/p}\ne1\) at all four primes \(p\mid K\).
+Therefore its index \(G/\ord(x)\) divides \(C\).
+This index is unchanged by the normalization since each
+exponent is a unit. A prime dividing two indices would
+divide the difference of the corresponding logarithms,
+which is \(a_j-a_i\). The table excludes this, since
+both displayed primes divide \(K\). Each nonprimitive
+element now requires a different prime divisor of \(C\),
+of which there are at most twelve.
+
+\paragraph{How to verify the list.}
+The file \path{data/degree-1229-cubic-family.json} stores
+triples of hexadecimal integers for the mask, \(c_i,e_i\).
+Run \path{scripts/check_1229_cubic_family.py} for direct
+verification, optionally with \texttt{--workers} for
+parallelism. Use \texttt{--log} with an index and exponent
+to check a proposed input and the recovered cubic logarithm.
+
+\clearpage
+\paragraph{Finding the identities.}
+For \(q=2^j,\ z=1024/q\), use binary polynomials
+\(B(X,Y)=\sum b_{ik}X^iY^k\) with degrees bounded by
+\(a,b\). Put
+\[
+ F=B(T,T^q),\qquad
+ J=\sum b_{ik}H^{iz}U^{(a-i)z}T^k.
+\]
+As \(H(g^{1024})=gU(g^{1024})\), we obtain
+\[
+               J(g^q)=U(g)^{1024a}F(g).
+\]
+Search with \(4\le j\le8\) and
+\[
+ (a,b)\in\{(4,4),(2,7),(3,5),(1,10),(5,3),(7,2)\}.
+\]
+Look for \(D\) or \([43]=T^6+T+1\) on either side,
+where brackets indicate hexadecimal masks. After removing
+copies of the chosen factor, require at least one side
+to split over \(\mathbb F_{2^{20}}\).
+Factor both sides, insert known logarithms and eliminate
+\([43]\) by
+\[
+      U^3D(H/U)=D[43][61].
+\]
+Keep equations leaving a single additional unknown
+irreducible logarithm. Direct checks of the final list
+make completeness of the search unnecessary.
+
+This gives 265 partners including a degree-30 factor.
+It is the first pullback of \([43]\) by the operation
+\(P\mapsto U^{\deg P}P(H/U)\). Adjoin \([43]\) itself
+and the next two pullbacks of degrees 150 and 750.
+For an input of degree \(d\) this operation changes
+\((c,e)\) to \((c/1024,e/1024+dL(U))\) modulo \(G\).
+The three additional identities and all irreducibility
+claims are checked in the same verifier.
