@@ -18,7 +18,7 @@ from check_factor_base import DATA
 from period_coordinate import mask_of
 
 
-def shifts(R, g, field, b, h):
+def shifts(R, g, field, b, h, starts):
     v = 1025-4*Q
     c = -125583360*Q+60*Q*(2*v**2+Q*v)
     require(c == 837078343680, "final scalar")
@@ -38,9 +38,9 @@ def shifts(R, g, field, b, h):
         y = g.pow_mod(GROUP//p, field)
         require(all(x != y.pow_mod(z % p, field) for z in scalars), "prime checks")
     bad = excluded(r, field, offset, -step, lo, hi)
-    require(bad == set(range(-20986012, hi+1, 36871)) | set(range(-20977715, hi+1, 46703)),
+    require(bad == set(range(starts[0], hi+1, 36871)) | set(range(starts[1], hi+1, 46703)),
             "known exclusions")
-    require(len(bad) == 2801 and hi-lo+1-len(bad)-12 == 57690374, "count")
+    require(len(bad) <= 2801 and hi-lo+1-len(bad)-12 >= 57690374, "count")
     # A rectangular product covers the interval with a short harmless overrun.
     size = isqrt(hi-lo)+1
     start = (offset*pow(step, -1, C)+lo) % C
@@ -57,15 +57,19 @@ def main():
     parser.add_argument("--lines", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
-    row = json.loads((DATA/"degree-1229-six-ordered.json").read_text())[0]
-    field, R, g, parents, b, h, _ = initial(row, 0, CASES)
-    shifts(R, g, field, b, h)
+    replay(args, 0, (-20986012, -20977715), "degree-1229-quartic-cubics.bin.gz")
+
+
+def replay(args, index, starts, filename):
+    row = json.loads((DATA/"degree-1229-six-ordered.json").read_text())[index]
+    field, R, g, parents, b, h, _ = initial(row, index, CASES)
+    shifts(R, g, field, b, h, starts)
     model = mask_of(field)
     high = zip(parents[1:], row["first"][1:], strict=True)
     low = sorted(x for p, j in high for x in children(args.dyadic, model, p, j))
     require(len(set(low+[parents[0]])) == 2059, "repeated parent")
     pairs = list(zip(low, row["last"], strict=True))+[(parents[0], row["first"][0])]
-    path = Path(__file__).resolve().parents[1]/"data"/"degree-1229-quartic-cubics.bin.gz"
+    path = Path(__file__).resolve().parents[1]/"data"/filename
     archive = gzip.decompress(path.read_bytes())
     require(len(archive) == len(pairs)*BLOCK.size, "archive size")
 

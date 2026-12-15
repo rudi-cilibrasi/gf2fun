@@ -1,0 +1,182 @@
+\clearpage
+\section{Three cubic descents and simultaneous primitive runs}
+\label{sec:1229-cubic-runs}
+
+Use the three representatives from
+Section~\ref{sec:1229-six-ordered}. In that section's notation
+write \(b_i=s_i+\log_g V_i(g)\) and put
+\[
+ R_i=r_i^{2^{j_i+30}},\quad
+ a_i=-q^3 b_i-125583360qh,\quad s=60qh,\quad
+ Z_i(t)=R_i g^{-a_i-st}.
+\]
+Here \((j_1,j_2,j_3)=(918,599,82)\) and \(q=1024\).
+Use the interval \(I=[-20987904,36705282]\) of
+Section~\ref{sec:1229-quartic-cubics}.
+
+\begin{theorem}
+All three equations admit a final reduction to relative
+cubics with exactly the weights and multiplicities of
+Section~\ref{sec:1229-quartic-cubics}. In each row the
+resulting signed product is \(Z_i(15717378)\).
+Every \(Z_i(t)\), \(t\in I\), has index coprime to that
+of \(r_i\). At least \(57684750\) values of \(t\) give
+primitive products in all three rows simultaneously.
+\end{theorem}
+
+\paragraph{Verification.}
+The two additional archives certify all \(2118711\) final
+lines in each remaining row by the same eliminant tests.
+All rows start with degrees \(240,480,480\), so the counts,
+the incoming weights and the subset sum argument are
+unchanged. The rectangular product test with \(a_i\)
+in place of \(a\) gives the index assertion in each case.
+The four known primes exclude precisely the positions
+in two progressions per row. Their first terms in \(I\)
+are shown under the corresponding steps.
+\[
+\begin{array}{c|rr|r}
+ i&36871&46703&\text{excluded}\\\hline
+ 1&-20986012&-20977715&2801\\
+ 2&-20984400&-20978650&2801\\
+ 3&-20958305&-20951281&2799
+\end{array}
+\]
+The three excluded sets are disjoint. At most twelve
+further positions per row can fail, proving the bound.
+
+\clearpage
+\paragraph{Runs with a common parameter.}
+Subtract the union of the three excluded sets from \(I\).
+The lengths and starts of the 37 longest intervals left,
+in decreasing order of length, are
+\[
+       (25743-4j,\ -20836915+700549j),\quad 0\le j\le36.
+\]
+At least one survives intact. Thus the longest simultaneous
+primitive run without shifts has length between
+\(25599\) and \(25743\).
+
+\begin{theorem}
+With fixed integer shifts, the maximum simultaneous
+primitive run length for the three families is \(36870\).
+The shifts \((0,185967,212062)\) give at least 292 disjoint
+runs of this length. The minimum shift span permitting even
+one such primitive run is \(27707\).
+\end{theorem}
+
+\paragraph{Proof.}
+We test \(Z_i(t+\delta_i)\) only where all arguments
+belong to \(I\). Subtract a common translation so
+\(\delta_1=0\). The span is the largest shift minus the
+smallest. No row can avoid the first progression for
+\(36871\) consecutive positions.
+
+For each row let \(S_i\) consist of the starts of the
+gaps of length \(36870\) after the known tests, counting
+boundary gaps too. Each has size 329. For \(i=2,3\)
+and each possible difference \(u\in S_i-S_1\), record
+the subset of \(S_1\) whose translate by \(u\) lies in \(S_i\).
+Each difference set has size 1146. Intersecting the two
+recorded subsets for every pair of differences gives
+the following extrema before testing the unknown primes.
+\begin{itemize}
+\item The smallest span with nonempty intersection is
+\(27707\). Shifts \((0,1612,27707)\) give 246 starts.
+\item The largest intersection has size 328, first
+attained at span \(212062\) by the shifts in the theorem.
+\end{itemize}
+The candidate runs are disjoint in every row. At most 36
+are lost in either construction, leaving at least 210
+and 292 respectively. This proves the theorem without
+assuming that the count of 328 is attained after all tests.
+
+\clearpage
+\paragraph{Five families.}
+Include the Product and Seroussi families \(Y_t\) of
+Section~\ref{sec:1229-seroussi-lines}, in that order.
+Use their original parameter interval \(J\).
+After the known tests their sets of starts of runs of
+length \(36870\) have sizes 149 and 150 respectively.
+Write \(T\) for the Product set. Every \(x\in T\)
+gives a Seroussi start at \(x-49285\).
+The following three choices per row satisfy
+\(T+\delta_i\subseteq S_i\), as verified directly from
+the progressions.
+\[
+\begin{array}{c|rrr}
+ i&\text{central}&\text{left}&\text{right}\\\hline
+ 1&8323&-12601559&18923146\\
+ 2&194290&-12415592&18408564\\
+ 3&220385&-12389497&18434659
+\end{array}
+\]
+The central column therefore gives at least
+\(149-5\cdot12=89\) disjoint simultaneous primitive runs.
+
+\begin{theorem}
+For some fixed choice of left or right in each row,
+at least 107 disjoint runs of length \(36870\) are
+simultaneously primitive in all five families.
+\end{theorem}
+
+Indeed in each row the difference between right and left
+exceeds the diameter of \(J\). The two translated copies
+of the 149 runs are therefore disjoint even from each
+other. At most twelve runs in the two copies combined
+can be spoiled in that row. Choose a column losing at
+most six, once for the entire row. The five families
+then retain at least \(149-2\cdot12-3\cdot6=107\) runs.
+The choice may depend on the unknown primes. None of
+these assertions decides the order of a sparse root.
+
+\clearpage
+\paragraph{Sharpness with only the loss bounds.}
+Consider a purely combinatorial variant in which an adversary
+can delete any twelve starts in each row before we choose
+integer translations. In this model the best guaranteed number
+of simultaneous full runs is exactly 107. The two disjoint
+windows prove the lower bound for arbitrary deletions.
+
+For the upper bound order the families as Product, Seroussi,
+\(Z_1,Z_2,Z_3\), and let \(x_0=\min T\), \(P=36871\).
+In each original list of starts after the known tests,
+take the increasing subsequence satisfying
+\[
+               y\equiv x_0+\delta+cP\pmod{19P}.
+\]
+Delete these positions in the subsequence,
+numbering from zero. Write
+\(D=\{24,\ldots,29\}\cup\{61,\ldots,66\}\).
+\[
+\begin{array}{c|r|r|c}
+ \text{family}&\delta&c&\text{positions}\\\hline
+ \text{Product}&0&5&4,\ldots,15\\
+ \text{Seroussi}&-49285&5&21,\ldots,32\\
+ Z_1&8323&0&D\\
+ Z_2&194290&10&D\\
+ Z_3&220385&15&D
+\end{array}
+\]
+Normalize the Product translation to zero. For every
+other row, group all pairs of surviving starts \(x,y\)
+from Product and that row by \(y-x\), retaining the set
+of Product starts in each group. At least 108 starts
+are needed. This leaves \(9,57,57,57\) possible translations
+respectively. Starting with all 137 surviving Product starts,
+intersect successively with every retained set for the
+next row, discarding results of size below 108. The final
+collection is empty. The search is exhaustive since an
+intersection cannot grow. These deletions need not come
+from the actual prime tests.
+
+\paragraph{Reproduction.}
+\begin{sloppypar}
+Run \path{scripts/check_1229_cubic_runs.py} with the
+same backends and flags as the preceding section.
+The two additional archives
+\path{data/degree-1229-quartic-cubics-2.bin.gz} and
+\path{data/degree-1229-quartic-cubics-3.bin.gz}
+use its block order. Use \texttt{--row 2} or
+\texttt{--row 3} to replay just one archive.
+\end{sloppypar}

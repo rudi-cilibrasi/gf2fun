@@ -1,0 +1,119 @@
+\clearpage
+\section{Three fractions of relative degree at most two}
+\label{sec:1229-three-quadratic}
+
+Use the generator \(g\), field \(H=\mathbb F_{2^{1229}}\)
+and group order \(G\) of Section~\ref{sec:1229-quadratic-products}.
+Call a fraction quadratic here if its numerator and denominator
+split into factors of degree at most two over \(\mathbb F_{2^{20}}\).
+
+\begin{theorem}
+Every \(x\in H^\times\) is the product of three primitive
+quadratic fractions evaluated at \(g\), in more than \(2^{1683}\)
+ordered ways. Their heights are \(610,610,608\).
+The six monic binary polynomials use 96 distinct irreducibles.
+
+More precisely let \(B_i\) denote the six evaluated blocks,
+inverting denominators, so that \(x=\prod_i B_i\).
+For every nonconstant vector \(v\in\{-1,0,1\}^6\),
+\[
+                      \prod_{i=1}^6 B_i^{v_i}
+\]
+is primitive. In particular the 63 products over proper
+subsets, including the empty subset, have pairwise primitive
+quotients.
+\end{theorem}
+
+Thus a root of any irreducible pentanomial of degree 1229
+needs either two or three quadratic fractions of height at
+most 614, by Section~\ref{sec:1229-cubic-products} for the
+one-fraction obstruction. The three constant vectors are excluded,
+so the result does not presume or prove that \(x\) is primitive.
+
+\paragraph{Draws.}
+Each block uses fifteen binary irreducibles of degree 40 and
+one additional irreducible of degree 10 in the first four
+blocks or degree 8 in the last two. Draw independently and
+uniformly with replacement. The numbers of choices are
+\(a=27487764474,\ b=99,\ c=30\), respectively.
+The relative degrees are \(2,1,2\). Invert the even blocks
+and write \(Y=\prod_i B_i\). We measure an event \(E\)
+by its mass \(G\Pr(E,Y=x)\).
+
+\clearpage
+\paragraph{A weighted moment.}
+Reserve 30 of the 90 degree-40 draws. Split the remaining
+draws into two groups, each containing 30 degree-40 draws,
+two degree-10 draws and one degree-8 draw. The unsigned
+product \(Z\) in either group has largest atom at most
+\[
+                   H_0=\frac{30!\,2}{a^{30}b^2c}.
+\]
+Indeed \(30\cdot40+2\cdot10+8=1228\), so evaluation
+determines the monic polynomial and unique factorization
+bounds the number of orderings. For the product \(W\)
+with any prescribed signs, equality of two independent signed products
+has exactly the same probability as equality of two unsigned
+ones, by swapping the two copies at negative positions.
+
+For a
+weight \(w\) on the group with \(|w|\le1\), orthogonality
+with an independent copy \(W'\) gives
+\[
+       \sum_\chi |\mathbb E[w\chi(W)]|^2
+                  \le G\Pr(W=W')\le GH_0.
+\]
+For any nonprincipal character the mean on a degree-40
+draw is bounded in modulus by \(\rho=\rho_{40}\)
+from Section~\ref{sec:1229-quadratic-products}.
+Consequently in the character expansion for \(Y=x\)
+the total absolute contribution of nonprincipal characters
+is bounded by
+\[
+                  D=GH_0\rho^{30}<0.000131 .
+\]
+Indeed use the reserved draws first, then Cauchy--Schwarz
+on the two groups. This works with any separate weights
+of modulus at most one on the two groups, leaving the
+reserved draws unweighted. In particular the initial
+mass is at least \(1-D\).
+
+\clearpage
+\paragraph{Simultaneous tests.}
+Choose a most frequent coordinate \(e\) of \(v\).
+On \(Y=x\) the test is on \(x^e\prod_i B_i^{v_i-e}\).
+At least two blocks have exponent zero after subtraction.
+Reserve their 30 degree-40 draws. For each prime \(p\mid G\)
+insert the average over \(\psi^p=1\) of
+\[
+          \psi(x^e)\prod_i\psi(B_i)^{v_i-e}
+\]
+to detect failure. For each \(\psi\) this gives separate
+weights on the two groups since the factors are multiplicative.
+Thus the contribution from \(\chi\ne1\) in the mass expansion
+has modulus at most \(D\). At \(\chi=1\), the principal
+\(\psi\) contributes \(1/p\). For every other \(\psi\) at
+least one block has nonzero exponent modulo the odd prime
+\(p\), giving a bound of \(\rho^{15}\) before averaging.
+With \(K,C,J\) as in Section~\ref{sec:1229-twelve}, put
+\(S=\sum_{p\mid K}1/p+12/J\). Negating a vector preserves
+its test, so the total loss is at most
+\[
+       \frac{3^6-3}{2}\left(S+16(\rho^{15}+D)\right)<0.778 .
+\]
+
+\paragraph{Distinctness and counting.}
+For a repeated pair freeze its common value and absorb it
+into the target. For a degree-40 pair reserve just 28 draws.
+For a degree-10 or degree-8 pair drop one such draw from
+each moment group. All degrees still fit, so the loss is at most
+\[
+ \frac{\binom{90}2}a(1+D/\rho^2)
+ +\frac6b(1+Db/2)+\frac1c(1+Dc)<0.095.
+\]
+The mass left exceeds \(0.126\). Each fraction is reduced,
+and equality at \(g\) implies polynomial equality after
+cross multiplication since \(1220<1229\). Hence the count is
+at least \(0.126\,a^{90}b^4c^2/(G(15!)^6)>2^{1683}\).
+Run \path{scripts/check_1229_three_quadratic.py} for
+the exact inequalities.
