@@ -1,0 +1,138 @@
+\clearpage
+\section{Primitive fibres in every class of the binary quartic}
+\label{sec:1229-quartic-fibres}
+
+Keep the notation of Section~\ref{sec:1229-quartic-ray}.
+Write \(g\) for the certified generator of
+Theorem~\ref{thm:1229-q1024-primitive}. On the quartic take
+\[
+                      T=y^3/x^2,\qquad
+             \operatorname{div}T=7(A-C).
+\]
+Label a degree-\(n\) place \(Q\) by \(k\bmod 7\) if
+\([Q-nC]=k[B-C]\) in the ordinary Jacobian.
+
+\begin{theorem}
+Every degree-\(n\) divisor class has a prime representative
+\(Q\) for which \(A-C\) generates \(J_Q\). One fibre suffices.
+The seven places above the minimal polynomial of each indicated
+value of \(T\) have labels as follows, including multiplicities.
+\[
+ \begin{array}{r|rrrrrrr}
+ e,\quad T=g^e&\multicolumn{7}{c}{k}\\\hline
+ 121499&0&1&2&3&4&5&6\\
+ 7989 &0&3&4&4&5&6&6
+ \end{array}
+\]
+For each of the three sparse places \(P_i\) there is a binary
+function of degree \(1229\) with zero divisor \(P_i\) and pole
+divisor a single place in the first fibre.
+\end{theorem}
+
+Indeed both exponents are units modulo \(G\). Each point in
+the table has degree \(n\) because its \(T\)-value already has
+that degree. Two different points over the same \(g^e\) give
+distinct places since no nonidentity automorphism of the field
+fixes \(g^e\). The seven points exhaust the fibre by degree.
+In \(J_Q\) the multiple \(7(A-C)\) generates the kernel of
+order \(G\), and \(A-C\) generates the ordinary group of order
+seven. This proves generation once the table is verified.
+
+\paragraph{Computing the points.}
+Set \(z=g^e\). In the torus solve
+\[
+ (1+z)^3x^7+z(1+x+x^2)^3=0,\qquad
+ y=\frac{x^3(1+z)}{1+x+x^2}.
+\]
+These follow by substitution. The denominator cannot vanish
+since \(3\nmid G\). The checker verifies the points directly
+in the certified generator field.
+
+\clearpage
+\paragraph{Certifying the classes.}
+Set \(D_k=pB+qC\), with \(q=n-p\), taking \(p=0,1229,418\)
+for \(k=0,4,5\) respectively and \(p=14+k\) otherwise.
+Thus \(p\equiv k\bmod7\).
+For each point the archive gives a nonzero section \(S_Q\)
+in \(L(D_k)\) vanishing there. It follows that
+\[
+                       \operatorname{div}S_Q=Q-D_k
+\]
+by equality of degrees. To find the section it suffices to
+evaluate a basis and take a binary column dependence.
+
+Here is the ordered basis used by the verifier. Start with
+one. For each \(3\le j\le p\), skipping 4, take a function
+with its only pole at \(B\), of order \(j\). For residues
+\(0,1,2\) modulo three start respectively with
+\(1,x^3/y,xy\), of orders \(0,7,5\), and multiply by a
+power of \(x\) to reach \(j\). Repeat for \(3\le j\le q\),
+skipping 4, using at \(C\) the functions
+\(1,y/x^3,y/x^2\) and powers of \(y/x\).
+When both bounds are positive append \(y^2/x,y,y^2\).
+
+Indeed \(x^a y^b\) has valuations
+\[
+             a+3b,\qquad -3a-2b,\qquad 2a-b
+\]
+at \(A,B,C\). The last three functions fill the missing
+\(B\)-pole orders \(1,2,4\), with poles at \(C\) of order
+at most four. The positive \(B\)-pole orders are distinct,
+and among the terms left after removing them the positive
+\(C\)-pole orders are distinct. This proves independence.
+The count \(n-2\) agrees with Riemann--Roch.
+
+\paragraph{The three comparisons.}
+The places \(P_1,P_2,P_3\) have labels \(0,5,4\) respectively.
+Their functions \(f_i\) from the preceding section have
+pole divisors exactly \(D_0,D_5,D_4\).
+For any first-fibre match of the same label put \(R_i=f_i/S_Q\).
+The places are distinct. Indeed a coincidence would mean
+\(T(P_i)\) is conjugate to \(g^{121499}\), which the checker
+excludes by evaluating the sparse polynomial after the
+inverse exponent change. Thus
+\(\operatorname{div} R_i=P_i-Q\).
+
+\clearpage
+\paragraph{Three norms with a common primitive denominator.}
+Let \(M_e\) be the binary minimal polynomial of \(g^e\), and
+\(L_i\) that of \(r_i^{3v_i-2u_i}\). The latter three powers
+are \(r_1^{-293},r_2^{418},r_3^{1229}\), preserving orders.
+Taking norms along the degree-seven map gives
+\[
+             N_{\mathbb F_2(x,y)/\mathbb F_2(T)} R_i
+                         =\frac{L_i(T)}{M_{121499}(T)} .
+\]
+Indeed pushing down the divisor gives the difference of the
+two closed points with multiplicity one, since both residue
+degrees downstairs are \(n\). There is no scalar ambiguity.
+In particular each numerator has the same root order as the
+corresponding original pentanomial.
+
+In the second fibre the two choices of pole for label four
+also give two different functions \(R_3\) with exactly the
+same norm. Their quotient has norm one and its divisor is
+the difference of the two distinct pole places. The equality
+of norms therefore does not identify the two functions.
+
+There is also a single identity for all seven sections of the
+first fibre. Their labels give \(\sum p=1715=7\cdot245\), so
+\[
+       \prod_{Q} S_Q=(x^3/y)^{245} M_{121499}(T).
+\]
+Indeed the product and the minimal polynomial have the same
+zero divisor, since all seven places are distinct and exhaust
+the fibre. The latter has pole divisor \(7nC\). The quotient
+thus has divisor \(-1715(B-C)\), as required by
+\(\operatorname{div}(x^3/y)=-7(B-C)\).
+
+The primitive denominator and the comparison functions do
+not determine the three numerator orders. In particular
+generation of \(J_Q\) by \(A-C\) at a matching place is not
+by itself a proof of generation at \(P_i\).
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_quartic_fibres.py}. It reads the section masks from
+\path{data/degree-1229-quartic-fibres.json}. Coordinates
+are hexadecimal polynomial masks in \(g\), and bit zero
+of each section mask corresponds to the first basis entry.
