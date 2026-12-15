@@ -436,6 +436,8 @@ Updated 14 December 2026. Every positive degree through 1,228 has a verified pri
 
 **The Seroussi root now has a complete third halving in relative degree seven.** For the related Product and Seroussi families the longest simultaneous run of primitive products is exactly 24,456 indices. At least 275 disjoint runs attain it. Primitivity of the original sparse roots remains open. [Proof](results.pdf#page=1937) · [Verifier](scripts/check_1229_product_lines.py) · [Archive](data/degree-1229-seroussi-lines.bin.gz)
 
+**Both curves attaining total degree 14 have gonality five.** Their five-term models have genera 10 and 15. Minimum projections recover $r^{205}$ and $r^{102}$ at the respective sparse points, preserving the exact multiplicative order. [Proof](results.pdf#page=1939)
+
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 
 **In every sufficiently large degree $n$, at least $2^{0.54429n}$ primitive binary polynomials have at most $0.219019n$ terms.** The same count holds within that many coefficient changes of any monic constant-one template. Combining two distributions and permuting their positions allows the proof to bound both Fourier generating functions at the same angle. [Proof](results.pdf#page=1122) · [Interval bounds and exact checks](scripts/check_rotated_shells.py)

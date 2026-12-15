@@ -1,0 +1,99 @@
+\clearpage
+\section{Quintic projections for both minimum total degree curves}
+\label{sec:1229-quintic-projections}
+
+The two total-degree minimizers of Section~\ref{sec:1229-all-shifts}
+have five-term models. Write \(X=r,\ Z=r^{102}\), so that
+\(Y=r^{512}=X^2Z^5\). Splitting exponents modulo 102 gives
+\[
+\begin{aligned}
+ H_1&=1+X^2Z+X^3Z^6+X^5Z^{11}+X^5Z^{12},\\
+ H_2&=1+X^3Z+X^2Z^4+X^3Z^4+X^5Z^{12}.
+\end{aligned}
+\]
+The tap sets are respectively \((104,615,1127)\) and
+\((105,410,411)\).
+
+\begin{theorem}
+These curves have geometric genera 10 and 15 respectively.
+Both have geometric gonality five. Minimum maps to the line
+can be taken as \(XZ^2\) on the first and \(Z\) on the second.
+At the sparse point these give \(r^{205},r^{102}\), each of
+precisely the order of \(r\).
+\end{theorem}
+
+\paragraph{Identification.}
+Let \(C(X,Y)\) be the irreducible grid generator of the
+corresponding pair, of \(Y\)-degree 12 by the preceding census.
+More explicitly, the top term in \(Y\) is \(XY^{12}\) in
+both orientations displayed here. The resultant in \(Z\) of
+\(H_i\) and \(Y+X^2 Z^5\) has \(Y\)-degree 12 and \(X\)-degree
+at most \(5\cdot5+2\cdot12=49\). It vanishes at the sparse
+point and is divisible by \(C\), since otherwise their resultant
+in \(Y\) has degree at most \(12(49+14)<1229\) and vanishes
+at \(r\). Thus over the rational function field in \(X\) the
+first resultant is a scalar multiple of \(C\). A root \(Z\)
+of \(H_i\) therefore gives \(Y=X^2 Z^5\) of degree 12 and
+generates the same extension. This proves birationality and
+absolute irreducibility, using the constant term one of \(H_i\).
+
+\paragraph{Smoothness in the torus.}
+For \(H_2\) the logarithmic derivative \(Z\partial_Z H_2=X^3Z\)
+never vanishes there. For \(H_1\) simultaneous vanishing of
+\(H_1\) and both derivatives implies \(X^2Z=1\) by adding
+\(X\partial_X H_1\) to \(H_1\), and \(X^3Z^{10}=1\) from
+the other derivative. Thus \(X^{17}=1\), while substitution
+in \(H_1\) gives \(X^{19}+X^{10}+1=0\). The two polynomials
+are coprime.
+
+\clearpage
+\paragraph{Boundary and genus.}
+The Newton polygons in counterclockwise order are
+\[
+\begin{aligned}
+ &(0,0),(2,1),(5,11),(5,12),\\
+ &(0,0),(3,1),(5,12).
+\end{aligned}
+\]
+Every edge is primitive. On the torus use the differential
+\[
+                 \omega=\frac{dX}{XZ\,\partial_Z H_i}.
+\]
+It is regular and nonvanishing by smoothness, exchanging the
+coordinates where needed. At a boundary place the valuations
+of \(X,Z\) must give a minimum on at least two terms, hence
+are a positive multiple of an inward edge normal.
+
+For each edge take monomial coordinates \(U,V\) with \(U\)
+the ratio of the endpoint monomials and \(V\) of valuation one
+for the primitive normal. This basis has determinant \(\pm1\).
+Write \(H_i=V^m U^b F\), with \(m\) the minimum normal pairing,
+so \(F(U,0)=1+U\). There is exactly one point above this edge,
+smooth with parameter \(V\). Indeed any place of that direction
+centres at \(U=1,V=0\) and conversely this point supplies a
+place. The logarithmic area form is invariant up to sign
+under the basis change. Dividing it by \(dH_i\) along the curve
+gives \(\omega\), now a unit times \(V^{-m-1}dV\).
+The sum of \(-m\) is twice the area by the edge determinant
+formula. Consequently \(2g-2=22-4,31-3\) respectively.
+Moreover every interior lattice point \((a,b)\) gives a
+regular differential \(X^a Z^b\omega\), by strict inequality
+at each edge.
+
+\paragraph{Gonality.}
+For \(W=XZ^2\) in the first model, substituting \(X=W/Z^2\)
+gives exponents of \(Z\) from \(-3\) to 2. In the second
+model \(W=Z\) gives degree five in \(X\). Irreducibility
+therefore gives degree five in both cases. The four interior
+points \((i,2i)\), \(1\le i\le4\), in the first polygon and
+\((3,i)\), \(2\le i\le5\), in the second provide a common
+differential times \(1,W,W^2,W^3\).
+
+A map of least degree \(d<5\) is separable over the algebraic
+closure, since a square could be replaced by its square root.
+Together with \(W\) it generates the function field by coprime
+degrees. Its general fibre thus has \(d\) distinct \(W\)-values.
+The four differentials impose independent evaluations there
+by Vandermonde, contradicting Riemann--Roch since the fibre
+moves in a pencil. Finally \(102,205\) are units modulo
+\(2^{1229}-1\), proving the order assertion.
