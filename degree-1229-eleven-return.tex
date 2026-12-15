@@ -1,0 +1,231 @@
+\clearpage
+\section{An eleven-factor test using a cubing return}
+\label{sec:1229-eleven-return}
+
+Keep \(2^{1229}-1=KC\), \(S=2458A\) and
+\(U=914514523901146386\).
+\begin{theorem}
+Suppose \(C\) has at least eleven prime factors counted
+with multiplicity. Given any \(1\le s\le U^2\) such that
+\(3^{Ss}=1\bmod C\), the procedure below recovers all
+prime factors of \(C\). It factors \(s\), of at most
+120 bits, and needs no supplied primes.
+
+Consequently a verified cubing return at \(Ss\) in this
+range for any four-test survivor suffices to decide
+primitivity under the same hypothesis.
+\end{theorem}
+
+Indeed, for a root \(x\) returning at this time,
+\(\ord(x)\mid K\gcd(C,3^{Ss}-1)\). If the gcd is proper
+the root is nonprimitive. Otherwise apply the theorem and
+perform the usual prime-index tests. For the four-test
+survivors the return may be given up to conjugacy and
+inversion by Section~\ref{sec:1229-cube-period}.
+No such return has been found.
+
+\paragraph{A new local bound.}
+Continue Section~\ref{sec:1229-one-prime} with endpoints
+\((6690+500i)10^{12}\), \(0\le i\le6\). The effective intervals
+are
+\[
+\begin{array}{rr}
+6689999966534720&7204252591150780\\
+7189999829146970&7704252453763030\\
+7689999934251470&8204252558867530\\
+8189999796863720&8704252421479780\\
+8689999901968220&9204252526584280\\
+9189999764580470&9704252389196530 .
+\end{array}
+\]
+The 120 products are units and every wheel prime is below
+\(H=10^7\). Thus for every prime \(p\mid C\), with the same
+notation as in that section,
+\[
+ E=9704252389196530<b_p=\ord_p(y)
+ \mid a_p=\ord_p(3^S)\mid d_p=\ord_p(3^{2458}).
+\]
+
+\clearpage
+Thus the period of every four-test survivor exceeds
+\(SE>2^{302}\), since at least one \(b_p\) divides its
+normalized period by Section~\ref{sec:1229-cube-period}.
+
+\paragraph{Two alternatives for the local orders.}
+Write
+\[
+ B_p=2458d_p,\quad B_0=2458U,\quad
+ W=2458(19300000000)^2,\quad F=2458R_1 E ,
+\]
+where \(R_1=36202654120499\). Then \(B_p\mid p-1\).
+In fact \(B_p>B_0\), and
+\[
+                  a_p\le U\quad\Longrightarrow\quad B_p>F .
+\]
+To see this put \(A_0=16\cdot3\cdot5\cdot7\cdot19\cdot227
+\cdot1987\), \(L_j=\operatorname{lcm}(1,\ldots,j)\).
+If \(a_p\le U\), then \(b_p\) is prime by
+Section~\ref{sec:1229-excess} and \(a_p/b_p\le94\).
+If \(\gcd(d_p,A)\mid A_0\), then
+\(d_p/b_p\mid A_0 L_{94}\mid L_{3842}\).
+This would give order \(b_p\in(E,U]\) for
+\(3^{2458L_{3842}}\), excluded by the earlier windows
+since \(E>81\cdot10^{14}\). Thus one of the three large
+prime factors of \(A\) divides \(d_p/b_p\), as required.
+
+We claim that the simultaneous return forces
+\[
+  \text{either all }B_p>W,\qquad
+  \text{or at least one }B_p>F .
+\]
+If all \(b_p\) are composite, the first follows from
+Section~\ref{sec:1229-excess}. Otherwise let \(q=b_p\) be
+prime. Since \(y^{C-1}-1\) is a unit modulo \(C\), some
+\(p'\mid C\) has \(q\nmid p'-1\). Then
+\(b_{p'}\mid s/q\le U^2/q<(19300000000)^2\), so it too
+is a prime \(r\). Write \(s=hqr\), where \(h\le8880<H\).
+The only possible projected orders are \(q,r,qr\).
+
+\clearpage
+If \(qr\) occurs, the corresponding \(B_p\) exceeds \(F\).
+If \(q>U\), then \(a_{p'}\mid s/q<U\), and similarly for
+\(r>U\) by the common stripping rule of
+Section~\ref{sec:1229-staged-return}: the factors removed
+from any \(a_p\) contain neither \(q\) nor \(r\).
+
+In the remaining case both primes are at most \(U\).
+If no \(B_p>F\), each \(\gcd(d_p,A)\) divides \(A_0\).
+Consequently \(m_p=d_p/b_p\mid A_0h\) at every prime.
+No \(m_p\) divides \(L_{3842}\), by the same order test as
+above. As in Section~\ref{sec:1229-one-prime}, the identities
+\[
+ \begin{split}
+ A_0i&\mid L_{3842}\quad(1\le i<227),\qquad 227^2>8880,\\
+ \gcd((C-1)/2458,A_0 L_{8880})&=955587\mid L_{3842}
+ \end{split}
+\]
+exclude this. Indeed at most one prime can have a higher
+valuation in \(A_0h\) than in \(L_{3842}\). Its first
+power above 3842 would divide every \(m_p\), and hence
+\((C-1)/2458\), a contradiction.
+
+\paragraph{Grouping and reading digits.}
+Factor \(As\) using the known factors of \(A\). Every
+\(d_p\mid As\), so the gcd procedure in
+Section~\ref{sec:1229-return-digits} partitions \(C\)
+by the exact \(d_p\), keeping all multiplicities.
+Within each group we know \(B=B_p\). For any composite
+divisor \(n\) of the group write
+\[
+            n=\prod_{i=1}^k(1+Bt_i)
+\]
+with all factors prime. Whenever the coefficients of
+\(\prod_i(1+t_i X)\) are below \(B\), they are exactly
+the base-\(B\) digits of \(n\). Factor this polynomial
+over the integers and evaluate at \(B\). Only accept
+proved primes with the correct product.
+
+\clearpage
+If all \(B_p>W\), then \(2^{11}C<W^{12}\) implies there
+are exactly eleven factors. The coefficients are at most
+\(2^k\prod_i t_i<2^{11}C/W^{11}<B\). Otherwise at least
+one group has \(B>F\). For any such group \(k\le3\) since
+\(F^4J^7>C\), where \(J=6627786902749373820769\) is the
+strict lower bound for all cofactor primes. Again all
+coefficients fit as \(2^kC<F^{k+1}J^{11-k}\) for \(k=2,3\).
+
+For every remaining group there is a prime above \(F\)
+outside it. Therefore \(k\le10\) and
+\[
+           \prod_i t_i\le N_k
+     =\left\lfloor\frac C{F B_0^k J^{10-k}}\right\rfloor .
+\]
+These bounds apply on both sides of each recursive split.
+
+\paragraph{Groups below \(2^{254}\).}
+For \(k=2\) one has \(n<C/(FJ^8)<2^{254}\).
+If \(t_1+t_2<B\), read the sum as the digit in position one
+and the product as the entire quotient \(\lfloor n/B^2\rfloor\).
+Factor the resulting quadratic. Otherwise the smaller
+multiplier is at most \(2N_2/B_0<2^{42}\).
+For \(k\ge3\) and \(n<2^{254}\) a multiplier below \(2^{42}\)
+also exists since \((B_0\,2^{42})^3>2^{254}\).
+
+Thus after the digit tests it suffices in this size range
+to find one such factor. Take \(X=2^j\), \(1\le j\le42\).
+For the right choice, \(X/2\le t\le X\) and \(p=1+Bt\mid n\).
+As \(n\equiv1\bmod B\), take \(b=B^{-1}\bmod n\).
+Then \(p\mid t+b\).
+
+\clearpage
+Use the integer polynomials
+\[
+           f_i(Z)=n^{\max(5-i,0)}(Z+b)^i,\qquad 0\le i<12.
+\]
+Each \(f_i(t)\) is divisible by \(p^5\).
+The coefficient vectors of \(f_i(XZ)\) are triangular
+with determinant \(n^{15}X^{66}\). The standard LLL bound
+gives a nonzero combination \(f(XZ)\) with vector \(v\)
+satisfying
+\[
+ \begin{split}
+ \lVert v\rVert_2 &\le 2^{11/4}(n^{15}X^{66})^{1/12},\\
+ |f(t)| &\le\sqrt{12}\lVert v\rVert_2<(BX/2)^5 .
+ \end{split}
+\]
+For the second line use \(|t/X|\le1\), \(B>2^{70}\) and
+the following check for all 42 choices:
+\[
+            12^6\,2^{33+254\cdot15+66j}<2^{60(69+j)}.
+\]
+Since \(p^5\mid f(t)\), we have \(f(t)=0\) over the integers.
+The implementation checks lattice membership by the
+transformation matrix and checks the strict norm bound directly.
+It removes the scaling from the coefficients and tests the
+positive integer roots by division into \(n\).
+
+\paragraph{Larger groups.}
+Here \(n\ge2^{254}\) forces \(k\ge3\). Put \(T=2^{29}\).
+Test \(1+Bt\) through \(t=T\) by the batch procedure of
+Section~\ref{sec:1229-short-return}, using products of
+linear factors and multipoint evaluation. A proper gcd
+allows recursion. When a whole block has gcd \(n\),
+test the terms individually. This detects at least one
+proper factor whenever any \(t_i\le T\).
+
+\clearpage
+If no split occurs, \(k=3\), since \(T^k>N_k\)
+for \(4\le k\le10\). Write
+\[
+    n=1+B e_1+B^2 e_2+B^3 e_3
+\]
+with \(e_i\) the elementary symmetric functions of the three
+multipliers. The bounds
+\[
+   e_1\le 3N_3/T^2<B,\qquad e_2\le 3N_3/T<24087 B
+\]
+leave only one unknown carry. For \(c=0,\ldots,24086\)
+take
+\[
+ \begin{split}
+ e_1&=\lfloor n/B\rfloor\bmod B,\\
+ e_2&=(\lfloor n/B^2\rfloor\bmod B)+cB,\\
+ e_3&=\lfloor n/B^3\rfloor-c .
+ \end{split}
+\]
+Skip nonpositive \(e_3\). Factoring the cubic at the correct
+carry gives the required primes. This completes the proof.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_eleven_return.py} to check the
+six new intervals, size bounds and synthetic examples.
+The tests include repeated prime factors, a 253-bit product
+requiring reconstruction of a multiplier by lattice reduction,
+and a cubic with a nonzero carry. Use \texttt{--extended}
+to include the full batch search both when it produces a
+split and when the cubic procedure is needed. Use
+\texttt{--replay} to regenerate the six GMP-ECM windows.
+The option \texttt{--multiple} takes \(s\) and
+\texttt{--taps} specifies three increasing interior exponents.
+Every reported factorization is checked by primality and
+multiplication. The synthetic inputs do not factor \(C\).
