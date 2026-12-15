@@ -1,0 +1,172 @@
+\clearpage
+\section{Two or three primes in a short common multiple at degree 1229}
+\label{sec:1229-short-classes}
+
+Keep \(C,S=2458A,y\) from Section~\ref{sec:1229-removed-orders}.
+For every prime \(p\mid C\) write
+\[
+  w=y^{C-1}\bmod C,\qquad c_p=\ord_p(w),\qquad
+  M=\operatorname{lcm}_{p\mid C}c_p .
+\]
+Put \(D=190000000^4\) and \(L=19612\cdot10^{12}\).
+
+\begin{theorem}
+Given any positive multiple \(h\le D\) of \(M\), one can
+split \(C\) into coprime factors by factoring the at most
+111-bit integer \(h\) and taking gcds. Exactly one of
+the following holds, with distinct primes \(a,b,d\) as needed.
+\begin{enumerate}
+\item \(M=ab\), where \(a,b>L\). Both orders \(a,b\)
+occur among the \(c_p\). The only other possible order is \(ab\).
+\item \(M=abd\). All three orders \(ab,ad,bd\) occur.
+The only other possible order is \(abd\).
+\end{enumerate}
+The splitting returns one factor for each order that occurs,
+including every copy of each prime in its class.
+\end{theorem}
+
+In particular, if \(C\) has only two distinct primes then
+\(M>L^2\), and the cubing period of any primitive element
+exceeds \(SL^2>2^{357.348}\). Indeed, if \(M\le L^2\)
+only the second case is possible, requiring three distinct
+primes of \(C\). By Section~\ref{sec:1229-cube-period},
+a primitive return time has form \(Sm\) even up to
+conjugacy and inversion. Then \(M\mid m\) since \(y\)
+is a power of \(3^S\). More precisely \(M\mid m/\gcd(m,C-1)\).
+
+\clearpage
+\paragraph{Classification.}
+Write
+\[
+ H=10^7,\quad B=35500000000,\quad P=190000000,\quad
+ Q=670000000,\quad Y=46773774850 .
+\]
+Every \(c_p>L\), all its primes exceed \(H\), and every
+composite \(c_p>B^2\) by
+Sections~\ref{sec:1229-removed-orders} and~\ref{sec:1229-joint-orders}.
+Also \(\gcd_{p\mid C}c_p=1\) by
+Section~\ref{sec:1229-return-overlap}.
+
+Suppose first that \(a=c_p\) is prime. Some order \(b\)
+is coprime to \(a\). Since \(ab\mid M\) and
+\(D<LB^2\), this \(b\) is prime. We have
+\(M/(ab)\le D/L^2<4\). Every prime of \(M\) exceeds
+\(H\), so \(M=ab\).
+
+Otherwise put \(e_p=M/c_p\). Since
+\[
+      D<B^2H^2,\qquad \operatorname{lcm}_{p\mid C}e_p=M,
+\]
+each \(e_p\) is one or prime and \(M\) is squarefree.
+For every prime \(\ell\mid M\), the order \(M/\ell\)
+occurs. Thus \(M\) has at least three prime factors and
+at most four since \(D<H^5\).
+If it had four, write them as \(a<b<d<e\).
+Then \(abd\) would occur as an order.
+But
+\[
+ a^4<M\le P^4,\qquad Hb^3<M\le D<HQ^3,\qquad
+ H^2d^2<M\le D<H^2Y^2 .
+\]
+This contradicts the three-prime exclusion of
+Section~\ref{sec:1229-joint-orders} for the order \(abd\).
+This proves the classification.
+
+\clearpage
+\paragraph{Splitting.}
+In the second case multiply the three strict lower bounds
+\(ab,ad,bd>B^2\) to get \(M>B^3\). This holds in the
+first case too since \(L^2>B^3\).
+Thus \(h/M\le\lfloor D/B^3\rfloor=29\).
+Deleting primes through \(H\) from \(h\) gives exactly \(M\).
+For each \(\ell\mid M\) prime compute
+\[
+          g=\gcd(C,w^{M/\ell}-1)
+\]
+and replace \(g\) by \(\gcd(C,g^2)\) until stable.
+The primes detected have exactly the order \(M/\ell\)
+by the classification. Squaring recovers their full powers
+without adding primes. The remaining quotient collects
+the primes of order \(M\).
+
+\begin{theorem}
+Suppose \(1\le m\le D\) and \(3^{Sm}=1\bmod p\)
+at every prime \(p\mid C\). In the first case
+\(\Omega(C)\le8\), and in the second \(\Omega(C)\le11\).
+In either case, if equality holds then \(m\) suffices
+to factor \(C\) completely, using the preceding splitting,
+three further order tests per prime-order class at most,
+and integer polynomial factorizations of degree at most eleven.
+\end{theorem}
+
+For example, with twelve factors counted with multiplicity
+a primitive element has period above \(SD>2^{359.108}\).
+With nine through eleven factors, any primitive return
+through \(SD\) requires the three pair products.
+These assertions require no squarefreeness assumption.
+
+\paragraph{The three-prime case.}
+The preceding splitting applies with \(h=m\).
+Each occurrence satisfies \(p=1+2458c_p t_p\)
+since \(c_p\mid\ord_p(3^{2458})\mid(p-1)/2458\).
+Use the known base \(X=2458c_p>2458B^2\) in each class.
+Thus \(C<(2458B^2)^{11}2^{48}\) implies the count
+bound and, at equality in the count, \(\prod t_p<2^{48}\).
+
+\clearpage
+\paragraph{The two-prime case.}
+Write \(m=iab\), where \(i\le3\). Define
+\(b_p=\ord_p(y)\), \(a_p=\ord_p(3^S)\) and
+\(d_p=\ord_p(3^{2458})\).
+Here \(b_p\mid a_p\mid m\) and \(c_p\mid b_p\).
+Neither \(a\) nor \(b\) divides \(C-1\), since each
+occurs in a \(c_p=b_p/\gcd(b_p,C-1)\) and occurs just
+once in \(m\). Since every prime of \(b_p\) exceeds
+\(H\), this gives \(b_p=c_p\).
+
+For \(c_p=ab\) use \(X=2458ab\).
+For \(c_p=q\) prime, \(a_p\mid iq\) because the projection
+from \(3^S\) to \(y\) preserves the other prime at some
+index and hence cannot remove it at this index.
+Thus \(a_p\le3D/L<U=962327981153430580\).
+Section~\ref{sec:1229-bridge} gives a large prime
+\(R_j\mid A\) dividing \(d_p/b_p\), with
+\(R_j\ge R_1=36202654120499\).
+To partition the class by the first such prime, remove
+all powers of \(R_j\) from \(Sm\) and test if 3 raised
+to the resulting exponent equals one, using gcd and
+squaring as before. Failure detects divisibility of
+\(\ord_p(3)\) by \(R_j\), equivalently of \(d_p/b_p\)
+since each of the three primes is coprime to
+\(2458q\). Indeed \(R_1<L<q\) and the next prime
+\(357444374852926367>D/L\).
+Use \(X=2458qR_j\) on the detected class.
+
+Now \(X>2458LR_1\) throughout, as \(L>R_1\).
+The inequality \(C<(2458LR_1)^8 2^{60}\)
+gives the count bound and, with eight occurrences,
+\(\prod t_p<2^{60}\) for \(p=1+Xt_p\).
+
+\clearpage
+\paragraph{Reading off the multipliers.}
+For any resulting class the known factor is
+\[
+                    \prod_{p}(1+Xt_p)
+\]
+with repetitions. Each coefficient in the corresponding
+polynomial in \(X\) is bounded by the product of all
+\(t_p\) times the number of subsets. Hence it is below
+\(2^{48+11}<2458B^2\) in the three-prime case or
+\(2^{60+8}<2458LR_1\) in the two-prime case.
+The ordinary digits in base \(X\) are therefore the exact
+coefficients. Factor over the integers and evaluate the
+linear factors with positive constant term at \(X\) to
+recover the primes with multiplicity.
+
+Run \path{scripts/check_1229_short_classes.py} for
+the inequalities and planted examples. The option
+\texttt{--multiple} assumes the given integer is a multiple
+of \(M\). The stronger input \texttt{--normalized} takes
+\(m\) and checks \(3^{Sm}=1\bmod C\) before attempting
+full recovery. Every returned prime list is checked by
+primality and multiplication. No such short return is known.
