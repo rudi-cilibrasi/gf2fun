@@ -1,0 +1,138 @@
+\clearpage
+\section{Separating factor counts and reducing the final search to 217 bits}
+\label{sec:1229-ranked}
+
+Continue with \(2^{1229}-1=KC\) and put
+\[
+ U=999914523617577786,\quad V=2998014523882095936,\quad
+ J=1+2458V.
+\]
+\begin{theorem}
+Every prime divisor of \(C\) exceeds \(7369119699702191810689\).
+All 639144 four-test survivors have order \(Kd>2^{359.119}\).
+For composite \(d\) the bound is \(Kd>2^{431.761}\).
+If \(\Omega(C)=12\), prime \(d\) gives \(Kd<2^{429.939}\),
+and for every divisor \(d\mid C\) the bit length of \(Kd\)
+determines \(\Omega(d)\).
+\end{theorem}
+
+\paragraph{New coverage.}
+For \(z=3^{2458\operatorname{lcm}(1,\ldots,3842)}\bmod C\)
+the requested interval \([9622,9999]10^{14}\) gives
+\[
+                [962199997711584414,U].
+\]
+All 88 evaluation products are units. The first 49 agree with
+Section~\ref{sec:1229-order-358376}. The left endpoint
+overlaps the complete coverage through \(962327981153430580\)
+of Section~\ref{sec:1229-bridge}.
+
+If a prime \(p\mid C\) satisfies \(p\le J<2^{73}\), the
+same reduction as in that section gives \(p=1+2458tq\)
+with \(q=\ord_p(z)>U\) prime. Now \(3U>V\), so
+\(t\le2\). For \(t=1\), the partial coverage through \(V\)
+in Section~\ref{sec:1229-period-gap} forces
+\(q\bmod15\in\{8,11,13,14\}\), making \(p\) divisible by
+three or five. For \(t=2\), two is a quadratic nonresidue
+since \(p\equiv5\bmod8\), contrary to its odd order.
+
+\clearpage
+\paragraph{Counting factors from bit length.}
+The survivor bounds follow from \(1<d\mid C\) and the
+products \(KJ,KJ^2\). In the twelve-factor case group
+the divisors by \(k=\Omega(d)\), with multiplicity. Then
+\[
+       KJ^k\le Kd\le KC/J^{12-k}.
+\]
+The upper endpoint for \(k=1\) is below \(2^{429.939}\).
+The ratio of each next lower endpoint to the preceding
+upper endpoint is \(J^{13}/C>2^{1.823}\).
+Consequently no two groups can share a bit length.
+
+\paragraph{Recovering an exact order.}
+Take a positive cubing return time \(m\) for an irreducible
+degree-1229 pentanomial, allowing inversion and conjugacy.
+Set \(g=\gcd(C,3^m-1)\). By
+Section~\ref{sec:1229-arbitrary-return}, the order divides
+\(Kg\). We can use a smaller search for the factors of \(g\).
+
+\begin{theorem}
+If \(\Omega(C)=12\) or \(g\le C/J^{10}\), a randomized
+algorithm recovers the exact order with failure probability
+below \(2^{-128}\). Its searches use the following bounds.
+\[
+\begin{array}{r|r|r|r}
+ \text{exponent bits}&\text{modulus bits}&\text{width}&\text{rows}\\\hline
+ 16&943&256&128\\
+ 26&362&8192&4096\\
+ 37&217&184320&133994
+\end{array}
+\]
+Every claimed order is checked even without either hypothesis.
+\end{theorem}
+This requires a return time as input. The new interval alone
+does not supply one.
+
+\clearpage
+\paragraph{Local multipliers.}
+For each prime \(p\mid C\) take \(d_p=\ord_p(3^{2458})\).
+Then \(d_p>U\). Indeed the order \(b_p\) from
+Section~\ref{sec:1229-bridge} divides \(d_p\) and exceeds
+\(11204252462017780\). If \(d_p\le U\), then \(b_p\) is
+prime since a composite value exceeds \(19300000000^2\).
+The quotient \(d_p/b_p<90\) divides the lcm defining \(z\)
+and \(b_p\) is coprime to it. Thus \(\ord_p(z)=b_p\),
+excluded by complete coverage.
+
+Now \(2458d_p\mid p-1\), and \(d_p\mid m\) whenever \(p\mid g\).
+In decreasing order with multiplicity, the \(i\)-th prime
+of a twelve-factor \(C\) satisfies \(p^i\le C/J^{12-i}\).
+Hence for \(h_p=(p-1)/(2458d_p)\) we have
+\[
+\begin{array}{c|r|r}
+ i&\lfloor(C/J^{12-i})^{1/i}/(2458U)\rfloor
+     &\text{search bits}\\\hline
+ 5&55026&16\\
+ 3&38285683&26\\
+ 2&136810418686&37
+\end{array}
+\]
+Each row bounds all ranks from \(i\) onwards. At the
+start of each search take fourteen fresh uniform units
+modulo the unresolved product. Use the combined sample,
+odd order search and root of unity comparisons of
+Section~\ref{sec:1229-arbitrary-return}, with smooth powers
+through \(2^b\) for primes through \(\lfloor2^{b/2}\rfloor\)
+other than 1229 at search precision \(b\).
+
+\clearpage
+Retain all blocks certified as prime powers and multiply the
+other blocks together for the next search. Except for failed
+comparisons, after the first search only the largest four
+prime occurrences can remain, with product at most \(C/J^8\).
+After the second only the largest two can remain, with
+product at most \(C/J^{10}\). Stop inconclusively if a cap
+is violated.
+
+For the last search use the construction of
+Section~\ref{sec:1229-last-pair}, scanning only units modulo
+\(1021020=4\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\)
+through \(136810418686\). Every required nontrivial hit is
+a prime above \(\lfloor2^{37/2}\rfloor\), so the wheel
+retains it. There are 184320 residues and 133994 rows.
+At most one prime can exceed the last multiplier bound,
+and isolation of all other primes leaves a prime power
+or one. If \(g\le C/J^{10}\) from the outset, both caps
+hold automatically and the second largest prime of \(g\),
+if present, is at most \(\sqrt{C/J^{10}}\). Thus the last
+search alone suffices in this case.
+
+By the pairwise bound of Section~\ref{sec:1229-arbitrary-return}
+the failure probability in the twelve-factor case is at most
+\[
+             (66+6+1)/1229^{14}<2^{-128}.
+\]
+For small \(g\) without the count hypothesis use at most
+66 comparisons of pairs in the last stage alone. Finally
+verify the prime product, compute the order by prime
+deletions from \(Kg\) and verify the surviving exponent.

@@ -44,10 +44,10 @@ WHEEL = 9699690
 BOUND = 888350078432015
 
 
-def chunks(n, z, bits, side):
+def chunks(n, z, bits, side, *, wheel=None, top=None):
     """Odd return scan omitting nonunits of a wheel removed by smooth(bits)."""
-    wheel = WHEEL if bits == LIMIT else 2*3*5
-    top = BOUND if bits == LIMIT else 2**bits-1
+    wheel = wheel or (WHEEL if bits == LIMIT else 2*3*5)
+    top = top or (BOUND if bits == LIMIT else 2**bits-1)
     height = 1 << side
     choices = [i for i in range(1, wheel, 2) if gcd(i, wheel) == 1]
     width = len(choices)
@@ -122,7 +122,7 @@ def supplement(bits):
     return strip(int(result))
 
 
-def second(n, m, hint, root=2, draw=randbelow, bits=LIMIT, side=SIDE):
+def second(n, m, hint, root=2, draw=randbelow, bits=LIMIT, side=SIDE, *, wheel=None, top=None):
     depth = 1
     while N**depth <= n:
         depth += 1
@@ -136,7 +136,7 @@ def second(n, m, hint, root=2, draw=randbelow, bits=LIMIT, side=SIDE):
             a = draw(n)
         values.append(int(gmpy2.powmod(a, exponent, n)))
     quiet, active, z = combine(n, [pow(a, N**depth, n) for a in values])
-    groups = chunks(active, z, bits, side) if active > 1 else {}
+    groups = chunks(active, z, bits, side, wheel=wheel, top=top) if active > 1 else {}
     if quiet > 1:
         groups[1] = quiet
     blocks = []
