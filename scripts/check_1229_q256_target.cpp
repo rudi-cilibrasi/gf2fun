@@ -31,49 +31,32 @@ void setup() {
             mul[i][j] = t;
         }
 }
-inline void rem20(V *t, const V *m) {
-    for (int j = 38; j >= 20; j--)
-        for (int k = 0; k < 20; k++)
-            t[j - 20 + k] ^= times(t[j], m[k]);
-}
-unsigned batch(U p, int start) {
-    const V step = _mm256_setr_epi8(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
-                                    18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31);
-    V u[] = {rep(p), rep(p >> 8), rep(p >> 16), rep(p >> 24), rep(1)};
-    V v[] = {step ^ rep(start), rep(start >> 8), rep(1), rep(0), rep(0)};
-    V m[21] = {};
-    for (int i = 0; i < 3; i++)
-        for (int j = i + 1; j <= 4; j++) {
-            V x = times(u[i], v[j]) ^ times(u[j], v[i]);
-            for (int k = 0; k <= 20; k++)
-                if (basis[i][j] >> k & 1)
-                    m[k] ^= x;
-        }
-    V r[20] = {}, s[20];
-    r[16] = rep(1);
-    for (int k = 5; k <= 32; k++) {
-        V t[39] = {};
-        for (int i = 0; i < 20; i++)
-            t[2 * i] = times(r[i], r[i]);
-        rem20(t, m);
-        std::copy(t, t + 20, r);
-        if (k == 24)
-            std::copy(r, r + 20, s);
-    }
-    r[1] ^= rep(1);
-    s[1] ^= rep(1);
-    V t[39] = {}, bad = {};
-    for (int i = 0; i < 20; i++)
-        for (int j = 0; j < 20; j++)
-            t[i + j] ^= times(r[i], s[j]);
-    rem20(t, m);
-    for (int i = 0; i < 20; i++)
-        bad |= t[i];
-    return _mm256_movemask_epi8(_mm256_cmpeq_epi8(bad, rep(0)));
-}
+#include "q256_smooth_batch.hpp"
 struct Hit {
     U p, v;
 };
+template <int D> int scan(int index, U a, const char *prefix) {
+    std::vector<std::vector<Hit>> out(65536);
+#pragma omp parallel for schedule(dynamic, 8)
+    for (U i = 0; i < 65536; i++) {
+        U p = (a << (D == 20 ? 24 : 16)) | i;
+        for (U k = 0; k < 65536; k += 32) {
+            U pass = batch<D>(p, k);
+            while (pass) {
+                U j = __builtin_ctz(pass);
+                out[i].push_back({p, k + j});
+                pass &= pass - 1;
+            }
+        }
+    }
+    std::ofstream f(std::string(prefix) + std::to_string(index), std::ios::binary);
+    for (auto &v : out)
+        f.write((char *)v.data(), v.size() * sizeof(Hit));
+    if (!f.flush())
+        return 3;
+    std::cout << index << " " << a << " " << f.tellp() / 8 << std::endl;
+    return 0;
+}
 int scan_traces(int first, int last, const char *prefix) {
     if (first < 0 || last > 20 || first >= last)
         return 2;
@@ -94,29 +77,22 @@ int scan_traces(int first, int last, const char *prefix) {
     std::cout << std::endl;
     for (int index = first; index < last; index++) {
         U a = traces.at(index);
-        std::vector<std::vector<Hit>> out(65536);
-#pragma omp parallel for schedule(dynamic, 8)
-        for (U i = 0; i < 65536; i++) {
-            U p = (a << 24) | i;
-            for (U k = 0; k < 65536; k += 32) {
-                U pass = batch(p, k);
-                while (pass) {
-                    U j = __builtin_ctz(pass);
-                    out[i].push_back({p, k + j});
-                    pass &= pass - 1;
-                }
-            }
-        }
-        std::ofstream f(std::string(prefix) + std::to_string(index), std::ios::binary);
-        for (auto &v : out)
-            f.write((char *)v.data(), v.size() * sizeof(Hit));
-        if (!f.flush())
-            return 3;
-        std::cout << index << " " << a << " " << f.tellp() / 8 << std::endl;
+        if (int status = scan<20>(index, a, prefix))
+            return status;
     }
     return 0;
 }
 int main(int argc, char **argv) {
+    if (argc == 5 && std::string(argv[1]) == "--cubic") {
+        setup();
+        int first = std::stoi(argv[2]), last = std::stoi(argv[3]);
+        if (first < 0 || last > 256 || first >= last)
+            return 2;
+        for (int a = first; a < last; a++)
+            if (int status = scan<21>(a, a, argv[4]))
+                return status;
+        return 0;
+    }
     if (argc == 5 && std::string(argv[1]) == "--trace") {
         setup();
         return scan_traces(std::stoi(argv[2]), std::stoi(argv[3]), argv[4]);
@@ -140,7 +116,7 @@ int main(int argc, char **argv) {
         U begin = a.n;
         a.n = 65536;
         for (U k = begin & ~31U; k < 65536; k += 32) {
-            unsigned pass = batch(a.p, k);
+            unsigned pass = batch<20>(a.p, k);
             if (k < begin)
                 pass &= ~0U << (begin - k);
             if (pass) {

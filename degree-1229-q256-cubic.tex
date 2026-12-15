@@ -1,0 +1,103 @@
+\clearpage
+\section{Switching to cubic pencils after nineteen classes}
+\label{sec:1229-q256-cubic}
+
+\begin{theorem}
+For the product and Seroussi roots, all 134215680 degree-32
+values can be expressed using 40976071 source parameters
+and the same 699252 linear norms.
+\end{theorem}
+
+\paragraph{Stop one class earlier.}
+At the end of class 7 in Section~\ref{sec:1229-q256-scored},
+freeze the signed forest. Discard all 48726 pending short
+rows. The first nineteen classes used 50648376 parameters,
+with 9672305 recovered, so the number supplied so far is
+\[
+              50648376-9672305=40976071 .
+\]
+Leaving class 8 unreserved does not change this prefix.
+Until a class is supplied its labels are treated like
+any other unavailable label in the short equations.
+
+There are 73329056 short pivots. The 11612755 labels
+still unresolved fall into
+\[
+       134215680-73329056-50648376=10238248
+\]
+free components. A label in one of these has the form
+\(\pm u+c\) for its component representative \(u\),
+with \(c\) known in terms of the earlier inputs.
+We now include the labels previously set aside for the
+block of Section~\ref{sec:1229-q256-block} in the same
+system as all other labels.
+
+\clearpage
+\paragraph{Equations for the remaining representatives.}
+Take the 14671596 paired equations and the 1135615
+supplementary pole equations of
+Section~\ref{sec:1229-q256-coverage}. Then take the
+pencils of Section~\ref{sec:1229-q256-block} with
+\[
+ U=T^4+aT^2+bT+c,\qquad V=T^3+eT+f,
+ \quad b,c,e,f\in\mathbb F_{256},
+\]
+for \(a=32,33\) in the same byte convention. Keep
+the pencils satisfying the compact divisibility test
+there. Here \(U\) need not be irreducible. Every
+irreducible quartic among the \(U+kV\) contributes
+one source occurrence. The compact quartics contribute
+one occurrence each, even if norms coincide.
+
+Map every occurrence of an unresolved label to its free
+representative. This gives the following counts, with
+multiplicities retained throughout.
+\[
+\begin{array}{l|r|r}
+ &\text{rows}&\text{cumulative occurrences}\\\hline
+ \text{poles}&15807211&90058719\\
+ a=32&2920917&105401901\\
+ a=33&2918798&120683762
+\end{array}
+\]
+Solve whenever a row has a single unavailable occurrence.
+Substitution of a signed representative preserves the
+unit property of its coefficient. The verifier counts
+occurrences and stores their index XOR, updating both
+for every occurrence removed. This solves 10172863
+representatives and leaves 65385.
+
+\clearpage
+\paragraph{One extra equation for each remaining component.}
+Keep this set of 65385 fixed throughout the search.
+For each binary label the coverage table gives a monic
+quartic with that norm. Take the first table entry in
+pole order and then in the order of its two indices,
+as in Section~\ref{sec:1229-q256-coverage}. Among the
+quartics so obtained for the labels in a remaining
+component, use the least packed integer as numerator
+\(U\). Here the constant coefficient is the low byte.
+
+Try \(V=T^3+eT+f\) in increasing order of \(256e+f\).
+Require the same compact divisibility test. Among the
+256 source quartics require exactly one occurrence
+from the remaining components. This must be \(U\)
+itself at \(k=0\). Require no occurrence from these
+components on the compact side. These tests examine
+every label in each remaining component, including all
+eight conjugates on the source side.
+
+All 65385 searches succeed. The sum of the first
+successful codes is 105184478. Each equation has
+coefficient \(\pm1\) on its own remaining representative
+and zero on all the others. Thus no further inputs are
+needed. Omitting the last class saves
+\(883229-572278=310951\) parameters. This calculation
+does not establish either root order.
+
+\paragraph{Verification.}
+Rebuild the target, block, coverage and trace executables.
+Use \texttt{--output} in the preceding scored replay.
+Run \path{scripts/check_1229_q256_cubic.py} with these
+four executables followed by the bulk, paired, coverage,
+completion and scored output directories.

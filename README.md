@@ -300,6 +300,8 @@ Does every positive degree $n$ have a primitive polynomial over $\mathbb F_2$ wi
 
 **Choosing one input at a time saves another 168,830 source parameters for the product and Seroussi roots.** This leaves 41,287,022 source parameters and 699,252 linear norms. [Proof](results.pdf#page=1653) · [Verifier](scripts/check_1229_q256_trace.py) with `--classes 20 --recover --forward --components --mixed --scored`
 
+**Two families of cubic pencils and 65,385 individual equations eliminate the need for the twentieth source class.** The product and Seroussi roots now require at most 40,976,071 source parameters and 699,252 linear norms. [Proof](results.pdf#page=1655) · [Verifier](scripts/check_1229_q256_cubic.py)
+
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 
 **In every sufficiently large degree $n$, at least $2^{0.54429n}$ primitive binary polynomials have at most $0.219019n$ terms.** The same count holds within that many coefficient changes of any monic constant-one template. Combining two distributions and permuting their positions allows the proof to bound both Fourier generating functions at the same angle. [Proof](results.pdf#page=1122) · [Interval bounds and exact checks](scripts/check_rotated_shells.py)

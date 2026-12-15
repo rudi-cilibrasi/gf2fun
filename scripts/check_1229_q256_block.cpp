@@ -177,8 +177,10 @@ struct System {
     };
     std::vector<State> rows;
     std::vector<U> incidence, queue;
-    std::vector<U> start = std::vector<U>(columns + 1);
-    std::vector<bool> known = std::vector<bool>(columns);
+    U columns;
+    std::vector<U> start;
+    std::vector<bool> known;
+    explicit System(U n = ::columns) : columns(n), start(n + 1), known(n) {}
 
     void add(const std::vector<U> &v) {
         U id = 0, n = 0;
@@ -193,7 +195,7 @@ struct System {
         rows.push_back({n, id});
     }
 
-    U solve() {
+    U solve(bool complete = true) {
         for (U i = 0; i < columns; i++)
             start[i + 1] += start[i];
         std::vector<U> next = start, adj(incidence.size());
@@ -220,8 +222,9 @@ struct System {
                     queue.push_back(adj[k]);
             }
         }
-        check(std::all_of(known.begin(), known.end(), [](bool x) { return x; }),
-              "unresolved dependency cycle");
+        if (complete)
+            check(std::all_of(known.begin(), known.end(), [](bool x) { return x; }),
+                  "unresolved dependency cycle");
         return pivots;
     }
 };
@@ -271,7 +274,157 @@ int trace_rows(const char *input, const char *output, U coefficient) {
     check(bool(out.write((char *)result.data(), result.size() * 20).flush()));
     return 0;
 }
+
+#include "q256_smooth_batch.hpp"
+
+// Try all depressed cubic denominators in byte order for this numerator.
+// Keep the first pencil with one unresolved occurrence, namely the target.
+U isolate(U column, U p, const Lookup &bin, const Lookup &ext, const std::vector<bool> &known) {
+    for (U start = 0; start < 65536; start += 32) {
+        U pass = batch<21>(p, start);
+        while (pass) {
+            U c = start + __builtin_ctz(pass);
+            pass &= pass - 1;
+            U count = 0, last = ~0u;
+            auto mark = [&](U v) {
+                if (v != ~0u && !known[v]) {
+                    count++;
+                    last = v;
+                }
+            };
+            for (U k = 0; k < 256 && count < 2; k++) {
+                U t = p ^ (k << 24) ^ (U(mul[c >> 8][k]) << 8) ^ mul[c & 255][k];
+                mark(ext.find(t));
+            }
+            if (count != 1 || last != column)
+                continue;
+            Row a{0, p, c};
+            std::array<U, 5> compact{};
+            project<21>(&a, 1, nullptr, bin, ext, &compact);
+            for (U h : compact)
+                if (h)
+                    mark(bin.find(h >> 2));
+            if (count == 1)
+                return c;
+        }
+    }
+    return 65536;
+}
+
+// --tail labels pole-rows hit-files...
+// Repetitions must survive projection onto signed components. Only use
+// a row when one occurrence remains, so its coefficient is still a unit.
+int tail(int argc, char **argv) {
+    using namespace std;
+    ifstream file(argv[2], ios::binary | ios::ate);
+    check(bool(file));
+    size_t size = file.tellg();
+    check(size && size % sizeof(Row) == 0);
+    vector<Row> labels(size / sizeof(Row));
+    file.seekg(0);
+    check(bool(file.read((char *)labels.data(), size)));
+    Lookup bin(24), ext(26);
+    U n = 0;
+    for (auto r : labels) {
+        check(r.c < labels.size());
+        n = max(n, r.c + 1);
+        bin.mark(r.h >> 2);
+        for (int i = 0; i < 8; i++) {
+            ext.mark(r.p);
+            r.p = square(r.p);
+        }
+    }
+    bin.build(labels.size());
+    ext.build(8 * labels.size());
+    for (auto r : labels) {
+        bin.ids[bin.rank(r.h >> 2)] = r.c;
+        for (int i = 0; i < 8; i++) {
+            ext.ids[ext.rank(r.p)] = r.c;
+            r.p = square(r.p);
+        }
+    }
+    vector<U> choice(n, ~0u);
+    for (auto r : labels)
+        choice[r.c] = min(choice[r.c], r.p);
+    vector<Row>().swap(labels);
+    System system(n);
+    ifstream poles(argv[3], ios::binary);
+    vector<U> row;
+    for (U i = 0; i < 14671596 + 1135615; i++) {
+        U len;
+        check(poles.read((char *)&len, 4) && len <= 131);
+        row.resize(len);
+        if (len)
+            check(bool(poles.read((char *)row.data(), 4 * len)));
+        for (U v : row)
+            check(v < n);
+        system.add(row);
+    }
+    check(poles.peek() == EOF);
+    cout << "columns " << n << " poles " << system.incidence.size() << endl;
+    for (int j = 4; j < argc; j++) {
+        ifstream hits(argv[j], ios::binary);
+        check(bool(hits));
+        U count = 0;
+        for (;;) {
+            constexpr U batch = 65536;
+            vector<array<U, 2>> data(batch);
+            hits.read((char *)data.data(), 8 * batch);
+            check(hits.gcount() % 8 == 0);
+            U len = hits.gcount() / 8;
+            if (!len)
+                break;
+            count += len;
+            vector<Row> a(len);
+            for (U i = 0; i < len; i++)
+                a[i] = {0, data[i][0], data[i][1]};
+            vector<array<U, 5>> compact(len);
+#pragma omp parallel for schedule(dynamic, 128)
+            for (U i = 0; i < len; i += 32)
+                project<21>(a.data() + i, min(32u, len - i), nullptr, bin, ext, compact.data() + i);
+            for (U i = 0; i < len; i++) {
+                row.clear();
+                auto add = [&](U v) {
+                    if (v != ~0u)
+                        row.push_back(v);
+                };
+                for (U h : compact[i])
+                    if (h)
+                        add(bin.find(h >> 2));
+                U c = a[i].c;
+                for (U k = 0; k < 256; k++) {
+                    U p = a[i].p ^ (k << 24) ^ (U(mul[c >> 8][k]) << 8) ^ mul[c & 255][k];
+                    add(ext.find(p));
+                }
+                system.add(row);
+            }
+        }
+        check(hits.eof() && count);
+        cout << "cubic " << count << " cumulative " << system.incidence.size() << endl;
+    }
+    U count = system.solve(false);
+    cout << "pivots " << count << " remaining " << n - count << endl;
+    U found = 0;
+    uint64_t sum = 0;
+#pragma omp parallel for schedule(dynamic, 256) reduction(+ : found, sum)
+    for (U i = 0; i < n; i++)
+        if (!system.known[i]) {
+            check(choice[i] != ~0u && ext.find(choice[i]) == i);
+            U c = isolate(i, choice[i], bin, ext, system.known);
+            if (c < 65536) {
+                found++;
+                sum += c;
+            }
+        }
+    cout << "isolated " << found << " code sum " << sum << " left " << n - count - found << endl;
+    return 0;
+}
+
 int main(int argc, char **argv) {
+    if (argc >= 5 && std::string(argv[1]) == "--tail") {
+        setup();
+        return tail(argc, argv);
+    }
     if (argc == 5 && std::string(argv[1]) == "--trace") {
         setup();
         return trace_rows(argv[2], argv[3], std::stoul(argv[4]));

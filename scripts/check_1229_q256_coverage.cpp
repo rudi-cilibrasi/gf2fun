@@ -1,5 +1,6 @@
 // g++ -std=c++17 -O3 -march=native -fopenmp scripts/check_1229_q256_coverage.cpp -o coverage
 // Arguments: paired extra cubic joint missing projected pivots [block [trace-table [map-prefix]]]
+// Alternative: --tail paired extra trace-table roots labels rows
 #include <algorithm>
 #include <array>
 #include <fstream>
@@ -83,6 +84,9 @@ template <class F> void each(U id, F fn) {
 }
 void peel(const char *path, const char *output);
 int main(int argc, char **argv) {
+    bool tail = argc == 8 && std::string(argv[1]) == "--tail";
+    if (tail)
+        argv++;
     if (argc != 8 && argc != 9 && argc != 10 && argc != 11)
         return 2;
     for (int i = 0; i < 256; i++)
@@ -118,25 +122,6 @@ int main(int argc, char **argv) {
         check(j == 128);
     }
     auto old = load(argv[1], 14671596), extra = load(argv[2], 1135615);
-    Bitmap prior, covered, seen;
-    for (auto &e : read_equations(argv[3]))
-        for (auto h : e.labels)
-            if (h)
-                prior.mark(h);
-    std::ifstream joint(argv[4]);
-    std::string line;
-    while (std::getline(joint, line)) {
-        std::istringstream is(line);
-        L v;
-        is >> v >> v >> v;
-        while (is >> v)
-            prior.mark(v);
-    }
-    check(joint.eof());
-    for (auto &e : old)
-        for (U h : e.labels)
-            if (h)
-                prior.mark(h);
     // Each consecutive run is one orbit representative (pole,scale).
     std::vector<U> pairs, starts;
     for (int pass = 0; pass < 2; pass++) {
@@ -168,6 +153,98 @@ int main(int argc, char **argv) {
         for (U k = starts[g]; k < (g == M - 1 ? old.size() : starts[g + 1]); k++)
             each(rows[k].id, [&](U j) { occur[g * T + j] = 1; });
     }
+
+    if (tail) {
+        // Index the signed forest by increasing binary mask, as in trace.
+        std::ifstream tags(argv[3], std::ios::binary), roots(argv[4], std::ios::binary);
+        Bitmap valid;
+        std::vector<U> offset(valid.data.size());
+        U size = 0;
+        for (U i = 0; i < offset.size(); i++) {
+            B t[64];
+            check(bool(tags.read((char *)t, 64)));
+            offset[i] = size;
+            for (int j = 0; j < 64; j++)
+                if (t[j]) {
+                    valid.data[i] |= L(1) << j;
+                    size++;
+                }
+        }
+        check(size == 134215680 && tags.peek() == EOF);
+        std::vector<U> forest(size + 1), id(size + 1);
+        check(roots.read((char *)forest.data(), 4 * forest.size()) && roots.peek() == EOF);
+        U n = 0;
+        for (U i = 1; i <= size; i++)
+            if (forest[i] >> 1 == i)
+                id[i] = ++n;
+        auto index = [&](U h) {
+            check(valid.test(h));
+            L bit = L(1) << (h >> 2 & 63);
+            return offset[h >> 8] + 1 + __builtin_popcountll(valid.data[h >> 8] & (bit - 1));
+        };
+        // Export one quartic representative per remaining binary label.
+        // In the pole rows keep each occurrence, disregarding its sign.
+        std::ofstream labels(argv[5], std::ios::binary), rows(argv[6], std::ios::binary);
+        Bitmap emitted;
+        U count = 0;
+        for (U i = 0; i < masks.size(); i++) {
+            U h = masks[i];
+            U root = forest[index(h)] >> 1;
+            check(root <= size && (!root || id[root]));
+            if (root && !emitted.test(h)) {
+                U record[] = {h, polys[i], id[root] - 1};
+                labels.write((char *)record, sizeof record);
+                emitted.mark(h);
+                count++;
+            }
+            masks[i] = id[root];
+        }
+        check(count == std::count_if(forest.begin(), forest.end(), [](U x) { return x != 0; }));
+        U total = 0;
+        std::vector<U> list;
+        for (U g = 0; g < M + K; g++) {
+            auto &group = g < M ? old : extra;
+            for (U j = starts[g]; j < (g == M - 1 ? old.size() : starts[g + 1]); j++) {
+                list.clear();
+                auto add = [&](U x) {
+                    if (x)
+                        list.push_back(x - 1);
+                };
+                each(group[j].id, [&](U k) { add(masks[g * T + k]); });
+                for (U h : group[j].labels)
+                    if (h)
+                        add(id[forest[index(h)] >> 1]);
+                U len = list.size();
+                rows.write((char *)&len, 4);
+                if (len)
+                    rows.write((char *)list.data(), 4 * len);
+                total += len;
+            }
+        }
+        check(labels.flush() && rows.flush());
+        std::cout << "free " << n << " labels " << count << " pole occurrences " << total
+                  << std::endl;
+        return 0;
+    }
+    Bitmap prior, covered, seen;
+    for (auto &e : read_equations(argv[3]))
+        for (auto h : e.labels)
+            if (h)
+                prior.mark(h);
+    std::ifstream joint(argv[4]);
+    std::string line;
+    while (std::getline(joint, line)) {
+        std::istringstream is(line);
+        L v;
+        is >> v >> v >> v;
+        while (is >> v)
+            prior.mark(v);
+    }
+    check(joint.eof());
+    for (auto &e : old)
+        for (U h : e.labels)
+            if (h)
+                prior.mark(h);
     if (argc == 11) {
         // A quartic with full-orbit cubic coefficient has a unique
         // conjugate in the class of the least coefficient in that orbit.

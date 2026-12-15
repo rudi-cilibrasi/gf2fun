@@ -367,7 +367,7 @@ int main(int argc, char **argv) {
         argv++;
         check(argc > 3 && std::string(argv[1]) == "--recover");
     }
-    check((!mixed && roots.empty()) || minimum);
+    check(!mixed || minimum);
     U recovered = 0;
     if (argc > 3 && std::string(argv[1]) == "--recover") {
         maps = argv[2];
@@ -377,6 +377,7 @@ int main(int argc, char **argv) {
         check(argc > 1 && std::string(argv[1]) == "--ordered");
     }
     bool ordered = argc > 1 && std::string(argv[1]) == "--ordered";
+    check(roots.empty() || ordered);
     if (ordered) {
         argc--;
         argv++;
