@@ -1,0 +1,281 @@
+\clearpage
+\section{Exact orders from an unfactored cubing return of any length}
+\label{sec:1229-arbitrary-return}
+
+Put \(n=1229\), \(2^n-1=KC\), and set
+\[
+ U=914514523901146386,\quad B=2^{38},\quad
+ P=2458UB=617891642295196347598449904975872.
+\]
+For any positive integer \(m\), compute
+\[
+                   g=\gcd(C,3^m-1).
+\]
+This uses just modular powering. No factorization of \(m\)
+will be needed.
+
+\begin{theorem}
+There is a randomized algorithm which isolates every prime
+of \(g\) through \(P\), with its multiplicity in \(g\),
+with failure probability below \(2^{-128}\). It uses
+fourteen independent random units and at most one search
+over the odd integers below \(B\).
+
+If at most one distinct prime of \(g\) exceeds \(P\), this
+gives a complete factorization of \(g\) with the same
+guarantee. This condition holds if \(g\le P^2\) or if
+\(\Omega(C)=12\).
+\end{theorem}
+
+\begin{corollary}
+Suppose \(\Omega(C)=12\). Given any positive cubing
+return time for a root of any irreducible binary
+pentanomial of degree 1229, one can recover its exact
+order with failure probability below \(2^{-128}\).
+The return can be up to conjugacy and inversion.
+There is no upper bound on the time and no prime list
+to supply. The algorithm verifies every claimed order.
+\end{corollary}
+
+This extends the primitivity decision of
+Sections~\ref{sec:1229-shared-grid} and
+\ref{sec:1229-staged-return} to exact order recovery
+even when only part of \(C\) occurs in the gcd.
+It removes the short simultaneous return hypothesis of
+Section~\ref{sec:1229-progression} for the return-time input.
+It also applies to all eleven exceptional reciprocal pairs.
+We still need to find a usable return to apply the corollary.
+
+\clearpage
+\paragraph{Why factoring this gcd suffices.}
+By Section~\ref{sec:1229-cube-period}, a class return at
+time \(m\) gives \(x^{3^m}=x\) for the root itself.
+Thus \(\ord(x)\mid Kg\), since \(K,C\) are coprime.
+If \(g<C\) this alone proves nonprimitivity.
+For the exact order, factor \(Kg\) and repeatedly divide the
+exponent by a prime whenever the resulting power is one.
+Check the final power and every remaining prime deletion.
+The same factorization works simultaneously for every
+root returning at time \(m\).
+
+By Section~\ref{sec:1229-twelve}, all primes of \(C\)
+exceed \(J=6743630099247053450365\) and
+\(\Omega(C)\le12\). Since \(P^2J^{10}>C\), twelve factors
+counting multiplicity allow at most one above \(P\).
+The other sufficient condition is immediate by multiplication.
+
+\paragraph{One missing prime per local order.}
+At a prime \(p\mid g\) write \(d_p=\ord_p(3^{2458})\).
+By Section~\ref{sec:1229-eleven-return},
+\[
+         d_p>U,\qquad 2458d_p\mid p-1 .
+\]
+Also \(d_p\mid m\). Consequently at every \(p\le P\)
+the integer \(h_p=(p-1)/(2458d_p)\) is below \(B\).
+
+Let \(L\) be the product, over primes \(\ell\le2^{19}\)
+other than \(n\), of their highest powers at most \(B\).
+Let \(D\) be \(2mL\) with all factors of \(n\) removed.
+Then the part of
+\[
+                     (p-1)/\gcd(p-1,D)
+\]
+coprime to \(n\) divides the corresponding part of
+\(h_p/\gcd(h_p,L)\). This is one or a single prime
+\(\ell_p>2^{19}\), since two such factors exceed \(B\).
+The bound concerns the entire group of units modulo \(p\),
+so the same optional prime applies to all fourteen samples.
+
+\clearpage
+\paragraph{Combining the samples before the search.}
+Adapt the selection of Section~\ref{sec:1229-shared-grid}
+to units and odd residual orders.
+Work modulo \(g\), keeping full powers of each prime in
+every partition. For \(g=1\) there is nothing to do.
+Choose independent uniform units \(x_i\) by rejection
+sampling. Put
+\[
+       a_i=x_i^D,\qquad z_i=a_i^{n^k},\qquad n^k>g .
+\]
+One may take \(k\le92\). At each \(p\le P\) dividing
+\(g\), the nonidentity values of \(z_i\bmod p\), if any,
+all have order \(\ell_p\). We will use just the first such
+value at each prime.
+
+Start with \(b=g\). For each \(i\), saturate
+\(\gcd(b,z_i-1)\) inside \(b\), replacing the gcd \(c\)
+by \(\gcd(b,c^2)\) until stable. On the part \(b/c\)
+record \(z_i\), and replace \(b\) by \(c\).
+The recorded parts are pairwise coprime. Combine their
+residues by the Chinese remainder theorem to obtain
+a single unit \(z\) modulo their product \(G\).
+On the final \(b\), all samples gave one, so assign
+that block the integer \(t=1\).
+
+For \(G>1\), group its primes by the least odd \(t<B\)
+such that \(z^t=1\bmod p\), retaining a separate block
+for primes with no hit. All primes through \(P\) in \(G\)
+have a hit, necessarily at \(t=\ell_p\). Thus on every
+block with assigned integer \(t\), at each prime through
+\(P\), \emph{all} fourteen \(a_i^t\) have order a power
+of \(n\). The same is true on the block assigned one.
+
+This selection avoids a separate search for each random
+unit. Even if the first thirteen samples give one at
+a particular prime, the last can still supply its order.
+
+\clearpage
+\paragraph{A single polynomial computation.}
+Use the geometric rows of Section~\ref{sec:1229-progression}
+modulo \(G\), with starting value \(z\), ratio \(z^2\),
+width \(W=2^{19}\) and height \(H=2^{18}\). Row \(j\)
+gives a unit multiple of
+\[
+            \prod_{i=0}^{W-1}(1-z^{1+2(Wj+i)}).
+\]
+Test each row by a gcd with the part of \(G\) still
+unassigned. When the gcd exceeds one, scan the row in
+increasing order by successive multiplications. At each
+hit, saturate the gcd for that exponent in the unassigned
+part, and remove the resulting block. The precomputed rows
+are still valid modulo every remaining divisor.
+At most twelve rows need a direct scan since each such
+row removes at least one prime.
+
+\paragraph{Separating primes with the same hit.}
+For every assigned block refine it by comparing, for
+each sample \(i\),
+\[
+              a_i^{t n^j}=2^s\pmod p,\qquad
+               0\le j<k,\quad 0\le s<n .
+\]
+As before, each comparison is made by saturation and gcds
+without knowing \(p\). The powers of two run through the
+\(n\)-th roots of unity exactly once, since \(n\) is prime
+and \(p\mid 2^n-1\). Stop a sample on a block when every
+prime gives one, as all later answers are then fixed.
+
+For a prime \(p\le P\), let \(n^v\) be the exact power of
+\(n\) dividing \(p-1\). Then \(1\le v\le k\).
+Condition on the components of all samples of order
+coprime to \(n\) modulo every prime. This fixes the
+assignments because taking the \(n^k\)-th power kills all
+components of \(n\)-power order. The saturation tests
+depend only on the values modulo primes.
+
+\clearpage
+The remaining components at \(p\) are independent uniform
+elements of the cyclic subgroup of order \(n^v\), independent
+also of the samples at every other prime. Both \(D\) and
+the assigned \(t\) are coprime to \(n\). Hence at
+\(j=v-1\) each sample gives a uniform \(n\)-th root.
+For any other prime in that block, even a prime above
+\(P\), the chance of agreeing in all fourteen samples
+is at most \(n^{-14}\). Taking the union over pairs gives
+\[
+                \binom{12}{2}1229^{-14}<2^{-128}.
+\]
+This calculation also applies when the implementation
+stops refining a block already verified to be a prime
+power, since that block contains no distinct pair.
+
+Test the final blocks for prime powers by integer roots
+through exponent twelve and primality tests. Check the
+product with multiplicities. If all small primes are
+isolated and at most one other prime occurs, each block
+is a prime power, proving the theorem. Otherwise the
+algorithm can still report verified prime powers while
+listing unresolved blocks separately.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_arbitrary_return.py}.
+The controls include direct comparisons of the least
+odd returns, unsuccessful draws and a field test on
+the projection of the Product root to order \(K\).
+With \texttt{--large}, the code exercises the full
+\(2^{37}\)-entry search on a planted 958-bit example.
+It recovers nine factors counting multiplicities.
+Two primes share order \(137438965819\) with different
+first nonidentity samples. Another has order
+\(137438965831\) in the same row. A fourth has order
+\(274877906899\) in the last row. The example includes
+a prime outside the search and repeated prime factors.
+
+For a proposed time use \texttt{--time} with the actual
+number of cubings, without normalization. The option
+\texttt{--taps} takes the three increasing interior
+exponents and checks the return in the field before
+attempting order recovery.
+
+\clearpage
+\paragraph{An alternative input with at most fourteen prime factors.}
+There is a version that needs no return time.
+
+\begin{theorem}
+If \(\Omega(C)=12\), there exists a squarefree
+\(Q<2^{741}\) with at most fourteen prime factors, all in
+\((40000000,2^{98})\) and all dividing
+\(\ord_C(3^{2458})\), such that any positive multiple of
+\(Q\) suffices to factor \(C\) with failure probability
+below \(2^{-128}\). The algorithm does not need to know
+which primes were selected.
+\end{theorem}
+
+Write \(H=40000000\) in this paragraph only. Omit one
+occurrence of the largest prime of \(C\). Each remaining
+occurrence \(p\) satisfies \(p\le P\). Put
+\[
+           w_p=(p-1)/2458=d_p h_p<UB<2^{98}<H^4.
+\]
+Here \(h_p<B\) as before, now without reference to \(m\).
+List the prime factors of \(w_p\) above \(H\), with
+multiplicity. There are at most three. At most one can
+come from \(h_p\), since \(B<H^2\).
+
+If an entry comes from \(h_p\), delete it. Otherwise,
+delete one entry at most \(B\) if available. All retained
+entries divide \(d_p\), and there are at most two of them
+since \(B^3>2^{98}\). Two retained entries imply either
+three initial entries or two both above \(B\). In either
+case \(w_p>H^3\), using \(B^2>H^3\).
+
+Now \((2458H^3)^5J^7>C\), so at most four occurrences
+can exceed \(2458H^3\). After omitting the largest, at
+most three remain above this threshold. Thus the total
+number of retained entries is at most \(11+3=14\).
+
+\clearpage
+Take \(Q\) to be the product of the distinct retained primes.
+Each divides \(d_p\) for some \(p\mid C\), and hence
+divides \(\ord_C(3^{2458})\).
+Since the omitted prime is at least \(C^{1/12}\),
+\[
+          Q\le\prod_{p\ \mathrm{retained}} w_p
+             < C^{11/12}/2458^{11}<2^{741},
+\]
+where the product uses all eleven prime occurrences.
+
+For the supplied multiple \(M\) define
+\[
+     V=\prod_{\substack{\ell\le H,\ \ell\ {\rm prime}\\
+                         \ell\ne n}}
+              \ell^{\lfloor\log_\ell(2^{98})\rfloor}.
+\]
+Run the partition algorithm on \(C\) itself, replacing
+\(m\) in the definition of \(D\) by \(VM^3\).
+The cube covers even three retained copies of a prime.
+Thus outside the \(n\)-part, the only possible factor of
+\(w_p\) still missing is the single deleted entry, at most
+\(B\). Additional factors in \(M\) can remove this entry
+but cannot introduce a new one. The selection of residues
+and the probability argument now apply at each of the
+eleven occurrences. The remaining occurrence cannot
+constitute an unresolved pair on its own.
+
+Use \texttt{--hint} with \(M\) to run this version.
+The code constructs \(V\) using one primorial per power
+level, with the factor \(n\) removed. Its extra cost is
+in the modular powers, with the same bound on the size of
+the polynomial search. The proof gives no values for the
+selected primes. A successful factorization can be checked
+without knowing \(Q\) or assuming \(\Omega(C)=12\).
