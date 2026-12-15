@@ -1,0 +1,112 @@
+\clearpage
+\section{A second projective involution for the Product root}
+\label{sec:1229-product-involution}
+
+Use the notation \(G=KC\), \(g,q,H,U,h\) of
+Section~\ref{sec:1229-seroussi-involution}. Let \(r\) now
+denote the archived root of
+\[
+                X^{1229}+X^{77}+X^{50}+X^{27}+1 .
+\]
+Put \(R=r^{2^{593}}\), \(V=[\mathtt{1b581710a8f}]\) and
+\(b=235718+L(V(g))\). The three irreducible factors of
+\(V\) have decimal masks 1527, 1555 and 1324055.
+
+\begin{theorem}
+The binary representative \(P\) of \(Rg^b\) is irreducible
+of degree 1200. There are 515 distinct binary irreducibles
+with
+\[
+ R=g^{400h-b}Y,\qquad
+ Y^q=\frac{A(g)\prod_{i=1}^{512} B_i(g)}{(F(g)J(g))^q}.
+\]
+Here \(A,F\) have degree 400 and \(B_i,J\) have degree 800.
+A further reduction gives
+\[
+ R=g^{200h-b}Z
+\]
+with \(Z^{q^2}\) a signed product of 527879 distinct
+binary degree-400 factors. Neither list has a factor
+in common with the corresponding Seroussi list.
+\end{theorem}
+
+In particular a single \(t\) such that
+\((g^K)^t=Y^K\) gives
+\(\ord(r)=G/\gcd(C,t+400h-b)\). The verifier checks
+a proposed \(t\) without extracting a \(q\)-th root.
+We have not found this logarithm.
+
+\clearpage
+\paragraph{Construction.}
+The search at index 1944871 uses
+\(593=1944871\bmod1229\) and
+\(235718=149\lfloor1944871/1229\rfloor\).
+Use the same degree bounds 1200 and 40 as in
+Section~\ref{sec:1229-seroussi-involution}.
+For the cubic of a root of \(P\) over
+\(E=\mathbb F_{2^{400}}\), the associated projectivity
+again has a nonidentity involution for its forty-fold
+twisted product. Its compact residual has degrees one
+and two. Thus the same proof gives the displayed formula
+for \(Y\). The pencil for each of the 513 quadratics
+contributes 1025 source and four residual factors to the
+formula for \(Z^{q^2}\). The signed counts are again
+524800, 1, 3073, 4 and 1 for exponents
+\(1,q,-q,q^2,-q^2\), respectively.
+We compared the lists by binary coefficient masks.
+
+\paragraph{Comparing the two roots.}
+Attach subscripts \(P,S\) to the Product and Seroussi
+values respectively, using \(R_S=r_S^{2^{1178}}\).
+The same shifts \(400h\) and \(200h\) apply on both sides.
+Consequently
+\[
+ \frac{P_P(g)}{P_S(g)}
+     =\frac{Y_P}{Y_S}=\frac{Z_P}{Z_S}
+     =g^{b_P-b_S}\frac{R_P}{R_S}.
+\]
+Here \(P_P,P_S\) denote the two degree-1200 parents.
+Direct powering checks the four known prime tests on
+both \(R_P/R_S\) and \(Y_P/Y_S\).
+Their indices are coprime since \(b_P-b_S\) is a unit
+modulo \(G\). Thus the two quotients together generate
+the full group. This leaves open the orders of the two
+pentanomial roots individually.
+
+\clearpage
+\paragraph{Reconstructing all binary norms from either parent.}
+For the quadratic parameters in
+Section~\ref{sec:1229-seroussi-involution}, use powers of
+the fixed point \(w\) through exponent 399 as a basis
+of \(E\). Its degree 400 is verified by computing its
+minimal polynomial. Form the binary columns for the map
+\[
+                  x\longmapsto\sum_{i=0}^9 x^{2^i}.
+\]
+Elimination gives rank 391 in both cases. Solve once
+for the prescribed right side \(\beta\), then add all
+512 combinations of the nine kernel vectors. Check each
+solution and form the corresponding quadratic as before.
+
+All computations in \(E\) can stay in the binary field
+of the parent of degree 1200. For each monic quadratic
+\(X^2+aX+b'\) with roots \(x,y\), compute
+\[
+ t_0=0,\quad t_1=a,\quad t_{i+2}=a t_{i+1}+b't_i .
+\]
+Then \(t_i=x^i+y^i\). Its absolute trace in the parent
+field equals its absolute trace in \(E\), as the relative
+degree is three. Thus the 1600 trace bits starting at zero
+are power sums of the 800 roots of the binary coefficient
+norm. The norm polynomial annihilates the sequence.
+A shortest recurrence of degree 800 therefore recovers
+that polynomial uniquely. We check irreducibility and
+compare all masks, allowing permutations of the 512
+quadratic sources.
+
+Run \path{scripts/check_1229_seroussi_involution.py} with
+\texttt{--product} or \texttt{--both}. For reconstruction
+supply \texttt{--norms} with the executable built from
+\path{scripts/degree_1229_involution_norms.cpp} using NTL.
+For the expanded comparison also give \texttt{--backend}
+the dyadic executable and select \texttt{--expand}.
