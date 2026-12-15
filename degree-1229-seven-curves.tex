@@ -1,0 +1,43 @@
+\clearpage
+\section{Direct orders for all seven low-genus classes}
+\label{sec:1229-seven-curves}
+
+Take the irreducible degree-1229 pentanomials for which
+\((r,r^{2^k})\), \(6\le |k|\le614\), lies on a rational
+or genus-one curve of bidegree at most \((24,24)\)
+as in Sections~\ref{sec:1229-global-grid24}
+and~\ref{sec:1229-six-genus}. For all seven reciprocal
+classes, five rational and two elliptic, we now have
+\[
+ \ord(r^K)>1004597056647412580352001,\qquad
+ \ord(r)>2^{366.2105}.
+\]
+Sections~\ref{sec:1229-parameter-orders}
+and~\ref{sec:1229-shift-six-orders} give four classes.
+Here are the last three with the same search rectangle,
+both planted controls passed, and no field equality.
+\[
+\begin{array}{c|r|r|r}
+ \text{taps}&\text{filter hits}&
+ \text{equal signatures}&\text{field matches}\\\hline
+(189,630,693)&2791054&2&0\\
+(256,461,922)&2793704&1&0\\
+(136,683,819)&2790545&2&0
+\end{array}
+\]
+
+The bounds transfer unchanged to the following elements
+since \(63,461,136,273\) are all coprime to \(2^{1229}-1\).
+For the first row take the parameter \(r^{63}\) of the
+355-term polynomial of Section~\ref{sec:1229-six-genus}.
+For the second take the cubic expression
+\(w^2(w+1)=r^{461}\) of Section~\ref{sec:rational-cubics}.
+For the third, both \(u=r^{136}\) and \(v=r^{273}\)
+in Theorem~\ref{thm:1229-elliptic-family} work. These
+are multiplicative orders in the field.
+
+The script \path{scripts/check_1229_seven_curves.py}
+checks the coordinates, the known prime tests and the
+arithmetic. Supply \texttt{--interval} with a build of
+\path{scripts/check_1229_order_interval_relations.cpp}
+to replay the controls and full searches.
