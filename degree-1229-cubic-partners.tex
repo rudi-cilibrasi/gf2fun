@@ -1,0 +1,153 @@
+\clearpage
+\section{A seven-term product for the degree-1229 Product cubic}
+\label{sec:1229-cubic-partners}
+
+Use the certified generator \(g\), \(G=2^{1229}-1\) and
+\(D=T^3+T^2+1\) from Section~\ref{sec:1229-nine-inputs}.
+Write \([m]\) for the binary polynomial with hexadecimal
+mask \(m\), and \(L(P)=\log_g P(g)\) modulo \(G\).
+The polynomial
+\[
+       F=T^{896}+T^{768}+T^{512}+T^{384}+T^{129}+T+1
+\]
+has exactly two irreducible factors \(D,P\), with
+\(\deg P=893\). Its value \(F(g)\) is primitive.
+
+\begin{theorem}
+There are 23 explicit irreducibles \(P_i\), starting with
+\(P_1=P\), and units \(c_i,e_i\) modulo \(G\) such that
+\[
+             P_i(g)D(g)^{c_i}=g^{e_i},\qquad c_1=1.
+\]
+The 24 field elements \(D(g),P_i(g)\) have pairwise
+coprime multiplicative indices. At least twelve are primitive.
+\end{theorem}
+
+Any one individual logarithm from this list of 23 therefore
+determines the cubic logarithm, and conversely.
+The other 22 degrees range from 2043 to 2305.
+The first identity is unique in the family below, which
+allows denominators of degree up to seven.
+
+The seven terms count the coefficients of \(F\) in the
+fixed power basis. The minimal polynomial of \(F(g)\)
+has 595 terms. We have not determined \(L(D)\)
+or the order of the Product pentanomial root.
+
+\clearpage
+\paragraph{Computing the exponents.}
+Set \(H=T^5+T^2+1,\ U=T^3+T,\ h=L(U)\).
+Use \(H(g^{1024})=gU(g^{1024})\). For \(q=2^j\)
+and \(z=1024/q\), put
+\[
+  F_{A,B}=A(T^q)+T B(T^q),\qquad
+  J_{A,B}=A U^z+B H^z .
+\]
+Then \(J_{A,B}(g^q)=U(g)^{1024}F_{A,B}(g)\).
+For \(j=7,\ A=[\mathtt{d9}],\ B=[3]\), this gives
+\(F_{A,B}=F\) and
+\[
+        J_{A,B}=[3][465][\mathtt{7db}][\mathtt{19f98b}].
+\]
+These factors have degrees \(1,10,10,20\), so
+\(e_1=128L(J_{A,B})-1024h\) uses only the original
+factor base.
+
+For the other rows use \(j=8\) and the individual table of
+Section~\ref{sec:1229-complete-real-secants}.
+One extra substitution follows from
+\[
+ H^3+H^2U+U^3=D[43][61],\qquad
+ L([43])=(1024^{-1}-1)L(D)+3h-L([61]).
+\]
+Indeed evaluation of the left side at \(g^{1024}\)
+gives \(D(g)U(g)^{3072}\), and \([61]\) is tabulated.
+After substitution the only unknowns in each selected
+row are \(L(D)\) and \(L(P_i)\), where \(P_i\) is a simple
+source factor. The numerical identities can be checked
+directly without any logarithm table.
+
+\clearpage
+\paragraph{Uniqueness for \(q=128\).}
+Use all coprime nonzero binary \(A,B\) of degrees at most
+seven. There are 32767 ordered pairs. Form the coefficients
+\[
+               v_R(F_{A,B})-128v_R(J_{A,B})
+\]
+at every irreducible \(R\), remove the 178163 individual
+table entries and replace the \([43]\) column by its
+contribution to \(D\) as above. Keep a row if the coefficient
+of \(D\) is nonzero modulo \(G\) and at most one other
+coefficient remains nonzero. Only \(([\mathtt{d9}],[3])\)
+survives. This includes a test for a row solving the cubic
+outright.
+
+To skip irrelevant factorizations test whether either
+\(D\) or \([43]\) divides \(J_{A,B}\) or \(F_{A,B}\).
+For a root \(t\) of either polynomial let \(y=t^{128}\).
+Then \(t=y^4\) for the cubic and \(t=y^{32}\) for the
+sextic. Thus the source tests reduce to divisibility of
+\(A+T^4B\) and \(A+T^{32}B\), respectively.
+
+\paragraph{Primitive quotients.}
+Put \(b_0=0,\ b_i=e_i/c_i\) modulo \(G\), and
+\(V_0=D(g)^{-1},\ V_i=P_i(g)^{1/c_i}\).
+Then \(V_i/V_k=g^{b_i-b_k}\). All 276 differences for
+\(i>k\) are units. They are distinct even up to multiplication
+by \(\pm2^j\), checked over one period of length 1229.
+Thus the quotients are primitive in distinct reciprocal
+classes. A prime cannot divide two indices, since it would
+then divide a difference. All 24 values pass the four known
+prime tests, leaving at most twelve primes to exclude
+values by Section~\ref{sec:1229-twelve}.
+
+With \texttt{--weights}, the first binary dependence among
+successive powers gives the minimal polynomial of each value.
+The weights range from 571 to 659 on the original 24 values
+and from 569 to 661 on the quotients. The latter minimum
+occurs at \(V_7/V_5\).
+
+\clearpage
+\paragraph{Parameters.}
+In the table \(A,B\) are hexadecimal masks and the final
+column gives the signed residue of \(1024c_i\) modulo \(G\).
+\[
+\begin{array}{r|rr|r|r}
+i&A&B&\deg P_i&1024c_i\\\hline
+1&\mathtt{d9}&\mathtt{3}&893&1024\\
+2&\mathtt{157}&\mathtt{2c}&2043&-262144\\
+3&\mathtt{1cf}&\mathtt{124}&2046&-524288\\
+4&\mathtt{295}&\mathtt{81}&2300&261888\\
+5&\mathtt{216}&\mathtt{83}&2272&1024\\
+6&\mathtt{2ff}&\mathtt{ce}&2303&-524288\\
+7&\mathtt{24b}&\mathtt{df}&2303&-262144\\
+8&\mathtt{3e3}&\mathtt{ef}&2303&-262144\\
+9&\mathtt{2f2}&\mathtt{1af}&2298&262912\\
+10&\mathtt{3ae}&\mathtt{1ef}&2298&1024\\
+11&\mathtt{21e}&\mathtt{229}&2288&261888\\
+12&\mathtt{329}&\mathtt{218}&2300&-524288\\
+13&\mathtt{75}&\mathtt{217}&2301&1024\\
+14&\mathtt{3c7}&\mathtt{224}&2298&-263167\\
+15&\mathtt{3a1}&\mathtt{2b8}&2301&-524288\\
+16&\mathtt{3d9}&\mathtt{2d8}&2299&-524288\\
+17&\mathtt{25b}&\mathtt{2f0}&2305&-262144\\
+18&\mathtt{2e4}&\mathtt{33f}&2300&261888\\
+19&\mathtt{147}&\mathtt{366}&2300&1024\\
+20&\mathtt{163}&\mathtt{3ab}&2302&-262144\\
+21&\mathtt{4}&\mathtt{3d9}&2289&-786432\\
+22&\mathtt{3a1}&\mathtt{3ea}&2302&261888\\
+23&\mathtt{36f}&\mathtt{3fe}&2305&-262144
+\end{array}
+\]
+
+\paragraph{Reproduction.}
+Run \path{scripts/check_1229_cubic_partners.py} from the repository root. It reads
+\path{data/degree-1229-cubic-partners.json}.
+It verifies the source divisors, all numerical identities,
+the quotient classes and the 96 prime tests. For the full
+uniqueness check pass \texttt{--census} with the path to
+\path{individual.txt} exported by
+\path{scripts/check_1229_complete_real_secants.py}.
+The optional \texttt{--log} takes a zero-based row number
+and an integer exponent, checks the supplied logarithm
+and verifies the resulting value of \(L(D)\) by powering.
