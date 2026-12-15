@@ -1,0 +1,164 @@
+\clearpage
+\section{Seven auxiliary primes suffice for a proper split at degree 1229}
+\label{sec:1229-seven-primes}
+
+Write \(2^{1229}-1=KC\), and let \(p\) be the least prime
+of the composite cofactor \(C\). Keep \(H=10^7\),
+\(w=y^{C-1}\) and \(c_p=\ord_p(w)\) from
+Section~\ref{sec:1229-four-classes}. All primes of \(c_p\)
+exceed \(H\), and \(2458c_p\mid p-1\).
+
+\begin{theorem}
+There is a list of at most seven distinct primes dividing
+\(c_p\) from which a proper nontrivial divisor of \(C\) can
+be computed deterministically. If \(C\) has at least eight
+prime factors with multiplicity, one such prime suffices.
+For a lower bound \(s\) on \(\Omega(C)\) the following
+numbers suffice.
+\[
+\begin{array}{c|rrrrrrr}
+s&2&3&4&5&6&7&8\\ \hline
+k&7&6&5&3&3&2&1
+\end{array}
+\]
+\end{theorem}
+
+The algorithm uses the supplied list without knowing \(p\)
+or \(s\). Its product is below \(2^{460}\) since
+\(c_p<\sqrt C/2458\). In the one-prime case the input
+is below \(2^{107}\), by \(c_p<C^{1/8}/2458\).
+The prime counts improve those of
+Section~\ref{sec:1229-four-classes} for \(s=2,3,4,5,8\).
+No such list for this cofactor is known. A proper split
+would still leave the question of full factorization.
+
+\clearpage
+\paragraph{Removing small primes.}
+Put \(A=2500000000,\ R=190000000\), write \(P_b\) for the
+product of the primes in \((H,b]\), and use the base
+\[
+                   v=w^{P_RP_A}\bmod C .
+\]
+Starting with \(A=2400000000\) in the previous calculation,
+apply the products of primes in \((iH,(i+1)H]\) for
+\(240\le i<250\). All ten differences from one are units
+modulo \(C\). Put \(e=\ord_p(v)>1\).
+For each distinct prime \(r\mid e\), the exact power of
+\(r\) in \(c_p\) exceeds \(A\). Indeed for \(r\le A\)
+at least one copy has already been removed and \(H^2>A\).
+
+For each base used below, all local orders at primes
+of \(C\) have gcd one, since they divide the respective
+orders of \(w\). The starting differences from one are
+units. For every supplied prime \(r\) in turn, raise the
+base to \(r^{40}\) and test the difference from one
+by gcd. A first hit is proper. Otherwise every local
+order immediately before that step would be a nontrivial
+power of \(r\), contradicting gcd one. Since \(H^{41}>C\),
+these steps remove all copies of every supplied prime.
+
+Begin with \(v\). If \(e\) has at most \(k\) distinct
+prime divisors, supply all of them. This gives a hit
+at the latest on the last step. We may now assume
+there are more than \(k\). In each case below exactly
+\(k\) primes will be supplied.
+
+\clearpage
+\paragraph{Six or seven inputs.}
+For \(s=2,3\) choose any \(k\) distinct primes of \(e\).
+Then a known divisor of \(p-1\) is
+\[
+        B=2458\prod_{r\ {\rm supplied}}r^{1+{\bf1}_{r\le A}}
+                    > B_0=2458A^k.
+\]
+If \(B\) shares a prime with \(C\), testing the individual
+primes already gives a proper split since each is below \(p\).
+Otherwise write \(p=1+Bt\) and use
+\(1\le t\le\lfloor C^{1/s}/B_0\rfloor\).
+
+Use dyadic blocks \([l,2l-1]\) starting at \(l=1\)
+and truncate at the upper endpoint. For \(D=24\) choose
+the largest \(1\le m<D\) with \(C^m\le(B_0l)^D\).
+Take the largest integer \(X\) with
+\[
+ D^D 2^{D(D-1)/2} C^{m(m+1)}X^{D(D-1)}
+                         <(B_0l)^{2mD}.
+\]
+The choices exist with \(X\ge1\) in every block.
+For a block ending at \(h\) take centers \(a+X\) for
+\(a=l,l+2X,\ldots\) through \(h\). Integer roots and
+direct counting give
+\[
+\begin{array}{c|c|r|r}
+s & k & \text{blocks} &\text{centers}\\\hline
+2&7&242&1447922\\
+3&6&116&2652241
+\end{array}
+\]
+Use the lattice of Section~\ref{sec:1229-long-return}
+with modulus \(C\), base \(B\) and the indicated center.
+When \(|t-a-X|\le X\), the evaluation of the reduced
+polynomial at \(t-a-X\) is divisible by \(p^m\) and has
+absolute value below \((B_0l)^m<p^m\).
+Thus integer root extraction and trial division recover
+a divisor. The counts allow one reduction at each center.
+
+\clearpage
+\paragraph{At most five inputs.}
+Write \(W=C^{1/s}/2458\). For the last five columns
+the verifier checks
+\[
+ W<\min\{2^{54(k+1)},\ HA^{k+2},\
+           (5\cdot10^{10})^{k+2},\ A2^{38(k+1)}\}.
+\]
+If \(e\) has \(k+1\) distinct prime divisors, supply
+all except the one with smallest exact power in \(c_p\).
+This leaves order below \(2^{54}\) at \(p\) after applying
+the list to \(v\).
+
+Otherwise \(e\) has exactly \(k+2\) distinct prime divisors
+and \(c_p\) has no others, by \(c_p<W<HA^{k+2}\)
+and the exact power bound. Let \(a\le b\) be the two
+smallest exact powers in \(c_p\). Then
+\[
+       a^{k+2}\le c_p,\qquad A b^{k+1}<c_p.
+\]
+Hence \(A<a<5\cdot10^{10}\) and \(b<2^{38}<H^2\).
+Both are primes. Supply all the other primes of \(e\).
+
+Use the 795 interval bases \(w^{\prod_{l\le r\le u}r}\)
+from Sections~\ref{sec:1229-joint-orders}
+and~\ref{sec:1229-largest-prime}, multiplying over
+primes \(r\). Keep intervals intersecting
+\((A,5\cdot10^{10}]\). Their union covers this range
+and every initial difference from one is a unit.
+In the interval containing \(a\), the supplied list leaves
+local order dividing \(b\) at \(p\). In particular this
+case only needs searches below \(2^{38}\) on these bases.
+
+\clearpage
+\paragraph{Finding the first hit.}
+At each base apply the list, checking every prefix.
+If no hit has occurred, search odd exponents up to the
+relevant bound in increasing order. A first hit is the
+smallest local order, since all orders are odd. If the gcd
+were \(C\) then every local order would equal that same
+number greater than one, which is impossible.
+
+For lists of length at most five, try all interval bases
+before the longer search on the updated \(v\).
+Use the progression method of Section~\ref{sec:1229-hints}
+with blocks of \(2^{37}\) odd indices. This takes at most
+795 short blocks and \(2^{16}\) further blocks. The
+bounds are worst-case operation counts. We have tested
+the components on planted inputs and have not run these
+full searches on a successful list.
+
+\paragraph{Checks.}
+Run \path{scripts/check_1229_seven_primes.py} to verify
+the new residues, interval coverage, integer inequalities
+and planted examples. Use \texttt{--replay} to repeat
+the ten prime products and \texttt{--large} for
+upper-scale lattice examples. Supply a proposed list
+with \texttt{--primes}. Any returned divisor is checked
+directly.
