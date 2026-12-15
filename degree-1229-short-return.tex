@@ -1,0 +1,200 @@
+\clearpage
+\section{Recovering exact orders from short cubing returns}
+\label{sec:1229-short-return}
+
+Let \(r\) be a root of any irreducible binary pentanomial of
+degree 1229. Keep \(G=KC=2^{1229}-1\), \(S=2458A\) and \(A_r\)
+of Section~\ref{sec:1229-cube-period}. Put
+\[
+ U=914514523901146386,\qquad E=2690252567617780.
+\]
+\begin{theorem}
+If a return up to conjugacy and inversion is given at
+\(2458A_r s\) with \(1\le s\le U\), then
+\[
+          D=\gcd(C,3^{Ss}-1)
+\]
+is a proper nontrivial factor of \(C\). The root is
+nonprimitive and has order above \(2^{378}\), or above
+\(2^{394}\) if it passes the four known tests.
+
+If \(\Omega(C)\ge11\), the following procedure also recovers
+the exact order. It uses polynomial factorizations over the
+integers of degree at most four, modular arithmetic and
+primality tests. It needs neither the least return nor a
+factorization of the remaining \(C/D\). With a further batch search,
+the same conclusion holds for \(\Omega(C)\ge10\).
+\end{theorem}
+
+The factor conclusion alone also follows from
+Section~\ref{sec:1229-cubing-100}. The shorter range here
+forces additional divisors of each prime minus one.
+
+\paragraph{New intervals.}
+Extend the tests of \(y\) in that section using endpoints
+\((1176+500i)10^{12}\), \(0\le i\le3\). The effective ranges are
+\[
+\begin{array}{rr}
+1175999975284970&1690252599901030\\
+1675999837897220&2190252462513280\\
+2175999943001720&2690252567617780 .
+\end{array}
+\]
+All 60 products are units and every wheel prime is below
+\(10^7\). This gives \(b_p=\ord_p(y)>E\) for every \(p\mid C\)
+prime, since all prime factors of \(b_p\) exceed \(10^7\).
+
+\clearpage
+Thus all 639144 survivors have cubing period above
+\(SE>2^{300}\), since \(\ord(r^K)>1\) by the census.
+In the two-prime test of Section~\ref{sec:1229-order-358966}
+the bound becomes \(SUE>2^{360}\) under the same hypotheses:
+the first prime still gives \(a_p>U\) and the second now
+gives \(b_{p'}>E\).
+
+\paragraph{One prime shared by all components.}
+By Section~\ref{sec:1229-cube-period} the given return fixes
+the root itself. Since \(A_r\mid A\), so does the return at
+\(Ss\). In fact \(K\mid3^{Ss}-1\), \(\gcd(K,C)=1\), and hence
+\[
+ r^{3^{Ss}}=r\quad\Longleftrightarrow\quad
+ \ord(r)\mid KD\quad\Longleftrightarrow\quad\ord(r^K)\mid D .
+\]
+This proves \(D>1\) and keeps the actual multiplicities needed
+in the root order.
+
+For every prime \(p\mid D\), we have
+\(b_p\mid a_p=\ord_p(3^S)\mid s\). Since \(U<13400000000^2\),
+the preceding section gives \(b_p\) prime. It is the same
+prime \(q\) for all such \(p\): each quotient \(s/b_p\)
+is at most 339. Repeatedly dividing \(s\) by its gcd with
+\(339!\) until coprime therefore leaves \(q\).
+Since \(\gcd(y^{C-1}-1,C)=1\), we have \(q\nmid C-1\).
+Yet \(q\mid p-1\) for every \(p\mid D\), so \(D<C\).
+
+Write \(A=A_0R_1R_2R_3\) as in the preceding section, with
+\[
+ R_1=36202654120499,\quad R_2=357444374852926367,
+ \quad R_3=2121364923632841668784432462661 .
+\]
+For \(d=\ord_p(3^{2458})\), some \(R_j\) divides \(\gcd(d,A)\).
+Indeed the alternative gives \(\gcd(d,A)\mid A_0\) and the
+two lcm inclusions there would give \(b_p>U\).
+
+\clearpage
+Since \(d=a_p\gcd(d,A)\) divides \((p-1)/2458\), we get
+\[
+ p=1+L R_j t,\qquad L=2458q,\qquad t\ge1 .
+\]
+This argument includes \(q=R_j\). In particular \(p>F=2458ER_1\).
+The order bounds follow from \(KF>2^{394}\) and
+\(KF/46703>2^{378}\), since at most one of the two smaller
+known primes can be missing.
+
+\paragraph{A small factorization problem.}
+Suppose \(\Omega(C)\ge11\). Recall that all primes of \(C\)
+exceed \(J=6627786902749373820769\). Since \(F^5J^6>C\)
+and \(F>J\), at most four primes with multiplicity can occur
+in \(D\). If \(\Omega(C)\ge12\), at most two can occur since
+\(F^3J^9>C\). These counts even apply to the union over all
+short returns, using maximum multiplicities.
+
+Consider any composite \(n\mid D\), writing
+\(n=\prod_{i=1}^h(1+LR_{j_i}t_i)\) with prime factors.
+Then
+\[
+ \prod_i t_i\prod_i(R_{j_i}/R_1)
+ <\frac{C}{F^hJ^{11-h}},\qquad
+ \begin{array}{c|r}
+ h&\lfloor C/(F^hJ^{11-h})\rfloor\\ \hline
+ 2&37751694276411527520616\\
+ 3&1045176507778\\
+ 4&28
+ \end{array}
+\]
+If all indices are the same, try each \(B=LR_j\) in turn.
+For the correct choice the digits of \(n\) in base \(B\)
+are exactly the coefficients of \(\prod_i(1+t_i X)\).
+Indeed each coefficient is at most \(16\prod_i t_i<F<B\).
+Factor the digit polynomial and evaluate its factors at
+\(B\), preserving repeats. Accept only a list of primes
+with product \(n\).
+
+\clearpage
+\paragraph{Mixed indices.}
+Four factors force the first index throughout since
+\(R_2/R_1>29\). With three factors \(R_3/R_1\) exceeds the
+bound for three factors by more than one, so only two indices
+are available and one occurs just once. Its multiplier is
+below \(R_1\). With two factors of different indices \(i,j\)
+at least one multiplier is smaller than the other index's
+prime, since the bound for two is less than \(R_1R_2\).
+
+Thus in every mixed case there is one factor \(1+LR_i t\)
+with \(0<t<R_j\) and all others use \(R_j\). Try all ordered
+pairs of distinct indices. For the correct pair,
+\[
+       t\equiv R_i^{-1}\frac{n-1}{L}\pmod{R_j}.
+\]
+Indeed the other factors have product one modulo \(LR_j\).
+Divide by \(L\) before reducing, so no inverse of \(L\)
+is required. Test the resulting prime candidate for divisibility
+and recurse on the quotient. The same bounds apply to every
+remaining composite divisor. This proves recovery of \(D\)'s
+prime factors under the stated hypothesis.
+
+Finally start with \(KD\), removing one prime at a time if
+the reduced exponent still sends \(r\) to one. The remaining
+multiple is the exact order since no further prime can be
+removed. This last step also works for the 22 exceptions.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_short_return.py} to check the
+archive, inequalities and synthetic recovery cases. The
+option \texttt{--replay} regenerates the three windows with
+GMP-ECM 7.0.5. Use \texttt{--multiple} with a proposed \(s\)
+and \texttt{--taps} with three increasing interior exponents
+to test the return at \(Ss\). The controls include repeated
+prime factors and mixed indices. No short return for a root
+of the census has been found.
+
+\clearpage
+\paragraph{Extension to ten cofactor primes.}
+Assume only \(\Omega(C)\ge10\) and again take a composite
+\(n\mid D\) with \(h\) prime factors. If \(h\ge3\), any
+three factors have product below \(C/J^7\). Since
+\[
+               C/(F^3J^7)<2^{114},
+\]
+some multiplier \(t\) is below \(2^{38}\).
+For two factors let \(M=\lfloor C/(F^2J^8)\rfloor\).
+Then \(t_1t_2\le M\).
+
+For equal indices, put \(B=LR_j\). If \(t_1+t_2<B\),
+the quadratic procedure works with one adjustment. Take the
+sum as the digit in position one and the product as
+\(\lfloor n/B^2\rfloor\), retaining the entire quotient.
+If the sum is at least \(B\), one
+multiplier is at least \(B/2\) and the other is at most
+\(2M/F<2^{41}\).
+
+For distinct indices \(i,j\), at least one of
+\(t_1/R_j,t_2/R_i\) is below \(2^{23}\), since
+\(M<2^{46}R_1R_2\). For each orientation, use the same
+congruence as before to get \(t_0\) in \([0,R_j)\).
+It suffices to try \(t=t_0+kR_j\) for \(0\le k<2^{23}\).
+
+Thus we need at most six progressions of length \(2^{23}\)
+and three of length \(2^{41}\) per composite divisor.
+For a progression \(a+bk\), use blocks of length \(w\)
+and evaluate the monic polynomial
+\[
+            \prod_{i=0}^{w-1}(X+a+bi)
+\]
+modulo \(n\) at multiples of \(bw\) by multipoint evaluation.
+A proper gcd splits \(n\). For a gcd of \(n\) inspect the
+individual terms of that block. This finds a split because
+one term is itself a prime divisor strictly below \(n\).
+Recurse on both divisors. Use \texttt{--extended} to enable
+this search. The verifier includes a mixed pair for which
+both multipliers exceed the opposite prime.
