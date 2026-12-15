@@ -1,0 +1,175 @@
+\clearpage
+\section{A height gap for separated equations in the sparse root}
+\label{sec:1229-grid24}
+
+Let \(r\) be a root of any irreducible binary pentanomial of
+degree \(1229\). Let \(K\) be any finite constant field in
+characteristic two with \([K:\mathbb F_2]\) coprime to \(1229\).
+We seek nonconstant \(A,B\in K(T)\) for which
+\[
+                        A(r)=B(r^{2^j}).
+\]
+Height means the larger of the two reduced degrees.
+
+\begin{theorem}
+For \(7\le |j|\le12\) at least one of the two heights exceeds
+24. For \(1\le |j|\le12\), excluding identities of rational
+functions after Frobenius substitution, the least possible maximum
+height is 19. Up to reciprocity and exchange of the two coordinates,
+only the fifteen cases of Section~\ref{sec:1229-q64-separated-models}
+attain it, even allowing the larger constant fields.
+\end{theorem}
+
+For negative \(j\) we can start with the other root and exchange
+the functions. Inverting the argument of each function covers
+the reciprocal pentanomial. For \(1\le j\le5\) the degree after
+clearing denominators at height 19 is at most \(33\cdot19<1229\).
+Only identities are possible.
+
+For \(j=6\) write \(X=r,\ Y=r^{64}\). Any relation of bidegree
+at most \((19,19)\) has \(Y\)-degree 19, since otherwise the
+specialization has degree at most \(1171\) and distinct monomials
+remain distinct. Choose an irreducible factor \(C\) over \(K\)
+vanishing at this point. It has positive degree in both variables.
+Any two such factors coincide up to scale, since otherwise their
+resultant in \(Y\) has degree at most \(2\cdot19^2<1229\)
+and vanishes at \(r\). After normalization \(C\) is binary:
+squaring the constants while fixing \(r\) preserves the relation.
+The full equation is \(C\) times a polynomial in \(X\) alone.
+This multiplication preserves coefficient matrix rank. Clearing
+the two fractions gives rank two, so \(C\) is one of the binary
+rank-two relations of the cited census. Conversely those fifteen
+examples still work over \(K\).
+
+\clearpage
+\paragraph{A larger square of monomials.}
+For \(q=2^j\), \(7\le j\le12\), reduce all
+\(625\) monomials \(X^iY^l\), \(0\le i,l\le24\), at
+\((r,r^q)\) in each of the \(319583\) reciprocal representatives.
+The table counts nonzero kernels by the least square side \(s\)
+in the sense \(0\le i,l\le s\). Empty rows are omitted.
+\[
+\begin{array}{r|rrrrrrr|r}
+q & s\le18&19&20&21&22&23&24&\text{total}\\\hline
+256&0&0&1&0&2&3&1169&1175\\
+512&42&6&9&4&13&23&143&240\\
+1024&8&2&5&1&8&4&15&43\\
+2048&2&0&0&1&1&0&4&8\\
+\end{array}
+\]
+In particular \(q=128,4096\) give no relations of any rank in
+this square. Neither allows a parametrization \(r=U(t)\),
+\(r^q=V(t)\) of heights at most 24 over \(K\). Eliminating the
+parameter between the two reduced fractions would give a nonzero
+relation of these bidegrees. Thus the minimum parametrization
+height 21 of Section~\ref{sec:1229-rational-21} still holds
+over the enlarged range \(7\le j\le12\).
+
+For every nonzero kernel, take the first dependent column
+in order of increasing \(l\), then increasing \(i\).
+Its expression in earlier columns gives a polynomial \(C\)
+of bidegree \((a,b)\). The nullity is exactly
+\((25-a)(25-b)\). Indeed the checker computes both sides
+independently. The monomial multiples of \(C\) in the square
+are linearly independent, so they span the kernel. Ranks stay
+unchanged over \(K\) because \(r\) has degree 1229 over \(K\).
+In particular \(C\) is irreducible over \(K\), since a proper
+factor vanishing at the point would itself be in the kernel.
+
+In fact for each of these cases any separated equation has
+\[
+                \max(\deg A,\deg B) >
+                        \left\lfloor\frac{1228}{a+b}\right\rfloor.
+\]
+Otherwise its cross product \(D\), obtained by clearing the two
+denominators, has resultant with \(C\) in \(Y\) of degree at
+most 1228 in \(X\). Since it vanishes at \(r\), this forces
+\(C\mid D\). We next exclude this divisibility. All evaluations
+of rational functions in the argument are projective, so poles
+are allowed.
+
+\clearpage
+\paragraph{Local degrees.}
+Use the closure of \(C=0\) in the product of projective lines.
+For \(s,t\in\{0,1,\infty\}\) on this curve take local coordinates
+\(x,y\) vanishing at \(s,t\), using reciprocals at infinity.
+Let \(u,v\) be the orders of \(C(x,0),C(0,y)\) respectively
+in this chart. Neither restriction is identically zero, since
+there is no axis component. If \(A(X)=B(Y)\) on the curve, let
+\(m_s,n_t\) be the respective local degrees. Send the common
+image to zero by a projectivity. Then the local cross product
+has the form
+\[
+          x^{m_s}U(x,y)+y^{n_t}V(x,y)
+\]
+with \(U,V\) units. For any positive pair of weights other than
+the ratio \(n_t:m_s\), the lowest weight part is a monomial.
+It is the product of the lowest weight parts of its factors,
+so the same must hold for \(C\).
+
+As the weight ratio varies, the minimizing exponent of \(C\)
+must change from \((u,0)\) to \((0,v)\). It can change only
+once, at the specified tie. Consequently
+\[
+ \frac{m_s}{n_t}=\frac{u}{v},\qquad
+ iv+ju\ge uv\quad\text{for every term }x^iy^j\text{ of }C .
+\]
+The term test fails in 812 cases. Among the rest, in 363
+cases propagation of these ratios around a cycle gives inconsistent
+values. Both obstructions exclude equality along the curve for
+nonconstant rational functions of \emph{any} degree, even over
+the algebraic closure. This conclusion about the entire curve
+is stronger than needed for the single point.
+
+For example, for taps \((3,410,822)\) at \(q=2048\), the
+coefficient masks in ascending powers of \(Y\) are
+\(\mathtt{9009},\mathtt{21e},\mathtt{4042},\mathtt{2}\)
+in hexadecimal. At \((\infty,\infty)\) the intercepts are
+\(14,3\), but the term \(xy\) has weight \(3+14<42\).
+Thus any separated equation at the sparse point has maximum
+height at least 69.
+
+\clearpage
+\paragraph{Counting distinct inputs in one fibre.}
+For the remaining 291 cases start on one axis with the roots
+of \(T+1,T\) or \(T^2+T+1\). From the current set, pass to
+all finite neighbours on the other axis along \(C=0\).
+If the starting set has size \(d\), every vertex reached after
+an even number of steps must map to one of at most \(d\)
+values of the function on the starting axis. At height \(h\)
+there can be at most \(dh\) such vertices, including points
+above infinity.
+
+Represent a finite set by its squarefree polynomial \(P\).
+A step from the first axis takes the squarefree part of
+\[
+                     \operatorname{Res}_X(P(X),C(X,Y)).
+\]
+This is exact since the resultant is the product over the roots
+of \(P\), up to a nonzero scalar. Reverse the variables on
+the next step. The checker discards multiplicities by taking
+each squarefree factor once, also in the inseparable case.
+The resulting count exceeds \(d\lfloor1228/(a+b)\rfloor\)
+for a tested starting set in every remaining case.
+
+For example, at taps \((256,461,922)\) and \(q=256\) the
+bidegree is \((2,24)\), so the bound to beat is 47. Starting
+from \(X=1\), the four successive counts are
+\(24,25,576,573\). The second step alone would be inconclusive,
+but the fourth excludes height 47. The same counts occur at
+\(q=512,1024,2048\), since each new equation squares the
+\(X\) argument of the preceding one and squaring is bijective
+on the algebraic closure.
+
+\paragraph{Reproduction.}
+Build \path{scripts/check_1229_grid24.cpp} as indicated there.
+Run \path{scripts/check_1229_grid24.py} with
+\texttt{--census} pointing to the executable to replay the full
+scan. The optional \texttt{--jobs} sets the number of threads.
+The default Python check reads the positive nullities, recovers
+the curves, recomputes their kernel dimensions and checks all
+obstructions. The three columns of
+\path{data/degree-1229-grid24.txt} are the zero-based support
+index, \(j\) and the nullity. The checker also compares the
+smaller squares with the two earlier archives of
+Section~\ref{sec:1229-rational-21}.
