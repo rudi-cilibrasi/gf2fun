@@ -1,0 +1,80 @@
+\clearpage
+\section{Reusing short equations after fifteen trace classes}
+\label{sec:1229-q256-residual}
+
+\begin{theorem}
+All 134215680 degree-32 labels for the product and Seroussi
+roots can be expressed using 39849466 of these labels and
+the same 699252 linear norms.
+\end{theorem}
+
+Stop Section~\ref{sec:1229-q256-scored} after class 110.
+The first fifteen classes introduce 45808518 parameters and
+recover 7283546. Thus the first stage costs
+\[
+                     45808518-7283546=38524972 .
+\]
+It has 67948419 short pivots. The 24960103 unresolved labels
+lie in \(134215680-45808518-67948419=20458743\)
+free components.
+
+\paragraph{Keep the pending rows.}
+The previous reduction discarded the short equations that
+were still pending at this point. Here we keep all 368412.
+Use the final signed substitutions to express each row in
+the free representatives and already determined values.
+Add the signs at repeated representatives and remove zeros.
+There are 1117407 remaining entries. Each nonzero coefficient
+has absolute value at most five, hence is a unit modulo
+\(2^{1229}-1\). Thus a single remaining representative can
+always be recovered, including when it arose from several
+occurrences. A support list suffices to check this pivot rule.
+
+For the pole and cubic rows we keep every unresolved occurrence
+as before. Use the two denominator choices of
+Section~\ref{sec:1229-q256-shifted} and extend the numerator
+ranges. The following counts use the same byte convention.
+
+\clearpage
+\[
+\begin{array}{l|r|r}
+ (s,a)&\text{rows}&\text{cumulative entries}\\\hline
+ \text{poles}&15807211&193547211\\
+ \text{pending}&368412&194664618\\
+ (0,32)&2920917&227625122\\
+ (0,33)&2918798&260524310\\
+ (0,34)&2917166&293491920\\
+ (0,35)&2921346&326469728\\
+ (0,36)&2919660&359425307\\
+ (0,37)&2916085&392369463\\
+ (0,38)&2919257&425344876\\
+ (0,39)&2916798&458253522\\
+ (1,32)&2919440&491251371\\
+ (1,33)&2922641&524240901\\
+ (1,34)&2918158&557170381\\
+ (1,35)&2918126&590087847
+\end{array}
+\]
+Supply the 1324494 representatives indicated by
+\path{data/degree-1229-q256-fifteen.bin.gz}, in increasing
+mask order with the low bit first in each byte.
+Successively solving rows with one remaining entry reaches
+20456313 representatives including those supplied.
+The displayed system therefore gives 19131819 new pivots.
+All 2430 remaining representatives have isolating pencils
+by the search of Section~\ref{sec:1229-q256-cubic}.
+The first successful codes sum to 3947494.
+
+The bitmap was found by grouping unknowns linked by rows
+with two remaining entries. When no singleton was available,
+we supplied a representative of a group with greatest sum
+of original column degrees. This choice only affects discovery.
+The verifier starts with the entire bitmap and checks every
+pivot independently of the selection procedure.
+
+Hence the total is \(38524972+1324494=39849466\), saving 109240
+inputs over sixteen classes. Both orders remain open.
+Rebuild the trace and block programs and run
+\path{scripts/check_1229_q256_cubic.py} with
+\texttt{--classes 15}. The \texttt{--residual} option passes
+the collected supports from the trace program to the block program.

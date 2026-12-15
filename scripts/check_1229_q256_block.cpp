@@ -368,6 +368,24 @@ int tail(int argc, char **argv) {
     const bool seeded = std::string(argv[1]) == "--seed";
     bool shift = false;
     for (int j = 4; j < argc - seeded; j++) {
+        if (std::string(argv[j]) == "--residual") {
+            check(j == 4 && j + 1 < argc - seeded);
+            std::ifstream pending(argv[++j], std::ios::binary);
+            check(bool(pending));
+            U len, count = 0;
+            while (pending.read((char *)&len, sizeof len)) {
+                check(2 <= len && len <= 5);
+                row.resize(len);
+                check(bool(pending.read((char *)row.data(), len * sizeof(U))));
+                for (U column : row)
+                    check(column < n);
+                system.add(row);
+                ++count;
+            }
+            check(pending.eof() && pending.gcount() == 0);
+            cout << "residual " << count << " cumulative " << system.incidence.size() << endl;
+            continue;
+        }
         if (std::string(argv[j]) == "--shift") {
             check(!shift && j + 1 < argc - seeded);
             shift = true;

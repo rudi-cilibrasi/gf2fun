@@ -349,12 +349,18 @@ U recover(bool minimum, bool mixed, bool scored, Forest &g, U a, const std::stri
 }
 int main(int argc, char **argv) {
     std::string maps, hits;
-    std::string roots;
+    std::string roots, residual;
+    if (argc > 2 && std::string(argv[1]) == "--residual") {
+        residual = argv[2];
+        argv += 2;
+        argc -= 2;
+    }
     if (argc > 2 && std::string(argv[1]) == "--components") {
         roots = argv[2];
         argv += 2;
         argc -= 2;
     }
+    check(residual.empty() || !roots.empty());
     bool scored = argc > 1 && std::string(argv[1]) == "--scored";
     bool mixed = scored || (argc > 1 && std::string(argv[1]) == "--mixed");
     if (mixed) {
@@ -482,6 +488,29 @@ int main(int argc, char **argv) {
             values[i] = v;
             nonzero += v != 0;
             free += (v >> 1) == i;
+        }
+        if (!residual.empty()) {
+            // Number the surviving roots in mask order, starting at zero.
+            std::vector<U> number(values.size());
+            U next = 0;
+            for (U i = 1; i < values.size(); ++i)
+                if ((values[i] >> 1) == i)
+                    number[i] = next++;
+            check(next == free);
+            std::ofstream pending(residual, std::ios::binary);
+            for (const Row &r : g.pending) {
+                Row id{};
+                int c[5] = {};
+                U k = g.collect(r, id, c);
+                check(2 <= k && k <= id.size());
+                for (U j = 0; j < k; ++j) {
+                    check(c[j] && std::abs(c[j]) <= 5 && (values[id[j]] >> 1) == id[j]);
+                    id[j] = number[id[j]];
+                }
+                pending.write((char *)&k, sizeof k);
+                pending.write((char *)id.data(), k * sizeof(U));
+            }
+            check(bool(pending.flush()));
         }
         std::ofstream out(roots, std::ios::binary);
         check(bool(out.write((char *)values.data(), values.size() * 4).flush()));
