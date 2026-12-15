@@ -332,6 +332,8 @@ Does every positive degree $n$ have a primitive polynomial over $\mathbb F_2$ wi
 
 **Delete four consecutive conjugates in degree 1,229.** Distinctness of the products of 198 remaining conjugates still characterizes primitivity. Each nonprimitive four-test survivor gives more than 97 trillion disjoint collisions after the deletions. [Proof](results.pdf#page=1700) · [Certificate](data/degree-1229-four-consecutive.json) · [Verifier](scripts/check_1229_four_consecutive.py)
 
+**Delete conjugates at any cyclic shift of positions 0, 2, 3, 4, 5.** The rank-198 primitivity criterion in degree 1,229 still works. A nonprimitive survivor gives over seven trillion disjoint collisions after these deletions. [Proof](results.pdf#page=1704) · [Certificate](data/degree-1229-five-deletions.json) · [Verifier](scripts/check_1229_five_deletions.py)
+
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 
 **In every sufficiently large degree $n$, at least $2^{0.54429n}$ primitive binary polynomials have at most $0.219019n$ terms.** The same count holds within that many coefficient changes of any monic constant-one template. Combining two distributions and permuting their positions allows the proof to bound both Fourier generating functions at the same angle. [Proof](results.pdf#page=1122) · [Interval bounds and exact checks](scripts/check_rotated_shells.py)

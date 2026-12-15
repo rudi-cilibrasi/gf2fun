@@ -25,9 +25,8 @@ def digit(x, p):
     return int(p < 6*x < 2*p)-int(4*p < 6*x < 5*p)
 
 
-def potential(a, lam, u):
-    grid = 2*len(u)
-    require(grid == 3072 and len(a) == 80 and lam >= 0, 'dimensions')
+def potential(a, lam, u, *, cap=396, grid=3072, target=966000, allowed=None):
+    require(2*len(u) == grid and len(a) == 80 and lam >= 0, 'dimensions')
     ctx.prec = 96
     lower = [round(float((2*arb.pi()*i/grid).cos()*10**12))-1
              for i in range(grid)]
@@ -38,20 +37,24 @@ def potential(a, lam, u):
     minimum = 10**12
     for i in range(grid):
         x = 2*i+1
-        bits = [abs(digit((x << j) % (2*grid), 2*grid)) for j in range(5)]
-        if bits == [1, 0, 0, 0, 0]:
+        digits = [digit((x << j) % (2*grid), 2*grid) for j in range(7)]
+        if allowed is None:
+            skip = list(map(abs, digits[:5])) == [1, 0, 0, 0, 0]
+        else:
+            skip = allowed(digits)
+        if skip:
             continue
         for j in (i, i+1):
             cosine = sum(c*(lower[j*k % grid]+(3 if c < 0 else 0))
                          for k, c in zip(range(1, 160, 2), a))
-            minimum = min(minimum, cosine//10**12 + lam*(N*bits[0]-396)//N
+            minimum = min(minimum, cosine//10**12 + lam*(N*abs(digits[0])-cap)//N
                           + (v[j % grid]-v[2*j % grid])//2)
     loss = sum(abs(c)*k*k for k, c in zip(range(1, 160, 2), a))*5//grid**2+1
     print('Endpoints', minimum, 'interpolation loss at most', loss)
-    require(minimum-loss >= 966000, 'interpolation bound')
+    require(minimum-loss >= target, 'interpolation bound')
 
 
-def fourth(a):
+def moments(a):
     # Work with twice the real cosine polynomial.
     f = {sign*k: c for k, c in zip(range(1, 160, 2), a) for sign in (-1, 1)}
     pairs = Counter()
@@ -63,6 +66,11 @@ def fourth(a):
                 for s, b in pairs.items() if s)
     second = N*pairs[0]
     moment = N*sum(x*x for x in pairs.values())+6*comb(N, 2)*pairs[0]**2+6*N*cross
+    return second, moment
+
+
+def fourth(a):
+    second, moment = moments(a)
     threshold = 2*N*966000
     require(threshold**2 > second > 0 and moment > second**2, 'moment range')
     require((moment-second**2)*10**7 < 404*(threshold**2-second)**2, 'tail')
@@ -70,7 +78,7 @@ def fourth(a):
     print('Second and fourth moments', second, moment)
 
 
-def known(p, j):
+def known(p, j, offsets=(0, 1, 2, 3)):
     # Digits are ordered from high exponents to low exponents.
     d = [digit(j*pow(2, i-1, p) % p, p) for i in range(N)]
     target = j*(GROUP//p)
@@ -88,8 +96,8 @@ def known(p, j):
         if c and not d[k] and d.count(-c) < 198:
             d[k], d[i] = c, -c
     require(value() == target and d.count(1) == d.count(-1) == 198, 'known pair')
-    gap = next(i for i in range(N) if not any((d+d)[i:i+4]))
-    print('Known multiplier', j, 'empty run starts at', gap)
+    gap = next(i for i in range(N) if not any(d[(i+t) % N] for t in offsets))
+    print('Known multiplier', j, 'deletion pattern starts at', gap)
 
 
 def main():

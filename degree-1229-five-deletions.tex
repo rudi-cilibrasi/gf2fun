@@ -1,0 +1,122 @@
+\clearpage
+\section{Five deletions in the rank-198 test}
+\label{sec:1229-five-deletions}
+
+\begin{theorem}
+For a binary element \(r\) of degree \(n=1229\), delete
+the conjugates \(r^{2^i}\) at any cyclic translate of
+\[
+                         \{0,2,3,4,5\}.
+\]
+Then \(r\) is primitive exactly when all products of 198
+distinct remaining conjugates are different. Comparing
+disjoint sets suffices. At every single rank from 198 to
+1026 distinctness of all products also tests primitivity.
+
+A nonprimitive survivor of the four known prime tests
+gives more than \(4.83\cdot10^{17}\) unordered disjoint
+collisions at rank 198 before deletion and more than
+\(7\cdot10^{12}\) afterwards.
+\end{theorem}
+
+\paragraph{Choosing the sign.}
+Use the notation of Section~\ref{sec:1229-four-consecutive}.
+Read the nonadjacent digits from high exponents to low,
+so the prescribed offsets in reading order are
+\(D=\{0,1,2,3,5\}\). Orient the signs so that the positive
+count is at least the negative count, negating the multiplier
+modulo \(p\) if necessary. Call a seven-digit window safe if
+\[
+ d_i=0\quad(i\in D),\qquad (d_4,d_6)\ne(-1,1),
+\]
+where indices in this display are relative to the window.
+
+After this choice only positive digits might need reduction.
+In a short or long exchange every newly occupied position
+was a zero flanked by two nonzero digits. This excludes
+offsets 0 through 3. If offset 5 were newly occupied as the
+first zero of an exchange, the forbidden sign pair would
+occur. As the second zero of a long exchange it would
+require a nonzero digit at offset 2. Thus a safe window
+protects all five positions during the exchanges.
+
+\clearpage
+\paragraph{Two certificates.}
+For \(p\mid C\) prime, use the multiplier estimate in
+Section~\ref{sec:1229-balanced-198} before imposing any
+lower weight cutoff. More than \(0.0001614p-1\) nonzero
+multipliers satisfy
+\[
+             W\le396,\qquad P-T_+\le198,\qquad Q-T_-\le198.
+\]
+The frequency separation is unconditional by
+Section~\ref{sec:1229-sharp-198}.
+
+Use the two integer records in
+\path{data/degree-1229-five-deletions.json}.
+For each record use the cosine polynomial \(f\) of
+Section~\ref{sec:1229-four-consecutive}, a grid of size
+\(g\), and a linear potential \(u\) on the grid of size \(g/2\).
+The endpoint and interpolation checks certify
+\[
+  f(x)+\lambda(|d(x)|-b/n)+u(x)-u(2x)\ge t
+\]
+on the indicated cells. The first record uses every cell.
+The second omits precisely those with a safe window starting
+at \(x\). The seven digits are constant on each open cell
+since both grid sizes \(g\) are multiples of \(6\cdot2^6\).
+\[
+\begin{array}{r|r|r|r|r|r}
+ b&g&\text{endpoint lower bound}&\text{loss bound}&t&
+ \text{tail bound}\\\hline
+ 201&3072&999995&24643&975000&0.0000023\\
+ 396&6144&999994&13032&986000&0.0001560
+\end{array}
+\]
+For a word of weight at most \(b\) visiting only checked
+cells, the orbit sum \(X=2\sum_i f(x_i)\) is at least \(2nt\).
+The last column bounds the probability of this inequality
+using the same exact second and fourth moment formulas.
+The second record has an important symmetry. Its potential
+can distinguish opposite signs, but the orbit sum uses only
+cosines. Thus \(X(j)=X(-j)\). If the chosen orientation
+has no safe window then the original multiplier already
+satisfies the tail inequality. We pay the second bound only once.
+
+\clearpage
+\paragraph{Counting and padding.}
+The first certificate excludes weight at most 201 at a cost
+below \(0.0000023p\). This leaves more than
+\(0.0001591p-1\) multipliers before requesting a safe window,
+and more than \(0.0000031p-1\) after requesting one.
+
+In both cases perform the exchanges until both counts are
+at most 198, preserving \(W\). Increase each deficient
+count to 198 by splitting an opposite digit into two as in
+Section~\ref{sec:1229-four-consecutive}. For each required
+increase there are \(W-198\ge4\) spare choices. Indeed,
+without exchanges each original digit has a zero immediately
+above it. With exchanges, the 198 remaining positive digits
+still have such zeros and only the negative count can need
+an increase. At most two choices can conflict with the
+protected positions. The digit to split would have to lie
+immediately below one of the two deleted runs. This proves
+that both exact counts can be attained.
+
+A pair determines the original multiplier up to sign.
+After requesting a safe window, allow also for \(n\) rotations
+to put the window at the prescribed position. The prime
+bound \(J\) of Section~\ref{sec:1229-order-358840} gives
+\[
+ \frac{0.0001591J-1}{2}>4.83\cdot10^{17},\qquad
+ \frac{0.0000031J-1}{2n}>7\cdot10^{12}.
+\]
+For the known primes the verifier constructs the same
+four pairs as in the preceding section and checks the
+new deletion pattern directly. Appending common positions
+gives all ranks through \(1229-5-198=1026\). Distinctness
+for primitive elements again follows by binary expansion.
+
+Run \path{scripts/check_1229_five_deletions.py}.
+The reduction in the number of available positions still
+leaves an impractical enumeration.
