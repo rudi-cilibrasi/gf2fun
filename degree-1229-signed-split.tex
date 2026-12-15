@@ -1,0 +1,138 @@
+\clearpage
+\section{Deterministic splitting from a bounded signed return}
+\label{sec:1229-signed-split}
+
+For any irreducible degree-1229 binary pentanomial root
+\(r\) put \(w=r^K\), \(d=\ord(w)>1\), with
+\(2^{1229}-1=KC\) as before. Let \(m>0\) be a common
+signed return for all primes \(a\le2^b\), meaning that
+\(a^m\) modulo \(d\) is a signed power of two, possibly
+different for each \(a\). Write \(N=2458m\).
+
+\begin{theorem}
+In each row, if \(N\le2^t\) the exact order of \(r\)
+can be recovered deterministically given \(m\), without
+factoring \(m\) or assuming GRH.
+\[
+\begin{array}{r|rrrrr}
+ b&52&60&64&68&72\\
+ t&141&166&178&191&203
+\end{array}
+\]
+If \(\gcd(m,2458)=1\) then \(d\) is a prime power.
+If also \(\gcd(m,C)=1\) then \(d\) is prime.
+\end{theorem}
+
+For example the last row covers every positive
+\(m\le2^{191}\). As before the number of signed classes
+in the joint orbit is a valid return. The guarantee also
+allows nonminimal returns. This uses a very large set of
+maps and we do not have this time for a sparse projection.
+
+\clearpage
+\paragraph{Lower bound on two-prime projections.}
+For a product \(v=pq\) of two primes of \(C\), possibly
+equal, put \(R=\min(\sqrt v,2^t)\). Let \(H_v\) be generated
+by minus one and the primes through \(2^b\) in the units
+modulo \(v\). We claim
+\[
+             |H_v|>\frac{\min(v,2^{2t})}{2458}.
+\]
+Use positive reduced fractions with coordinates through
+\(R\), and negative ones through \(R/2\), using only the
+given primes. Same-sign cross differences have absolute
+value below \(v\). Opposite-sign cross sums are at most
+\(R^2\) and cannot equal \(v\). Equality would require
+both positive coordinates to be \(R>1\), contrary to
+coprimality. Thus these fractions give distinct members.
+
+For \(f\) of Section~\ref{sec:1229-orbit-gap} with
+smoothness \(2^b\), the coprime fraction count gives
+\[
+          |H_v|\ \ge\ R^2(f_t^2/4+f_{t-1}^2/16).
+\]
+Here \(f_i=1\) through \(b\) and
+\(if_i=\sum_{j=12}^{b-4} f_{i-j}\) thereafter.
+In table order the floors of the reciprocals of the
+parenthesized quantities are
+\(2450,2429,2334,2413,2331\). This proves the claim.
+
+\paragraph{The main restriction.}
+For any such \(v\mid d\) the \(m\)-th power map on
+\(H_v\) has image of size at most 2458, since every
+generator maps into \(\langle-1,2\rangle\).
+Its kernel has size at most \(m^2\) by the structure of
+the unit group. Hence \(|H_v|\le N^2/2458\), so necessarily
+\(v<N^2\) and the index of \(H_v\) is below 2458.
+
+\clearpage
+If \(p\ne q\) and \(m\) is coprime to 2458, the \(m\)-th
+powers in the full unit group contain all pairs of
+signed powers of two by the Chinese remainder theorem.
+The image from \(H_v\) contains at most the diagonal
+among them. The index is therefore at least 2458,
+a contradiction. This proves the prime power assertion.
+For \(v=p^2\mid d\) the full unit group has order
+\(p(p-1)\). Index below \(2458<p\) forces
+\(p\mid |H_v|\), hence \(p\mid m\) by the bound on the
+image and the fact that the kernel has exponent dividing
+\(m\). This proves the second assertion.
+
+\paragraph{Deterministic separation.}
+Start with \(C\) and retain
+\[
+                 g=\gcd(C,\ a^N-1\ (2\le a\le2^b)).
+\]
+Every integer in the range is a product of the allowed
+primes, so \(d\mid g\). Apply the splits of
+Section~\ref{sec:1229-one-map} for these bases with the
+common exponent \(N\), using both 2 and 1229.
+Suppose distinct primes \(p,q\mid g\) stay in the same
+block. We no longer assume \(v=pq\) divides \(d\).
+
+Put \(u=\gcd(p-1,N)\), \(z=\gcd(q-1,N)\).
+The two local groups killed by \(N\) are cyclic of
+orders \(u,z\), each divisible by 2458. We show
+\[
+               |H_v|\le uz/2458 .
+\]
+The generators belong to the product of these local
+groups. We prove that its subgroup \(H_v\) has index
+divisible by each \(\ell=2,1229\).
+
+\clearpage
+Write \(e=\max(v_\ell(u),v_\ell(z))\) and let
+\(D=N/\ell^{v_\ell(N)-e+1}\). Raising to \(D\) kills
+the prime-to-\(\ell\) parts and has image of order
+\(\ell\) at a coordinate attaining the maximum.
+If just one coordinate attains it, the other image is
+trivial. Since the split at this exponent did not
+distinguish the two primes, every tested generator maps
+to the identity in both coordinates. If both attain it,
+the image of the full product has size \(\ell^2\),
+but each generator has equal labels at the two primes,
+so the image from \(H_v\) has size at most \(\ell\).
+Minus one also has matching labels. In either case the
+index is divisible by \(\ell\).
+
+This proves the upper bound, which contradicts the
+lower bound since
+\[
+        uz\le\min((p-1)(q-1),N^2)
+                          \le\min(v,2^{2t}).
+\]
+All final blocks are prime powers. Saturation during
+the splits keeps each local power intact. One can
+interleave filtering and splitting and stop as soon
+as all remaining blocks are certified. Restore \(K\)
+and strip the resulting factored multiple of the root
+order by powering as before.
+
+\paragraph{Checks.}
+\path{scripts/check_1229_signed_split.py} verifies the
+rational inequalities and recovers order \(36871\cdot46703\)
+on a power of the Product root. It also separates
+\(36871^2\cdot46703\) with redundant factors of 2458 in
+the time. Both controls finish by base three.
+Use \texttt{--time} for the raw return and
+\texttt{--bits} for the row \(b\).

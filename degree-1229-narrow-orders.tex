@@ -1,0 +1,93 @@
+\clearpage
+\section{The first possible orders and their cubing periods}
+\label{sec:1229-narrow-orders}
+
+For \(2^{1229}-1=KC\), use
+\[
+ U=999914523617577786,\qquad V=3111114523417208526,
+ \qquad J=1+7374U .
+\]
+Let \(r\) be any of the 639144 four-test survivors'
+roots and let \(T\) be its cubing period up to inversion
+and conjugacy. Put \(S=2458A\) as in
+Section~\ref{sec:1229-period-gap}.
+
+\begin{theorem}
+Every prime of \(C\) exceeds \(7373369697156018593965\).
+Thus \(\ord(r)=Kd>2^{359.120}\). In the range
+\(\ord(r)\le K(1+2458V)\), which extends beyond
+\(2^{359.173}\), the exact period determines the order by
+\[
+         \ord(r)=K(1+3T/A),\qquad T=Sq.
+\]
+Here \(q\) is a prime in \((U,V/3]\) congruent to
+13, 29 or 53 modulo 60. The ordinary cubing period
+is also \(T\).
+\end{theorem}
+
+For composite \(d\) we have \(Kd>KJ^2>2^{431.763}\).
+For prime \(d\) when \(\Omega(C)=12\) we have
+\(Kd<KC/J^{11}<2^{429.930}\).
+For \(Kd\le K(1+9\cdot2458U)\), a range extending
+beyond \(2^{360.705}\), the period avoids the whole
+interval \([2^{310.483},2^{310.534}]\).
+
+\clearpage
+\paragraph{Three additional prefixes.}
+For the base \(z=3^{2458\operatorname{lcm}(1,\ldots,3842)}\)
+modulo \(C\), extend the partial intervals of
+Section~\ref{sec:1229-period-gap} as follows.
+\[
+\begin{array}{rr}
+2997999997821140094&3035714523727133466\\
+3035699997666177624&3073414523572170996\\
+3073399997511215154&3111114523417208526
+\end{array}
+\]
+The first 49 products in each case are units. The intervals
+overlap one another and continue the previous endpoint
+\(2998014523882095936\). The remaining 39 shifts allow
+only \(8,11,13,14\bmod15\) for a prime order through \(V\).
+The complete coverage through \(U\) is from
+Section~\ref{sec:1229-ranked}.
+
+Take a prime \(p\mid C\) through \(1+9\cdot2458U<2^{76}\).
+As in Section~\ref{sec:1229-period-gap}, we have
+\(p=1+2458tq\), with \(q=\ord_p(z)>U\) prime.
+Thus \(t<9\). The order of two is odd, excluding
+\(t=2,6\) by the quadratic character of two.
+If \(t=1\), then \(q>V\), since otherwise \(p\) has
+a factor three or five in each permitted class.
+Since \(3U<V<4U\), this proves \(p>J\).
+
+In the narrower range \(p\le1+2458V\) only \(t=3\)
+remains. Requiring \(p\equiv\pm1\bmod8\) and
+\(\gcd(p,15)=1\) in the permitted classes gives
+\(q\equiv13,29,53\bmod60\).
+
+\clearpage
+\paragraph{Reading the order from the period.}
+Within the larger range \(d\le1+9\cdot2458U<J^2\)
+we have \(d=p\) prime. Every possible \(t\) divides
+\(A\), and none of its prime factors lies in \((U,9U)\).
+The order of \(3^{2458}\) modulo \(p\) divides \(tq\)
+and is divisible by \(q\), so \(3^S\) has order \(q\)
+there. On the known part, \(S\) is the ordinary and
+signed period by Section~\ref{sec:1229-cube-period}.
+A signed return at a multiple of \(S\) must be ordinary
+since the action of inversion and conjugacy on the
+known part is free. Thus \(T=Sq\), giving the formula
+in the narrow range.
+
+For \(t\ge3\) we have \(q<3U\) by primality and the
+upper bound on \(tq\). For \(t=1\) we have \(q>V\).
+The stated gap follows from
+\[
+         3SU<2^{310.483}<2^{310.534}<SV .
+\]
+No measured period of a survivor is assumed.
+
+\path{scripts/check_1229_narrow_orders.py} checks the
+products, residues and numerical bounds. Use
+\texttt{--replay} with \texttt{--ecm} pointing to
+GMP-ECM to regenerate all three prefixes.
