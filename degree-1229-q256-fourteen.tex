@@ -1,0 +1,46 @@
+\clearpage
+\section{Stopping at fourteen trace classes}
+\label{sec:1229-q256-fourteen}
+
+\begin{theorem}
+For the product and Seroussi roots together, 39786587
+degree-32 inputs and 699252 linear norms suffice for
+the 134215680 degree-32 labels.
+\end{theorem}
+
+Repeat Section~\ref{sec:1229-q256-residual} through class 51.
+The fourteen classes cost \(44169062-6671053=37498009\)
+inputs. The 65856637 short pivots leave
+\(134215680-44169062-65856637=24189981\) free representatives
+among 30012196 unresolved labels. Project the same pencil
+families and retain the pending short equations as before.
+\[
+\begin{array}{l|r|r}
+ (s,a)&\text{rows}&\text{cumulative entries}\\\hline
+ \text{poles}&15807211&232711182\\
+ \text{pending}&585793&234492195\\
+ (0,32)&2920917&274139801\\
+ (0,33)&2918798&313705740\\
+ (0,34)&2917166&353330206\\
+ (0,35)&2921346&392986104\\
+ (0,36)&2919660&432607343\\
+ (0,37)&2916085&472252326\\
+ (0,38)&2919257&511899347\\
+ (0,39)&2916798&551472507\\
+ (1,32)&2919440&591164949\\
+ (1,33)&2922641&630860424\\
+ (1,34)&2918158&670466010\\
+ (1,35)&2918126&710075409
+\end{array}
+\]
+Supply the 2288578 representatives of
+\path{data/degree-1229-q256-fourteen.bin.gz} in the same
+bitmap convention. Solving for single remaining entries
+recovers 21898601 more, reaching 24187179. The isolating
+pencil search succeeds for all 2802 others, with first
+codes summing to 4522537.
+
+The total \(37498009+2288578=39786587\) saves 62879 inputs
+over fifteen classes. Verify with
+\path{scripts/check_1229_q256_cubic.py} and
+\texttt{--classes 14}. Both orders remain open.

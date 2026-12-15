@@ -326,6 +326,8 @@ Updated 14 December 2026. Every positive degree through 1,228 has a verified pri
 
 **One order grid now covers twelve random samples given a cubing return.** The width is 640,966. The test decides primitivity with failure probability below $2^{-128}$ if the cofactor has at least twelve prime factors counted with multiplicity. A return time is still needed. [Proof](results.pdf#page=1696) · [Verifier](scripts/check_1229_shared_grid.py)
 
+**The product and Seroussi reductions now use 39,786,587 degree-32 inputs and 699,252 linear norms.** Fourteen trace classes save another 62,879 inputs. [Proof](results.pdf#page=1699) · [Bitmap](data/degree-1229-q256-fourteen.bin.gz) · [Verifier](scripts/check_1229_q256_cubic.py) with `--classes 14`
+
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 
 **In every sufficiently large degree $n$, at least $2^{0.54429n}$ primitive binary polynomials have at most $0.219019n$ terms.** The same count holds within that many coefficient changes of any monic constant-one template. Combining two distributions and permuting their positions allows the proof to bound both Fourier generating functions at the same angle. [Proof](results.pdf#page=1122) · [Interval bounds and exact checks](scripts/check_rotated_shells.py)

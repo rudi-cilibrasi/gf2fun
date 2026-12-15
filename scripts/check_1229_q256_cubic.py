@@ -1,9 +1,9 @@
-"""Verify the degree-1229 reduction with cubic pencils after 15 through 19 trace classes.
+"""Verify the degree-1229 reduction with cubic pencils after 14 through 19 trace classes.
 
 Build target, block, coverage and trace as in the preceding trace replay.
 Pass their paths, then the bulk, paired, coverage and completion directories
 and the --output directory of the scored trace replay. Use --hits for
-previously scanned cubic files. For --classes 15 or 16 place shifted streams in
+previously scanned cubic files. For --classes 14 through 16 place shifted streams in
 the same directory with names shift32, shift33, ... if using --hits.
 Requires a little-endian host.
 """
@@ -35,6 +35,24 @@ SHIFTED = (
 )
 
 EXPECTED = {
+    14: [
+            'columns 24189981 poles 232711182',
+            'residual 585793 cumulative 234492195',
+            'cubic 2920917 cumulative 274139801',
+            'cubic 2918798 cumulative 313705740',
+            'cubic 2917166 cumulative 353330206',
+            'cubic 2921346 cumulative 392986104',
+            'cubic 2919660 cumulative 432607343',
+            'cubic 2916085 cumulative 472252326',
+            'cubic 2919257 cumulative 511899347',
+            'cubic 2916798 cumulative 551472507',
+            'cubic 2919440 cumulative 591164949',
+            'cubic 2922641 cumulative 630860424',
+            'cubic 2918158 cumulative 670466010',
+            'cubic 2918126 cumulative 710075409',
+            'supplied 2288578',
+            'pivots 24187179 remaining 2802',
+            'isolated 2802 code sum 4522537 left 0'],
     15: [
             'columns 20458743 poles 193547211',
             'residual 368412 cumulative 194664618',
@@ -96,6 +114,10 @@ EXPECTED = {
 
 # Signed forest, quartic table and projected pole rows.
 PROJECTIONS = {
+    14: (
+        '9b98b0eee20ffe377acbbf97ffecd12237a24ecae469b35d130cf5f2fe675e85',
+        'ded3eedb9d17b4dc990975273f097c240a10a421ef37615a47a84f2c4e33c3fa',
+        '2ce0fa8baefbccab08d327419ad64a95cbaf6245c7d25c490620bb8f844e54e3'),
     15: (
         '7bb175d1409e719f39d7337e38e3e7f70263b0c6aa225a70d8d13cd3608371fe',
         '6f280b88189160ed7a9570729e5ba993fdb9fa58df399c3c060ce31029e3a35a',
@@ -117,7 +139,7 @@ PROJECTIONS = {
         'c9f2d9b78fc4dcfd523ccaac9c4974bdaef9ee2b95d591c97a9c45d8893631f6',
         'ae12ba23792ec7afe7ef7a65e9774bc924d4ef57585cb300d4a3ff2d54b3ae93'),
 }
-COUNTS = {15: (45808518, 7283546), 16: (47252807, 7891731), 17: (48528149, 8494080), 18: (49653537, 9088170), 19: (50648376, 9672305)}
+COUNTS = {14: (44169062, 6671053), 15: (45808518, 7283546), 16: (47252807, 7891731), 17: (48528149, 8494080), 18: (49653537, 9088170), 19: (50648376, 9672305)}
 
 
 def run(args, path):
@@ -140,7 +162,7 @@ def run(args, path):
         recovered += max(MIXED[a][3], SCORED[a])
     roots = path/'roots'
     residual = path/'residual'
-    export = ['--residual', residual] if args.classes == 15 else []
+    export = ['--residual', residual] if args.classes <= 15 else []
     output = subprocess.check_output([args.trace.resolve(), *export, '--components', roots, '--ordered',
                                       cubic, full, table, block, path/'tags', *streams], text=True)
     print(output, end='', flush=True)
@@ -155,8 +177,9 @@ def run(args, path):
     check_digest(rows, PROJECTIONS[args.classes][2])
     hits = list(export)
     if export:
-        check_digest(residual, '0e5fe21464c60a903397b58c18cfb1be634c8bbce23445f875810b2ec7b2b406')
-    cubic_count, shift_count = {15: (8, 4), 16: (7, 1), 17: (6, 0),
+        check_digest(residual, {14: '3fd0c0a2ab577fbf46a5935d1669f9afe53ee1062a7047d13c44026a00c79e12',
+                                15: '0e5fe21464c60a903397b58c18cfb1be634c8bbce23445f875810b2ec7b2b406'}[args.classes])
+    cubic_count, shift_count = {14: (8, 4), 15: (8, 4), 16: (7, 1), 17: (6, 0),
                                 18: (4, 0), 19: (2, 0)}[args.classes]
     for prefix, flag, digests in [('hit', '--cubic', HITS[:cubic_count]),
                                   ('shift', '--shift', SHIFTED[:shift_count])]:
@@ -173,7 +196,7 @@ def run(args, path):
             hits.append(hit)
     inputs = 0
     if shorter:
-        name = {15: 'fifteen', 16: 'sixteen', 17: 'seventeen', 18: 'inputs'}[args.classes]
+        name = {14: 'fourteen', 15: 'fifteen', 16: 'sixteen', 17: 'seventeen', 18: 'inputs'}[args.classes]
         cert = Path(__file__).resolve().parents[1]/f'data/degree-1229-q256-{name}.bin.gz'
         supplied = path/'supplied'
         bitmap = gzip.decompress(cert.read_bytes())
