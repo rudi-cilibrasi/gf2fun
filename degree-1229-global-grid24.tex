@@ -1,0 +1,214 @@
+\clearpage
+\section{Conjugate pairs through height 24 and exact image counts}
+\label{sec:1229-global-grid24}
+
+Section~\ref{sec:1229-all-shifts} found the minimum
+separated height using grids through side 19.
+We extend the grid computation to side 24 for every
+shift from seven through 614.
+Take \(r\) a root of any irreducible binary pentanomial
+of degree 1229 and work over a finite extension of the
+binary constants of degree coprime to 1229. Take
+\(-614\le k\le614\), interpreting \(2^k\) in the
+Frobenius action. Use the larger reduced degree for the
+height of each rational function.
+
+\begin{theorem}
+For nonconstant rational functions satisfying
+\[
+                   A(r)=B(r^{2^k}),
+\]
+exclude identities after exchanging the coordinates if
+necessary and substituting the positive Frobenius power.
+For \(7\le |k|\le614\) at least one height exceeds 24.
+\end{theorem}
+
+In the latter shift range one can instead ask for
+\(r=U(t)\), \(r^{2^k}=V(t)\) at a common parameter.
+The least maximum height is 21, attained only for
+\(|k|=11\) with taps \((234,644,878)\) up to reciprocity.
+Indeed every image of height at most 24 has a relation
+in the square of side 24 by elimination. The only
+rational cases are then given by
+Section~\ref{sec:1229-grid-genus} and the minimum by
+Section~\ref{sec:1229-rational-21}.
+
+\clearpage
+\paragraph{Extending the projection past a single gap.}
+Use the reduced powers \(v_j\) of
+Section~\ref{sec:1229-all-grids}, now for \(0\le j\le24\).
+A dependence implies
+\[
+              \sum_{j=0}^{24}P_j(T)v_j(T)=f(T)Q(T),
+              \qquad \deg Q\le23 ,
+\]
+since each \(P_j\) has degree at most 24 and each
+\(v_j\) has degree below 1229.
+Choose \(b\) from \(64,128,\ldots,512\) so that neither
+\(b\) nor \(b+704\) lies within 24 of any interior exponent
+of \(f\). The two endpoints 0 and 1229 of the support
+lie outside the window, and each interior tap forbids at
+most two choices. Use the window
+\[
+              W(v)=\sum_{i=0}^{703} [T^{b+i}]v\, Z^i.
+\]
+On \(fQ\) this gives \(W(f)Q(Z)\bmod Z^{704}\).
+On the left, in positions 25 through 703 the window
+gives the corresponding coefficients of
+\(\sum_{j=1}^{24} P_j(Z)W(v_j)\).
+
+Use series \(1,W(v_1),\ldots,W(v_{24})\), all of
+cost zero. Include \(W(f)\) at cost one if nonzero.
+A genuine dependence yields a projected one, since the
+free coefficient on 1 absorbs the first 25 positions.
+Some positive \(j\) must occur. Thus the elimination
+of Section~\ref{sec:1229-all-grids} applies, with
+degree allowance 24 minus the current cost. It tests
+at most \(25^2+24=649\) unknowns using 704 bits.
+
+\clearpage
+\paragraph{Census.}
+The scan uses 319583 reciprocal representatives and
+608 shifts \(7\le k\le614\). Of the 194306464 grids,
+964094 survived projection. Elimination of all
+625 columns in the full field gave exactly the 1466
+nonzero kernels already listed in
+\path{data/degree-1229-grid24.txt}, including their
+nullities. In particular every shift from 13 through
+614 gave an injective grid.
+
+Compile \path{scripts/check_1229_global_grid24.cpp} with
+NTL and OpenMP, and pass its executable to
+\path{scripts/check_1229_global_grid24.py} to replay
+the search. As for side twelve, inversion of both
+coordinates and exchange reduce the cases, and rank
+is unchanged by the allowed constants since the degree
+of \(r\) remains 1229. Clearing the denominators of
+a separated equation of heights at most 24 gives a
+nonzero relation on this grid. This excludes every
+new shift. Section~\ref{sec:1229-grid24} proves the
+assertions for the earlier shifts.
+
+\paragraph{Counting the resulting binary polynomials.}
+For a fixed \(r\), take all nonconstant binary rational
+functions \(A\) of height at most \(s\). Count the
+distinct minimal polynomials of \(A(r)\) up to
+reciprocity. Write
+\[
+          D_s=2^{2s}-2^{2\lfloor s/2\rfloor}.
+\]
+For \(1\le s\le18\) the count is \(D_s\).
+For \(19\le s\le24\) it is either \(D_s\) or \(D_s-3\).
+At 19 the smaller count occurs for exactly the fifteen
+classes of Section~\ref{sec:1229-all-shifts}. Both counts occur at every
+height from 19 through 24.
+
+\clearpage
+\paragraph{Why only three can be lost.}
+All evaluations have degree 1229, since no numerator,
+denominator or difference from a binary constant can
+vanish, and 1229 is prime. Count only separable
+functions since binary squares give conjugates and
+extraction of square roots terminates. The number of
+coprime pairs of nonzero binary polynomials of degrees
+through \(s\) is \(2^{2s+1}-1\). Indeed partition all
+\((2^{s+1}-1)^2\) pairs by the degree of the gcd and
+subtract twice the total at \(s-1\).
+Subtract the coprime pairs at \(\lfloor s/2\rfloor\)
+for squares and divide by two for inversion. This gives
+\(D_s\).
+
+Equality at the same input gives equality of functions
+by the degree bound after clearing denominators. At
+a positive shift at most five the specialized degree is
+at most \(33\cdot24<1229\), and a functional identity
+is impossible for separable functions. Thus every
+additional collision has shift six after exchange.
+
+Fix one such collision \(A(r)=B(r^{64})\), using
+inversion as needed. Choose an irreducible binary
+factor \(F(X,Y)\) of the cleared equation vanishing at
+\((r,r^{64})\). Every other collision polynomial
+contains the same factor. Otherwise the resultant
+with \(F\) in \(Y\) is nonzero of degree at most
+\(2\cdot24^2<1229\) and vanishes at \(r\).
+Also \(\deg_Y F\ge19\), since a smaller value gives
+specialized degree at most \(24+64\cdot18<1229\)
+with distinct powers.
+
+\clearpage
+In the function field of \(F\) write the coordinates
+as \(x,y\) and put
+\[
+                  E=\mathbb F_2(x)\cap\mathbb F_2(y).
+\]
+This contains \(A(x)=B(y)\). Since \(x,y\) generate
+the field, we have
+\[
+ 19\le [\mathbb F_2(x,y):\mathbb F_2(x)]
+ \le [\mathbb F_2(y):E]\le\deg B\le24 .
+\]
+The middle degree divides \(\deg B\), so
+\(E=\mathbb F_2(B(y))\). Every further collision gives
+another generator of \(E\), hence differs only by
+applying the same binary projectivity to both functions.
+
+The six projectivities give three pairs after quotienting
+by inversion. They are disjoint. Indeed the two
+projective orbits of functions could meet only if
+\(B=L\circ A\) for a binary projectivity \(L\). Then the
+shift by six on \(A(r)\) agrees with \(L^{-1}\).
+Its order divides six and also 1229, impossible at
+degree 1229. Thus exactly three classes are lost whenever
+there is a collision. At height 19 every exceptional
+pair from Section~\ref{sec:1229-q64-separated-models} is separable on both sides.
+Indeed the side of degree 19 is separable, and a square
+on the other side would give an impossible equation at
+shift five by taking square roots.
+
+For example \((2,6,15)\) gives
+\[
+       (r^{64})^{19}=(1+r^2+r^6+r^{15})/r^{13}.
+\]
+In contrast the Product taps \((27,50,77)\) have no
+relation at shift six through side 24, so give the full
+count. The verifier checks both examples.
+
+\clearpage
+\paragraph{Images passing the known tests.}
+For every four-test survivor \(r\), at least
+\[
+                     2^{44}-2^{24}-3
+\]
+distinct reciprocal classes from height at most 24
+pass all four tests. More generally at least
+\(2^{32}-2^{24}-3\) classes pass every prime-index
+test passed by \(r\), including the unknown ones.
+In particular the latter classes are primitive if
+\(r\) is primitive.
+
+Partition nonzero reduced fractions by removing their
+powers of \(T\). A fixed reduced pair \(A,B\), both with
+constant term one and degrees \(a,b\le24\), contributes
+\[
+             T^i A/B,\qquad b-24\le i\le24-a .
+\]
+These are exactly the allowable shifts. For each prime
+\(p\mid G=2^{1229}-1\) with \(r^{G/p}\ne1\), at most
+one of the shifts fails the same test. Indeed
+\(r^{G/p}\) has order \(p>49\), greater than the
+diameter of the index interval.
+
+After imposing at most \(2u\) such tests the number
+retained is therefore at least
+\(\max(0,49-a-b-2u)\). For pairs of degrees at most \(24-u\) this counts a full interval of
+height \(24-u\) when positive, and additional pairs
+outside that smaller square can be ignored. Summing
+over pairs with both degrees through \(24-u\) gives
+at least \(2^{2(24-u)+1}-1\) fractions. Discard at most
+\(2^{25}-1\) squares, divide by two for inversion, and
+subtract at most three for conjugacy. Take \(u=2\)
+for the four known primes and \(u=8\) for all primes
+passed by \(r\), since \(G\) has at most sixteen distinct
+prime factors. The argument does not decide which
+unknown tests \(r\) itself passes.

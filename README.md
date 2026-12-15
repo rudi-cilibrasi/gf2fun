@@ -478,7 +478,7 @@ Does every positive degree $n$ have a primitive polynomial over $\mathbb F_2$ wi
 
 **Under Dirichlet GRH, a common signed return on 10,168 odd prime maps determines the exact degree-1,229 root order deterministically.** The procedure uses at most 35,910 integer bases and allows one exceptional large prime. The verifier checks the recovered orders unconditionally. No such return is known for a sparse projection. [Proof](results.pdf#page=2046) · [Verifier](scripts/check_1229_deterministic_return.py)
 
-**Only twelve reciprocal pairs admit a nonidentity relation of bidegree at most $(12,12)$ between any two conjugate roots of an irreducible degree-1,229 pentanomial.** All twelve require shift nine up to exchange. The search tested 194,306,464 grids and checked the twelve kernels independently. [Proof](results.pdf#page=2050) · [Verifier](scripts/check_1229_all_grids.py)
+**Only twelve reciprocal pairs admit a nonidentity relation of bidegree at most $(12,12)$ between any two conjugate roots of an irreducible degree-1,229 pentanomial.** All twelve require shift nine up to exchange. This independent check of the earlier minimum tested 194,306,464 grids. [Proof](results.pdf#page=2050) · [Verifier](scripts/check_1229_all_grids.py)
 
 **The degree-1,229 Product root with taps $(27,50,77)$ and its inverse have order above $2^{368.017}$.** Two consecutive intervals gave five equal fingerprints and zero field matches. All planted controls passed. [Proof](results.pdf#page=2053) · [Verifier](scripts/check_1229_product_368.py)
 
@@ -490,7 +490,11 @@ Does every positive degree $n$ have a primitive polynomial over $\mathbb F_2$ wi
 
 **If the degree-1,229 cofactor has at least nine prime factors counted with multiplicity, any common signed return for primes through $2^{72}$ gives deterministic order recovery.** Without the factor-count hypothesis the guarantee holds through scaled time $2^{218}$. Both results use a subgroup index at most 2,360 for every product of two cofactor primes below $2^{436}$. [Proof](results.pdf#page=2066) · [Verifier](scripts/check_1229_nine_split.py)
 
-**A partial prime list reduces deterministic degree-1,229 order recovery to a common signed return on 6,541 odd maps.** At most 39 suitable prime divisors of the time suffice. Grouping by local subgroup order allows reconstruction from digits with no trial multipliers. The required time and list remain unknown. [Proof](results.pdf#page=2071) · [Verifier](scripts/check_1229_map_digits.py)
+**A partial prime list reduces deterministic degree-1,229 order recovery to a common signed return on 6,541 odd maps.** At most 32 suitable prime divisors of the time suffice. Grouping by local subgroup order allows reconstruction from digits with no trial multipliers. The required time and list remain unknown. [Proof](results.pdf#page=2071) · [Verifier](scripts/check_1229_map_digits.py)
+
+**The exact signed orbit size for prime maps through $2^{47}$ decides primitivity for every degree-1,229 four-test survivor by one comparison.** With maps through $2^{46}$ an additional interval of at most 23 integers suffices. The interval test also works through $2^{29}$ at much greater cost. The true orbit size is still required. [Proof](results.pdf#page=2077) · [Verifier](scripts/check_1229_orbit_window.py)
+
+**For every shift from 7 through 614, separated equations on degree-1,229 pentanomial roots require height above 24.** For each sparse root, binary rational functions through height 24 yield either 281,474,959,933,440 distinct minimal polynomials up to reciprocity or exactly three fewer. [Proof](results.pdf#page=2082) · [Verifier](scripts/check_1229_global_grid24.py)
 
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 

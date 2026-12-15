@@ -50,7 +50,8 @@ W = (isqrt(C)-1)//STEP
 def bounds():
     require(len(BASES) == 6542 and 2**16 < J and J**13 > C and gcd(C, pow(3, C-1, C)-1) == 1,
             "proper blocks")
-    require(1+STEP*U > 2**71 and W < 2**460 and 10**(7*40)*STEP**2 > C,
+    require(1+STEP*U > 2**71 and W < 2**460 and all(C**(s-1) < 10**(7*33*s)*STEP**(s*(s-1))
+                                      for s in range(2, 13)),
             "input limits")
     f = counts(16, 8)
     require(f[288] == 87835400326084877617 and f[-1].bit_length() == 346,

@@ -15,12 +15,12 @@ in
                          10^7<q<2^{460},
 \]
 one can recover the exact order of \(r\) deterministically.
-Some sublist of at most 39 primes always suffices.
+Some sublist of at most 32 primes always suffices.
 No multiplicities are needed. There is no hypothesis on
 \(\Omega(C)\), on the size of \(m\), or on GRH.
 \end{theorem}
 
-There is also a list of at most 39 auxiliary primes in
+There is also a list of at most 32 auxiliary primes in
 the same interval that suffices for deterministic recovery
 of the full factorization of \(C\) without a return.
 That variant uses very large exponents. Neither the return
@@ -62,12 +62,13 @@ every \(p\mid g\). For \(p\le\sqrt C\),
 Build a factored exponent \(E\) starting with 2458.
 For every supplied prime and every prime through \(10^7\),
 multiply by its largest power through \(W\) dividing
-\(m\). Then \(h_p\mid E\) for every such small prime
-of \(g\). For this conclusion only the prime divisors
-above \(10^7\) of the corresponding \(h_p/2458\) are
-needed. Their product is at most \(W\) for one such
-\(p\), and below \(C/2458^2\) for two or more.
-Both are below \((10^7)^{40}\).
+\(m\). Omit one occurrence of the largest prime of
+\(C\). For the remaining occurrences in \(g\) supply
+the primes above \(10^7\) in \(h_p/2458\). All these
+\(p\) are at most \(\sqrt C\), so \(h_p\mid E\).
+With \(s=\Omega(C)\), the product of the supplied primes
+is at most \(C^{(s-1)/s}/2458^{s-1}<(10^7)^{33}\),
+checked for \(2\le s\le12\).
 
 \clearpage
 \paragraph{Partition.}
@@ -91,7 +92,7 @@ Each \(B\) is a proper divisor of \(C\). Otherwise
 
 For the variant without a return take \(g=C\) and use
 the auxiliary prime divisors above \(10^7\) from the
-small primes of \(C\) itself. The same product bound
+prime occurrences of \(C\) after the same omission. The same product bound
 applies. In constructing \(E\) take the largest powers
 through \(W\) without the divisibility condition on \(m\).
 The remaining argument is identical.
