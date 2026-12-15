@@ -1,0 +1,139 @@
+\clearpage
+\section{Three sparse roots via three irreducible factors each}
+\label{sec:1229-three-blocks}
+
+Use the same \(r_i,g,H,G,q,h\) as in
+Section~\ref{sec:1229-free-lines}. We give substantially
+shorter explicit equations for these roots. This time the
+terminal masks can be regenerated individually. We make
+no assertion of primitivity for the individual factors
+in these particular lists.
+
+\begin{theorem}
+There are signed products \(Y_i\) of binary irreducibles
+evaluated at \(g\), with
+\[
+      r_i^{2^{j_i+20}}=g^{z_i}Y_i,\qquad \gcd(z_i,G)=1.
+\]
+The supports are disjoint. Their relative degrees over
+\(\mathbb F_{2^{20}}\) and their sizes are
+\[
+\begin{array}{c|r|r|c|r}
+ i&\text{taps}&j_i&\text{relative degrees}&\text{size}\\\hline
+ 1&(293,343,786)&1213&5&3176523\\
+ 2&(295,418,762)&775&6&2118711\\
+ 3&(314,355,396)&690&2,7&2118711
+\end{array}
+\]
+Thus \(7413945\) distinct logarithms suffice for all three
+orders. In each row the indices of \(r_i\) and \(Y_i\)
+are coprime divisors of \(C\).
+\end{theorem}
+
+\paragraph{Initial identities.}
+With \(R=r_i^{2^{j_i}}\), the binary polynomial \(A\) of
+degree 1200 satisfying \(A(g)=R g^s V(g)\) splits as follows.
+Each listed degree belongs to a distinct irreducible.
+\[
+\begin{array}{c|r|r|l|r}
+i&\text{index}&s&V\text{ in hex}&\text{degrees in }A\\\hline
+1&40759769&4941436&\mathtt{12f634a9f77}&400,400,400\\
+2&15965485&1935510&\mathtt{1d1e14cb725}&240,480,480\\
+3&18785955&2277465&\mathtt{1541464ab31}&80,560,560
+\end{array}
+\]
+Here the index is \(1229(s/149)+j_i\).
+Each \(V\) is a product of two degree-20 irreducibles.
+Using Section~\ref{sec:1229-complete-factor-base-logs}
+we recover \(b=s+\log_g V(g)\) and verify \(g^b\)
+by exponentiation. Hence \(R=g^{-b}A(g)\).
+
+\clearpage
+\paragraph{Search and verification.}
+In the search of Section~\ref{sec:1229-degree57}, replace
+the degree bounds \(1180,60\) by \(1200,40\). For each
+conjugate and shift, the 28 high zero coefficients and
+the leading one of \(A\) are affine constraints on \(V\).
+Screen \(V\) for factors of degrees dividing 20.
+To reject small factors of \(A\), take the gcd with
+\[
+            \prod_{k=17}^{32}(T^{2^k}+T)\pmod A.
+\]
+Every integer from 1 to 32 divides some \(k\) in that
+interval. For the surviving \(A\), modular squarings test
+\(T^{2^d}=T\bmod A\) at \(d=400,480,560\) as applicable.
+The final factorization checks the pattern. The proof only
+uses the three recorded identities.
+
+\paragraph{Two rounds.}
+For the three factors in increasing binary mask order the
+first pencil indices are
+\[
+\begin{array}{c|rrr|r|r|r}
+i&\multicolumn{3}{c|}{\text{first pencils}}&t&c&u\\\hline
+1&15&42&113&100&3&-314265600\\
+2&7&102&23&120&2&-125583360\\
+3&99&12&3&140&2&-251371520
+\end{array}
+\]
+Exactly \(c\) initial factors have degree \(4t\).
+Halve all three once, then halve the \(1029c\) children of
+degree \(2t\) once more. The identity of
+Section~\ref{sec:1229-degree56} contributes \(mqh\)
+for the \(q\)-th power of a parent of degree \(2m\),
+with weights \(1,-q\) on 1025 and four children.
+The sum of first half-degrees is 600, so the scalar is
+\[
+ z_i=u h-q^2 b,\qquad
+ u=600q^2+ctq(1025-4q).
+\]
+Each twice-halved branch gives \(1025^2,8200,16\)
+factors of degree \(t\) with exponents \(1,-q,q^2\)
+respectively. Each once-halved branch gives 1025 and four
+factors with exponents \(q,-q^2\), of degree 120 in the second
+row and 40 in the third. The verifier multiplies out each
+pencil identity and checks distinctness within rows.
+The degree lists give disjointness across rows.
+
+\clearpage
+\paragraph{Comparing the three routes.}
+In each row use \(R^{q^2}\) as common reference. The new
+expressions give four scalars
+\[
+             0,\quad -q^2 b,\quad q^2(600h-b),\quad z_i .
+\]
+Include also the two final products from
+Section~\ref{sec:1229-paired-descents}. If the earlier equation
+was \(r_i^{2^{a+k}}=g^{2^k e+m h}Y\), use the scalar
+\[
+            2^{j_i+20-a-k}(2^k e+m h)\pmod G .
+\]
+The old product is thereby raised to a power of two or its
+inverse, preserving its order. The verifier checks that all
+fifteen pairwise differences of the six scalars are units
+modulo \(G\) and that \(R^{q^2}g^{-z}\) passes all four
+known prime tests for each scalar \(z\). Every pair of these
+elements has primitive quotient, so their indices are
+pairwise coprime divisors of \(C\).
+
+For \(G=KC\) with \(K\) the known part, any \(l\) satisfying
+\[
+             (g^K)^l=Y_i^K
+\]
+gives the exact order \(G/\gcd(C,z_i+l)\) of the sparse
+root. Indeed \(l\) agrees with the logarithm of \(Y_i\)
+modulo \(C\), and the known prime tests exclude any other
+prime from the index. The required projected logarithms
+remain unknown.
+
+\paragraph{Reproduction.}
+Use \path{scripts/check_1229_three_blocks.py} with
+\texttt{--dyadic} pointing to a build of
+\path{scripts/degree_1229_dyadic.cpp}. Set \texttt{--jobs}
+to choose the worker count. With \texttt{--row} set to
+1, 2 or 3, use \texttt{--export} to write the binary masks
+and signed exponents to a CSV file, or \texttt{--log} to
+check a proposed \(l\). The file
+\path{data/degree-1229-three-blocks.json} contains the search
+rows and both lists of indices in increasing parent mask
+order within each round.
