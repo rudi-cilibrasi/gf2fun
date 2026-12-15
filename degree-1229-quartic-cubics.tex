@@ -1,0 +1,152 @@
+\clearpage
+\section{A cubic reduction for the first quartic root}
+\label{sec:1229-quartic-cubics}
+
+Take the root \(r=r_1\) with taps \((293,343,786)\)
+from Section~\ref{sec:1229-six-ordered}. Write \(q=1024\),
+\(G=2^{1229}-1=KC\), \(h=\log_g(g^3+g)\) and
+\[
+ b=6365131+\log_g V(g),\qquad V=\mathtt{17ebbe3655b}
+\]
+in binary coefficient mask notation. Use the explicit
+sextic list, with its prescribed line indices.
+
+\begin{theorem}
+There are multisets of binary irreducibles of degree 60,
+hence relative degree three over \(\mathbb F_{2^{20}}\),
+such that
+\[
+ r^{2^{948}}=g^{837078343680h-q^3 b}
+ \prod_{j=0}^3\prod_{F\in\mathcal A_j} F(g)^{(-q)^j}
+ \prod_{j=0}^2\prod_{F\in\mathcal B_j} F(g)^{q(-q)^j}.
+\]
+There are \(2180153619\) occurrences before collecting
+equal masks, distributed as follows:
+\[
+\begin{array}{c|rrrr}
+j&0&1&2&3\\\hline
+|\mathcal A_j|&2153781250&25215000&98400&128\\
+|\mathcal B_j|&1050625&8200&16&0
+\end{array}
+\]
+The signed product and \(r\) have coprime indices dividing
+\(C\). Their individual orders remain open.
+\end{theorem}
+
+\paragraph{Construction.}
+The starting degree-1200 representative is the product of
+two degree-480 irreducibles and one of degree 240.
+The two larger factors undergo three halvings.
+The smaller factor undergoes two, giving one extra factor
+of \(q\) in its weights at the common Frobenius power.
+Each line gives 1025 source and four residual factors,
+so the two count polynomials are \(2(1025+4T)^3\)
+and \((1025+4T)^2\).
+Every degree-120 parent has an archived final line.
+The eliminant and residual tests of
+Section~\ref{sec:1229-product-lines} with maximal proper
+subfield degrees \(12,20,30\) prove all its children
+have degree exactly 60.
+
+\clearpage
+\paragraph{Stopping at selected parents.}
+Write \(v=1025-4q\), \(R=r^{2^{948}}\), and put
+\[
+       a=-q^3 b-125583360 qh,\qquad s=60qh.
+\]
+Before the last round the scalar is \(a\), by raising the
+sextic equation to the \(q\)-th power. Halving a degree-120
+parent of incoming weight \(w\) adds \(sw\). Thus for every
+subset of the last lines the remaining signed product
+of sextics and cubics has value
+\[
+                Z(t)=R g^{-(a+st)}
+\]
+where \(t\) is the sum of the selected incoming weights.
+At the full stop \(t=2v^2+qv=15717378\), giving the exponent
+in the theorem.
+
+The available weights and counts are
+\[
+\begin{array}{c|rrrrr}
+ w&1&-q&q^2&q&-q^2\\\hline
+ \#&2101250&16400&32&1025&4 .
+\end{array}
+\]
+The positive units give an interval longer than \(q^2\),
+so adding the remaining weights one by one never opens a
+gap in the interval of subset sums. In particular every
+integer in the following interval occurs:
+\[
+          L=-20987904\le t\le 36705282=U .
+\]
+
+\begin{theorem}
+The \(57693187\) products \(Z(t)\) are distinct.
+At least \(57690374\) are primitive, and the longest run of
+consecutive primitive products has length exactly 36870.
+At least 317 disjoint runs attain that length.
+Every product in the interval has index coprime to the
+index of \(r\).
+\end{theorem}
+
+\paragraph{The four known primes.}
+The verifier checks \(\gcd(s,G)=1\).
+For each known prime \(p\mid K\), baby steps and giant steps
+in the group of order \(p\) locate every \(t\) with
+\(Z(t)^{G/p}=1\). The union of failures is the intersection
+of \([L,U]\) with the following two progressions:
+\[
+          -20986012+36871\mathbb Z,\qquad
+          -20977715+46703\mathbb Z .
+\]
+
+\clearpage
+\paragraph{The other primes.}
+The known tests exclude 2801 positions and leave 329 gaps
+of the maximum length 36870, including the end gaps in
+the calculation. Any prime dividing \(C\) exceeds the
+interval length, and can exclude at most one position
+because the step is a unit. By Section~\ref{sec:1229-twelve}
+there are at most twelve such primes. This gives the stated
+counts. No longer run can avoid the first progression.
+
+To include the sparse root, a common prime in the indices
+of \(R\) and \(Z(t)\) would divide both \(C\) and \(a+st\).
+Set \(m=7596\), \(u=a/s+L\bmod C\). Over
+\((\mathbb Z/C\mathbb Z)[X]\) form
+\[
+       D(X)=\prod_{j=0}^{m-1}(X+j).
+\]
+A product tree and multipoint evaluation verify
+\[
+        \gcd\left(C,\prod_{i=0}^{m-1}D(u+im)\right)=1.
+\]
+Since \(m^2\ge U-L+1\), this covers every required difference.
+The index of \(R\) equals that of \(r\), proving the last
+claim. In particular, if \(r\) fails a prime test then
+every one of these products has the full prime power for
+that prime in its order. The verifier also checks that
+the initial, intermediate and final products with scalar
+exponents
+\[
+   0,\quad -q^3 b,\quad q^3(600h-b),\quad a,\quad
+   a+s(2v^2+qv)
+\]
+all pass the known tests, with all ten scalar differences
+units modulo \(G\). This proves the index assertion of
+the first theorem.
+
+\paragraph{Reproduction.}
+\begin{sloppypar}
+Run \path{scripts/check_1229_quartic_cubics.py} with
+\texttt{--dyadic} and \texttt{--lines} pointing to builds of
+\path{scripts/degree_1229_dyadic.cpp} and
+\path{scripts/check_1229_product_lines.cpp}. Use
+\texttt{--jobs} for parallel verification.
+The file \path{data/degree-1229-quartic-cubics.bin.gz}
+contains 2059 blocks of 1029 little-endian unsigned
+16-bit indices. Use the degree-240 children in increasing
+mask order followed by the initial degree-240 factor.
+Within each block use increasing degree-120 mask order.
+\end{sloppypar}
