@@ -1,0 +1,136 @@
+\clearpage
+\section{A unique minimum parametrization at the sixth squaring}
+\label{sec:1229-q64-parameter}
+
+\begin{theorem}
+Let \(r\) range over roots of irreducible binary pentanomials of
+degree \(1229\). Over any finite constant extension of degree
+coprime to \(1229\), the least possible maximum degree of two
+rational functions taking values \(r,r^{64}\) at a common
+parameter is \(19\). Only taps \((260,583,646)\) and their
+reciprocal attain it. The pair for each orientation is unique
+up to fractional linear change of parameter.
+\end{theorem}
+
+\paragraph{Construction and transfer of order.}
+For \(q=2^j,\ j\ge4\), put
+\[
+ u=5q+3,\quad v=4q+4,\quad n=3u+v=19q+13,
+ \qquad R=\frac{A}{B}=\frac{1+T^2}{1+T+T^3}.
+\]
+Consider the two monic degree-\(n\) polynomials
+\[
+ F(S)=1+S^v+S^{u+v}+S^{2u}+S^n,\qquad
+ \Phi(T)=A^u+T^v B^u .
+\]
+The latter has weight 75. Indeed its two parts are
+\((A^5)^q A^3\) and \((T^4 B^5)^q T^4 B^3\).
+The low factors have degree at most 13, so the count by blocks
+of length \(q\) is independent of \(q\) and expansion at 16 suffices.
+
+For \(F(s)=0\) put \(w=s^u\). Then \(R(w)=s^v\) since
+\(A,B\) are coprime. The functions
+\[
+            X=R^5/T^4,\qquad Y=T^4/R^3
+\]
+have degrees \(19,13\) and take values \(s^8,s^{8q}\) by
+\(5v-4u=8,\ 4u-3v=8q\). Clearing \(X^q=Y\) gives \(\Phi=0\).
+Conversely at any root \(w\) of \(\Phi\), none of \(T,A,B\)
+vanishes and \(w^v=R(w)^u\). Hence \(X(w)^u=w^8\) and
+\(X(w)^v=R(w)^8\). The unique eighth root \(s\) of \(X(w)\)
+recovers both equations and satisfies \(F(s)=0\).
+This bijection respects squaring, proving equivalence of
+irreducibility. For prime \(n\) and irreducible \(F\), every
+prime divisor of \(2^n-1\) is at least \(2n+1\) by the order
+of 2. Thus \(w,R(w),X(w),Y(w)\) all have the order of \(s\).
+
+\clearpage
+\paragraph{Minimality and uniqueness.}
+For irreducible \(F\) and constants of degree coprime to \(n\),
+height at most 18 would give by elimination a nonzero implicit
+polynomial of both degrees at most 18. Substitution of
+\((S,S^q)\) at \(q\ge32\) preserves distinct monomials and
+gives degree at most \(18q+18<n\), impossible.
+For \(q=64\) this argument works for every tap set.
+Take \(s^8=r\) in the construction for the stated taps.
+The resulting implicit equation is
+\[
+             1+X^4Y^4+X^7Y^9+X^6Y^{10}+X^{13}Y^{19}=0,
+\]
+as direct substitution verifies. Invert both functions for
+the reciprocal.
+
+For each of the \(319583\) reciprocal representatives with
+polynomial \(f\), a relation of both degrees at most 19 gives
+a multiple of \(f\) of degree at most \(1235\). Row reduce
+\(S^i f\), \(0\le i\le6\), restricted to exponents with residue
+greater than 19 modulo 64. Exactly \(19729\) kernels are nonzero.
+In each the first dependence yields a curve \(C\) of bidegree
+\((a,19)\), and the measured nullity is \(20-a\). Thus
+\(C,XC,\ldots,X^{19-a}C\) span, also after extending constants.
+A factor vanishing at the point must itself belong to this
+kernel, so \(C\) is irreducible, and absolutely so by the orbit
+argument of Section~\ref{sec:1229-grid-genus}.
+
+A parametrization requires genus zero by L\"uroth's theorem.
+Applying the closed-place bounds there with the projective
+line alone gives
+\[
+\begin{array}{c|rrrrrrr}
+ h&4&6&8&10&12&14&16\\\hline
+ \#&5617&1764&481&112&29&10&10 .
+\end{array}
+\]
+Nine survivors are the models \(Y^{19}=D(X)\) of
+Section~\ref{sec:1229-q64-separated-models}. If \(b\) counts
+geometric places where the valuation of \(D\) is nonzero
+modulo 19, including infinity when applicable, tame ramification
+gives genus \(9(b-2)\). Factoring gives genera
+\(63,135,144,144,171,180,180,189,216\).
+Only the displayed curve remains. Its projection onto \(X\)
+has degree 19, forcing every parametrization within the bound
+to be birational by multiplicativity of degrees. This proves
+the theorem.
+
+\clearpage
+\paragraph{Other powers preserving order.}
+If we allow \(r^z\) in place of \(r\), the same height
+occurs for at least 21 reciprocal classes. For example,
+for the Seroussi taps \((2,6,15)\) use
+\[
+ T=r,\quad X=T^{19},\quad
+ Y=(1+T^2+T^6+T^{15})/T^{13}.
+\]
+Indeed \(1229-13=64\cdot19\). As \(19\) is coprime to
+\(2^{1229}-1\), this change preserves the entire order.
+The lower bound 19 still applies because \(r^z\) has degree
+1229 whenever \(z\) is coprime to the group order.
+
+The 23 examples in \path{data/degree-1229-q64-parameter.txt}
+have columns
+\[
+           h,\ z,\ l,\ m,\ n',\ u,\ v,\ P,\ Q,\ a,\ b,\ c,\ e .
+\]
+Here \(l,m,n'\) are the taps, and the integers \(P,Q\) encode
+polynomials with bit \(i\) the coefficient at exponent \(i\).
+For each row the checker verifies
+\[
+\begin{aligned}
+ f(S)&=P(S^u)+S^v Q(S^u),&
+ \gcd(zu,2^{1229}-1)&=1,\\
+ au+bv&=z,&cu+ev&=64z .
+\end{aligned}
+\]
+Thus at \(T=r^u\) we have \(P(T)/Q(T)=r^v\). Taking
+\(X=T^a(P/Q)^b\) and \(Y=T^c(P/Q)^e\) gives degrees
+\(19,h\) with \(h\le19\). The polynomials are coprime
+and both constant terms are one, so these degrees follow
+by counting numerator and denominator degrees separately.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_q64_parameter.py} with
+\texttt{--points} pointing to the executable built from
+\path{scripts/check_1229_grid_genus.cpp}. The checker also
+verifies irreducibility and the four known prime tests for
+both \(F\) and \(\Phi\) at \(q=64\). The equivalence of
+their primitivity leaves the tests for unknown primes open.
