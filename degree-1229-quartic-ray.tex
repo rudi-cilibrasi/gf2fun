@@ -1,0 +1,142 @@
+\clearpage
+\section{Three sparse roots on a common quartic with class number seven}
+\label{sec:1229-quartic-ray}
+
+Consider the plane quartic over the binary field
+\[
+          x^3+y+xy+x^2y+xy^3=0.
+\]
+Let \(n=1229,\ G=2^n-1\). In each row let \(r_i\) be a root
+of the binary pentanomial with the indicated taps,
+\(h_i=\operatorname{ord}(r_i)\) and \(I_i=G/h_i\).
+\[
+\begin{array}{c|r|rr|rrr}
+ i&\text{taps}&u_i&v_i&v_i-3u_i&2u_i-3v_i&u_i+2v_i\\\hline
+ 1&(293,343,786)&-443&-393&936&293&-1229\\
+ 2&(295,418,762)&-467&-172&1229&-418&-811\\
+ 3&(314,355,396)&41&437&314&-1229&915
+\end{array}
+\]
+Each \((r_i^{u_i},r_i^{v_i})\) defines a place \(P_i\) of
+degree \(n\). Indeed the five exponents after substitution
+give the indicated support upon subtracting their minimum,
+and \(\gcd(u_i,v_i)=1\).
+
+\begin{theorem}
+Each ray group \(J_{P_i}\) is cyclic of order \(7G\).
+Every difference of distinct binary points has order \(7h_i\).
+Thus the sparse root is primitive if and only if any one
+such difference generates the whole ray group.
+
+For \(i\ne j\) the differences of binary points generate a
+subgroup of index \(I_i I_j\) in \(J_{P_i+P_j}\). In
+\(J_{P_1+P_2+P_3}\) the corresponding index is
+\[
+             G\frac{I_1 I_2 I_3}{\operatorname{lcm}(I_1,I_2,I_3)} .
+\]
+In particular this last index equals \(G\) precisely when
+no prime test fails for two of the three roots.
+\end{theorem}
+
+\paragraph{The ordinary group.}
+There are three binary points, the origin and the two points
+at infinity. Each is smooth by the partial derivatives.
+In the torus the change \(x=Z,\ y=XZ^3\) and division by
+\(Z^3\) give \(H=1+X+XZ+XZ^2+X^3Z^7\), with
+\(H+X\partial_X H=1\). Thus the quartic is smooth, hence
+geometrically irreducible of genus three.
+
+\clearpage
+The first three point counts are \(3,3,12\) by enumeration,
+giving Frobenius polynomial
+\(T^6-T^4+T^3-2T^2+8\) by Newton's identities.
+Its value at one is seven. Call the binary points
+\(A=(0,0), B=[1:0:0], C=[0:1:0]\) in homogeneous
+coordinates \([x:y:w]\). Writing \(a=A-C,\ b=B-C\), we have
+\[
+             \operatorname{div}x=a-3b,\qquad
+             \operatorname{div}y=3a-2b.
+\]
+Indeed the lines \(x=0,y=0,w=0\) cut out
+\(A+3C,3A+B,3B+C\), respectively.
+Distinct points cannot be linearly equivalent, so every
+difference has ordinary order seven. The determinant of the
+displayed relations has absolute value seven. Thus all
+principal relations on the boundary come from monomials.
+
+\paragraph{Ray orders.}
+As in Section~\ref{sec:1229-boundary-orders}, the kernel for
+a sum of distinct places is the product of their multiplicative
+groups by simultaneous approximation. For one place it has
+order coprime to seven, proving cyclicity of the ray group.
+There \(7a,7b,7(a-b)\) correspond to evaluations of
+\(x^{-2}y^3,x^{-3}y,xy^2\). Their exponents in base \(r_i\)
+are the negative of the middle valuation, the first valuation
+and the last valuation, respectively. They are units modulo \(G\), proving
+the single-place assertion.
+
+For several places the intersection of the boundary subgroup
+with the kernel is the image of the exponent matrix with
+rows \((u_i,v_i)\), each output reduced modulo \(h_i\).
+In row pair order \(12,13,23\) its determinants are
+\[
+                    -107335,\quad-177478,\quad-197027 .
+\]
+All are units modulo \(G\), so every pair of outputs is
+unrestricted. In the triple case fix a prime and let the
+three valuations of \(h_i\) be \(s\ge t\ge w\) after reordering.
+The first two outputs determine both inputs modulo the prime
+to power \(t\), hence determine the third output at that prime.
+The image order therefore has valuation \(s+t\). Combining
+primes and using the full ordinary image proves the formulas.
+
+\clearpage
+\paragraph{Cutting out the three places.}
+Write \(f_i=1+x^{v_i}y^{-u_i}\).
+The valuations of the monomial at \(A,B,C\) are the last
+three entries of row \(i\). Its pole divisor has degree \(n\),
+and \(f_i\) already vanishes at \(P_i\). Thus
+\[
+\begin{aligned}
+ \operatorname{div} f_1&=P_1-1229C,\\
+ \operatorname{div} f_2&=P_2-418B-811C,\\
+ \operatorname{div} f_3&=P_3-1229B .
+\end{aligned}
+\]
+The places are distinct since for \(j\ne i\)
+\[
+             f_j(P_i)=1+r_i^{u_i v_j-v_i u_j}\ne0 .
+\]
+At each \(P_i\) the two other functions and their quotient
+pass all four known prime tests and have nontrivial \(K\)-th
+power for \(K\) the product of the four primes. The checker
+also tests all three sparse roots. These tests do not settle
+the unknown prime divisors of \(G\).
+
+\paragraph{Minimality of the triangle.}
+Consider five distinct lattice monomials with triangular
+Newton polygon having primitive edges, projected by an
+integer linear form onto the five exponents of an irreducible
+binary degree-\(n\) pentanomial up to translation.
+The smallest normalized area (twice the area) is seven and
+the table gives exactly the attaining supports up to reciprocity.
+
+Indeed by Pick's theorem the area in these units is odd and
+at least five, since both other points must be interior.
+Translate the minimum vertex to zero. Write the other vertex
+values as \(n,c\) with \(0<c<n\). The projection is primitive
+since \(\gcd(c,n)=1\). In coordinates with this projection
+first, take the other vertices to be \((n,a),(c,b)\) with
+\(nb-ca=d>0\). For \(d=5,7\) the edges are primitive precisely
+when \(\gcd(c(n-c),d)=1\), by taking determinants and using
+\(\gcd(n,d)=1\). Each interior value must be
+\[
+            (ic+jn)/d,\quad i,j>0,\quad i+j<d
+\]
+by the determinant formula for barycentric coordinates.
+Enumerate these integer values and intersect all choices of
+two with the full support census. There is no match for five
+and exactly the three displayed rows for seven. Conversely
+the quartic has normalized area seven and primitive edges,
+and realizes every row. Run \path{scripts/check_1229_quartic_ray.py}
+to reproduce the checks.
