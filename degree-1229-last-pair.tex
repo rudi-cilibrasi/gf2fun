@@ -1,0 +1,180 @@
+\clearpage
+\section{An unfactored cubing return leaves at most one pair at degree 1229}
+\label{sec:1229-last-pair}
+
+Write \(2^{1229}-1=KC\) and take the bounds \(J,U\) of
+Section~\ref{sec:1229-bridge}.
+
+\begin{theorem}
+Suppose \(\Omega(C)\ge11\). Given any positive cubing return time
+\(m\) of a root of any irreducible degree-1229 binary pentanomial,
+recovering its exact order reduces to factoring at most one
+product of two distinct primes, of total length at most 290 bits.
+Alternatively, there is a prime below \(2^{74}\) such that supplying
+any positive multiple of it avoids this final factorization.
+The probability of failure of either reduction is below \(2^{-128}\).
+No factors of \(m\) are required.
+\end{theorem}
+
+The reductions use one search over odd integers below \(2^{38}\),
+then a product tree and at most 44 convolutions for a second search on a
+modulus of at most 362 bits. This improves the two auxiliary primes
+at eleven occurrences in Section~\ref{sec:1229-hints}, at the
+expense of the second search. We do not know a suitable return or
+the auxiliary prime. The first reduction gives a size bound on
+the remaining factorization, with no time guarantee for that step.
+
+As in Section~\ref{sec:1229-arbitrary-return}, set
+\[
+                 g=\gcd(C,3^m-1).
+\]
+The root order divides \(Kg\), even if the return is up to conjugacy
+and inversion. Factoring \(g\) therefore suffices by prime deletions.
+The reduction to a pair applies to this gcd for any \(m>0\)
+whether or not a root returns. All claimed factors and final
+orders are verified directly.
+
+\clearpage
+\paragraph{Ranking occurrences.}
+Write the primes of \(C\) in decreasing order, with duplicates.
+At a prime \(p\) set
+\[
+ d_p=\ord_p(3^{2458}),\qquad t_p=(p-1)/(2458d_p).
+\]
+We have \(d_p>U\) by Section~\ref{sec:1229-long-return}.
+If \(p\mid g\), then \(d_p\mid m\).
+For the prime at position \(i\), the inequality
+\(p^i<C/J^{11-i}\) gives the following upper bounds on \(t_p\).
+They apply at every later position too.
+\[
+\begin{array}{c|r|c}
+ i&\lfloor(C/J^{11-i})^{1/i}\rfloor\mathbin{\rm div}(2458U)
+      &\text{strict bound}\\\hline
+ 2&15393156300490826970775&2^{74}\\
+ 3&888350078432015&2^{50}\\
+ 4&213408826622&2^{38}
+\end{array}
+\]
+Here \({\rm div}\) denotes floor division. Write \(T=888350078432015\).
+
+First apply the fourteen-sample partition of
+Section~\ref{sec:1229-arbitrary-return} to \(g\) at 38 bits.
+On its success event, every prime with \(t_p<2^{38}\) is isolated
+with all its copies in \(g\). Resolve the prime powers by integer
+roots and primality tests. The product \(n\) of all remaining
+blocks has at most three prime occurrences. In particular
+\[
+     n\le C/J^8<2^{362}.
+\]
+If \(n\le C/J^9\) and there is no auxiliary input we may
+immediately pass \(n\) to general factorization. Indeed each
+remaining prime exceeds \(2458U2^{38}\), whose cube exceeds
+\(C/J^9\). A single prime power would already have been resolved.
+For \(n=1\) we are done.
+
+\clearpage
+\paragraph{The second partition.}
+Use fourteen fresh uniform units modulo \(n\).
+Let \(L\) contain the maximal powers through \(2^{50}\) of all
+primes through \(2^{25}\) other than 1229.
+Raise each unit to \(2mL\) with all factors of 1229 removed.
+At each \(p\mid n\) with \(t_p\le T\), the orders of the resulting
+values away from 1229 divide a common integer that is one or
+a prime through \(T\). Indeed the part from \(d_p\) is covered
+by \(m\), and two primes above \(2^{25}\) would already
+exceed \(T\) in product.
+
+For the alternative, consider the second largest occurrence
+of \(C\). Its \(t_p<2^{74}\) has at most two prime factors
+above \(2^{25}\), counting repeats. Choose the larger of these
+if there are two, the only one if there is one, and the prime
+two otherwise. Given a positive multiple \(u\) of the chosen prime,
+increase the powers in \(L\) to the maximal powers through
+\(2^{74}\) and use \(2mLu^2\), again removing all factors
+of 1229. At the selected occurrence if present, the remaining
+part away from 1229 now divides one or a prime below
+\(2^{37}<T\), by the product bound. The argument for all
+later occurrences still holds.
+
+Project off the 1229-parts using a power \(1229^k>n\).
+Combine the first projected value different from one at
+each prime by saturated gcds and the Chinese remainder theorem
+as in Section~\ref{sec:1229-arbitrary-return}. Assign one to
+the all-identity part. On the active part the combined value
+\(z\) has order equal to the common prime at every covered
+occurrence. Determine the first positive return through \(T\)
+at each prime where one exists, using the search below.
+
+\clearpage
+\paragraph{Failure probability and output.}
+Apply the same comparisons with powers of two as in
+Section~\ref{sec:1229-arbitrary-return}, using the assigned
+return at each block. Conditional on the first partition and
+the components of the fresh samples away from 1229, the
+assignments are fixed. At each covered prime with
+\(1229^a\parallel p-1\), raising the unprojected values to
+the assigned return times \(1229^{a-1}\) gives independent
+uniform 1229-th roots of unity. Hence the probability of
+matching a distinct prime in all comparisons is at most
+\(1229^{-14}\). Counting at most 66 pairs in the first
+partition and three in the second gives
+\[
+                      69\cdot 1229^{-14}<2^{-128}.
+\]
+This accounts also for failure of the size bounds due to
+a missed separation. An oversized remainder can be reported
+as inconclusive.
+
+On success discard the resolved prime powers again.
+Only the two largest occurrences can remain, and their product
+is at most \(C/J^9<2^{290}\). With the auxiliary input only
+the largest occurrence can remain and this too is resolved.
+An incomplete or incorrect input cannot invalidate the direct
+primality, product and order checks.
+
+\paragraph{Search on the active part.}
+Use \(W=2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19
+=9699690\). Every sought order is coprime to \(W\), since
+the covered ones are primes above \(2^{25}\). More generally
+if any local order divides an index coprime to \(W\), that
+order itself occurs among these indices first.
+Set \(s=z^W\) and form by balanced multiplication
+\[
+ F(X)=\prod_{\substack{1\le r<W\\(r,W)=1}}(1-z^rX)
+     =\sum_{i=0}^{b} f_i X^i,\qquad b=1658880.
+\]
+
+\clearpage
+\paragraph{Forty-four convolutions after forming the polynomial.}
+Evaluate \(F(s^j)\) for \(0\le j\le\lfloor T/W\rfloor\)
+in blocks of at most \(2^{21}\) rows. For a block starting at
+\(a\) of length \(h\), multiply
+\[
+ \left(\sum_{i=0}^{b}f_i s^{-\binom i2} X^{b-i}\right)
+ \left(\sum_{i=0}^{b+h-1}s^{\binom{a+i}2} X^i\right).
+\]
+The first polynomial is reused. At degree \(b+j\) for
+\(0\le j<h\), the coefficient is
+\(s^{\binom{a+j}2}F(s^{a+j})\) by the binomial identity.
+All powers of \(s\) are units.
+
+Test each coefficient by gcd against the unassigned part.
+For a hit inspect exponents \(W(a+j)+r\) through \(T\)
+in increasing order of the allowed \(r\). Saturate and remove
+each divisor at its first hit. The last row may register a
+hit beyond \(T\), which is ignored. The previously computed
+rows remain valid modulo every divisor. There are at most
+\[
+                 1+\lfloor T/(W2^{21})\rfloor=44
+\]
+convolutions. Only three rows can remove primes on the first
+partition's success event.
+
+Run \path{scripts/check_1229_last_pair.py} for the bounds
+and planted tests. The option \texttt{--large} tests one
+full block on a 362-bit product with a common return at
+\(20341724282857\) in its final row. The smaller tests
+include later blocks and repeated primes.
+Supply the raw return using \texttt{--time}, optionally
+with \texttt{--taps} and \texttt{--hint}. Use \texttt{--factor}
+to allow the final general factorization.
