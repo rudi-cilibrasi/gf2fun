@@ -1,4 +1,4 @@
-"""Check the least Hermitian pencil degree for the first Seroussi septic."""
+"""Check the least Hermitian pencil degree for the first Seroussi or Product septic."""
 import argparse
 import json
 from collections import Counter
@@ -18,13 +18,30 @@ from check_1229_product_septic import degree, eliminate, evaluate
 from check_factor_base import DATA, irreducible, polynomial
 from period_coordinate import mask_of
 
-TARGET = 0x1006083165445b43bf7ec1510b3f3def3cc9
+TARGETS = {
+    "seroussi": (0x1006083165445b43bf7ec1510b3f3def3cc9, "seroussi-56", 33),
+    "product": (0x10008cc5c6be26dabc6fe48657bf9aba7cf1, "degree56", 18),
+}
+# Residual degrees, relative counts before halving and binary counts afterwards.
+COUNTS = {
+    "seroussi": [
+        ([1, 1, 1, 2, 2, 4, 6], {1: 980, 2: 495, 3: 362, 4: 261, 6: 1},
+         {1: 2, 10: 2, 20: 976, 40: 269063, 60: 1391}),
+    ],
+    "product": [
+        ([1, 1, 2, 3, 4, 6], {1: 1021, 2: 490, 3: 341, 4: 269, 6: 1},
+         {1: 2, 10: 1, 20: 1018, 40: 277287, 60: 1370}),
+        ([1, 2, 2, 2, 4, 6], {1: 1046, 2: 495, 3: 328, 4: 270, 6: 1},
+         {1: 2, 10: 1, 20: 1043, 40: 278323, 60: 1357}),
+    ],
+}
 
 
-def path(backend, field):
-    row = json.loads((DATA / "degree-1229-seroussi-56.json").read_text())["seroussi"]
-    mask = verify(row, field, "seroussi")
-    for index in (row["pencil_index"], row["second_indices"][0], 33):
+def path(backend, field, name):
+    target, file, last = TARGETS[name]
+    row = json.loads((DATA / f"degree-1229-{file}.json").read_text())[name]
+    mask = verify(row, field, name)
+    for index in (row["pencil_index"], row["second_indices"][0], last):
         edges = native_rows(backend, "expand-lines", mask_of(field), [(mask, index)])
         require(len(edges) == 1029 and all(p == mask for p, *_ in edges), "bad edges")
         halving_relation(mask, (e[1:] for e in edges), field)
@@ -32,7 +49,7 @@ def path(backend, field):
         require((a, b) == (1, 0) and 2*(child.bit_length()-1) == mask.bit_length()-1,
                 "wrong branch")
         mask = child
-    require(mask == TARGET, "wrong septic")
+    require(mask == target, "wrong septic")
 
 
 def kernel(p, n):
@@ -80,7 +97,7 @@ def minimal(p):
     require(len(list(kernel(p, 5))) == 11, "quartic dimension")
 
 
-def relation(p, h, field):
+def relation(p, h, field, target, expected):
     require(len(h) == 5 and all(len(row) == 5 for row in h), "matrix shape")
     require(all(c**Q == h[j][i] for i, row in enumerate(h) for j, c in enumerate(row)),
             "not Hermitian")
@@ -99,17 +116,16 @@ def relation(p, h, field):
         terms.update(binary_factors(coefficient_norm(f)))
     for f, e in binary_factors(coefficient_norm(rest)).items():
         terms[f] -= Q*e
-    require(evaluate(terms, field) == polynomial(TARGET).pow_mod(Q, field), "norm identity")
+    require(evaluate(terms, field) == polynomial(target).pow_mod(Q, field), "norm identity")
     counts = Counter(degree(x) for x, e in terms.items() if e)
-    require(degrees == [1, 1, 1, 2, 2, 4, 6] and
-            counts == {1: 980, 2: 495, 3: 362, 4: 261, 6: 1}, "wrong pencil factors")
+    require((degrees, counts) == expected[:2], "wrong pencil factors")
     print("Pencil counts", counts, flush=True)
     return terms
 
 
-def finish(terms, indices, backend, field):
+def finish(terms, indices, backend, field, target, expected):
     parents = sorted(x for x, e in terms.items() if e and degree(x) > 3)
-    require(len(parents) == len(indices) == 262, "wrong number of halvings")
+    require(len(parents) == len(indices), "wrong number of halvings")
     result = Counter({x: Q*e for x, e in terms.items() if degree(x) <= 3})
     edges = native_rows(backend, "expand-lines", mask_of(field), zip(parents, indices))
     groups = {x: [] for x in parents}
@@ -123,32 +139,45 @@ def finish(terms, indices, backend, field):
         for y, a, b in children:
             result[y] += w*(a-Q*b)
     result = {x: e for x, e in result.items() if e}
-    require(evaluate(result, field) == polynomial(TARGET).pow_mod(Q**2, field), "combined identity")
+    require(evaluate(result, field) == polynomial(target).pow_mod(Q**2, field), "combined identity")
     logs = full_logarithms()
     known = {x: e for x, e in result.items() if degree(x) == 1}
     exponent = sum(logs[x]*e for x, e in known.items()) % GROUP
     require(evaluate(known, field) == polynomial(2).pow_mod(exponent, field), "wrong multiplier")
     counts = Counter(x.bit_length()-1 for x in result)
-    require(counts == {1: 2, 10: 2, 20: 976, 40: 269063, 60: 1391}, "wrong final counts")
+    require(counts == expected[2], "wrong final counts")
     require(gcd(exponent, GROUP) == 1, "multiplier is not primitive")
     print("Final binary degrees", counts, "and primitive multiplier")
+    return {x: e for x, e in result.items() if x not in known}, exponent
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dyadic", type=Path, required=True)
+    parser.add_argument("--product", action="store_true", help="check both Product witnesses")
     args = parser.parse_args()
+    name = "product" if args.product else "seroussi"
+    target = TARGETS[name][0]
     model = json.loads((DATA / "degree-1229-q1024-certificate.json").read_text())
     field = polynomial(int(model["modulus_hex"], 16))
     require(field.degree() == 1229 and irreducible(field), "invalid field")
-    path(args.dyadic, field)
-    p = relative_factor(TARGET)
-    require(p.degree() == 7 and mask_of(coefficient_norm(p)) == TARGET, "bad norm")
+    path(args.dyadic, field, name)
+    p = relative_factor(target)
+    require(p.degree() == 7 and mask_of(coefficient_norm(p)) == target, "bad norm")
     minimal(p)
-    cert = json.loads((DATA / "degree-1229-seroussi-rank.json").read_text())
-    h = [[element(x) for x in row] for row in cert["matrix"]]
-    terms = relation(p, h, field)
-    finish(terms, cert["indices"], args.dyadic, field)
+    cert = json.loads((DATA / f"degree-1229-{name}-rank.json").read_text())
+    records = cert if args.product else [cert]
+    outputs = []
+    for row, expected in zip(records, COUNTS[name], strict=True):
+        h = [[element(x) for x in values] for values in row["matrix"]]
+        terms = relation(p, h, field, target, expected)
+        outputs.append(finish(terms, row["indices"], args.dyadic, field, target, expected))
+    if args.product:
+        (a, e), (b, f) = outputs
+        common = a.keys() & b.keys()
+        print([(x, a[x], b[x]) for x in sorted(common)])
+        require(len(common) == 2 and gcd(e-f, GROUP) == 1, "pair check failed")
+        print("Two shared factors and primitive quotient")
 
 
 if __name__ == "__main__":
