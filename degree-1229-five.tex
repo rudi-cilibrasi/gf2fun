@@ -1,0 +1,341 @@
+\clearpage
+\section{Three descents to primitive relative quintics}
+\label{sec:1229-five}
+
+Retain \(g,H,G,n=1229,q=1024,h,H_0,H_1,R\) and the three
+sparse roots \(r_i\) of Sections~\ref{sec:1229-free-lines}
+and~\ref{sec:1229-three-blocks}.
+
+\begin{theorem}
+There are simultaneous equations
+\[
+ r_i^{2^{j_i+20}}=g^{z_i}
+       \prod_{F\in\mathcal A_i}F(g)
+       \prod_{F\in\mathcal B_i}F(g)^{-q}
+       \prod_{F\in\mathcal C_i}F(g)^{q^2}
+\]
+with \(\gcd(z_i,G)=1\). The nine sets consist of
+\(9529569\) distinct binary irreducibles of degree 100,
+hence relative degree five over \(\mathbb F_{2^{20}}\).
+The sizes in each row are
+\[
+  |\mathcal A_i|=3151875,\qquad
+  |\mathcal B_i|=24600,\qquad
+  |\mathcal C_i|=48.
+\]
+The sets can be chosen so every \(F(g)\) is primitive.
+\end{theorem}
+
+The order of the complete product including the scalar
+remains unknown. We supply explicit lists for the equations
+and prove the extra primitivity assertion by changing both
+rounds of lines. The latter assertion does not apply
+automatically to the supplied lists.
+
+\paragraph{Initial data.}
+Here \(r_i^{2^j}g^sV(g)=A(g)\) where \(A\) splits into
+three distinct binary irreducibles of degree 400.
+\[
+\begin{array}{c|r|r|r|l|r}
+ i&\text{index}&j&s&V\text{ in hex}&\text{first pencils}\\\hline
+ 1&40759769&1213&4941436&\mathtt{12f634a9f77}&15,42,113\\
+ 2&48649005&269&5898016&\mathtt{1d9bb5fb8b9}&13,10,50\\
+ 3&44559258&634&5402144&\mathtt{105c547a099}&67,52,67
+\end{array}
+\]
+Section~\ref{sec:1229-three-blocks} gives
+\(z_i=-314265600h-q^2(s+\log_g V(g))\).
+The checker verifies this construction and the six scalar
+tests there. The first row reuses the earlier equation.
+
+\clearpage
+\paragraph{Why two rounds matter.}
+Put \(S=2^{50},\ Q=S^2,\ k=\mathbb F_Q\).
+The outer lines give roots in \(\mathbb F_{Q^2}\)
+and the inner ones in \(k\). Each uses the two maps
+\(f,j\) of Section~\ref{sec:1229-free-lines} over the
+respective field. Under the geometric tests there,
+their joint splitting curve has degree
+\(d=24q(q^2-1)\) and twice its genus is at most
+\[
+ B=2+d\left(3+\frac2{q-1}\right)
+\]
+by Section~\ref{sec:1229-six-ordered}.
+A direct union bound for primitivity on the inner splitting
+curve is too large. Instead we bound the global set of bad
+coordinates for the large primes, and show that most
+degree-200 parents allow only a fraction of these bad
+coordinates on their split lines.
+
+Let \(\mathcal U\) consist of the binary degree-100
+elements \(w\in k\) for which the value of their binary
+minimal polynomial \(F_w(g)\) fails a prime test for
+some \(p\mid G\) above \(2^{71}\).
+There are at most fourteen such primes. We have
+\[
+             |\mathcal U|\le
+ M=14\left((Q+1)/2^{71}+1227S+2\right).
+\]
+Indeed apply the cyclic cover of Section~\ref{sec:1229-free-lines}
+on the rational \(w\)-line with \(u=w+g\).
+The branch locus consists of the \(n\) conjugates of \(g\).
+Riemann--Hurwitz gives twice the genus \((p-1)(n-2)\);
+each failed test gives \(p\) rational points. This proves
+the bound, with room to spare.
+
+Write \(T^2+tT+z\) for the quadratic over \(k\) of an
+inner parent root \(x\in\mathbb F_{Q^2}\).
+We will bound the number of pairs \((t,z)\) admitting too
+many members of \(\mathcal U\) in either the source or
+the residual fibre. The bound counts all pairs, including
+those giving reducible quadratics.
+
+\clearpage
+\paragraph{A necessary trace test.}
+Mark \(w\) in one of the two fibres. Write the projectivity
+of a line as \((CT+D)/(AT+B_0)\), using \(B_0\)
+to distinguish its coefficient from the genus bound.
+Its compact polynomial is
+\[
+     J=(AT+B_0)H_0+(CT+D)H_1 .
+\]
+The two coefficients of \(J\bmod (T^2+tT+z)\) must vanish.
+Add a third linear equation
+\[
+                 b(Aa+B_0)+c(Ca+D)=0
+\]
+where the triples \((a,b,c)\) for the two marks are
+\[
+       (w^q,w,1),\qquad (w,H_0(w),H_1(w)).
+\]
+These conditions follow from the source equation
+\(X=(CX^q+D)/(AX^q+B_0)\) and the compact equation
+\(J(T)=0\), respectively. Take the four maximal minors
+of this three-row matrix as the vector \((A,B_0,C,D)\).
+If all vanish we accept the mark provisionally. Otherwise
+the vector spans the kernel.
+
+Write
+\[
+   J/(T^2+tT+z)=\sum_{i=0}^4 L_iT^i,\qquad
+   U=L_2^2+L_3L_1,\quad V_0=L_3^2L_0+L_1^2L_4+L_3L_2L_1 .
+\]
+Define \(\epsilon_w(t,z)=1\) when \(V_0=0\) and otherwise
+\[
+  \epsilon_w(t,z)=(-1)^{\operatorname{Tr}_{k/\mathbb F_2}
+                            (U^3/V_0^2)} .
+\]
+For a split line with finite simple fibres this sign must
+be \(+1\). To see this, normalize the quartic to be monic,
+which preserves the ratio. For roots \(a_1,\ldots,a_4\)
+the three pairings give the roots of
+\(Z^3+UZ+V_0\) by taking
+\(L_2+a_1a_2+a_3a_4\) and its two analogues, as follows
+by expansion. Call these roots \(s,r,s+r\). For a primitive
+cube root \(\omega\in k\), the cubes of \(s+\omega r\)
+and \(s+\omega^2 r\) have sum \(V_0\) and product \(U^3\).
+Dividing them by \(V_0\) gives the Artin--Schreier test.
+
+\clearpage
+\paragraph{Controlling correlation.}
+Fix one mark type. For independent \(w,w'\) write the sum
+of the two trace arguments as \(N/D_0^2\), taking
+\(D_0=V_0(w)V_0(w')\) and using the unreduced numerator.
+As polynomials in \(z\), the entries of the first two
+matrix rows have degree at most three. Their total degree
+in the parameters \(t,w,w'\) is at most six. The third row
+is independent of \(z\) and has degree at most 1025.
+Consequently each \(L_i\) has \(z\)-degree at most eight
+and parameter degree at most 1050: the minors have
+\(z\)-degree at most six, and division starting at the
+leading term introduces at most two additional powers of
+\(z\) and four of \(t\). Thus
+\[
+   \deg_z N\le96,\quad \deg_z D_0\le48,\qquad
+   \deg_{\rm par}N\le12\cdot1050,\quad
+   \deg_{\rm par}D_0\le6\cdot1050.
+\]
+
+There is a nonzero polynomial in \(t,w,w'\) of degree
+below \(2^{21}\) outside whose zeros \(D_0\ne0\) and
+\(N/D_0^2\) is geometrically nontrivial modulo
+Artin--Schreier differences.
+Indeed triviality would imply \(N=Z^2+D_0 Z\) with
+\(Z\) a polynomial over the algebraic closure: a finite
+pole of \(Z\) could not cancel. Differentiation in \(z\)
+then shows
+\[
+                 D_0\mid W=(N')^2+N(D_0')^2 .
+\]
+Since \(\deg_z W\le190\), it suffices to find a nonzero
+maximal minor of the coefficient columns
+\[
+             W,\quad D_0,zD_0,\ldots,z^{190}D_0 .
+\]
+Every such minor has parameter degree at most
+\(24\cdot1050+191\cdot6\cdot1050<2^{21}\).
+One full-rank specialization suffices, without any
+assumption that the degrees stay constant on specialization.
+
+\clearpage
+\paragraph{Specialization and second moment.}
+Over \(\mathbb F_2[\theta]/(\theta^{20}+\theta^3+1)\)
+use the binary masks \(2,3,4\) for \(t,w,w'\).
+The checker obtains
+\[
+\begin{array}{c|rrr|r}
+  &\deg N&\deg D_0&\deg(W\bmod D_0)&
+          \text{leading mask of remainder}\\\hline
+ \text{source}&46&22&21&152925\\
+ \text{residual}&46&22&21&655458
+\end{array}
+\]
+In particular the columns are independent for each type.
+
+Outside the exceptional triples just bounded, the smooth
+Artin--Schreier curve for \(N/D_0^2\) is geometrically
+connected. Its pole divisor before reduction has degree at
+most 96 and support size at most 49. Reducing even pole
+orders can only decrease both bounds. The different exponent
+at a reduced pole of odd order \(l\) is \(l+1\), so twice
+the genus is at most \(96+49-2=143\).
+Off the zeros of \(D_0\) the number of points above a finite
+\(z\) is \(1+\epsilon_w(t,z)\epsilon_{w'}(t,z)\).
+Hasse--Weil, allowing for the at most 48 zeros and infinity,
+therefore gives
+\[
+       \left|\sum_{z\in k}\epsilon_w(t,z)\epsilon_{w'}(t,z)\right|
+                  \le160 S .
+\]
+For the exceptional triples use the trivial bound \(Q\).
+There are at most \(2^{21} Q M\) such triples on
+\(k\times\mathcal U\times\mathcal U\), by the polynomial
+zero bound on a grid (and trivially if \(\mathcal U\) is
+empty). Expanding the square now gives
+\[
+ \frac1{Q^2}\sum_{t,z\in k}
+ \left(\frac1M\sum_{w\in\mathcal U}\epsilon_w(t,z)\right)^2
+ \le \delta=\frac{160}{S}+\frac{2^{21}}M .
+\]
+Take \(\eta=2/5\). Except for at most \(2Q^2\delta/\eta^2\)
+pairs, both mark types have sign sum at most \(\eta M\).
+For each such good pair at most \((1+\eta)M/2\) marks per
+type can have sign \(+1\). Each mark determines a single
+parameter for its type by the corresponding rational map.
+
+\clearpage
+\paragraph{The inner count.}
+Assume the parent passes both geometric tests and comes
+from a good pair. At most \((1+\eta)M\) parameters are lost
+to large primes. For the two remaining primes use the
+single-coordinate bound on the splitting curve, as in
+Section~\ref{sec:1229-six-ordered}. The sum of the coordinate
+parameters \(\mu\) is two across both fibres. With
+\(\rho=1/36871+1/46703\) the lost point count is at most
+\[
+             L=1029(Q+1)\rho+2S(1029B+2nd).
+\]
+
+Here we use a more precise mask count than in the preceding
+section. For cyclic distance \(s=1,\ldots,50\), coincidence
+of two roots in a binary orbit gives
+\(f_1(u)=f_2(u^{2^s})\), with each map chosen from \(f,j\).
+The same test detects short orbits. The comparison has degree
+at most \(\deg f_1+2^s\deg f_2\). Summing over the four
+ordered pairs gives \(2058(1+2^s)\). For distance zero
+only the two different maps need to be compared, once,
+at cost 1029. As before there are at most seven branch
+values and images of infinity in total. Including \(2^{32}\)
+forbidden masks costs at most
+\[
+          E=7+1029+2058(50+2S-2)+200\cdot2^{32}.
+\]
+Hence there remain at least
+\[
+           \frac{Q+1-BS-L}{d}-E-(1+\eta)M>2^{60}
+\]
+parameters giving distinct primitive evaluations at every
+coordinate of the inner line. In this inequality the
+large-prime loss counts parameters directly, while the
+small-prime loss counts points before division by \(d\).
+
+\clearpage
+\paragraph{Avoiding exceptional parents.}
+The geometric tests on a parent root \(x\) use the pair
+\(x,y=x^Q\). Their failures lie on the zero set of a
+nonzero polynomial in the two independent variables
+\(x,y\) of degree less than \(2^{18}\).
+To detail this bound, clear denominators in the source
+conditions of Section~\ref{sec:1229-free-lines}, including
+the factors \(x,y,H_1(x),H_1(y)\).
+The product of the resulting conditions has degree below
+\(2^{15}\), since \(\deg H_0=5\) and \(q=1024\).
+For the quartic test multiply the whole pencil by
+\(H_1(x)H_1(y)\). Each coefficient then has degree
+at most twelve in \(x,y\), by division by \(T+x,T+y\).
+Use the leading coefficient of the critical cubic, its
+resultant with its derivative and its resultant with the
+quadratic test polynomial, with formal degrees \(3,2,2\).
+Each determinant has size at most five with entries of
+degree at most 36. A drop in degree of the second argument
+does not create a zero when the cubic retains its degree
+and the two polynomials are coprime.
+The product is nonzero since the tests pass on the outer
+pairs of degree-400 roots and their \(Q^2\)-conjugates.
+These use the very same polynomials in two variables.
+Substituting \(y=x^Q\) keeps the polynomial nonzero by
+the degree bound, and excludes at most \(2^{18} Q\) roots.
+
+Each bad trace and norm pair gives at most two roots.
+Each excluded root removes at most two outer parameters,
+by taking its images under the outer maps. Thus at most
+\[
+                 8 Q^2\delta/\eta^2+2^{20}Q
+\]
+outer parameters are lost to exceptional parents.
+Both tests and the sign-sum conditions are invariant under
+binary conjugacy, since \(\mathcal U\) is a union of orbits.
+Thus the criterion also holds when we change a representative
+of an intermediate binary factor.
+
+\clearpage
+\paragraph{The outer count.}
+All nine outer parents pass the geometric tests directly.
+We can even require primitivity at every intermediate
+degree-200 factor. As in the single-coordinate estimate,
+the point loss for this is at most
+\[
+ L_0=1029(Q^2+1)(\rho+14/2^{71})+
+                 16Q(1029B+2nd).
+\]
+For coincidences, short orbits and previously used masks
+use the simpler bound
+\(E_0=7+4\cdot101\cdot1025(1+Q)+400\cdot2^{32}\).
+There remain at least
+\[
+ \frac{Q^2+1-BQ-L_0}{d}
+       -E_0-8Q^2\delta/\eta^2-2^{20}Q>2^{164}
+\]
+outer parameters at each choice. Select the nine outer
+lines successively, then all \(9\cdot1029\) inner lines.
+The final count \(9\cdot1029^2<2^{32}\) respects the mask
+budget in both rounds. Every line carries the same scalar
+correction for its degree and the same two signed weights.
+Thus the new choices preserve the stated equations and
+prove the theorem.
+
+\paragraph{Reproduction.}
+\begin{sloppypar}
+Run \path{scripts/check_1229_five.py} with \texttt{--dyadic}
+and \texttt{--check} pointing to builds of
+\path{scripts/degree_1229_dyadic.cpp} and
+\path{scripts/check_1229_free_lines.cpp}.
+The verifier checks the two specialized remainders, all
+numerical bounds by rational arithmetic and the nine outer
+geometric tests. It expands the independent explicit lists
+in \path{data/degree-1229-five.json} in full, checking
+disjointness. The options \texttt{--jobs}, \texttt{--row},
+\texttt{--export} and \texttt{--log} work as in the preceding
+section. To check the joint disjointness run all three rows
+in one invocation.
+\end{sloppypar}

@@ -33,10 +33,10 @@ int main() try {
         require(bool(std::cin >> j) && j >= 0 && j <= 65535, "pencil index");
         const GF2X p = from_integer(mask);
         const long n = deg(p);
-        if (n == 240 && j == 0) {
+        if ((n == 240 || n == 400) && j == 0) {
             require(IterIrredTest(p), "single input");
             GF2E::init(p);
-            test(to_GF2E(GF2X(1,1)),120);
+            test(to_GF2E(GF2X(1,1)),n/2);
             std::cout << mask << " 1\n";
             continue;
         }
