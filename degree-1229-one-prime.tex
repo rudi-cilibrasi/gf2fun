@@ -1,0 +1,234 @@
+\clearpage
+\section{Recovering all twelve factors with one prime}
+\label{sec:1229-one-prime}
+
+Keep \(2^{1229}-1=KC\), \(S=2458A\) and
+\(U=914514523901146386\). Put
+\[
+ E=6704252486046280,\qquad F=2458\cdot36202654120499\cdot E .
+\]
+\begin{theorem}
+Suppose \(\Omega(C)\ge12\), counting repeated factors. If
+\[
+              3^{Ss}\equiv1\pmod C,\qquad 1\le s\le U^2,
+\]
+then \(\Omega(C)=12\) and
+\[
+       s=hqr,\qquad h\le136,\quad
+       E<r<U<q\le26498369388514532092<2^{65},
+\]
+where \(q,r\) are primes. The projected order of \(y\) is
+\(q\) at eleven of the prime factors of \(C\) and \(r\) at
+the remaining factor. The latter is the unique prime above
+\(F\). Knowing \(q\) alone suffices to factor all of \(C\).
+
+If these twelve primes are distinct, then \(q<2U<2^{61}\).
+Eleven primes are below \(2^{87}\). The other is below
+\(2^{120}\) and has the form
+\(1+2458\cdot36202654120499\cdot r t\) with \(t\le1486\).
+\end{theorem}
+
+In particular under the factor-count hypothesis, a primitive
+degree-1229 root has cubing period above \(SU^2>2^{368.434}\)
+unless this configuration occurs. Indeed its period is a
+multiple of \(S\) and cubing fixes it exactly when the exponent
+of the root is one modulo \(KC\). For the four-test survivors
+the same period applies up to conjugacy and inversion by
+Section~\ref{sec:1229-cube-period}.
+
+The theorem requires a simultaneous congruence for the
+cofactor. It does not assert that such an \(s\) exists.
+
+\clearpage
+\paragraph{Bounds at one prime.}
+For \(p\mid C\) prime write
+\[
+ d_p=\ord_p(3^{2458}),\qquad a_p=\ord_p(3^S),\qquad
+ b_p=\ord_p(y).
+\]
+Thus \(d_p\mid(p-1)/2458\) and \(d_p=a_p\gcd(d_p,A)\).
+The passage from \(a_p\) to \(b_p\) removes all powers
+of primes on a fixed list, the same at every \(p\)
+(Section~\ref{sec:1229-staged-return}).
+
+Continue Section~\ref{sec:1229-excess} with requested endpoints
+\((2690+500i)10^{12}\), \(6\le i\le8\). The effective intervals
+are
+\[
+\begin{array}{rr}
+5689999998817970&6204252623434030\\
+6189999861430220&6704252486046280 .
+\end{array}
+\]
+All 40 products are units and all wheel primes are below
+\(H=10^7\). Consequently \(b_p>E\). We also use the weaker
+earlier dichotomy that \(b_p\) is prime or exceeds
+\(B^2\), with \(B=13400000000\).
+
+Write \(L_j=\operatorname{lcm}(1,\ldots,j)\) and
+\(D=81\cdot10^{14}\). The two sets of windows used in
+Section~\ref{sec:1229-order-358966} exclude prime orders
+in \((E,D]\) for \(3^{2458L_{307395}}\) and in
+\((D,U]\) for \(3^{2458L_{3842}}\), modulo any \(p\mid C\).
+In particular the same argument as in
+Section~\ref{sec:1229-short-return} gives
+\[
+ a_p\le U\ \Longrightarrow\
+ p=1+2458R_j b_p t>F,\qquad t\ge1 ,
+\]
+where \(R_1<R_2<R_3\) are the three large primes of \(A\)
+listed there. Indeed if \(\gcd(d_p,A)\) divides
+\(A_0=16\cdot3\cdot5\cdot7\cdot19\cdot227\cdot1987\),
+the two lcm inclusions there still apply with the larger \(E\).
+
+\clearpage
+\paragraph{The smallest prime and a second order.}
+Let \(p_0\) be the smallest prime of \(C\).
+Since \((1+2458 B^2)^{12}>C\) we have \(p_0<1+2458B^2<F\).
+Thus \(q=b_{p_0}\) is prime and \(a_{p_0}>U\).
+In \(p_0=1+2458t_0q\), we have
+\(t_0<B^2/E<307395\). The order after powering by
+\(L_{307395}\) is exactly \(q\), so \(q>D\). If
+\(p_0\le2^{76}\), then \(t_0<2^{76}/(2458D)<3842\),
+and the second set of windows gives \(q>U\).
+
+Since \(y^{C-1}-1\) is a unit, \(q\nmid C-1\).
+Choose a prime \(p_*\mid C\) with \(q\nmid p_*-1\),
+which exists by multiplication. The order \(b_{p_*}\)
+is coprime to \(a_{p_0}\) by the fixed stripping rule.
+Both divide \(s\), so
+\[
+       b_{p_*}\le U^2/a_{p_0}<U .
+\]
+It is therefore a prime \(r\) distinct from \(q\).
+Write \(s=hqr\). Then
+\[
+       h<U^2/E^2,\qquad h\le18607<H .
+\]
+Since every prime factor of \(b_p\) exceeds \(H\), the
+only possibilities at any \(p\) are \(q,r,qr\).
+
+\paragraph{Why one of the two primes exceeds \(U\).}
+Suppose \(q\le U\). Then \(p_0>2^{76}\), so all primes of
+\(C\) are below \(F\) by \(F(2^{76})^{11}>C\).
+In particular no \(b_p\) equals \(qr\), since
+\(2458qr>2458E^2>F\). Also \(\gcd(d_p,A)\mid A_0\):
+a large prime in this gcd would give \(p>F\).
+
+\clearpage
+Since \(q,r\) both survive stripping, \(a_p/b_p\) contains
+neither. As \(a_p\mid hqr\), we obtain
+\[
+                    m_p=d_p/b_p\mid A_0h .
+\]
+No \(m_p\) divides \(L_{3842}\). Indeed, if it did then
+\(3^{2458L_{3842}}\) would have order \(b_p\).
+For \(b_p>D\) this contradicts the second set of windows.
+For \(b_p\le D\), the first set gives the contradiction
+since \(L_{3842}\mid L_{307395}\) and \(b_p>307395\).
+
+For every prime \(\ell\), take the first power of \(\ell\)
+strictly above 3842. At most one of these powers can divide
+\(A_0h\). To see this, direct comparison gives
+\[
+             A_0 i\mid L_{3842}\quad(1\le i<227).
+\]
+Thus for any such power dividing \(A_0 h\), the \(\ell\)-part
+of \(h\) is at least 227. Two would give
+\(h\ge227^2>18607\).
+
+It follows that one and the same prime power above 3842
+divides every \(m_p\), hence every \((p-1)/2458\).
+Multiplying the prime factors with their multiplicities
+shows that this power divides \((C-1)/2458\) too.
+But
+\[
+ \gcd\big((C-1)/2458,A_0L_{18607}\big)
+   =955587=3\cdot17\cdot41\cdot457\mid L_{3842}.
+\]
+This contradiction proves \(q>U\).
+
+\paragraph{The unique large factor.}
+Now \(a_{p_*}\mid s/q\) since \(q\nmid p_*-1\), hence
+\(a_{p_*}<U\) and \(p_*>F\). Set \(J=6627786902749373820769\),
+a strict lower bound on every cofactor prime.
+
+\clearpage
+The inequalities
+\[
+                   FJ^{12}>C,\qquad F^2J^{10}>C
+\]
+force exactly twelve factors and only one above \(F\),
+including multiplicity. Every prime with \(b_p=r\) has
+\(a_p\mid s/q\) by stripping, hence exceeds \(F\).
+The possibility \(b_p=qr\) also forces \(p>F\).
+Thus all eleven remaining factors have projected order \(q\).
+We have \(h<U/E\), so \(h\le136\), and
+\(F(2458q)^{11}<C\) gives the stated upper bound on \(q\).
+
+\paragraph{Exact reconstruction.}
+Take \(g=\gcd(C,y^q-1)\) and repeatedly replace \(g\) by
+\(\gcd(C,g^2)\) until stable. This collects all eleven
+factors with full multiplicity, leaving \(C/g=p_*\).
+Put \(Z=2458q\). Then
+\[
+   g=\prod_{i=1}^{11}(1+Zt_i),\qquad
+   2^{11}\prod_i t_i<\frac{2^{11}C}{F(2458U)^{11}}<2458U.
+\]
+Thus every coefficient of \(\prod_i(1+t_i X)\) is less
+than \(Z\). Read this polynomial from the base-\(Z\) digits
+of \(g\), factor it over the integers and evaluate the
+linear factors at \(Z\). Verify all primes and their product.
+
+Given \(s\) instead, strip all primes through 136 and factor
+the remaining \(qr\), which has at most 120 bits. The larger
+prime is \(q\). For a proposed return at \(Ss\) one can first
+test it in the field and compute \(G'=\gcd(C,3^{Ss}-1)\).
+If the root returns but \(G'<C\) it is nonprimitive.
+For exact order recovery in that case, factoring \(s\)
+and using the known factors of \(A\) supplies the list for
+Section~\ref{sec:1229-return-digits}. When \(G'=C\), use
+the reconstruction above. Under the hypothesis either
+method yields the exact order by stripping the resulting
+prime list from a verified order multiple.
+
+\clearpage
+\paragraph{Twelve distinct primes.}
+In this case the \(t_i\) are distinct. For each unit
+\(q\bmod60\), list positive integers \(t\) in increasing
+order for which \(1+2458qt\) is coprime to 15 and congruent
+to \(1\) or \(-1\) modulo 8. These conditions hold at each
+prime of \(C\), since two has odd order there. The smallest
+product of the first eleven entries over these lists is
+3138418483200. Hence \(q<V=2696414525121795696\), since
+\[
+            F(2458V)^{11}\cdot3138418483200>C .
+\]
+
+As \(p_*>F\), we have \(p_0<2^{76}\). Thus \(q\) is the
+order of \(3^{2458L_{3842}}\) there. The prefix tests
+through \(V\) in Section~\ref{sec:1229-order-358966}
+restrict \(q\bmod15\) to \(8,11,13,14\).
+Over the remaining lists the least products for ten and
+eleven entries are
+\[
+             M_{10}=203283924480,\qquad
+             M_{11}=8131356979200 .
+\]
+For example \(q\equiv13\bmod60\) gives
+\(3,4,7,12,15,19,24,27,28,39,40\).
+Now \(F(2458\cdot2U)^{11}M_{11}>C\) gives \(q<2U\).
+Every factor except \(p_*\) is below
+\(C/(F(2458U)^{10}M_{10})<2^{87}\), and
+\(p_*<C/((2458U)^{11}M_{11})<2^{120}\).
+In \(p_*=1+2458R_j r t\) this gives
+\[
+             (R_j/R_1)t<C/(F(2458U)^{11}M_{11})<1487 .
+\]
+Since \(R_2>1486R_1\), only \(R_1\) is possible.
+
+Run \path{scripts/check_1229_one_prime.py} for the bounds,
+archived products and a synthetic test with repeated primes.
+Use \texttt{--prime} for a proposed \(q\), \texttt{--multiple}
+for \(s\) with optional \texttt{--taps}, and \texttt{--replay}
+to regenerate the two new windows.
