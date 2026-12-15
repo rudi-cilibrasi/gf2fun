@@ -1,0 +1,266 @@
+\clearpage
+\section{Connected components of the degree-1229 order graph}
+\label{sec:1229-joint-orders}
+
+Keep \(C,S,y\) and \(N=(C-1)/(2458\cdot955587)\) as in
+Section~\ref{sec:1229-eleven-stripped}. For each prime
+\(p\mid C\), let \(b_p=\ord_p(y)\), \(w=y^{C-1}\bmod C\)
+and \(c_p=\ord_p(w)\). Put
+\[
+  H=10^7,\quad B=35500000000,\quad Y=46773774850,\quad
+  T=B^3>2^{105.141}.
+\]
+Make a graph on the distinct prime divisors of \(C\).
+Join different primes \(p,q\) when
+\(\operatorname{lcm}(c_p,c_q)\le T\).
+
+\begin{theorem}
+In each connected component, the gcd of all the \(c_p\)
+exceeds \(Y\). There are at least two components.
+For any two primes from different components, every
+four-test survivor whose order contains both primes has
+cubing period above \(2^{354.244}\), even up to conjugacy
+and inversion.
+\end{theorem}
+
+In particular one can start at any prime and choose a
+second prime forcing this period bound. It holds across
+an entire partition of the primes, even when the graph
+contains long paths.
+
+Indeed the gcd for the full set is one by
+Section~\ref{sec:1229-return-overlap}. Thus the component
+claim below implies disconnection. For \(p_0,p\) in
+different components use \(ST>2^{354.244}\) and
+Section~\ref{sec:1229-cube-period}, since the period
+is divisible by \(S\operatorname{lcm}(c_{p_0},c_p)\).
+
+If \(\gcd(a_{p_0},N)>1\) with \(a_p=\ord_p(3^S)\),
+the period bound for this pair increases to \(2^{405.227}\).
+For \(m=\operatorname{lcm}(a_{p_0},a_p)\), the joint
+\(c\)-order divides \(m/\gcd(m,N)\). All primes of \(N\)
+exceed \(Z=2226\cdot10^{12}+1\), so \(Sm>SZT>2^{405.227}\).
+
+\clearpage
+\paragraph{Order exclusions.}
+Continue the direct windows on \(w\) from
+Section~\ref{sec:1229-eleven-stripped} with endpoints
+\((112+500i)10^{12}\), \(6\le i\le14\).
+Their effective intervals are
+\[
+\begin{array}{rr}
+3111999901144970&3626252525761030\\
+3611999763757220&4126252388373280\\
+4111999868861720&4626252493477780\\
+4611999973966220&5126252598582280\\
+5111999836578470&5626252461194530\\
+5611999941682970&6126252566299030\\
+6111999804295220&6626252428911280\\
+6611999909399720&7126252534015780
+\end{array}
+\]
+The 160 products are units. As before, the two-prime
+exclusions of Section~\ref{sec:1229-excess} handle
+composite orders up to \(L=7112\cdot10^{12}<H^3\)
+since \(L/H<19300000000\). Thus \(c_p>L\), and now
+\(L^2>T\).
+
+For an interval \(I\), let \(P_I\) be the product of
+its primes. Append 270 intervals of width 60000000
+to the 324 intervals of Section~\ref{sec:1229-excess}
+to partition \((H,B]\). Record the new powers \(y^{P_I}\)
+with windows through \(\max(4\cdot10^{10},\lfloor B^2/l\rfloor)\)
+for each added interval starting at \(l\).
+For all 594 intervals test \(w^{P_I}\) from \(H\) through
+at least \(\max(Y,\lfloor B^2/l\rfloor)\) using effective
+endpoints.
+
+Write \(P_x=P_{(H,x]}\) and put
+\(R=190000000,\ Q=670000000\). Test \(w^{P_R}\)
+and \(w^{P_R P_Q}\) through \(Y\). The window products
+and initial differences from one are units throughout.
+All wheel primes are below \(H\).
+
+\clearpage
+This gives the following restrictions:
+\begin{enumerate}
+\item A product of two primes at most \(Y\), one at most
+\(B\), cannot occur as \(c_p\). Use the interval of that
+one. The order after powering is one or the other prime.
+\item A product of three primes at most \(Y\) with smallest
+at most \(R\) and second smallest at most \(Q\) cannot
+occur. Powering by \(P_R P_Q\) removes both indicated
+factors, including a repeated prime.
+\item Every composite \(c_p\) exceeds \(B^2\).
+A product of two primes through this bound has smaller
+prime in an interval beginning at \(l\) and larger prime
+at most \(B^2/l\). Three primes would each be below
+\(B^2/H^2<R\), impossible by the second exclusion.
+Four would exceed the bound.
+\end{enumerate}
+
+\paragraph{Proof of the component claim.}
+Consider first an edge with composite orders \(c,c'\).
+The two parts of the reduced ratio \(c/c'\) are both
+below \(T/B^2=B\). Consequently
+\[
+     D(c)=\prod_{\ell>B,\ \ell\ {\rm prime}}\ell^{v_\ell(c)}
+                =D(c').
+\]
+In particular the entire part supported on primes above
+\(B\) is constant along any path of composite orders.
+
+If a component contains a prime order \(q\), then
+\(q>L\). Every neighbor of that vertex has order divisible
+by \(q\), since otherwise the edge lcm exceeds \(L^2>T\).
+This divisibility propagates along composite edges by
+the displayed identity. It also propagates to a prime
+neighbor: that neighbor's prime order divides the current
+order, which is at most \(T\) and cannot contain two
+different primes above \(L\). Thus \(q\) divides every
+order in the component, and \(q>Y\).
+
+\clearpage
+In a component with only composite orders, let \(D\)
+be the common value of \(D(c)\). For \(D>Y\) we are
+done. Otherwise \(D\) is one or prime since \(Y<H^2\).
+Every prime factor of each order is then at most \(Y\),
+and at most one occurrence is above \(B\).
+
+We claim every such order exceeds \(T/H\). Otherwise
+it has two or three prime factors with multiplicity since
+\(T<H^5\). Two contradict the first exclusion. For three,
+write them in increasing order, allowing equality.
+Since
+\[
+                  HR^3>T,\qquad H^2Q^2>T,
+\]
+the smallest is at most \(R\) and the second is at most
+\(Q\). This contradicts the second exclusion.
+Now if \(c,c'\) are joined, the two parts of their reduced
+ratio are below \(H\). Both are one, as all primes in
+the orders exceed \(H\). Hence the entire component has
+a single order, which exceeds \(Y\). This proves the claim.
+
+\paragraph{Applications.}
+For any \(s>0\) with \(h=s/\gcd(s,C-1)\le T\), compute
+\(g=\gcd(C,w^h-1)\). As in Section~\ref{sec:1229-return-overlap},
+\[
+  \gcd(C,y^s-1)\mid g<C,\qquad
+  g>1\ \Longrightarrow\ \gcd(h,g-1)>Y .
+\]
+Indeed all \(c_p\) for \(p\mid g\) divide \(h\) and their
+common divisor divides \(g-1\). Moreover if \(3^{Ss}=1\bmod C\)
+then \(h>T\), so \(s\le ZT\) implies \(\gcd(s,N)=1\).
+This now covers \(s\le10^{46}\).
+
+\paragraph{Combining gcds.}
+Consider a list of such tests, ignoring \(g_i=1\).
+Join two outputs when they have a nontrivial gcd.
+In each connected group of outputs,
+\[
+ \operatorname{lcm}_i g_i<C,\qquad
+ \gcd_i\big(\gcd(h_i,g_i-1)\big)>Y .
+\]
+Indeed all primes within one output form a clique in
+the order graph. A shared prime puts the cliques in the
+same component, so a single component contains all primes
+in the group. Its common divisor divides every \(h_i\)
+and every \(g_i-1\), even for repeated factors in \(g_i\).
+
+\clearpage
+\paragraph{Two fixed failure tests for short returns.}
+For a four-test survivor write its cubing period as \(Ss\).
+Take the reciprocal pairs for which
+\(s/\gcd(s,C-1)\le T\). This includes every pair with
+period at most \(ST\). Choose any two primes of \(C\)
+in different components. Every selected pair fails at
+least one of those two prime-index tests.
+
+To see this, if \(p\mid C\) occurs in the root order,
+then \(3^{Ss}=1\bmod p\), so \(b_p\mid s\) and
+\(c_p\mid s/\gcd(s,C-1)\). The primes occurring therefore
+lie in just one component. At least one of the two fixed
+primes is absent from the root order, which implies failure
+at that prime. This conclusion concerns the same two tests
+for every selected pair. It does not identify the primes.
+
+Thus if \(m\) reciprocal pairs meet the condition, some
+prime excludes at least \(\lceil m/2\rceil\) of them.
+For example, if all pairs met it, one prime would exclude
+at least 159786 pairs. Conversely, the fourteen-bit
+per-prime coding condition in Section~\ref{sec:1229-twelve}
+would force at least \(319572-2\cdot2^{14}=286804\)
+pairs to have period above \(ST\). The coding condition
+remains open.
+
+\paragraph{Counting repeated failures.}
+Let \(F\) be the largest number of the \(319572\) pairs
+failing at one prime of \(C\). The number of primitive
+pairs is at least
+\[
+              319572-12F+10\max(0,m-F).
+\]
+Indeed, fix any prime of \(C\) and choose another in a
+different component. Together they exclude all \(m\)
+selected pairs. Since the second excludes at most \(F\),
+the first excludes at least \(\max(0,m-F)\) selected pairs.
+This lower bound holds for every prime. Start the union
+of failure classes with the two fixed primes. They account
+for at most \(2F\) pairs and already cover the selected set.
+Each of at most ten more primes adds at most
+\(F-\max(0,m-F)\) new pairs, giving the formula.
+
+In particular if no pair is primitive then
+\[
+             F\ge\max\left(26631,
+             \left\lceil\frac{319572+10m}{22}\right\rceil\right).
+\]
+At the other extreme, if \(m=2F\), the two fixed tests
+alone detect every nonprimitive pair, since every failure
+class is contained in the selected set.
+
+\clearpage
+\paragraph{The Product family.}
+Consider the \(20\,029\,527\) products with pairwise coprime
+order indices from Section~\ref{sec:1229-product-isogeny-compression}.
+They include the conjugate \(r^{2^{110}}\) of the Product root.
+All pass the four tests, so the known-component argument of
+Section~\ref{sec:1229-cube-period} applies unchanged.
+By Section~\ref{sec:1229-twelve}, at most twelve indices
+can exceed one. Thus at least \(20\,029\,515\) products are
+primitive.
+
+At most two products can meet the short-return condition
+\(s/\gcd(s,C-1)\le T\). Indeed each must fail one of the
+same two tests, and each test can exclude at most one
+product. Consequently at least \(20\,029\,525\) have
+cubing period above \(2^{354.244}\).
+
+If two meet the condition, \emph{every other product is
+primitive}. More precisely, for their periods \(Ss_1,Ss_2\)
+put
+\[
+           C_i=\gcd(C,3^{Ss_i}-1).
+\]
+Then \(C=C_1C_2\), with coprime \(C_i>1\), and the two
+orders are exactly \(KC_1,KC_2\), respectively.
+
+Indeed, for each prime power exactly dividing \(C\), at
+least one of the two orders contains the full power by
+coprimality of the indices. Each order uses at most one
+component, so there must be exactly two components, one
+for each order. The corresponding gcd contains all the
+prime powers in that component. It cannot contain a prime
+of the other component, since its primes form a clique
+by the same divisibility argument. Thus the two indices
+are \(C_2,C_1\), and every remaining index divides \(C\)
+and is coprime to both. This does not supply either period.
+
+Run \texttt{scripts/check\_1229\_joint\_orders.py}
+for the products and inequalities. Use \texttt{--bases}
+to recompute the new powers, \texttt{--replay} for the
+new windows as well, or \texttt{--multiple} for \(s\).
+Repeat the last option to combine overlapping divisors.
+A planted example checks the case where two coprime
+outputs are joined by a third.
