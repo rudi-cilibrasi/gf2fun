@@ -310,6 +310,8 @@ Updated 14 December 2026. Every positive degree through 1,228 has a verified pri
 
 **Both rational cubic pentanomial roots have order above $2^{361.210}$ and subgroup index with at most eleven prime factors counted with multiplicity.** For every degree-1,229 element $w$, at least 344,423 short fractions generate the subgroup spanned by $w$ and $w+1$. [Proof](results.pdf#page=1670) · [Verifier](scripts/check_1229_cubic_indices.py)
 
+**Sixteen trace classes and a shifted cubic denominator reduce the two roots to 39,958,706 degree-32 inputs and 699,252 linear norms.** The change saves 305,138 inputs. [Proof](results.pdf#page=1673) · [Input list](data/degree-1229-q256-sixteen.bin.gz) · [Verifier](scripts/check_1229_q256_cubic.py) with `--classes 16`
+
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 
 **In every sufficiently large degree $n$, at least $2^{0.54429n}$ primitive binary polynomials have at most $0.219019n$ terms.** The same count holds within that many coefficient changes of any monic constant-one template. Combining two distributions and permuting their positions allows the proof to bound both Fourier generating functions at the same angle. [Proof](results.pdf#page=1122) · [Interval bounds and exact checks](scripts/check_rotated_shells.py)

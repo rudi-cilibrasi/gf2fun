@@ -1,0 +1,77 @@
+\clearpage
+\section{A shifted cubic denominator and fewer than forty million inputs}
+\label{sec:1229-q256-shifted}
+
+\begin{theorem}
+All 134215680 degree-32 labels can be expressed using
+39958706 degree-32 inputs and 699252 linear norms. These
+suffice for both the product and Seroussi roots.
+\end{theorem}
+
+Stop the ordered substitutions of
+Section~\ref{sec:1229-q256-scored} at class 111, the sixteenth
+class. The 47252807 source parameters include 7891731 that
+can be recovered. The short equations have 69688854 pivots
+and we discard the 226888 pending rows. Thus 20693821
+unresolved labels map to
+\[
+     134215680-47252807-69688854=17274019
+\]
+free representatives. As before, retain all signed substitutions.
+
+\paragraph{Changing the coefficient of \(T^2\).}
+With the same byte convention as
+Section~\ref{sec:1229-q256-cubic}, take
+\[
+ U=T^4+aT^2+bT+c,\qquad V=T^3+sT^2+eT+f ,
+ \qquad b,c,e,f\in\mathbb F_{256}.
+\]
+Use \(s=0\) with \(32\le a\le38\), followed by
+\(s=1\) with \(a=32\).
+Now \(U+kV\) has quadratic coefficient \(a+sk\).
+In particular the new family allows this coefficient to vary
+with the cubic coefficient \(k\). In the divided differences
+of Section~\ref{sec:1229-q256-block}, the coefficient of
+\(Z^3\) remains \(V(Y)\). Hence the compact polynomial is
+still monic of degree 21. Its divisibility test, the norm
+identity and the unit coefficient argument are unchanged.
+
+\clearpage
+\paragraph{Projected equations.}
+Map unresolved occurrences to their representatives, counting
+repetitions. The pole equations and the successful pencils
+give the following cumulative sizes.
+\[
+\begin{array}{l|r|r}
+ (s,a)&\text{rows}&\text{cumulative occurrences}\\\hline
+ \text{poles}&15807211&160480453\\
+ (0,32)&2920917&187806888\\
+ (0,33)&2918798&215090834\\
+ (0,34)&2917166&242422582\\
+ (0,35)&2921346&269766343\\
+ (0,36)&2919660&297091875\\
+ (0,37)&2916085&324394300\\
+ (0,38)&2919257&351731825\\
+ (1,32)&2919440&379083114
+\end{array}
+\]
+
+Supply the 597630 entries of the bitmap
+\path{data/degree-1229-q256-sixteen.bin.gz}, ordered as in
+Section~\ref{sec:1229-q256-seventeen}. Rows with just one
+unavailable occurrence then determine 16673466 additional
+representatives. For the final 2923 use the original
+\(s=0\) isolation search of Section~\ref{sec:1229-q256-cubic}.
+Every search succeeds and the first successful codes sum
+to 4727116. This accounts for all 17274019 representatives.
+The input count is
+\[
+              47252807-7891731+597630=39958706 ,
+\]
+a saving of 305138 compared with seventeen classes.
+The orders of the roots remain open.
+
+Rebuild the target and block executables and run
+\path{scripts/check_1229_q256_cubic.py} with
+\texttt{--classes 16}. The scanner uses \texttt{--shift}
+for the second group of streams.

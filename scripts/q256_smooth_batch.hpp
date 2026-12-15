@@ -5,11 +5,12 @@ template <int D> inline void reduce(V *t, const V *m) {
         for (int k = 0; k < D; k++)
             t[j - D + k] ^= times(t[j], m[k]);
 }
-template <int D> unsigned batch(U p, int start) {
+// Shift adds T^2 to the cubic denominator for the second family of pencils.
+template <int D, bool Shift = false> unsigned batch(U p, int start) {
     const V step = _mm256_setr_epi8(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
                                     18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31);
     V u[] = {rep(p), rep(p >> 8), rep(p >> 16), rep(p >> 24), rep(1)};
-    V v[] = {step ^ rep(start), rep(start >> 8), rep(D == 20), rep(D == 21), rep(0)};
+    V v[] = {step ^ rep(start), rep(start >> 8), rep(D == 20 || Shift), rep(D == 21), rep(0)};
     V m[D + 1] = {};
     for (int i = 0; i < D - 17; i++)
         for (int j = i + 1; j <= 4; j++) {

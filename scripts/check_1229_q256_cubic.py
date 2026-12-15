@@ -1,9 +1,10 @@
-"""Verify the degree-1229 reduction with cubic pencils after 19, 18 or 17 trace classes.
+"""Verify the degree-1229 reduction with cubic pencils after 16 through 19 trace classes.
 
 Build target, block, coverage and trace as in the preceding trace replay.
 Pass their paths, then the bulk, paired, coverage and completion directories
 and the --output directory of the scored trace replay. Use --hits for
-previously scanned cubic files. Use --classes 18 or 17 for the additional inputs.
+previously scanned cubic files. For --classes 16 place shifted streams in
+the same directory with names shift32, shift33, ... if using --hits.
 Requires a little-endian host.
 """
 import argparse
@@ -23,6 +24,10 @@ HITS = (
     '0829b4ad8208772e0dc0ab5dcc1a8492aa72b92890f2fbbae5fec5388ed1ec1b',
     '38890cf6d6c725fe895e937c3c7fbe8906139fb22f978fc35ca2c7101fa05080',
     'dfa41680fa8120e23d58deb250f78d31f7f7ba3fe1fbceb65842e12145ca35e7',
+    '902c63ed5870c32b1293986685ed7d6779cab6f01cc79aed51f9485121ad99bd',
+)
+SHIFTED = (
+    'e0cf6e2c314b36d29f8ffd1fb5d888fdd568566b97158f7b4ff449467222ee6d',
 )
 
 EXPECTED = {
@@ -52,10 +57,27 @@ EXPECTED = {
             'supplied 229775',
             'pivots 14549296 remaining 2990',
             'isolated 2990 code sum 4806097 left 0'],
+    16: [
+            'columns 17274019 poles 160480453',
+            'cubic 2920917 cumulative 187806888',
+            'cubic 2918798 cumulative 215090834',
+            'cubic 2917166 cumulative 242422582',
+            'cubic 2921346 cumulative 269766343',
+            'cubic 2919660 cumulative 297091875',
+            'cubic 2916085 cumulative 324394300',
+            'cubic 2919257 cumulative 351731825',
+            'cubic 2919440 cumulative 379083114',
+            'supplied 597630',
+            'pivots 17271096 remaining 2923',
+            'isolated 2923 code sum 4727116 left 0'],
 }
 
 # Signed forest, quartic table and projected pole rows.
 PROJECTIONS = {
+    16: (
+        '5d57d5efbd776e938ae6880584bf0c3ee24cddd95ef8c7b47ed4ac2260f42781',
+        '3df3838d3ce36c107c4537ee9fd93cd1dc2684ecb6f8ac9bf406b32dd8d9ca1d',
+        'fc71146279640f2e71164c1b5e7cb25c3e1a5de0124a40c426d01540a5c3f054'),
     17: (
         '1026e7f8d6988b3806e4147bb2cdf7a4c5498547b0d8c25412e765c152fd990e',
         '41a9263647fe8630b4a3b927ee443eee7330ad5de0a4ac975d524fdb592a8100',
@@ -69,7 +91,7 @@ PROJECTIONS = {
         'c9f2d9b78fc4dcfd523ccaac9c4974bdaef9ee2b95d591c97a9c45d8893631f6',
         'ae12ba23792ec7afe7ef7a65e9774bc924d4ef57585cb300d4a3ff2d54b3ae93'),
 }
-COUNTS = {17: (48528149, 8494080), 18: (49653537, 9088170), 19: (50648376, 9672305)}
+COUNTS = {16: (47252807, 7891731), 17: (48528149, 8494080), 18: (49653537, 9088170), 19: (50648376, 9672305)}
 
 
 def run(args, path):
@@ -103,18 +125,23 @@ def run(args, path):
                     labels, rows], check=True)
     check_digest(labels, PROJECTIONS[args.classes][1])
     check_digest(rows, PROJECTIONS[args.classes][2])
-    digests = HITS[:sum(line.startswith('cubic ') for line in EXPECTED[args.classes])]
-    if not args.hits:
-        subprocess.run([args.target.resolve(), '--cubic', '32', str(32+len(digests)),
-                        path/'hit'], check=True)
     hits = []
-    for a, digest in enumerate(digests, start=32):
-        hit = (args.hits or path)/f'hit{a}'
-        check_digest(hit, digest)
-        hits.append(hit)
+    for prefix, flag, digests in [('hit', '--cubic', HITS[:{16: 7, 17: 6, 18: 4, 19: 2}[args.classes]]),
+                                  ('shift', '--shift', SHIFTED if args.classes == 16 else ())]:
+        if not digests:
+            continue
+        if not args.hits:
+            subprocess.run([args.target.resolve(), flag, '32', str(32+len(digests)),
+                            path/prefix], check=True)
+        if flag == '--shift':
+            hits.append(flag)
+        for a, digest in enumerate(digests, start=32):
+            hit = (args.hits or path)/f'{prefix}{a}'
+            check_digest(hit, digest)
+            hits.append(hit)
     inputs = 0
     if shorter:
-        name = 'inputs' if args.classes == 18 else 'seventeen'
+        name = {16: 'sixteen', 17: 'seventeen', 18: 'inputs'}[args.classes]
         cert = Path(__file__).resolve().parents[1]/f'data/degree-1229-q256-{name}.bin.gz'
         supplied = path/'supplied'
         bitmap = gzip.decompress(cert.read_bytes())

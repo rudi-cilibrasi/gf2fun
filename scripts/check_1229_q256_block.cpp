@@ -77,7 +77,7 @@ U square(U p) {
 }
 template <int D>
 void project(const Row *a, U n, std::vector<U> *out, const Lookup &bin, const Lookup &ext,
-             std::array<U, 5> *compact = nullptr) {
+             std::array<U, 5> *compact = nullptr, bool shift = false) {
     static_assert(D == 20 || D == 21);
     alignas(32) Byte packed[6][32] = {};
     for (U j = 0; j < n; j++) {
@@ -89,7 +89,7 @@ void project(const Row *a, U n, std::vector<U> *out, const Lookup &bin, const Lo
     V z[6];
     std::memcpy(z, packed, sizeof(z));
     V u[] = {z[0], z[1], z[2], z[3], rep(1)},
-      v[] = {z[4], z[5], rep(D == 20), rep(D == 21), rep(0)}, m[D + 1] = {};
+      v[] = {z[4], z[5], rep(D == 20 || shift), rep(D == 21), rep(0)}, m[D + 1] = {};
     for (int i = 0; i < D - 17; i++)
         for (int j = i + 1; j <= 4; j++) {
             V x = times(u[i], v[j]) ^ times(u[j], v[i]);
@@ -313,6 +313,8 @@ U isolate(U column, U p, const Lookup &bin, const Lookup &ext, const std::vector
 
 // --tail labels pole-rows hit-files...
 // --seed labels pole-rows hit-files... supplied-bitmap
+// Insert --shift before streams with denominator T^3 + T^2 + eT + f.
+// The final isolation search still uses T^3 + eT + f.
 // Repetitions must survive projection onto signed components. Only use
 // a row when one occurrence remains, so its coefficient is still a unit.
 int tail(int argc, char **argv) {
@@ -364,7 +366,13 @@ int tail(int argc, char **argv) {
     check(poles.peek() == EOF);
     cout << "columns " << n << " poles " << system.incidence.size() << endl;
     const bool seeded = std::string(argv[1]) == "--seed";
+    bool shift = false;
     for (int j = 4; j < argc - seeded; j++) {
+        if (std::string(argv[j]) == "--shift") {
+            check(!shift && j + 1 < argc - seeded);
+            shift = true;
+            continue;
+        }
         ifstream hits(argv[j], ios::binary);
         check(bool(hits));
         U count = 0;
@@ -383,7 +391,8 @@ int tail(int argc, char **argv) {
             vector<array<U, 5>> compact(len);
 #pragma omp parallel for schedule(dynamic, 128)
             for (U i = 0; i < len; i += 32)
-                project<21>(a.data() + i, min(32u, len - i), nullptr, bin, ext, compact.data() + i);
+                project<21>(a.data() + i, min(32u, len - i), nullptr, bin, ext,
+                            compact.data() + i, shift);
             for (U i = 0; i < len; i++) {
                 row.clear();
                 auto add = [&](U v) {
@@ -395,7 +404,8 @@ int tail(int argc, char **argv) {
                         add(bin.find(h >> 2));
                 U c = a[i].c;
                 for (U k = 0; k < 256; k++) {
-                    U p = a[i].p ^ (k << 24) ^ (U(mul[c >> 8][k]) << 8) ^ mul[c & 255][k];
+                    U p = a[i].p ^ (k << 24) ^ (shift ? k << 16 : 0) ^
+                          (U(mul[c >> 8][k]) << 8) ^ mul[c & 255][k];
                     add(ext.find(p));
                 }
                 system.add(row);

@@ -35,13 +35,13 @@ void setup() {
 struct Hit {
     U p, v;
 };
-template <int D> int scan(int index, U a, const char *prefix) {
+template <int D, bool Shift = false> int scan(int index, U a, const char *prefix) {
     std::vector<std::vector<Hit>> out(65536);
 #pragma omp parallel for schedule(dynamic, 8)
     for (U i = 0; i < 65536; i++) {
         U p = (a << (D == 20 ? 24 : 16)) | i;
         for (U k = 0; k < 65536; k += 32) {
-            U pass = batch<D>(p, k);
+            U pass = batch<D, Shift>(p, k);
             while (pass) {
                 U j = __builtin_ctz(pass);
                 out[i].push_back({p, k + j});
@@ -83,13 +83,14 @@ int scan_traces(int first, int last, const char *prefix) {
     return 0;
 }
 int main(int argc, char **argv) {
-    if (argc == 5 && std::string(argv[1]) == "--cubic") {
+    if (argc == 5 && (std::string(argv[1]) == "--cubic" || std::string(argv[1]) == "--shift")) {
+        const bool shift = std::string(argv[1]) == "--shift";
         setup();
         int first = std::stoi(argv[2]), last = std::stoi(argv[3]);
         if (first < 0 || last > 256 || first >= last)
             return 2;
         for (int a = first; a < last; a++)
-            if (int status = scan<21>(a, a, argv[4]))
+            if (int status = shift ? scan<21, true>(a, a, argv[4]) : scan<21>(a, a, argv[4]))
                 return status;
         return 0;
     }
