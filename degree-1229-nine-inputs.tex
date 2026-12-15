@@ -1,0 +1,235 @@
+\clearpage
+\section{Exactly 29 inputs for the Product cubic in the degree-18 system}
+\label{sec:1229-nine-inputs}
+
+Keep the binary generator \(g\), \(G=2^{1229}-1\),
+\(L(P)=\log_g P(g)\), \(q=1024\), \(h=L(H_1)\) and \(R=H_0/H_1\)
+of Section~\ref{sec:1229-septic-circles}. Set \(Q=512\),
+\(k=\mathbb F_{Q^2}\) and \(\bar u=u^Q\). Write \([m]\) for
+the binary polynomial with hexadecimal mask \(m\).
+The target is \(D=[\mathtt d]=T^3+T^2+1\).
+
+\begin{theorem}
+There are 29 explicit binary irreducibles of degree nine with
+\[
+                 D(g)^q\prod_P P(g)^{w_P}=g^e,\qquad (e,G)=1.
+\]
+Three weights are one, 23 are \(q\), and three are \(q+1\).
+In the system below, any 28 individual logarithms of degrees
+nine or eighteen still leave \(L(D)\) free to take every
+value modulo \(G\).
+\end{theorem}
+
+Fix the logs of all irreducibles of degrees dividing 20
+and of \([\mathtt b],[\mathtt{61}]\). Use all polynomials
+\(B(X,Y)\) over \(k\) with bidegrees \((a,b)\) bounded by
+\((7,7)\) for which
+\[
+ S=B(T,T^Q),\qquad J=H_1^{2a} B(R^2,T)
+\]
+are nonzero and \(S\) splits over \(k\). Here \(R^2\)
+means the square of the value. As \(R(g^Q)^2=g\),
+take coefficient norms and logarithms in
+\(J(g^Q)=H_1(g)^{qa} S(g)\). Treat the other binary
+irreducible logarithms as formal unknowns. The minimum
+refers only to these equations and these choices of inputs.
+
+\clearpage
+\paragraph{The 29 factors.}
+The diagonal \(B=X+Y\) gives \(J=H_0^2+TH_1^2=[499]\),
+an irreducible decic in the numerical table. The factors of
+\(S\) are \(T,T+1,[\mathtt b],D\) and all 56 irreducibles
+of degree nine. Therefore
+\[
+ L(D)+\sum_{\deg P=9}L(P)
+ = Q L([499])-qh-1-L(T+1)-L([\mathtt b]).
+\]
+Here and below degree sums range over monic irreducibles.
+For each degree-nine parent \(A\), factor \(H_1^9 A(R)\).
+Exactly six have five children of degree nine. Their masks are
+\[
+       211,\quad 22\mathtt d,\quad 2\mathtt a3,\quad
+       313,\quad 33\mathtt b,\quad 3\mathtt{cd}.
+\]
+The 30 children are distinct and contain three of the six
+parents. The vertical equations give
+\(q\sum_{P\text{ child of }A}L(P)=L(A)+9qh\)
+by evaluation at \(g^q\). Thus the weight is \(q\) for
+each nonchild plus one for each parent, counting both
+contributions where applicable. This gives
+\[
+ e=q\big(Q L([499])-(q+54)h-1-L(T+1)-L([\mathtt b])\big).
+\]
+The verifier checks its gcd and the entire product directly
+in the field. The two seed exponents are checked by powering
+as well. In particular, the product with \(D(g)^q\) is
+primitive. The individual logarithms of the 29 factors
+remain to be found.
+
+\clearpage
+\paragraph{Which other equations can constrain these inputs?}
+The component proof of Section~\ref{sec:1229-joint-septics}
+applies to this source. For a mixed geometric component of
+bidegree \((a,b)\), let \(s\) be the largest power of two
+dividing all first-coordinate exponents. Here
+\[
+ b(Q-2a)/s>a^2+b^2\qquad(1\le a,b\le7).
+\]
+Thus the conjugate transpose agrees with the component.
+For equal degrees \(d=2,\ldots,7\), the inequality
+\(d(Q-2d)>Q+1+46(d-1)^2+2d^2\) contradicts the point bound.
+This leaves only norm circles and trace lines, besides
+vertical and horizontal components. The horizontal ones
+give identities since \(c\) and its \(Q\)-th root are conjugate.
+
+A compact root \(t\notin k\) gives the point \((R(t)^2,t)\).
+By the same intersection proof it belongs to at most one
+basic graph or vertical line. If a binary factor outside
+\(k\) is unfixed, it occurs in just one basic row up to
+conjugacy. Its coefficient is a unit, being \(-Q\) times
+a positive multiplicity at most \(18\cdot11\).
+Indeed every prime divisor of \(G\) is larger than 1229.
+Such a row can always be satisfied last.
+
+If an outside root has a fixed logarithm, its degree divides
+20. The unique component through the point is then defined
+over \(\mathbb F_4\), since raising coefficients to \(2^{20}\)
+fixes the component and \(\gcd(18,20)=2\).
+Vertical lines over \(\mathbb F_4\) involve only fixed values:
+the possible relative degrees in a quintic fibre are
+\(1,2,5\) by Section~\ref{sec:quintic-descent}.
+
+\clearpage
+\paragraph{The seven small rows.}
+Write \(A=H_0^2,\ E=H_1^2\). A circle with center \(u\)
+and nonzero real radius parameter \(r\) has compact
+\((A+uE)(T+\bar u)+rE\). A line has compact
+\(cA+(T+d)E\) with \(c\bar c=1,\ c\bar d=d\).
+For \(\omega^2+\omega+1=0\) the complete list over
+\(\mathbb F_4\) up to conjugacy has these binary factors,
+using norms from the minimal coefficient field.
+\[
+\begin{array}{c|l}
+ (u,r)&\text{masks}\\\hline
+ (0,1)&2,7,\mathtt{1bd}\\
+ (1,1)&3,7,\mathtt{1a3}\\
+ (\omega,1)&7,\mathtt{1164a9}\\\hline
+ (c,d)&\\\hline
+ (1,0)&499\\
+ (1,1)&7,\mathtt{19f}\\
+ (\omega,0)&7,19,67,\mathtt{1f5}\\
+ (\omega,\omega^2)&7,73,1745
+\end{array}
+\]
+In particular only the diagonal and the circle at \(\omega\)
+need be retained from this list. The latter has one root in
+\(k\) and ten outside with known logarithm.
+
+\paragraph{Census over \(k\).}
+Every circle compact has degree eleven and every line
+compact degree ten. Their derivatives are \(A+uE\) and
+\(E\) respectively, nonzero at every root by coprimality
+and \(r,c\ne0\). At a pole \(t=0,1\) only a circle with
+\(u=t\) vanishes.
+
+\clearpage
+For each nonpole \(t\) put \(y=R(t)^2,\ z=t+\bar y\).
+A line through the point requires \(c\bar z=z,\ d=t+cy\).
+For \(z=0\) use all norm-one \(c\). No line has more than
+eight roots in \(k\). For a circle the real-radius test is
+\[
+ \operatorname{Tr}_{k/\mathbb F_Q}(uz)
+             =\operatorname{Tr}_{k/\mathbb F_Q}(ty).
+\]
+Enumerate this affine line, or every center when \(z=0\),
+and discard \(r=(y+u)(t+\bar u)=0\). Use polynomial-basis
+labels modulo \(T^{18}+T^7+1\) and keep only centers least
+in their binary orbits. This gives 40 fully split circles,
+or 32 after identifying conjugate radii at the same center.
+We must therefore handle 33 circles including the extra one
+at \(\omega\), for which we use label 114586.
+
+For vertical lines, group nonpole orbits by the orbit of
+\(R(t)^2\). A parent of degree \(d\) has a complete fibre
+when the absolute degrees of its child orbits sum to \(5d\).
+Counting each orbit just once gives
+\[
+\begin{array}{r|l|r}
+d&\text{child degrees}&\text{parents}\\\hline
+3&3,6,6&2\\
+9&9,9,9,9,9&6\\
+9&9,18,18&26\\
+18&18,18,18,18,18&1440
+\end{array}
+\]
+Each child orbit has a unique parent orbit. Each of the
+1440 parents has a child outside the parent list.
+The two cubic pullbacks are
+\([\mathtt b][73][75]\) and \(D[43][61]\).
+
+\clearpage
+\paragraph{Variations avoiding 28 supplied coordinates.}
+In the homogeneous equations write \(\delta(P)\) for a change
+of the binary logarithm. For each of the 29 positive-weight
+masks \(m\) start a separate variation with \(\delta(m)=q\).
+For each of the six parents \(A\) place
+\[
+       {\bf1}_{A=m}-q{\bf1}_{m\text{ child of }A}
+\]
+when nonzero on a fresh nonparent child of \(A\).
+This also covers the self-child at \([211]\).
+The verifier checks that the 29 supports are disjoint,
+that \(\delta(A)=q\sum_{P\text{ child of }A}\delta(P)\)
+in every case and that the sum over degree nine is a unit
+in each variation.
+
+Extend these disjoint supports to degree eighteen.
+At each of the 26 mixed parents at most two variations have
+a residual, one from the parent and one from its degree-nine
+child. Put the correction for each variation on a different
+degree-18 child, dividing the residual by \(q\). If this
+child is a complete parent, continue its change divided by
+\(q\) onto one nonparent child. These extensions remain
+disjoint by unique parentage. The vertical law counts binary
+children once each, as follows by factoring the pullback of
+the binary parent. Taking norms from \(k\) only repeats
+this equation by an invertible multiplicity.
+
+Select a variation missed by the supplied coordinates.
+Set \(\delta(D)\) to the negative of its degree-nine sum,
+as required by the diagonal. This unit change can be scaled
+arbitrarily. Set \(\delta([43])=(q^{-1}-1)\delta(D)\)
+to satisfy the cubic pullback. Leave the other cubic
+and its children unchanged.
+
+\clearpage
+\paragraph{Correcting the circles.}
+Call a degree-18 column free here if it is neither a complete
+parent nor a child of one. There are 6567. For each circle
+take the union of the binary orbits occurring on its two
+sides in \(k\). Every degree-18 column in this union has
+unit coefficient. Indeed its coefficient is \(i-Qj\)
+with \(0\le i,j\le18\) not both zero. Its nonzero absolute
+value is at most 9216, below the smallest prime divisor
+36871 of \(G\).
+
+First correct the circle at \(\omega\). It uses 21 free
+columns. In addition, 23 distinct complete degree-18 parents
+each have a nonparent child in this circle and another
+nonparent child absent from it. Opposite changes on such
+a pair preserve all vertical equations. The resulting 44
+choices have disjoint supports, so 28 supplied entries
+cannot prevent the correction.
+
+Next the circle with labels \((14091,107393)\) has 38
+free columns absent from the first circle. Finally each
+of the remaining 31 circles has at least 58 free columns
+absent from every other circle. At each step choose an
+unsupplied column. Later corrections preserve earlier ones
+and none changes degree nine. Satisfying the rows with
+unfixed outside factors now completes the proof.
+
+The masks, exponents and canonical circle list are in
+\path{data/degree-1229-nine-inputs.json}.
+Run \path{scripts/check_1229_nine_inputs.py} for the direct
+power checks, the census and the support tests.
