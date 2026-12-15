@@ -1,0 +1,105 @@
+\clearpage
+\section{A degree-502 input for the Product cubic at degree 1229}
+\label{sec:1229-cubic-502}
+
+Keep \(D=T^3+T^2+1,\ g,\ G,\ H,\ U,\ h,\ L\) and the
+hexadecimal notation of Section~\ref{sec:1229-cubic-partners}.
+Reversing the roles of the two variables in the search
+yields a lower degree than 893.
+
+\begin{theorem}
+There is a binary irreducible \(P\) of degree 502 satisfying
+\[
+    T^{514}+T^{513}+T^{512}+T+1=D[1\mathtt f][2\mathtt f]P.
+\]
+Both this five-term polynomial and \(DP\) take primitive
+values at \(g\). Writing \(M=[11871\mathtt f]\), we have
+\[
+ \begin{aligned}
+ e&=512(1+L(M))-2048h,\\
+ k&=e-L([1\mathtt f])-L([2\mathtt f]),\\
+ L(D)&=k-L(P)\pmod G .
+ \end{aligned}
+\]
+\end{theorem}
+
+The two known offsets \(e,k\) use only logarithms at degrees
+dividing twenty. For the factorization and the identity, put
+\(F=T+1+T^{512}(T^2+T+1)\). Direct division and
+irreducibility testing give the four factors above. Moreover
+\[
+   (H^2+U^2)U^2+T(H^4+H^2U^2+U^4)=TM .
+\]
+At \(T=g^{512}\) the left side is \(U(g)^{2048}F(g)\)
+since \(H(g^{1024})=gU(g^{1024})\).
+Direct powers check \(g^e=F(g)\), \(g^k=D(g)P(g)\)
+and integer gcds give \(\gcd(e,G)=\gcd(k,G)=1\).
+
+\clearpage
+\paragraph{Consequences for the orders.}
+All 23 normalized offsets \(b_i\) of
+Section~\ref{sec:1229-cubic-partners} satisfy
+\(\gcd(k-b_i,G)=1\). Hence \(P(g)\) can be added
+to the 24 elements with pairwise coprime indices. It passes
+the four prime tests as well. At least thirteen of the 25
+elements are primitive. For each \(i\ge1\) the quotient
+\(P(g)/V_i\) is primitive since it equals \(g^{k-b_i}\).
+
+The weights of the minimal polynomials of \(F(g)\),
+\(D(g)P(g)\) and \(P(g)\) are respectively 613, 617 and
+671. Thus the sparse expression for \(F\) gives no
+degree-1229 witness. We do not know \(L(P)\).
+
+\paragraph{The reversed search.}
+For \(5\le j\le10\), put \(q=2^j,\ z=1024/q\).
+Take coprime nonzero binary \(A,B\) of degrees at most
+seven. Define
+\[
+ \begin{aligned}
+ S &= A(T)+T^q B(T),\\
+ J &= U^{7z}\bigl(A((H/U)^z)+T B((H/U)^z)\bigr).
+ \end{aligned}
+\]
+Then \(J(g^q)=U(g)^{7168} S(g)\).
+Apply the same test as in Section~\ref{sec:1229-cubic-partners}
+to \(v_R(S)-qv_R(J)\), removing the 178163 individual
+logarithms and replacing \([43]\) using the cubic pullback.
+We seek a nonzero coefficient of \(D\) and at most one
+additional unknown. The search covers \(6\cdot32767=196602\)
+ordered triples \((j,A,B)\).
+
+\clearpage
+\paragraph{Uniqueness up to squaring.}
+Exactly two rows survive. They are
+\[
+\begin{array}{c|cc|c|c}
+ j&A&B&S&\text{coefficient of }D\\\hline
+ 9&T+1&T^2+T+1&F&1\\
+ 10&T^2+1&T^4+T^2+1&F^2&2
+\end{array}
+\]
+Thus the second supplies the same equation doubled. In
+particular this search yields no equation with the cubic
+as the sole unknown.
+
+Here is a shortcut for checking the count. Factor the
+lower-degree side first. If it has two distinct irreducible
+factors outside the table and \(D,[43]\), discard the row.
+Neither factor could cancel. Indeed at any root \(t\)
+of \(S\) the expansion through degree \(q-1\) agrees
+with that of \(A(T)+t^qB(T)\) at \(t\). This polynomial
+has degree at most seven and cannot vanish identically
+unless \(A=B=1\), by coprimality and binary coefficients.
+That case has no source root outside the table.
+Thus each relevant source multiplicity is below \(q\).
+Each compact multiplicity contributes a multiple of \(q\)
+before reduction modulo \(G\), and \(q\deg J\le35840+q<G\).
+So the nonzero coefficients remain nonzero.
+
+Run \path{scripts/check_1229_cubic_502.py} for the numerical
+checks. The option \texttt{--census} takes the path to
+\path{individual.txt} as in
+Section~\ref{sec:1229-cubic-partners}.
+Use \texttt{--workers} for parallel execution or
+\texttt{--log} to check a candidate \(L(P)\) and recover
+\(L(D)\).
