@@ -1,0 +1,294 @@
+\clearpage
+\section{Removing an unfactored part of a degree-1229 return}
+\label{sec:1229-stripped-return}
+
+Keep \(2^{1229}-1=KC\), \(S=2458A\),
+\(U=914514523901146386\), and put
+\[
+ N=(C-1)/(2458\cdot955587),\qquad
+ s=\prod_{\ell\nmid N}\ell^{v_\ell(m)}
+\]
+for a positive integer \(m\), taking the product over primes.
+Compute \(s\) by repeatedly dividing \(m\) by its current
+gcd with \(N\) until this gcd is one.
+
+\begin{theorem}
+Assume \(\Omega(C)\ge12\), counting repeated factors.
+If \(s\le U^2\) and \(3^{Sm}=1\bmod p\) for every prime
+\(p\mid C\), then \(C\) has exactly twelve prime factors
+with multiplicity. The integer \(s\) has a unique prime
+divisor \(q>U\), and \(q<2^{65}\).
+Knowing \(q\) alone suffices to recover all twelve factors.
+
+Given instead a cubing return at \(Sm\) for a four-test
+survivor with \(s\le U^2\), we can compute its exact order
+without factoring \(N\). The return may be up to conjugacy
+and inversion.
+\end{theorem}
+
+The bound on \(s\) permits arbitrary powers of primes of
+\(N\) in \(m\). The simultaneous test in the first part
+only needs a congruence modulo each prime. Compute it by
+starting with \(g=\gcd(C,3^{Sm}-1)\) and repeatedly taking
+\(\gcd(C,g^2)\) until stable. The result equals \(C\)
+exactly when every prime occurs. This operation, called
+saturation below, doubles positive valuations up to their
+multiplicities in \(C\).
+
+No such return is known. The new issue for reconstruction
+is that a prime with projected order a proper multiple of
+\(q\) can escape the gcd at \(q\).
+
+\clearpage
+\paragraph{Two bounds used in the proof.}
+For \(p\mid C\) prime keep
+\[
+ a_p=\ord_p(3^S),\quad b_p=\ord_p(y),\quad
+ c_p=\ord_p(y^{C-1}),\qquad H=10^7 .
+\]
+We will check below that
+\[
+ c_p>L=1612\cdot10^{12},\qquad
+ \ell\mid N,\ \ell\text{ prime}\ \Longrightarrow\
+ \ell>Z=2226\cdot10^{12}+1 .
+\]
+If \(\gcd(a_p,N)>1\), then
+\(c_p\mid a_p/\gcd(a_p,N)\) by \(b_p\mid a_p\) and
+\(N\mid C-1\). Thus
+\[
+                  p>2458ZL>D=2^{109}.
+\]
+Use \(J=6627786902749373820769\) as a strict lower bound
+for every prime of \(C\). Since \(D^2J^{10}>C\) and
+\(DJ^{12}>C\), any prime above \(D\) occurs just once,
+is unique above \(D\), and forces exactly twelve factors.
+In particular all primes \(p\le D\) of \(C\) have \(a_p\mid s\)
+under the simultaneous hypothesis.
+
+There must be a prime above \(D\). Otherwise \(a_p\mid s\)
+for all \(p\), so apply the two alternatives of
+Section~\ref{sec:1229-eleven-return}. Their proof uses only
+these local divisibilities. In the first alternative every
+prime exceeds \(2458(19300000000)^2\), whose twelfth power
+exceeds \(C\). The other gives a prime above
+\(2458\cdot36202654120499\cdot9704252389196530>D\).
+Call the unique large prime \(p_*\). Also, for any
+\(p\le D\) dividing \(C\), that section gives \(a_p>U\).
+
+\clearpage
+\paragraph{The common prime.}
+The smallest prime \(p_0\) of \(C\) is below \(2^{76}\)
+because \(D(2^{76})^{11}>C\). Thus \(b_{p_0}\) is prime
+by Section~\ref{sec:1229-excess}, since
+\[
+ b_{p_0}<2^{76}/2458<(19300000000)^2.
+\]
+Put \(q=b_{p_0}\). We have \(q>E=11204252462017780\)
+from Section~\ref{sec:1229-return-overlap}. In
+\(p_0=1+2458qt_0\) one has \(t_0<3842\).
+Hence \(3^{2458\operatorname{lcm}(1,\ldots,3842)}\) has
+order \(q\) there. The complete windows recalled in
+Section~\ref{sec:1229-order-358966} give \(q>U\).
+
+Now \(q\mid s\), so \(s/q<U\). For each of the eleven
+factors other than \(p_*\), \(a_p\mid s\) and \(a_p>U\).
+Thus \(q\mid a_p\), and \(q\mid b_p\) since the same primes
+are stripped everywhere and \(q\) survives at \(p_0\).
+In particular \(D(2458q)^{11}<C\), giving \(q<2^{65}\).
+As \(s\le U^2\), factoring this at most 120-bit integer
+identifies \(q\) uniquely.
+
+The prime \(q\) does not divide \(C-1\), since
+\(c_{p_0}>1\). Thus \(q\nmid p_*-1\) by multiplying the
+other eleven factors modulo \(q\). Among the eleven,
+at most one occurrence has \(b_p\ne q\). Indeed it would
+have \(b_p>qH\), since every prime of \(b_p\) exceeds \(H\),
+and
+\[
+                   D(2458UH)^2J^9>C .
+\]
+
+\clearpage
+\paragraph{Recovery from \(q\).}
+Saturate \(\gcd(C,y^q-1)\) to get the product \(g\) of
+the \(k=10\) or 11 factors with \(b_p=q\), including repeats.
+Write \(B=2458q\), \(B_0=2458U\). In
+\[
+   g=\prod_{i=1}^k(1+Bt_i),\qquad
+   2^k\prod_i t_i<\frac{2^k C}{D J^{11-k}B_0^k}<B_0 ,
+\]
+all coefficients fit into single base-\(B\) digits.
+Factor the digit polynomial over the integers and evaluate
+its linear factors at \(B\). Its degree gives \(k\).
+
+For \(k=11\) the quotient \(C/g\) is prime. Otherwise
+\[
+ n=C/g=p_*p<C/J^{10}<2^{218},\qquad
+ p=1+Bt,\quad H<t<C/(DJ^{10}B_0)<2^{38}.
+\]
+Use the linear lattice test of
+Section~\ref{sec:1229-eleven-return} for \(X=2^j\),
+\(24\le j\le38\). It only needs \(B\) invertible modulo
+\(n\), since \(p\mid t+B^{-1}\) with the inverse taken
+modulo \(n\). Indeed \(q\mid p_0-1\) and \(p_0\) is the
+smallest prime. The short-vector inequality is
+\[
+             12^6\,2^{33+218\cdot15+66j}<2^{60(69+j)} .
+\]
+At the scale \(X/2\le t\le X\) the integer polynomial
+has root \(t\), giving the missing prime by division.
+Check primality and the full product.
+
+\paragraph{A return of a root.}
+If some prime is absent in the simultaneous test, keep
+the original gcd \(g_0=\gcd(C,3^{Sm}-1)\). The root order
+divides \(Kg_0\) by Section~\ref{sec:1229-cube-period}.
+Use Section~\ref{sec:1229-return-digits} on \(g_0\) with
+the factors of \(As\). For every \(p\mid g_0\) through
+\(P=\lfloor\sqrt{C/J^{10}}\rfloor<D\), we have \(a_p\mid s\)
+and hence \(d_p\mid As\). The one possible prime above
+\(P\) can be left over. In either branch strip
+the resulting factored order multiple by field tests.
+
+\clearpage
+\paragraph{Checking the bounds.}
+Continue the windows on \(y^{C-1}\) modulo \(C\) from
+Section~\ref{sec:1229-excess} with requested endpoints
+\((112+500i)10^{12}\), \(0\le i\le3\). Continue the
+calculation on \(z=4^P\) modulo \(N\) of
+Section~\ref{sec:1229-return-overlap}, now using \(P\)
+for the product of prime powers there, with endpoints
+\((113+500i)10^{12}\), \(0\le i\le2\). The effective
+intervals are
+\[
+\begin{array}{crr}
+C&111999997994720&626252622610780\\
+C&611999860606970&1126252485223030\\
+C&1111999965711470&1626252590327530\\
+N&112999793541470&627252418157530\\
+N&612999898645970&1127252523262030
+\end{array}
+\]
+Finally set \(v=z^{12\prod_{\ell\le34000000}\ell}\) modulo
+\(N\), over primes \(\ell\). Its window from \(H\) to
+112000000 covers \([9997710,113772090]\).
+All six windows give unit products with wheel primes below
+\(H\), and the initial differences from one are units.
+Thus \(c_p>L\), since its prime factors exceed \(H\) and
+the earlier tests exclude all orders up to \(H^2\).
+For composite \(c_p\) above \(H^2\) and through \(L\),
+there would be two primes each at most \(L/H=161200000\),
+excluded by Section~\ref{sec:1229-excess}.
+
+Suppose \(r\mid N\) is prime and \(r\le Z\).
+The order of 4 modulo \(r\) divides
+\(k=(r-1)/2\le1113\cdot10^{12}<12H^2\).
+If a prime \(\ell\le H\) has a power in \(k\) above \(H^2\),
+all other factors together are at most 11 and divide \(P\).
+The residual \(\ell\)-power after removing \(\gcd(k,P)\)
+is below \(12\ell\), hence at most \(\ell\) for \(\ell>11\).
+For \(\ell=2,3,5,7,11\) the respective maxima are
+\(8,9,5,7,11\), all dividing \(12\ell\). This gives
+\(v=1\bmod r\), impossible.
+
+\clearpage
+Otherwise the order of \(z\) modulo \(r\) has only primes
+above \(H\). Order one and prime orders are excluded by the
+windows on \(z\). A product of two primes, allowing a square,
+has smaller prime at most 34000000 and larger prime at most
+112000000. Thus \(v\) has order one or a prime in its
+excluded interval. Three factors would exceed \(k\).
+This proves the bound on \(r\).
+
+\paragraph{Consequences for periods.}
+Unconditionally the coprimality conclusion of
+Section~\ref{sec:1229-return-overlap} extends through
+\(10^{43}\), since \(ZHW^2>10^{43}\) with \(W=22375826176\).
+
+Assume again \(\Omega(C)\ge12\). If any \(a_{p_*}\)
+shares a prime \(r\) with \(N\), some pair of primes of
+\(C\) forces cubing period above \(2^{410}\) for any
+four-test survivor whose order contains both. Indeed
+\(p_*>D\), so the smallest prime again supplies \(q>U\)
+by the proof above, without any simultaneous return assumption.
+Since \(q\nmid C-1\), we have \(q\ne r\).
+If \(q\nmid a_{p_*}\), take \(p_0,p_*\). Their local lcm
+exceeds \(UZL\). Otherwise take \(p_*\) and a prime \(p\)
+with \(q\nmid p-1\), which exists since \(q\nmid C-1\).
+Here \(r\nmid a_p\) by uniqueness above \(D\), so the lcm
+is at least \(qr a_p>UZL\) again. Multiply by \(S\) and
+use Section~\ref{sec:1229-cube-period}.
+
+\clearpage
+\paragraph{Only one possible prime in the totient.}
+Still assuming \(\Omega(C)\ge12\), the part of
+\(\varphi(C)\) supported on primes of \(N\) is one or a
+single prime, even counting multiplicities.
+
+Indeed if \(r\mid N\) is a prime dividing \(p-1\), then
+\(c_p\mid (p-1)/(2458r)\) since \(r>Z\) and
+\(2458b_p\mid p-1\). Hence \(p>2458ZL>D\). There is
+at most one such \(p\), and primes of \(C\) itself are
+coprime to \(N\).
+To exclude two primes \(r_1,r_2\) of \(N\) with
+\(r_1r_2\mid p-1\), possibly equal, compute one further
+window on \(y^{N^2}\) modulo \(C\) over \([H,40000000000]\).
+The effective interval is \([9421610,46773774850]\),
+both products are units, and the initial gcd is one.
+Yet the order would divide
+\[
+            \frac{p-1}{2458r_1r_2}
+            <\frac{C}{2458Z^2J^{11}}<4043876318 .
+\]
+Here \(r_1r_2\mid N^2\), so powering removes at least the
+required valuations. Such an order is one or a prime above
+\(H\), both excluded.
+
+Thus for every unit \(x\) modulo \(C\), \(x^m=1\) implies
+\(x^{Ns}=1\) modulo \(C\). Its order divides \(\varphi(C)\),
+so the part removed from \(m\) can contribute at most one
+prime to this order. Consequently a single exponent \(Ns\)
+tests whether \emph{any} multiplier supported on the primes
+of \(N\) suffices. This works even for the full prime powers
+in \(C\). It applies to \(x=3^S\), and also modulo any divisor
+of \(C\) since its totient divides \(\varphi(C)\).
+
+\clearpage
+\paragraph{Twelve distinct primes.}
+Under the simultaneous hypothesis, suppose all twelve primes
+are distinct. Among the eleven other than \(p_*\), write
+\(p=1+2458qt_i\). The \(t_i\) are distinct. As in
+Section~\ref{sec:1229-one-prime}, the least possible
+product from the residue tests is 3138418483200.
+Since \(D(2458V)^{11}\cdot3138418483200>C\) for
+\(V=2696414525121795696\), we have \(q<V\).
+The prefix restriction at \(p_0\) thus gives the stronger
+minima 203283924480 for ten and 8131356979200 for eleven.
+In particular
+\[
+ D B_0^{11}\cdot203283924480\cdot H>C .
+\]
+No \(t_i\) can exceed \(H\), so all eleven have \(b_p=q\).
+The lattice step is unnecessary.
+
+Moreover \(p_*\le M=\lfloor C/(B_0^{11}\cdot8131356979200)
+\rfloor<2^{120}\). If a prime \(r\mid N\) divides \(a_{p_*}\),
+write \(c=c_{p_*}\). Since \(rc\mid a_{p_*}\),
+\[
+ p_*=1+2458rct,\qquad
+ t\le100,\quad r\le223808552243099002,\quad
+ c\le M/(2458Z)<HW .
+\]
+The last inequality forces \(c\) prime by
+Section~\ref{sec:1229-return-overlap}. Also \(c\nmid N\).
+Indeed \(b_{p_*}\mid rct\) and its prime factors exceed \(H\),
+so \(c\mid N\) would give \(b_{p_*}\mid N^2\).
+We compute \(\gcd(C,y^{N^2}-1)=1\). Thus \(r\) is the
+only prime of \(N\) in \(a_{p_*}\), occurring once.
+In this case \(Ns\) already suffices in the simultaneous
+test, and \(c\mid s/q\) since \(q\nmid p_*-1\).
+
+Run \texttt{scripts/check\_1229\_stripped\_return.py}
+for the products, inequalities and synthetic recovery tests.
+Use \texttt{--prime} for \(q\), \texttt{--time} for \(m\),
+and \texttt{--replay} to regenerate the seven new windows.
