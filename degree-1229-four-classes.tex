@@ -1,0 +1,196 @@
+\clearpage
+\section{Recovering local order classes from 125 bits at degree 1229}
+\label{sec:1229-four-classes}
+
+Let \(2^{1229}-1=KC\), and keep \(S=2458A,y\) from
+Section~\ref{sec:1229-removed-orders}. For primes \(p\mid C\) put
+\[
+ w=y^{C-1}\bmod C,\qquad c_p=\ord_p(w),\qquad
+ M=\operatorname{lcm}_{p\mid C}c_p .
+\]
+We enlarge the range of Section~\ref{sec:1229-short-classes} to
+\[
+ L=22612\cdot10^{12},\quad B=35500000000,\quad D=LB^2 .
+\]
+
+\begin{theorem}
+If \(M\le D\), it is squarefree with two, three or four
+prime factors. The local orders include \(M/\ell\) for
+every prime \(\ell\mid M\). The only additional possibility
+is \(M\) itself. Any positive multiple \(h\le D\) of \(M\)
+suffices to recover \(M\) and partition \(C\) into coprime
+factors according to the exact value of \(c_p\).
+
+In the four-prime case \(\Omega(C)\le9\). At equality the
+same input suffices for complete factorization.
+\end{theorem}
+
+For instance, a cubing return of a primitive element through
+\(SD>2^{373.524}\), even up to conjugacy and inversion, would
+supply such an input. Write the return as \(Sm\) by
+Section~\ref{sec:1229-cube-period}. Since \(y\) is a power of
+\(3^S\), we can use \(h=m/\gcd(m,C-1)\). This also works
+for larger returns when the reduced input is within range.
+We have no such return.
+
+\clearpage
+\paragraph{Removing small primes twice.}
+Put \(H=10^7,\ R=190000000,\ Q=2400000000,\ T=2^{47}\).
+Write \(P_x\) for the product of primes in \((H,x]\).
+For
+\[
+              v=w^{P_RP_Q}\bmod C,\qquad e_p=\ord_p(v)
+\]
+we obtain \(e_p>T\) at every prime of \(C\).
+Starting with the residue from Section~\ref{sec:1229-hints},
+raise it successively to the products of primes in
+\((iH,(i+1)H]\), \(67\le i<240\). At every step the
+difference from one is a unit modulo \(C\).
+The GMP-ECM window on \(v\) from \(H\) through \(T\)
+has effective interval
+\([2266962,150489130426938]\) with wheel \(32807775\).
+All six products are units. Every prime of \(e_p\)
+exceeds \(H\) since it divides \(c_p\), and all wheel
+primes are below \(H\). Thus any \(1<e_p\le T\) would
+be an odd index covered by the window, even for composite
+\(e_p\), by Section~\ref{sec:1229-small-factor-floor}.
+This proves the bound.
+
+\paragraph{Prime orders.}
+By Sections~\ref{sec:1229-two-overlaps},
+\ref{sec:1229-joint-orders} and~\ref{sec:1229-return-overlap},
+every \(c_p>L\), every composite \(c_p>B^2\), and
+\(\gcd_{p\mid C} c_p=1\).
+If an order \(a\) is prime, choose an order \(b\)
+missing \(a\). Then \(ab\mid M\) forces \(b<B^2\),
+so \(b\) is prime too. Since \(D/L^2<H\) and all primes
+of \(M\) exceed \(H\), we get \(M=ab\).
+
+\clearpage
+\paragraph{Composite orders only.}
+For each prime power \(\ell^j\) exactly dividing \(M\),
+choose an order missing \(\ell\). It exceeds \(B^2\),
+so \(\ell^j<L\). Thus \(j\le2\) since \(H^3>L\),
+and \(j=2\) implies \(\ell<R\) since \(R^2>L\).
+Consequently \(e_p\) is precisely the product of the
+distinct primes above \(Q\) dividing \(c_p\).
+
+There are at least three prime factors of \(M\) with
+multiplicity, since an order avoiding any one of its
+primes must still be composite. With three factors
+they are distinct by the same argument and all pairs occur.
+
+Suppose there are at least four. There must be at least
+three primes above \(Q\). Otherwise consider an order missing
+the largest prime. Its \(e_p\) is either one or a single
+prime less than \(D/(QH^2)<T\), since in the latter case
+the largest prime exceeds \(Q\) and two further factors
+exceed \(H\). This contradicts the new bound.
+Now \(Q^4>D\) and \(H^2Q^3>D\), leaving exactly
+\[
+                   M=abcd,\qquad H<a\le Q<b<c<d .
+\]
+Each order contains at least two of \(b,c,d\), since
+\(d<D/(HQ^2)<T\). A pair alone would exceed \(B^2\)
+and its complement would exceed \(HQ>L\), impossible.
+Thus every order has at least three primes. For each
+prime the order omitting it must occur, as claimed.
+
+\clearpage
+\paragraph{Extracting the classes.}
+We have \(M>B^3\). For two primes use \(L^2>B^3\),
+for three multiply the three pair bounds \(c_p>B^2\),
+and for four use \(HQ^3>B^3\). Therefore
+\[
+           h/M\le\lfloor D/B^3\rfloor=636957<H .
+\]
+To verify a proposed \(h\), start from \(\gcd(C,w^h-1)\)
+and repeatedly take the gcd of its square with \(C\).
+The stable result equals \(C\) precisely when every \(c_p\mid h\).
+Factor the at most 125-bit integer \(h\) and discard
+all primes through \(H\) to get \(M\).
+For each prime \(\ell\mid M\), take the gcd of \(C\)
+with \(w^{M/\ell}-1\). Only primes of order \(M/\ell\)
+occur in this gcd. Replace it by the gcd of its square
+with \(C\) until stable to recover their full powers.
+The quotient left after all these classes has order
+\(M\) at every prime.
+
+\paragraph{Four primes.}
+Write \(p=1+2458c_p t_p\) since \(w\) is a power
+of \(3^{2458}\) and \(2458\mid p-1\). Each radix
+\(2458c_p\) exceeds \(X=2458HQ^2\), and at least one
+exceeds \(2458Q^3\) by the occurrence of \(bcd\).
+Now
+\[
+          C<X^8(2458Q^3)2^{64},\qquad 2^{64+9}<X .
+\]
+Hence there are at most nine prime occurrences and
+at equality \(\prod t_p<2^{64}\). For each class read
+the digits of its product in its own radix. These give
+the coefficients of \(\prod(1+t_p Z)\) exactly, since
+each is below \(2^9 2^{64}\). Factor over the integers
+as in Section~\ref{sec:1229-short-classes}.
+
+Run \path{scripts/check_1229_four_classes.py} for the
+stored checks and planted examples. Use \texttt{--replay}
+to recompute all 173 powers and the window, or
+\texttt{--multiple} to supply \(h\).
+
+\clearpage
+\paragraph{An alternative input without a return.}
+There exists a positive integer \(u\) from which a proper
+nontrivial divisor of \(C\) can be obtained deterministically
+without factoring \(u\). Here are sufficient numbers of
+distinct primes of \(u\) by \(s=\Omega(C)\).
+\[
+\begin{array}{c|rrrrrrrrrrr}
+s & 2&3&4&5&6&7&8&9&10&11&12\\\hline
+\text{Primes}&13&8&6&4&3&2&2&1&1&1&1
+\end{array}
+\]
+We may take \(u\) squarefree or use arbitrary positive
+multiplicities on the chosen support. This improves the
+first row of Section~\ref{sec:1229-hints} in five columns.
+The support is unknown.
+
+Take the least prime \(p\mid C\). List the distinct primes
+of \(e_p\), omitting one whose exact power in \(e_p\)
+is at most \(T\) if possible. For every prime on the
+original list its exact power in \(c_p\) exceeds \(Q\).
+Indeed a prime at most \(Q\) already lost one copy, and
+\(H^2>Q\). With \(k\) primes retained this gives
+\[
+            C^{1/s}\ge p>2458\min(Q^{k+1},T^k)
+\]
+using the first term for an omission and the second
+otherwise. Substitution gives the table.
+
+Use the retained list as the support of \(u\) if there
+was an omission. Otherwise shrink the list to a minimal
+subset containing the support of some \(e_q\), \(q\mid C\)
+prime. Such a subset cannot cover every order. Indeed
+it is nonempty, and for any prime in it some order avoids
+that prime since the gcd of all orders is one. If all
+were covered we could delete that prime.
+
+\clearpage
+\paragraph{Decoding.}
+Compute \(x=v^{u^{40}}\bmod C\) and take \(\gcd(C,x-1)\).
+Since \(H^{41}>C\), this detects exactly those primes of
+\(C\) whose local orders of \(v\) are supported on the
+chosen list. The gcd is proper by minimality in the
+second case and because the omitted prime survives at
+\(p\) in the first case.
+
+If the gcd is one there was an omission. Then
+\(1<\ord_p(x)\le T\). Find the least positive odd \(j\)
+through \(T\) giving \(\gcd(C,x^j-1)>1\), using the
+progression search of Section~\ref{sec:1229-hints}.
+It exists and is the least local order of \(x\). If
+every prime were detected all the local orders would
+equal \(j>1\), impossible since their gcd divides the
+gcd of the \(e_q\). This gives the required split.
+
+Use \texttt{--auxiliary} for this input. The search can
+use up to 512 blocks of \(2^{37}\) odd indices each.
