@@ -1,0 +1,116 @@
+\clearpage
+\section{Using a known prime of the predecessor in the order search}
+\label{sec:1229-overlap-grid}
+
+Use \(C,N,U,J,L,Z,F,A,B\) of
+Section~\ref{sec:1229-removed-orders}. The
+\href{https://factordb.com/index.php?id=1100000004614470697}{FactorDB entry for \(N\)}
+supplies the prime
+\[
+       R=129002297616911653060056396731 .
+\]
+Check directly that \(R\mid N\), \(R^2\nmid N\) and
+\(R\) is prime. In particular \(R\nmid C\).
+For each of \(R,N/R,N,(C-1)/R,C-1\), the gcd of
+\(C\) with three raised to that exponent minus one is one.
+
+\begin{theorem}
+Suppose \(\Omega(C)\ge11\). Given a positive cubing return
+time \(m\) for any irreducible degree-1229 binary pentanomial,
+the following conditions individually suffice for recovering
+the exact root order with failure probability below
+\(2^{-128}\). The last column gives the size parameter for
+a single search over odd exponents below \(2^b\).
+\[
+\begin{array}{l|r}
+\text{Condition on prime occurrences in } C & b\\\hline
+R\mid p-1\text{ for some }p &29\\
+\gcd(p-1,N)>1\text{ at two occurrences}&27\\
+p-1\text{ has two prime factors from }N\text{ counting repeats}&25
+\end{array}
+\]
+\end{theorem}
+
+Neither the primes of \(C\) nor the factors of the time
+are inputs. There is no need to identify which primes
+meet the condition. The largest search works in all three
+cases. These conditions have not been established for \(C\).
+
+\clearpage
+\paragraph{Divisibility at a prime of the covered part.}
+Take \(g=\gcd(C,3^m-1)\), using the original time.
+Only inside the partition of
+Section~\ref{sec:1229-arbitrary-return} replace the time by
+\(mN^2\). For \(p\mid g\) put
+\[
+ D_p=\gcd(p-1,2458mN^2),\qquad h_p=(p-1)/D_p .
+\]
+As \(d_p=\ord_p(3^{2458})\mid m\) and
+\(2458d_p\mid p-1\), we have \(D_p>2458U\).
+Here the local order bound follows as in
+Section~\ref{sec:1229-long-return}.
+
+If \(r\mid N\) is prime and divides \(p-1\), then
+\(2458 r c_p\mid D_p\). Indeed this divides \(p-1\)
+by Section~\ref{sec:1229-removed-orders}, and
+\(c_p\mid d_p\mid m\). Similarly if two such factors
+\(r_1,r_2\) occur with multiplicity,
+\(2458 r_1r_2 f_p\mid D_p\). This uses
+\(r_1r_2\mid N^2\) even if the primes are equal.
+In particular, at an occurrence selected by a row of
+the table, \(D_p\) exceeds the corresponding bound
+\(2458RL,A\) or \(B\). The prime itself exceeds that
+bound even when it lies outside \(g\).
+
+\paragraph{Only one occurrence can be missed.}
+Assign respectively the following weights to the
+selected occurrences, once per occurrence:
+\[
+                 (2458RL),\qquad (A,A),\qquad (B).
+\]
+In each case let \(j\) be the number of selected
+occurrences and \(M\) the product of their weights.
+Give every other occurrence weight \(J\).
+
+\clearpage
+If \(h_p\ge2^b\) at a prime of \(g\), its size exceeds
+its weight times
+\[
+                    K_b=2458U2^b/J .
+\]
+For an unselected occurrence this follows from
+\(p>D_ph_p\), and for a selected one it follows from
+\(2458U<J\) and the stronger local bound.
+If there were two such occurrences then
+\[
+                     C>M J^{11-j} K_b^2>C ,
+\]
+where the second comparison is checked in integers in
+all three rows. This reasoning includes a pair of copies
+of the same prime.
+
+\paragraph{Partition and verification.}
+For every remaining prime, remove the powers of 1229 and
+use the product of the highest prime powers through
+\(2^b\) for primes through \(\lfloor\sqrt{2^b}\rfloor\),
+as in Section~\ref{sec:1229-arbitrary-return}.
+Since \(h_p<2^b\), the residual order outside 1229 is
+one or a single prime below \(2^b\). Thus the same proof
+with fourteen independent random units isolates every
+such prime except with probability below \(2^{-128}\).
+At most one occurrence is left, giving a full factorization
+of \(g\). Only the original \(g\) is used to bound the root
+order by divisibility into the product of \(g\) and the
+four known primes. The usual prime deletions give the
+exact order, including for returns up to conjugacy and
+inversion.
+
+Run \path{scripts/check_1229_overlap_grid.py} for the
+integer comparisons and planted searches at all three
+sizes. At each size two primes initially remain in one
+unresolved block. With the extra multiplier one of them
+joins another prime in the last row, and the labels
+separate them. The controls use synthetic roots of unity
+and a planted return. For a proposed time use
+\texttt{--time} and the three interior exponents with
+\texttt{--taps}. The optional \texttt{--bits} defaults to 29.

@@ -1,0 +1,202 @@
+\clearpage
+\section{Removing all primes of the predecessor from a degree-1229 return}
+\label{sec:1229-removed-orders}
+
+Keep \(C,S,U,J,N\) as in Section~\ref{sec:1229-stripped-lists}.
+For \(m\ge1\) write \(s\) for its largest divisor coprime to \(N\).
+Put
+\[
+ L=19612\cdot10^{12},\qquad Z=20226\cdot10^{12}+1,
+ \qquad F=1500\cdot10^{12}.
+\]
+
+\begin{theorem}
+Suppose \(\Omega(C)=12\) and \(\omega(C)\ge11\).
+If \(3^{Sm}=1\bmod p\) for every prime \(p\mid C\), then
+\(s>U^2\). In particular, for a primitive element even the
+part of the cubing period coprime to \(N\) exceeds
+\(2^{368.581}\). If the period shares a prime with \(N\)
+then it exceeds \(2^{422.748}\).
+\end{theorem}
+
+Indeed \(\gcd(S,N)=1\). A primitive element has period
+\(Sm\) with the displayed local property by
+Section~\ref{sec:1229-cube-period}, even for returns up
+to conjugacy and inversion. The estimates use
+\(SU^2>2^{368.581}\) and \(SZU^2>2^{422.748}\).
+
+For the main assertion we prove two local bounds below.
+For every prime \(p\mid C\) and every prime \(r\mid N\),
+\[
+ c_p=\ord_p(y^{C-1})>L,\qquad r>Z .
+\]
+These contradict the conclusion \(rc\le W\) of
+Section~\ref{sec:1229-stripped-lists} since \(ZL>W\)
+and its \(c\) is one of the \(c_p\).
+Also \(b_p=\ord_p(y)\) is a multiple of \(c_p\).
+All 639144 four-test survivors therefore have cubing period
+above \(SL>2^{303.225}\). For the graph
+in Section~\ref{sec:1229-joint-orders}, the period bound
+for a pair across components with an overlap at the
+designated prime rises to \(2^{408.411}\).
+
+\clearpage
+\paragraph{Direct order bounds.}
+Let \(H=10^7\). Continue the full windows on \(y^{C-1}\)
+modulo \(C\) from Section~\ref{sec:1229-joint-orders}
+using requested endpoints
+\((112+500i)10^{12}\), \(14\le i\le39\).
+The 25 intervals give 500 unit products. Every wheel
+prime is below \(H\). This excludes prime orders through
+\(L\) by the earlier coverage and the new overlaps.
+Composite orders exceed \(35500000000^2>L\) by that section.
+
+The stronger removal uses
+\[
+      f_p=\ord_p(y^{N^{19}}) .
+\]
+Since \(Z^{19}>C\), after proving the bound for \(N\)
+this exponent removes every prime of \(N\) from the
+local order. Test this base modulo \(C\) with endpoints
+\(H,500\cdot10^{12},1000\cdot10^{12},F\).
+The 60 products exclude all prime orders through \(F\).
+Power the base further by the product of the primes through
+40000000 and test from \(H\) to 151000000.
+The starting difference from one and both products are units.
+A composite order through \(F<H^3\) would have two
+prime factors above \(H\), the smaller below 40000000
+and the larger below 151000000. The extra power would
+leave order one or the larger prime, both excluded.
+Hence \(f_p>F\).
+
+\paragraph{Primes dividing \(N\).}
+As in Section~\ref{sec:1229-return-overlap}, work modulo
+\(N\) with
+\[
+ P=\prod_{\ell\le H,\ \ell\text{ prime}}
+      \ell^{\lfloor\log_\ell H^2\rfloor},\qquad z=4^P .
+\]
+Continue Section~\ref{sec:1229-stripped-return} with
+endpoints \((113+500i)10^{12}\), \(2\le i\le20\).
+The 18 windows give 360 unit products, extending coverage
+through \(D=(Z-1)/2\).
+
+\clearpage
+With \(P'\) the product of primes through 101000000, form
+\[
+ v=z^{P'\operatorname{lcm}(1,\ldots,102)}\bmod N .
+\]
+The gcd of \(v-1\) with \(N\) is one. A window from
+\(H\) through 1020000000 gives three unit products.
+As before all wheel primes in these tests are below \(H\).
+
+Suppose a prime \(r\mid N\) has \(r\le Z\).
+It is odd, and \(4\) has order dividing
+\(k=(r-1)/2\le D<102H^2\). The order of \(z\)
+divides \(k/\gcd(k,P)\). If some prime
+\(\ell\le H\) occurs to a power above \(H^2\) in \(k\),
+the cofactor of its full power is below 102, so is
+absorbed by \(P\). The residual power of \(\ell\)
+is below \(102\ell\), since its power in \(P\) exceeds
+\(H^2/\ell\). Thus the residual power divides
+\(\ell\operatorname{lcm}(1,\ldots,102)\), giving
+\(v=1\bmod r\), impossible.
+
+Otherwise every prime in the order of \(z\) exceeds \(H\).
+The earlier gcd and full windows exclude order one and
+prime order. Two factors would have smaller prime below
+101000000 and larger prime below 1020000000, since
+\(101000000^2>D\) and \(1020000000 H>D\). Powering to
+\(v\) again leaves order one or the larger prime, a
+contradiction. Three factors already exceed \(D\).
+This proves the prime bound.
+
+\clearpage
+\paragraph{A smaller exponent for testing returns.}
+Suppose \(\Omega(C)\ge11\). For every unit \(x\bmod C\),
+\[
+                 x^m=1\quad\Longrightarrow\quad x^{N^2s}=1
+                       \pmod C .
+\]
+In fact \(Ns\) suffices unless some prime \(r\) occurring
+just once in \(N\) has \(r^2\mid p-1\) for a prime \(p\mid C\).
+
+To see this, count prime factors of \(p-1\) supported
+on primes of \(N\), with multiplicity. Write
+\[
+                   A=2458ZL,\qquad B=2458Z^2 F .
+\]
+One such factor \(r\) gives \(p>A\), since
+\(2458r c_p\mid p-1\). Indeed \(b_p\mid(p-1)/2458\),
+\(r\) is coprime to 2458, and \(c_p\mid b_p/\gcd(b_p,r)\).
+For \(i\ge2\) factors, their product is coprime to
+\(2458f_p\), so \(p>2458Z^i F\).
+The comparisons
+\[
+       BZJ^{10}>C,\qquad BAJ^9>C,\qquad A^4J^7>C
+\]
+exclude three factors at a single prime, a double with
+any other occurrence, and four singles. Count repeated
+primes in \(C\) as separate occurrences here. If there
+are three singles, writing them as \(1+2458r_i c_i t_i\)
+gives \(\prod_i t_i\le\lfloor C/(A^3J^8)\rfloor=10\).
+
+At every prime power \(p^e\mid C\) the order of a unit
+divides \(p^{e-1}(p-1)\). Since \(\gcd(C,N)=1\), its
+part supported on primes of \(N\) divides \(N^2\),
+and divides \(N\) outside the stated exception. This
+persists under taking the lcm across all prime powers.
+The remaining part of the order divides \(s\) whenever
+the order divides \(m\), as required.
+
+\clearpage
+\paragraph{Periods when an overlap occurs.}
+Let \(Sm\) be the cubing period of a primitive element.
+Two further estimates are
+\begin{enumerate}
+\item If \(\Omega(C)=12\) and \(\gcd(m,N)>1\), then
+\(Sm>SZUL>2^{417.131}\), regardless of repeated primes.
+\item If \(\Omega(C)\ge11\) and two prime factors of
+\(m\) supported on primes of \(N\), counting multiplicity,
+occur together in some \(p-1\) for \(p\mid C\), then
+\(Sm>SZ^2UF>2^{467.590}\). In particular this applies
+if \(r^2\mid m\) for a prime \(r\mid N\).
+\end{enumerate}
+Indeed \(m\) divides the exponent of the units modulo
+\(C\), since \(S\) is the order of 3 modulo \(K\).
+Thus any prime power in \(m\) supported on a prime of
+\(N\) occurs in some \(p-1\).
+
+In the first case there is a prime above \(A\). There is
+no double by \(BJ^{11}>C\), and there is only one single
+by \(A^2J^{10}>C\). The least prime \(p_0\mid C\)
+is below \(2^{76}\) since \(A(2^{76})^{11}>C\).
+In the second case the prime above \(B\) forces
+\(\Omega(C)=11\), and
+\[
+        p_0<(C/B)^{1/10}<2458\cdot19300000000^2,\qquad
+        \left\lfloor\frac{(C/B)^{1/10}}{2458L}\right\rfloor=3730 .
+\]
+
+\clearpage
+In both cases \(q=b_{p_0}\) is prime by
+Section~\ref{sec:1229-excess}, and \(q\ge c_{p_0}>L\).
+Thus \((p_0-1)/(2458q)<3842\) by the bounds just given.
+As in Section~\ref{sec:1229-bridge}, this puts the order
+\(q\) in the complete-window test, so \(q>U\).
+Since \(c_{p_0}>1\), we have \(q\nmid C-1\).
+Choose a prime \(p\mid C\) with \(q\nmid p-1\),
+which exists by multiplication.
+
+In the first case \(c_p\) is coprime to \(N\) because
+at most one prime factor of \(p-1\) comes from \(N\)
+and that copy is removed in \(c_p\).
+In the second case use \(f_p\), always coprime to \(N\).
+These orders divide \(m\) and are coprime to \(q\).
+Consequently \(s\) is at least \(qc_p>UL\) or
+\(qf_p>UF\), respectively. Restoring the indicated
+prime factors gives the two estimates.
+
+Run \path{scripts/check_1229_removed_orders.py} to verify
+the 48 windows and the integer comparisons. Use
+\texttt{--replay} with GMP-ECM to regenerate the products.
