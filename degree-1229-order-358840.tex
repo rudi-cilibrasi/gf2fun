@@ -1,0 +1,141 @@
+\clearpage
+\section{A higher order bound and every twelve-omission period test}
+\label{sec:1229-order-358840}
+
+\begin{theorem}
+Every prime divisor of \(C\) exceeds \(J=6071787294615877113589\).
+Each of the 639144 four-test survivors has root order above
+\(2^{358.840}\). If \(\Omega(C)=13\), at least eleven factors
+with multiplicity are below \(2^{73}\), at least twelve below
+\(2^{74}\), and all thirteen below \(2^{75}\).
+\end{theorem}
+
+\begin{proof}
+Continue the complete windows of Section~\ref{sec:1229-order-358701}
+with requested endpoints \((4998+377i)10^{14}\), \(8\le i\le10\).
+Their effective intervals are
+\[
+\begin{array}{rr}
+801399998305077954&839114524211071326\\
+839099998150115484&876814524056108856 .
+\end{array}
+\]
+The intervals overlap and start within previous coverage.
+All 176 products are units modulo \(C\) and agree with the
+earlier selections where these were recorded.
+
+Put \(U=876814524056108856\) and retain \(V=2470214521812805986\)
+from Section~\ref{sec:1229-order-358801}. Now \(V<3U\).
+For \(p\mid C\) prime with \(p\le J=1+2458V<2^{75}\),
+the same argument as in Section~\ref{sec:1229-order-358701}
+gives \(p=1+2458tq\) with \(q\) prime, the order of
+\(3^{2458\operatorname{lcm}(1,\ldots,3842)}\) modulo \(p\).
+We have \(U<q\le V\), hence \(t\le2\).
+For \(t=2\), \(p\equiv5\bmod8\), impossible since 2 has
+odd order. For \(t=1\), the prefix restriction
+\(q\bmod15\in\{8,11,13,14\}\) forces \(3\mid p\) or \(5\mid p\).
+
+Each survivor order contains \(K\) and at least one prime of \(C\).
+Check \((KJ)^{1000}>2^{358840}\) and
+\((J+1)^{k-1}2^{b(14-k)}>C\) for
+\((b,k)=(73,11),(74,12),(75,13)\) as before.
+\end{proof}
+
+\clearpage
+\paragraph{Cubing periods.}
+Suppose \(\omega(C)=13\). The factors are distinct since
+\((J+1)^{14}>C\). Each is at most
+\(\lfloor C/(J+1)^{12}\rfloor=21265978745381967558752\),
+so the same prime order description applies with \(t\le9\).
+
+Use the marked groups of Section~\ref{sec:1229-order-358701}.
+For a survivor whose order contains at least \(k\) primes
+of \(C\), the product \(Q\) of distinct marked orders \(q\)
+and the cubing period \(T\) up to conjugacy and inversion satisfy
+\[
+ Q>U^{h-b}V^b,\qquad T>2^e
+\]
+for each applicable row.
+\[
+\begin{array}{r|rr|r}
+ k&h&b&e\\\hline
+1&1&0&308\\
+3&2&0&368\\
+5&3&0&427\\
+6&4&0&487\\
+7&5&0&547\\
+8&6&0&606\\
+9&7&0&666\\
+10&8&1&727\\
+11&9&2&788\\
+12&10&3&849\\
+13&11&4&910
+\end{array}
+\]
+Indeed, for each unit residue of \(q\) modulo 60 try subsets
+of the nine multipliers with the same tests modulo 120.
+Keeping least product bounds gives 15 single-group options
+and 16246 keys after thirteen slots. Among keys with thirteen
+factors, product residue \(C\bmod120\) and at least \(k\)
+factors in marked groups, the table minimizes \(U^{h-b}V^b\).
+Here \(h\) counts marked groups and \(b\) those using the
+stronger bound \(V\). With \(A\) the least common multiple
+of the four known signed orders, check
+\(2458A U^{h-b}V^b>2^e\) and use \(2458AQ\mid T\).
+
+Run \path{scripts/check_1229_order_358840.py} for the products
+and enumeration, with \texttt{--replay} to regenerate both
+windows using GMP-ECM 7.0.5.
+
+\clearpage
+\begin{theorem}
+All \(\binom{305}{12}=1086622616002092323700\) choices of
+twelve omissions in the period graph give generating sets
+of size 3196, for all 576 triples and all admissible graph
+substitutions.
+\end{theorem}
+\begin{proof}
+Use the 2900 core masks, a triple and 293 retained vertices.
+Each permutation loses at most 24 arrows, so add 293, 291
+and 291 irreducibles of degrees 13, 26 and 52 respectively
+to the fixed 9555 of Section~\ref{sec:1229-order-358652}.
+Ignore surplus arrows. With these 10430 irreducibles there
+are twelve unlisted factors of degree 13.
+
+Reuse the 1858 signed pair vectors from that section,
+recomputing all multiplicities and correlations. In the
+notation of the directed moment, \(A>1227Z\), so a proper
+subgroup would have index
+\[
+ I\le\left\lfloor\frac{P(T)}{A-1227Z}\right\rfloor
+   =6057395007469592943626<J .
+\]
+Here \(T\) denotes the total vector of the moment calculation.
+Mask 2 belongs to the core, so \(I\mid C\), a contradiction.
+
+The tree count of Section~\ref{sec:1229-order-358493}
+gives at least \(576\binom{305}{12}T_d\rho_d^{12}\)
+distinct sets. This exceeds \(2^{694}\) for the two short
+permutations and \(2^{1048}\) for all five.
+\end{proof}
+
+\paragraph{Checking a list.}
+Run \path{scripts/check_1229_period_3196.py} with
+\texttt{--export} and an output path. The default omissions
+extend the eleven-vertex path of
+Section~\ref{sec:1229-order-358548} by mask 8293.
+The default generators have degree at most 16.
+
+Use \texttt{--holes} for other omissions or
+\texttt{--selection} for a substituted list. The verifier
+recovers the retained optional vertices from direct masks
+and endpoints of supplied arrows. To reuse the earlier
+component check it temporarily adjoins one omitted vertex
+as an isolated direct mask. This changes no existing
+component. The index calculation uses only the original
+3196 generators.
+
+As in Section~\ref{sec:1229-order-358652},
+\texttt{--logs} can check projected logarithms for a
+survivor. The generator theorem does not supply these
+logarithms. Primitivity of either candidate remains open.

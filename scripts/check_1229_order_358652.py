@@ -45,10 +45,10 @@ def audit(windows, args):
     print('Cofactor primes above', FLOOR, 'survivor orders above 2^358.652')
 
 
-def split_pairs(counts, weights):
+def pair_bound(counts, weights, omissions):
     available = irreducible_counts(68)
     m = {d: available[d]-counts[d] for d in range(13, 69) if available[d] != counts[d]}
-    require(m[13] == 11 and min(m.values()) > 0 and max(counts) <= 68, 'degree counts')
+    require(m[13] == omissions and min(m.values()) > 0 and max(counts) <= 68, 'degree counts')
     sizes = {(): 1}
     for d in m:
         sizes[d,] = sizes[-d,] = m[d]
@@ -100,6 +100,11 @@ def split_pairs(counts, weights):
     penalty = 2*sum((1+2**k)*correlation(total, total, k) for k in range(1, 160))
     surplus = loops+edges-1227*norm
     require(norm > 0 and surplus > 0, 'insufficient moment')
+    return norm, surplus, penalty
+
+
+def split_pairs(counts, weights):
+    norm, surplus, penalty = pair_bound(counts, weights, 11)
     print('Index bound', penalty//surplus, 'score', 1227+(surplus*FLOOR-penalty)/(norm*FLOOR))
     require(penalty//surplus == 5328106112570419290887 < FLOOR, 'index bound')
 
