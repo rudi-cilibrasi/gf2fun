@@ -300,6 +300,8 @@ Updated 14 December 2026. Every positive degree through 1,228 has a verified pri
 
 **Two families of cubic pencils and 65,385 individual equations eliminate the need for the twentieth source class.** The product and Seroussi roots now require at most 40,976,071 source parameters and 699,252 linear norms. [Proof](results.pdf#page=1655) · [Verifier](scripts/check_1229_q256_cubic.py)
 
+**The product and Seroussi roots together now need at most 40,600,075 degree-32 inputs and 699,252 linear norms.** Stopping after eighteen classes and supplying 34,708 additional representatives saves 375,996 inputs. [Proof](results.pdf#page=1658) · [Input list](data/degree-1229-q256-inputs.bin.gz) · [Verifier](scripts/check_1229_q256_cubic.py) with `--classes 18`
+
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 
 **In every sufficiently large degree $n$, at least $2^{0.54429n}$ primitive binary polynomials have at most $0.219019n$ terms.** The same count holds within that many coefficient changes of any monic constant-one template. Combining two distributions and permuting their positions allows the proof to bound both Fourier generating functions at the same angle. [Proof](results.pdf#page=1122) · [Interval bounds and exact checks](scripts/check_rotated_shells.py)

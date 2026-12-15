@@ -1,0 +1,68 @@
+\clearpage
+\section{Restarting substitution after eighteen trace classes}
+\label{sec:1229-q256-restart}
+
+\begin{theorem}
+The product and Seroussi roots together require at most
+40600075 degree-32 inputs and the same 699252 linear norms.
+\end{theorem}
+
+Stop after class 6 in Section~\ref{sec:1229-q256-scored}.
+Of the 49653537 parameters introduced, 9088170 can be
+recovered. Discard the 82528 pending short rows. The
+72336820 short pivots leave
+\[
+ 134215680-49653537-72336820=12225323
+\]
+free components, comprising 14111862 unresolved labels.
+Use the poles and cubic pencils of
+Section~\ref{sec:1229-q256-cubic}, adding two more
+choices for the coefficient of \(T^2\) in the numerator.
+\[
+\begin{array}{l|r|r}
+ &\text{rows}&\text{cumulative occurrences}\\\hline
+ \text{poles}&15807211&109441813\\
+ a=32&2920917&128076274\\
+ a=33&2918798&146668918\\
+ a=34&2917166&165300909\\
+ a=35&2921346&183952502
+\end{array}
+\]
+We give a list of inputs that lets substitution
+reach all but 3039 representatives.
+
+\clearpage
+\paragraph{Finding the list.}
+During the search, link two different representatives
+when they are the only two unavailable occurrences in
+a row. Once either is known the other can be found by
+a unit pivot. Thus one supplied input can unlock a
+whole connected group. Initially score each occurring
+representative one. Add one per live occurrence when a
+row reaches three unavailable occurrences, including
+rows starting at three. Sum the scores when groups
+merge. When substitution stalls, supply a representative
+of a group of maximum score and resume.
+
+\paragraph{Checking the list.}
+The certificate records the chosen set, so tie breaking
+in the search is immaterial. Number the free representatives
+from zero in increasing order of binary mask. The bit for
+index \(j\) has weight \(2^{j\bmod8}\) in byte
+\(\lfloor j/8\rfloor\) after decompression.
+There are 34708 set bits. Start with these inputs
+available. Including these, substitution reaches
+12222284 representatives. The remaining 3039 all have
+isolating pencils by the same search as in
+Section~\ref{sec:1229-q256-cubic}, with code sum 4813363.
+Thus the number of supplied values beyond the linear
+norms is
+\[
+      49653537-9088170+34708=40600075 .
+\]
+This saves 375996 inputs. The orders remain open.
+
+\paragraph{Verification.}
+Rebuild the block executable and use the preceding
+cubic verifier with \texttt{--classes 18}. The input
+list is \path{data/degree-1229-q256-inputs.bin.gz}.

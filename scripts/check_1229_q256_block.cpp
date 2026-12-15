@@ -312,6 +312,7 @@ U isolate(U column, U p, const Lookup &bin, const Lookup &ext, const std::vector
 }
 
 // --tail labels pole-rows hit-files...
+// --seed labels pole-rows hit-files... supplied-bitmap
 // Repetitions must survive projection onto signed components. Only use
 // a row when one occurrence remains, so its coefficient is still a unit.
 int tail(int argc, char **argv) {
@@ -362,7 +363,8 @@ int tail(int argc, char **argv) {
     }
     check(poles.peek() == EOF);
     cout << "columns " << n << " poles " << system.incidence.size() << endl;
-    for (int j = 4; j < argc; j++) {
+    const bool seeded = std::string(argv[1]) == "--seed";
+    for (int j = 4; j < argc - seeded; j++) {
         ifstream hits(argv[j], ios::binary);
         check(bool(hits));
         U count = 0;
@@ -402,6 +404,24 @@ int tail(int argc, char **argv) {
         check(hits.eof() && count);
         cout << "cubic " << count << " cumulative " << system.incidence.size() << endl;
     }
+    U inputs = 0;
+    if (seeded) {
+        std::ifstream in(argv[argc - 1], std::ios::binary);
+        check(bool(in));
+        // One bit for each supplied column, low bit first.
+        for (U i = 0; i < n; i += 8) {
+            int bits = in.get();
+            check(bits >= 0);
+            for (U j = 0; j < 8; j++)
+                if (bits >> j & 1) {
+                    check(i + j < n);
+                    system.add({i + j});
+                    inputs++;
+                }
+        }
+        check(in.peek() == EOF);
+        cout << "supplied " << inputs << endl;
+    }
     U count = system.solve(false);
     cout << "pivots " << count << " remaining " << n - count << endl;
     U found = 0;
@@ -421,7 +441,7 @@ int tail(int argc, char **argv) {
 }
 
 int main(int argc, char **argv) {
-    if (argc >= 5 && std::string(argv[1]) == "--tail") {
+    if (argc >= 5 && (std::string(argv[1]) == "--tail" || std::string(argv[1]) == "--seed")) {
         setup();
         return tail(argc, argv);
     }
