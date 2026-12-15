@@ -1,0 +1,149 @@
+\clearpage
+\section{The largest prime of a short multiple at degree 1229}
+\label{sec:1229-largest-prime}
+
+Keep \(C,S,w=y^{C-1},c_p=\ord_p(w)\) from
+Section~\ref{sec:1229-four-classes}, for primes \(p\mid C\).
+Let \(P(n)\) denote the largest prime divisor of \(n>1\).
+Put
+\[
+        H=10^7,\quad X=50000000000,\quad
+        T=X^3>2^{106.623}.
+\]
+
+\begin{theorem}
+For every prime \(p\mid C\),
+\[
+          c_p P(c_p)>T,\qquad
+          \Omega(c_p)\ge3\ \Longrightarrow\ c_p>T/H .
+\]
+Every positive multiple \(h\le T\) of \(c_p\) has the same
+largest prime as \(c_p\), with the same multiplicity.
+\end{theorem}
+
+Indeed \(h/c_p<P(c_p)\) gives the last assertion.
+All the \(c_p\) together have gcd one by
+Section~\ref{sec:1229-return-overlap}. Thus take any \(p\)
+and choose \(q\mid C\) prime with \(P(c_p)\nmid c_q\).
+Their lcm exceeds \(T\).
+
+\begin{corollary}
+Every primitive element has cubing period above
+\(ST>2^{355.726}\), even up to conjugacy and inversion.
+If the period has a common prime with
+\(N=(C-1)/(2458\cdot955587)\), it exceeds \(2^{410.811}\).
+\end{corollary}
+Indeed the period has form \(Sm\) with all \(c_p\)
+dividing \(h=m/\gcd(m,C-1)\), so \(h>T\). Use
+\(\gcd(S,N)=1\) and the lower bound
+\(Z=38226\cdot10^{12}+1\) on prime factors of \(N\)
+from Section~\ref{sec:1229-two-overlaps}, since
+\(STZ>2^{410.811}\).
+
+\clearpage
+\paragraph{Three or more factors.}
+For a prime order use \(c_p>L=22612\cdot10^{12}\)
+and \(L^2>T\). With four or more prime factors,
+\(c_p>H^4>T/H\) since all its primes exceed \(H\).
+Consider three primes \(a\le b\le d\) with
+\(c_p=abd\le T/H\). Then
+\[
+ a\le R=240000000,\qquad b\le Q=2400000000,
+ \qquad d<T/H^3<2^{47}.
+\]
+Use \(HR^3>T\) and \(H^2Q^2>T\).
+
+Take \(v=w^{P_{R_0}P_Q}\) from
+Section~\ref{sec:1229-four-classes}, where \(R_0=190000000\)
+and \(P_x\) is the product of primes in \((H,x]\).
+The local order of \(v\) exceeds \(2^{47}\).
+If \(a<b\) or \(a\le R_0\), the exponent removes
+both \(a,b\), leaving order at most \(d\). Otherwise
+\(a=b>R_0\) and \(d<T/(HR_0^2)<Q\). If \(d>a\)
+the exponent removes one \(a\) and \(d\), again impossible.
+
+This leaves \(a=b=d\). Raise \(v\) to the product of
+primes in \((R_0,R]\). The resulting order would divide
+\(a\). But the difference from one is a unit and a
+GMP-ECM window on this base has effective range
+\([9968468,255398452]\), wheel 25935 and three unit
+products. This rules out the final case. Thus an order
+with at least three prime factors exceeds \(T/H\) and
+its product with its largest prime exceeds \(T\).
+
+\clearpage
+\paragraph{Two factors.}
+Write \(c_p=ab\), \(a\le b\) prime, and suppose
+\(ab^2\le T\). Put \(B=35500000000\). Section~\ref{sec:1229-joint-orders}
+gives \(ab>B^2\), so
+\[
+                12705840500=\lfloor B^4/T\rfloor<a\le X.
+\]
+For an interval \([l,u]\) containing \(a\), raise \(w\)
+to the product of primes in that interval. The new order
+divides \(b\), and
+\[
+                        b\le\lfloor\sqrt{T/l}\rfloor .
+\]
+Thus we test the initial difference from one and a window
+from \(H\) to this last bound, which also handles \(a=b\).
+
+Use intervals \((j,j+60000000]\) starting at \(12690000000\),
+truncating the last at each of the endpoints
+\[
+ 13400000000,\quad19300000000,\quad35500000000,\quad50000000000
+\]
+and resuming immediately after that endpoint.
+Of the 623 intervals, 87 are covered by the earlier effective
+ranges in Section~\ref{sec:1229-joint-orders}. We extend
+the search on 294 previous bases and compute 242 new
+interval powers. All 1359 new products including the cube test
+and all initial differences
+are units and all wheel primes are below \(H\).
+This proves the theorem.
+
+\paragraph{Reading off a common divisor.}
+For \(1\le h\le T\), let \(h_0\) be its part supported
+on primes above \(H\) and let \(g=\gcd(C,w^h-1)\).
+If \(g>1\) then \(h_0>1\). With \(r=P(h_0)\),
+\(r^e\parallel h_0\), every \(p\mid g\) satisfies
+\[
+                r^e\parallel c_p,\qquad r^e\mid p-1.
+\]
+In particular \(g<C\) and \(\gcd(C,w^{h/r}-1)=1\).
+
+\clearpage
+\paragraph{At most four local orders.}
+When \(\Omega(c_p)\ge3\) we have \(h/c_p<H\), so \(c_p=h_0\).
+For a prime order we have \(h/c_p<T/L<H^3\), and for
+two factors \(h/c_p<T/B^2<H^2\). Thus if \(\Omega(h_0)\ge4\)
+only \(h_0\) can occur. The same holds for \(r\le X\)
+since neither prime nor two-factor orders can have largest
+prime at most \(X\).
+
+Otherwise \(h_0\) has at most three prime factors with
+multiplicity. The possibilities besides \(h_0\) are \(r^e\)
+and, if \(e=1\), the products \(ra\) for distinct primes
+\(a\mid h_0\) other than \(r\). There are at most four
+possibilities in total. Factor the at most 107-bit number
+\(h\) to form this list. In increasing order of candidates
+\(d\), take the gcd with \(w^d-1\) on the remaining part
+of \(C\). Saturate by squaring and taking gcds to retain
+full powers and remove the resulting block. Every proper
+divisor of \(d\) that occurs as an order has already been
+processed, giving exact order classes.
+
+\paragraph{Combining outputs.}
+Two nontrivial outputs sharing a prime have the same
+\(r^e\). If \(r>X\) this gives a common divisor above \(X\)
+of the inputs and of the outputs minus one, throughout
+every connected chain of overlaps. If \(r\le X\) then
+the full \(h_0\) is constant along the chain and exceeds
+\(T/H>X\). In both cases the lcm of the outputs is
+proper since some local order misses \(r\).
+
+Run \path{scripts/check_1229_largest_prime.py} for the
+checks and planted tests. Use \texttt{--replay} to repeat
+the new powers and windows, \texttt{--multiple} for \(h\)
+or \texttt{--normalized} for \(m\). No short return of
+a sparse root has been found.
