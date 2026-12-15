@@ -1,0 +1,141 @@
+\clearpage
+\section{A common divisor test through \texorpdfstring{\(2^{100}\)}{2 to the power 100}}
+\label{sec:1229-cubing-100}
+
+Following Section~\ref{sec:1229-common-divisor}, write \(b_p=\ord_p(y)\)
+for each prime \(p\mid C\), and put
+\[
+ H=10^7,\qquad B=10830000000,\quad L=2^{100},
+ \qquad E=1176\cdot 10^{12}.
+\]
+The following extends the test in that section to twice its range.
+
+\begin{theorem}
+For every nonempty set of these primes whose orders \(b_p\)
+have pairwise least common multiples at most \(L\), including
+self-pairs, the gcd of their orders does not divide \(C-1\).
+Consequently some two distinct primes have projected orders
+with lcm exceeding \(L\). A primitive pentanomial root would
+have cubing period above \(2^{349}\), even up to conjugacy
+and inversion.
+\end{theorem}
+
+Thus any positive integer \(s\le L\) divisible by even one
+\(b_p\) gives a proper factor by \(\gcd(y^s-1,C)\).
+Indeed, taking the set of primes dividing this gcd, their
+common order divisor divides each \(p-1\). If the gcd were
+\(C\), multiplication would force that divisor to divide
+\(C-1\). Finding such an \(s\) remains open.
+
+In particular, given any cubing return \(T\) of any root
+in the census, put \(s=T/(2458A_r)\) as in
+Section~\ref{sec:1229-cube-period}. If \(s\le L\), then
+\[
+  1<\ord(r^K)\mid\gcd(y^s-1,C)<C .
+\]
+Indeed \(y\) is a power of \(3^{2458A_r}\) modulo \(C\).
+Hence \(y^s\) is a power of \(3^T\), which is one modulo
+\(\ord(r^K)\). This retains prime multiplicities.
+
+\paragraph{The direct calculation.}
+Extend the direct windows for \(y\) by two windows with
+requested endpoints \(836,1006,1176\) in units of \(10^{12}\).
+All products are units modulo \(C\). As all prime divisors
+of each \(b_p\) exceed \(H\) and all wheel primes are below
+\(H\), this gives \(b_p>E\).
+
+\clearpage
+\paragraph{Extending the prime intervals.}
+We need both of the following properties.
+\begin{enumerate}
+\item Each \(b_p\) is prime or exceeds \(B^2\).
+\item For \(w=y^{C-1}\) and every prime interval \(I\) of
+the partition below, \(\ord_p(w^{P_I})\) is neither one
+nor a prime in \((H,B]\), where \(P_I\) is the product of
+the primes in \(I\).
+\end{enumerate}
+Keep the earlier 144 intervals through \(2^{33}\) and append
+38 more, starting at \(2^{33}+1\) with width \(60000000\),
+truncating the last at \(B\). For lower endpoint \(a\)
+the required window for \(y^{P_I}\) extends from \(H\)
+through \(\lfloor B^2/a\rfloor\).
+The earlier effective endpoints cover this except on the
+first 42 intervals, where we repeat with the larger bounds.
+On the 38 appended intervals we use upper endpoint
+\(40\cdot10^9\). All initial and window gcds are one.
+A composite \(b_p\le B^2\) would have exactly two prime
+factors with multiplicity since \(H^3>B^2\). Removing
+the smaller by its interval leaves order one or a prime
+covered by that window. This proves the first property.
+
+For the second, the earlier 144 auxiliary windows all extend
+to \(11192173696>B\). Use the new interval powers of \(y\),
+raised to \(C-1\) modulo \(C\), for 38 additional windows
+from \(H\) through \(B\). Again the gcds are all one.
+In total the 120 new windows contribute 350 unit products.
+
+\clearpage
+\paragraph{Applying the common divisor argument.}
+For clarity, the numerical conditions used in
+Section~\ref{sec:1229-common-divisor} are now
+\[
+ L<E^2,\qquad L/B^2<B<H^2,\qquad
+ H^5>L,\qquad H(70000000)^3>L .
+\]
+If one order in the set is prime, the first inequality
+forces it to divide all others. It cannot divide \(C-1\)
+since \(w-1\) is a unit. Otherwise every order exceeds
+\(B^2\). In a reduced ratio of two orders, each part is
+bounded by \(L/B^2\), hence is one or a prime through \(B\).
+If the common gcd divided \(C-1\), the argument there with
+these reduced ratios would give a common lcm at most \(L\).
+Dividing this lcm by the orders then gives ones and primes,
+whose lcm contains at most four distinct primes. Removing
+the largest leaves at most three. If three remain, two are
+in the first interval by the last displayed inequality.
+Both cases contradict the auxiliary tests exactly as there.
+
+The pair assertion follows by taking the set of all primes,
+since the common gcd divides \(C-1\) for that set and at
+least two primes occur by the earlier test. If a root order
+contains the two primes and all four known primes, its cubing
+period exceeds \(2458 A L>2^{349}\) by
+Section~\ref{sec:1229-cube-period}. For any four-test survivor
+the period exceeds \(2458 A E>2^{299}\), using just one
+cofactor prime. The exact orders of the roots are still unknown.
+
+\clearpage
+\paragraph{Short periods and sums of powers.}
+Write \(s=T/(2458 A_r)\) for the normalized cubing period
+of any root in the census. Suppose \(s\le U=726014524675958736\).
+As in Section~\ref{sec:1229-cubing-103}, every prime divisor
+\(p\) of \(\ord(r^K)\) satisfies
+\[
+ p>2458\cdot36202654120499\cdot E .
+\]
+Indeed the argument there requires one of the three large
+primes in \(A\) as a factor of \(\ord_p(3^{2458})\),
+and the remaining order after removing \(A\) is at least
+\(b_p>E\). Thus \(m=\ord(r)>2^{377}\), even if a known
+factor through 46703 is missing. The group labels in that
+section now agree exactly when \(\gcd(s_1,s_2)>617\),
+since each label is a prime exceeding \(E\) and
+\(\lfloor U/E\rfloor=617\).
+
+Every field element is then a sum of exactly 47 powers of
+\(r\), with repetitions allowed. To see this, use the notation
+and grid bound of Section~\ref{sec:1229-fourteen-orders}.
+We have
+\[
+ v_{16}\ge\min(m^3/9,G/2)\ge2^{1127},\qquad
+ v_{15}^{15}\ge m v_{16}^{14}\ge2^{15\cdot1077}
+\]
+by interpolation at steps fourteen and fifteen.
+Hence \(m v_{15}v_{16}^2>q^3\) and the Fourier estimate applies.
+For survivors the order exceeds \(2^{392}\), so 40 powers
+suffice by the same section.
+
+Run \path{scripts/check_1229_cubing_100.py} to check the
+windows. Use \texttt{--bases} for the new
+interval powers or \texttt{--replay} for those and the new
+GMP-ECM computations.

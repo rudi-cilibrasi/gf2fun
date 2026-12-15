@@ -1,0 +1,97 @@
+\clearpage
+\section{The multiplier three and distinct projected orders}
+\label{sec:1229-order-358801}
+
+Use \(G=2^{1229}-1=KC\) and the projected cubing orders
+\(b_p=\ord_p(y)\) of Section~\ref{sec:1229-cubing-100}.
+Set \(U=801414524366033796\) and \(V=2470214521812805986\).
+
+\begin{theorem}
+Every prime factor of \(C\) exceeds
+\(J=5909630702675133211705\). All 639144 four-test survivors
+have root order above \(2^{358.801}\). For primes \(p\mid C\)
+through \(7879507603566844282273\), the \(b_p\) are distinct
+primes exceeding \(U\).
+\end{theorem}
+
+Extend Section~\ref{sec:1229-order-358795} using the first 49
+products of each window with requested endpoints
+\((9622+377i)10^{14}\), \(38\le i\le40\).
+All 98 products are units. The effective ranges
+\[
+\begin{array}{rr}
+2394799996061775084&2432514521967768456\\
+2432499995906812614&2470214521812805986
+\end{array}
+\]
+overlap and continue the previous coverage to \(V\).
+
+For each prime \(p\mid C\) through \(2^{76}\), write
+\(p=1+2458tq\), with \(q=b_p>U\) prime, as in
+Sections~\ref{sec:1229-order-clusters} and
+\ref{sec:1229-order-358701}. If \(q\le V\), the prefixes
+require \(q\bmod15\in\{8,11,13,14\}\).
+This time \(3U<V<4U\), so primes through
+\(1+2458V=6071787294615877113589\) allow \(t\le3\).
+
+\clearpage
+Testing odd \(q\bmod60\) in those four classes with
+\(p\equiv\pm1\bmod8\) and \(\gcd(p,15)=1\) gives only
+\[
+ (t,q\bmod60,p\bmod120)=(3,13,103),(3,29,7),(3,53,103).
+\]
+Thus \(p>1+7374U=J\). Since every survivor order contains
+\(K\) and a prime of \(C\), the order bound follows from
+\((KJ)^{1000}>2^{358801}\).
+
+Now go up to \(P=1+4\cdot2458U=7879507603566844282273\).
+Still \(t\le3\) since \(q>U\). The multiplier two always
+gives \(p\equiv5\bmod8\). For \(t=1\) we need \(q>V\),
+whereas \(t=3\) gives \(q\le4U/3<V\). Thus \(q\) determines
+\(t\) and hence \(p\), proving distinctness.
+
+\paragraph{Consequences for the census.}
+If a survivor order contains \(k\) distinct primes through
+\(P\) from the cofactor, its cubing period \(T\) satisfies
+\[
+              T>2458 A U^k\qquad(k\ge1).
+\]
+Indeed each corresponding \(b_p\) divides \(T/(2458 A)\)
+by Section~\ref{sec:1229-cube-period}. For \(k=2,3\) this
+gives \(T>2^{368},2^{427}\), respectively.
+
+When \(\Omega(C)=13\), at least eight factors with multiplicity
+are through \(P\), since \((J+1)^7 P^6>C\).
+Under the same hypothesis the 28 and 22 supports of
+Section~\ref{sec:1229-fourteen-orders} have orders above
+\(2^{431.124}\) and \(2^{415.613}\), respectively.
+Use \(K(J+1)^2\) for the first lower bound and divide by
+46703 for the second.
+
+\clearpage
+\paragraph{A longer test for multiples of a large prime order.}
+Set \(E=1176\cdot10^{12}\). For any prime \(p\mid C\)
+through \(2^{76}\), every positive multiple \(s\le UE\)
+of \(q=b_p\) yields
+\[
+                 1<g=\gcd(y^s-1,C)<C .
+\]
+Indeed \(p\mid g\). For each prime \(\ell\mid g\) we have
+\(b_\ell\mid s\). If \(q\nmid b_\ell\), then \(b_\ell\mid s/q<E\),
+contrary to Section~\ref{sec:1229-cubing-100}.
+Thus every such \(\ell\) is one modulo \(q\).
+But \(q\nmid C-1\) since \(y^{C-1}-1\) is a unit modulo
+\(C\) by Section~\ref{sec:1229-common-divisor}.
+Hence \(g\equiv1\bmod q\) is proper.
+
+The range \(UE>2^{109}\) needs the stated hypothesis on the
+projected order. For an arbitrary projected order the preceding
+section gives the range \(2^{100}\). Neither result supplies
+a multiple. The existence of a prime of \(C\) through \(2^{76}\)
+is also open.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_order_358801.py} to check the
+products and arithmetic. Use \texttt{--replay} with GMP-ECM
+7.0.5 to recompute the two prefixes, or
+\texttt{--multiple} to test a proposed integer through \(UE\).
