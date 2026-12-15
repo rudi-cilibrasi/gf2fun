@@ -1,0 +1,120 @@
+\clearpage
+\section{Two cubic index bounds and generators from short fractions}
+\label{sec:1229-cubic-indices}
+
+Write \(G=2^{1229}-1=KC\) as in
+Section~\ref{sec:1229-order-358795}. For any binary degree-1229
+element \(w\) put \(H_w=\langle w,w+1\rangle\). Consider
+\[
+ f_{a,b}=w^a(w+1)^b,\quad
+ \gcd(a,b)=1,\quad \max(|a|,|b|,|a+b|)\le614 ,
+\]
+taking the first nonzero entry of \((a,b)\) positive.
+
+\begin{theorem}
+The 344460 values are distinct even up to inversion.
+At least 344423 generate \(H_w\). In particular when \(w\)
+is a pentanomial root these generators all have order divisible
+by the root order.
+\end{theorem}
+
+The rational function in each case has numerator and denominator
+of degree at most 614 after cancellation. Equality, even after
+inversion, would give a polynomial identity by cross multiplication
+since \(1228<1229\). Valuations at zero and one recover both
+exponents.
+
+For each prime \(p\) dividing \(|H_w|\), take logarithms of \(w\)
+and \(w+1\) to a generator of \(H_w\), reduced modulo \(p\).
+They cannot both vanish. Failure to generate at \(p\) thus imposes
+one line on \((a,b)\) modulo \(p\). If \(p>2\cdot614^2\), two
+different pairs cannot lie on it, since their determinant is
+nonzero and smaller than \(p\) in absolute value. There are at
+most fifteen such primes, by the bound of thirteen for \(C\).
+For \(36871,46703\) the maximum counts on a line are 12 and 10,
+respectively. To check these, count the pairs with \(b\ne0\)
+by \(-a/b\bmod p\), with \((1,0)\) alone on the remaining line.
+This proves the theorem by subtracting \(15+12+10\).
+
+\clearpage
+\paragraph{The two rational cubics.}
+For the only two irreducibles of Section~\ref{sec:rational-cubics}
+take a root \(s\) and its parameter \(w\), so
+\[
+ s^u=w^2(w+1),\qquad s^v=(w^2+w+1)/w .
+\]
+Since \(u\) is coprime to \(G\), \(s\in H_w\).
+The table gives the number of fractions failing each of the
+first two prime tests and the number passing all four.
+\[
+\begin{array}{r|r|rr|r}
+ u&v&36871&46703&\text{pass}\\\hline
+ 29&400&10&5&344445\\
+ 461&256&11&9&344440
+\end{array}
+\]
+For each known prime \(p\), match \(w^{aG/p}\) against
+\((w+1)^{-bG/p}\) in the parameter field. No pair fails either
+larger prime and the displayed failures are disjoint.
+Every two passing values generate \(H_w\) together. Indeed the
+four known prime factors occur to exponent one in \(G\),
+and each prime of \(C\) can exclude at most one of these values.
+For the same reason at most thirteen passing values in each row
+fail to generate \(H_w\) individually.
+
+\paragraph{A direct bound on the index.}
+Both roots and their reciprocals have order above \(2^{361.210}\)
+and subgroup index with at most eleven prime factors counted with
+multiplicity. To prove this use the wheel in
+Section~\ref{sec:1229-direct-order-interval} with baby capacity
+\(2^{28}\) and \(2^{33}\) giant steps. The interval width is
+1486605120 with 268369920 retained baby steps. The counts are
+\[
+\begin{array}{l|r|r|r}
+\text{taps}&\text{filter hits}&\text{equal fingerprints}&\text{field matches}\\\hline
+(29,58,400)&697706&0&0\\
+(256,461,922)&697711&1&0
+\end{array}
+\]
+
+\clearpage
+Both planted tests recover their prescribed field matches for
+each polynomial. The first remaining endpoint is coprime to \(C\),
+so \(d=\ord(s^K)\) satisfies
+\[
+ d>1+2458\cdot1486605120\cdot2^{33}
+   =31388268551043620536321 .
+\]
+The four known tests give \(\ord(s)=Kd\). With
+\(J=5886454095377672616109\) from
+Section~\ref{sec:1229-order-358795},
+\[
+           \left\lfloor C/(J+1)^{12}\right\rfloor
+           =30848839080348602408671<d .
+\]
+Thus \(C/d\) has at most eleven prime factors with multiplicity.
+This bound on the index also holds for \(H_w\) and each of its
+generators. The index of \(H_w\) can be smaller than that of \(s\).
+
+\paragraph{If \(C\) has thirteen prime factors with multiplicity.}
+Then \(d\ge(J+1)^2\), giving \(\ord(s)>2^{431.113}\).
+The same comparison applies to the root \(\beta\) with taps
+\((3,9,768)\) since its projected order exceeds
+251149264161853145088001 by Section~\ref{sec:1229-weight99-circle}.
+In particular its index has at most eleven prime factors
+unconditionally. Keeping the notation of that section only for
+the following display, the thirteen-factor hypothesis gives
+\[
+ \ord(Z)>2^{820.096},\quad
+ \ord(1+t)>2^{1660.113},\quad
+ \ord(1+w)>2^{2050.681}.
+\]
+Indeed substitute \(K(J+1)^2\) for the base order lower bound
+in the norm and relative order products there. The orders
+of the three sparse roots remain open.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_cubic_indices.py}.
+To repeat the two interval searches add \texttt{--backend}
+with the executable from
+Section~\ref{sec:1229-direct-order-interval}.
