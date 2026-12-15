@@ -1,0 +1,94 @@
+\clearpage
+\section{Seroussi in relative degree seven and exact runs of primitive products}
+\label{sec:1229-seroussi-lines}
+
+Use the generator \(g\), group order \(G=2^{1229}-1=KC\),
+\(q=1024\) and \(h=\log_g(g(g+1)^2)\) of
+Section~\ref{sec:1229-product-lines}. For the Product and
+Seroussi roots \(r\) use \(j=489,1177\), respectively,
+and the corresponding offset \(e\) in
+\(r^{2^j}=g^e P(g)\) from Sections~\ref{sec:1229-degree56}
+and~\ref{sec:1229-seroussi-56}. Define
+\[
+ z=q^3 e+1051679928320 h,\qquad
+ Y_t=r^{2^{j+30}}g^{-z+140qht},\qquad
+ -8200q\le t\le1025^2+16q^2.
+\]
+
+\begin{theorem}
+For Seroussi every third halving can be done entirely in
+relative degree seven. In both families at least \(26223357\)
+of the \(26224642\) products \(Y_t\) are primitive. At least
+\(26222072\) indices give primitive products in both families.
+
+The longest run of consecutive indices giving primitive products
+has length \(36870\) for either family separately and \(24456\)
+for both simultaneously. There are at least \(275\) disjoint
+simultaneous runs of that maximum length.
+\end{theorem}
+
+\paragraph{Third halving.}
+For Seroussi the new archive gives a line index for each of
+\(1029^2=1058841\) degree-280 occurrences. Apply exactly
+the source and residual tests of
+Section~\ref{sec:1229-product-lines}. The \(1025\) source roots
+and four residual roots on each line all have binary degree 140.
+Thus \(Y_0\) is a signed product of evaluations of binary
+irreducibles of degree 140. The respective multiplicities at
+weights \(1,-q,q^2,-q^3\) are
+\[
+             1076890625,\quad12607500,\quad49200,\quad64 .
+\]
+Leaving third-round inputs unchanged with total incoming weight
+\(t\) gives \(Y_t\). The same interval argument as for Product
+realizes every stated index. In particular a full-order test on
+the original root still needs the unknown part of the order
+of \(g^zY_0\).
+
+\clearpage
+\paragraph{Exact runs.}
+For a known prime \(p\mid G\) the failed indices satisfy
+\[
+               (Y_t)^{G/p}=1 .
+\]
+Since \(140qh\) is a unit modulo \(G\), there is just one
+residue class modulo \(p\). The first failures in the interval
+are
+\[
+\begin{array}{c|rr}
+ &36871&46703\\\hline
+ \text{Product}&-8384453&-8374649\\
+ \text{Seroussi}&-8359996&-8378552
+\end{array}
+\]
+Neither larger known prime gives a failure. For completeness
+write \(l=-8200q,\ D=(g^{G/p})^{-140qh}\). It suffices to
+look for \(D^s=Y_l^{G/p}\) with \(0\le s<M=\min(p,26224642)\).
+For \(m=\lceil\sqrt M\rceil\), tabulate \(D^i,\ 0\le i<m\)
+and compare with \(Y_l^{G/p}D^{-jm}\) for \(0\le jm<M\),
+retaining \(i+jm<M\). This covers every possible first failure.
+
+Each row excludes 1273 indices and the rows are disjoint.
+Sort the failed indices with sentinels one step outside both
+ends of the interval. Counting successive differences minus
+one gives the following maximum gaps and their multiplicities.
+\[
+\begin{array}{c|rr}
+ &\text{length}&\text{multiplicity}\\\hline
+ \text{Product}&36870&149\\
+ \text{Seroussi}&36870&150\\
+ \text{simultaneous}&24456&299
+\end{array}
+\]
+By Section~\ref{sec:1229-twelve} each unknown prime exceeds
+the entire interval length and there are at most twelve.
+Each spoils at most one index per family. Thus each single
+count loses at most twelve and the simultaneous count loses
+at most 24. The same bounds apply to the numbers of disjoint
+maximum gaps that can be spoiled. This proves all the claims.
+
+\paragraph{Verification.}
+Use the builds and command of Section~\ref{sec:1229-product-lines}
+with \texttt{--seroussi} to verify the new archive
+\path{data/degree-1229-seroussi-lines.bin.gz} and the joint
+counts. The original command checks the Product lines.
