@@ -1,0 +1,202 @@
+\clearpage
+\section{Auxiliary primes for degree 1229 without a factor-count hypothesis}
+\label{sec:1229-hints}
+
+Put \(2^{1229}-1=KC\) as before. We give bounds on
+how many auxiliary primes suffice for three different
+tasks. These primes need not divide \(C\).
+
+\begin{theorem}
+There exists a list of at most fourteen primes from which
+a proper nontrivial divisor of \(C\) can be computed
+deterministically. If \(\Omega(C)\ge10\), one suitable
+prime suffices.
+
+There also exists a squarefree integer below \(2^{748}\)
+with at most 21 prime factors such that any positive multiple
+suffices to factor \(C\) with failure probability below
+\(2^{-128}\).
+
+Given any positive cubing return for any irreducible
+degree-1229 pentanomial, the analogous input for finding
+its exact root order can be taken below \(2^{495}\) with
+at most sixteen prime factors. For \(\Omega(C)=11\)
+at most two suffice.
+\end{theorem}
+
+Here are the bounds by \(s=\Omega(C)\), counting repeats
+in \(C\). The return may be up to conjugacy and inversion.
+\[
+\begin{array}{l|rrrrrrrrrrr}
+s & 2&3&4&5&6&7&8&9&10&11&12\\\hline
+\text{Proper divisor}&14&9&6&5&3&3&2&2&1&1&1\\
+\text{Full factorization}&16&20&21&21&21&21&20&19&19&18&14\\
+\text{Exact order with return}&13&16&15&13&11&9&7&6&4&2&0
+\end{array}
+\]
+Only the first row needs the individual primes. The
+other two use a single integer, without factoring it.
+The algorithms do not take \(s\) as an input. The
+existence bounds do not supply the missing integers.
+
+\clearpage
+\paragraph{A base for the deterministic split.}
+Use \(w=y^{C-1}\), \(R=190000000\), \(Q=670000000\)
+and \(z=w^{P_RP_Q}\) from
+Section~\ref{sec:1229-joint-orders}. Write
+\(c_p=\ord_p(w)\), \(b_p=\ord_p(z)\) for primes
+\(p\mid C\). All primes of \(b_p\) exceed \(10^7\).
+The gcd of all \(b_p\) is one since this is true of
+the \(c_p\) by Section~\ref{sec:1229-return-overlap}.
+
+A GMP-ECM window on \(z\) from \(10^7\) through \(2^{42}\)
+has effective interval
+\([5711972,4537497858628]\) with wheel 4279275.
+All three products and \(z-1\) are units modulo \(C\).
+Thus every \(b_p>2^{42}\), since a composite order
+would exceed \(10^{14}\).
+
+Take the least prime \(p\mid C\). List the distinct
+prime divisors of \(b_p\), omitting one whose exact power
+in \(b_p\) is at most \(2^{42}\) if possible.
+For each prime \(\ell\) on the original list, the
+\(\ell\)-part of \(c_p\) exceeds \(Q\). Indeed if
+\(\ell\le Q\) then \(P_Q\) already removed one copy
+so \(\ell^2\mid c_p\). Otherwise this is immediate.
+
+If \(k\) primes remain listed, we obtain
+\[
+ C^{1/s}\ge p>2458\min\{Q^{k+1},2^{42k}\}.
+\]
+Use \(2458c_p\mid p-1\) and the first bound if a
+prime was omitted. If none was omitted use the second.
+Direct comparison gives the first row of the table.
+For example, \(s=10\) precludes \(k\ge2\), as both
+\((2458Q^3)^{10}\) and \((2458\cdot2^{84})^{10}\)
+exceed \(C\).
+
+\clearpage
+\paragraph{Testing that list.}
+Start at \(z\), raise the current residue to \(\ell^{40}\)
+for each supplied prime in turn and check the gcd of
+its difference from one with \(C\). The exponent 40
+suffices since \((10^7)^{41}>C\).
+The first nontrivial gcd must be proper. Otherwise
+every local order just before that step would be a
+nontrivial power of the same prime \(\ell\). This would
+put \(\ell\) in the gcd of the original orders.
+
+If all gcds are trivial, let \(v\) be the final residue.
+The choice of the list ensures that \(\ord_p(v)\le2^{42}\)
+at the least prime. Find the first positive odd
+\(j<2^{42}\) such that
+\[
+                       \gcd(C,v^j-1)>1.
+\]
+The local orders are odd, so the first such \(j\) is the
+smallest local order. If this gcd were \(C\), all orders
+would divide \(j\) and hence equal \(j\). Since \(j>1\)
+this again contradicts the original gcd. Thus this
+search gives a proper divisor. The implementation uses
+at most sixteen blocks of \(2^{37}\) odd exponents each
+by Section~\ref{sec:1229-progression}.
+
+\paragraph{Inputs for the other two rows.}
+For full factorization set \(g=C\), \(m=1\),
+\(A=2458\) and \(w_p=(p-1)/2458\) for all primes
+\(p\mid C\). For order recovery let \(m\) be the supplied
+return and put
+\[
+ g=\gcd(C,3^m-1),\quad U=914514523901146386,\quad
+ A=2458U,\quad w_p=\frac{p-1}{2458\ord_p(3^{2458})}
+ \quad(p\mid g).
+\]
+For occurrences outside \(g\) in the latter case use
+\(w_p=1\), distinguishing copies if necessary.
+In both cases \(p>Aw_p\) by
+Section~\ref{sec:1229-arbitrary-return} and the prime
+floor \(p>J=6743630099247053450365>A\).
+
+\clearpage
+\paragraph{Choosing primes by their full powers.}
+Omit one occurrence of the largest prime of \(C\).
+All remaining occurrences are at most \(\sqrt C\), so
+\[
+                   w_p<\sqrt C/2458<2^{460}.
+\]
+Put \(H=2^{27}\), \(D=2^{16}\) and \(B=2^{38}\).
+For each remaining occurrence list the maximal prime
+powers \(\ell^e\parallel w_p\) for which \(\ell>D\)
+and \(\ell^e>H\). Delete one entry at most \(B\) if
+there is one. Take \(F\) to be the product of the
+distinct prime bases of all entries left on all lists.
+
+The product over the \(s-1\) retained occurrences gives
+\[
+       F\le\prod w_p<C^{(s-1)/s}/A^{s-1}.
+\]
+This is below \(2^{748}\) in the full case and below
+\(2^{495}\) in the return case for all \(2\le s\le12\).
+
+If \(k\) entries remain at one occurrence, its prime
+exceeds
+\[
+       L(k)=\max\{J,A\min(H^{k+1},B^k)\}.
+\]
+As above, use the first term inside the minimum if
+an entry was deleted. For the nonincreasing list
+\(k_1,\ldots,k_{s-1}\) of these counts we have
+\[
+                    L(k_1)\prod_{i=1}^{s-1} L(k_i)< C,
+\]
+since the omitted prime is largest.
+For a proposed table entry \(a\), it suffices to
+exclude total \(a+1\) in this inequality. Larger totals
+could be reduced to \(a+1\) by deleting entries and
+sorting, without increasing the left side.
+
+\clearpage
+For completeness, let \(T(j,u,v)\) be the minimum product
+of costs \(L\) for a nonincreasing list of length \(j\),
+total \(u\) and largest count at most \(v\).
+Use \(T(j,0,v)=J^j\), infinity for \(u>jv\), and
+otherwise
+\[
+ T(j,u,v)=\min_{\lceil u/j\rceil\le i\le\min(u,v)}
+             L(i)T(j-1,u-i,i).
+\]
+For each entry the verifier checks
+\[
+       \min_{1\le i\le a+1}
+       L(i)^2 T(s-2,a+1-i,i)>C .
+\]
+
+\paragraph{Using a multiple of \(F\).}
+Let \(M\) be the supplied positive multiple. Form \(V\)
+from one copy of every prime through \(H\), increasing the
+powers of primes through \(D\) to the largest powers at
+most \(2^{460}\). Remove all factors of 1229. Apply
+the partition procedure of
+Section~\ref{sec:1229-arbitrary-return} to \(g\),
+replacing \(m\) in its exponent by \(mVM^{29}\).
+The gcd defining \(g\) still uses the original time.
+
+Here \(D^{29}>2^{460}\), so the supplied primes cover
+their full powers. A prime power at most \(H\) with
+prime base above \(D\) is a prime since \(D^2>H\).
+Thus outside the 1229-part only the deleted entry could
+remain. If it is a proper power, its prime base is
+at most \(\sqrt B\), so the smooth exponent in that
+procedure absorbs it. A surviving prime is therefore
+at most \(B\), as required. This argument covers every
+prime of \(g\) except possibly the omitted occurrence,
+because \(\ord_p(3^{2458})\mid m\) for \(p\mid g\)
+in the return case. The same probability and verification
+arguments apply.
+
+Run \path{scripts/check_1229_hints.py} for the table
+and products. Use \texttt{--split} for a prime list,
+\texttt{--multiple} for \(M\), and \texttt{--time} with
+\texttt{--multiple} for the return case. Use
+\texttt{--large} for the planted test and
+\texttt{--replay} to regenerate the new window.
