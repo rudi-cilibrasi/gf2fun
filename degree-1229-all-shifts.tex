@@ -1,0 +1,92 @@
+\clearpage
+\section{Sharp relation degrees across all Frobenius shifts}
+\label{sec:1229-all-shifts}
+
+Let \(r\) range over roots of irreducible degree-\(1229\) binary
+pentanomials. Use any finite constant field of degree coprime
+to \(1229\) over the binary field. Consider two distinct conjugates.
+By exchanging them and choosing the first as \(r\), write the pair
+as \((r,r^{2^k})\), \(1\le k\le614\). Discard relations that
+hold identically on \(Y=X^{2^k}\).
+
+\begin{theorem}
+Among all nonzero polynomial relations on such pairs the three
+degree minima are
+\[
+\begin{array}{l|r|r|l}
+\text{quantity minimized}&\min& k&\text{attaining taps}\\\hline
+\max(\deg_X,\deg_Y)&12&9&12\text{ reciprocal classes}\\
+\deg_X+\deg_Y&18&11&(3,410,822)\text{ and reciprocal}\\
+\text{total degree}&14&9&(105,410,411),\ (104,615,1127)
+\end{array}
+\]
+The minimum height of a separated equation is 19, attained only
+at \(k=6\) by the fifteen classes of
+Section~\ref{sec:1229-q64-separated-models}.
+For \(5\le k\le614\) the least height of a rational
+parametrization is also 19, attained only at \(k=6\) by
+\((260,583,646)\) and its reciprocal.
+\end{theorem}
+
+It suffices to inspect bidegrees bounded by \((19,19)\).
+Through \(k=5\) the specialized degree is at most \(19\cdot33\),
+so only identities can occur. At \(k=5\) the monomial exponents
+are distinct, ruling out even those. For the remaining shifts
+the count of nonzero kernels up to reciprocity is
+\[
+\begin{array}{c|rrrr|r}
+ k&6&9&10&11&\text{all other shifts}\\\hline
+ \#&19729&48&10&2&0 .
+\end{array}
+\]
+In particular all positive cases lie in the earlier classifications
+of Sections~\ref{sec:1229-grid24}, \ref{sec:1229-grid-genus}
+and~\ref{sec:1229-q64-parameter}. These give both height claims,
+since a parametrization supplies an implicit relation by elimination.
+
+\clearpage
+\paragraph{Extracting the minima.}
+In each positive case every relation in the square is a polynomial
+multiple of the recorded generator, over the allowed constant
+fields as well. Thus we read all three degrees directly from this
+generator, since each degree is additive on products. Inverting
+the two coordinates preserves bidegree \((a,b)\) after clearing
+by \(X^aY^b\), since neither variable divides the generator.
+Its reciprocal has total degree \(a+b-\min(i+j)\) over terms
+\(X^iY^j\) present. This accounts for the orientation in the
+last row. For instance the reciprocal of \((102,614,1125)\)
+contributes there with \(a+b=20\) and minimum term degree 6.
+
+\paragraph{Computing the kernels.}
+For each of the \(319583\) representatives with polynomial \(f\),
+start with \(1,T,\ldots,T^{19}\) and repeatedly square modulo
+\(f\). After step \(k\) denote the residues by \(P_j\),
+\(0\le j\le19\). Linear disjointness preserves the binary
+ranks on extending constants. The desired nullity equals the
+dimension of the binary solution space
+\[
+ \sum_{j=0}^{19} A_j P_j+Bf=0,\qquad
+ \deg A_j\le19,\quad \deg B\le18 .
+\]
+Indeed the sum has degree at most \(1247\) and its quotient
+by \(f\), when exact, is unique.
+
+Group the 419 columns into chains \(v,Tv,\ldots,T^{d-1}v\)
+with heads \(P_j,f\) and lengths \(20,19\) respectively.
+Process coefficients from lowest upwards. At each step all
+remaining heads vanish in earlier rows, so only heads can
+contribute in the current row. Choose a longest contributing
+chain. For each other contributing chain add to it the equally
+long initial segment of the chosen chain. This invertible
+column operation requires just one addition of heads. Consume
+the pivot by shortening its chain and multiplying its head by
+\(T\), dropping an empty chain. If no head contributes,
+advance to the next row. Full rank on the first 448 rows
+suffices to certify independence. Otherwise repeat with all
+coefficients.
+
+Compile \path{scripts/check_1229_all_shifts.cpp} as indicated
+there and pass the executable with \texttt{--census} to
+\path{scripts/check_1229_all_shifts.py}. The verifier compares
+all \(194626047\) squares against the earlier generators,
+including every positive nullity.
