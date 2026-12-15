@@ -1,0 +1,168 @@
+\clearpage
+\section{Interval indices for recovering the degree-1229 cofactor}
+\label{sec:1229-factor-intervals}
+
+Let \(2^{1229}-1=KC\) and \(J=6998453301225782815729\)
+as in Section~\ref{sec:1229-bridge}. Every prime of \(C\)
+exceeds \(J\), has the form \(1+2458u\) and is \(1\) or
+\(-1\) modulo eight since two has odd order. Write
+\(s=\Omega(C)\), counting repeats, so \(2\le s\le12\).
+
+\begin{theorem}
+There is a deterministic decoder and an index below \(2^{468}\)
+at which it returns the complete prime factorization of \(C\).
+For one proper divisor an index below \(2^{230}\) suffices.
+Each step uses either a single polynomial of degree 737280
+evaluated at \(2^{19}\) points or at most 1024 lattice
+reductions in dimension 24. At most eleven steps suffice.
+\end{theorem}
+
+The two indices specify intervals to search. The decoder
+needs no prime list or cubing time. Here are sufficient
+bit lengths for each task under a lower bound on \(s\).
+\[
+\begin{array}{c|rrrrrrrrrrr}
+s\ge &2&3&4&5&6&7&8&9&10&11&12\\\hline
+\text{One divisor}&230&200&165&137&105&83&66&53&43&34&27\\
+\text{All factors}&468&468&468&468&468&459&438&410&376&337&293
+\end{array}
+\]
+These are existence bounds on the inputs. We have neither
+index for \(C\). A successful full decoding would enable
+all remaining prime-index tests for the 639144 survivors.
+
+\clearpage
+\paragraph{The two interval sizes.}
+Suppose the remaining product \(n\) satisfies \(n<2^t\).
+We seek its smallest prime \(p=1+2458u\) with
+\(2^a\le p<2^{a+1}\). Put
+\[
+ l=\max\left\{\frac{J-1}{2458},
+                 \left\lceil\frac{2^a-1}{2458}\right\rceil\right\},
+ \qquad h=\left\lfloor\frac{2^{a+1}-2}{2458}\right\rfloor .
+\]
+We allow the extra endpoint \(J\).
+The direct method uses intervals of width
+\[
+ W=4\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17,\quad
+ R=4W,\qquad X=2^{19}R=2141234135040,
+\]
+where the width is \(X\) and the left endpoints are multiples
+of \(X\). Retain \(0\le v<R\) with \(v\bmod4\in\{0,3\}\)
+and \(\gcd(1+2458v,W)=1\). There are 737280 choices.
+Form the monic product
+\[
+           \prod_v (Z+1+2458v)\pmod n .
+\]
+For the interval starting at \(jX\), evaluate at
+\(2458(jX+iR)\) for \(0\le i<2^{19}\). Test gcds with
+\(n\) and inspect the retained candidates of any row giving
+a nonunit, in increasing order. The row containing \(p\)
+must register and \(p\) is the first divisor greater than one
+in the interval. This works for repeated factors as well.
+Even on other intervals the first positive gcd above one
+yields a divisor by testing the individual terms for gcds.
+
+\clearpage
+\paragraph{Larger intervals by lattice reduction.}
+Let \(D=24,\ m=\lfloor Da/t\rfloor\). Take the largest
+integer \(b\) with
+\[
+ D^D 2^{D(D-1)/2+t m(m+1)+bD(D-1)}<2^{2amD}.
+\]
+If \(2^{b+11}>X\), use intervals of width \(2^{b+11}\)
+starting at \(l\) and then at increments of this width.
+Otherwise use the direct method. In the lattice case
+\(1\le m<D\), and 1024 successive intervals of width
+\(2r\) with \(r=2^b\) cover one step. Read intervals
+as closed on the left and open on the right.
+
+For left endpoint \(v\) of one small interval,
+\(2458v\ge2^a\) by parity. Set \(c=v+r\),
+\(B=c+2458^{-1}\bmod n\). For \(i=0,\ldots,D-1\)
+use the coefficient rows of
+\[
+      n^{m-w}(rZ)^{i-w}(rZ+B)^w,\qquad w=\min(i,m).
+\]
+If \(u\) lies in the interval then at \(Z=(u-c)/r\)
+each row evaluates to a multiple of \(p^m\).
+The determinant is \(n^{m(m+1)/2}r^{D(D-1)/2}\).
+By the usual LLL bound as in Section~\ref{sec:1229-long-return},
+the first reduced vector has Euclidean norm at most
+\(2^{(D-1)/4}\) times the \(D\)-th root of the determinant.
+Multiplication by \(\sqrt D\) still gives less than
+\(2^{am}\) by the choice of \(b\). The polynomial must
+vanish at this point. Undo the scaling, test integer roots
+in order by division into \(n\), and translate the basis
+by two scaled units for the next interval. The implementation
+checks the transformations and the strict norm bound.
+
+\clearpage
+\paragraph{A single integer for all steps.}
+Let \(B(a,t)\) count the intervals meeting \([l,h]\).
+For direct evaluation this is
+\(\lfloor h/X\rfloor-\lfloor l/X\rfloor+1\).
+In the lattice case it is
+\(1+\lfloor(h-l)/2^{b+11}\rfloor\).
+For \(k\) remaining factors, lower binary exponent \(d\)
+and product below \(2^t\), count descriptions by
+\[
+ \begin{aligned}
+ F(1,d,t)&={\bf1}_{d<t},\\
+ F(k,d,t)&=\sum_{a=d}^{\lfloor(t-1)/k\rfloor}
+                    B(a,t) F(k-1,a,t-a)\qquad(k>1).
+ \end{aligned}
+\]
+Indeed the smallest prime is at least \(2^a\) and the
+other \(k-1\) primes are at least as large. Removing this
+prime leaves a product below \(2^{t-a}\). When one prime
+remains, take the remaining product itself.
+
+Start with \(d=72,\ t=943\). Order descriptions first by
+decreasing \(s\) from twelve through two. At each step take
+increasing \(a\), then the interval index in increasing
+order, then the suffix in this same recursive order.
+The zero-based rank decodes by subtraction and division
+using the displayed counts. The sorted prime factors give
+at least one successful path. Verify primality and the
+original product independently of the path.
+
+For \(s\ge j\) the full count is
+\(\sum_{k=j}^{12}F(k,72,943)\). For a single split, just
+count the initial intervals in increasing \(a\), cutting
+the last range at \(\lfloor(C^{1/j}-1)/2458\rfloor\).
+The shorter lists are prefixes, so the input need not
+specify the lower bound \(j\).
+
+\clearpage
+\paragraph{A direct interval and controls.}
+The direct interval containing \(u=10^{20}\) runs from
+\[
+        99999997941535211520
+        \quad\text{through}\quad
+        100000000082769346559 .
+\]
+No prime \(1+2458u\) in this interval divides \(C\).
+The test uses both halves of the grid, with 262144 points
+per half, giving 386547056640 retained positions.
+This isolated interval does not raise the uniform prime floor.
+
+For a positive test use
+\[
+ p=6998457319692639930953,\qquad
+ q=6998457319692640098097.
+\]
+The same wheel interval contains the two multipliers.
+Encoding \(p^2q\) and decoding from this product recovers
+the factors including the duplicate. For a lattice test,
+take \(a=465,t=943\) and choose two primes with multipliers
+near the start of the second small interval of the first
+large block. This requires translating the reduced basis.
+Two smaller examples use \((a,t)=(223,451),(113,230)\).
+
+Run \path{scripts/check_1229_factor_intervals.py} for the
+counts, boundary ranks, repeated-prime encodings and smaller
+lattice examples. Use \texttt{--large} for the two full-size
+controls, \texttt{--replay} for the direct interval on \(C\),
+\texttt{--first} for a proposed single index, or
+\texttt{--code} for a proposed complete index.
