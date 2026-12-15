@@ -1,0 +1,348 @@
+\clearpage
+\section{Finite grids of eleven power maps for degree 1229}
+\label{sec:1229-eleven-maps}
+
+Use \(G=2^{1229}-1=KC\) and the four-test survivors of
+Section~\ref{sec:1229-orbit-gap}. For any one of their
+roots \(r\), let \(w=r^K\). Choose \(s\) independent
+uniform units \(a_i\) modulo \(C\). Form the array
+\[
+          w^{\prod_{i=1}^s a_i^{j_i}},
+             \qquad 0\le j_i<W .
+\]
+Compare entries up to conjugacy and inversion. Thus the
+coordinates count applications of each power map.
+
+\begin{theorem}
+For either choice below a nonprimitive survivor always has
+a collision. The probability that any primitive survivor
+has a collision is bounded as follows.
+\[
+\begin{array}{c|c|c|c}
+ s&W&\text{probability below}&
+ \text{independent arrays for error below }2^{-128}\\\hline
+11&17\cdot2^{74}&2^{-26}&5\\
+12&3\cdot2^{70}&2^{-52}&3
+\end{array}
+\]
+One collision-free array proves primitivity unconditionally.
+For each row there is a single fixed choice of exponents
+for which this test is exact on the whole census.
+\end{theorem}
+
+There is no need to know a primitive sparse root to recognize
+a collision in the primitive model. For a primitive root
+the exponents of \(w\) are compared modulo \(C\) up to the
+common factors \(\pm2^j\). Thus the model and the event of
+a collision in it are the same for all primitive roots.
+A collision for a candidate that does not hold in this model
+proves nonprimitivity. The arrays here remain far too large
+for direct enumeration.
+
+\clearpage
+\paragraph{The signed unit group.}
+Write
+\[
+    D=(\mathbb Z/C\mathbb Z)^\times/\langle -1,2\rangle.
+\]
+Since 2 has order 1229 modulo every prime of \(C\), the
+subgroup divided out has order 2458. With
+\(J=7369119699702191810689\) as in Section~\ref{sec:1229-ranked},
+\[
+         |D|\ge C(1-12/J)/2458>2^{931}.
+\]
+For a nonprimitive survivor, \(1<d=\ord(w)<C/J\).
+There are at most \(d/2458<W^s\) signed classes of unit
+powers of \(w\), giving the forced collision.
+
+Write the invariant factors of \(D\) as
+\(n_1\mid n_2\mid\cdots\mid n_{12}\), padding by ones.
+This suffices because there are at most twelve cyclic
+components before taking the quotient. We claim
+\[
+ n_1\in\{1,3,17,41,51,123\},\qquad n_2<2^{86}.
+\]
+The second follows from \(n_2^{11}\le |D|<C<2^{946}\).
+For the first, if fewer than twelve distinct primes divide
+\(C\), we have \(n_1=1\). Otherwise \(C\) is squarefree.
+
+Let \(g\) be the gcd of \(p-1\) over its twelve primes.
+Before quotienting, the first invariant factor is \(g\),
+as is seen by taking the minimum valuation at each prime.
+The smallest invariant factor of a quotient divides this
+one, by comparing ranks modulo each prime power, or by
+taking the image of the corresponding power subgroup.
+Also \(g\mid C-1\), and
+\(\gcd((C-1)/2458,2458)=1\).
+At 2 and 1229 the minimum valuation is exactly one.
+In each case the corresponding element among \(-1,2\)
+has nontrivial projection to a component of that minimum
+valuation, so its image modulo that prime times the group
+is nonzero. Quotienting drops the rank below twelve.
+Thus \(n_1\mid g/2458\).
+
+\clearpage
+\paragraph{Bounding the common factor.}
+Put \(P=\lfloor C^{1/12}\rfloor\), and take the least
+prime \(p\mid C\), so \(p\le P\). Use the order \(b_p\)
+of Section~\ref{sec:1229-return-overlap}. It divides
+\((p-1)/2458\) and exceeds \(E=11204252462017780\).
+Since \(P<2458\cdot19300000000^2\),
+Section~\ref{sec:1229-excess} makes \(q=b_p\) prime.
+It does not divide \(C-1\) because
+\(c_p=b_p/\gcd(b_p,C-1)>1\)
+by Section~\ref{sec:1229-return-overlap}. Write
+\[
+ p=1+2458tq,\qquad t\le\lfloor P/(2458E)\rfloor=15995 .
+\]
+Consequently \(n_1\mid\gcd(t,(C-1)/2458)\).
+
+Let \(L=\operatorname{lcm}(1,\ldots,3842)\).
+If \(t\mid L\), then \(3^{2458L}\) has order \(q\)
+modulo \(p\): the order of \(3^{2458}\) is divisible by
+\(q\), divides \(tq\), and \(q\nmid L\).
+The complete exclusions of Section~\ref{sec:1229-ranked}
+give \(q>U=999914523617577786\).
+Looping over \(1\le t\le15995\), keeping \(t\nmid L\)
+or \(2458tU<P\), gives exactly the six stated values of
+\(\gcd(t,(C-1)/2458)\). The list is closed under divisors.
+
+\paragraph{The divisor estimates.}
+We have \(\tau(n_1)\le4\) and \(\tau(n_2)<2^{22}\).
+For the second bound, \(\tau(n)^6/n\) is at most
+\[
+              \prod_{\ell<64\ {\rm prime}}
+                     \max_{0\le e\le9}(e+1)^6/\ell^e.
+\]
+For larger primes the local maximum is at zero, and
+\(10^6<2\cdot9^6\) bounds every successive ratio after
+the cutoff by one. Multiplying this product by \(2^{86}\)
+gives less than \(2^{132}\).
+
+\clearpage
+\paragraph{Counting differences.}
+For a primitive root, a collision gives a nonzero integer
+vector \(v\) with \(|v_i|<W\) and
+\(\prod_i a_i^{v_i}=1\) in \(D\).
+For fixed \(v\) with coordinate gcd \(g\), this product
+is uniform on \(D^g\). Indeed the homomorphism from
+\(D^s\) has that image by B\'ezout's identity. Hence its
+probability of being one is
+\[
+                  \frac{\prod_{i=1}^{12}\gcd(g,n_i)}{|D|}.
+\]
+For \(1\le g<W\) there are at most \((1+2W/g)^s/2\)
+nonzero vectors up to sign, by counting multiples of
+\(g\) and pairing each vector with its negative.
+Bound the last ten gcds by \(g\) when \(s=11\), and
+the last eleven when \(s=12\). In the first case also
+bound the first gcd by 123. The union bound becomes
+\[
+ \frac{(2W)^s A}{2|D|}
+ \sum_{1\le g<W}\frac{\gcd(g,n)}{g}
+                     (1+g/(2W))^s,
+ \quad
+ (A,n)=
+ \begin{cases}
+ (123,n_2)&s=11,\\
+ (1,n_1)&s=12.
+ \end{cases}
+\]
+Expand the gcd by \(\sum_{d\mid(g,n)}\varphi(d)\).
+For each \(d<W\) put \(k=\lfloor(W-1)/d\rfloor\).
+Writing \(g=dj\), using \(\varphi(d)\le d\) and \(kd<W\),
+bounds this divisor's contribution to the sum by
+\[
+                \sum_{j=1}^k\frac{(1+j/(2k))^s}{j}.
+\]
+
+\clearpage
+\paragraph{The endpoint terms.}
+The last display is below 112. For \(k\ge10\), the
+harmonic term is at most \(1+\ln W<56\). For every
+\(i\ge1\),
+\(\sum_{j=1}^k j^{i-1}\le k^i/i+k^{i-1}\)
+by integration. Thus the remaining terms sum to at most
+\[
+  \sum_{i=1}^{12}\binom{12}{i}2^{-i}(1/i+1/10)<53 .
+\]
+When \(s=12\) we have \(d\le123\) and \(k\ge10\).
+For \(s=11\) check the nine smaller values directly.
+Keeping these endpoint terms allows arbitrary \(W\)
+without a divisibility assumption on the widths.
+
+The final bound is therefore
+\[
+                  \frac{(2W)^s}{2^{931}}\,
+                             56A\tau(n).
+\]
+Substituting the two widths and divisor bounds gives
+the stated probabilities. Any primitive root yields the
+same collision event in a given array, so independent
+repetitions multiply the bounds with no factor for the
+number of candidates.
+
+\paragraph{Reproduction.}
+Run \path{scripts/check_1229_eleven_maps.py} for the
+invariant factor bounds and exact inequalities. Pass
+\texttt{--sample 11} or \texttt{--sample 12} to draw
+one list by rejecting nonunits. This samples the maps
+without constructing the arrays.
+
+\clearpage
+\paragraph{Recovering all orders with the same lists.}
+Take any irreducible pentanomial root of degree 1229,
+including the 22 exceptions, and let \(d=\ord(r^K)>1\).
+Use \(w=r^K\) as before. Start with all side lengths one.
+Increase the sides one at a time in cyclic order until
+the first signed collision, stopping in any case at the full
+box of width \(W\). In the absence of a collision return \(C\)
+as the projected order. For a collision choose any two
+different positions giving it. For their difference \(v\),
+take the sign and shift giving
+\[
+             w^{\prod_i a_i^{v_i}}=w^{\varepsilon 2^j},
+             \qquad \varepsilon\in\{-1,1\},\quad 0\le j<1229 .
+\]
+All negative exponents on the \(a_i\) use inverses modulo
+\(C\). Return
+\[
+             g=\gcd\left(C,\prod_i a_i^{v_i}-\varepsilon 2^j\right).
+\]
+Take the gcd of the outputs across the independent lists
+in the theorem. Multiply by the part of \(K\) present in
+the order using the four known tests.
+
+\begin{theorem}
+The outputs are always multiples of the true orders.
+With failure probability less than \(2^{-128}\), the
+algorithm returns the exact orders of every irreducible
+degree-1229 pentanomial simultaneously.
+\end{theorem}
+
+Indeed \(d\mid g\) on every collision. For \(d=C\)
+therefore every output is correct. For \(d<C\), write
+\(P(d)\) for the first box in the increasing sequence
+with volume exceeding \(d/2458\). It exists by the choice
+of \(W\) and contains a collision. If \(g>d\), a prime
+\(p\mid C/d\) gives equality modulo \(e=dp\) with the
+same sign and shift. Hence the box \(P(d)\) already has
+a collision for the signed unit group modulo \(e\).
+
+\clearpage
+\paragraph{One bound per divisor.}
+For each \(e\mid C\) that can arise, use just the largest
+\(P(d)\) among \(e=dp\), since the boxes are nested.
+Denote its volume by \(V\). The smallest side \(u\)
+is at least 32 since \(d>J>2458\cdot32^{12}\).
+All sides are \(u\) or \(u+1\), so
+\[
+       V\le\frac{33d}{32\cdot2458}
+         <\frac{33e}{32\cdot2458J}.
+\]
+Reduction of uniform units modulo \(C\) gives independent
+uniform units modulo \(e\), by surjectivity. The signed
+unit group \(D_e\) has order at least
+\(e(1-12/J)/2458\).
+
+Use the previous difference count for \(D_e\) with
+\(2^s V\) in place of \((2W)^s\). Indeed a coordinate
+of side length \(L\) contributes at most
+\((2L/g)(1+g/(2u))\) choices at gcd \(g\le u\).
+In the divisor sum use \(k=\lfloor u/d'\rfloor\) for
+the divisor \(d'\), so \(kd'\le u\). For \(s=12\)
+the divisor is one unless \(e=C\). In that case the
+largest box considered has \(u\ge1230\), since
+\(d=C/p\) with \(p\) the smallest prime divisor of \(C\)
+and \(C/p\ge\sqrt C\). Here \(C\) is composite.
+Thus the endpoint estimates still apply.
+
+Write \(n_i(e)\) for the invariant factors of \(D_e\),
+again padding by ones. For \(s=11\) the coefficient
+\(n_1(e)\tau(n_2(e))\) is at most \(123\cdot2^{22}\)
+for \(e=C\). For proper \(e\) we have \(n_1(e)=1\).
+At most twelve proper divisors can have eleven distinct
+prime factors, since each such divisor removes just one
+prime from \(C\). For these use \(\tau(n_2(e))<2^{22}\).
+For the others \(n_2(e)=1\).
+
+\clearpage
+\paragraph{Simultaneous error bound.}
+There are at most \(2^{12}\) divisors in total. For
+\(s=12\) use \(\tau(n_1(e))\le4\) for \(e=C\)
+and one otherwise. Thus the probability that one list
+gives any erroneous projected order is bounded by
+\[
+ \frac{2^s\cdot33\cdot56}{32(J-12)}
+ \begin{cases}
+    (123+12)2^{22}+4096,&s=11,\\
+    4+4096,&s=12 .
+ \end{cases}
+\]
+This is a union bound over possible moduli, independent
+of how many roots have a given order. Raising it to the
+fifth or third power respectively gives less than
+\(2^{-128}\). Indeed a single list correct for all roots
+suffices, since every output is a multiple. In particular
+the recovery statement does not require independent lists
+for different starting polynomials.
+
+\paragraph{Small control in the degree-1229 field.}
+Use taps \((293,343,786)\). For \(p=36871\), \(q=46703\),
+project the root instead to \(w=r^{G/p}\) of known order
+\(p\), with supplied multiple \(pq\). Take four maps
+\(a_i=15^{2^i}\bmod pq\) for \(i=0,1,2,3\). The base
+15 generates the units modulo \(p\), and the signed
+quotient has order 15. Binary side lengths two give
+indices zero through fifteen, so the first collision is
+between the endpoints. Directly
+\[
+                  15^{15}\equiv-2^{1200}\pmod p,
+       \qquad \gcd(pq,15^{15}+2^{1200})=p .
+\]
+The verifier checks the field identity and recovers \(p\)
+in both directions using \texttt{collision\_multiple}.
+This control exercises the extraction step. The full
+grids for the unknown orders have not been searched.
+
+\clearpage
+\paragraph{Finding the first collision with two lists.}
+For twelve maps one can find the first box with a signed
+collision using fewer than \(2^{437}\) signed class
+evaluations per list of maps. This replaces the scan of
+roughly \(2^{859}\) positions. It is still a very large
+search. This bound counts class evaluations, not bit
+operations or storage in bytes.
+
+Number the coordinates from 1 to 12. Split a difference
+vector \(v\) into two vectors supported on coordinates
+1 through 6 and 7 through 12, respectively. For each half
+enumerate all \((2W-1)^6\) vectors \(u\) with entries
+of absolute value less than \(W\) on its support. Record
+the signed class of
+\[
+                  w^{\prod_i a_i^{u_i}},
+\]
+negating the exponents in the second list. A match is
+equivalent to a signed relation because the exponent of
+the second power is a unit modulo \(d\). Retain the sign
+and shift to the class representative so that the relation
+can be recovered exactly.
+
+The first stage permitting a nonzero half is
+\[
+               t(u)=\max_{i:u_i\ne0}\big(12(|u_i|-1)+i\big)
+\]
+and the zero half has stage zero. Indeed a difference of
+absolute value \(b\) in coordinate \(i\) first fits when
+that side reaches length \(b+1\). A full vector fits at
+the maximum of the two stages, by using its positive and
+negative parts as the two positions.
+
+For each class in either list keep the zero vector if
+present and a nonzero vector of least stage if present.
+For matched classes minimize the maximum of the two stages,
+excluding the all-zero choice. This gives the first collision
+without enumerating all matching pairs. If there is none,
+the candidate is primitive. The total per trial is bounded by
+\(2(2W-1)^6<2^{437}\), including the two zero halves.
