@@ -1,0 +1,232 @@
+\clearpage
+\section{Counting distinct prime factors with three cubing periods}
+\label{sec:1229-order-358904}
+
+\begin{theorem}
+Every prime factor of \(C\) exceeds \(J=6349787103892067074549\).
+The root order of each of the 639144 four-test survivors exceeds
+\(2^{358.904}\). If \(\Omega(C)=13\), all thirteen factors are
+below \(2^{74}\) and at least twelve below \(2^{73}\), counting
+multiplicities.
+\end{theorem}
+
+\begin{proof}
+Continue the prefixes of Section~\ref{sec:1229-order-358801}
+with requested endpoints \((9622+377i)10^{14}\),
+\(40\le i\le43\). All 147 products are units modulo \(C\).
+The effective intervals are
+\[
+\begin{array}{rr}
+2470199999990614674&2507914525896608046\\
+2507899999835652204&2545614525741645576\\
+2545599999680689734&2583314525586683106 .
+\end{array}
+\]
+They overlap and extend coverage to \(V=2583314525586683106\).
+Keep \(U=876814524056108856\) from
+Section~\ref{sec:1229-order-358840}. For a prime \(p\mid C\)
+below \(2^{74}\) we have
+\[
+ p=1+2458tq,\qquad q=\ord_p(3^{2458L})>U\text{ prime},
+ \qquad L=\operatorname{lcm}(1,\ldots,3842).
+\]
+For \(p\le J=1+2458V\) we would have \(t\le2\) since \(V<3U\).
+The case \(t=2\) gives \(p\equiv5\bmod8\), impossible since
+two has odd order. For \(t=1\) the prefix restriction
+\(q\bmod15\in\{8,11,13,14\}\) forces \(3\mid p\) or \(5\mid p\).
+Now use \((KJ)^{1000}>2^{358904}\) as before.
+The last assertions follow from \(J^{11}2^{146}>C\) and
+\[
+ B=\lfloor C/(J+1)^{12}\rfloor=12427220103601927489761<2^{74}.
+\]
+\end{proof}
+
+\clearpage
+\paragraph{The only possible shared order.}
+Assume \(\Omega(C)=13\) for the rest of this section.
+Since \(p\le B\), we have \(t\le5\) and \(U<q<6U\).
+For \(t>1\) we have \(q\le V\), while \(t=1\) forces \(q>V\).
+Enumerate the units \(q\bmod60\) with these restrictions,
+\(p\equiv\pm1\bmod8\) and \(\gcd(p,15)=1\).
+The entries in the last two columns correspond in order.
+\[
+\begin{array}{c|l|l}
+ t&q\bmod60&p\bmod120\\\hline
+ 1&7,19,31&47,23,119\\
+ 3&13,29,53&103,7,103\\
+ 4&13,43&17,17\\
+ 5&11,23,59&71,71,71
+\end{array}
+\]
+Thus two distinct primes share a \(q\) only for multipliers
+3 and 4 at \(q\equiv13\bmod60\).
+
+Let \(b,c,d\) count multipliers 3, 4 and 5 with multiplicity.
+Since \(C\equiv7\bmod120\), reduction modulo 3 gives \(b\)
+odd and reduction modulo 8 gives \(c\) even. Write
+\(x,y,z\) for \(1+2458tU\) at \(t=3,4,5\).
+We have \(J<x<y<z\) and
+\[
+ \min(y^4J^9,z^2J^{11},y^2zJ^{10},y^2x^5J^6)>C.
+\]
+Consequently \(c=0\) or 2, and \(d\le1\).
+If \(c=2\), then \(d=0\) and \(b=1\) or 3.
+
+\paragraph{Recovering the distinct orders.}
+Take any \(r\) with \(K\mid\ord(r)\) and write
+\(\ord(r)=Km\), \(m\mid C\).
+Let \(T(r)\) be its period under cubing, equivalently the
+period up to conjugacy and inversion by the known components
+in Section~\ref{sec:1229-cube-period}. Write \(S=2458A\)
+for the period on those components.
+
+\clearpage
+Define
+\[
+ H(r)=T(r)/S,\qquad Q(r)=H(r)/\gcd(H(r),C).
+\]
+Then \(Q(r)\) is the product of the distinct \(q\)'s attached
+to the primes of \(m\). Indeed \(t\mid A\), so
+\(\ord_p(3)\mid Sq\), and \(q\mid\ord_p(3)\) by its definition.
+The prime factors of \(S\) lie outside \((U,6U)\) by the
+factorization of \(A\) in Section~\ref{sec:1229-cubing-103}.
+For \(p^e\parallel m\) lifting to \(p^e\) can introduce only
+a divisor of \(p^{e-1}\) into the order. Taking the least
+common multiple with \(S\) and dividing by \(S\) therefore
+gives the indicated product times a divisor of \(C\).
+Since \(6U<J\), the gcd removes precisely this last part.
+
+\begin{theorem}
+Let \(w\) be the odd part of \(T(r)\). Set
+\[
+ D=\gcd(C,(3^{2w}-1)^{13}),\qquad E=C/D.
+\]
+Then the number of distinct cofactor primes present is
+\[
+ \omega(m)=\left\lfloor\log_U\bigl(Q(r^D)Q(r^E)\bigr)\right\rfloor .
+\]
+In particular if \(\omega(C)=13\), primitivity is equivalent
+to \(Q(r^D)Q(r^E)\ge U^{13}\).
+\end{theorem}
+
+\begin{proof}
+For \(p\mid m\) and \(t=4\), \(p\equiv17\bmod24\) and
+\(8\parallel p-1\). Thus 3 is a quadratic nonresidue and
+\(8\mid\ord_p(3)\). For every other multiplier
+\(p\equiv3\bmod4\), so \(4\nmid\ord_p(3)\). Since
+\(\ord_p(3)\mid T(r)\), exactly the latter primes among those
+of \(m\) divide \(3^{2w}-1\).
+Raising to 13 ensures \(D\) takes each such prime with
+its full multiplicity in \(C\).
+
+\clearpage
+Both powers of \(r\) retain the known components. Their
+cofactor primes partition those of \(m\), separating every
+pair that could share a \(q\). Hence the product contains
+exactly one \(q\) per distinct prime of \(m\), counting a
+shared value twice. For \(k=\omega(m)\) it lies in
+\([U^k,U^{k+1})\) since \(6^{13}<U\).
+Finally \(J^{14}>C\), so thirteen distinct primes imply
+squarefreeness.
+\end{proof}
+
+\paragraph{What one period guarantees.}
+For \(k\ge1\), put \(h=\max(\lceil k/2\rceil,k-2)\),
+\(a=\max(0,k-5)\). Then
+\[
+ T(r)\ge S Q(r)>S U^{h-a} V^a .
+\]
+Indeed if \(c=2\) there are at most two shared pairs and
+at least \(a\) distinct primes with multiplier one.
+If \(c=0\) all \(k\) values are distinct and \(U^k\)
+suffices since \(V<3U\) and \(U^2>3^8\).
+The resulting lower exponents for \(T(r)>2^e\) are
+\[
+\begin{array}{c|rrrrrrr}
+ k&1,2&3,4&5&6&7&8&9\\\hline
+ e&308&368&427&489&550&611&672\\[2pt]
+ k&10&11&12&13\\\hline
+ e&733&794&856&917
+\end{array}
+\]
+If \(\omega(C)=13\) and \(T(r)\) equals the period of a
+primitive element, \(r\) must retain at least one prime for
+each \(q\), so \(\ord(r)\ge KJ^{11}>2^{1083}\).
+
+Run \path{scripts/check_1229_order_358904.py} for the interval
+products and arithmetic, with \texttt{--replay} to regenerate
+the products using GMP-ECM 7.0.5. The counting formula requires
+exact periods as input. We have neither established the
+thirteen-factor hypothesis nor computed these periods for a
+survivor.
+
+\clearpage
+\paragraph{A version independent of the number of factors of \(C\).}
+Drop the thirteen-factor hypothesis. Suppose instead that
+all primes dividing \(m\) are below \(1+2458\cdot12U\).
+This condition concerns only primes present in the root order.
+Write
+\[
+ F=S\operatorname{lcm}(1,\ldots,11),\qquad
+ H_0(y)=T(y)/\gcd(T(y),F),\qquad
+ Q_0(y)=H_0(y)/\gcd(H_0(y),C).
+\]
+For the odd part \(w\) of \(T(r)\), form three divisors
+\[
+ D_0=\gcd(C,(3^w-1)^{13}),\quad
+ D_1=\gcd(C,(3^{2w}-1)^{13})/D_0,\quad
+ D_2=C/(D_0D_1).
+\]
+Then
+\[
+ \omega(m)=\left\lfloor\log_U\prod_{i=0}^2 Q_0(r^{C/D_i})\right\rfloor.
+\]
+
+Indeed the cutoff is below \(2^{76}\), so the same description
+of \(p\) applies with \(t\le11\) and \(U<q<12U\). The extra
+factor in \(F\) absorbs all the multipliers and no \(q\).
+The lifting argument again gives one copy of each distinct
+\(q\) in each projection. As \(J^{14}>C\), the exponent
+13 in the gcd construction suffices to partition the prime
+powers of \(C\). For primes of \(m\) the three parts correspond
+to \(v_2(\ord_p(3))\) equal to zero, one or at least two.
+
+\clearpage
+\paragraph{Why these three parts suffice.}
+For odd \(t\), \(p\equiv7\bmod8\). Thus \(tq\equiv3\bmod4\).
+If \(3\mid t\) then \(p\equiv7\bmod12\) and the valuation
+is one. Otherwise \(p\equiv11\bmod12\) and it is zero, by
+quadratic reciprocity. For fixed \(q\) and valuation, odd
+multipliers agree modulo four and modulo three, since for
+\(3\nmid t\) we must have \(p\equiv2\bmod3\).
+Hence they agree modulo twelve and are identical.
+
+The even multipliers can only be 4 and 8.
+Both give \(p\equiv5\bmod12\), so 3 is a quadratic
+nonresidue and both valuations are at least three.
+For fixed \(q\) they cannot both occur since their residues
+modulo three differ. Thus each part contains at most one
+prime per \(q\). The size argument works with
+\(12^{13}<U\) and \(12U<J\).
+
+This establishes a way to count distinct primes from at most
+four exact periods under the stated size condition. It does
+not detect a missing copy of a repeated prime.
+
+\paragraph{Testing the split.}
+For a separate arithmetic example put
+\(q_*=876814524056824333\) and
+\(P_t=1+2458tq_*\) for \(t=3,4,7\).
+All four numbers are prime. Use the auxiliary modulus
+\(C_*=(P_3P_4P_7)^3\) in place of \(C\).
+For each of the 64 divisors \(m_*\mid C_*\) the verifier
+uses the multiplicative order of 3 modulo \(Km_*\)
+in place of the cubing period. It starts with the multiple
+\(S q_* (P_3P_4P_7)^2\), then divides away every removable
+factor above \(S\) by modular powering. For each projection
+it repeats this with
+\(m_*/\gcd(m_*,C_*/D_i)\) in place of \(m_*\).
+The product in the counting formula is always
+\(q_*^{\omega(m_*)}\), including when all three primes are
+present. These auxiliary primes test the arithmetic of a
+shared order. They are not factors found in \(C\).
