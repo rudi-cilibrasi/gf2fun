@@ -1,0 +1,165 @@
+\clearpage
+\section{A forbidden interval for cubing periods at small root orders}
+\label{sec:1229-period-gap}
+
+Use \(2^{1229}-1=KC\) and \(S=2458A\) as in
+Section~\ref{sec:1229-bridge}. Put
+\[
+ U=962327981153430580,\qquad V=2998014523882095936,
+ \qquad D=1+9\cdot2458U.
+\]
+\begin{theorem}
+Every prime of \(C\) exceeds
+\(J=1+3\cdot2458U=7096206533025397096921\).
+All 639144 four-test survivors have order above \(2^{359.065}\).
+If such a root has order at most \(KD>2^{360.650}\), its
+exact cubing period, even up to conjugacy and inversion, is
+\(Sq\) with \(q\) prime and
+\[
+                    U<q<3U\quad\text{or}\quad V<q<9U .
+\]
+In particular it avoids the entire interval
+\([2^{310.428},2^{310.481}]\).
+Each such period gives at most three candidates for the order
+in this range.
+\end{theorem}
+
+In all cases write the order as \(Kd\), with \(1<d\mid C\).
+For composite \(d\) we obtain \(Kd>KJ^2>2^{431.652}\).
+For prime \(d\), if \(\Omega(C)=12\), the opposite
+bound is \(Kd<KC/J^{11}<2^{430.538}\).
+
+\paragraph{Coverage.}
+Take \(z=3^{2458\operatorname{lcm}(1,\ldots,3842)}\bmod C\).
+The complete order exclusions reach \(U\) by
+Section~\ref{sec:1229-bridge}. Continue the partial windows
+from Section~\ref{sec:1229-twelve} with requested endpoints
+\((9622+377i)10^{14}\), \(50\le i\le54\).
+
+\clearpage
+The first 49 evaluation products per interval are units.
+Their effective intervals are
+\[
+\begin{array}{rr}
+2847199998440989974&2884914524346983346\\
+2884899998286027504&2922614524192020876\\
+2922599998131065034&2960314524037058406\\
+2960299997976102564&2998014523882095936
+\end{array}
+\]
+They overlap and extend the previous endpoint
+\(2847214524501945816\) through \(V\).
+As in Section~\ref{sec:1229-order-358376}, the 39 omitted
+shifts for wheel 2119382265 permit prime orders only in
+classes \(8,11,13,14\) modulo 15.
+
+Consider any prime \(p\mid C\) through \(D<2^{76}\).
+By Section~\ref{sec:1229-shapes-76}, \(p=1+2458tq\)
+for a prime \(q\mid\ord_p(3^{2458})\) exceeding the earlier
+complete bound, with \(t\le61\). Hence \(\ord_p(z)=q\),
+so \(q>U\). Thus \(t<9\). The odd order of two modulo
+\(p\) excludes \(p\equiv5\bmod8\), eliminating \(t=2,6\).
+
+For \(t=1\) we must have \(q>V\), since in each allowed
+class through \(V\) either 3 or 5 divides \(1+2458q\).
+All other multipliers are at least three. This proves the
+prime floor since \(V>3U\). It also gives the gap for
+\(q\), as \(t\ge3\) forces \(q<3U\) by \(tq\le9U\)
+and primality. For \(t=1\), equality \(q=9U\) is
+likewise impossible.
+
+\clearpage
+\paragraph{Identifying the period.}
+If \(d\le D\), then \(J^2>D\) makes \(d=p\) prime.
+By Section~\ref{sec:1229-cube-period}, every return is a
+multiple of \(S\), and \(3^S=1\bmod K\).
+Every remaining multiplier \(t=1,3,4,5,7,8\) divides \(A\).
+Also \(q\nmid A\) since \(q=\ord_p(z)\) and none of the
+known prime factors of \(A\) is in \((U,9U)\).
+As \(q\mid\ord_p(3^{2458})\mid tq\), we conclude
+\(\ord_p(3^S)=q\). This proves the statement about the
+exact period. The numerical gap uses
+\(3SU<2^{310.428}<2^{310.481}<SV\).
+
+If \(q>V\), only \(t=1\) can occur. Otherwise applying
+\(p\equiv\pm1\bmod8\) and \(\gcd(p,15)=1\) gives
+\[
+\begin{array}{c|cccccccc}
+q\bmod60&11&13&23&29&41&43&53&59\\\hline
+t&5&3,4,7&5,8&3,8&\varnothing&4&3,8&5,8
+\end{array}
+\]
+Keep \(tq\le9U\) and test each \(p=1+2458tq\) for
+primality and divisibility into \(C\).
+A test \(r^{Kp}=1\) for such a prime proves the exact order
+\(Kp\), since \(K\mid\ord(r)\) and \(r^K\ne1\).
+A negative result for the whole list requires the exact
+period as input to rule out the range. We have no such
+period for a survivor.
+
+Run \path{scripts/check_1229_period_gap.py} for the products
+and table. Use \texttt{--replay} to repeat the four searches,
+or \texttt{--normalized} for \(q\), optionally with
+\texttt{--taps} to test the orders.
+
+\clearpage
+\paragraph{One orbit for 524262 power maps.}
+Still assuming order at most \(KD\), consider on the root
+\(r\) the maps
+\[
+             f_a(x)=x^{a^S},\qquad
+ 1<a<2^{20},\quad a\text{ odd},\quad\gcd(a,K)=1 .
+\]
+All 524262 maps have exactly the same orbit of \(r\), of
+size \(q\). On this orbit each acts as a different nonzero
+translation in coordinates modulo \(q\). This remains true
+on identifying conjugates and inverses.
+
+Indeed \(S=\operatorname{lcm}_{l\mid K,\ l\ {\rm prime}}(l-1)\),
+so the exponents are one modulo \(K\). Modulo \(p\) they
+lie in the unique subgroup of order \(q\), since \(2458t\mid S\).
+They are distinct there, even on adjoining \(a=1\).
+Otherwise the order of a ratio \(a/b\) would divide both
+\(S\) and \(p-1\), hence \(2458t\) since \(q\nmid S\).
+This contradicts the column separation modulo \(p\)
+in Section~\ref{sec:1229-shapes-76}.
+
+Thus \(3^S\) generates this subgroup and each \(a^S\)
+is its power with a distinct nonzero exponent \(j_a\bmod q\).
+The same equality holds modulo \(Kp\) by the Chinese
+remainder theorem. In the coordinates \(i\mapsto f_3^i(r)\)
+the maps act by \(i\mapsto i+j_a\), and the exact cubing
+period shows these coordinates survive both identifications.
+
+\clearpage
+\paragraph{Three roots outside the range.}
+Repeat the direct interval search of
+Section~\ref{sec:1229-twist-orders} for two further
+pentanomials. Including the original search gives
+\[
+\begin{array}{c|r|r|r}
+\text{taps}&\text{filter positives}&
+\text{equal fingerprints}&\text{field matches}\\\hline
+(1,2,627)&349517&0&0\\
+(1,3,740)&348351&0&0\\
+(1,26,873)&349406&0&0
+\end{array}
+\]
+Both planted searches for each row recovered the intended
+field match. The actual searches use \(536739840\) retained
+positions in a block of \(2973210240\), with \(2^{32}\)
+giant steps per row. Thus for each of these three roots
+\[
+       \ord(r)>K(1+2458\cdot2973210240\cdot2^{32})
+                       >2^{361.210},\qquad \ord(r)>KD .
+\]
+The first untested progression term is coprime to \(C\).
+For each corresponding fibre in
+Section~\ref{sec:1229-twist-orders}, the 288 twists of
+largest order therefore have order above \(2^{4535}\).
+
+Build the executable as described
+in \path{scripts/check_1229_order_interval_relations.py}
+and supply it via \texttt{--interval-backend} to repeat all searches.
+The default checks only the
+field hypotheses and arithmetic for this part.
