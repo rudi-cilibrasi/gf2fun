@@ -1,0 +1,215 @@
+\clearpage
+\section{At most twelve prime factors in the degree-1229 cofactor}
+\label{sec:1229-twelve}
+
+Write \(2^{1229}-1=KC\), with \(K\) the product of the four
+known primes. The calculations here use local factor exclusions.
+
+\begin{theorem}
+Every prime factor of \(C\) exceeds
+\[
+                 J=6743630099247053450365 .
+\]
+Consequently \(\Omega(C)\le12\), including multiplicities.
+The root orders of all 639144 four-test survivors exceed
+\(2^{358.991}\).
+\end{theorem}
+
+This eliminates the thirteen-factor case discussed in
+Sections~\ref{sec:thirteen-record} and~\ref{sec:1229-order-358966}.
+Indeed the cutoff for the thirteenth root is
+\[
+   \left\lfloor C^{1/13}/2458\right\rfloor
+          =2720252359136165172,\qquad J^{13}>C .
+\]
+The order bound follows from \(KJ>2^{358.991}\), since each
+surviving order is divisible by \(K\) and at least one prime
+of \(C\) by the census.
+
+\paragraph{Continuing the exclusions.}
+Set
+\[
+ L=\operatorname{lcm}(1,\ldots,3842),\quad z=3^{2458L}\bmod C,
+ \qquad U=914514523901146386 .
+\]
+Recall the small-prime reduction used in
+Section~\ref{sec:1229-order-358904}, with the complete
+coverage through \(U\) from Section~\ref{sec:1229-staged-return}.
+For any prime \(p\mid C\) below \(2^{73}\) we have
+\[
+              p=1+2458tq,\qquad q=\ord_p(z)>U
+              \quad\text{prime}.
+\]
+Indeed the reduction through \(124724492279140068\) already
+gives a prime order at this same base, and the complete
+windows then exclude every prime order up to \(U\).
+
+\clearpage
+Continue Section~\ref{sec:1229-order-358966} with requested
+endpoints \((9622+377i)10^{14}\), \(46\le i\le50\).
+The first 49 evaluation products of each window are units.
+The effective intervals are
+\[
+\begin{array}{rr}
+2696399999060839854&2734114524966833226\\
+2734099998905877384&2771814524811870756\\
+2771799998750914914&2809514524656908286\\
+2809499998595952444&2847214524501945816 .
+\end{array}
+\]
+These extend coverage from \(2696414525121795696\)
+to \(V=2847214524501945816\) without gaps.
+The first of these intervals already crosses the cutoff
+for thirteen factors.
+
+As in Section~\ref{sec:1229-order-358376}, the common
+wheel is 2119382265. For a prime order in these intervals,
+the omitted shifts allow only
+\[
+                q\bmod15\in\{8,11,13,14\}.
+\]
+The complete bridge between the earlier runs omits no shifts.
+Thus \(U<q\le V\) rules out \(t=1\), since \(3\) or \(5\)
+would divide \(1+2458q\). Also \(t=2\) gives
+\(p\equiv5\bmod8\), whereas two has odd order modulo \(p\)
+and hence is a square. As \(3U<V<4U\), we obtain
+\(p>1+2458\cdot3U=J\), proving the theorem.
+
+In fact if \(p\le1+2458V\), then \(t=3\), with
+\(U<q\le V/3\). Testing the units modulo 60 subject to
+the omitted shifts, \(p\equiv\pm1\bmod8\) and
+\(\gcd(p,15)=1\) gives \(p\equiv7,103\bmod120\).
+Consequently a survivor with order at most \(2^{359.045}\)
+must have order exactly \(Kp\) for a prime of this form,
+since \(K(1+2458V)>2^{359.045}\) and \(J^2>1+2458V\).
+
+\clearpage
+\paragraph{Subgroup indices.}
+Every four-test survivor generates a subgroup of index
+having at most eleven prime factors with multiplicity.
+Indeed for its order \(Kd\) we have \(1<d\mid C\), so the
+index is \(C/d\). If the index has eleven factors then
+\(\Omega(C)=12\) and \(d\) is prime. In that case
+\[
+                  Kd<KC/J^{11}<2^{431.346}.
+\]
+By contrast, a composite \(d\) gives \(Kd>KJ^2>2^{431.505}\).
+
+Under \(\Omega(C)=12\), the size of \emph{any} divisor
+\(a\mid C\) determines its factor count exactly:
+\[
+                     \Omega(a)=\lfloor\log_J a\rfloor .
+\]
+For \(k=\Omega(a)\), multiplication gives
+\(J^k\le a\le C/J^{12-k}<J^{k+1}\), including the endpoints
+\(a=1,C\). Thus finding a divisor in any gap
+\((C/J^{12-k},J^{k+1})\) for \(0\le k<12\) would
+immediately lower the bound to eleven.
+
+\paragraph{How many survivors must fail together?}
+Take one vertex for each of the \(n=319572\) surviving
+reciprocal pairs. For \(p\mid C\) prime its failure class
+consists of the vertices with \(r^{KC/p}=1\) for a root
+\(r\). This condition is independent of inversion and
+conjugacy. If no survivor is primitive, some class has
+at least \(n/12=26631\) vertices. Hence at least this many
+vertices share the product relations of
+Section~\ref{sec:1229-mixed-failure}.
+A fourteen-bit injective code within each class would
+leave at least \(319572-12\cdot2^{14}=122964\)
+primitive reciprocal pairs.
+
+If every class has size at most 26631, failure of all
+survivors requires equality throughout. Then \(C\) is
+squarefree with twelve prime factors, each vertex misses
+exactly one prime, and every root order is \(KC/p\) for
+its missed prime. In particular each order exceeds
+\(KJ^{11}>2^{1084}\). Thus a single survivor of smaller
+order would force a larger class or a primitive pair.
+
+The twelve-color row of Section~\ref{sec:thirteen-record}
+now applies unconditionally to the failure assignment.
+In a counterexample at least 258 of its 12936 edges have
+endpoints failing at a common prime. Conversely if none
+does, at least 253 reciprocal pairs are primitive, since
+deleting the primitive pairs must allow a proper coloring
+of those pencils.
+
+\clearpage
+\begin{theorem}
+In a counterexample at least \(3887650424\) unordered pairs
+of distinct vertices have disjoint folded taps and fail at
+a common prime. A single 31-bit injective code for these
+pairs, over all primes together, would certify at least
+78462 primitive reciprocal pairs.
+\end{theorem}
+
+\paragraph{An integer matrix certificate.}
+Fold a tap \(i\) to \(\min(i,1229-i)\). Let \(M\) be
+the \(n\)-by-614 zero-one incidence matrix of distinct folded
+taps. There are 750 rows with two ones and the rest have
+three. Put \(G=M^{\mathsf T}M\), \(d=M^{\mathsf T}{\bf1}\),
+\(\lambda=1901\), and
+\[
+   D=\operatorname{diag}(\max(d_i,1800)+101),\qquad
+   A=(n+100\lambda)(D-G)+dd^{\mathsf T}.
+\]
+The census gives
+\[
+     \max_i d_i=2544,\qquad
+     \sum_i d_i\max(d_i-1800,0)=43247888.
+\]
+We check \(A\) positive definite by producing an integer
+matrix \(R\) for which
+\(10^6 A-RR^{\mathsf T}\) has positive diagonal strictly
+dominating the absolute off-diagonal row sums. The verifier
+rounds 1000 times a numerical Cholesky factor of
+\(A-400000I\) to propose \(R\). Only the subsequent integer
+inequalities are used, with arithmetic ranges checked.
+
+For \(Q=\lambda I+{\bf1}{\bf1}^{\mathsf T}/100\),
+the inverse formula gives \(M^{\mathsf T}Q^{-1}M\preceq D/\lambda\).
+By taking the two Schur complements of the block matrix
+with diagonal blocks \(Q,D/\lambda\) and upper right block
+\(M\), we get
+\[
+                   \lambda M D^{-1}M^{\mathsf T}\preceq Q .
+\]
+This weights down the most frequent folded taps. We now
+bound the cost of restoring their full weights.
+
+\clearpage
+\paragraph{Counting disjoint failures.}
+Assign each of the \(m\) nonprimitive vertices one prime
+at which it fails. Let \(x_j\) be the indicators of the
+twelve color classes, allowing empty classes, and set
+\(B=\sum_j\binom{|x_j|}{2}\) with \(|x_j|\) the class size.
+Summing the preceding inequality gives
+\[
+ \sum_j\|M^{\mathsf T}x_j\|^2
+ \le \lambda m+\frac{m+2B}{100}+43247888 .
+\]
+Indeed, for each tap the sum of squared class incidences
+is at most \(d_i^2\). Its weight deficit \(1-\lambda/D_{ii}\)
+times \(d_i^2\) is at most \(d_i\max(d_i-1800,0)\).
+
+The left side counts at least \(3m-750\) diagonal incidences
+and at least two per same-color pair sharing any folded tap.
+Subtracting the resulting upper bound on shared pairs from
+\(B\), the disjoint count is at least
+\[
+ \left\lceil\frac{198B-189801m-75000-4324788800}{200}\right\rceil .
+\]
+For \(m=12a+b\), \(0\le b<12\), use
+\(B\ge12\binom a2+ab\) by balancing. At \(m=n\)
+this gives the first assertion. The lower bound exceeds
+\(2^{31}\) at \(m=n-78462+1\) and is increasing thereafter,
+since the balanced pair count increases by
+\(\lfloor m/12\rfloor\) at the next step. This proves
+the second assertion. The required codes remain open.
+
+Run \texttt{scripts/check\_1229\_twelve.py} for the interval,
+matrix and pencil checks. Use \texttt{--replay} to regenerate
+the 196 new products with GMP-ECM 7.0.5, or \texttt{--field}
+to check irreducibility and the four known prime tests for
+all 2005 vertices of the large pencils.
