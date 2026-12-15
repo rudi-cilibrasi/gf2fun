@@ -1,0 +1,83 @@
+\clearpage
+\section{Counting all usable rotations at rank 198}
+\label{sec:1229-window-counts}
+
+\begin{theorem}
+Delete any cyclic translate of one row's set of conjugate
+indices. For a nonprimitive degree-1229 element passing the
+four known prime tests, the number of unordered disjoint
+collisions at rank 198 after deletion exceeds the indicated bound.
+\[
+\begin{array}{c|r}
+\text{indices}&\text{bound}\\\hline
+ A=\{0,1,2,3\}&2.24\cdot10^{15}\\
+ B=\{0,2,3,4,5\}&6.4\cdot10^{13}\\
+ D=\{0,1,3,5,6\}&1.36\cdot10^{15}
+\end{array}
+\]
+For the new set \(D\), distinctness of all products at any
+one rank from 198 to 1026 tests primitivity for every
+degree-1229 element. At rank 198 disjoint comparisons suffice.
+\end{theorem}
+
+\paragraph{The three windows.}
+Fix a missed prime \(p\mid C\). Take the nonzero multipliers
+of Section~\ref{sec:1229-five-deletions} before requiring
+a safe window, with \(202\le W\le396\) and both exchange
+inequalities satisfied. Their density among all residues is
+greater than \(0.0001591-1/p>\delta=0.000159\).
+Orient each word with at least as many positive as negative
+digits, reading downwards. For \(A\) count a nonzero digit
+followed by four zeros. For \(B\) use the preceding section's
+safe window. For \(D\) require
+\[
+ d_0=d_1=d_3=d_5=d_6=0,\qquad(d_2,d_4)\ne(-1,1).
+\]
+The two pairs of adjacent zeros survive every exchange.
+Filling the centre as the first new digit would require
+the forbidden sign pair, and as the second would require
+\(d_0\ne0\). For each chosen occurrence separately, padding
+can avoid all three runs since \(W-198\ge4\).
+Reversing the offsets preserves \(D\).
+
+\clearpage
+\paragraph{Averaging.}
+Let \(h\) count occurrences for one row and one oriented
+word. Use the cosine sums \(X\) and moments \(V,L\) of
+Section~\ref{sec:1229-four-consecutive}. The sums are
+unchanged by the choice of sign. The first two records
+are those for \(A,B\) above, the third is in
+\path{data/degree-1229-window-counts.json}.
+The same grid check with weight cap 396 gives a lower
+bound \(t\) outside the window and \(t-b\) everywhere.
+For \(D\) the grid size is 6144, the two endpoint minima
+are at least 999992 and \(-35785308\), and the interpolation
+loss is at most 13500.
+\[
+\begin{array}{c|r|r|r}
+ &t&b&R\\\hline
+ A&966000&60000000&1688700000\\
+ B&986000&35000000&2412100000\\
+ D&986000&37000000&2167310000
+\end{array}
+\]
+Summing around the orbit gives \(X\ge2(nt-bh)\).
+Write \(\mathbb E_*\) for expectation on the selected
+multipliers. Cauchy--Schwarz twice gives
+\[
+ (\mathbb E_* X)^2\le\mathbb E_* X^2
+ \le V+\sqrt{(L-V^2)/\delta}<R^2.
+\]
+Indeed the unconditional mean square of \(X^2-V\) is
+\(L-V^2\). Thus the average number of usable rotations
+exceeds \((2nt-R)/(2b)\).
+
+Rotate each occurrence to the prescribed deletion set.
+A resulting pair and the rotation recover the original
+multiplier up to sign, and the rotation fixes the occurrence.
+Consequently the pair count exceeds
+\(\delta J(2nt-R)/(4nb)\), giving the table with \(J\)
+from Section~\ref{sec:1229-order-358840}.
+For \(D\) the same four known-prime witnesses also work
+by direct check. Append common indices as before.
+Run \path{scripts/check_1229_window_counts.py}.
