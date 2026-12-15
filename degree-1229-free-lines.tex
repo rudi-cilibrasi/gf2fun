@@ -1,0 +1,300 @@
+\clearpage
+\section{Three sparse roots with disjoint primitive degree-seven factors}
+\label{sec:1229-free-lines}
+
+Let \(r_1,r_2,r_3\) be the three roots from
+Section~\ref{sec:1229-paired-descents}, in the same order.
+Write \(n=1229\), \(H=\mathbb F_{2^n}\), \(G=2^n-1\),
+\(q=1024\), \(Q=2^{140}\), \(k=\mathbb F_Q\),
+\(H_0=T^5+T^2+1,\ H_1=T^3+T\), \(R=H_0/H_1\).
+As before \(g=R(g^q)\) generates \(H^\times\) and
+\(h=\log_g H_1(g)\). The three initial degree-56 identities
+give \(r_i^{2^{j_i}}=g^{e_i}P_i(g)\).
+
+\begin{theorem}
+There are simultaneous identities
+\[
+ r_i^{2^{j_i+30}}=g^{q^3 e_i+1051679928320h}
+ \prod_{a=0}^3\prod_{F\in\mathcal S_{ia}} F(g)^{(-q)^a},
+ \qquad 1\le i\le3,
+\]
+in which the twelve sets are pairwise disjoint and consist of
+binary irreducibles of degree 140, hence relative degree seven
+over \(\mathbb F_{2^{20}}\). Their sizes for each \(i\) are
+\[
+\begin{array}{c|rrrr}
+ a&0&1&2&3\\\hline
+ |\mathcal S_{ia}|&1076890625&12607500&49200&64 .
+\end{array}
+\]
+For every one of the \(3268642167\) different masks \(F\),
+all four elements
+\[
+             F(g),\qquad r_1 F(g),\qquad r_2 F(g),\qquad r_3 F(g)
+\]
+are primitive in \(H\).
+\end{theorem}
+
+This is an existence result. The computation certifies the
+hypotheses of a counting argument for every last parent. It
+does not list the final masks or give their logarithms.
+In particular the individual sparse root orders remain open.
+
+\paragraph{Strategy.}
+After the two recorded halvings each root has \(1029^2\)
+degree-280 inputs, counting occurrences. We show that each
+input has more than \(2^{105}\) suitable choices for the next
+line even when excluding every mask already used. The choice
+at one input leaves all other inputs unchanged.
+
+\clearpage
+\paragraph{Two rational maps for one parent.}
+Take a root \(x\) of the degree-280 parent \(P\), put
+\(y=x^Q,\ b=R(x),\ c=R(y)\). The first test is
+\[
+          x\ne y,\qquad b\ne c,\qquad b^q\notin\{x,y\}.
+\]
+Work first over \(k_2=\mathbb F_{Q^2}\). Define
+\[
+ A_x(T)=\frac{H_0(T)+bH_1(T)}{T+x},\qquad
+ A_y(T)=\frac{H_0(T)+cH_1(T)}{T+y}.
+\]
+These are coprime monic quartics since their numerators
+have no common zero. Consider two maps to the same parameter line:
+\[
+ f(X)=\frac{(X+b)(X^q+y)}{(X+c)(X^q+x)},\qquad
+ j(T)=\frac{A_x(T)}{A_y(T)}.
+\]
+Both are inverted by coefficient conjugation. Postcomposing
+both by \(\lambda\mapsto (x+\lambda y)/(1+\lambda)\)
+gives maps over \(k\). We use the original coordinate \(\lambda\)
+for geometric calculations. The rational parameters in that
+coordinate satisfy \(\lambda^Q=\lambda^{-1}\).
+
+For a rational parameter with two split simple fibres avoiding
+infinity, write \(S,E\) for the monic polynomials of their roots.
+The common leading coefficient before normalization is \(1+\lambda\).
+Using \(g=R(g^q)\) gives exactly
+\[
+ H_1(g^q)S(g)=(g^q+x)(g^q+y)E(g^q).
+\]
+Taking the norm from \(kH\) to \(H\), when every fibre point
+has binary degree 140, yields
+\[
+ P(g)^q=H_1(g)^{140q}
+ \frac{\prod_{f(u)=\lambda} F_u(g)}
+      {\prod_{j(v)=\lambda} F_v(g)^q},
+\]
+where \(F_w\) is the binary minimal polynomial of \(w\).
+Here \(\gcd(140,n)=1\), so the norm takes all binary
+coefficient conjugates once. This gives precisely the third
+halving weights of Section~\ref{sec:1229-product-lines}.
+
+\clearpage
+\paragraph{The geometric groups.}
+The source map \(f\) is separable of degree \(q+1\).
+Its generic fibre satisfies \(X^q=M(X)\) for a projectivity
+\(M\) over the parameter field. Thus the cross ratio of
+any four distinct roots belongs to \(\mathbb F_q\).
+Sending three roots to \(0,1,\infty\) identifies the fibre
+with \(\mathbb P^1(\mathbb F_q)\). Arithmetic and geometric
+permutations preserve cross ratios, so both groups lie in
+\(\operatorname{PGL}_2(q)\).
+
+The geometric group is transitive. Over zero the ramification
+indices are \(q,1\), so inertia fixes a point and has order
+divisible by \(q\). It contains a full translation group in
+the stabilizer of that point. By transitivity the geometric
+group contains the opposite translation group as well.
+The two generate \(\operatorname{SL}_2(q)\) projectively,
+which in even characteristic gives \(\operatorname{PGL}_2(q)\).
+The only branch values are zero and infinity, as is also
+seen by differentiation.
+
+Write \(A_x+\lambda A_y=\sum_{i=0}^4 a_i T^i\). The second
+test uses
+\[
+ D=a_4a_1^2+a_2a_1a_3+a_0a_3^2,\qquad B=a_2^2+a_1a_3.
+\]
+We require \(\deg D=3,\ \gcd(D,D')=\gcd(D,B)=1\).
+Indeed the derivative is \(a_3 T^2+a_1\).
+The resultant of the even and odd parts in \(T^2\),
+homogenized in the root coordinate, is \(D\).
+The degree condition excludes branching over parameter infinity.
+At a zero of \(D\), \(a_1,a_3\) cannot both vanish by simplicity.
+For \(a_3\ne0\) the only repeated root satisfies
+\(T^2=a_1/a_3\), and the quadratic Taylor coefficient
+\(a_2+a_3T\) is nonzero by the test on \(B\).
+For \(a_3=0\) the repeated root is infinity, with
+\(a_4=0,\ a_2\ne0\).
+Thus each branch inertia acts as a transposition. These
+inertia groups and their conjugates generate since there
+is no nontrivial unramified geometric cover of the projective
+line. A transitive group generated by transpositions is
+the full symmetric group, here \(S_4\).
+
+\clearpage
+\paragraph{Counting completely split fibres.}
+The two geometric splitting fields are disjoint since the
+simple group \(\operatorname{PGL}_2(q)\) has no common
+nontrivial quotient with \(S_4\). The arithmetic group
+already lies in the same product. Thus the joint Galois
+closure is a geometrically connected curve \(Y/k\), of degree
+\[
+                  d=24q(q^2-1)=25769779200
+\]
+over the parameter line. Its genus satisfies
+\(\gamma\le \gamma_0=1+1026d\).
+
+For detail, work over algebraically closed constants. At each
+branch value let \(I_i\) be the lower ramification groups,
+\(I=I_0\). The local different contribution of the Galois
+cover divided by \(d\) is
+\(\sum_{i\ge0}(|I_i|-1)/|I|\). For an intermediate permutation
+set \(\Omega\) the contribution downstairs is
+\[
+ \sum_{i\ge0}\frac{|I_i|}{|I|}
+          (|\Omega|-\#(I_i\text{ orbits on }\Omega)).
+\]
+Indeed on an \(I\)-orbit with stabilizer \(J\) subtract
+the different sum for \(J\cap I_i\) from that for \(I_i\)
+and divide by \(|J|\). Normality of \(I_i\) in \(I\)
+gives the displayed orbit count. This uses Hilbert's
+different formula and transitivity of differents
+(Stichtenoth, \emph{Algebraic Function Fields and Codes},
+second edition, Theorem 3.8.7 and Section 3.4).
+
+The union of the two permutation sets is faithful, so its
+contribution dominates the normalized Galois contribution.
+The two rational maps have total different degrees \(2q\)
+and \(6\) by Riemann--Hurwitz. Consequently
+\(2\gamma-2\le d(-2+2q+6)\), as claimed.
+By Hasse--Weil there are at least
+\(Q+1-2\gamma_0\sqrt Q\) rational points on \(Y\).
+An unramified rational point gives both split fibres, with
+at most \(d\) points above each parameter.
+
+\clearpage
+\paragraph{Enforcing full order at a single coordinate.}
+Let \(w\) denote any one of the \(1029\) root functions on
+\(Y\). It has degree \(a=d/(q+1)\) or \(d/4\).
+Put \(L=kH=\mathbb F_{Q^n}\) and choose any \(c_0\in H^\times\).
+For \(w\) of full binary degree in \(k\) we have
+\[
+            F_w(g)=N_{L/H}(w+g).
+\]
+Choose \(c_1\in L^\times\) with \(N_{L/H}(c_1)=c_0\).
+For a prime \(p\mid G\), failure of the \(p\)-test for
+\(c_0F_w(g)\) means exactly
+\[
+           (c_1(w+g))^{(Q^n-1)/p}=1.
+\]
+We count this condition on rational points of \(Y\).
+
+Over \(L\) let \(u=c_1(w+g)\), let \(\sigma\) be coefficient
+\(Q\)-Frobenius fixing \(k(Y)\), and set
+\[
+ A=\prod_{i=0}^{n-1}\sigma^i(u)^{Q^{n-1-i}},\qquad z^p=A.
+\]
+The zeros of the \(n\) factors are disjoint and simple.
+Indeed the parameter at \(w=g^{Q^i}\) has degree \(n\)
+over \(k\), since \(n\) is prime and both maps over \(k\)
+have degree less than \(n\). All branch values have degree
+at most three. Hence even the joint cover is unramified
+there. The zero orders of \(A\) are prime to \(p\), so the
+cover is geometrically connected. Its poles have orders
+divisible by \(p\), since \(p\nmid Q-1\) and \(p\mid Q^n-1\).
+Thus the only ramification is tame over \(na\) geometric
+points.
+
+Put \(M=(Q^n-1)/p\). The identity \(\sigma A=A^Q/u^{pM}\)
+extends \(\sigma\) by \(\sigma z=z^Q/u^M\).
+Its \(n\)-th iterate sends \(z\) to \(z^{Q^n}/A^M=z\),
+so the cover descends to \(k\).
+
+\clearpage
+At a finite rational value of \(w\) a point upstairs is
+rational exactly when evaluation of \(\sigma z\) equals
+the \(Q\)-th power of the evaluation of \(z\), by the descent
+just given. Thus all \(p\) points are rational if \(u^M=1\),
+and none otherwise. Riemann--Hurwitz gives the upstairs genus
+\(\gamma'\) by
+\[
+        2\gamma'-2=p(2\gamma-2)+(p-1)na .
+\]
+Applying Hasse--Weil upstairs and dividing by \(p\) bounds
+the number of failures downstairs by
+\[
+       (Q+1)/p+(2\gamma_0+nd/4)\sqrt Q .
+\]
+
+\paragraph{Combining all order tests.}
+By Sections~\ref{sec:1229-floor-71} and~\ref{sec:1229-twelve}
+there are at most sixteen primes dividing \(G\), with
+\[
+ \sum_{p\mid G}\frac1p\le
+ \rho=\frac1{36871}+\frac1{46703}+\frac{14}{2^{71}}.
+\]
+Apply the preceding bound with \(c_0=1,r_1,r_2,r_3\)
+at every coordinate, taking a union bound. The number of
+rational points lost is at most
+\[
+  4\cdot1029\left((Q+1)\rho+
+            16(2\gamma_0+nd/4)\sqrt Q\right).
+\]
+The proof uses only this bound on the unknown primes.
+
+\paragraph{Removing repeated masks.}
+Discard all branch values and the images of infinity.
+A root in a proper binary subfield or two different roots
+with the same binary mask force a coincidence
+\[
+         f_1(t)=f_2(t^{2^s}),\qquad
+       f_1,f_2\in\{f,j\},\quad 0\le s\le70 .
+\]
+For distinct conjugates one may exchange them to take the
+shorter cyclic distance. For a short orbit one may take
+its degree. Omit \(s=0\) for equal maps. The maps compared
+are distinct by separability for \(s>0\), and by degree for
+\(s=0\).
+
+\clearpage
+Each comparison removes at most \(1025(1+2^{70})\) parameters
+by cross multiplication. Thus fewer than \(2^{91}\)
+parameters are lost including branch values and infinity.
+Even a list of \(2^{32}\) previously used degree-140 masks
+excludes at most \(2\cdot140\cdot2^{32}<2^{42}\) further
+parameters by taking the images of their roots under both maps.
+
+Dividing the remaining point count by \(d\) gives at least
+\[
+ \frac{Q+1-2\gamma_0\sqrt Q-
+  4116\bigl((Q+1)\rho+16(2\gamma_0+nd/4)\sqrt Q\bigr)}{d}
+         -2^{91}-2^{42}>2^{105}
+\]
+available parameters. In particular the choices can be made
+successively for all \(3\cdot1029^2\) parents since
+\(3\cdot1029^3<2^{32}\).
+
+\paragraph{Exponents.}
+Each round multiplies the incoming logarithm by \(q\)
+and distributes weights \(1,-q\) over 1025 and four
+children respectively. Thus the four counts are the
+coefficients of \((1025+4T)^3\). Put \(v=1025-4q\).
+The combined denominator coefficient is
+\[
+     560q^3+280q^2v+140qv^2=1051679928320.
+\]
+This proves the stated identities.
+
+\paragraph{Verification.}
+After running Section~\ref{sec:1229-paired-descents},
+build \path{scripts/check_1229_free_lines.cpp} and run
+\path{scripts/check_1229_free_lines.py} with \texttt{--check}
+pointing to that executable and \texttt{--dyadic} to the
+usual dyadic executable. The optional \texttt{--jobs}
+sets the worker count. For each of the 3087 recorded second
+pencils the checker evaluates both tests on the 1025 projective
+preimages and the four residual roots. All tests are invariant
+under binary conjugation. The arithmetic bounds are checked
+with rational numbers.
