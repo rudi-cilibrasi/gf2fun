@@ -1,0 +1,40 @@
+\clearpage
+\section{Direct multiplicative orders on two more shift-six curves}
+\label{sec:1229-shift-six-orders}
+
+For the unique elliptic case at shift six and the
+rational case with the 173-term parameter polynomial,
+the sparse root \(r\) satisfies
+\[
+ \ord(r^K)>1004597056647412580352001,\qquad
+ \ord(r)>2^{366.2105}.
+\]
+The same holds for \(r^{63}\), the elliptic abscissa
+in the first case and the parameter in the second.
+It also holds for the elliptic plane coordinate
+\(r^{-457}\) and for all inverses. These transfers use
+only coprimality with \(2^{1229}-1\) and the coordinate
+identities of Section~\ref{sec:1229-six-genus}.
+
+Use the same rectangle and controls as in
+Section~\ref{sec:1229-parameter-orders}.
+Both planted positions passed in both fields.
+\[
+\begin{array}{c|r|r|r}
+ \text{taps}&\text{filter hits}&
+ \text{equal signatures}&\text{field matches}\\\hline
+(189,646,914)&2794418&2&0\\
+(126,662,1040)&2790539&4&0
+\end{array}
+\]
+This proves the bounds by the wheel exclusion, endpoint
+gcd and four known prime tests.
+Section~\ref{sec:1229-single-period} now gives, for
+each of these projections, an individual power map
+of exponent below \(2^{256}\) with signed period
+exceeding \(408705067797970944000\).
+
+For the coordinates and full interval replay run
+\path{scripts/check_1229_shift_six_orders.py} with
+\texttt{--interval} and a build of
+\path{scripts/check_1229_order_interval_relations.cpp}.

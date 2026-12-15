@@ -1,0 +1,207 @@
+\clearpage
+\section{Unrestricted order recovery from a common signed return}
+\label{sec:1229-unrestricted-split}
+
+Let \(r\) be any degree-1229 irreducible binary
+pentanomial root and \(w=r^K\). Put \(d=\ord(w)>1\).
+All primes through \(Y=2^{72}\) are units modulo
+\(C=(2^{1229}-1)/K\).
+
+\begin{theorem}
+Given any positive common signed return \(m\) for
+these prime maps, the order of \(r\) can be recovered
+deterministically without factoring \(m\). There is
+no bound on \(m\) and no extra assumption on the
+number of factors of \(C\).
+If \(\gcd(m,2458)=1\), then \(d\) is a prime power.
+If also \(\gcd(m,C)=1\), then \(d\) is prime.
+\end{theorem}
+
+The input condition is that for each prime \(a\le Y\)
+there exist a sign and a shift with
+\(a^m\equiv\pm2^j\bmod d\). In particular the size
+of the full signed orbit is valid. The theorem uses
+the integer sweep of Section~\ref{sec:1229-signed-split}
+and so can still take up to \(2^{72}\) bases. It does
+not supply the return or decide primitivity of the
+sparse root.
+
+We replace the square-root character estimate of
+Section~\ref{sec:1229-weighted-split} with an explicit
+eighth-moment argument. We also use a stronger index
+requirement when the whole cofactor is a product of two
+primes. Both steps matter at this cutoff.
+
+\clearpage
+\paragraph{How large an index is required?}
+Take distinct primes \(p,q\mid C\) and \(v=pq\).
+Write \(H_v\) for the subgroup of the units generated
+by minus one and the primes through \(Y\).
+For \(v<C\) an unresolved pair forces index at least
+2458 by Section~\ref{sec:1229-signed-split}. We have
+\(v<C/J<2^{870}\) with \(J=7373369697156018593965\).
+
+If \(v=C<2^{943}\), then \(C\equiv7\bmod8\).
+Each prime is \(\pm1\bmod8\) by the odd order of two,
+so we can take \(p\equiv7,\ q\equiv1\bmod8\).
+For an unresolved pair, every generator has the same
+two-part of its order at the two primes. Otherwise,
+starting with exponent \(2458m\) and removing twos,
+one residue leaves one first, taking value \(-1\) while
+the other is one. Thus both two-parts have order at most
+two and the signs agree. The projection of \(H_v\)
+to the two-primary group has size at most two,
+whereas that group has size at least sixteen.
+The index is also divisible by 1229 by the label
+argument of Section~\ref{sec:1229-signed-split}.
+Hence it is at least \(8\cdot1229=9832\).
+
+The same respective index bounds apply directly to
+\(pq\mid d\) when \(\gcd(m,2458)=1\). Indeed powering
+by \(m\) preserves the two and 1229 parts, while their
+images lie in the common signed subgroup of order 2458.
+
+For \(p^2\mid d\), if \(p\nmid m\), the corresponding
+index is at least \(p\) by the same powering argument.
+This is impossible by the preceding section's character
+average at \(X=2^{500}\), since
+\(X(f_{500}-1/J)>\sqrt C\).
+
+\clearpage
+\paragraph{Two character estimates.}
+For each row take \(v<2^k\), and set
+\(X=2^t,\ A=2^a,\ B=2^b\). Put \(h\) equal to the
+required index.
+\[
+\begin{array}{rrrrr|r}
+ k&t&a&b&h&10^{15} f_t\\\hline
+870&335&217&110&2458&590036986395\\
+943&364&237&119&9832&185346537867
+\end{array}
+\]
+Let \(W(n)=\max(0,1-|n|/X)\). For every nonprincipal
+even character modulo \(v\) we show
+\[
+ \frac1X\left|\sum_n W(n)\chi(n)\right|
+                     < f_t-\frac1{h-1}.
+\]
+Averaging over the nonprincipal characters trivial on
+\(H_v\) contradicts index at least \(h\), exactly as
+in Section~\ref{sec:1229-weighted-split}. This excludes
+all unresolved pairs and proves the theorem by the
+same deterministic splits and final order tests.
+
+Work first with the primitive character of conductor
+\(Q\mid v\). If \(Q<v\), discarding multiples of the
+other prime costs at most \(1/J\) after normalization.
+If \(Q\le2AX\), the previous Fourier estimate gives
+at most \(\sqrt{2A/X}<10^{-8}\) before discarding
+multiples. Hence take \(Q>2AX>B^2\).
+
+Use the Burgess averaging method, as in
+\href{https://campus.lakeforest.edu/trevino/Burgess.pdf}
+{Trevi\~no's treatment of the Burgess inequality}.
+We give the estimates for these triangular sums and
+these conductors explicitly.
+
+\clearpage
+\paragraph{Shifting the triangle.}
+Average the sums with argument \(n+ui\), where
+\(1\le u\le A\) is coprime to \(Q\) and
+\(1\le i\le B\). Write \(A_0\ge0.999A\) for
+the number of allowed \(u\). For a shift \(j=ui\)
+evenness allows averaging the two signs. The sum of
+absolute second differences of \(W\) at step one is
+\(4/X\), and at step \(j\) at most \(4j^2/X\)
+by telescoping twice. The normalized error is thus at
+most \(2j^2/X^2\). Averaging and using
+\(\mathbb E j^2\le A^2B^2/4\) and \(256AB=X\)
+gives \(1/(2\cdot256^2)\).
+
+For each residue \(z\bmod Q\) let \(\nu(z)\) be the
+total weight \(W(n)\) of pairs with \(n/u=z\bmod Q\).
+Then
+\[
+ \sum\nu=A_0X,\qquad \sum\nu^2\le(2a+4)AX .
+\]
+Indeed congruent fractions agree over the rationals by
+\(2AX<Q\). For nonzero numerators write the two
+denominators as a common factor times a coprime ordered
+pair with maximum \(l\). There are at most \(2l\)
+such pairs, and at most \(A/l\) common factors.
+The two numerators are a common nonzero multiple of
+that pair. Summing their weight products costs at most
+\(X/l\), using just the weight for the larger coordinate.
+Thus the cost is at most \(2AX(1+\ln A)\) plus
+\(A^2\) for zero. This implies the claim.
+
+\clearpage
+\paragraph{The eighth moment.}
+For the primitive character we have
+\[
+ V=\sum_{z\bmod Q}\left|\sum_{i=1}^B\chi(z+i)\right|^8
+                   \le715 QB^4+50\sqrt Q B^8 .
+\]
+Expand over eight shifts. At each prime \(l\mid Q\)
+the component character has order \(e>1\). Replace
+the four conjugate factors by powers \(e-1\), preserving
+zeros. If some shift occurs just once modulo \(l\),
+the resulting monic polynomial is not an \(e\)-th
+power and has at most eight distinct roots. The
+\href{https://page.mi.fu-berlin.de/szabo/PDF/SubgraphsPNG.pdf\#page=35}
+{multiplicative Weil bound, Theorem 5} gives
+\(7\sqrt l\) for the local sum. When this holds at
+all primes use \(49\sqrt Q\) by the Chinese remainder
+theorem. Otherwise bound as follows.
+
+For a prime above \(B\), failure requires every
+integer shift to occur at least twice. There are
+715 partitions of eight positions without singleton
+blocks, each with at most four blocks. These tuples
+cost at most \(715 QB^4\). At least one prime is
+above \(B\) since \(Q>B^2\).
+For failure only at a smaller prime \(l\le B\),
+use partitions by residue. For \(j\le4\) blocks the
+number of choices is at most
+\[
+        B^j\lceil B/l\rceil^{8-j}\le16B^8/l^4.
+\]
+Use the trivial bound \(l\) there and the Weil bound
+at the larger prime. The extra cost is at most
+\(715\cdot16\cdot7\,l^{-7/2}\sqrt Q B^8<\sqrt Q B^8\)
+since \(l>J\). This proves the moment estimate.
+
+\clearpage
+\paragraph{Combining the estimates.}
+Removing the factor \(\chi(u)\) in absolute value and
+applying H\"older with exponents \(4/3,8,8\), the
+unnormalized total over all shifts is bounded by
+\[
+       \left(\sum\nu\right)^{3/4}
+       \left(\sum\nu^2\right)^{1/8} V^{1/8}.
+\]
+Divide by \(A_0 B X\). The resulting eighth power is
+bounded by
+\[
+ \left(\frac{1000}{999}\right)^8\frac{2a+4}{AX}
+    \left(\frac{715\cdot2^k}{B^4}
+                       +50\cdot2^{\lceil k/2\rceil}\right).
+\]
+In each row this is strictly below
+\[
+        \left(f_t-\frac1{h-1}-\frac1J
+                            -\frac1{2\cdot256^2}\right)^8
+\]
+with positive parenthesis above \(10^{-8}\).
+The stated character estimate follows.
+
+The integer and rational computations are in
+\path{scripts/check_1229_unrestricted_split.py}.
+They include the partition recurrence, the triangular
+weights and all shift and moment inequalities. The two
+field and integer controls of
+Section~\ref{sec:1229-signed-split} again finish by base
+three. Use \texttt{--time} with a raw positive return and
+\texttt{--taps} with the three interior exponents for a
+direct recovery attempt. Only a verified order is
+accepted.
