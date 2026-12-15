@@ -26,7 +26,7 @@ C = GROUP//K
 CASES = [(40759769, 100, 3), (15965485, 120, 2), (18785955, 140, 2)]
 
 
-def initial(row, i):
+def initial(row, i, cases=CASES):
     model = json.loads((DATA/"degree-1229-q1024-certificate.json").read_text())
     field = polynomial(int(model["modulus_hex"], 16))
     require(field.degree() == 1229 and irreducible(field), "generator model")
@@ -36,7 +36,7 @@ def initial(row, i):
     require(irreducible(f) and f.compose_mod(r, field) == 0, "wrong sparse root")
     g = polynomial(2)
     n, j, s = row["index"], row["frobenius"], row["shift"]
-    require(n == CASES[i][0] and (j, s) == (n % 1229, 149*(n//1229)), "search row")
+    require(n == cases[i][0] and (j, s) == (n % 1229, 149*(n//1229)), "search row")
     R = r.pow_mod(1 << j, field)
     V = polynomial(int(row["V"], 16))
     A = polynomial(int(row["numerator"], 16))
@@ -48,7 +48,7 @@ def initial(row, i):
     require(g.pow_mod(b, field) == V*g.pow_mod(s, field) % field
             and g.pow_mod(h, field) == g**3+g, "known logs")
     parents = sorted(mask_of(p) for p, m in A.factor()[1] if m == 1)
-    _, t, _ = CASES[i]
+    _, t, _ = cases[i]
     degrees = [p.bit_length()-1 for p in parents]
     require(degrees == [1200-8*t, 4*t, 4*t], "three irreducibles")
     print("V factors", [(hex(mask_of(v)), m) for v, m in V.factor()[1]], flush=True)
@@ -101,12 +101,12 @@ def main():
             verify(args, row, i)
 
 
-def verify(args, row, i):
-    field, R, g, parents, b, h, previous = initial(row, i)
-    _, t, count = CASES[i]
+def verify(args, row, i, cases=CASES):
+    field, R, g, parents, b, h, previous = initial(row, i, cases)
+    _, t, count = cases[i]
     u = 600*Q**2+count*t*Q*(1025-4*Q)
     scalars = [0, -b*Q**2, (600*h-b)*Q**2, u*h-b*Q**2]
-    require(u == [-314265600, -125583360, -251371520][i], "scalar")
+    require(u == {100: -314265600, 120: -125583360, 140: -251371520}[t], "scalar")
     all_shifts = scalars+previous
     require(all(gcd(x-y, GROUP) == 1 for j, x in enumerate(all_shifts)
                 for y in all_shifts[:j]), "nonprimitive quotient")
@@ -141,6 +141,7 @@ def verify(args, row, i):
         index = gcd(C, scalars[-1]+args.log)
         require(R.pow_mod(GROUP//index, field) == 1, "order check")
         print("root order", GROUP//index)
+    return leaves.keys()
 
 
 if __name__ == "__main__":

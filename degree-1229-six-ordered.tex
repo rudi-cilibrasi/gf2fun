@@ -1,0 +1,263 @@
+\clearpage
+\section{Three sextic descents with primitive partial products}
+\label{sec:1229-six-ordered}
+
+Keep \(n=1229,\ H=\mathbb F_{2^n},\ G=2^n-1,\ q=1024\),
+the generator \(g\), the denominator logarithm \(h\) and
+the three roots \(r_i\) of Section~\ref{sec:1229-three-blocks}.
+Here the same degree pattern works for every root.
+
+\begin{theorem}
+Each of the three roots satisfies
+\[
+       r_i^{2^{j_i+20}}=g^{z_i}\prod_{F}F(g)^{w_F},
+       \qquad \gcd(z_i,G)=1 ,
+\]
+with \(2118711\) binary irreducibles of degree 120, hence
+relative degree six over \(\mathbb F_{2^{20}}\).
+The three lists can be chosen disjoint. The signed weights
+and their counts per row are
+\[
+\begin{array}{c|rrrrr}
+ w_F&1&-q&q^2&q&-q^2\\\hline
+ \#&2101250&16400&32&1025&4 .
+\end{array}
+\]
+There is a simultaneous choice and ordering with both of
+the following properties.
+\begin{itemize}
+\item For each \(F\), all of \(F(g),r_1 F(g),r_2 F(g),r_3 F(g)\)
+are primitive.
+\item In each ordered list of \(2118712\) terms including
+\(g^{z_i}\), every nonempty proper prefix and every nonempty
+proper suffix has primitive product.
+\end{itemize}
+\end{theorem}
+
+In particular the inverse Frobenius gives an ordered product
+for \(r_i\) itself with the same prefix and suffix property.
+The full product is excluded from the assertion. Its order
+remains unknown.
+
+The archive gives explicit disjoint lists for the displayed
+equations. The extra primitive conditions are proved by
+counting alternative lines. The proof does not certify
+these conditions for the exported lists.
+
+\clearpage
+\paragraph{The three equations.}
+As in Section~\ref{sec:1229-three-blocks} form
+\(A(g)=r_i^{2^j}g^sV(g)\) with \(b=s+\log_g V(g)\).
+The parameters and pencil indices in increasing mask order are
+\[
+\begin{array}{c|r|r|r|l|r}
+ i&\text{index}&j&s&V\text{ in hex}&\text{pencils}\\\hline
+ 1&52502569&918&6365131&\mathtt{17ebbe3655b}&19,71,14\\
+ 2&18161532&599&2201773&\mathtt{1dc4c710c03}&28,48,165\\
+ 3&29843889&82&3618167&\mathtt{1bd520972d5}&20,33,149
+\end{array}
+\]
+Each \(A\) has three irreducible factors of degrees \(240,480,480\).
+Halve the two larger ones first. With the original degree-240
+factor this leaves \(1+2\cdot1029=2059\) degree-240 parents.
+Halving each gives a group of 1029 terms, consisting of
+1025 source factors and four residual factors. The weights
+within a group are \(a\) on the sources and \(-qa\) on the
+residuals, with \(a=q\) on the original smaller parent,
+and \(a=1\) or \(-q\) on the others. This proves the counts and
+gives the same scalar formula as the earlier second row:
+\[
+ z_i=-125583360 h-q^2 b.
+\]
+The verifier checks the identities, all masks and degrees,
+the six scalar tests of the preceding section and the
+geometric hypotheses below.
+
+\paragraph{Varying the last lines.}
+Fix the first halvings of the degree-480 factors.
+For each of the \(6177\) parents the two rational maps
+\(f,j\) of Section~\ref{sec:1229-free-lines} now have
+constant field \(k=\mathbb F_Q,\ Q=2^{120}\).
+Both geometric tests there pass, using \(y=x^Q\)
+for a root \(x\) of the parent.
+In particular the joint splitting curve \(Y/k\) is geometrically
+connected of degree \(d=24q(q^2-1)\) over the parameter line.
+Every unramified rational point on \(Y\) gives both fibres split.
+The product of all 1029 weighted terms in any group is fixed
+by its parent and the common denominator, independently of
+the choice of line.
+
+\clearpage
+\paragraph{A sharper genus estimate.}
+We use the normalized different contributions from
+Section~\ref{sec:1229-free-lines}.
+The two branch sets are disjoint. Indeed the residual
+map is unramified at parameter infinity by the cubic
+degree test, hence also at zero by conjugation and inversion.
+At each of its three branch values the ramified point has
+index two and different exponent two, since each exponent
+is at least two and their sum is six. The inertia acts as
+one transposition. Its normalized Galois contribution is
+therefore one, by the orbit formula.
+
+At a source branch value the inertia \(I\) fixes one point
+and acts transitively on the other \(q\), as a subgroup of
+the affine group containing all translations.
+For every lower ramification group \(J\) of \(I\) we have
+\[
+   q+1-\#(J\text{ orbits})\ \ge\ (q-1)(1-1/|J|).
+\]
+Indeed a translation subgroup has orbits of size \(|J|\)
+on the affine line. Otherwise normality in \(I\) implies
+\(J\) contains all translations, by commuting an affine
+map whose slope differs from one with all
+translations. In this case the left side is \(q-1\).
+The normalized Galois contribution is thus bounded by the
+ordinary source contribution divided by \(q-1\).
+The total for the two source branches is at most \(2q/(q-1)\).
+Consequently the genus \(\gamma\) satisfies
+\[
+            2\gamma\le B=2+d\left(3+\frac2{q-1}\right).
+\]
+
+\paragraph{Tests on a subset of one fibre.}
+Choose \(s\ge1\) distinct labelled roots \(w_i\) of one
+of the two maps of degree \(e\in\{1025,4\}\), and put
+\(\mu=s/e\). For any fixed \(c\in H^\times\) consider
+\[
+               c\prod_{i=1}^s F_{w_i}(g)
+\]
+at rational points giving finite roots of full binary degree.
+Here \(F_w\) denotes the binary minimal polynomial.
+We bound the number of points where this element fails
+one or more prime tests.
+
+\clearpage
+\paragraph{The character bound.}
+Use the descended cyclic cover in Section~\ref{sec:1229-free-lines}
+with \(L=kH\) and
+\[
+             u=c_1\prod_{i=1}^s(w_i+g),\qquad N_{L/H}(c_1)=c.
+\]
+For clarity, with \(\sigma\) acting by coefficient
+\(Q\)-Frobenius, the cover for \(p\mid G\) is
+\[
+ z^p=\prod_{\nu=0}^{n-1}\sigma^\nu(u)^{Q^{n-1-\nu}},
+ \qquad \sigma z=z^Q/u^{(Q^n-1)/p}.
+\]
+The zero sets in this formula are disjoint. In the
+parameter coordinate over \(k\), the image of \(g\)
+has degree \(n\) since the map has degree below the prime
+\(n\). Thus its conjugates are distinct and away from
+the branch values and the image of infinity. Above one
+such value no two different labels of the same fibre can
+take the same conjugate of \(g\). All the zeros are simple
+before the indicated powers, since the joint cover is
+unramified there. There are exactly \(n d\mu\) geometric
+zeros counting all conjugates. The poles have orders
+divisible by \(p\) after the product over conjugates, as
+\(p\nmid Q-1\). These facts give geometric connectedness
+and precisely \(n d\mu\) tame branch points.
+
+Write \(S=2^{60}\) and
+\(\rho=1/36871+1/46703+14/2^{71}\).
+Riemann--Hurwitz and Hasse--Weil on the cyclic cover,
+dividing by \(p\) and then summing over primes as before,
+bound the failures by
+\[
+                 (Q+1)\rho+16(B+n d\mu)S .
+\]
+The same estimate applies if all exponents in the subset
+are the same signed power of two. Raising the entire test
+to the inverse exponent modulo \(G\) merely changes the
+fixed multiplier.
+
+\clearpage
+\paragraph{The ordering.}
+In one row designate one group as the first group.
+Order each group internally by putting its 1025 sources
+first and the four residuals last. Use the following order
+of terms for the whole product:
+\begin{enumerate}
+\item the first source of the designated group,
+\item the primitive scalar \(g^{z_i}\),
+\item all 2058 other groups, each kept together,
+\item the remaining 1028 terms of the designated group.
+\end{enumerate}
+First choose the line for the designated group.
+All other whole group products are already fixed, so for
+cuts outside their interiors the prefix and suffix tests
+only involve the designated line. Then choose the remaining
+lines successively. For an internal cut of any such group
+the external multipliers are fixed as well.
+
+For an internal cut after \(k\) terms in a group, with
+\(1\le k\le1025\), the varying part of the prefix is
+the product of \(k\) sources. The varying part of the suffix
+is its inverse times a fixed group product. Thus both tests
+use \(\mu=k/1025\). For \(1026\le k\le1028\) use the remaining
+residuals instead, giving \(\mu=(1029-k)/4\). The sum over
+the cuts, counting one test per cut, is
+\[
+          \frac{1+\cdots+1025}{1025}+\frac{3+2+1}4
+          =513+\frac64 .
+\]
+For the designated group, the cut after its first source
+recurs after inserting the scalar and after each of the
+2058 other groups. These 2059 extra cuts each use
+\(\mu=1/1025\). This accounts for all cuts, including
+both ends of the inserted sequence. The two tests per
+cut need not be independent.
+
+Also test each unweighted factor with the four multipliers
+\(1,r_1,r_2,r_3\). The sum of \(\mu\) for these tests is
+eight, since each fibre contributes one for each multiplier.
+Hence for any one line the number of tests and sum of
+their parameters are bounded by
+\[
+     N=4\cdot1029+2(1028+2059)=10290,\qquad
+     M=8+2\left(513+\frac64+\frac{2059}{1025}\right).
+\]
+
+\clearpage
+\paragraph{Simultaneous choice.}
+Discard the branch values, images of infinity, short binary
+orbits and repeated masks as in
+Section~\ref{sec:1229-free-lines}. The shorter cyclic
+distance now runs through \(0,\ldots,60\).
+Allowing \(2^{32}\) previously used masks excludes at most
+\(240\cdot2^{32}\) further parameters. With
+\[
+ E=7+4\cdot61\cdot1025(1+S)+240\cdot2^{32}
+\]
+the number of parameters still available at each step is
+at least
+\[
+     \frac{Q+1-BS-N(Q+1)\rho-16(NB+n d M)S}{d}
+                   -E>2^{80}.
+\]
+This counts rational points first, then divides by the
+maximum of \(d\) points per parameter. Each retained point
+gives a labelling that works. The labelling need not work
+for other points above the same parameter.
+Since \(3\cdot2059\cdot1029=6356133<2^{32}\), the choices
+can be made in all three rows without reusing a single mask.
+This proves the theorem.
+
+\paragraph{Reproduction.}
+\begin{sloppypar}
+Build \path{scripts/degree_1229_dyadic.cpp} and
+\path{scripts/check_1229_free_lines.cpp} and pass the
+executables to \path{scripts/check_1229_six_ordered.py}
+with \texttt{--dyadic} and \texttt{--check} respectively.
+Use \texttt{--jobs} to set parallelism. With
+\texttt{--row} one can select a single equation and use
+\texttt{--export} or \texttt{--log} as in the preceding
+section. The file \path{data/degree-1229-six-ordered.json}
+records a particular choice of the lines in the same format.
+For the existence proof the first pencil on the smaller
+factor and the entire second round are free to change.
+The geometric checker tests that smaller factor directly
+and checks all children of the two fixed pencils. The
+numerical inequality uses exact rational arithmetic.
+\end{sloppypar}

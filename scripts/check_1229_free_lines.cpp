@@ -30,10 +30,17 @@ int main() try {
     ZZ mask;
     long j;
     while (std::cin >> mask) {
-        require(bool(std::cin >> j) && j >= 1 && j <= 65535, "pencil index");
+        require(bool(std::cin >> j) && j >= 0 && j <= 65535, "pencil index");
         const GF2X p = from_integer(mask);
         const long n = deg(p);
-        require(n >= 560 && n%40 == 0 && IterIrredTest(p), "parent degree");
+        if (n == 240 && j == 0) {
+            require(IterIrredTest(p), "single input");
+            GF2E::init(p);
+            test(to_GF2E(GF2X(1,1)),120);
+            std::cout << mask << " 1\n";
+            continue;
+        }
+        require(j >= 1 && n >= 480 && n%40 == 0 && IterIrredTest(p), "parent degree");
         GF2E::init(p);
         QuadraticTarget t(n);
         Matrix M;
