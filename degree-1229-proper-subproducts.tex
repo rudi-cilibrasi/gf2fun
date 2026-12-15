@@ -1,0 +1,150 @@
+\clearpage
+\section{Primitive products on every nonempty proper subset}
+\label{sec:1229-proper-subproducts}
+
+Keep $g,H,G$ and the degree-$d$ labels of
+Section~\ref{sec:1229-large-character-moments}, with no omissions.
+
+\begin{theorem}
+Fix $x\in H^\times$ and any $L$ signs. In each row more than $2^b$
+sets of $L$ distinct labels admit an assignment to the signs with
+signed product $x$ such that the product over \emph{every} nonempty
+proper subset of the signed factors is primitive.
+\[
+\begin{array}{rrr|c}
+ d&L&b&\text{mass lower bound}\\\hline
+ 76&65&2104&0.244\\
+ 80&57&1953&0.956\\
+ 84&51&1844&0.949\\
+ 96&39&1628&0.447\\
+ 100&36&1564&0.971\\
+ 120&27&1434&0.915
+\end{array}
+\]
+\end{theorem}
+
+In particular every sparse root has such a representation with
+$2^{65}-2$ simultaneous primitivity conditions. Even $x=1$
+is allowed. In that case the factors form a minimal product-one
+sequence modulo every maximal subgroup at once. The theorem leaves
+the order of the full product unrestricted.
+
+\paragraph{The two small primes.}
+Put $h=L-1$, $p=36871$, $q=46703$ and $k=pq$.
+For each $s=p,q$ choose a surjective additive logarithm
+$\lambda_s:H^\times\to\mathbb Z/s$ with $\lambda_s(x)$ equal
+to $0$ or $-1$, by scaling any such map by a unit.
+For $u_s=\lfloor s/(2h)\rfloor$ define
+\[
+ w_s(z)=\frac{1}{u_s}
+ \#\{(i,j):0\le i,j<u_s,\ z=u_s+i-j\bmod s\}.
+\]
+The support runs from 1 through $2u_s-1$. Hence any nonempty sum
+of at most $h$ supported residues lies between 1 and $s-2$.
+
+\clearpage
+Draw the signed factors $v_i$ independently. The last is uniform
+on the labels with its prescribed sign. For the first $h$ tilt
+each signed uniform distribution by
+$w(v)=w_p(\lambda_p(v))w_q(\lambda_q(v))$, dividing by its mean.
+If the full product is $x$, any nonempty subset of the first $h$
+has both its product and the complementary product outside the
+index-$p$ and index-$q$ subgroups. This accounts for all proper
+nonempty subsets.
+
+\paragraph{Fourier estimates for the tilted draws.}
+Let $D$ be the group of $k$ characters of order dividing $k$.
+The character expansion of $w$ is supported on $D$, with constant
+term $\delta=u_pu_q/k$ and sum of absolute coefficients one.
+Indeed the two residue maps together are surjective by coprimality.
+Before translation each triangular weight has nonnegative Fourier
+coefficients by autocorrelation, summing to its central value one.
+Translation changes only their phases.
+
+Write $n,\rho$ for the label count and character bound of the
+previous section. Put
+\[
+ a=\delta-\rho,\qquad r=\rho/a,\qquad B=1+k\rho .
+\]
+We have $0<\rho<a<1$ in every row. The mean weight is at least
+$a$ by the character expansion, for either sign. Denote the actual
+character means by $f_i(\chi)=\mathbb E\chi(v_i)$. Off $D$,
+$|f_i|\le r$, since every translated character in the expansion
+is nonprincipal. On $D$ we have
+\[
+ \sum_{\chi\in D}|f_i(\chi)|\le B/a\quad(i\le h),
+ \qquad \sum_{\chi\in D}|f_L(\chi)|\le B.
+\]
+Indeed the untilted sum is at most $B$, and each translate by a
+member of $D$ permutes the sum. Also $|f_L(\chi)|\le\rho$ for
+every nonprincipal character.
+
+\clearpage
+For $m=\lfloor1228/d\rfloor$ and $\ell\ge2m$ write
+\[
+ E_\ell=\frac{Gm!}{(na)^m}r^{\ell-2m}.
+\]
+Then $\sum_{\chi\notin D}|f_i(\chi)|^\ell\le E_\ell$.
+In fact every atom weighs at most $1/(na)$. Two independent
+$m$-fold products from the same distribution can coincide only by
+permutation, so the collision probability is at most $m!/(na)^m$.
+Apply orthogonality and the bound off $D$. By H\"older the same
+$E_\ell$ bounds a sum of products of $\ell$ absolute means over
+characters whenever each argument is translated by a fixed character
+and stays outside $D$.
+
+As before, mass means $G$ times probability. At full product $x$
+the mass differs from one by at most
+$\epsilon=rB+E_L$. Indeed on $D$ off the identity use the last
+factor's bound $\rho$ and one tilted sum $B/a$.
+The mass lost to equal underlying labels is at most
+\[
+ R=\binom L2\frac{k+E_{L-2}}{na}.
+\]
+Freeze a coinciding pair, which costs probability at most $1/(na)$,
+then use the trivial bound on $D$ for the remaining product.
+
+\paragraph{The other primes.}
+By Section~\ref{sec:1229-floor-70} there are at most 15 other primes
+$s\mid G$, all above $2^{70}$. Fix a subset $J$ of $j\ge1$ of the
+first $h$ positions. Test its product for membership in the index-$s$
+subgroup and its coset through $x$. These are exactly the two failure
+tests for $J$ and its complement at full product $x$.
+For either test average over $\psi^s=1$. The identity contributes
+at most $(1+\epsilon)/s$. For each other $\psi$ the absolute
+contribution before averaging is bounded by
+\[
+ \sum_\chi \prod_{i\in J}|f_i(\chi\psi)|
+             \prod_{i\notin J}|f_i(\chi)|.
+\]
+
+\clearpage
+The two exceptional cosets $D$ and $\psi^{-1}D$ are disjoint.
+Outside them the bound is $E_L$. On $D$ the shifted factors
+give $r^j$. For $j<h$ the unshifted product sums in absolute
+value to at most $1+rB$ by the same argument as for the full
+product. For $j=h$ only the last factor remains, giving $B$.
+On $\psi^{-1}D$ sum one shifted factor using $B/a$ and bound the
+unshifted factors by $\rho r^{h-j}$ together. This costs at most
+$Br^{h-j+1}$.
+
+Thus for one prime and one choice of test, summing the exceptional
+coset bounds over all nonempty $J$ costs at most
+\[
+ U=(1+rB)((1+r)^h-1)+Br^h+Br(1+r)^h .
+\]
+The first term includes a harmless extra contribution at $j=h$.
+There are $2(2^h-1)<2^L$ tests per prime. By the union bound the
+surviving mass is at least
+\[
+ M=1-\epsilon-R
+ -15\cdot 2^L\big((1+\epsilon)2^{-70}+E_L\big)-30U .
+\]
+This exceeds the last column in each row. Since $w\le1$ and the
+last label is uniform, every ordered tuple has probability at most
+$n^{-L}a^{-h}$. Therefore the number of underlying sets is at least
+\[
+                \frac{M n^L a^h}{G L!}>2^b .
+\]
+Exact rational checks are in
+\path{scripts/check_1229_proper_subproducts.py}.

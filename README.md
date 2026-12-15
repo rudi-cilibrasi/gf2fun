@@ -308,6 +308,8 @@ Does every positive degree $n$ have a primitive polynomial over $\mathbb F_2$ wi
 
 **Every degree-1,229 candidate root admits a signed product of 132 distinct nonexceptional degree-32 labels.** Counting reduced fractions also gives 96 degree-40 factors with primitive individual values, pair products and quotients, and proper prefix and suffix products in a suitable order. The full product's order remains open. [Proof](results.pdf#page=1662) · [Exact checks](scripts/check_1229_large_character_moments.py)
 
+**Every degree-1,229 sparse root is a product of 65 distinct degree-76 labels with every nonempty proper subproduct primitive.** All $2^{65}-2$ tests hold simultaneously for any prescribed signs. The full product can have any order. [Proof](results.pdf#page=1666) · [Exact checks](scripts/check_1229_proper_subproducts.py)
+
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 
 **In every sufficiently large degree $n$, at least $2^{0.54429n}$ primitive binary polynomials have at most $0.219019n$ terms.** The same count holds within that many coefficient changes of any monic constant-one template. Combining two distributions and permuting their positions allows the proof to bound both Fourier generating functions at the same angle. [Proof](results.pdf#page=1122) · [Interval bounds and exact checks](scripts/check_rotated_shells.py)
