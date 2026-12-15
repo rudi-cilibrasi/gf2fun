@@ -1,0 +1,159 @@
+\clearpage
+\section{Eleven factors and a partially factored cubing time of any length}
+\label{sec:1229-long-return}
+
+Use \(2^{1229}-1=KC\), and the bounds \(U,J\) of
+Section~\ref{sec:1229-bridge}. Put
+\[
+ L=\left\lfloor\frac{\lfloor\sqrt{C/J^9}\rfloor-1}{2458}\right\rfloor
+   =14813265026230547727021708762680614615670 .
+\]
+
+\begin{theorem}
+Suppose \(\Omega(C)\ge11\). Given a positive cubing
+return time \(m\) of any length for any irreducible binary
+pentanomial of degree 1229, we can compute the exact
+root order deterministically given the primes dividing
+\(m\) through \(L\). Each recursive split after grouping
+uses fewer than \(2^{18}\) trial divisions and at most
+24252 lattice reductions in dimension 24.
+
+Alternatively, it suffices to supply the primes dividing
+\(m\) through
+\[
+       \lfloor L/2^{38}\rfloor=53890344229259599986186763135<2^{96}
+\]
+with failure probability below \(2^{-128}\), using one
+additional geometric search and fourteen random units.
+\end{theorem}
+
+The input may be a return up to conjugacy and inversion.
+Unlike the short-time test of Section~\ref{sec:1229-eleven-return},
+the theorem covers a proper gcd as well as a simultaneous
+return modulo the full cofactor. It still requires a return
+and information on its divisors. The computation checks
+the outputs independently of list completeness.
+
+\clearpage
+\paragraph{One possible omission.}
+Compute \(g=\gcd(C,3^m-1)\). For a prime \(p\mid g\)
+write \(d_p=\ord_p(3^{2458})\). By
+Section~\ref{sec:1229-bridge}, \(d_p>U\).
+Indeed if \(a_p\le U\), the same local order argument
+there gives \(2458d_p\ge2458R_j b_p>2458U\),
+and otherwise \(d_p\ge a_p>U\).
+Also \(d_p\mid m\).
+
+There is at most one occurrence of a prime in \(C\)
+larger than \(\sqrt{C/J^9}\), by multiplication.
+At every other prime of \(g\),
+\[
+               d_p\le(p-1)/2458\le L .
+\]
+Form \(M\) from the supplied primes using their full
+powers in \(m\). Thus \(d_p\mid M\) except possibly
+at that one occurrence. Take the gcd of \(g\) with
+\(3^{2458M}-1\), saturating it by repeated squaring
+and gcds within \(g\). The omitted part is one or a
+prime. On the retained part group primes by exact
+\(d_p\) using Section~\ref{sec:1229-return-digits}:
+for each \(\ell^e\parallel M\) the first
+\(0\le j\le e\) giving a hit at exponent
+\(2458M/\ell^{e-j}\) gives \(v_\ell(d_p)\).
+Saturate at every split to keep all copies together.
+
+\paragraph{The smaller prime list.}
+First use the partition of Section~\ref{sec:1229-arbitrary-return}
+on \(g\) with time \(m\). Its proof isolates every prime with
+\[
+             w_p=(p-1)/(2458d_p)\le 2^{38}
+\]
+simultaneously with the stated probability, since this
+bound alone ensures the single residual prime property.
+Resolve prime powers directly. On the success event,
+in all remaining blocks every prime satisfies
+\(w_p>2^{38}\). Hence except for the same possible
+largest occurrence, \(d_p\le L/2^{38}\).
+Apply the preceding grouping separately inside each block.
+
+\clearpage
+\paragraph{Inferring a lower bound on the number of factors.}
+Consider any composite part \(n\) of one group, initially
+or after further splits. Its prime factors have form
+\(1+Bt\), where \(B=2458d_p>B_0=2458U\) is known.
+Define
+\[
+ n_i=\lfloor C/J^{11-i}\rfloor\quad(2\le i\le11),
+ \qquad h=\min\{i:n\le n_i\}.
+\]
+Then \(n\) has at least \(h\) factors counting multiplicity.
+Indeed if it has \(k<11\), at least \(11-k\) factors
+are outside \(n\), giving \(n\le n_k\).
+Consequently its least prime has
+\[
+             1\le t\le\lfloor n_h^{1/h}/B_0\rfloor .
+\]
+Test \(1+Bt\) for \(1\le t<2^{18}\) directly.
+For the remaining range the following table gives
+the number of blocks and the total covering intervals
+over those blocks.
+\[
+\begin{array}{r|rrrrrrrr}
+ h&2&3&4&5&6&7&8&9\text{--}11\\\hline
+ \text{Blocks}&637&362&225&143&88&48&19&0\\
+ \text{Intervals}&688&16717&24252&14769&8993&4166&2017&0
+\end{array}
+\]
+
+Start at \(l=2^{18}\), ending each successive block at
+\(\lfloor17l/16\rfloor\), truncated at the upper limit.
+Use \(D=24\) and choose the largest \(1\le k<D\) with
+\(n_h^k\le (B_0 l)^D\). Take the largest positive integer
+\(X\) satisfying
+\[
+ D^D 2^{D(D-1)/2} n_h^{k(k+1)} X^{D(D-1)}
+                   < (B_0 l)^{2kD}.
+\]
+The verifier checks existence throughout. The choice of
+\(k\) maximizes the ratio \((B_0l)^{2kD}/n_h^{k(k+1)}\)
+by comparing adjacent terms.
+
+\clearpage
+\paragraph{Recovering the least prime or another divisor.}
+For \(a=l,l+2X,\ldots\) up to the block end use
+\([a,a+2X]\) with center \(c=a+X\).
+Since every prime of \(n\) exceeds \(B\), take
+\(b=c+B^{-1}\bmod n\). With \(z=t-c\) the least prime
+\(p=1+Bt\) divides \(z+b\). Use the lattice of
+Section~\ref{sec:1229-eleven-stripped}, with rows from
+the scaled polynomials
+\[
+ n^{k-w}(XZ)^{i-w}(XZ+b)^w,\qquad
+              w=\min(i,k),\quad 0\le i<D.
+\]
+Every integer combination at \(Z=z/X\) is a multiple
+of \(p^k\). When \(|z|\le X\), the first LLL vector
+has absolute evaluation at most
+\[
+ \sqrt D\,2^{(D-1)/4}
+       (n^{k(k+1)/2} X^{D(D-1)/2})^{1/D}
+              <(B_0 l)^k<p^k.
+\]
+Thus its unscaled polynomial has integer root \(z\).
+Test the roots by division, then recurse on both parts
+at any proper split. Translation by two scaled units
+reuses the reduced basis within a block.
+The strict norm check and transformation check are
+the same as in that section.
+
+Verify primality and the full product \(g\). Since the
+order divides \(Kg\), stripping its known prime factors
+and checking all final prime deletions proves the answer.
+
+Run \path{scripts/check_1229_long_return.py} for the
+bounds, counts and planted groups. Use \texttt{--extended}
+for translated searches near the upper endpoints,
+\texttt{--time} and \texttt{--primes} to supply the time
+and distinct prime bases, \texttt{--taps} for the three
+interior exponents and \texttt{--grid} for the randomized
+variant.

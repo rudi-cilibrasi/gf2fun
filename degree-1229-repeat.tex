@@ -1,0 +1,124 @@
+\clearpage
+\section{Excluding a single repeated prime in a short cubing return}
+\label{sec:1229-repeat}
+
+Take \(C,S,U,V,E,P,F\) as in Section~\ref{sec:1229-bridge}.
+\begin{theorem}
+If \(\Omega(C)=12\) and \(3^{Ss}=1\bmod C\) with
+\(1\le s\le U^2\), then \(\omega(C)\le10\).
+Thus with twelve prime factors of which at least eleven
+are distinct, every primitive element has cubing period
+above \(2^{368.581}\), including returns up to conjugacy
+and inversion.
+\end{theorem}
+
+In particular, under the simultaneous congruence alone
+we have \(\omega(C)\le11\), and equality forces \(C\)
+to be squarefree. If there are twelve factors, at least
+one prime cube or two distinct prime squares divide \(C\).
+Both bases 2 and 3 satisfy the prime power congruences of
+Section~\ref{sec:1229-bridge} at these powers.
+
+\paragraph{Restricting the exceptional prime.}
+Suppose \(\Omega(C)=12\), \(\omega(C)=11\) and
+the stated return holds. By Section~\ref{sec:1229-bridge},
+\[
+ C=(1+2458R_jru)\prod_{i=1}^{11}(1+2458qt_i),\quad
+ q>U,\quad r>E.
+\]
+The first factor is unique above \(F\), so exactly one
+of the other ten distinct primes occurs twice.
+Write the ten distinct multipliers in increasing order
+and let \(t_{11}\) be a second copy of one of them.
+
+For each unit \(a=q\bmod60\), list positive integers
+\(t\) satisfying
+\[
+      \gcd(1+2458at,15)=1,\quad 1+2458at\equiv\pm1\bmod8.
+\]
+The smallest possible product \(D=\prod_i t_i\) under
+these conditions comes from taking the first ten entries
+and duplicating the first. The minimum across classes is
+87178291200, so \(F(2458V)^{11}D>C\), giving \(q<V\).
+
+\clearpage
+As in Section~\ref{sec:1229-bridge}, apply the prefix
+restrictions at the least prime. The allowed classes are
+\(a\in\{11,13,23,29,41,43,53,59\}\). The same comparison
+gives
+\[
+        D/t_{10}\ge15637224960,\qquad D\ge609851773440.
+\]
+Since \(uD(R_j/P)\le4128800256996167\) and
+\(609851773440 R_2>4128800256996167P\), only \(R_j=P\)
+is possible.
+
+\paragraph{Exhaustive test.}
+For comparison with Section~\ref{sec:1229-distinct}
+we use the same larger search region with
+\[
+ U_0=914514523901146386,\qquad L=7232383486409925.
+\]
+We have \(U_0<q<3U_0\), since
+\(F(2458\cdot3U_0)^{11}D>C\), and
+\[
+      uD(q/U_0)^{11}<L+1,\qquad
+      t_{10}\le\lfloor L/15637224960\rfloor=462510 .
+\]
+For each of the ten possible positions of the duplicate,
+enumerate increasing lists of ten multipliers. Prune
+when completing the list with the smallest available
+entries, including the designated duplicate, would give
+\(D>L\). Apply the modulo 120 lower bound \(v\le u\)
+of Section~\ref{sec:1229-distinct}, requiring \(vD\le L\).
+Also reject lists covering all six nonzero residues
+modulo 7, since then some \(1+2458qt_i\) would be
+divisible by 7.
+
+Use the polynomial congruence
+\[
+          \prod_{i=1}^{11}(1+2458t_i X)=C\pmod P
+\]
+including the duplicate. Compute its distinct roots
+as before and lift each root in class \(a\) through
+\[
+          \min\left(3U_0,U_0+
+             \left\lfloor\frac{U_0(L+1-vD)}{11vD}\right\rfloor\right).
+\]
+Apply the same five small-prime filters and test
+\(2^{1229}=1\bmod(1+2458qt_1)\).
+
+\clearpage
+\paragraph{Counts and verification.}
+The columns count all lists, lists reaching the polynomial
+test, distinct roots counted per list, lifted representatives
+and final modular tests. No representative passed the
+final test, proving the exclusion.
+\[
+\begin{array}{r|rrrrr}
+a&\text{lists}&\text{left}&\text{roots}&\text{lifts}&\text{tests}\\\hline
+11&51078927&7783626&7786264&271222888&1055177\\
+13&6519864596&1325537471&1325531995&68146675078&308998422\\
+23&235604194&33893439&33891928&1350867043&5067861\\
+29&253917512&45213608&45216362&1810704003&9082027\\
+41&163674&16507&16546&311010&813\\
+43&60207466&8970099&8969656&314499728&1312099\\
+53&371992994&53523936&53527064&2141804360&7827383\\
+59&44478654&6613901&6615874&224021095&940206\\
+\hline\Sigma&7537308017&1481552587&1481555689&74260105205&334283988
+\end{array}
+\]
+
+Run \path{scripts/check_1229_repeat.py} for the bounds,
+independent checks and exhaustive search using C++17 and
+OpenMP. Use \texttt{--controls} to omit the large enumeration.
+The verifier compares 1024 root sets with FLINT using lists
+containing a duplicate. It also reproduces class 41 in Python
+by allowing one equal step in a nondecreasing list, checking
+divisibility into \(C\) directly at the last stage.
+
+Both searches use the polynomial arithmetic of
+Section~\ref{sec:1229-distinct}. The increased limits still
+give \(1+2458\cdot3U_0\cdot462510<2^{96}\).
+For the residue filters, both \(1+58\cdot59\cdot462510\)
+and \(2458\cdot462510\) fit in signed 32-bit integers.

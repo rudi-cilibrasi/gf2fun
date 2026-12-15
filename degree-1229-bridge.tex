@@ -1,0 +1,190 @@
+\clearpage
+\section{Crossing the degree-1229 gap between complete windows}
+\label{sec:1229-bridge}
+
+Write \(2^{1229}-1=KC\) as in Section~\ref{sec:1229-twelve}.
+The complete coverage for the base
+\[
+       z=3^{2458L_{3842}}\bmod C,\qquad
+       L_i=\operatorname{lcm}(1,\ldots,i)
+\]
+now reaches the end of the intervening window of
+Section~\ref{sec:1229-order-358182}. Put
+\[
+       U=962327981153430580,\qquad V=2847214524501945816 .
+\]
+\begin{theorem}
+Every prime of \(C\) exceeds
+\[
+                J=1+2458V=6998453301225782815729.
+\]
+All 639144 four-test survivors have root order above
+\(2^{359.045}\). If \(\Omega(C)=12\), a survivor whose
+order divided by \(K\) is prime has order below
+\(2^{430.758}\). Every survivor whose order divided by
+\(K\) is composite has order above \(2^{431.612}\).
+\end{theorem}
+
+\paragraph{Closing the gap.}
+Continue the full windows from
+Section~\ref{sec:1229-staged-return} with the requested
+endpoints \(9145\cdot10^{14}\) and \(9522\cdot10^{14}\).
+The effective interval is
+\[
+             [914499997840190544,952214523746183916].
+\]
+All 88 products are units and the earlier 33 selections
+agree. This overlaps the previous endpoint
+\(914514523901146386\) and the full interval
+\([952199998938776900,962327981153430580]\).
+The latter has 96 products. Thus \(U\) is available
+without extrapolating from any partial window.
+
+\clearpage
+For \(p\mid C\) prime below \(2^{73}\), the reduction
+of Section~\ref{sec:1229-twelve} yields
+\(p=1+2458tq\) where the prime \(q=\ord_p(z)\)
+now exceeds \(U\). If \(p\le J\), then \(3U>V\)
+gives \(t=1\) or \(2\). The prefix computation through
+\(V\) excludes the first by reduction modulo 15.
+The second gives \(p\equiv5\bmod8\), impossible since
+two has odd order. This proves the prime bound.
+Each surviving order is \(Kd\) with \(1<d\mid C\).
+Use \(KJ>2^{359.045}\) and \(KJ^2>2^{431.612}\).
+When \(d\) is prime and \(\Omega(C)=12\) we have
+\(Kd<KC/J^{11}<2^{430.758}\).
+
+\paragraph{The effect on a simultaneous return.}
+Use \(S=2458A\), the projection \(y\) of
+Section~\ref{sec:1229-staged-return}, and
+\[
+   E=11204252462017780,\quad P=36202654120499,\quad
+   F=2458PE .
+\]
+\begin{theorem}
+Suppose \(\Omega(C)=12\) and
+\(3^{Ss}=1\bmod C\) for \(1\le s\le U^2\).
+Then there are distinct primes \(q,r\) with
+\[
+ s=hqr,\quad h\le85,\quad E<r<U<q\le25289687672986768186 .
+\]
+Exactly one factor counted with multiplicity exceeds \(F\).
+It has projected order \(r\), and all eleven others have
+projected order \(q\). At least one prime occurs twice
+or more. For every prime power \(p^k\mid C\),
+\[
+           2^{p-1}\equiv3^{p-1}\equiv1\pmod{p^k}.
+\]
+\end{theorem}
+
+Thus when \(\Omega(C)=12\) a primitive root has cubing
+period above \(SUE>2^{362.157}\). With twelve distinct
+primes it exceeds \(SU^2>2^{368.581}\). Both statements
+include periods up to inversion and conjugacy by
+Section~\ref{sec:1229-cube-period}.
+
+\clearpage
+\paragraph{Revisiting the smallest prime.}
+For primes \(p\mid C\) write
+\[
+ d_p=\ord_p(3^{2458}),\qquad a_p=\ord_p(3^S),\qquad
+ b_p=\ord_p(y).
+\]
+By Sections~\ref{sec:1229-excess} and~\ref{sec:1229-return-overlap},
+\(b_p>E\), and a composite \(b_p\) exceeds
+\(B^2\) for \(B=19300000000\).
+For \(a_p\le U\) we have \(a_p/b_p\le85\).
+If \(\gcd(d_p,A)\) divides
+\(A_0=16\cdot3\cdot5\cdot7\cdot19\cdot227\cdot1987\),
+then \(d_p/b_p\mid L_{3842}\), since
+\(A_0 i\mid L_{3842}\) for \(1\le i<227\).
+The order of \(z\) would therefore be the prime
+\(b_p\in(E,U]\), excluded by the complete windows.
+Hence some large prime \(R_j\) of \(A\), with \(R_j\ge P\),
+divides \(d_p/b_p\). In particular
+\[
+ a_p\le U\implies p=1+2458R_j b_p u>F\quad (u\ge1).
+\]
+
+Take the least prime \(p_0\mid C\).
+Since \(C<(1+2458B^2)^{12}\) and \(1+2458B^2<F\),
+\(q=b_{p_0}\) is prime and \(a_{p_0}>U\).
+As \(y^{C-1}-1\) is a unit modulo \(C\),
+some \(p_*\mid C\) has \(q\nmid p_*-1\).
+Then \(b_{p_*}\) is coprime to \(a_{p_0}\), since
+stripping removes the same primes at every index.
+Both divide \(s\), so \(r=b_{p_*}\le U^2/a_{p_0}<U\)
+is another prime. Writing \(s=hqr\) gives
+\(h<U^2/E^2\), hence \(h\le7377\).
+The primes of every \(b_p\) exceed \(10^7\), leaving
+only \(q,r,qr\) as possible orders.
+
+\clearpage
+Suppose \(q\le U\). If \(p_0\le2^{76}\), then
+\(d_{p_0}/q<2^{76}/(2458E)<2744\), so \(z\) has
+order \(q\) there, a contradiction. Thus \(p_0>2^{76}\),
+and \(F(2^{76})^{11}>C\) places all factors below \(F\).
+This excludes \(qr\) since \(2458E^2>F\), and excludes
+every \(R_j\) from \(\gcd(d_p,A)\).
+By stripping, \(a_p/b_p\mid h\), so
+\(m_p=d_p/b_p\mid A_0 h\).
+At every prime \(m_p\nmid L_{3842}\) by the order test.
+Each prime whose valuation in \(A_0 h\) exceeds its
+valuation in \(L_{3842}\) contributes at least 227 to
+\(h\) by the inclusion for \(A_0 i\) above.
+Since \(7377<227^2\), there is exactly one such prime.
+Its first power above 3842 divides every \(m_p\), hence
+every \((p-1)/2458\) and therefore \((C-1)/2458\).
+This contradicts
+\[
+ \gcd((C-1)/2458,A_0 L_{7377})=955587\mid L_{3842}.
+\]
+
+Thus \(q>U\), \(h<U/E\), and \(a_{p_*}\mid s/q<U\).
+This places \(p_*\) above \(F\), uniquely since
+\(F^2 J^{10}>C\). Any other occurrence of \(r\) as
+\(b_p\) would also give \(a_p\mid s/q\), and \(qr\)
+would give \(p>F\). Hence the other eleven factors
+are \(1+2458qt_i\), yielding the stated upper bound
+on \(q\) from \(F(2458q)^{11}<C\).
+
+For every \(p^k\mid C\), the order of 3 divides both
+\(Ss\) and \(p^{k-1}(p-1)\). Since \(\gcd(C,S)=1\)
+and \(h,q,r<J\), it divides \(p-1\).
+The order of 2 divides 1229, giving the other congruence.
+In particular the order of \(y\) is unchanged on lifting
+from \(p\) to \(p^k\). Thus \(\gcd(C,y^q-1)=C/p_*\)
+directly, and the digit reconstruction of
+Section~\ref{sec:1229-one-prime} applies since
+\(2^{11}C<F(2458U)^{12}\).
+
+\clearpage
+\paragraph{Reusing the exhaustive search.}
+Suppose all primes are distinct. With
+\(D=\prod_{i=1}^{11}t_i\) we have
+\[
+ uD(R_j/P)(q/U)^{11}<\frac{C}{F(2458U)^{11}}<4128800256996168 .
+\]
+The unrestricted minimum \(D\ge3138418483200\)
+from Section~\ref{sec:1229-one-prime} gives \(q<V\).
+Also \(p_0<2^{76}\) since \(p_*>F\), so \(z\) has
+order \(q\) there. The prefix restrictions on \(q\bmod15\)
+give \(D\ge8131356979200\). Thus \(uR_j/P<508\)
+and only \(R_j=P\) is possible.
+
+Write \(U_0=914514523901146386\).
+We have \(U_0<q<2U_0\) by
+\(F(2458\cdot2U_0)^{11}D>C\).
+Replacing \(U\) in both denominators above by \(U_0\)
+gives exactly the budget inequality used in
+Section~\ref{sec:1229-distinct}. Its enumeration uses
+only the factor shape, the residue conditions, this budget
+and the range for \(q\). Thus it excludes these lists
+even when \(s>U_0^2\). This proves that a repeated prime
+is necessary.
+
+Run \path{scripts/check_1229_bridge.py} to verify coverage,
+the earlier selections and the new bounds. Use
+\texttt{--replay} with GMP-ECM to recompute the 88 products.
+The distinct-list enumeration has its own replay in
+Section~\ref{sec:1229-distinct}.
