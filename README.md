@@ -438,6 +438,8 @@ Does every positive degree $n$ have a primitive polynomial over $\mathbb F_2$ wi
 
 **Both curves attaining total degree 14 have gonality five.** Their five-term models have genera 10 and 15. Minimum projections recover $r^{205}$ and $r^{102}$ at the respective sparse points, preserving the exact multiplicative order. [Proof](results.pdf#page=1939)
 
+**For taps $(105,410,411)$, any difference of distinct binary points on the quintic curve has ray class order exactly 31 times the sparse root order.** Primitivity is equivalent to a quotient of order 1,122. For $(104,615,1127)$ the boundary calculation gives an additional unit with 1,313 terms. Both ordinary Jacobians have order coprime to $2^{1229}-1$ over the target field. [Proof](results.pdf#page=1941) · [Verifier](scripts/check_1229_boundary_orders.py)
+
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 
 **In every sufficiently large degree $n$, at least $2^{0.54429n}$ primitive binary polynomials have at most $0.219019n$ terms.** The same count holds within that many coefficient changes of any monic constant-one template. Combining two distributions and permuting their positions allows the proof to bound both Fourier generating functions at the same angle. [Proof](results.pdf#page=1122) · [Interval bounds and exact checks](scripts/check_rotated_shells.py)
