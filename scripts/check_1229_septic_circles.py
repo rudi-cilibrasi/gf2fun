@@ -49,8 +49,17 @@ def minor(rows, constants, n=N):
     if len(reps) != 190746 or len(deg11) != 186:
         raise ArithmeticError('orbit counts')
     columns = np.r_[deg11, deg22[:n-186]]
+    ptr, chunks = circle_block(rows, constants, columns, n)
+    return np.array(ptr, dtype=np.uint32), np.concatenate(chunks)
+
+
+def circle_block(rows, constants, columns, n):
+    """Pack n circle equations on the given ordered orbit labels."""
+    powers, log, rep, bar = constants
+    if len(columns) > 65536 or len(np.unique(columns)) != len(columns):
+        raise ArithmeticError('invalid columns')
     ix = np.full(SIZE, -1, dtype=np.int32)
-    ix[columns] = np.arange(n)
+    ix[columns] = np.arange(len(columns))
     ix = ix[rep]
     selected = rows[bar[rows[:, 0]] != rows[:, 0]]
     idx = (np.arange(n)*65537) % len(selected)
@@ -69,11 +78,11 @@ def minor(rows, constants, n=N):
         parts = np.r_[(1 << 16) | left, ((-1024 & 65535) << 16) | right.astype(np.int64)]
         chunks.append(parts.astype(np.uint32))
         ptr.append(ptr[-1]+len(parts))
-    return np.array(ptr, dtype=np.uint32), np.concatenate(chunks)
+    return ptr, chunks
 
 
-def rank(rows, constants, n=N, cpu=False):
-    ptr, terms = minor(rows, constants, n)
+def rank(rows, constants, n=N, cpu=False, matrix=minor):
+    ptr, terms = matrix(rows, constants, n)
     print('Minor', n, 'entries', len(terms), 'min', min(np.diff(ptr)), flush=True)
     seq, scaling = moments(ptr, terms, 2048, cpu)
     result = dict(n=n, entries=len(terms), moments=residue_hash(seq, GROUP), polys=[])

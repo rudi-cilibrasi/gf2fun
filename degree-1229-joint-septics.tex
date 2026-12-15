@@ -1,0 +1,289 @@
+\clearpage
+\section{Which split bivariate equations can determine the degree-22 table?}
+\label{sec:1229-joint-septics}
+
+Keep \(g,G,q=1024,Q=2048,k=\mathbb F_{Q^2},R=H_0/H_1\)
+and the orbit logarithms \(l_c\) of
+Section~\ref{sec:1229-septic-circles}. Consider every
+\(B(X,Y)\in k[X,Y]\) of bidegree \((a,b)\) with \(a,b\le22\)
+with specializations
+\[
+ S(T)=B(T,T^Q),\qquad J(T)=H_1(T)^a B(R(T),T^2)
+\]
+where \(S,J\) are nonzero and only \(S\) is required to split
+completely over \(k\). Repeated roots are allowed. Treat
+binary irreducible factors from the norm of \(J\) outside
+the table as additional unknowns. The equation
+\[
+        J(g^Q)=H_1(g)^{Qa}S(g^2)
+\]
+gives a linear equation by taking coefficient norms and
+logarithms modulo \(G\). Only the degree-one and degree-two
+columns are fixed initially.
+
+\begin{theorem}
+For these equations the minimum number of additional individual
+orbit logarithms needed to determine the entire table lies in
+\[
+                         [75474,138967].
+\]
+The upper bound uses only degree-22 inputs. They also determine
+the missing Product cubic \(L(X^3+X^2+1)\).
+\end{theorem}
+
+The lower bound is for the full table. It gives no lower bound
+on the cost of determining the cubic alone. In particular
+the 104 degree-eleven inputs of the preceding section still
+suffice for that single value.
+
+The main structural fact is that every mixed geometric component
+of a split source in this range is a circle or a trace line.
+Consequently increasing either bidegree through 22 adds no
+relations to the linear span already available in bidegrees
+at most \((1,1)\).
+
+\clearpage
+\paragraph{Points on a mixed component.}
+Take an absolutely irreducible factor \(F\) of \(B\) over the
+algebraic closure. Reuse \(a,b\) for its bidegrees, both positive.
+Write \(F(X,Y)=E(X^s,Y)\) for \(s\) the largest power of
+two for which this is possible. Thus \(s\mid a\), \(E\)
+is absolutely irreducible and \(E_X\ne0\).
+Substituting \(U=T^s\) gives \(E(U,U^{Q/s})\).
+Its degree is at least \(bQ/s\), since \(Q>a\).
+
+There are at least
+\[
+                        b(Q-2a)/s
+\]
+distinct finite points \((t,t^Q)\) on \(F\), all with \(t\in k\).
+Indeed a root of multiplicity \(m\) in \(U\) contributes
+at least \(m-1\) to the intersection of \(E\) with \(E_X\).
+The derivative of the specialized polynomial is the specialization
+of \(E_X\). Imposing \(Y=U^{Q/s}\) on the local intersection
+algebra leaves length at least \(m-1\).
+The bidegree intersection bound on the product of projective lines
+is at most \(2ab/s\). Finally \(T\mapsto T^s\) is bijective
+on geometric points and all the roots come from \(S\).
+
+Every point counted also belongs to the curve defined by
+\(F^{(Q)}(Y,X)\), where the superscript acts on coefficients.
+Distinct curves have at most \(a^2+b^2\) intersections.
+For \(1\le a,b\le22\) the lower bound exceeds this except at
+\[
+              (a,b,s)=(16,1,8),(16,1,16),(16,2,16).
+\]
+These three cases are impossible as shown next.
+
+\clearpage
+\paragraph{The three inseparable cases.}
+At \((16,1,8)\) the equation in \(U\) has form
+\(U^{256}=f(U)\) for a rational function of degree two.
+Iterating three times, allowing the appropriate coefficient
+twists, gives \(U^{2^{24}}=f_3(U)\) with \(\deg f_3=8\).
+On \(k\) the left side is \(U^4\), giving at most twelve
+solutions. This contradicts the lower bound 252.
+
+In the other two cases \(E\) has first degree one, so
+\(U=f(U^{128})\) with \(\deg f=b\).
+Three iterations give \(U=f_3(U^{2^{21}})\),
+\(\deg f_3=b^3\). Squaring on \(k\) gives
+\(U^2=f_3^{(2)}(U)\). The degrees differ and allow at most
+\(2+b^3\) solutions, whereas the lower bound is \(126b\).
+
+\paragraph{The invariant case.}
+Thus \(F\) agrees with its conjugate transpose up to scalar,
+and \(a=b=d\). Its two partial derivatives are nonzero,
+since otherwise both vanish and \(F\) is a square up to scalar.
+In particular \(s=1\).
+
+Choose \(\theta\in k\setminus\mathbb F_Q\) and write
+\(X=U+\theta V,\ Y=U+\theta^Q V\). After scaling the
+transformed polynomial is defined over \(\mathbb F_Q\),
+by invariance and normalization at a nonzero coefficient.
+The counted points give \(\mathbb F_Q\)-points.
+The smooth projective model has genus at most \((d-1)^2\)
+by the arithmetic genus of a bidegree \((d,d)\) curve.
+At most \(2d^2\) singular points need to be added, by
+intersection with the first partial derivative in the original
+coordinates. The Hasse--Weil bound therefore gives
+\[
+ d(Q-2d)\le Q+1+2(d-1)^2\sqrt Q+2d^2 .
+\]
+Even using \(2\sqrt Q<91\), this fails for every
+\(2\le d\le22\). Hence \(d=1\).
+
+\clearpage
+\paragraph{Counting the generating equations.}
+A conjugate transpose invariant bilinear form, up to scaling,
+is either
+\[
+ (X+u)(Y+\bar u)+\rho,\quad \rho\in\mathbb F_Q^\times,
+ \qquad\text{or}\qquad Y+cX+d,\quad
+ c\bar c=1,\quad c\bar d=d .
+\]
+Here \(\bar z=z^Q\). Indeed applying the involution twice
+gives coefficients in \(k\) after normalization, and
+comparison of coefficients gives the displayed forms.
+Unmixed geometric factors are linear over \(k\), since the
+source splits there. The compact specialization is multiplicative with
+denominators cleared. Thus the original logarithm row is
+the sum of the component rows, including multiplicities.
+Constants have binary norm one. Conjugate rows coincide.
+
+The 94427 circles with seven distinct roots and the
+50 with six in Section~\ref{sec:1229-septic-circles}
+give 94477 split orbits. There is one more. Indeed
+away from the poles the derivative of
+\((R(T)+u)(T^2+\bar u)+\rho\) is
+\((T^2+\bar u)/T^2\), nonzero at a root.
+At zero the compact has a root only for \(u=0\), then
+simple. At one it has a root only for \(u=1\), then
+double unless \(\rho=1\). For \(u=\rho=1\) the compact is
+\[
+ (T+1)^2(H_0+H_1+T)=(T+1)^5(T^2+T+1),
+\]
+so this orbit with only three distinct roots brings the
+circle count to 94478.
+
+For the lines the compact is
+\(T^2H_1+cH_0+dH_1\). It has no pole roots and
+all finite roots are simple since \(cR'=c/T^2\).
+Its degree is five for \(c\ne1\), three for
+\(c=1,d\ne1\), and two for \(c=d=1\).
+
+\clearpage
+At a nonpole \(a\in k\), put \(z=a^2+\overline{R(a)}\).
+The required conditions are \(c\bar z=z\) and
+\(d=a^2+cR(a)\). For \(z\ne0\) this gives one line.
+For \(z=0\) use all \(Q+1\) norm-one choices for \(c\).
+Grouping by line gives 35333 split lines in 1669 orbits:
+one singleton, 124 orbits of length eleven and 1544 of length 22.
+
+An unmixed factor \(Y+c\) gives an identity after taking
+norms, because the square root and the \(Q\)-th root of
+\(c\) are conjugate. A factor \(X+c\) requires the quintic
+\(H_0+cH_1\) to split. For \(c=0,1\) these are irreducible
+binary quintics. For the remaining orbits count preimages
+by enumerating \(a\in k\setminus\{0,1\}\) and grouping
+by \(R(a)\). There are no repeated roots. The numbers of
+orbits by count per fibre are
+\[
+\begin{array}{c|rrr}
+ \deg c&0\text{ roots}&1\text{ root}&5\text{ roots}\\\hline
+ 2 &0&1&0\\
+ 11&72&0&114\\
+ 22&76224&95325&19008
+\end{array}
+\]
+Requiring split compacts for the moment, there are at most \(94478+1669+19122=115269\)
+generating rows on \(186+190557=190743\) unknowns.
+Reduction modulo any prime of \(G\) gives the claimed
+lower bound by dimension. Equivalently a nonzero kernel
+vector modulo that prime lifts to a nonzero homogeneous
+change modulo \(G\) by multiplying by \(G\) divided by the prime.
+
+\clearpage
+\paragraph{Why nonsplit compacts do not help.}
+A binary irreducible factor outside the table in the norm of
+a basic compact belongs to just one basic row up to conjugation.
+Indeed choose a root \(t\notin k\), conjugating the row
+if necessary. The point \((R(t),t^2)\) has second coordinate
+outside \(k\). If its first coordinate is in \(k\), the
+only possible component is the vertical line through it:
+each mixed component is the graph of a projectivity over \(k\).
+Otherwise only mixed components are possible.
+
+Two distinct such graphs meet in at most two geometric points
+on the product of projective lines. Their intersection is
+permuted by \((u,v)\mapsto(v^Q,u^Q)\), so applying this
+map twice fixes each point. Both coordinates would belong
+to \(\mathbb P^1(k)\), a contradiction. This is the circle
+intersection argument of Section~\ref{sec:1229-global-circles}
+including trace lines.
+
+For each nonsplit basic row choose one of its outside factors.
+Its coefficient is \(-q\) times a positive multiplicity at
+most \(22\cdot7=154\), since the compact has degree at most
+seven before taking the coefficient norm. This coefficient
+is a unit modulo \(G\): any prime dividing \(G\) has
+multiplicative order of two equal to the prime \(1229\).
+Thus any solution on the table extends to these rows by
+choosing the remaining outside values freely and solving for
+each chosen factor separately. In particular no combination
+eliminating all outside columns adds an equation on the table.
+
+Even if individual outside logarithms may be supplied, choose
+the free outside changes zero and solve for the chosen changes
+as linear functions of the table changes modulo a prime of \(G\).
+Each supplied value imposes at most one further constraint on
+this space. The same lower bound follows by lifting as above.
+
+\clearpage
+\paragraph{Eliminating the degree-22 parents.}
+For a split quintic above \(c\) the norm equation is
+\[
+                l_c-q\sum_{R(a)=c} l_a=-22q h .
+\]
+Count each preimage separately even when two are conjugate.
+For the 19008 degree-22 parents all children have degree 22,
+and each child orbit has a unique parent. Count successive
+steps from a parent to its own parent, stopping when the
+latter is outside the 19008. The populations at depths
+zero through thirteen are
+\[
+\begin{gathered}
+  9524,\ 4720,\ 2396,\ 1205,\ 586,\ 295,\ 139,\\
+  73,\ 38,\ 15,\ 7,\ 5,\ 3,\ 2.
+\end{gathered}
+\]
+There are no cycles. Hence the submatrix on these parents
+is triangular with diagonal one. Its equations use no
+degree-eleven variables.
+
+\paragraph{The remaining minor.}
+Use the field labels and ordering of
+Section~\ref{sec:1229-septic-circles}. Exclude from the
+degree-22 orbits all split parents and all children of
+split parents of either degree. This leaves 85824 orbits.
+Select the following columns, in increasing order within
+each group:
+\begin{enumerate}
+\item the 72 degree-eleven orbits without a split quintic,
+\item the first 32582 of the 85824 degree-22 orbits,
+\item the 114 degree-eleven orbits with a split quintic.
+\end{enumerate}
+Among seven-root rows with \(u\ne\bar u\), in the same
+order as before, take indices \(65537i\bmod m\) with
+\(0\le i<32654\) and \(m\) the number of such rows.
+Append the 114 quintic rows in order of the last column
+group. Each degree-eleven child contributes \(-q\) once
+in its row. The degree-22 children lie outside this minor.
+
+\clearpage
+The resulting matrix of size 32768 has determinant a unit
+modulo \(G\). There are 11506052 signed entries before
+collecting repeated indices. Use 65536 moments of the
+diagonally scaled matrix and the same recurrence test as in
+Section~\ref{sec:1229-septic-circles}. All five components
+give full degree with a unit constant. The recorded determinant
+removes the diagonal scaling.
+
+Prepend the 19008 parent rows and columns to this minor.
+The upper right block is zero by the exclusions above, so
+the resulting determinant is unchanged. This gives an
+invertible submatrix of size 51776 containing every
+degree-eleven column. Knowing the other 138967 degree-22
+entries therefore suffices. In particular it gives all
+the degree-eleven values in the short list for the cubic.
+The argument supplies no numerical values for the 138967
+inputs.
+
+Run \path{scripts/check_1229_joint_septics.py} for the
+intersection inequalities, trace-line enumeration and
+fibre counts. Use \texttt{--inputs} with an output path
+to list the required orbit representatives. Use
+\texttt{--rank} with CUDA for the determinant replay
+or \texttt{--cpu} for the slower Python version. The
+moment and recurrence digests and the determinant
+are in \path{data/degree-1229-joint-septics.json}.
