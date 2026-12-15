@@ -1,0 +1,183 @@
+\clearpage
+\section{A period gap and two successive return grids}
+\label{sec:1229-staged-return}
+
+\begin{theorem}
+Assume \(\Omega(C)\ge12\) and \(\omega(C)\ge8\).
+A primitive degree-1229 element has cubing period above
+\(2^{358}\), even up to conjugacy and inversion.
+If \(\omega(C)=13\), the exact period of any four-test
+survivor is above \(2^{1027}\) for a primitive root and below
+\(2^{985}\) otherwise.
+\end{theorem}
+
+\paragraph{The first bound.}
+Write \(S=2458A\) as in Section~\ref{sec:1229-order-358904}.
+For primes \(p\mid C\) put
+\[
+ a_p=\ord_p(3^S),\qquad b_p=\ord_p(y),\qquad
+ M=\operatorname{lcm}_{p\mid C} a_p ,
+\]
+with \(y\) from Section~\ref{sec:1229-cubing-100}.
+Then \(SM\) divides the period for a primitive root.
+The order \(b_p\) is obtained from \(a_p\) by removing
+all prime powers supported on the same set of primes for
+every \(p\). Indeed the exponent taking \(3^S\) to \(y\)
+removes all primes through \(H=10^7\) and those dividing
+the odd general linear group order in
+Section~\ref{sec:1229-cofactor-shapes}. Each prime above
+\(H\) occurs at most 40 times in \(a_p\).
+Thus if \(b_p\) and \(b_{p'}\) are coprime then so are
+\(a_p\) and \(b_{p'}\).
+
+Put \(E=1176\cdot10^{12}\), \(B=10830000000\),
+\(U_0=726014524675958736\) and \(F=2458B^2\).
+We know \(b_p>E\), and composite \(b_p\) exceed \(B^2\).
+Also \(b_p\nmid C-1\) since \(y^{C-1}-1\) is a unit.
+Suppose \(M\le U_0E\).
+
+\clearpage
+If \(b_p\) is prime, it cannot divide every \(b_{p'}\),
+since then every \(p'\) would be one modulo \(b_p\).
+Choose \(p'\) for which it does not divide \(b_{p'}\).
+The coprimality just proved gives
+\(a_p b_{p'}\mid M\), so \(a_p<U_0\).
+By Section~\ref{sec:1229-cubing-103},
+\[
+ p>2458\cdot36202654120499\cdot E>F.
+\]
+All primes with composite \(b_p\) exceed \(F\) as well.
+The displayed lower bound times \(F^{11}\) exceeds \(C\).
+Thus no \(b_p\) is prime.
+
+Now let \(L=\operatorname{lcm}_{p\mid C} b_p\).
+Every \(L/b_p\) is one or a prime since
+\(L/b_p<U_0E/B^2<H^2\).
+Not all are one by the unit test. If even one is one
+then some \(b_p=L>HB^2\), impossible since \(HF^{12}>C\).
+If \(L\) has four or more prime factors with multiplicity,
+every \(b_p>H^3\), impossible since \((2458H^3)^{12}>C\).
+Hence at most three different \(b_p\) occur.
+
+For a fixed \(b_p\), at most one distinct prime has
+\(p=1+2458b_p\). Multiplier two would give \(p\equiv5\bmod8\).
+At least five distinct primes therefore exceed \(3F\), and
+\(3^5F^{12}>C\). This contradiction proves \(M>U_0 E\),
+giving \(SM>2^{358}\).
+
+\paragraph{Completing another interval.}
+For the base of Section~\ref{sec:1229-order-358904} use the
+complete window requested from \(8768\cdot10^{14}\) to
+\(9145\cdot10^{14}\). Its effective endpoints are
+\[
+ 876799997995153014,\qquad U=914514523901146386 .
+\]
+All 88 products are units and the 33 earlier selections
+agree. The left endpoint overlaps the preceding coverage.
+
+\clearpage
+\paragraph{The second bound.}
+Assume \(\omega(C)=13\). Keep \(J,V\) and the multiplier
+table of Section~\ref{sec:1229-order-358904}.
+For \(t=3,4,5\) write \(x,y_4,z\) respectively for \(1+2458tU\).
+The number of factors with multiplier four is even and
+\(y_4^2 J^{11}>C\), so there are none.
+Thus all thirteen orders \(q\) are distinct.
+At least two exceed \(V\). Indeed \(x^{13}>C\), the
+number of threes is odd, there is at most one five, and
+\(zx^3J^9>C\). These leave at least two ones.
+
+For a survivor the exact period is \(S\) times the product
+of the \(q\)'s present, since \(C\) is squarefree.
+For a primitive root this exceeds \(SU^{11}V^2>2^{1027}\).
+Otherwise extend the set of present primes to twelve
+of the thirteen. Their \(q\)'s have product below
+\(C/(J\cdot2458^{12})\), giving the upper bound
+\(SC/(J\cdot2458^{12})<2^{985}\).
+This proves the period gap.
+
+\begin{theorem}
+Assume only \(\Omega(C)\ge12\). Given any positive cubing
+return of a four-test survivor, the test of
+Section~\ref{sec:1229-shared-grid} decides primitivity with
+probability of an inconclusive result below \(2^{-128}\)
+using width 8089 on \(C\), followed if needed by width
+561161 on at most 219 bits. Decisions are exact.
+\end{theorem}
+
+As before a proper gcd from the return proves nonprimitivity.
+Otherwise \(3^T=1\bmod C\) for the supplied return \(T\).
+For \(p\mid C\), \(d=\ord_p(3^{2458})>U\) by the argument
+there. Indeed \(d\le U\) forces \(b_p\) prime and
+\(d/b_p\le777\), so \(3^{2458\operatorname{lcm}(1,\ldots,3842)}\)
+would have order \(b_p\le U\).
+
+\clearpage
+\paragraph{Two cutoffs.}
+Define
+\[
+ R=\lfloor(C/(J+1)^9)^{1/3}\rfloor,\qquad
+ P=\lfloor(C/(J+1)^{10})^{1/2}\rfloor .
+\]
+At most two factors exceed \(R\), and at most one exceeds
+\(P\). For cutoff \(X\), the residual order divides
+\((p-1)/(2458d)\), bounded for \(p\le X\) by
+\(c_X=\lfloor(X-1)/(2458(U+1))\rfloor\).
+\[
+\begin{array}{r|r|r}
+ X&c_X&\lceil\sqrt{c_X}\rceil\\\hline
+147078941138800110549220598617&65430164&8089\\
+707858024404954295008426082314493&314900734761&561161
+\end{array}
+\]
+Use the same twelve independent uniform samples for both
+grids, recomputing the smooth exponent at each width.
+After the first grid set aside every proved prime power.
+If the product of the remaining blocks exceeds
+\(C/(J+1)^{10}\), stop the grid search. Otherwise apply the
+second grid to those blocks individually. The product cap
+has 219 bits. As before verify every claimed prime and the
+full product, and test the corresponding prime indices.
+
+For each pair of distinct primes with at least one through
+\(R\), charge failure to separate to the first grid.
+On success all such small prime powers are set aside.
+Any remaining composite block then consists of two larger
+primes, and their product meets the cap since at least ten
+other factors occur. For a pair both above \(R\), charge
+failure to the second grid run hypothetically on their
+product, with the original samples. One prime is through
+\(P\). The marginal samples on this product are uniform
+and independent across rounds regardless of whether this
+run is actually requested. The failure event is bounded
+without conditioning on the first run. Each pair is charged
+only once, giving at most \(78/2458^{12}<2^{-128}\).
+
+\clearpage
+\paragraph{Checks.}
+Run \path{scripts/check_1229_staged_return.py}.
+Use \texttt{--replay} to regenerate the 88 products
+with GMP-ECM 7.0.5, or \texttt{--large} for both stages
+of the following auxiliary example.
+Put
+\[
+ h=314900734721,\quad k=65430151,\qquad
+ (d_1,d_2,d_3)=(U+173,U+501,U+139).
+\]
+Use primes \(p_i=1+2458d_i h_i\) with
+\((h_1,h_2,h_3)=(h,h,k)\).
+The first sample has residues
+\(3^{2458d_i}\) at the first and third primes and
+\(-3^{2458d_2}\) at the second. All others equal one.
+Use \(d_1d_2d_3\) in the powering step. This is a test
+of the partition routine alone.
+
+The small grid finds \(k\) in its last giant step.
+The two 110-bit primes remain together.
+The larger grid finds their shared order \(h\) in its
+penultimate step. Opposite signs separate these primes.
+The auxiliary primes are unrelated to the factorization of \(C\).
+
+Use \texttt{--return-time} for a proposed return with
+default taps \((27,50,77)\). Neither a return time for
+a survivor nor the factor count hypothesis has been established.
