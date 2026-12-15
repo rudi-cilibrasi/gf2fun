@@ -1,0 +1,78 @@
+\clearpage
+\section{One degree-56 logarithm for Seroussi's pentanomial}
+\label{sec:1229-seroussi-56}
+
+Let \(r\) be the archived root of
+\(X^{1229}+X^{15}+X^6+X^2+1\) in the field of the certified
+generator \(g\). Keep \(G=2^{1229}-1=KC\) and \(L=\log_g\bmod G\)
+as in Section~\ref{sec:1229-degree56}. In hexadecimal mask
+notation set
+\[
+\begin{aligned}
+ U&=[\mathtt{10ada930b54acb9f}],\\
+ V&=[\mathtt{1c323948830b9023}],\qquad s=275036269,\\
+ e&=L(U(g))-L(V(g))-s.
+\end{aligned}
+\]
+
+\begin{theorem}
+There is a binary irreducible \(P\) of degree 1120 satisfying
+\[
+           r^{2^{1177}}g^s V(g)=P(g)U(g).
+\]
+It is the coefficient norm of a monic irreducible of degree
+56 over \(\mathbb F_{2^{20}}\). For any integer \(t\)
+satisfying \(P(g)^K=(g^K)^t\), we have
+\[
+                     \ord(r)=G/\gcd(C,t+e).
+\]
+The indices of \(P(g)\) and \(r\) are coprime.
+\end{theorem}
+
+This lowers the previous single input for Seroussi from
+relative degree 57 to 56. It also puts both candidates of
+Section~\ref{sec:1229-degree57} at the same degree,
+allowing the same two halving steps for each. The two
+individual logarithms are still unknown.
+
+\clearpage
+\paragraph{The known part.}
+In the search of Section~\ref{sec:1229-degree57}, index
+2268588926 has remainder 1177 on division by 1229,
+and 149 times the quotient is \(s\). The two smooth parts
+have degree 60 and factor into irreducibles with the
+following decimal masks:
+\[
+\begin{array}{c|l}
+ U &1125747,\ 1591705,\ 2012253\\
+ V &1255,\ 1835,\ 1328931,\ 1506289 .
+\end{array}
+\]
+The verifier checks all seven logarithms by direct powers,
+the binary identity and the coefficient norm. Each of
+\(L(U(g)),L(V(g)),L(U(g))-L(V(g)),s,e\) is a unit modulo
+\(G\). The root and the parent both pass the four known
+prime tests. Their logarithms obey
+\[
+                  2^{1177}L(r)=L(P(g))+e\pmod G .
+\]
+A prime common to their indices would divide \(e\).
+Since the index of \(r\) divides \(C\), reducing this
+equation modulo \(C\) proves the order formula.
+
+\paragraph{Two halvings.}
+Pencil 21 on \(P\) gives 1025 source factors and four
+residual factors of binary degree 560. For each of these
+1029 distinct children the archive gives a second pencil
+with 1025 source and four residual factors of binary
+degree 280. Thus the logarithm has an expression with
+1058841 occurrences at relative degree 14, using the
+same signed substitution as in Section~\ref{sec:1229-degree56}.
+The count is before merging factors across different pencils.
+
+Run \path{scripts/check_1229_degree56.py} with
+\texttt{--seroussi} and \texttt{--backend} pointing to
+the executable built from \path{scripts/degree_1229_dyadic.cpp}.
+Use \texttt{--expand} to multiply out the second level
+and \texttt{--log} to check a proposed \(t\). Omitting
+\texttt{--seroussi} selects the Product case.
