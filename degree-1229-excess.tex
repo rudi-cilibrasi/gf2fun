@@ -1,0 +1,193 @@
+\clearpage
+\section{A quantitative common divisor test for degree 1229}
+\label{sec:1229-excess}
+
+For primes \(p\mid C\) keep \(b_p=\ord_p(y)\) from
+Section~\ref{sec:1229-common-divisor}. Define
+\[
+ H=10^7,\quad B=19300000000,\quad L=B^3>2^{102.5},
+ \quad Y=46773774850.
+\]
+\begin{theorem}
+Take a nonempty set of these primes with
+\(\operatorname{lcm}(b_p,b_{p'})\le L\) for every pair,
+including equal indices. Then
+\[
+      d=\gcd_p b_p,\qquad e=\frac{d}{\gcd(d,C-1)}
+      \quad\text{satisfy}\quad e>Y.
+\]
+In particular some two distinct primes of \(C\) have
+projected orders with lcm exceeding \(L\). Any four-test
+survivor whose order contains both has cubing period above
+\(2^{351.606}\), even up to conjugacy and inversion.
+\end{theorem}
+
+For an application, given \(1\le s\le L\), compute
+\[
+ g=\gcd(y^s-1,C),\quad t=\gcd(s,g-1),\quad
+ a=t/\gcd(t,C-1).
+\]
+If any projected order divides \(s\), then \(1<g<C\)
+and \(a>Y\). Indeed take precisely the primes dividing
+\(g\). Their common divisor \(d\) divides each \(p-1\),
+so \(d\mid g-1\) even with multiplicities. Thus \(d\mid t\)
+and \(e\mid a\) by valuations. This also proves \(g<C\).
+
+For the set of all primes we would have \(d\mid C-1\).
+The pair assertion follows since at least two primes occur
+by Section~\ref{sec:1229-common-divisor}. If a single order
+exceeds \(L\), pair it with any other. As before, the cubing
+period is a multiple of \(S=2458A\) times the pair lcm when
+both primes occur. Check \(SL>2^{351.606}\).
+
+\clearpage
+\paragraph{Interval calculations.}
+Three more windows on \(y\) use endpoints
+\((2690+500i)10^{12}\), \(3\le i\le6\). The 60 products
+are units. These effective intervals continue the previous
+section:
+\[
+\begin{array}{rr}
+4189999925996720&4704252550612780\\
+4689999788608970&5204252413225030\\
+5189999893713470&5704252518329530 .
+\end{array}
+\]
+Thus \(b_p>E=5704252518329530\), since every prime factor
+of \(b_p\) exceeds \(H\). In particular all 639144 four-test
+survivors have cubing period above \(SE>2^{301}\). Under
+the hypotheses of the two-prime test in
+Section~\ref{sec:1229-order-358966} its lower bound increases
+to \(SUE>2^{361}\), with \(U=914514523901146386\).
+
+For a prime interval \(I\) write \(P_I\) for the product
+of its primes. Extend the 225 intervals through 13400000000
+from that section with another 99 through \(B\), of length
+60000000 except for the truncated last one. For each interval
+starting at \(l\), test \(y^{P_I}\) from \(H\) through at
+least \(\max(Y,\lfloor B^2/l\rfloor)\), using effective
+endpoints. Previously computed windows suffice for 91 of the
+225 intervals. The 134 extensions and 99 new tests contribute
+476 and 198 unit products respectively.
+
+Consequently \(b_p\) is prime or exceeds \(B^2\).
+Indeed \(B^2<H^3\), so a composite order through \(B^2\)
+has two prime factors with multiplicity. Taking the interval
+of the smaller would leave order one or the larger prime,
+both excluded by the checks. We also exclude every
+\(b_p=uv\) with primes \(H<u\le B\), \(H<v\le Y\), without
+a restriction on the product.
+
+\clearpage
+\paragraph{Orders after powering by \(C-1\).}
+Put \(w=y^{C-1}\) modulo \(C\), so that
+\[
+    c_p=\ord_p(w)=b_p/\gcd(b_p,C-1).
+\]
+Six unit products in two windows cover the intervals
+\[
+ [6143484,12720819754296],\quad
+ [9999965177370,112850488548630].
+\]
+The initial gcd
+excludes order one, so \(c_p>H^2\), since every smaller
+nontrivial possibility would be prime.
+
+For each of the 324 intervals test \(w^{P_I}\) through
+\(W=22375826176\). Each window has one unit product.
+Use the same window for \(w^P\) and \(w^{P^2}\), where
+\(P\) is the product of primes in \((H,130000000]\).
+These two products are units as well. All wheel primes in
+the new computations are below \(H\). We obtain two exclusions.
+\begin{enumerate}
+\item No \(c_p\) divides a product of two primes in
+\((H,W]\) with at least one through \(B\). Use the interval
+containing that prime.
+\item No \(c_p\) divides a product of three primes in
+\((H,W]\) with at least two through 130000000.
+Powering by \(P^2\) leaves at most one prime, including
+when the two small primes coincide.
+\end{enumerate}
+
+\paragraph{Proof of the common divisor bound.}
+If any \(b_p\) in the set is prime, it divides every other
+order since \(E^2>L\). It cannot divide \(C-1\), so
+\(e=b_p>E\). Assume henceforth all orders are composite
+and \(e\le Y\). Then \(e\) is one or a prime, since
+\(Y<H^2\). By valuations \(c_p\mid e(b_p/d)\).
+As \(c_p>H^2\), none of the \(b_p\) equals \(d\).
+
+\clearpage
+Fix \(b_0\) and write \(b_i=b_0 u_i/v_i\) in lowest terms.
+Every reduced ratio of two orders has both parts below
+\(L/B^2=B\), hence each part is one or a prime above \(H\).
+The lcm of the \(v_i\) is \(b_0/d\).
+
+Suppose there is only one distinct nonunit denominator \(v\).
+Then \(b_0=dv\) and \(c_0\mid ev\), impossible for \(e\le W\)
+by the first exclusion or the direct test. For \(W<e\le Y\),
+choose \(b_j\) with \(v_j=v\). Then \(b_j=du_j>d\)
+and the pair lcm is \(dvu_j\). If \(d>e\), this exceeds
+\(WH^3>L\). Thus \(d=e\), but \(b_0=ev\) is excluded by
+the tests on \(y^{P_I}\).
+
+There are therefore at least two different nonunit denominators.
+For \(v_i,v_j\) two such denominators, the quotient
+\[
+                    b_i/b_j=u_i v_j/(u_j v_i)
+\]
+would be reduced if \(u_i\ne u_j\), with one part exceeding
+\(H^2\). Thus all nonunit denominators share a numerator \(u\).
+Comparing with them forces \(u_k=1\) or \(u\) whenever
+\(v_k=1\), since otherwise the numerator \(u_kv_i\)
+survives cancellation. It follows that \(M=\operatorname{lcm}_i b_i
+=b_0u\) is a pair lcm, so \(M\le L\).
+
+Now \(M/d\) is the lcm of the \(h_i=M/b_i\), each one or
+a prime through \(B\). This product of distinct primes has
+at least three factors. Otherwise removing the largest
+\(h_i\) would leave \(b_i/d\) with at most one prime,
+already excluded since the choice of \(b_0\) was arbitrary.
+It follows that \(e\le W\), since otherwise
+\(M\ge e(M/d)>WH^3>L\).
+
+\clearpage
+The product \(e(M/d)\le L<H^5\) has at most four prime
+factors with multiplicity. Choose \(h_i\) the largest prime
+of \(M/d\). Then \(c_i\) divides \(e(M/d)/h_i\), a product
+of at most three primes. With two or fewer the first exclusion
+or the direct test applies. With three, at least two of the
+original four are through 130000000 since
+\(H\cdot130000000^3>L\). Removing the largest prime of
+\(M/d\) leaves at least two such entries, even if \(e\) was
+the largest overall. This contradicts the second exclusion.
+\hfill\(\square\)
+
+\paragraph{An extra split when \(a\) is small.}
+For the application at the start, remove from \(s\) all
+prime factors through \(H\) before computing \(g,t,a\).
+This preserves the set of primes in \(g\). Suppose
+\(g>1\) and \(a\le H^2\). Then \(a=e\) is prime since
+\(e\mid a\) and \(a\) has no prime factor through \(H\).
+No \(b_p\mid s\) can be prime by the proof above. Hence
+\(s/b_p\) is one or a prime through \(B\).
+Their lcm \(s/d\) is squarefree. It has at least two primes,
+since with zero or one some \(b_p=d\), forcing \(c_p=e\).
+As \(eH^3>L\), there are exactly two, say \(u,v\), and
+\(d=e\). Thus \(s=euv\). Both \(eu\) and \(ev\) occur,
+and \(euv\) is the only other possible order. Neither
+\(u\) nor \(v\) divides \(C-1\), since that would give
+\(c_p=e\) for one of the two shorter orders.
+
+Factor \(s/e<L/Y<2^{68}\). Taking gcds of \(g\) with
+\(y^{eu}-1\) and \(y^{ev}-1\) now gives two nontrivial
+coprime parts. They preserve full multiplicities in \(g\)
+since powering by \(v\) or \(u\) cannot raise the valuation
+at any \(p\mid C\), all larger than \(B\). The remainder
+has projected order \(euv\) at each prime.
+
+Run \path{scripts/check_1229_excess.py} for the archive and a
+planted split, with \texttt{--bases} for new interval powers,
+\texttt{--replay} for full regeneration of the new products,
+or \texttt{--multiple} to test \(s\). No successful multiple
+is known for this cofactor.
