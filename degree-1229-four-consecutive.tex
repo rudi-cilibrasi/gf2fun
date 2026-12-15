@@ -1,0 +1,159 @@
+\clearpage
+\section{Four consecutive deletions in the sharp rank test}
+\label{sec:1229-four-consecutive}
+
+\begin{theorem}
+Delete any four cyclically consecutive conjugates of a binary
+element of degree \(n=1229\). The element is primitive if and
+only if all products of 198 distinct remaining conjugates are
+different. Comparing disjoint sets suffices. For each fixed
+rank from 198 through 1027, distinctness of the products at
+that rank also characterizes primitivity.
+
+After the deletions a nonprimitive survivor of the four known
+prime tests has more than \(97\cdot10^{12}\) unordered disjoint
+collisions at rank 198.
+\end{theorem}
+
+This adds the consecutive pattern to the three patterns of
+Section~\ref{sec:1229-sharp-198}. The rotation count for
+arbitrary supports is insufficient here. We first force a gap
+in the nonadjacent form, then preserve a gap while balancing
+the two sides.
+
+\paragraph{Multipliers.}
+Write \(M=2^n-1=KC\). For a missed prime \(p\mid C\) and
+uniform \(j\bmod p\), put \(x_i=\{2^ij/p\}\). Write
+\(d(x)=1\) on \((1/6,1/3)\), \(-1\) on \((2/3,5/6)\)
+and zero elsewhere on the circle. By Section~\ref{sec:signed-collisions}
+the cyclic word \(d(x_{i-1})\) in descending exponent order
+represents \(jM/p\bmod M\).
+
+By Sections~\ref{sec:1229-balanced-198} and
+\ref{sec:1229-sharp-198}, more than \(0.00008p-1\)
+nonzero multipliers satisfy
+\[
+ 198\le W\le396,\qquad P-T_+\le198,\qquad Q-T_-\le198 .
+\]
+We show that fewer than \(0.0000404p\) multipliers with
+\(W\le396\) lack the pattern of a nonzero digit followed by
+four zeros.
+
+\clearpage
+\paragraph{A trigonometric certificate.}
+Read the file
+\path{data/degree-1229-four-consecutive.json} for \(a_k,\lambda,u_i\), with \(k\)
+in increasing odd order from 1 through 159. Put
+\[
+ f(x)=\sum_k a_k\cos(2\pi kx)
+\]
+and let \(u(x)\) be periodic and linear between the values
+\(u_i\) at \(i/1536\). Whenever the five absolute digits at
+\(x,2x,\ldots,16x\) are different from \((1,0,0,0,0)\),
+away from cell boundaries,
+\[
+ f(x)+\lambda\left(|d(x)|-\frac{396}{n}\right)
+       +u(x)-u(2x)\ \ge\ 966000 .
+\]
+Indeed, on each open cell of length \(1/3072\) starting
+at a grid point all five digits are constant. The potential
+difference is linear. Check both endpoints using the digit
+inside the cell. On the required cells the least certified
+endpoint bound is 999993. The error of linear interpolation
+of \(f\) is at most
+\[
+ \frac{(2\pi)^2\sum_k k^2|a_k|}{8\cdot3072^2}<33415.
+\]
+The checker encloses each grid cosine between two integers
+divided by \(10^{12}\) using Arb. The coefficients were found
+by minimizing the squared coefficient norm subject to linear
+endpoint constraints. Only the integer certificate is needed.
+
+No nonzero \(j\) hits a boundary. At zero the bound holds
+by the right limit. Summing along the orbit cancels the
+potential. Since \(\lambda\ge0\), any multiplier with
+\(W\le396\) and no such pattern satisfies
+\[
+ X=2\sum_i f(x_i)\ge H=2n\cdot966000.
+\]
+
+\clearpage
+\paragraph{Exact fourth moment.}
+By the separated keys in Section~\ref{sec:1229-sharp-198},
+equalities between sums of two signed frequencies
+\(2^i k\) modulo \(p\) hold exactly when they hold modulo
+\(M\). Thus the second and fourth moments agree with those
+on the full grid modulo \(M\).
+
+Put \(c_{\pm k}=a_k\), zero off this support, and
+\(b_s=\sum_t c_tc_{s-t}\). Let \(g_{2^i t}=c_t\) for
+\(1\le i\le24\) and signed odd \(t\) in the support, with
+\(g=0\) elsewhere. Orthogonality gives
+\[
+\begin{aligned}
+ V=\mathbb E X^2 &= n b_0,\\
+ L=\mathbb E X^4 &= n\sum_s b_s^2+6\binom n2 b_0^2
+    +6n\sum_{s\ne0} b_s\sum_t g_tg_{-s-t}.
+\end{aligned}
+\]
+To see this, rotate a zero sum of four frequencies just
+past a largest cyclic gap in their positions. This gap is
+at least 308, so the rotated sum has absolute value below
+\(M\) and is zero over the integers. Its lowest position
+has even multiplicity by parity. Four equal positions give
+the first term. Two cancelling pairs at different positions
+give the second. In every other case the lowest pair has
+nonzero sum \(s\). No internal gap can exceed eight, since
+the terms below it would then sum to a multiple of the
+next power of two with strictly smaller absolute value
+(\(3\cdot159<512\)). Such a zero subsum would force
+cancelling pairs. Thus the cut is unique and all higher
+positions lie within 24 places. There are six choices for
+the two lowest slots. This proves the last term.
+
+We get \(V=25164529472616630<H^2\) and
+\(L=1903452045776174201778642778349258\). Hence
+\[
+ \Pr(X\ge H)\le\frac{L-V^2}{(H^2-V)^2}<0.0000404 .
+\]
+
+\clearpage
+\paragraph{Preserving the gap.}
+Each surviving word has a zero run of length at least four.
+If one side exceeds 198, transfer its excess using the short
+and long exchanges of Section~\ref{sec:1229-balanced-202}.
+Only one side needs reduction. Any newly occupied zero was
+between two nonzero digits at distance two, so the long
+run is untouched. The reduced side now has 198 digits, all
+unchanged original digits. Each still has a zero immediately
+above it. Indeed a newly occupied position has a digit of
+the exchanged block immediately below it.
+
+For a digit of sign \(s\) with a zero immediately above,
+replace \(s2^i\) by \(s2^{i+1}-s2^i\), gaining one digit of
+the opposite sign. If no exchange was needed, every original
+digit is available for this operation. Otherwise only digits
+of the reduced side are needed. The corresponding pairs of
+positions are disjoint. When \(W>198\), the number of
+available digits of each needed sign exceeds the requested
+increase by \(W-198\). Avoid the one position just below
+the chosen run. When \(W=198\), no exchange was needed
+and some run has length at least five since \(n>5W\).
+Even using every available digit leaves four consecutive
+zeros in that run.
+
+Thus more than \(0.0000396p-1\) nonzero multipliers give
+disjoint balanced pairs admitting a rotation past the
+deletions. Each unordered pair recovers the multiplier up
+to sign. Allowing all \(n\) rotations and using
+Section~\ref{sec:1229-order-358840} gives
+\[
+ (0.0000396p-1)/(2n)>97\cdot10^{12}.
+\]
+For the four known primes in order, the verifier constructs
+pairs directly with multipliers \(1,11,3,1\).
+Append common unused positions for ranks through
+\(n-4-198=1027\). For primitive elements distinctness
+follows from binary expansion. Run
+\path{scripts/check_1229_four_consecutive.py} to check the
+certificate. Enumerating the rank test remains impractical.
