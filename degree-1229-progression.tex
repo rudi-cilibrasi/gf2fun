@@ -1,0 +1,175 @@
+\clearpage
+\section{A degree-1229 return test with forty unknown exponent bits}
+\label{sec:1229-progression}
+
+Keep \(2^{1229}-1=KC\), \(S=2458A\) and
+\(U=914514523901146386\). Consider the hypothesis
+\[
+  \Omega(C)=12,\qquad
+  3^{Ss}=1\bmod C\text{ for some }1\le s\le U^2.
+  \tag{H}
+\]
+By Section~\ref{sec:1229-distinct} this would entail a
+repeated prime. We need neither \(s\) nor its factorization.
+
+\begin{theorem}
+Under (H), any one of the following inputs suffices for
+recovery of the complete factorization of \(C\) with
+failure probability below \(2^{-128}\).
+\begin{enumerate}
+\item Any proper divisor of \(C\) greater than one.
+\item A cubing return time of any length, even up to
+conjugacy and inversion, for any one of the \(639166\)
+irreducible pentanomials of degree 1229.
+\item Either bits 41 through 59 or bits 1 through 19 of
+the smaller prime \(r\) in
+Section~\ref{sec:1229-one-prime}, numbering from bit zero.
+\end{enumerate}
+The algorithm uses at most thirteen random residues.
+Reported factorizations are verified even without (H).
+\end{theorem}
+
+In the third case the input consists of nineteen bits.
+The search covers \(2^{40}\) exponents by polynomial
+multiplication. It also works for other arithmetic
+progressions, as detailed below. In the second case
+the return supplied can be much longer than the
+simultaneous return postulated in (H).
+
+The return time is an explicit integer input. A formal
+multiple such as \(C!\) does not give a practical way to
+perform the modular powers. We have no feasible instance
+of the three inputs for \(C\). The computation below also
+gives an unconditional exclusion for the projected orders.
+
+For example, let \(x\) be any of the sparse roots.
+A collision \((x^K)^a=(x^K)^b\) with
+\(a\not\equiv b\bmod C\) gives the first input:
+\(\gcd(C,a-b)\) is proper and contains the order of
+\(x^K\), which exceeds one by
+Section~\ref{sec:1229-uniform-order-349}.
+
+\clearpage
+\paragraph{From a single input to a multiple.}
+By Section~\ref{sec:1229-one-prime} we have, counting
+repeated factors,
+\[
+ C=p_*\prod_{i=1}^{11}p_i,\qquad
+ p_i=1+2458qt_i,\qquad p_*=1+2458R_jru ,
+\]
+where \(R_j\ge36202654120499\) and \(t_i,u\) are positive.
+The projected base \(y\), a power of \(3^{2458}\), has order
+\(q\) modulo every \(p_i\) and \(r\) modulo \(p_*\), with
+\[
+   E=11204252462017780<r<U<q
+\]
+by Section~\ref{sec:1229-return-overlap}. Thus \(p_*\)
+is distinct from every \(p_i\).
+
+From a proper divisor \(d>1\) take
+\(M=(d-1)(C/d-1)\). At least one of \(d,C/d\)
+is a nonempty product of the \(p_i\) alone, so \(q\mid M\).
+More generally, given any positive \(m\) with
+\[
+                \gcd(C,y^m-1)>1,
+\]
+saturate this gcd by repeatedly replacing \(d\) by
+\(\gcd(C,d^2)\) until stable. If the result is proper,
+apply the divisor rule. Otherwise \(q\mid m\), so use
+\(M=m\).
+
+For a cubing return at time \(m\), the element itself
+returns by Section~\ref{sec:1229-cube-period}. Its order
+exceeds \(2^{349}>K\) by Section~\ref{sec:1229-uniform-order-349},
+so contains a prime \(p\mid C\). Thus \(3^m=1\bmod p\)
+and \(y^m=1\bmod p\), which is sufficient.
+
+For the bit inputs, write \(r\) as a sixty-bit word with
+leading zeros if necessary. With upper bits \(a\), test
+\(1+2^{41}a+2i\). With lower bits \(b\), test
+\(1+2b+2^{20}i\). In each case \(0\le i<2^{40}\)
+includes the prime \(r\) since it is odd. Any hit suffices.
+
+\clearpage
+\paragraph{Isolating just the smallest prime.}
+Choose \(p_0\) to be the least of the eleven \(p_i\).
+Its multiplier \(t_0\) is at most 27 since
+\[
+       C<2458\cdot36202654120499\cdot E
+                    (28\cdot2458U)^{11}.
+\]
+Put \(n=1229\) and remove all factors of \(n\) from
+\(2M\operatorname{lcm}(1,\ldots,27)\), obtaining \(D\).
+Then \(\gcd(D,p_0-1)=(p_0-1)/n\), since
+\(p_0-1=2nqt_0\), \(q\mid M\) and \(n\nmid qt_0\).
+
+For uniform \(x\bmod C\), assign each prime divisor of
+\(C\) a label by comparing \(x^D\) with zero and with
+\(2^i\) for \(0\le i<n\) modulo that prime.
+Include a separate label for no equality.
+As in Section~\ref{sec:1229-return-split}, each equality
+is tested by a gcd with \(C\) and saturation. Split all
+current blocks by these divisors. This retains prime powers
+intact and groups exactly the primes with identical labels.
+
+At \(p_0\) the nonzero inputs give uniform \(n\)-th roots
+of unity, which are exactly these powers of two.
+The zero input has probability \(1/p_0<1/n\).
+By independence modulo distinct primes, any other prime
+has probability at most \(1/n\) of agreeing with \(p_0\).
+After thirteen independent draws the chance that any
+other prime still shares its block is at most
+\(11/n^{13}<2^{-128}\).
+
+Test each block for a prime power by integer roots through
+exponent eleven. For every resulting prime \(p\), strip
+all primes through 27 from \((p-1)/2458\). At \(p_0\)
+this gives exactly \(q\). Use the digit reconstruction in
+Section~\ref{sec:1229-one-prime} and accept only twelve
+verified primes with product \(C\). The algorithm may
+stop as soon as this check succeeds.
+
+\clearpage
+\paragraph{Searching without the exponent.}
+For a positive progression \(a+di\), \(0\le i<2^k\), put
+\(x=y^a\), \(z=y^d\), \(B=2^{\lfloor k/2\rfloor}\),
+\(H=2^k/B\) and \(w=z^B\), all residue operations modulo
+\(C\). Form
+\[
+ F(X)=\prod_{i=0}^{B-1}(1-z^i X)=\sum_{i=0}^B f_i X^i .
+\]
+Double the length by multiplying each partial polynomial
+of length \(b\) by its copy at \(z^bX\), beginning with
+\(1-X\). This needs no division by differences of units.
+
+With \(T(i)=i(i-1)/2\), take the polynomial product
+\[
+ \left(\sum_{i=0}^B f_i x^i w^{-T(i)}X^{B-i}\right)
+ \left(\sum_{h=0}^{B+H-1}w^{T(h)}X^h\right).
+\]
+Its coefficient of \(X^{B+j}\) is
+\(w^{T(j)}F(xw^j)\) for \(0\le j<H\), since
+\(T(i+j)=T(i)+T(j)+ij\).
+A nonunit coefficient is equivalent to a hit in row \(j\),
+even if \(C\) has repeated prime factors. Scan just the
+first such row directly. This uses \(O(B+H)\) stored
+residues, at most \(B+H\) gcd tests and polynomial
+multiplications of geometrically increasing sizes.
+
+\paragraph{Computation.}
+The search at \(a=U+1,d=1,k=40\) gives no hit. Thus
+no projected order \(\ord_p(y)\) for \(p\mid C\) divides
+any integer from \(914514523901146387\) through
+\(914515623412774162\), without assuming (H).
+In particular under (H) the shared prime \(q\)
+exceeds the latter endpoint.
+
+Run \path{scripts/check_1229_progression.py} with
+\texttt{--large} to repeat this calculation. Its controls
+include direct comparisons, repeated prime powers with
+planted roots of unity and an inconclusive sequence of
+draws. Use \texttt{--high} or \texttt{--low} with the
+nineteen bits as an integer, \texttt{--progression} with
+\(a,d,k\), \texttt{--multiple} with \(m\) or
+\texttt{--divisor} with \(d\). With \texttt{--taps},
+a verified factorization also gives the exact root order.
