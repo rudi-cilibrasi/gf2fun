@@ -1,0 +1,39 @@
+
+\clearpage
+\section{A larger direct bound for the Product root}
+\label{sec:1229-product-368}
+The root with taps \((27,50,77)\) and its inverse satisfy
+\[
+      \ord(r^K)>3516003466758935669637121,\qquad
+      \ord(r)>2^{368.017}.
+\]
+Continue the direct order exclusion from
+Section~\ref{sec:1229-exact-orbit}. For \(w=r^K\) and
+\(g=w^{2458}\), an order \(1+2458(s+i+Aj)\) of \(w\)
+would imply
+\[
+          g^i=w^{-1}g^{-s}(g^{-A})^j.
+\]
+Here \(0\le i<A\) and \(0\le j<2^b\).
+Both starts and widths are divisible by 1021020, so
+the same wheel applies as before.
+\[
+\begin{array}{r|r|r|r}
+ s&A&\text{retained columns}&b\\\hline
+510846252767395184640&11894883000&2147328000&36\\
+1328256388363337072640&5947441500&1073664000&34
+\end{array}
+\]
+The first rectangle gave 5583133 filter hits and five
+equal fingerprints. The second gave 1394796 hits and no equal fingerprints.
+Both planted controls passed for each rectangle.
+No actual field equality occurred.
+The rectangles are consecutive, and the next exponent
+is coprime to \(C\), excluding equality at the displayed
+endpoint. The four known prime tests then give the
+full order bound.
+
+For a full replay run \path{scripts/check_1229_product_368.py} with
+\texttt{--interval} and the compiled
+\path{scripts/check_1229_order_interval_relations.cpp}
+as its argument.

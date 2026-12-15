@@ -1,0 +1,111 @@
+\clearpage
+\section{All conjugate pairs through bidegree twelve}
+\label{sec:1229-all-grids}
+
+Let \(r\) be a root of an irreducible degree-1229 binary
+pentanomial. We seek relations
+\[
+             P(r,r^{2^k})=0,\qquad
+             \deg_X P,\deg_Y P\le12
+\]
+over a finite binary extension of degree coprime to 1229.
+Interchange the coordinates to take \(0\le k\le614\).
+Allow inversion of both coordinates and clearing powers
+of the variables to identify reciprocal supports.
+These operations preserve the kernel dimensions.
+
+\begin{theorem}
+Apart from identities after substituting \(Y=X^{2^k}\),
+the minimum square side over all the conjugate pairs
+is twelve. It is attained only at \(k=9\) on the following
+twelve supports, with the indicated \(X\)-degree of the
+generator. Its \(Y\)-degree is always twelve.
+\[
+\begin{array}{r|l}
+8 &(101,614,818),\ (102,614,1125)\\
+10&(2,309,1026),\ (102,715,818),\ (104,615,1026)\\
+11&(103,408,410),\ (103,513,818),\ (103,514,819)\\
+  &(206,716,923),\ (307,309,514),\ (309,614,821)\\
+12&(203,510,817)
+\end{array}
+\]
+\end{theorem}
+
+The degree of \(r\) stays 1229 over the allowed constants,
+so the binary evaluation matrices retain their ranks.
+For \(k\le6\) the specialized degree is at most
+\(12(1+64)=780\), proving the identity assertion there.
+For larger \(k\) distinct monomials specialize to distinct
+powers before reduction.
+
+\clearpage
+\paragraph{A short projection for all shifts.}
+Use the basis in \(T\) modulo the pentanomial \(f\).
+Let \(v_j\) represent \(T^{j2^k}\) reduced modulo \(f\),
+for \(0\le j\le12\). Choose a gap between consecutive
+exponents of \(f\) of length at least 308, with upper
+endpoint \(h\). Write \(b=h-192\).
+For \(1\le j\le12\), form the polynomial \(S_j(Z)\)
+with coefficients at \(0,\ldots,191\) taken from
+positions \(b,\ldots,h-1\) of \(v_j\). Set \(S_0=1\).
+
+A nonzero relation in the field implies a nonzero tuple
+\((A_0,\ldots,A_{12})\), with degrees at most twelve,
+satisfying
+\[
+                  \sum_j A_j S_j=0\bmod Z^{192}.
+\]
+Indeed take \(A_j\) for \(j>0\) from the coefficients
+of \(Y^j\) in the relation. Reduction of
+\(\sum A_j(T)v_j\) subtracts a multiple of \(f\)
+with multiplier of degree at most eleven. It cannot
+affect positions \(b+13,\ldots,h-1\), nor can the
+original coefficient of \(Y^0\). At these positions
+multiplication uses only the selected windows. Choose
+a new \(A_0\) to cancel the first thirteen coefficients.
+At least one positive index was present since
+\(\deg f>12\).
+
+\paragraph{Elimination.}
+Start with all thirteen series of cost zero. A series of
+cost \(c\) allows a coefficient of degree at most \(12-c\).
+Process the 192 bits in order, with all earlier bits zero
+on every active series.
+
+\clearpage
+If the bit occurs, choose a series of least cost with
+this bit set and add it to all others having the bit.
+The change of coefficients is invertible within the
+degree bounds because the pivot has the largest degree
+allowance among those changed. Its new coefficient
+must have zero constant term. Multiply the pivot by
+\(Z\) and raise its cost by one, removing it if the
+cost exceeds twelve. This parametrizes exactly the
+solutions through the current bit. Thus elimination of
+all the series proves injectivity of the field matrix.
+
+\paragraph{Full verification.}
+Of the \(319583\cdot608=194306464\) grids, the projection
+retained 1388276. On those, eliminate the 169 columns
+in the full degree-1229 basis. The only nonzero nullities
+are \(13-u\) on the table entries of degree \(u\).
+The coefficients in
+\path{data/degree-1229-frobenius-curves.json} give
+relations there. Their multiples by \(1,X,\ldots,X^{12-u}\)
+are independent and account for the whole kernel.
+
+Compile \path{scripts/check_1229_all_grids.cpp} with NTL
+and OpenMP and pass the executable to
+\path{scripts/check_1229_all_grids.py}. The scan advances
+\(v_j\) by taking the previous \(v_{2j}\) when available
+and by squaring otherwise. Every 257th input within a
+batch checks all powers against NTL. The Python verifier
+also checks all twelve kernels directly using binary
+integers and a different choice of pivots.
+
+Thus for every shift there is no nonidentity separated
+equation of height at most twelve, by
+Section~\ref{sec:1229-grid24} at shift nine.
+The twelve curves have genus at least four by
+Section~\ref{sec:1229-grid-genus}. In particular none
+admits a rational parametrization.

@@ -478,6 +478,10 @@ Updated 14 December 2026. Every positive degree through 1,228 has a verified pri
 
 **Under Dirichlet GRH, a common signed return on 10,168 odd prime maps determines the exact degree-1,229 root order deterministically.** The procedure uses at most 35,910 integer bases and allows one exceptional large prime. The verifier checks the recovered orders unconditionally. No such return is known for a sparse projection. [Proof](results.pdf#page=2046) · [Verifier](scripts/check_1229_deterministic_return.py)
 
+**Only twelve reciprocal pairs admit a nonidentity relation of bidegree at most $(12,12)$ between any two conjugate roots of an irreducible degree-1,229 pentanomial.** All twelve require shift nine up to exchange. The search tested 194,306,464 grids and checked the twelve kernels independently. [Proof](results.pdf#page=2050) · [Verifier](scripts/check_1229_all_grids.py)
+
+**The degree-1,229 Product root with taps $(27,50,77)$ and its inverse have order above $2^{368.017}$.** Two consecutive intervals gave five equal fingerprints and zero field matches. All planted controls passed. [Proof](results.pdf#page=2053) · [Verifier](scripts/check_1229_product_368.py)
+
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 
 **In every sufficiently large degree $n$, at least $2^{0.54429n}$ primitive binary polynomials have at most $0.219019n$ terms.** The same count holds within that many coefficient changes of any monic constant-one template. Combining two distributions and permuting their positions allows the proof to bound both Fourier generating functions at the same angle. [Proof](results.pdf#page=1122) · [Interval bounds and exact checks](scripts/check_rotated_shells.py)
