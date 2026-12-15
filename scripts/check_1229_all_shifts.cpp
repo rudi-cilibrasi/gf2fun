@@ -9,7 +9,12 @@
 #include <vector>
 
 using Word = std::uint64_t;
-constexpr int n = 1229, width = 20, words = (n+63)/64;
+#ifdef SHIFT_SIX_24
+constexpr int width=25, last_shift=6, filter_words=11;
+#else
+constexpr int width=20, last_shift=614, filter_words=7;
+#endif
+constexpr int n=1229, words=(n+63)/64;
 using Element = std::array<Word, words>;
 using Taps = std::array<int, 3>;
 
@@ -88,7 +93,7 @@ int deficit(const std::array<Element,width>& powers, const Element& f) {
 }
 
 int nullity(const std::array<Element,width> &powers, const Element &f) {
-    if (!deficit<7>(powers,f)) return 0;
+    if (!deficit<filter_words>(powers,f)) return 0;
     return deficit<20>(powers,f);
 }
 int main() {
@@ -107,7 +112,7 @@ int main() {
         for (int j : {0,taps[0],taps[1],taps[2],n}) f[j/64]|=Word(1)<<(j%64);
         std::array<Element,width> powers{};
         for (int j=0; j<width; ++j) powers[j][0]=Word(1)<<j;
-        for (int k=1; k<=614; ++k) {
+        for (int k=1; k<=last_shift; ++k) {
             for (auto &v : powers) v=square(v,taps);
             if (k<6) continue;
             int d=nullity(powers,f);

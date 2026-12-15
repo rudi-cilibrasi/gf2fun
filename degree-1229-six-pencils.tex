@@ -1,0 +1,143 @@
+\clearpage
+\section{Reading all height-24 exceptions from the support}
+\label{sec:1229-six-pencils}
+
+Let \(r\) be a root of an irreducible binary pentanomial
+\(f\) of degree 1229. For \(s\le24\) ask whether
+\[
+               A(r)=B(r^{64})
+\]
+with both rational functions nonconstant of height at most
+\(s\). Constants may lie in any finite binary extension of
+degree coprime to 1229. Choose the lexicographically smaller
+of the two reciprocal tap triples.
+
+\begin{theorem}
+The following test is necessary and sufficient.
+Require \(s\ge19\). Shift all five exponents up by the
+least \(e\in[0,11]\) putting every residue modulo 64
+in \([0,24]\). Reject if impossible. Split \(T^e f\)
+into blocks of 64 coefficients starting at the constant
+term. Require exactly two distinct nonzero block values
+and no occupied position above \(s\) within a block,
+numbering from zero.
+\end{theorem}
+
+The numbers of reciprocal classes are
+\[
+\begin{array}{c|rrrrrr}
+ s&19&20&21&22&23&24\\\hline
+ \text{first attained}&15&2&0&3&3&3\\
+ \text{total}&15&17&17&20&23&26
+\end{array}
+\]
+The second line of counts gives exactly the multiplicity of
+\(D_s-3\) in Section~\ref{sec:1229-global-grid24}.
+All other classes give \(D_s\). In each positive case
+one can choose \(B\) polynomial of degree 19, and in
+fifteen cases \(B(Y)=Y^{19}\).
+
+\clearpage
+\paragraph{Why the small blocks suffice.}
+Two different nonzero block values give two linearly
+independent polynomials in \(X\) over the binary field.
+Multiplying each by the sum of \(Y^j\) over its block
+indices \(j\) gives two products whose sum vanishes at
+\((r,r^{64})\). Taking ratios proves sufficiency.
+
+To prove necessity, consider the kernel of evaluation
+of bivariate polynomials of degrees at most 24 in each
+variable. If nonzero, take an irreducible binary factor
+\(C\) vanishing at this point. The resultant argument of
+Section~\ref{sec:1229-global-grid24} makes every kernel
+element a multiple of \(C\). Its bidegree \((a,b)\)
+satisfies \(b\ge19\). In particular its multiples have
+dimension \((25-a)(25-b)\) on the grid, and the first
+dependency in increasing order of \(25j+i\) for
+\(X^iY^j\) recovers \(C\) itself. Any nonconstant
+multiplier would increase the leading index.
+
+Over the allowed constants the kernel extends by scalars
+since the degree of \(r\) stays 1229. Thus \(C\) stays
+irreducible, since a proper factor vanishing at the point
+would have to be divisible by \(C\).
+The intersection argument of
+Section~\ref{sec:1229-global-grid24} works unchanged
+over these constants. All solutions differ by a common
+projectivity. In particular the span of the numerator
+and denominator of reduced \(B\) is fixed by coefficient
+squaring, which preserves the kernel. Its reduced row
+echelon basis is therefore binary. Use that basis by
+changing both functions projectively. Now \(A\) is binary
+too, since its coefficient conjugate has the same value
+at \(r\) and cross multiplication has degree at most 48.
+
+\clearpage
+\paragraph{Exhausting the possible denominators.}
+Write \(C=\sum C_i(Y)X^i\) and \(m=24-b\le5\).
+We have \(C_0\ne0\). Normalize \(A(0)=0\) by a common
+binary projectivity and write \(A=\beta/\alpha\),
+\(B=U/V\) in reduced form. Then
+\[
+        \alpha U+\beta V=CQ,\qquad
+        U+A V=C D,\qquad D=Q/\alpha.
+\]
+Expand in \(X\) at zero. Each \(D_i=[X^i]D\) has
+\(Y\)-degree at most \(m\), and \(U=C_0 D_0\).
+Enumerate the at most 63 nonzero choices of \(D_0\).
+The space \(L=C_0\langle 1,Y,\ldots,Y^m\rangle\)
+cannot contain \(V\). Otherwise either \(U,V\) share
+a factor or both have degree at most \(m<b\).
+
+At step \(n>0\) reduce
+\[
+   \sum_{i=1}^n C_i D_{n-i}=C_0 q+w
+\]
+by clearing the pivot positions
+\(\deg C_0+m,\ldots,\deg C_0\) in that order.
+Until the first nonzero remainder, \(D_n=q\).
+That first remainder \(v_0\) must occur by step 24
+since it marks the order of vanishing of \(A\).
+Try \(V=v_0+C_0 k\) with \(\deg k\le m\), retaining
+the smaller binary mask of \(V,V+U\). This uses
+the remaining projectivity fixing zero.
+For this and subsequent steps only \(w=0,v_0\)
+are possible, forcing respectively \(D_n=q,q+k\).
+
+\clearpage
+\paragraph{Exact checks.}
+Of 319583 grids, 44796 have nonzero kernel.
+The counts by \(b=19,\ldots,24\) are
+\[
+                  44768,\ 5,\ 3,\ 8,\ 5,\ 7.
+\]
+Exactly the first group admits the shift in the theorem.
+Its blocks give the coefficients of \(C\) in powers of
+\(Y\). The series test through \(n=63\) leaves 26 pairs
+\(U,V\). For each, elimination on
+\(r^i U(r^{64}), r^i V(r^{64})\) for \(0\le i\le24\)
+recovers a reduced pair \(\alpha,\beta\).
+In all 26 cases the cleared equation is exactly \(C\),
+the blocks have two distinct nonzero values, and both
+fractions are separable. The largest occupied position
+is the height of \(A\). Projectivity preserves heights,
+which proves necessity and the counts.
+
+The file \path{data/degree-1229-six-pencils.txt} lists
+the taps followed by the masks of \(\beta,\alpha,U,V\),
+constant coefficient first. Run
+\path{scripts/check_1229_six_pencils.py} to check the
+equations and the support rule. For completeness supply
+\texttt{--census} with the executable built from
+\path{scripts/check_1229_all_shifts.cpp} using
+\texttt{-DSHIFT\_SIX\_24}, and \texttt{--pencils}
+with the executable from
+\path{scripts/check_1229_six_pencils.cpp}.
+
+For the six additional monomial cases the option
+\texttt{--fibres} repeats the 804 tests per case of
+Section~\ref{sec:1229-q64-separated-models}.
+Exactly three more compact polynomials have maximum
+relative factor degree at most three, none at most two.
+These occur once each at taps \((1,1207,1217)\),
+\((3,8,1206)\) and \((18,20,22)\).
