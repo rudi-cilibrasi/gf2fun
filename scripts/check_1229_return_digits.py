@@ -66,10 +66,10 @@ def saturate(n, z):
     return g
 
 
-def portions(n, powers):
-    """Group covered prime powers of n by the exact order modulo the prime."""
+def portions(n, powers, *, multiplier=1):
+    """Group by the order of 3^(STEP*multiplier) modulo each covered prime."""
     m = prod(powers)
-    covered = saturate(n, pow(3, STEP*m, n)-1)
+    covered = saturate(n, pow(3, STEP*multiplier*m, n)-1)
     groups = {1: covered} if covered > 1 else {}
     for power in powers:
         q = powers[power]
@@ -77,7 +77,7 @@ def portions(n, powers):
         for d, part in groups.items():
             k = 1
             while part > 1:
-                g = saturate(part, pow(3, STEP*(m//power)*k, part)-1)
+                g = saturate(part, pow(3, STEP*multiplier*(m//power)*k, part)-1)
                 if g > 1:
                     new[d*k] = g
                     part //= g

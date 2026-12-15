@@ -1,0 +1,227 @@
+\clearpage
+\section{An eleven-factor test with an unfactored multiplier}
+\label{sec:1229-eleven-stripped}
+
+Keep \(S=2458A\), \(N=(C-1)/(2458\cdot955587)\),
+\(U=914514523901146386\) and \(Z=2226\cdot10^{12}+1\).
+For \(m\ge1\), let \(s\) be its largest divisor coprime
+to \(N\). This only requires gcds.
+
+\begin{theorem}
+Suppose \(C\) has at least eleven prime factors with
+multiplicity. The part of \(\varphi(C)\) supported on
+the primes of \(N\) has at most three prime factors,
+counting repeats. In particular, for every unit \(x\bmod C\),
+\[
+       x^m=1\bmod C\quad\Longrightarrow\quad x^{N^3s}=1\bmod C .
+\]
+If \(s\le U^2\) and \(3^{Sm}=1\bmod p\) at every prime
+\(p\mid C\), the algorithm below factors \(C\). It needs
+no factorization of \(N\), even when \(m\) contains
+arbitrarily high powers of primes of \(N\).
+\end{theorem}
+
+Consequently, under the same factor-count hypothesis, a
+verified cubing return at \(Sm\) with \(s\le U^2\) for
+any four-test survivor decides primitivity. Indeed if
+\(g=\gcd(C,3^{Sm}-1)<C\), the root order divides \(Kg\)
+and the root is nonprimitive. Otherwise use the theorem
+and prime-index tests. As in Section~\ref{sec:1229-cube-period}
+one may allow conjugacy and inversion. No qualifying return
+has been found.
+
+The proof separates the factors whose local orders contain
+primes of \(N\). Their total size and their individual
+congruences suffice for recovery by translated lattices.
+The largest case can require millions of lattice reductions.
+
+\clearpage
+\paragraph{Two local calculations.}
+For primes \(p\mid C\) write
+\[
+ b_p=\ord_p(y),\quad c_p=\ord_p(y^{C-1}),\quad
+ f_p=\ord_p(y^{N^{19}}),\quad L=3112\cdot10^{12}.
+\]
+Continue the tests of Section~\ref{sec:1229-stripped-return}
+on \(y^{C-1}\) using endpoints \((112+500i)10^{12}\),
+\(3\le i\le6\). The effective intervals are
+\[
+\begin{array}{rr}
+1611999828323720&2126252452939780\\
+2111999933428220&2626252558044280\\
+2611999796040470&3126252420656530 .
+\end{array}
+\]
+A window on \(y^{N^{19}}\) from \(H=10^7\) to \(4\cdot10^{10}\)
+covers \([9421610,46773774850]\). All four starting
+differences from one and all 62 products are units.
+Every wheel prime is below \(H\).
+Consequently
+\[
+                        c_p>L,\qquad f_p>4\cdot10^{10}.
+\]
+Indeed both orders have only primes above \(H\).
+A composite \(c_p\le L<H^3\) would be a product of two
+primes below \(L/H<19300000000\), excluded by
+Section~\ref{sec:1229-excess}. The second cutoff is below
+\(H^2\). The bound \(SZUL>2^{411}\) also improves the
+conditional two-prime period estimate of
+Section~\ref{sec:1229-stripped-return} under its original
+hypotheses.
+
+Every prime of \(N\) exceeds \(Z\) by that section.
+Since \(Z^{19}>C\), raising a unit to \(N^{19}\) removes
+the entire part of its order supported on these primes
+modulo each \(p\mid C\).
+
+\clearpage
+\paragraph{Bounding the part of the totient.}
+Let \(J=6627786902749373820769\) and put
+\[
+ T_1=2458ZL,\qquad T_i=2458Z^i\cdot4\cdot10^{10}
+                     \quad(2\le i\le4).
+\]
+If \(p-1\) contains \(i\) prime factors from \(N\) counting
+multiplicity, then \(p>T_i\). In fact let \(v\) be
+the product of the indicated \(i\) factors. We have
+\(2458b_p\mid p-1\) and \(\gcd(2458,v)=1\). Thus
+\(f_p\mid(p-1)/(2458v)\) since \(v\mid N^{19}\).
+For \(i=1\) use \(c_p\) instead since \(v\mid C-1\).
+
+If there are four occurrences among the \(p-1\), select four
+and partition them according to \(p\). The possible lists
+\((i_1,\ldots,i_k)\) are
+\[
+       (4),\ (3,1),\ (2,2),\ (2,1,1),\ (1,1,1,1).
+\]
+For each, direct comparison gives
+\(J^{11-k}\prod_j T_{i_j}>C\), a contradiction.
+Primes of \(C\) itself are coprime to \(N\), so repeated
+primes in \(C\) introduce no additional contributions to
+\(\varphi(C)\). This proves the first assertion and the
+exponent reduction by divisibility of the order.
+
+We will also count occurrences of a prime \(p\) repeatedly
+when bounding the size of a group in \(C\). The very same
+five comparisons apply to the list of factors of \(C\)
+with multiplicity. In particular there are at most three
+occurrences with \(\gcd(p-1,N)>1\). Among any two such
+occurrences, at least one has just a single prime from \(N\)
+in \(p-1\), to exponent one.
+
+\clearpage
+\paragraph{Separating the local orders.}
+Write \(d_p=\ord_p(3^{2458})\) and
+\(d'_p=\ord_p(3^{2458N^{19}})\).
+The simultaneous congruence gives \(d_p\mid Am\), hence
+\(d'_p\mid As\), since \(\gcd(A,N)=1\). Factor \(As\) using
+the known factors of \(A\) and factoring \(s\) of at most
+120 bits. Saturate \(\gcd(C,3^{2458As}-1)\), retaining
+full prime powers as in Section~\ref{sec:1229-stripped-return}.
+This collects exactly the primes with \(d_p=d'_p\).
+Call these regular and the others exceptional.
+
+Recover the regular part by Section~\ref{sec:1229-eleven-return}.
+If all primes are regular, its two alternatives use only
+the local conditions \(d_p\mid As\), which hold here.
+Otherwise a prime above \(T_1\) lies outside every regular
+group. This is stronger than the external factor bound \(F\)
+needed for groups below the large threshold there, and the
+large groups themselves still satisfy its digit estimates.
+
+Group the exceptional part by exact \(d'_p\) using the
+same order partition with base \(3^{2458N^{19}}\).
+Specifically for \(\ell^e\parallel As\) use exponents
+\(As/\ell^{e-j}\) for \(0\le j\le e\). The first successful
+\(j\) is \(v_\ell(d'_p)\). Saturate each gcd within the
+current part to retain repeats.
+
+Take any composite product \(n\) within an exceptional group
+with common \(d'\). It contains \(h=2\) or 3 factors with
+multiplicity. By the preceding comparisons one occurrence
+has only one prime from \(N\) in \(p-1\). There \(c_p\mid d'\)
+since \(b_p\mid d_p\) and that prime divides \(C-1\).
+Therefore
+\[
+   B=2458d'>B_0=2458L,\qquad p=1+Bt,\quad t>Z
+\]
+for every prime of the group. Indeed \(d_p/d'\) contributes
+at least one prime of \(N\) to every \(t\).
+
+\clearpage
+\paragraph{A bounded search for the smaller multiplier.}
+We have
+\[
+       n\le n_h=\lfloor C/J^{11-h}\rfloor,\qquad
+       n_2<2^{291}<T_1^3 .
+\]
+Thus a composite \(n\) below \(2^{291}\) has two factors
+and one above it has three. Also \(\gcd(B,n)=1\), since
+every prime in the group exceeds \(B\).
+The smallest multiplier is in
+\[
+          Z\le t\le\left\lfloor n_h^{1/h}/B_0\right\rfloor .
+\]
+The following search splits \(n\), after which we recurse on
+composite parts. Check primality first and verify the final
+product.
+
+Set \(D=24\), \(k=11\) for two factors and \(k=7\) for three.
+Starting at \(l=Z\), make consecutive integer blocks
+\([l,u]\) ending at \(\lfloor17l/16\rfloor\), truncating
+the last. Within each block take the largest integer \(X\)
+satisfying
+\[
+ D^D 2^{D(D-1)/2} n_h^{k(k+1)} X^{D(D-1)}
+                  <(B_0l)^{2kD}.
+\]
+All \(X\) are positive. For \(a=l,l+2X,\ldots\) through
+\(u\), put \(c=a+X\) and cover \([c-X,c+X]\).
+Summing \(1+\lfloor(u-l)/(2X)\rfloor\) gives
+93392 intervals for two factors and 4850248 for three.
+
+Let \(b=c+B^{-1}\bmod n\). If \(p=1+Bt\mid n\) is the
+target prime, then at \(z=t-c\) one has \(p\mid z+b\).
+Use the polynomials
+\[
+  g_i(z)=n^{k-w}z^{i-w}(z+b)^w,\qquad
+  w=\min(i,k),\quad 0\le i<D .
+\]
+Every value at that \(z\) is divisible by \(p^k\).
+
+\clearpage
+\paragraph{The lattice and translation.}
+Use the coefficient rows of \(g_i(Xz)\). Triangularity gives
+determinant \(n^{k(k+1)/2}X^{D(D-1)/2}\).
+For the first LLL vector \(v\), representing \(g(Xz)\), the
+usual LLL bound and Cauchy--Schwarz give, for \(|t-c|\le X\),
+\[
+ |g(t-c)|\le\sqrt D\,\lVert v\rVert_2
+ \le\sqrt D\,2^{(D-1)/4}
+       \left(n^{k(k+1)/2}X^{D(D-1)/2}\right)^{1/D}
+ < (B_0l)^k<p^k .
+\]
+Hence \(g(t-c)=0\). Test the integer roots after undoing
+the coefficient scaling. A proper divisor suffices.
+
+To reuse a reduced basis at the next center, substitute
+\(z+2\) for \(z\) in every scaled polynomial. On coefficient
+rows this is right multiplication by the integral matrix
+\[
+       M_{ij}=\binom ij2^{i-j}\quad (j\le i),
+       \qquad M_{ij}=0\quad(j>i).
+\]
+It has determinant one and translates the unscaled argument
+by \(2X\), exactly the increment of \(c\). Thus divisibility
+at the new target and the determinant bound are preserved.
+Restart with a fresh basis at each block boundary.
+The code also checks the integer transformation at each
+reduction and the strict evaluation bound on the vector used.
+
+Run \texttt{scripts/check\_1229\_eleven\_stripped.py} to
+check the windows, the interval counts and planted examples.
+Use \texttt{--extended} for upper-scale tests with translated
+centers and endpoints, \texttt{--replay} to regenerate the
+four new windows, or \texttt{--time} for \(m\) with optional
+\texttt{--taps}. The examples exercise both group sizes.
+They do not exhaust the worst-case interval search.
