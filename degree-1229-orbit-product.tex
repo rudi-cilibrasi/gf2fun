@@ -1,0 +1,141 @@
+\clearpage
+\section{Cubing and one additional power map}
+\label{sec:1229-orbit-product}
+
+For any degree-1229 irreducible pentanomial root \(r\),
+put \(w=r^K\), \(d=\ord(w)\), \(Y=2^{29}\).
+Let \(M(a)\) count the classes of \(w\) under cubing
+and raising to \(a\), up to inversion and conjugacy.
+Include the initial class. Write \(M_l\) for the maximum
+over \(a\) that are products of at most \(l\) primes
+through \(Y\), with repetition allowed.
+
+\begin{theorem}
+For each row the following exact truncation holds:
+\[
+                  \min(2458 M_l,B)=\min(d-1,B).
+\]
+\[
+\begin{array}{c|r|r}
+ l & T & B=2458\cdot999914523617577786\cdot T\\\hline
+5 &1155 &2838747333405067158676140\\
+7 &15015&36903715334265873062789820
+\end{array}
+\]
+\end{theorem}
+Thus for the two roots of
+Section~\ref{sec:1229-parameter-orders}, cubing and one
+further power with exponent below \(2^{145}\) suffice
+to obtain more than \(408705067797970944000\) classes.
+For the Product root of Section~\ref{sec:1229-product-368}
+one additional exponent below \(2^{203}\) suffices for
+more than \(1430432655312829808640\) classes.
+The choices can depend on the root. The argument gives
+no measured orbit size or primitivity certificate.
+
+\clearpage
+\paragraph{A short product in a finite abelian group.}
+Fix generators and select at most five distinct primes
+dividing the group exponent. A product of at most seven
+generators, allowing repetition, has order divisible
+by the full prime powers in the exponent for every
+selected prime. With at most four primes, five generators
+suffice.
+
+For a selected prime \(p\) with exact power \(p^e\)
+in the exponent, project each element to its \(p\)-part
+and multiply additively by \(p^{e-1}\).
+An element meets this requirement exactly when its
+resulting vector over \(\mathbb F_p\) is nonzero.
+Choose an inclusion-minimal sublist of generators
+whose vectors collectively meet every requirement.
+Each retained generator has a private prime at which
+only its own vector is nonzero.
+
+With no shared prime take each generator once. With
+just one shared prime, if the sum cancels there, double
+one contributing generator with no private prime two.
+This is possible since at least two generators contribute.
+It costs at most five terms when there are five primes,
+and at most four with four primes.
+
+For at least two shared primes and at least three
+retained generators, there are exactly three generators,
+three private primes and two shared ones. The two sets
+of contributing generators intersect. Vary the coefficient
+of a generator in the intersection from one through five,
+keeping the others at one. Its private prime forbids
+multiples of that prime. Each shared prime rules out at
+most one residue. If the private prime is two, use
+one, three and five, distinct modulo each shared prime.
+If the private prime is three, use one, two, four
+and five. A parity class removes at most two of these
+and every other shared prime at most one.
+Otherwise use one through four. A parity class leaves
+two choices differing by two, distinct modulo every
+odd prime. If both shared primes are odd, one is at
+least five, so together they remove at most three
+choices. This proves the bound of seven terms.
+of pairs
+modulo that prime, by the linear vector test.
+
+For clarity, the exhaustive check in
+\path{scripts/check_1229_orbit_product.py} uses this
+recursion. Take the first surviving pair \((a,b)\).
+Some remaining prime \(p\) would have to remove it
+to cover all pairs. Delete every \((i,j)\) with
+\(aj-bi=0\bmod p\), remove \(p\) from consideration,
+and recurse. The maximum absolute determinant is 15
+or 35 respectively. A larger prime can delete only
+one pair, so try one further branch deleting that pair
+alone. For the two private primes it suffices to try
+the primes smaller than the length limit and two
+distinct larger placeholders. In neither case is a cover
+possible with the remaining two or three primes.
+
+Seven is sharp for five requirements in general.
+Take two generators in the product of cyclic groups
+of orders \(7,11,2,3,5\) whose linear combination with
+coefficients \(i,j\) has coordinates
+\[
+                 i,\ j,\ i+j,\ 2i-j,\ 4i-j.
+\]
+They generate since each component is reached and the
+orders are coprime. Positive coefficients with sum at
+most six always give a zero coordinate, checked by
+the same script. Dividing out a common factor cannot
+destroy a successful pair. The pair \((1,6)\) works.
+
+\clearpage
+\paragraph{From products to the orbit.}
+Let \(H\) be generated modulo \(d\) by minus one
+and all primes through \(Y\), and let \(H_0\) use only
+minus one, two and three. Section~\ref{sec:1229-exact-orbit}
+gives
+\[
+        |H_0|>2458\cdot999914523617577786
+\]
+even modulo any prime divisor of \(d\). We have
+\(2458M(a)=|\langle H_0,a\rangle|\).
+Take \(k=4,5\) for the two rows. If an abelian quotient
+has more than \(k\) distinct primes in its exponent, its
+largest \(k\) primes have product at least \(T\), the
+product of the second through \((k+1)\)-st primes.
+Thus the lemma gives a product whose image has order
+at least the smaller of \(T\) and the quotient exponent.
+
+If \(d\) is prime use the cyclic quotient \(H/H_0\).
+We reach all of \(H\) or size at least \(B\).
+Both cutoffs are below \(B_1\) of
+Section~\ref{sec:1229-triangle}, proving the formula.
+
+If \(d\) is composite, reduce modulo a divisor consisting
+of two primes with multiplicity. The image of \(H\)
+has size above \(2^{116}\) by
+Section~\ref{sec:1229-exact-orbit}. If the image of
+\(H_0\) has size below \(B\), the quotient of these
+images has order above \(2^{116}/B>T^2\).
+It has rank at most two, as a subquotient of the units
+modulo that divisor. Its exponent therefore exceeds
+\(T\). The product lemma again yields a subgroup of
+size above \(B\), which also holds before reduction.

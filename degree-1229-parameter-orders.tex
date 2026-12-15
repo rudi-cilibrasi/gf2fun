@@ -1,0 +1,42 @@
+\clearpage
+\section{Order bounds for the minimum rational parameters}
+\label{sec:1229-parameter-orders}
+For taps \((260,583,646)\) and \((234,644,878)\),
+let \(r\) be a sparse root or its inverse. Then
+\[
+ \ord(r^K)>1004597056647412580352001,\qquad
+ \ord(r)>2^{366.2105}.
+\]
+Both bounds hold also for the following powers of the
+respective sparse roots, including the parameters and
+all displayed coordinate values from
+Sections~\ref{sec:1229-q64-parameter}
+and~\ref{sec:1229-rational-21}:
+\[
+          (323,260,8,512),\qquad (117,644,1,2048).
+\]
+Indeed every exponent is coprime to \(2^{1229}-1\).
+
+Use the rectangle of Section~\ref{sec:1229-product-368}
+with start zero, width \(11894883000\), and \(2^{35}\)
+rows. The wheel retains \(2147328000\) columns. Both
+planted tests passed in each field.
+\[
+\begin{array}{c|r|r|r}
+ \text{first tap}&\text{filter hits}&
+ \text{equal signatures}&\text{field matches}\\\hline
+260&2792669&3&0\\
+234&2788538&0&0
+\end{array}
+\]
+The next exponent is coprime to \(C\). Thus the projected
+order exceeds it, and the four prime tests give the full
+order bound. In particular the projection exceeds
+\(C^{1/12}\). By Section~\ref{sec:1229-triangle} the
+signed orbit count \(M\) for primes through \(2^{29}\)
+satisfies \(M>408705067797970944000\) in both cases.
+
+Use \path{scripts/check_1229_parameter_orders.py}
+with \texttt{--interval} and a build of
+\path{scripts/check_1229_order_interval_relations.cpp}
+for a full replay.

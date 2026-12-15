@@ -498,6 +498,12 @@ Updated 15 December 2026. Every positive degree through 1,228 has a verified pri
 
 **Exactly 26 reciprocal classes in degree 1,229 admit a nonconstant equation $A(r)=B(r^{64})$ through height 24.** A test using only the five exponents detects every case. The cumulative counts at heights 19 through 24 are 15, 17, 17, 20, 23 and 26. [Proof](results.pdf#page=2088) · [Equations](data/degree-1229-six-pencils.txt) · [Verifier](scripts/check_1229_six_pencils.py)
 
+**At shift six, exactly eight of the 44,796 degree-1,229 curves through height 24 have genus below four.** Three are rational and one is elliptic. Two new parameters and the elliptic abscissa have exactly the orders of their respective pentanomial roots. [Proof](results.pdf#page=2092) · [Genus verifier](scripts/check_1229_six_genus.py) · [Elliptic point](scripts/check_1229_six_elliptic.py)
+
+**Both minimum rational parametrizations at shifts six and eleven give degree-1,229 roots of order above $2^{366.2105}$.** Direct field tests give the same bound for the sparse roots with taps $(260,583,646)$ and $(234,644,878)$, their parameters and their inverses. [Proof](results.pdf#page=2097) · [Verifier](scripts/check_1229_parameter_orders.py)
+
+**Cubing and one additional power map suffice to recover the truncated order of a degree-1,229 sparse projection.** Taking the maximum orbit size over products of at most seven primes below $2^{29}$ works through a projected cutoff above $2^{84}$. The product length seven is sharp for the underlying five-prime group lemma. [Proof](results.pdf#page=2098) · [Verifier](scripts/check_1229_orbit_product.py)
+
 **More than $2^{613}$ primitive degree-1,229 polynomials have at most 343 terms and at most ten odd exponents.** All their odd exponents lie between 1,193 and 1,229. This improves the previous joint bound of 359 terms. The separate 295-term result allows more odd exponents. [Proof](results.pdf#page=1124) · [Verifier](scripts/check_1229_odd_343.py) · [Integer coefficients](data/degree-1229-odd-343.json)
 
 **In every sufficiently large degree $n$, at least $2^{0.54429n}$ primitive binary polynomials have at most $0.219019n$ terms.** The same count holds within that many coefficient changes of any monic constant-one template. Combining two distributions and permuting their positions allows the proof to bound both Fourier generating functions at the same angle. [Proof](results.pdf#page=1122) · [Interval bounds and exact checks](scripts/check_rotated_shells.py)

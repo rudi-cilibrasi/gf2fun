@@ -1,0 +1,207 @@
+\clearpage
+\section{Three rational curves and an elliptic curve at shift six}
+\label{sec:1229-six-genus}
+
+Among the 44796 kernel generators of
+Section~\ref{sec:1229-six-pencils}, exactly eight have
+geometric genus below four. Here are the complete lists
+up to reciprocal input.
+\[
+\begin{array}{c|l}
+g&\text{taps}\\\hline
+0&(126,662,1040),\ (189,630,693),\ (260,583,646)\\
+1&(189,646,914)\\
+2&(65,130,453),\ (130,646,971)\\
+3&(65,453,1034),\ (126,709,1099)
+\end{array}
+\]
+In particular, for \(6\le |k|\le614\), exactly five
+reciprocal classes admit
+\[
+          X(t)=r,\qquad Y(t)=r^{2^k}
+\]
+with rational functions of degrees at most 24.
+The other two classes are the first two rational tap
+sets of Section~\ref{sec:1229-grid-genus}.
+This uses Section~\ref{sec:1229-global-grid24} for
+the full shift range, with the same allowed constants.
+Exchange handles negative shifts after a change of the
+chosen root. The necessity of genus zero follows by
+elimination and L\"uroth's theorem.
+
+At shift six the first two rational cases have degrees
+\(19,24\), the last \(19,13\).
+In each case the degree of projection onto the first
+coordinate is 19. Thus a parametrization within the
+bound has degree one onto its image, since twice 19
+exceeds 24. This proves uniqueness up to projective
+change of parameter.
+
+\clearpage
+\paragraph{The two further order transfers.}
+Use the following pairs in the order of the first two
+rational cases.
+\[
+\begin{array}{c|c|r}
+ P&Q&\text{weight of }M\\\hline
+ 1+T^2&T^{10}+T^{16}+T^{19}&173\\
+ 1+T^3+T^{10}+T^{11}&T^{19}&355
+\end{array}
+\]
+Direct expansion gives
+\[
+ f(S)=P(S^{63})+S^{32}Q(S^{63}),\qquad
+ M(T)=P(T)^{63}+T^{32}Q(T)^{63}.
+\]
+For \(f(s)=0\) take \(t=s^{63}\). Then
+\[
+ X=P/Q,\qquad Y=T^{32}X,\qquad
+ X(t)=s^{32},\quad Y(t)=s^{2048}.
+\]
+This gives the desired parametrization for \(r=s^{32}\).
+Both pairs are coprime, and cancellation of the powers
+of \(T\) in \(Y\) gives degree 24 in each case.
+Since \(M(t)=0\) and \(63\) is coprime to \(2^{1229}-1\),
+\(t\) has the degree and multiplicative order of \(s\).
+Thus \(M\), of degree 1229, is its minimal polynomial.
+Both sparse roots and both parameters pass the four
+known prime tests. The remaining rational parametrization
+is in Section~\ref{sec:1229-q64-parameter}.
+
+\paragraph{Counting places.}
+Use the 176 closed-place vectors and both bounds of
+Section~\ref{sec:1229-grid-genus}. The counts retaining
+at least one candidate of genus through three are
+\[
+\begin{array}{c|rrrrrrr}
+h&4&6&8&10&12&14&16\\\hline
+\#&41908&29821&8279&2014&352&52&30 .
+\end{array}
+\]
+Fifteen are the nineteenth-power equations of
+Section~\ref{sec:1229-six-pencils}. Their genera by the
+tame branch count of Section~\ref{sec:1229-q64-parameter}
+range from 63 to 279.
+
+\clearpage
+\paragraph{Removing seven more by a prime symmetry.}
+The following survivors all fail the genus-zero place
+test. The second column gives an odd prime \(p\).
+\[
+\begin{array}{c|r}
+(67,134,648)&11\\
+(137,274,573)&29\\
+(139,773,951)&61\\
+(191,465,519)&29\\
+(196,339,641)&37\\
+(245,382,901)&29\\
+(376,587,697)&23
+\end{array}
+\]
+In each Newton polygon take a supporting edge with
+only its endpoints occupied, of lattice length
+\(l\in\{1,3,5\}\), such that the cross products of
+its edge vector with all differences from the first
+endpoint are divisible by \(p\). The verifier finds
+such an edge in every row. Divide its vector by \(l\).
+Since \(p\nmid l\), heights above this primitive direction
+are multiples of \(p\).
+
+After a unimodular monomial change and removal of a
+monomial the equation has the form
+\[
+               1+t^l+z^p H(t,z^p)=0
+\]
+with Laurent coefficients in \(t\). Over the algebraic
+closure multiplication of \(z\) by a primitive \(p\)-th
+root of unity acts faithfully on the curve. It fixes
+the smooth point \(t=1,z=0\) since \(l\) is odd.
+On the normalization this is a tame cyclic action.
+With quotient genus \(h'\) and \(b\ge1\) fixed points,
+Riemann--Hurwitz gives
+\[
+           2g-2=p(2h'-2)+b(p-1).
+\]
+For \(h'\ge1\) the right side is at least ten. For
+\(h'=0\), positivity of \(g\) forces \(b\ge3\),
+giving at least \(p-3\ge8\). Neither allows \(g\le3\).
+
+\clearpage
+\paragraph{Five small plane models.}
+For each of the remaining positive genera, apply the
+matrix \(A\) to the column vectors of exponents of the
+kernel generator. Subtract the two coordinate minima,
+then divide by \(D=|\det A|\). The entries are now
+nonnegative integers. Use these as exponents of \(U,V\).
+The columns below give the total degree, genus loss
+from rational blowups, and the first three closed-place
+counts.
+\[
+\begin{array}{c|r|rr|c}
+\text{taps}& A&d&\text{loss}&(B_1,B_2,B_3)\\\hline
+(65,130,453)&\left(\begin{smallmatrix}-1&1\\7&-5\end{smallmatrix}\right)&4&1&(2,2,1)\\
+(65,453,1034)&\left(\begin{smallmatrix}5&-3\\1&-1\end{smallmatrix}\right)&4&0&(3,2,4)\\
+(126,709,1099)&\left(\begin{smallmatrix}-7&5\\5&-3\end{smallmatrix}\right)&7&12&(4,1,3)\\
+(130,646,971)&\left(\begin{smallmatrix}5&-3\\1&-1\end{smallmatrix}\right)&6&8&(6,0,1)\\
+(189,646,914)&\left(\begin{smallmatrix}-7&9\\-1&-1\end{smallmatrix}\right)&5&5&(4,2,0)
+\end{array}
+\]
+
+Indeed \(D A^{-1}\) is integral with determinant of
+absolute value \(D\), a power of two. Substituting
+the corresponding monomials in \(X,Y\) for \(U,V\)
+recovers the original polynomial up to a Laurent unit.
+Thus the new equation is absolutely irreducible, and
+its field inside the original function field contains
+the \(D\)-th powers of both coordinates. The extension
+is purely inseparable, preserving genus over the perfect
+constants, since such subfields in one variable are
+Frobenius powers.
+
+Apply the rational blowups of
+Section~\ref{sec:1229-grid-genus} to the plane models.
+Subtracting the displayed loss from
+\((d-1)(d-2)/2\) gives the claimed genera as upper
+bounds. The closed-place test on the new models through
+degree 16 leaves just the stated genus and place data
+in each case. This accounts for all thirty survivors.
+
+\clearpage
+\paragraph{An ordinary point with abscissa of the sparse order.}
+For taps \((189,646,914)\) the last plane model gives
+\[
+ (1+U^3)V^2+U^3 V+1+U^5=0,\qquad
+ U=r^{63},\quad V=r^{-457}.
+\]
+Indeed multiplication by \(r^{914}\) gives the
+pentanomial. Set
+\[
+ W=((1+U^3)V+1)/U^3+U,\qquad
+ x=U,\quad y=UW+1.
+\]
+Then \(W^2+W=U+1/U\), so \(P=(x,y)\) lies on
+\(E_0:y^2+xy=x^3+1\). Both \(U,V\) have the full
+multiplicative order of \(r\) by coprimality.
+
+For the elliptic order use \(N_0,L\) of
+Section~\ref{sec:1229-quadratic-elliptic-orders}.
+The point \([N_0/4]P\) has abscissa zero,
+\([N_0/2]P\) is infinity, and \([N_0/p]P\) is finite
+for the three odd primes dividing \(L\). Thus
+\(\gcd(\ord(P),L)=L/2\). Also \([L]P\) is finite.
+The prime bound there gives \(\ord(P)>2^{120}\).
+The verifier uses the addition-law identities
+\[
+ x(2A)=(x(A)+1/x(A))^2,\qquad
+ x(A+B)=x(A-B)+\frac{x(A)x(B)}{(x(A)+x(B))^2}
+\]
+in projective coordinates with consecutive multiples.
+The elliptic group cardinality is coprime to
+\(2^{1229}-1\), so this point bound does not decide
+primitivity of its abscissa.
+
+Run \path{scripts/check_1229_six_genus.py} with the
+same \texttt{--census} argument as above and the
+\texttt{--points} executable of
+Section~\ref{sec:1229-grid-genus}. The point checks
+use \path{scripts/check_1229_six_elliptic.py}.
