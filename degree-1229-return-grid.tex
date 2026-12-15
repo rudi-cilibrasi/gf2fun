@@ -1,0 +1,171 @@
+\clearpage
+\section{A cubing return test covering the twelve-factor case}
+\label{sec:1229-return-grid}
+
+Write \(n=1229,\ G=2^n-1=KC\), \(J=5909630702675133211705\), and put
+\[
+ P=\left\lfloor\sqrt{C/(J+1)^{10}}\right\rfloor
+ =1013771949539741534526281159848143 .
+\]
+Let \(r\) be any four-test survivor. Suppose we are given any
+positive integer \(T\) with \(r^{3^T}=r\).
+
+\begin{theorem}
+Without factoring \(T\), one can either prove nonprimitivity
+or isolate all primes dividing \(C\) through \(P>2^{109}\)
+with failure probability below \(2^{-128}\).
+If \(\Omega(C)\ge12\), this decides primitivity with the same
+guarantee. The algorithm uses twelve random residues and
+a grid of width 717383. If \(\Omega(C)=13\), width one suffices.
+All reported decisions are exact.
+\end{theorem}
+
+This extends Section~\ref{sec:1229-return-split}, whose cutoff
+was \(1+2458\cdot2^{66}\). A return time is still needed.
+The new step measures a residual order separately for each
+random residue, using one polynomial product for many tests.
+
+Compute \(e=3^T\bmod G\) and verify \(r^e=r\).
+The order of \(r^K\) exceeds one and divides \(\gcd(C,e-1)\).
+If that gcd is proper, \(r\) is nonprimitive.
+Otherwise \(3^T=1\bmod C\), as assumed below.
+Every prime divisor of \(C\) exceeds \(J\) by
+Section~\ref{sec:1229-order-358801}. If at least twelve
+factors occur with multiplicity, two above \(P\) would give
+\(C\ge(P+1)^2(J+1)^{10}>C\).
+
+\clearpage
+\paragraph{Bounding the residual order.}
+For any prime \(p\mid C\) put \(d=\ord_p(3^{2458})\).
+We claim \(d>U=801414524366033796\).
+Indeed \(b_p=\ord_p(y)\) of
+Section~\ref{sec:1229-cubing-100} divides \(d\),
+exceeds \(E=1176\cdot10^{12}\), and is prime or exceeds
+\(10830000000^2\). If \(d\le U\), then \(b_p\) is prime
+and \(d/b_p\le681\). For \(L=\operatorname{lcm}(1,\ldots,3842)\),
+the order of \(3^{2458L}\) is then \(b_p\), impossible by
+the complete windows through \(U\) of
+Sections~\ref{sec:1229-cubing-103} and
+\ref{sec:1229-order-358701}.
+
+Since \(2458\mid p-1\), write \(p-1=2458dt\).
+For \(p\le P\),
+\[
+ t\le\left\lfloor\frac{P-1}{2458(U+1)}\right\rfloor
+ =514637208589 < B^2,\qquad B=717383.
+\]
+Write \(p-1=2^u n^v m\), \(\gcd(m,2n)=1\).
+Here \(1\le u\le49,\ 1\le v\le5\), since \(b_p\) is coprime
+to \(2n\) and \((P-1)/(2458 E)<\min(2^{49},n^5)\).
+
+Remove all factors 2 and \(n\) from \(T\) to get \(D\).
+For uniform \(a\bmod C\) set
+\[
+             x=a^D,\qquad z=x^{2^{49}n^5}\pmod C .
+\]
+At \(p\le P\) with \(a\ne0\bmod p\), the order \(h\)
+of \(z\bmod p\) is the part of the order of \(x\) coprime
+to \(2n\). Since \(d\mid T\), we have \(m\mid Dt\), so
+\(h\mid t\). This gives the grid bound.
+
+\clearpage
+\paragraph{Finding the orders simultaneously.}
+For any test residue take its gcd with the current modulus \(M\)
+and repeatedly replace the result \(f\) by \(\gcd(f^2,M)\)
+until stable. This selects the entire powers of the primes
+where the test vanishes. Remove the primes dividing \(z\)
+as one block. Test \(z^i-1\) for \(1\le i\le B\) in order,
+removing each block at its first success. In the remaining
+modulus form
+\[
+ F(X)=\prod_{i=0}^{B-1}(X-z^i),\qquad w=z^B .
+\]
+Test \(F(w^j)\) for \(1\le j\le B\). A prime dividing a
+test has \(z^{Bj-i}=1\) for some \(0\le i<B\).
+On the block extracted at step \(j\), scan those exponents
+in increasing order, removing each prime power on its first
+match. This recovers the exact order modulo each prime
+through order \(B^2\). At most thirteen blocks need this
+extra scan since \((J+1)^{14}>C\). Leave all unmatched
+primes together.
+
+For the fast evaluation write \(F=\sum c_i X^i\).
+Comparing coefficients in
+\[
+ (X-z^{B-1})F(zX)=z^B(X-z^{-1})F(X)
+\]
+gives \(c_B=1\) and, for \(1\le i\le B\),
+\[
+ c_{B-i}=c_{B-i+1}z^{i-1}\frac{z^{B-i+1}-1}{1-z^i}.
+\]
+The small-order scan makes every denominator a unit.
+Use prefix products and one inversion to obtain all inverses.
+
+\clearpage
+Set \(f(i)=i(i-1)/2\). In the product
+\[
+ \left(\sum_{i=0}^B c_i w^{-f(i)}X^{B-i}\right)
+ \left(\sum_{k=1}^{2B} w^{f(k)}X^{k-1}\right)
+\]
+the coefficient of \(X^{B+j-1}\) equals \(w^{f(j)}F(w^j)\)
+since \(f(i+j)-f(i)=ij+f(j)\).
+Use least nonnegative representatives and pack the two
+polynomials in a byte radix larger than \((B+1)(M-1)^2\)
+per coefficient. Ordinary integer multiplication now gives
+all the tests without carries between coefficients.
+
+\paragraph{Probability of separation.}
+Within each block with recovered \(h\) coprime to \(2n\),
+put \(b=x^h\). Split it by the truth values modulo each prime of
+\[
+\begin{array}{ll}
+ b^{n^5 2^i}=1 & 0\le i<49,\\
+ b^{2^{49}n^j}=2^s & 0\le j<5,\quad 0\le s<n .
+\end{array}
+\]
+Keep block membership as part of the signature. For a prime
+through \(P\), conditional on nonzero input, \(h\) depends
+only on the component of \(a\) of order dividing \(m\).
+The other two components remain independent and uniform,
+even after raising to \(Dh\). Taking \(i=u-1\) yields a
+fair bit. Taking \(j=v-1\) yields an independent uniform
+index \(s\), since 2 has order \(n\). Thus each signature
+has probability at most \(1/2458\), including the separate
+zero case of probability \(1/p\).
+
+Signatures at distinct primes are independent by the Chinese
+remainder theorem. For any pair with a prime through \(P\),
+agreement in twelve independent rounds has probability at most
+\(2458^{-12}\). The union bound gives \(78/2458^{12}<2^{-128}\).
+
+\clearpage
+\paragraph{Decision and width-one variant.}
+Intersect the partitions, prove primality of recovered prime
+bases and check the product with multiplicities.
+For each proved prime \(p\) test \(r^{G/p}\ne1\).
+A failure proves nonprimitivity. A complete split with all
+tests passing proves primitivity. Otherwise the result is
+inconclusive. Under \(\Omega(C)\ge12\) at most one prime
+is above \(P\), so separating the stated pairs suffices.
+
+If \(\Omega(C)=13\), at most one prime exceeds \(1+2458\cdot7U\)
+since \((J+1)^{11}(2458\cdot7U)^2>C\).
+At or below this cutoff write \(p-1=2458t' q\) with \(q=b_p>U\) prime by
+Section~\ref{sec:1229-order-358801}, so \(t'\le6\). Since \(q\mid T\) and \(15\mid A\mid T\)
+by Section~\ref{sec:1229-cube-period}, the part of \(p-1\)
+coprime to \(2n\) divides \(D\). Thus \(h=1\) and no grid
+beyond width one is required.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_return_grid.py} for the integer
+comparisons, 70 small grids and the planted controls.
+Use \texttt{--large} for a full-width test. Adjoin the square
+of the prime \(30878259082261\) to \(C\) and take a residue
+equal to 3 modulo \(C\) and of order \(514637651371\) modulo
+the planted prime. The last giant step recovers the entire
+square and leaves \(C\) together. This checks the grid
+independently of a sparse root.
+
+Use \texttt{--return-time} for a proposed time and
+\texttt{--short} to select width one. The default support
+is \((27,50,77)\). No actual return has been found here.
