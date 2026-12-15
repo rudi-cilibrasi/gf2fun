@@ -1,0 +1,164 @@
+\clearpage
+\section{Unrestricted joint returns when there are at least nine factors}
+\label{sec:1229-nine-split}
+
+Use \(G=2^{1229}-1=KC\), \(w=r^K\), \(d=\ord(w)>1\)
+as in Section~\ref{sec:1229-signed-split}.
+Take all prime maps through \(2^{72}\).
+
+\begin{theorem}
+If \(\Omega(C)\ge9\), any positive common signed return
+on these maps suffices for deterministic order recovery,
+with no size restriction on the return. If
+\(\Omega(C)\le8\), the same guarantee holds when the
+scaled time \(2458m\) is at most \(2^{218}\).
+\end{theorem}
+
+The proof also shows the sharper prime power criterion
+of Section~\ref{sec:1229-signed-split} throughout both
+ranges. As before the method can require an extensive
+sweep through the integer bases, and no time is supplied
+by this theorem.
+
+Put \(J=7373369697156018593965\) from
+Section~\ref{sec:1229-narrow-orders}.
+For any product \(v=pq\mid C\) of two primes with
+multiplicities, \(\Omega(C)\ge9\) gives
+\(v<C/J^7<2^{436}\). It is therefore enough to prove
+\[
+     |H_v|\ge\delta\min(v,2^{436}),\qquad
+                       \lfloor1/\delta\rfloor=2360<2458.
+\]
+Indeed the proof in Section~\ref{sec:1229-signed-split}
+shows that an unresolved pair forces
+\[
+     |H_v|\le\min((p-1)(q-1),(2458m)^2)/2458.
+\]
+For a pair dividing \(d\) the power map bound of that
+section applies when time is bounded. These observations
+give the assertions once the density estimate is proved.
+
+\clearpage
+\paragraph{Prime weights.}
+All logarithms here are to base two. With at most
+fifteen primes excluded, for \(10\le k\le72\) we claim
+\[
+          \sum_{2^k<p\le2^{72}}{}'
+                   \frac{\log p}{p}\ \ge\ 72-k-9/4 .
+\]
+For \(18\le k\le72\) the integer error estimate in
+Section~\ref{sec:1229-orbit-gap} is below \(9/4\)
+even with forty exclusions. For \(10\le k<18\) take
+\(T=2^k\). Use the same expansion of
+\(2^{-72}\log((2^{72})!)\ge72-\log e>72-3/2\),
+now computing the small prime contribution directly.
+In each case we check
+\[
+ \frac32+\sum_{p\le T}\frac{\log p}{p-1}
+              +\frac{k+2+15k}{T}-k<9/4.
+\]
+Here \((k+2)/T\) covers higher powers of primes above
+\(T\), and \(15k/T\) covers the exclusions. For the
+finite sum bound \(\log p\) by the bit length of
+\(p^{16}\) divided by sixteen, and round each summand
+up to a multiple of \(2^{-36}\).
+
+\paragraph{A count with room for forbidden primes.}
+Take \(32\le x,z\le2^{218}\). Count coprime positive
+pairs \(a\le x,b\le z\) with all prime factors at most
+\(2^{72}\). Exclude two sets of primes above 1024,
+one for each coordinate. Start with empty sets. As in
+Section~\ref{sec:1229-orbit-gap}, dividing the bound on
+one side by a prime above 1024 can add this prime to
+the exclusions on the opposite side.
+
+\clearpage
+Let \(j=\lceil\log x\rceil,\ l=\lceil\log z\rceil\).
+Expand a side only if its index is at least 78.
+Each expansion decreases that index by at least ten
+and leaves the argument above \(2^{77}/2^{72}=32\).
+Thus each side expands at most fifteen times along any
+branch, justifying the exclusion budgets.
+
+Define \(F_j=1\) through 72, with subsequent values
+\[
+  (F_{73},\ldots,F_{77})=(94,88,81,74,66)/100 .
+\]
+For \(78\le j\le218\) put
+\[
+ F_j=\min\left(F_{j-1},
+      \frac{\sum_{i=10}^{68} F_{j-i}+(3/4)F_{j-69}}{j}
+          \right).
+\]
+We claim a lower bound of \(xzF_jF_l/2\) at every
+node of the expansion.
+
+First consider the base \(j,l\le77\), ignoring the
+smoothness condition temporarily. If both arguments
+are below 512, the exclusions do nothing. Direct
+enumeration for \(32\le u,v<512\) gives at least
+\((u+1)(v+1)/2\) coprime pairs for integer bounds
+\(u,v\). Otherwise the proportion relative to \(xz\)
+is at least
+\[
+\begin{aligned}
+ 1-\tfrac1{32}-\tfrac1{512}
+   -\sum_{p\le500}p^{-2}-\tfrac1{500}
+   +(\tfrac16-\tfrac1{32})^2-\tfrac{30}{1024}
+   >\tfrac12 .
+\end{aligned}
+\]
+The positive correction restores pairs with both
+coordinates divisible by six, counted twice in the
+loss for shared primes.
+
+\clearpage
+For each dyadic interval above \(2^{72}\), primes in
+\((2^i,2^{i+1}]\) have reciprocal sum at most \(2/72\)
+by the central binomial coefficient bound
+\(\theta(2^{i+1})-\theta(2^i)\le2^{i+1}\).
+Thus smoothness costs at most
+\(a_j+a_l\) in proportion, with
+\(a_j=2\max(j-72,0)/72\).
+The base values satisfy \(F_j^2\le1-4a_j\), so
+\[
+                F_j F_l/2\le1/2-a_j-a_l
+\]
+by the arithmetic mean bound. This proves the base.
+
+For \(j\ge78\), expand the first side as described,
+interchanging if necessary. Weigh each resulting pair
+by the logarithm of the prime just used. The total
+charge on an original pair is at most \(\log a\le j\).
+After applying the inductive bound at each child, the
+count times \(j\) is at least
+\[
+      \frac{xzF_l}2\sum_{i=10}^{71} u_i F_{j-i},
+\]
+where \(u_i\) is the allowed prime weight in
+\((2^i,2^{i+1}]\). Every tail dominates the same tail
+of the sequence with ones at \(10,\ldots,68\), weight
+\(3/4\) at 69, and zeros thereafter. This follows from
+the \(9/4\) estimate. The factors \(F_{j-i}\) are
+nondecreasing in \(i\), so summing by parts proves
+the induction step.
+
+\clearpage
+\paragraph{Conclusion.}
+Take \(R=\min(\sqrt v,2^{218})\). Use the positive and
+negative reduced fractions of
+Section~\ref{sec:1229-signed-split} at bounds \(R,R/2\).
+Both arguments exceed 32, even for the negative
+fractions, by the known prime floor.
+The count yields
+\[
+      \delta=F_{218}^2/2+F_{217}^2/8,\qquad
+                      2360<1/\delta<2361.
+\]
+This proves the required separation.
+
+Run \path{scripts/check_1229_nine_split.py} for the
+prime estimates, small rectangles, rational recurrence
+and factor-count bound. With \texttt{--time} the script
+uses the raw common return and verifies any recovered
+order independently of the count hypothesis.
