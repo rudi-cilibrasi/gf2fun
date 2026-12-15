@@ -1,0 +1,194 @@
+\clearpage
+\section{At most two predecessor factors with eleven occurrences at degree 1229}
+\label{sec:1229-two-overlaps}
+
+Use \(C,S,U,J,N,F\) from Section~\ref{sec:1229-removed-orders}
+and \(R\) from Section~\ref{sec:1229-overlap-grid}.
+For an integer \(v>0\) put
+\[
+             I(v)=\sum_{r\mid N,\ r\ {\rm prime}}v_r(v).
+\]
+Thus we count all copies of a prime even if it divides
+\(N\) only once. With \(k=\Omega(C)\), write
+\(C=p_1\cdots p_k\) using primes with repetitions.
+
+\begin{theorem}
+When \(k\ge11\),
+\[
+          \sum_{j=1}^k I(p_j-1)\le2 .
+\]
+If one of the two factors is \(R\), the other must be
+different and occur at a different prime of \(C\).
+\end{theorem}
+
+For arbitrary \(k\), the following rows bound \(I(\varphi(C))\)
+and \(\max_j I(p_j-1)\) respectively.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ k&2&3&4&5&6&7&8&9&10&11&12\\ \hline
+ \text{total}&14&13&12&11&10&8&7&6&4&2&1\\
+ e&13&13&12&10&9&8&6&5&4&2&1
+\end{array}
+\]
+Consequently, for every unit \(x\bmod C\), if \(x^m=1\bmod C\)
+and \(s\) is the largest divisor of \(m>0\) coprime to \(N\),
+then \(x^{N^e s}=1\bmod C\). In particular \(e=13\)
+always suffices. Indeed the order modulo a prime power
+\(p^a\mid C\) divides \(p^{a-1}(p-1)\) and \(\gcd(C,N)=1\).
+So its part supported on primes of \(N\) divides \(N^e\)
+even after taking the lcm, while the remaining part divides \(s\).
+
+\clearpage
+\paragraph{New windows.}
+Put
+\[
+       L=22612\cdot10^{12},\qquad Z=38226\cdot10^{12}+1 .
+\]
+We verify \(c_p=\ord_p(y^{C-1})>L\) at every prime of
+\(C\) and \(r>Z\) at every prime of \(N\).
+Continue the two series of Section~\ref{sec:1229-removed-orders}
+with the same bases and endpoints
+\[
+\begin{array}{c|c|l}
+\text{modulus}&\text{endpoint}&\text{indices}\\ \hline
+ C&(112+500i)10^{12}&39\le i\le45\\
+ N&(113+500i)10^{12}&20\le i\le38 .
+\end{array}
+\]
+Each of the 24 intervals yields 20 unit products.
+The first series excludes prime orders through \(L\).
+Composite \(c_p\) exceed \(35500000000^2>L\).
+The second excludes prime orders of \(z=4^P\bmod N\)
+through \(D=(Z-1)/2\), where \(P\) contains the largest
+power at most \(H^2\) of every prime through \(H=10^7\).
+
+For \(P'\) the product of primes through 139000000, use
+\(v=z^{P'\operatorname{lcm}(1,\ldots,192)}\bmod N\).
+The starting difference from one and two products from
+\(H\) through 1920000000 are units. Every wheel prime in
+the new windows is below \(H\).
+If \(r\le Z\) were a prime of \(N\), the order of 4 would
+divide \(u=(r-1)/2\le D<192H^2\).
+If some prime \(\ell\le H\) occurs in \(u\) to a power
+above \(H^2\), its complementary factor is below 192
+and the residual power in \(u/\gcd(u,P)\) is below
+\(192\ell\). Hence \(v=1\bmod r\), impossible.
+Otherwise the order of \(z\) has primes above \(H\).
+One and prime order are excluded. Two factors have
+smaller prime below 139000000 and larger prime below
+1920000000, leaving order one or prime for \(v\), again
+impossible. Three factors exceed \(D\).
+
+\clearpage
+\paragraph{Counting.}
+Put
+\[
+ W_0=J,\quad W_1=2458ZL,\quad W_i=2458Z^i F\quad(i\ge2).
+\]
+For \(i=I(p-1)\) one has \(p>W_i\).
+Indeed for a single factor \(r\mid N\) we have
+\(2458r c_p\mid p-1\), while for two or more use
+\(f_p=\ord_p(y^{N^{19}})>F\), coprime to \(N\), as in
+Section~\ref{sec:1229-removed-orders}.
+The critical comparison is
+\[
+         W_1^3J^8>1.033\,C .
+\]
+Together with \(W_2W_1J^9>C\) and \(W_3J^{10}>C\)
+this excludes three factors in any distribution for
+\(k\ge11\).
+
+For the full table, start with \(T_0(0)=1\) and infinity
+at other indices. Compute
+\[
+       T_{j+1}(t)=\min_{0\le i\le\min(16,t)} T_j(t-i)W_i .
+\]
+Discard values at least \(C\), since \(W_{16}>C\)
+and every additional weight exceeds one. By induction
+the largest retained index after \(k\) steps bounds the
+sum with repetitions, which bounds \(I(\varphi(C))\).
+The local row uses the largest \(i\) with \(W_i J^{k-1}<C\).
+At \(k=2\) this gives 14, but \(C\) is nonsquare.
+For \(C=pq\), any prime \(r\mid N\) dividing \(p-1\)
+also divides \(q-1\) since \(C\equiv1\bmod r\).
+Thus \(W_{14}W_1>C\) excludes 14 at a single prime.
+
+\clearpage
+\paragraph{When the known predecessor prime occurs.}
+Assume \(k\ge11\) and put \(V=2458RL\).
+Since \(V^2J^9>C\), at most one occurrence has
+\(R\mid p-1\). At that prime a second copy of \(R\)
+is excluded by \(2458R^2 FJ^{10}>C\).
+A different prime \(r\mid N\) there would give
+\(2458Rr c_p\mid p-1\), since \(Rr\mid C-1\) and
+\(\ord_p(y)\mid(p-1)/2458\). This contradicts
+\(2458RZLJ^{10}>C\). This proves the theorem.
+
+Suppose there is a second occurrence, so at another
+prime \(q\) we have \(r\mid q-1\) for a prime \(r\mid N\).
+Then
+\[
+ p=1+2458R c_p t,\qquad q=1+2458r c_q u,\qquad
+ tu\le\left\lfloor\frac C{VW_1J^9}\right\rfloor=87 .
+\]
+In particular, given any cubing return \(m\) as in
+Section~\ref{sec:1229-overlap-grid}, one can recover
+the exact root order with failure probability below
+\(2^{-128}\) without searching the odd exponents.
+
+To see this, keep the original \(g=\gcd(C,3^m-1)\).
+At each prime \(l\mid g\) put
+\[
+   D_l=\gcd(l-1,2458mN^2),\qquad h_l=(l-1)/D_l .
+\]
+At the two selected primes when present, \(h_l\) is at
+most 87 since \(c_l\mid m\). At any other prime of \(g\)
+use \(D_l>2458U\) and
+\[
+      h_l\le\left\lfloor\frac C{VW_1J^8\cdot2458U}\right\rfloor=257 .
+\]
+
+\clearpage
+Use \(mN^2\operatorname{lcm}(1,\ldots,257)\) inside
+the partition of Section~\ref{sec:1229-arbitrary-return}.
+After removing powers of 1229 and including the factor
+two as there, every sample has order a power of 1229
+modulo each prime of \(g\). Thus all projected samples
+are one at each prime. The single block with label
+\(t=1\) goes directly to the fourteen independent
+root-of-unity comparisons, with the same error estimate.
+
+For two occurrences with no requirement on \(R\), the
+27-bit search of Section~\ref{sec:1229-overlap-grid}
+can now use 26 bits, since
+\[
+                W_1^2(2458U2^{26})^2J^7>C .
+\]
+Both procedures keep the original \(g\) for the order
+calculation. Neither occurrence condition is known to hold.
+
+\paragraph{Period consequences.}
+All 639144 survivors have cubing period above
+\(SL>2^{303.430}\).
+If \(\omega(C)=2\), Section~\ref{sec:1229-short-classes}
+gives \(M>L^2\) with the new \(L\) as well, since two
+coprime local orders exceed \(L\). Hence the primitive
+period exceeds \(2^{357.758}\) in that case.
+The three primitive period bounds involving \(Z\) from
+Section~\ref{sec:1229-removed-orders}, with the respective
+hypotheses there, become
+\[
+ SZU^2>2^{423.666},\qquad SZUL>2^{418.255},\qquad
+ SZ^2UF>2^{469.426}.
+\]
+In these comparisons increasing \(L,Z\) preserves the
+strict size inequalities and only decreases the upper
+bounds on local multipliers.
+
+Run \path{scripts/check_1229_two_overlaps.py} to check
+the products, table, comparisons and planted recoveries.
+Use \texttt{--replay} to regenerate all 25 windows.
+Use \texttt{--time} with the raw return and \texttt{--taps}
+with three interior exponents for the 26-bit search.
+Add \texttt{--direct} for the case involving \(R\)
+and another occurrence.
