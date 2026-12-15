@@ -1,0 +1,206 @@
+\clearpage
+\section{A product bound for the two primes in a shortened return}
+\label{sec:1229-stripped-lists}
+
+Keep \(C,S,U,V,J\) from Section~\ref{sec:1229-bridge}.
+Let \(N=(C-1)/(2458\cdot955587)\). For a positive integer
+\(m\), remove every prime power supported on primes of \(N\)
+to obtain \(s\), using repeated gcds. Write
+\[
+  W=366333312000000018112000000000000 .
+\]
+
+\begin{theorem}
+Assume \(\Omega(C)=12\), \(\omega(C)\ge11\), and
+\[
+      3^{Sm}=1\pmod p\quad\text{for each prime }p\mid C,
+      \qquad s\le U^2 .
+\]
+There exist primes \(q,c,r\) and positive integers \(h,u\)
+such that
+\[
+ \begin{gathered}
+ s=hqc,\quad h\le135,\quad q>U,\quad
+ r\mid\gcd(m,N),\quad c\nmid N,\\
+ 7112\cdot10^{12}<c\le164570221024258694,\\
+ 2226\cdot10^{12}+1<r\le51509183352080992,\quad
+ rc\le W .
+ \end{gathered}
+\]
+One factor of \(C\) equals \(1+2458rcu\) with \(u\le173\).
+The other eleven are of the form \(1+2458qt_i\) with
+\(t_i\le6765\).
+\end{theorem}
+
+This is a necessary condition. In particular, separate
+lower bounds on \(r\) and \(c\) whose product exceeds
+\(W\) would exclude the entire case. The product bound
+uses 635 integer polynomials with no integer roots.
+Their certificates can be checked without lattice reduction.
+
+\clearpage
+\paragraph{Locating the overlap.}
+Write \(a_p=\ord_p(3^S)\), \(b_p=\ord_p(y)\) and
+\(c_p=\ord_p(y^{C-1})\) as in
+Section~\ref{sec:1229-stripped-return}. Use
+\[
+  L=7112\cdot10^{12},\qquad Z=2226\cdot10^{12}+1 .
+\]
+By Section~\ref{sec:1229-joint-orders}, every \(c_p>L\),
+every composite \(c_p>35500000000^2\), and every prime
+of \(N\) exceeds \(Z\).
+
+If all \(a_p\) were coprime to \(N\), then all would
+divide \(s\). The proof in Section~\ref{sec:1229-bridge}
+up to the prime power congruences uses only these local
+divisibilities. It gives eleven primes with shared order
+\(q>U\) and the exceptional factor with its large prime
+\(R_j\). The exclusions for distinct primes there and
+for one duplicate in Section~\ref{sec:1229-repeat}
+use only the factorization and size bounds. Thus they
+also apply to this local hypothesis, a contradiction.
+
+Choose \(p_*\) with a prime \(r\mid\gcd(a_{p_*},N)\)
+and put \(c=c_{p_*}\). Then \(r\mid m\) and
+\(rc\mid a_{p_*}\), since
+\(c\mid a_{p_*}/\gcd(a_{p_*},N)\).
+Hence \(p_*=1+2458rcu\) for some \(u\ge1\).
+With \(D=2458ZL\), we have
+\[
+        p_*>D,\qquad D^2J^{10}>C,\qquad D(2^{76})^{11}>C .
+\]
+There is exactly one occurrence above \(D\), so all
+other factors have \(a_p\mid s\), and the least prime
+\(p_0\) of \(C\) is below \(2^{76}\).
+
+\clearpage
+\paragraph{The common prime.}
+As in Section~\ref{sec:1229-bridge}, \(q=b_{p_0}\)
+is prime and \(d_{p_0}/q<2744\), where
+\(d_p=\ord_p(3^{2458})\). Thus \(q\) is the order
+at \(p_0\) of the base used for the complete windows,
+so \(q>U\). We have \(q\mid s\) and \(s/q<U\).
+Since \(q\) is prime and \(c_{p_0}>1\), \(q\nmid C-1\).
+
+If some other \(p\ne p_*\) has \(q\nmid a_p\),
+then \(a_p\mid s/q<U\). Section~\ref{sec:1229-bridge}
+would give \(p>2458\cdot36202654120499\cdot11204252462017780\).
+This bound alone is smaller than \(D\). However its
+product with \(DJ^{10}\) exceeds \(C\), again impossible.
+Consequently the eleven occurrences outside \(p_*\) have
+the form \(1+2458qt_i\). Also \(q\nmid p_*-1\), by
+multiplication modulo \(q\).
+
+Write \(A=\prod_i t_i\). For eleven distinct multipliers
+or ten with a duplicate, Section~\ref{sec:1229-repeat}
+and the distinct case of Section~\ref{sec:1229-one-prime}
+give \(A\ge87178291200\). Thus
+\(D(2458V)^{11} A>C\) gives \(q<V\).
+The prefix conditions restrict \(a=q\bmod60\) to
+\(11,13,23,29,41,43,53,59\). Hence
+\[
+  A\ge609851773440,\qquad A/\max_i t_i\ge15637224960 .
+\]
+Since \(uA<C/(D(2458U)^{11})<105786503356736\),
+we obtain the bounds on \(u,t_i\).
+
+\clearpage
+\paragraph{Suppose now that \(rc>W\).}
+We have
+\[
+       u A(q/U)^{11}<\frac{C}{2458W(2458U)^{11}}
+                          <4571626672132.
+\]
+Put \(M=4571626672131\). The minimum \(8131356979200\)
+for eleven distinct multipliers is too large, so there
+is exactly one duplicate. Each multiplier is below 300.
+
+For each allowed \(a\), generate ten distinct increasing
+positive multipliers below 300 satisfying
+\[
+     1+2458at\equiv\pm1\bmod8,\qquad
+     \gcd(1+2458at,15)=1.
+\]
+Prune a prefix if the smallest completion, duplicating the
+first entry, has product above \(M\). At each full list
+try all choices of the duplicate keeping \(A\le M\).
+Set \(d=\prod_i(1+2458at_i)\bmod120\).
+Use the least positive \(v\) with
+\[
+       d(1+2458vz)\equiv C\pmod{120}
+\]
+for some unit \(z\bmod60\). The true \(u\) works with
+\(z=rc\bmod60\) since every prime factor of \(c\)
+exceeds \(10^7\). Thus \(v\le u\).
+Keep only \(vA\le M\), and as before exclude lists
+covering all nonzero residues modulo 7.
+There are 635 remaining lists, all with \(a=13\).
+
+\paragraph{An integer root for each possible divisor.}
+For each list take the least \(l>U\) congruent to \(a\)
+modulo 60 and put
+\[
+       H=\left\lfloor\left(\frac{C}{2458^{12}WvA}\right)^{1/11}
+                \right\rfloor .
+\]
+We need \(l\le q\le H\). Choose a center \(b\equiv a\bmod60\)
+and radius \(X\ge1\) so that every such candidate has
+\(q=b+60x\) for some integer \(|x|\le X\).
+
+\clearpage
+For this \(x\) we need
+\[
+   f(x)\mid C,\qquad f(Y)=\prod_i(1+2458t_i(b+60Y)).
+\]
+Normalize \(f\) modulo \(C\) by the inverse of its leading
+coefficient, obtaining a monic integer polynomial \(F\).
+Thus \(f(x)\mid F(x)\). The stored polynomial
+\(g(Y)=\sum_i g_iY^i\) and integer \(m'\ge1\) satisfy
+\[
+ \begin{split}
+ g &\in (C,F)^{m'}\subset\mathbb Z[Y],\\
+ 0<\sum_i |g_i|X^i &<
+           \left(\prod_i(1+2458t_i l)\right)^{m'} .
+ \end{split}
+\]
+For membership divide successively by \(F\), requiring
+the remainders divisible coefficientwise by
+\(C^{m'},C^{m'-1},\ldots,C\). Hence \(f(x)^{m'}\mid g(x)\).
+The second inequality gives \(|g(x)|<f(x)^{m'}\), so
+\(g(x)=0\). For every list we find a prime through 73
+modulo which \(g\) has no root. This proves \(rc\le W\).
+
+\paragraph{Finishing the bounds.}
+Now \(c\le W/Z<\min(U,35500000000^2)\), so \(c\)
+is prime, and \(r\le W/L\). As \(b_{p_*}\mid rcu\)
+and \(u\le173\), we have \(b_{p_*}\mid rc\).
+If \(c\mid N\), this would give \(b_{p_*}\mid N^2\),
+contradicting the unit test on \(y^{N^2}-1\) from
+Section~\ref{sec:1229-stripped-return}. Thus \(c\mid s\),
+and \(s=hqc\) gives \(h<U/L\), as claimed.
+In particular \(Sm>SZUL>2^{412.484}\) in the theorem.
+
+\clearpage
+\paragraph{Finding and checking the certificates.}
+For dimension \(d\) take the coefficient vectors of
+\[
+        C^{m'-k} F(XY)^k (XY)^{i-11k},\qquad
+        k=\min(m',\lfloor i/11\rfloor),\quad 0\le i<d .
+\]
+Reduce this lattice with \texttt{flatter}, read the first
+vector and undo the column scaling by \(X^i\).
+The numbers of accepted certificates are
+\[
+\begin{array}{c|rrr}
+ (m',d)&(2,37)&(3,50)&(4,61)\\\hline
+ \text{Lists}&34&533&68
+\end{array}
+\]
+The verifier uses only the exact tests above. No bound
+on the quality of the reduction is required.
+
+Run \path{scripts/check_1229_stripped_lists.py} with
+Python, python-flint and gmpy2 to enumerate the lists
+and check the archive. With \texttt{flatter} available,
+\texttt{--regenerate 1} also attempts a fresh polynomial
+for the second list, counting from zero.
