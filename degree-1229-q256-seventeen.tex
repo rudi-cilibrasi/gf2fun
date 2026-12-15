@@ -1,0 +1,67 @@
+\clearpage
+\section{Using six cubic families after seventeen trace classes}
+\label{sec:1229-q256-seventeen}
+
+\begin{theorem}
+The product and Seroussi roots together require at most
+40263844 degree-32 inputs and the same 699252 linear norms.
+\end{theorem}
+
+\paragraph{Cost of stopping earlier.}
+In Section~\ref{sec:1229-q256-restart}, the final class
+introduced 1125388 parameters of which 594090 could be
+recovered. Omitting it therefore saves 531298 inputs
+at the source stage. We show that the increase in inputs
+needed later is only \(229775-34708=195067\), giving
+a net saving of 336231.
+
+Stop immediately after class 3 and discard the 138024
+pending short rows. There are 48528149 source parameters,
+8494080 recovered parameters and 71135245 short pivots.
+Thus 17108056 unresolved labels fall into
+\[
+   134215680-48528149-71135245=14552286
+\]
+free components. Keep their signed substitutions intact.
+Use the same pole equations and cubic pencils as before,
+extending the quadratic coefficient of the numerator
+through byte 37. The cumulative counts include every
+occurrence even when several labels share a representative.
+
+\clearpage
+\[
+\begin{array}{l|r|r}
+ &\text{rows}&\text{cumulative occurrences}\\\hline
+\text{poles}&15807211&132683104\\
+a=32&2920917&155304634\\
+a=33&2918798&177856231\\
+a=34&2917166&200450195\\
+a=35&2921346&223055383\\
+a=36&2919660&245652126\\
+a=37&2916085&268238488
+\end{array}
+\]
+\paragraph{Certificate.}
+Number the representatives from zero by increasing binary
+mask. Supply the entries indicated by the 229775 set bits
+of \path{data/degree-1229-q256-seventeen.bin.gz}, with
+the low bit first in each decompressed byte. Including
+these inputs, solving rows with one unavailable occurrence
+reaches 14549296 representatives. Thus the number solved
+from the displayed systems alone is
+\[
+                14549296-229775=14319521 .
+\]
+Each such step has a unit coefficient by
+Section~\ref{sec:1229-q256-cubic}.
+
+The remaining 2990 representatives all have isolating
+pencils by the search in that section. Their first
+successful codes sum to 4806097. Consequently the
+input count beyond the linear norms is
+\[
+             48528149-8494080+229775=40263844 .
+\]
+This leaves both root orders open. To verify the counts,
+use \path{scripts/check_1229_q256_cubic.py} with
+\texttt{--classes 17} and the same replay directories.

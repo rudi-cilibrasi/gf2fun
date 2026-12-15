@@ -1,9 +1,9 @@
-"""Verify the degree-1229 reduction with cubic pencils after 19 or 18 trace classes.
+"""Verify the degree-1229 reduction with cubic pencils after 19, 18 or 17 trace classes.
 
 Build target, block, coverage and trace as in the preceding trace replay.
 Pass their paths, then the bulk, paired, coverage and completion directories
 and the --output directory of the scored trace replay. Use --hits for
-previously scanned cubic files. Use --classes 18 for the additional inputs.
+previously scanned cubic files. Use --classes 18 or 17 for the additional inputs.
 Requires a little-endian host.
 """
 import argparse
@@ -21,6 +21,8 @@ HITS = (
     '021124c8f74dc0613e8a1f15acebd07182eb37120218a349b0e5cd66aec0f73e',
     '6cbfe994d83ee946631be85f790a3705deac090edfac8c0fb3a82b07a5f17b63',
     '0829b4ad8208772e0dc0ab5dcc1a8492aa72b92890f2fbbae5fec5388ed1ec1b',
+    '38890cf6d6c725fe895e937c3c7fbe8906139fb22f978fc35ca2c7101fa05080',
+    'dfa41680fa8120e23d58deb250f78d31f7f7ba3fe1fbceb65842e12145ca35e7',
 )
 
 EXPECTED = {
@@ -39,11 +41,39 @@ EXPECTED = {
             'supplied 34708',
             'pivots 12222284 remaining 3039',
             'isolated 3039 code sum 4813363 left 0'],
+    17: [
+            'columns 14552286 poles 132683104',
+            'cubic 2920917 cumulative 155304634',
+            'cubic 2918798 cumulative 177856231',
+            'cubic 2917166 cumulative 200450195',
+            'cubic 2921346 cumulative 223055383',
+            'cubic 2919660 cumulative 245652126',
+            'cubic 2916085 cumulative 268238488',
+            'supplied 229775',
+            'pivots 14549296 remaining 2990',
+            'isolated 2990 code sum 4806097 left 0'],
 }
+
+# Signed forest, quartic table and projected pole rows.
+PROJECTIONS = {
+    17: (
+        '1026e7f8d6988b3806e4147bb2cdf7a4c5498547b0d8c25412e765c152fd990e',
+        '41a9263647fe8630b4a3b927ee443eee7330ad5de0a4ac975d524fdb592a8100',
+        '80f870682a65709692bae0650b0a0d0ba4d999b3412673ade26547d6ce10c260'),
+    18: (
+        '45b53b921c47d0bdfb851f9db5283b7e5b9e81b2379611e7bf81dce7caa98eef',
+        '48b3f4bc8143dbcf9ce3d19517b834e87aa7ad96fd94cd1d4e9a0da5ee7b89ed',
+        'e6c4d8b8af2aafc070c894c86c7bf9676ffd357425ec658d44569c80726dbe77'),
+    19: (
+        'd5ab6699e613a116c75218b9a061bb593b65de5f5e5814b2e90ece91ffd9e785',
+        'c9f2d9b78fc4dcfd523ccaac9c4974bdaef9ee2b95d591c97a9c45d8893631f6',
+        'ae12ba23792ec7afe7ef7a65e9774bc924d4ef57585cb300d4a3ff2d54b3ae93'),
+}
+COUNTS = {17: (48528149, 8494080), 18: (49653537, 9088170), 19: (50648376, 9672305)}
 
 
 def run(args, path):
-    shorter = args.classes == 18
+    shorter = args.classes < 19
     paired, extra = args.paired/'equations', args.coverage/'extra'
     cubic, full = args.bulk/'equations', args.completion/'full'
     table, block = args.scored/'table', args.scored/'block'
@@ -64,19 +94,16 @@ def run(args, path):
     output = subprocess.check_output([args.trace.resolve(), '--components', roots, '--ordered',
                                       cubic, full, table, block, path/'tags', *streams], text=True)
     print(output, end='', flush=True)
-    check_digest(roots, '45b53b921c47d0bdfb851f9db5283b7e5b9e81b2379611e7bf81dce7caa98eef'
-                 if shorter else 'd5ab6699e613a116c75218b9a061bb593b65de5f5e5814b2e90ece91ffd9e785')
+    check_digest(roots, PROJECTIONS[args.classes][0])
     parameters = sum(int(z.split()[3]) for z in output.splitlines() if z.startswith('class '))
-    if (parameters, recovered) != ((49653537, 9088170) if shorter else (50648376, 9672305)):
+    if (parameters, recovered) != COUNTS[args.classes]:
         raise ArithmeticError('source parameter count')
     labels, rows = path/'labels', path/'rows'
     subprocess.run([args.cover.resolve(), '--tail', paired, extra, table, roots,
                     labels, rows], check=True)
-    check_digest(labels, '48b3f4bc8143dbcf9ce3d19517b834e87aa7ad96fd94cd1d4e9a0da5ee7b89ed'
-                 if shorter else 'c9f2d9b78fc4dcfd523ccaac9c4974bdaef9ee2b95d591c97a9c45d8893631f6')
-    check_digest(rows, 'e6c4d8b8af2aafc070c894c86c7bf9676ffd357425ec658d44569c80726dbe77'
-                 if shorter else 'ae12ba23792ec7afe7ef7a65e9774bc924d4ef57585cb300d4a3ff2d54b3ae93')
-    digests = HITS if shorter else HITS[:2]
+    check_digest(labels, PROJECTIONS[args.classes][1])
+    check_digest(rows, PROJECTIONS[args.classes][2])
+    digests = HITS[:sum(line.startswith('cubic ') for line in EXPECTED[args.classes])]
     if not args.hits:
         subprocess.run([args.target.resolve(), '--cubic', '32', str(32+len(digests)),
                         path/'hit'], check=True)
@@ -87,7 +114,8 @@ def run(args, path):
         hits.append(hit)
     inputs = 0
     if shorter:
-        cert = Path(__file__).resolve().parents[1]/'data/degree-1229-q256-inputs.bin.gz'
+        name = 'inputs' if args.classes == 18 else 'seventeen'
+        cert = Path(__file__).resolve().parents[1]/f'data/degree-1229-q256-{name}.bin.gz'
         supplied = path/'supplied'
         bitmap = gzip.decompress(cert.read_bytes())
         supplied.write_bytes(bitmap)
@@ -106,6 +134,6 @@ if __name__ == '__main__':
     for name in ('target', 'block', 'cover', 'trace', 'bulk', 'paired', 'coverage',
                  'completion', 'scored', '--hits'):
         parser.add_argument(name, type=Path)
-    parser.add_argument('--classes', type=int, choices=(18, 19), default=19)
+    parser.add_argument('--classes', type=int, choices=sorted(EXPECTED), default=19)
     with tempfile.TemporaryDirectory() as tmp:
         run(parser.parse_args(), Path(tmp))
