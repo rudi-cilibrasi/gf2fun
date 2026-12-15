@@ -1,0 +1,174 @@
+\clearpage
+\section{Reducing all three quartic roots from relative degree 57 to 19}
+\label{sec:1229-additive-quartics}
+
+For the three roots \(r_i\) of Section~\ref{sec:1229-quartic-ray}
+we now give individual logarithm equations in the field of the
+certified generator \(g\). These use an additive quartic over
+an extension of the constants. Write \(G=2^{1229}-1=KC\),
+\(q=1024\), \(H_0=T^5+T^2+1,\ H_1=T^3+T\),
+\(R=H_0/H_1\), so \(g=R(g^q)\).
+Use \(L=\log_g\bmod G\) and \(h=L(H_1(g))\).
+Relative degrees without further qualification are over
+\(\mathbb F_{2^{20}}\).
+
+\begin{theorem}
+Each sparse order reduces to one relative-degree-57 logarithm
+plus a known offset. Each of these three logarithms in turn
+admits a signed expression using only relative-degree-19
+logarithms and known terms. With occurrences counted before
+collecting repetitions the data are
+\[
+\begin{array}{c|r|rr|r}
+ i&\text{taps}&j&s&\text{occurrences}\\\hline
+ 1&(293,343,786)&1217&786422&3702340\\
+ 2&(295,418,762)&183&230056&4760150\\
+ 3&(314,355,396)&858&354322&4759123
+\end{array}
+\]
+\end{theorem}
+
+\paragraph{Initial reduction.}
+For the indicated conjugate and shift the certificate gives
+\[
+           r_i^{2^j}g^s V(g)=P(g)U(g),\qquad
+           (\deg V,\deg P,\deg U)=(60,1140,40).
+\]
+Here \(P\) is binary irreducible, while all factors of \(UV\)
+have degrees dividing 20. The verifier checks the complete
+logarithms of those factors by direct powers. The search of
+Section~\ref{sec:1229-degree57} finds the rows at indices
+\(6487879,1897759,2923420\). Put
+\(e=L(U(g))-L(V(g))-s\). Since each root passes the four known
+prime tests,
+\[
+       \operatorname{ord}(r_i)=
+       G/\gcd(C,e+L(P(g))).
+\]
+Only the residue of the latter logarithm modulo \(C\) is needed.
+
+\clearpage
+\paragraph{A cubic over larger constants.}
+Let \(k=\mathbb F_{2^{380}}\). A root \(\alpha\) of \(P\)
+has degree three over \(k\). Write \(D\) for its monic cubic
+and \(N\) for coefficient norm from \(k\) to the binary field.
+Then \(N(D)=P\). For a polynomial \(A\) write \(A^{[q]}\)
+for the result of raising just the coefficients to power \(q\).
+Seek
+\[
+ \begin{aligned}
+ A(T)&=a_0+a_1T+a_2T^2+a_4T^4,\quad a_j\in k,\\
+ A(R(\alpha))&= A^{[q]}(\alpha).
+ \end{aligned}
+\]
+The second line is binary linear on \(1520\) bits with at most
+\(1140\) independent conditions. Thus there are at least
+\(2^{380}\) solutions. This dimension bound alone does not
+guarantee suitable splitting. We sampled the kernel, keeping
+\(a_1 a_4\ne0\) and requiring \(A+A(0)\) to split over \(k\).
+With
+\[
+ S=A^q+A,\qquad J=H_1^4(A(R)+A^{[q]})=DE
+\]
+we further required \(E\) to divide \(T^{2^{1520}}+T\).
+This last test uses the \(2^{380}\)-power map modulo \(E\)
+and two modular compositions squaring that map.
+
+For any root of \(S\), its image under \(A\) belongs to
+\(\mathbb F_q\subset k\). Its \(k\)-Frobenius conjugate
+differs from it by a root of \(A+A(0)\). A second Frobenius
+therefore returns to the original root.
+Independently the verifier constructs the entire affine
+solution space of \(S=0\) over \(\mathbb F_{2^{760}}\).
+Its binary dimension is twelve, accounting for all \(4096\)
+roots. In every row the binary minimal polynomials give
+\(1024\) single roots of degree \(380\) and \(1536\) pairs
+of degree \(760\), with no further identifications.
+Thus \(N(S)\) is the product of these \(2560\) irreducibles.
+The leading coefficient has norm one.
+
+\clearpage
+\paragraph{The compact factors.}
+The binary norm of \(E\) has degree \(17\cdot380=6460\).
+It is squarefree. The numbers \(a,b,c\) of its factors of
+binary degrees \(380,760,1520\), respectively, and the last
+halving counts are
+\[
+\begin{array}{c|rrr|r|r}
+ i&a&b&c&\text{last lines}&m_i\\\hline
+ 1&3&3&2&3597&1835301601280\\
+ 2&1&2&3&4625&2650946928640\\
+ 3&3&1&3&4624&3058968821760
+\end{array}
+\]
+Substitution at \(g^q\) and application of the coefficient
+norm give the directly verified identity
+\[
+              (P(g)N(E)(g))^q=H_1(g)^{1520q} N(S)(g).
+\]
+Thus after multiplying the logarithm equation for \(r_i^{2^j}\)
+by \(q^3\), the scalar is \(q^3e+1520q^3h\). The weights on
+the factors of \(N(S)\) and \(N(E)\) are \(q^2,-q^3\).
+
+Halve each factor of degree \(1520\) and then each occurrence
+of degree \(760\). In a halving with parent degree \(2d\)
+and incoming weight \(w\), add \(wdh\) to the scalar and
+use \(1025\) children of weight \(w/q\) and four of weight
+\(-w\), as in Section~\ref{sec:1229-degree56}. The first
+halving contributes \(-760cq^3 h\). The \(1536+b+1029c\)
+last lines contribute
+\[
+              380q^2\bigl(1536-qb-c(1025-4q)\bigr)h .
+\]
+Every last child has binary degree \(380\). This gives the
+claimed \(1024+1536\cdot1029+a+1029b+1029^2c\)
+occurrences and the final equation
+\[
+ 2^{j+30}L(r_i)=q^3e+m_i h+\sum_F w_F L(F(g))\pmod G.
+\]
+Since \(380/20=19\), every term in the sum is the logarithm
+of a coefficient norm of relative degree 19.
+
+\clearpage
+\paragraph{Effect on the order tests.}
+Write \(z\) for the successive scalar exponents, including
+zero before the initial reduction. Their list is
+\[
+ 0,\quad q^3e,\quad q^3e+1520q^3h,\quad
+ q^3e+(1520-760c)q^3h,\quad q^3e+m_i h .
+\]
+The second and fourth are equal for \(i=1\). On removing
+that duplicate there are four entries in the first row and
+five in each other row. The verifier checks every difference
+of distinct entries is a unit modulo \(G\), and all products
+\(r_i^{2^{j+30}}g^{-z}\) pass the four known prime tests.
+Thus in each row the products have pairwise coprime indices
+and any two generate the full multiplicative group. The
+final scalar is a unit, so the index of the final product
+divides the order of the sparse root. This still leaves
+the individual sparse order open.
+
+\paragraph{Reproduction.}
+Run \path{scripts/check_1229_additive_quartics.py} with
+\texttt{--quartics}, \texttt{--dyadic} and \texttt{--lines}
+for builds of
+\path{scripts/check_1229_additive_quartics.cpp},
+\path{scripts/degree_1229_dyadic.cpp} and
+\path{scripts/check_1229_product_lines.cpp} respectively.
+Use \texttt{--jobs} for parallel checking.
+The archive \path{data/degree-1229-additive-quartics.json}
+records the sparse roots as binary masks in \(g\), the
+initial search rows, the four coefficients in increasing
+exponent order as masks in \(\alpha\), and the line indices
+in increasing parent mask order at each level.
+
+The quartic checker reconstructs the quadratic extension of
+\(k\) by taking a degree-380 element of absolute trace one
+and substituting \(T^2+T\) into its binary minimal polynomial.
+It finds the source roots by linear algebra in this extension
+and computes the residual norm by multiplying conjugates.
+For the last pencils the maximal proper subfields have binary
+degrees \(20,76,190\). The eliminant and residual tests of
+Section~\ref{sec:1229-product-lines} applied at these three
+degrees certify all the last occurrences without storing their
+individual masks.
