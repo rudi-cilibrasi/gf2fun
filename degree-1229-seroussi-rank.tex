@@ -1,0 +1,98 @@
+\clearpage
+\section{The minimum pencil degree for the first Seroussi septic}
+\label{sec:1229-seroussi-rank}
+
+Starting at the degree-56 norm of Section~\ref{sec:1229-seroussi-56},
+choose the smallest child mask at each of three halvings with line
+indices \(21,59,33\). Each child has source multiplicity one and
+residual multiplicity zero. The last mask is
+\[
+ D=\mathtt{1006083165445b43bf7ec1510b3f3def3cc9}.
+\]
+Over \(k=\mathbb F_{q^2}\), \(q=1024\), the septic
+\(p=(71134,533957,138599,37318,112195,163485,366862,1)\)
+has coefficient norm \(D\). Use the basis and \(H_0,H_1,g\)
+of Section~\ref{sec:1229-product-septic}.
+
+For a Hermitian matrix \(M\) of size \(m+1\) set
+\[
+ S_M=\sum_{i,j=0}^m M_{ij}T^{i+qj},\qquad
+ J_M=\sum_{i,j=0}^m M_{ij}H_0^i H_1^{m-i}T^j .
+\]
+\begin{theorem}
+The least \(m\) admitting a rank-two \(M\) with \(p\mid J_M\)
+is four. There is such a pencil for which \(J_M/p\) has
+factor degrees \(1,1,1,2,2,4,6\).
+\end{theorem}
+
+\begin{proof}
+Expand the remainder modulo \(p\) in the basis \(1,Z\) over
+\(\mathbb F_q\). For \(m=3\) the fourteen scalar rows have rank
+fourteen on the sixteen Hermitian coordinates. Write \(A,B\) for
+a kernel basis. The sixteen order-three minors of \(A+tB\)
+have polynomial gcd one and at least one has degree three.
+This excludes the entire projective line, including \(B\).
+Zero padding to size four multiplies the compact polynomial
+by a power of \(H_1\), excluding all smaller sizes as well.
+
+For \(m=4\) the kernel dimension is eleven. The following matrix
+has vanishing order-three minors, a nonzero principal order-two
+minor and the asserted divisibility and factor degrees.
+\[
+\begin{pmatrix}
+14899&432773&149772&31002&650893\\
+398764&364556&801476&1020500&36063\\
+960799&791225&875241&21649&98313\\
+269664&141702&866770&274522&618618\\
+71353&792042&89723&907325&542804
+\end{pmatrix}
+\]
+\end{proof}
+
+\clearpage
+\paragraph{How rare is a cubic pencil?}
+Among all monic irreducible septics over \(k\), the fraction
+admitting a rank-two pencil with \(m\le3\) is at most
+\[
+ \frac{14(q^3+q)(q^8-1)(q^8-q^2)}
+ {(q^{14}-q^2)(q^4-1)(q^4-q^2)}
+ < 1.31\cdot10^{-8}.
+\]
+Indeed, count image planes in \(k^4\) by ordered bases.
+For each plane with basis matrix \(U\), the matrices are
+\(U A\bar U^{\,t}\) with \(A\) an invertible Hermitian matrix
+of size two. Of the \(q^3+q^2+q+1\) projective Hermitian
+matrices of size two, exactly \(q^2+1\) have rank one,
+one per image line. Each remaining projective choice gives
+at most two septics since \(\deg J_M\le18\). The polynomial
+cannot vanish identically. A relation of degree at most three
+in \(T\) over \(k(H_0/H_1)\) contradicts the rational map
+degree five, unless all its coefficients vanish. Divide by
+the \((q^{14}-q^2)/7\) monic irreducible septics.
+This count assumes no probability distribution on the children.
+
+\paragraph{Evaluating the quartic pencil.}
+The search sliced the eleven-dimensional kernel by a linear
+equation, imposed the order-three minors and used multiplication
+by the coordinates in the resulting graded quotient to find
+rational points. Verification requires only the displayed matrix.
+The \(1025\) source factors have degree at most four and their
+product agrees with \(S_M\) up to a scalar. Taking coefficient
+norms \(N\) gives
+\[
+  D(g)^q= H_1(g)^{80q}N(S_M)(g)/N(J_M/p)(g)^q.
+\]
+The distinct binary factors of
+relative degrees \(1,2,3,4,6\) number \(980,495,362,261,1\).
+Halving all 262 factors of degrees four and six gives
+\[
+ D(g)^{q^2}=g^e\prod_F F(g)^{a_F},\qquad \gcd(e,2^{1229}-1)=1,
+\]
+where \(269063\) distinct binary irreducibles have degree 40
+and \(1391\) have degree 60. The multiplier incorporates all
+980 factors of relative degree one. The verifier checks both
+equations in the original field. This treats one branch only.
+
+\noindent\path{scripts/check_1229_seroussi_rank.py} with
+\texttt{--dyadic} and the backend of the earlier halvings
+replays the certificate.
