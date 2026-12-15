@@ -1,0 +1,138 @@
+\clearpage
+\section{A 515-factor equation for Seroussi's degree-1229 root}
+\label{sec:1229-seroussi-involution}
+
+Let \(r\) be the archived root of \(X^{1229}+X^{15}+X^6+X^2+1\)
+in the field of the primitive generator \(g\). Use
+\(G=2^{1229}-1=KC\), \(q=1024\), \(L=\log_g\bmod G\),
+\(H=T^5+T^2+1,\ U=T^3+T,\ h=L(U(g))\).
+Set \(V=[\mathtt{1b3f19cc4e3}]\) in hexadecimal mask
+notation and \(b=2831+L(V(g))\).
+
+\begin{theorem}
+With \(R=r^{2^{1178}}\), there are 515 distinct binary
+irreducibles \(A,F,J,B_1,\ldots,B_{512}\) such that
+\[
+ R=g^{400h-b}Y,\qquad
+ Y^q=\frac{A(g)\prod_{i=1}^{512}B_i(g)}{(F(g)J(g))^q}.
+\]
+The degrees of \(A,F\) are 400 and all other degrees are
+800. Thus one needs only relative degrees 20 and 40 over
+\(\mathbb F_{2^{20}}\). A further substitution gives
+527879 distinct factors all of relative degree 20.
+\end{theorem}
+
+In particular, suppose \(t\) satisfies
+\((g^K)^t=Y^K\). Then
+\[
+                  \ord(r)=G/\gcd(C,t+400h-b).
+\]
+The four known tests give the full \(K\) part of the order.
+The exponent \(t\bmod C\) remains unknown.
+
+\clearpage
+\paragraph{Choosing a cubic over a larger field.}
+Take \(P\) to be the binary representative of
+\(Rg^{2831}V(g)\) of degree less than 1229. It is
+irreducible of degree 1200. We found it by the method
+of Section~\ref{sec:1229-degree57} at index 24529,
+with denominator degree 40 and numerator degree 1200.
+Here \(V\) has factors of decimal masks 1413, 1809
+and 1227759, each in the verified logarithm table.
+
+Over \(E=\mathbb F_{2^{400}}\), let \(y\) be a root of
+\(P\) and let \(p\) be its monic cubic over \(E\).
+There is a unique projectivity
+\(M(X)=(aX+b')/(cX+d)\) over \(E\) carrying \(y\)
+to \(H(y)/U(y)\). Both elements have degree three,
+so the images of their ordered conjugate triples
+determine the projectivity. As in
+Section~\ref{sec:1229-quadratic-source-counts}, form
+\[
+              N=M M^{(q)}\cdots M^{(q^{39})}.
+\]
+Here the superscripts act on coefficients. The verifier
+finds \(c\ne0\) and \(N\) of order two. For
+\[
+ S(X)=(cX^q+d)X+aX^q+b',\qquad
+ W(T)=(cT+d)H(T)+(aT+b')U(T),
+\]
+we get \(S(g)U(g^q)=W(g^q)\) from \(g=H(g^q)/U(g^q)\).
+The quotient \(W/p\) has a linear and an irreducible
+quadratic factor over \(E\).
+
+\clearpage
+The 1025 solutions of \(X=M(X^q)\) are distinct since
+the right side has derivative zero and its poles cannot
+solve the equation. None is at infinity. Iteration shows
+that the Frobenius over \(E\) acts as \(N^{-1}\) on
+them. This involution has a unique fixed point \(w\)
+in characteristic two, and the set has odd cardinality.
+Thus \(S\) has a linear and 512 quadratic factors.
+
+To obtain the quadratics, use \(u=1/(X+w)\). In this
+coordinate \(N^{-1}\) acts by \(u\mapsto u+s\) with
+\(s\ne0\), and \(v=u/s\) satisfies
+\[
+             v^q+v=\frac{c}{(a+cw)s}=\beta.
+\]
+Indeed the transformed semilinear map is affine and
+commutes with its fortieth iterate on projective points
+over \(E\), which translates by \(s\). Its linear
+coefficient after scaling is therefore one.
+Now \(\delta=v^2+v\) lies in \(E\) and
+\(\sum_{j=0}^9\delta^{2^j}=\beta\). Binary elimination
+gives a kernel of dimension nine and 512 solutions.
+Each pair of roots in \(X\) has sum \(1/(s\delta)\)
+and product \(w^2+(w+1/s)/(s\delta)\).
+
+Take coefficient norms to the binary field. The two
+linear factors of \(S,W/p\) give \(A,F\) respectively,
+and the quadratic factors give \(B_i,J\). The norm of
+\(p\) is \(P\). Thus
+\[
+ A(g)\prod_i B_i(g)\, U(g)^{400q}=(P(g)F(g)J(g))^q.
+\]
+The verifier checks the binary irreducibilities and this
+full field equality directly. As \(P(g)=Rg^b\), the first
+formula follows.
+
+\clearpage
+\paragraph{Halving to one degree.}
+For each \(D=J,B_1,\ldots,B_{512}\), the archived
+pencil gives 1025 source and four residual factors,
+all of binary degree 400. Write \(S_D,Z_D\) for
+their respective products evaluated at \(g\).
+Section~\ref{sec:1229-dyadic-numerator} gives
+\[
+ D(g)^q=U(g)^{400q}S_D/Z_D^q.
+\]
+In \(L(Y)\), the weights of these 513 parents sum to
+\(512/q-1=-1/2\). Therefore
+\[
+ \left(Rg^{b-200h}\right)^{q^2}
+   =\frac{A(g)^q Z_J^{q^2}\prod_i S_{B_i}}
+          {F(g)^{q^2}S_J^q\prod_i Z_{B_i}^q}.
+\]
+All \(2+513\cdot1029=527879\) factors are distinct.
+In particular the signed multiplicities are
+\[
+\begin{array}{c|rrrrr}
+\text{exponent}&1&q&-q&q^2&-q^2\\\hline
+\text{count}&524800&1&3073&4&1 .
+\end{array}
+\]
+
+The four offsets \(0,-b,400h-b,200h-b\) have pairwise
+unit differences modulo \(G\). Every \(Rg^{-e}\) at one
+of these offsets \(e\) passes the four known prime tests.
+Their indices are pairwise coprime since a shared prime
+would divide a difference of their logarithms.
+
+Run \path{scripts/check_1229_seroussi_involution.py}
+for the first equation and index checks. Give
+\texttt{--backend} the executable built from
+\path{scripts/degree_1229_dyadic.cpp} and use
+\texttt{--expand} to verify all halving products and
+the final counts. Use \texttt{--log} to test a proposed
+\(t\) for the 515 factors.
