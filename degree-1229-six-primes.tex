@@ -1,0 +1,109 @@
+\clearpage
+\section{Six auxiliary primes suffice at degree 1229}
+\label{sec:1229-six-primes}
+
+Use \(C,p,w,c_p,H,P_b,R\) of
+Section~\ref{sec:1229-seven-primes}, so \(p\) is the least
+prime of the composite cofactor \(C\). Put
+\[
+ A=50000000000,\quad T=6898648307307,\quad
+ v=w^{P_RP_A}\bmod C,\qquad e=\ord_p(v).
+\]
+
+\begin{theorem}
+A list of at most six distinct prime divisors of \(e\)
+suffices to find a proper divisor of \(C\) deterministically.
+Five suffice unless \(e\) has between seven and twelve
+distinct prime divisors and at least two of these occur
+to the first power in \(c_p\) and lie in \((A,T)\).
+\end{theorem}
+
+The input is an appropriately chosen list. The computation
+does not yet identify such a list for \(C\).
+Only primes of \(c_p\) are used. Their product is below
+\(2^{460}\) as before.
+
+\paragraph{Extending the prime products.}
+Continue the preceding base from \(2500000000\) to \(A\)
+by raising it successively to the product of primes in
+\((iH,(i+1)H]\), \(250\le i<5000\).
+All 4750 differences from one are units modulo \(C\).
+Thus \(e>1\). For \(r\mid e\) prime write \(a_r\) for
+the exact power of \(r\) in \(c_p\). Then
+\[
+               a_r\ge b_r=r^{1+{\bf1}_{r\le A}}>A
+\]
+since \(r>H\) and \(H^2>A\). There are at most twelve
+such \(r\), since \(2458c_p\mid p-1\) and
+\((2458A^{13})^2>C\).
+
+\clearpage
+\paragraph{Which primes to supply.}
+First try each prefix of the list on \(v\) as in
+Section~\ref{sec:1229-seven-primes}, using exponent
+\(r^{40}\) per input. Any first hit gives a proper split,
+since all local orders together have gcd one. This handles
+at most five distinct prime divisors of \(e\) by supplying
+them all.
+
+Otherwise supply the five primes with largest \(a_r\).
+For this list let \(B=2458\prod b_r\) and
+\(B_0=2458A^6\). If \(B\ge B_0\), use the lattice search
+below since \(B\mid p-1\). In the remaining case try the
+least odd local order below \(2^{43}\) on the base after the
+five inputs. This uses at most 32 blocks of \(2^{37}\)
+odd indices, with the same first-hit proof.
+
+If all five selected \(a_r\) are at least \(T\), replace
+\(b_r\) by the least positive power of \(r\) at least \(T\).
+The new \(B\) divides \(p-1\) and exceeds \(B_0\), since
+\[
+             (T-1)^5<A^6<T^5,\qquad T<\min(H^2,2^{43}).
+\]
+If a selected \(a_r<T\), all unselected powers are also
+below \(T\). Each of these and the smallest selected power
+must be a prime in \((A,T)\). With only one unselected
+prime the odd search already succeeds, as the order at
+\(p\) divides this prime. With two or more, supply six
+primes instead. Any six give \(B>B_0\) using the original
+\(b_r\). This proves the stated exception condition.
+The algorithm checks all divisors directly, so an
+unsuccessful guess at the larger powers cannot produce
+a false split.
+
+\clearpage
+\paragraph{Lattice cost.}
+Test the input primes for divisibility into \(C\) so that
+we can assume \(\gcd(B,C)=1\). Write \(p=1+Bt\).
+Cover \(1\le t\le\lfloor\sqrt C/B_0\rfloor\) by consecutive
+blocks starting at \(l=1\) and ending at
+\(h=l+\lfloor l/16\rfloor\), truncating the last block.
+The narrower blocks improve the count over dyadic blocks
+at this threshold.
+
+Take \(D=24\). In each block use the largest \(1\le m<D\)
+such that \(C^m\le(B_0l)^D\), and the largest integer
+\(X\ge1\) satisfying
+\[
+ D^D 2^{D(D-1)/2} C^{m(m+1)}X^{D(D-1)}
+                         <(B_0l)^{2mD}.
+\]
+The verifier checks existence in each of the 2783 blocks
+and computes
+\[
+       \sum_{[l,h]}\left(1+
+            \left\lfloor\frac{h-l}{2X}\right\rfloor\right)
+                    =41249237.
+\]
+Use centers \(l+X,l+3X,\ldots\) as in
+Section~\ref{sec:1229-seven-primes}. For the center
+covering \(t\), the same lattice proof recovers a proper
+divisor by integer root extraction. The sum bounds the
+number of reductions, without assuming early termination.
+
+\paragraph{Verification.}
+Run \path{scripts/check_1229_six_primes.py} for the unit
+tests, counts and a planted split. Use \texttt{--sample}
+for four transitions, \texttt{--replay} for all 4750,
+\texttt{--large} for a planted target in the last block
+and \texttt{--primes} to try a proposed list.
