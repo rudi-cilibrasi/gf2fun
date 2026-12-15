@@ -1,0 +1,153 @@
+\clearpage
+\section{The smallest cofactor prime and the cubing period}
+\label{sec:1229-order-358966}
+
+\begin{theorem}
+Every prime dividing \(C\) exceeds \(J=6627786902749373820769\).
+All 639144 four-test survivors have order above \(2^{358.966}\).
+If \(C\) has thirteen distinct prime divisors, the cubing
+period of a survivor exceeds \(2^{1037}\) when primitive
+and is below \(2^{984}\) otherwise.
+\end{theorem}
+
+\begin{proof}
+Continue Section~\ref{sec:1229-order-358904} with requested
+endpoints \((9622+377i)10^{14}\), \(43\le i\le46\).
+The first 49 products per interval are units modulo \(C\).
+The effective ranges are
+\[
+\begin{array}{rr}
+2583299999525727264&2621014525431720636\\
+2620999999370764794&2658714525276758166\\
+2658699999215802324&2696414525121795696 .
+\end{array}
+\]
+They overlap and extend coverage to \(V=2696414525121795696\).
+Keep \(U=914514523901146386\) of
+Section~\ref{sec:1229-staged-return}. Since \(V<3U\),
+the same argument gives \(J=1+2458V\). Check
+\((KJ)^{1000}>2^{358966}\).
+
+In the thirteen-factor case even with repeats, every factor
+is at most
+\[
+ \lfloor C/(J+1)^{12}\rfloor=7431244083891082579601<2^{73}.
+\]
+In \(p=1+2458tq\), \(q>U\), only multipliers one and three
+remain. The number of threes is odd and at most five since
+\((1+3\cdot2458U)^7J^6>C\).
+Thus at least eight factors have \(q>V\).
+For distinct primes the period comparison of the preceding
+section with \(S=2458A\) now uses
+\(SU^5V^8>2^{1037}\) and \(SC/(J\cdot2458^{12})<2^{984}\).
+\end{proof}
+
+\clearpage
+\begin{theorem}
+Suppose \(C\) has a prime factor at most
+\(1+2458(13400000000)^2\). This holds whenever
+\(\Omega(C)\ge12\), with no condition on distinctness.
+Two distinct primes of \(C\) suffice for the following test.
+Any four-test survivor whose order contains both has cubing
+period above \(2^{358.831}\), even up to conjugacy and inversion.
+If every prime of \(C\) is below \(2458\cdot36202654120499
+\cdot1176\cdot10^{12}\), the bound improves to \(2^{361}\).
+In particular these conclusions apply to a primitive root
+under the respective hypotheses.
+\end{theorem}
+
+\paragraph{A longer test for composite orders.}
+Keep \(a_p=\ord_p(3^S)\), \(b_p=\ord_p(y)\),
+\(H=10^7\), \(E=1176\cdot10^{12}\) from
+Section~\ref{sec:1229-staged-return}. We have \(b_p>E\).
+We show that
+\[
+             b_p\text{ is prime or } b_p>B^2,\qquad
+             B=13400000000.
+\]
+Take the 182 intervals partitioning \((H,10830000000]\)
+from Section~\ref{sec:1229-cubing-100}. Append 43 intervals
+of length 60000000, cutting the last short at \(B\).
+For each interval \(I\) starting at integer \(l\), put
+\(P_I=\prod_{\ell\in I,\ \ell\text{ prime}}\ell\).
+For 64 old intervals we extend the tests on \(y^{P_I}\)
+to cover \([H,\lfloor B^2/l\rfloor]\). The others already
+reach that far. For the new ones use upper endpoint
+\(4\cdot10^{10}\). Every starting difference from one and
+every evaluation product is a unit.
+
+A composite \(b_p\le B^2<H^3\) would have two prime factors
+above \(H\). The interval containing the smaller reduces the
+order to one or to the larger prime, even allowing a square.
+The tests exclude both, as all wheel primes are below \(H\).
+
+\clearpage
+\paragraph{Two uses of the earlier windows.}
+Write \(L_j=\operatorname{lcm}(1,\ldots,j)\) and
+\(D=81\cdot10^{14}\).
+For the bases \(3^{2458L_j}\), prime orders above \(E\)
+are excluded through \(D\) for \(j=307395\), and through
+\(U\) for \(j=3842\) when the order exceeds \(D\).
+These are the windows of Sections~\ref{sec:1229-shapes-76}
+and~\ref{sec:1229-staged-return} with the intervening coverage.
+
+First let \(p\) be the smallest prime of \(C\) under the
+hypothesis. Indeed \((1+2458B^2)^{12}>C\).
+Since \(b_p\mid (p-1)/2458\le B^2\), it is a prime \(q>E\).
+Write \(p-1=2458tq\). Then \(t\le152687<307395\), so
+\(3^{2458L_{307395}}\) has order \(q\) modulo \(p\).
+It follows that
+\[
+             q>D,\qquad t\le22167.
+\]
+Here and below the order is exactly \(q\) because \(q\)
+divides \(\ord_p(3^{2458})\) and exceeds the lcm cutoff.
+
+Second, we claim for \emph{any} prime \(l\mid C\) that
+\[
+ l<F=2458\cdot36202654120499\cdot E
+ \quad\Longrightarrow\quad a_l>U .
+\]
+Otherwise \(b_l\mid a_l\le U<B^2\), so \(b_l\) is prime.
+For \(d=\ord_l(3^{2458})\) put \(g=\gcd(d,A)\).
+Since \(d=g a_l\) and \(a_l>E\), none of the three large
+primes in \(A\) can divide \(g\). Thus \(g\mid A_0\) where
+\(A_0=16\cdot3\cdot5\cdot7\cdot19\cdot227\cdot1987\).
+
+\clearpage
+Write \(a_l=h b_l\), so \(h\le777\). Comparing prime powers
+gives
+\[
+          A_0 L_{777}\mid L_{307395},\qquad
+          A_0 L_{112}\mid L_{3842}.
+\]
+The first inclusion gives \(gh\mid L_{307395}\), hence the
+first base has order \(b_l\) and \(b_l>D\). Now \(h\le112\).
+The second inclusion gives order \(b_l\) for the second base,
+forcing \(b_l>U\). This proves the claim.
+
+\paragraph{Choosing the two primes.}
+For our least prime \(p\) we have \(p<F\), hence \(a_p>U\).
+Recall that \(y^{C-1}-1\) is coprime to \(C\), so
+\(q=b_p\nmid C-1\). Some prime \(p'\mid C\) must satisfy
+\(q\nmid p'-1\), or the product with multiplicities would
+be one modulo \(q\). In particular \(p'\ne p\) and
+\(q\nmid b_{p'}\).
+
+As in Section~\ref{sec:1229-staged-return}, stripping the same
+set of primes from \(a_p,a_{p'}\) gives \(b_p,b_{p'}\).
+Thus \(a_p\) is coprime to \(b_{p'}\), and \(a_{p'}\) to \(q\).
+For any survivor whose order contains both primes, its period
+\(T\) is divisible by \(S\) and \(T/S\) by both \(a_p,a_{p'}\).
+Consequently
+\[
+ T\ge S a_p b_{p'}>SUE>2^{358.831}.
+\]
+If \(p'<F\) then \(T\ge S q a_{p'}>SDU>2^{361}\).
+This completes the proof.
+
+Run \path{scripts/check_1229_order_358966.py} for the interval
+and arithmetic checks. Use \texttt{--bases} to recompute the
+43 new interval powers or \texttt{--replay} to include the
+new GMP-ECM 7.0.5 products. The argument does not identify
+the two primes or establish a survivor's primitivity.
